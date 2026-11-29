@@ -175,8 +175,8 @@ export async function generateMachineReadable({
   for (const [relative, text] of outputs) {
     const filename = outputPath(dir, relative);
     await mkdir(path.dirname(filename), { recursive: true });
-    // Static hosts may omit charset on .txt/.md; a BOM makes UTF-8 unambiguous.
-    await writeFile(filename, `\uFEFF${text}`, 'utf8');
+    // Keep Markdown fences and index headings at the start of UTF-8 exports.
+    await writeFile(filename, text, 'utf8');
   }
   for (const relative of previous)
     if (!outputs.has(relative)) await rm(outputPath(dir, relative), { force: true });

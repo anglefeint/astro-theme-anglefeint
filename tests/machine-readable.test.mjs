@@ -68,7 +68,11 @@ test('build exports nine languages, base paths and nested slugs, with real disco
       await mkdir(folder, { recursive: true });
       await writeFile(
         path.join(folder, 'index.html'),
-        page({ locale, url: `https://example.com/project/${locale}/blog/nested/hello/` })
+        page({
+          locale,
+          url: `https://example.com/project/${locale}/blog/nested/hello/`,
+          body: '<p>Public content — 中文、日本語、한국어</p>',
+        })
       );
     }
     const options = {
@@ -87,19 +91,17 @@ test('build exports nine languages, base paths and nested slugs, with real disco
       files: 28,
     });
     const index = await readFile(path.join(dir, 'llms.txt'), 'utf8');
-    assert.equal(index.charCodeAt(0), 0xfeff);
-    assert.equal(
-      (await readFile(path.join(dir, 'zh/blog/nested/hello/index.md'), 'utf8')).charCodeAt(0),
-      0xfeff
-    );
-    assert.equal(
-      (await readFile(path.join(dir, 'zh/llms-full.txt'), 'utf8')).charCodeAt(0),
-      0xfeff
-    );
+    assert(index.startsWith('# My Site\n'));
+    const markdown = await readFile(path.join(dir, 'zh/blog/nested/hello/index.md'), 'utf8');
+    assert(markdown.startsWith('---\n'));
+    assert(markdown.includes('中文、日本語、한국어'));
+    const fullText = await readFile(path.join(dir, 'zh/llms-full.txt'), 'utf8');
+    assert(fullText.startsWith('# My Site\n'));
     assert.match(index, /# My Site/);
     for (const locale of locales) {
       assert(index.includes(`https://example.com/project/${locale}/llms.txt`));
       const languageIndex = await readFile(path.join(dir, locale, 'llms.txt'), 'utf8');
+      assert(languageIndex.startsWith('# My Site\n'));
       assert(languageIndex.includes(`/project/${locale}/blog/nested/hello/index.md`));
       const html = await readFile(path.join(dir, locale, 'blog/nested/hello/index.html'), 'utf8');
       assert(html.includes('rel="alternate" type="text/markdown"'));
