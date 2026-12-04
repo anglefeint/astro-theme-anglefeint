@@ -1,6 +1,7 @@
 /* Archive views share their preference across blog, tag and locale routes. */
 body.cyber-page main:has(.blog-browser) {
   width: 1280px;
+  padding-top: calc(var(--cyber-nav-height, 56px) + var(--blog-toolbar-height, 42px) + 2rem);
 }
 
 /* Keep the archive shortcut clear of the viewport-fixed view control. */
@@ -9,16 +10,16 @@ body.cyber-page main:has(.blog-browser) .tag-shortcut {
 }
 @media (max-width: 720px) {
   body.cyber-page main:has(.blog-browser) {
-    padding-top: 128px;
+    padding-top: calc(var(--cyber-nav-height, 100px) + var(--blog-toolbar-height, 42px) + 1rem);
   }
   body.cyber-page .blog-view-toolbar {
-    top: calc(128px + env(safe-area-inset-top, 0px));
+    top: calc(var(--cyber-nav-height, 100px) + 0.5rem);
   }
 }
 
 .blog-view-toolbar {
   position: fixed;
-  top: calc(88px + env(safe-area-inset-top, 0px));
+  top: calc(var(--cyber-nav-height, 56px) + 1rem);
   right: max(16px, env(safe-area-inset-right, 0px));
   z-index: 7;
   display: grid;

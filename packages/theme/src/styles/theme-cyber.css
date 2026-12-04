@@ -35,7 +35,7 @@ body.cyber-page main {
   position: relative;
   z-index: 5;
   width: 960px;
-  padding-top: calc(1.5em + 56px);
+  padding-top: calc(1.5em + var(--cyber-nav-height, 56px));
 }
 body.cyber-page .title,
 body.cyber-page .date {
@@ -255,7 +255,7 @@ body.cyber-page footer {
 
 @media (max-width: 720px) {
   body.cyber-page main {
-    padding-top: calc(0.5em + 56px);
+    padding-top: calc(0.5em + var(--cyber-nav-height, 100px));
   }
   body.cyber-page ul {
     gap: 0.5em;

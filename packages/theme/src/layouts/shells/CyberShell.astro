@@ -43,3 +43,12 @@ const {
   <slot />
   <slot name="body-end" slot="body-end" />
 </ThemeFrame>
+
+<script>
+  import { initCyberChrome } from '../../scripts/cyber-chrome.js';
+  initCyberChrome();
+  document.addEventListener('astro:page-load', initCyberChrome);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) initCyberChrome();
+  });
+</script>

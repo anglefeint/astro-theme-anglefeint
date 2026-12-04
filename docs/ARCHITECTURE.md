@@ -42,6 +42,8 @@ Both Home redirect branches use `components/HomeRedirectHead.astro` to emit Open
 
 文章与 Fragments 共用链条复制、成功勾号、失败手动复制及方框向上箭头分享控件。系统分享按浏览器能力显示，取消不报错；文章使用正式 canonical 地址，片段继续使用当前域名下的根列表稳定 ID 链接。文章按钮在桌面标题右侧，手机标题下方靠右；顶部留白与章节定位跟随导航实际高度；缓存返回只刷新导航高度，保留阅读状态。桌面标题两侧对称留白，失败反馈单独占满操作行下方宽度。
 
+CyberShell mounts `scripts/cyber-chrome.js` for Blog and Tags, observing navigation and optional Cards/List toolbar heights. CSS uses `--cyber-nav-height` and `--blog-toolbar-height` for content spacing and fixed toolbar placement; Fragments retains its independent observer. `tests/cyber-chrome.unit.test.mjs` covers resize, initially hidden toolbar, tag-directory absence of a toolbar, cleanup/restoration and Fragment exclusion. 列表与标签页按实际导航高度留白，并为切换按钮预留高度；不重复接管片段页。
+
 ## Article statistics
 
 `utils/metrics.ts` removes fenced/inline code, HTML, images and Markdown links, strips selected Markdown markers and collapses whitespace. CJK Han/Hiragana/Katakana/Hangul characters count individually; remaining text uses whitespace-delimited words. Math/MDX source is not specially excluded. Article pages display word count and estimated tokens (`round(max(words, 1) * 1.3)`), respecting independent frontmatter `wordCount` and `tokenCount` overrides; changing wordCount does not recalculate tokens. The OUTPUT styling and optional model label are retained. Reading time, latency and confidence are not displayed, including explicit frontmatter values. Their existing content-schema fields and exported metric-helper results remain accepted for compatibility, but the standard article route no longer supplies calculated defaults for those fields. Counts are heuristic source-text estimates, not model tokenization or actual AI usage.
