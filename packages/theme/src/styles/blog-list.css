@@ -1,27 +1,37 @@
 /* Archive views share their preference across blog, tag and locale routes. */
 body.cyber-page main:has(.blog-browser) {
   width: 1280px;
-  padding-top: calc(var(--cyber-nav-height, 56px) + var(--blog-toolbar-height, 42px) + 2rem);
+  padding-top: calc(var(--cyber-nav-height, 56px) + var(--blog-controls-height, 42px) + 2rem);
 }
 
-/* Keep the archive shortcut clear of the viewport-fixed view control. */
-body.cyber-page main:has(.blog-browser) .tag-shortcut {
-  padding-inline-end: clamp(0px, calc(840px - 50vw), 160px);
+/* Both controls share one positioning context and one measured height. */
+body.cyber-page main .blog-controls .tag-shortcut {
+  margin: 0;
+  padding: 0;
+}
+.blog-controls {
+  position: fixed;
+  top: calc(var(--cyber-nav-height, 56px) + 1rem);
+  right: max(16px, env(safe-area-inset-right, 0px));
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+  max-width: calc(100% - 2rem);
 }
 @media (max-width: 720px) {
   body.cyber-page main:has(.blog-browser) {
-    padding-top: calc(var(--cyber-nav-height, 100px) + var(--blog-toolbar-height, 42px) + 1rem);
+    padding-top: calc(var(--cyber-nav-height, 100px) + var(--blog-controls-height, 42px) + 1rem);
   }
-  body.cyber-page .blog-view-toolbar {
+  body.cyber-page .blog-controls {
     top: calc(var(--cyber-nav-height, 100px) + 0.5rem);
   }
 }
 
 .blog-view-toolbar {
-  position: fixed;
-  top: calc(var(--cyber-nav-height, 56px) + 1rem);
-  right: max(16px, env(safe-area-inset-right, 0px));
-  z-index: 7;
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;

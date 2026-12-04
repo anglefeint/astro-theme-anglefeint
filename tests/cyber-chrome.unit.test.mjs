@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initCyberChrome } from '../packages/theme/src/scripts/cyber-chrome.js';
 
-test('archive chrome follows wrapped navigation and toolbar, restores and excludes Fragments', () => {
+test('archive chrome follows wrapped navigation and controls, restores and excludes Fragments', () => {
   const names = ['window', 'document', 'ResizeObserver'];
   const previous = names.map((name) => Object.getOwnPropertyDescriptor(globalThis, name));
   const window = new EventTarget(),
@@ -16,14 +16,14 @@ test('archive chrome follows wrapped navigation and toolbar, restores and exclud
     },
   };
   let headerHeight = 56,
-    toolbarHeight = 0,
+    controlsHeight = 0,
     fragments = false,
-    hasToolbar = true;
+    hasControls = true;
   const header = { getBoundingClientRect: () => ({ height: headerHeight }) };
-  const toolbar = { getBoundingClientRect: () => ({ height: toolbarHeight }) };
+  const controls = { getBoundingClientRect: () => ({ height: controlsHeight }) };
   const main = {
     querySelector: (selector) =>
-      selector === '[data-fragments]' ? (fragments ? {} : null) : hasToolbar ? toolbar : null,
+      selector === '[data-fragments]' ? (fragments ? {} : null) : hasControls ? controls : null,
   };
   document.querySelector = (selector) => (selector === 'main.cyber-content' ? main : header);
   const observers = [];
@@ -43,13 +43,17 @@ test('archive chrome follows wrapped navigation and toolbar, restores and exclud
   Object.assign(globalThis, { window, document, ResizeObserver: Observer });
   try {
     initCyberChrome();
-    assert.deepEqual(observers[0].targets, [header, toolbar]);
+    assert.deepEqual(observers[0].targets, [header, controls]);
     assert.equal(values.get('--cyber-nav-height'), '56px');
     headerHeight = 112;
-    toolbarHeight = 44;
+    controlsHeight = 44;
     observers[0].callback();
     assert.equal(values.get('--cyber-nav-height'), '112px');
-    assert.equal(values.get('--blog-toolbar-height'), '44px');
+    assert.equal(values.get('--blog-controls-height'), '44px');
+    controlsHeight = 96;
+    observers[0].callback();
+    assert.equal(values.get('--blog-controls-height'), '96px');
+    assert.equal(values.get('--cyber-nav-height'), '112px');
     window.dispatchEvent(new Event('pagehide'));
     assert.equal(observers[0].disconnected, true);
     assert.equal(values.size, 0);
@@ -60,10 +64,10 @@ test('archive chrome follows wrapped navigation and toolbar, restores and exclud
     assert.equal(values.get('--cyber-nav-height'), '120px');
     document.dispatchEvent(new Event('astro:before-swap'));
     assert.equal(values.size, 0);
-    hasToolbar = false;
+    hasControls = false;
     initCyberChrome();
     assert.deepEqual(observers[2].targets, [header]);
-    assert.equal(values.has('--blog-toolbar-height'), false);
+    assert.equal(values.has('--blog-controls-height'), false);
     fragments = true;
     initCyberChrome();
     assert.equal(observers.length, 3);
