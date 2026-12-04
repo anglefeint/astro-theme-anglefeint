@@ -42,6 +42,12 @@ Global mathematics is enabled in the current starter. `packages/theme/src/styles
 
 This theme uses four distinct atmospheres by route.
 
+## Shared link controls
+
+Articles and Fragments share `components/shared/LinkActions.astro`: the existing 15px, 1.6-stroke chain-link SVG, a temporary checkmark after copying, and an adjacent square/up-arrow share icon. Transparent buttons use the cool muted/cyan article palette and the existing muted/gold Fragment palette; touch pointers get 44px targets without enlarging the glyph. Article actions sit beside the title on desktop and on their own right-aligned row below the title on mobile, preserving long-title width. Desktop title columns reserve equal side space so controls do not shift the heading off center. Fragment actions remain beside the timestamp; copy/share failure feedback spans a separate row below the controls in both contexts. Native sharing is capability-gated and both controls remain hidden without JavaScript. Article top spacing and h2/h3 scroll margins use the observed site-header height rather than assuming a single 56px row. No scene effects change.
+
+文章和片段共用现有链条图标及复制反馈，旁边增加方框向上箭头的系统分享图标；触屏点击区域为 44px。文章桌面标题右侧、手机标题下方靠右，片段仍在日期旁。桌面标题两侧对称留白，失败反馈在操作行下方独占一行。文章顶部与章节跳转适配导航实际高度，不改变场景特效。
+
 ## Nine-language layout validation
 
 The built-in locales use horizontal LTR. Narrow article panels include padding and borders in their width, long prose paths can wrap, and inactive link-preview pseudo-elements do not create horizontal overflow. These local layout fixes retain the scene effects. New-language browser coverage exercises Home, Blog, About and article pages at 1280, 390 and 320 pixels.

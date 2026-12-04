@@ -26,11 +26,6 @@ export function initFragmentLinks() {
   let indexPromise,
     sequence = 0,
     lastHref;
-  const pendingCopies = new WeakSet();
-  const copyTimers = new WeakMap();
-  root.querySelectorAll('[data-fragment-copy]').forEach((button) => {
-    button.hidden = false;
-  });
   function hashId(hash) {
     if (!hash.startsWith('#')) return;
     const id = hash.slice(1);
@@ -129,60 +124,8 @@ export function initFragmentLinks() {
       if (!scope.disposed && token === sequence) message(labels.indexError);
     }
   }
-  async function copy(button) {
-    if (pendingCopies.has(button)) return;
-    pendingCopies.add(button);
-    const card = button.closest('[data-fragment-id]');
-    const href = card.querySelector('[data-fragment-link]').href;
-    const feedback = card.querySelector('[data-fragment-copy-feedback]');
-    const live = card.querySelector('[data-fragment-copy-status]');
-    scope.clearTimeout(copyTimers.get(button));
-    button.removeAttribute('data-copied');
-    button.setAttribute('aria-label', labels.copy);
-    button.title = labels.copy;
-    feedback.replaceChildren();
-    feedback.hidden = true;
-    live.textContent = '';
-    try {
-      await navigator.clipboard.writeText(href);
-      if (scope.disposed) return;
-      button.dataset.copied = '';
-      button.setAttribute('aria-label', labels.copied);
-      button.title = labels.copied;
-      live.textContent = labels.copied;
-      copyTimers.set(
-        button,
-        scope.setTimeout(() => {
-          button.removeAttribute('data-copied');
-          button.setAttribute('aria-label', labels.copy);
-          button.title = labels.copy;
-          live.textContent = '';
-        }, 2000)
-      );
-    } catch {
-      if (scope.disposed) return;
-      button.removeAttribute('data-copied');
-      live.textContent = labels.failed;
-      const input = document.createElement('input');
-      input.type = 'text';
-      input.readOnly = true;
-      input.value = href;
-      input.setAttribute('aria-label', labels.copy);
-      feedback.append(input);
-      feedback.hidden = false;
-      input.focus();
-      input.select();
-    } finally {
-      pendingCopies.delete(button);
-    }
-  }
   scope.listen(root, 'click', (event) => {
     if (!(event.target instanceof Element)) return;
-    const button = event.target.closest('[data-fragment-copy]');
-    if (button instanceof HTMLButtonElement) {
-      void copy(button);
-      return;
-    }
     const link = event.target.closest('[data-fragment-link]');
     if (
       !(link instanceof HTMLAnchorElement) ||
@@ -206,21 +149,6 @@ export function initFragmentLinks() {
   scope.listen(window, 'hashchange', resolveHash);
   scope.listen(window, 'popstate', resolveHash);
   scope.listen(window, 'pagehide', scope.dispose, { once: true });
-  scope.add(() => {
-    root.querySelectorAll('[data-fragment-copy]').forEach((button) => {
-      button.removeAttribute('data-copied');
-      button.hidden = true;
-      button.title = labels.copy;
-      button.setAttribute('aria-label', labels.copy);
-    });
-    root.querySelectorAll('[data-fragment-copy-status]').forEach((node) => {
-      node.textContent = '';
-    });
-    root.querySelectorAll('[data-fragment-copy-feedback]').forEach((node) => {
-      node.replaceChildren();
-      node.hidden = true;
-    });
-  });
   currentCleanup = scope.dispose;
   void resolveHash();
   return scope.dispose;

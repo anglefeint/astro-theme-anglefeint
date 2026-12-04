@@ -1,4 +1,5 @@
 import { initCodeCopy } from './blogpost/code-copy.js';
+import { initArticleChrome } from './blogpost/chrome.js';
 import { initSectionLinks } from './blogpost/section-links.js';
 import { initImagePreview } from './blogpost/image-preview.js';
 import { initReadProgress } from './blogpost/read-progress.js';
@@ -11,6 +12,7 @@ export function initBlogpostEffects() {
   disposePost?.();
   const scope = createEffectScope('article');
   const mount = (label, init) => mountOptionalEffect(scope, label, init);
+  mount('article chrome', initArticleChrome);
   mount('code copy', initCodeCopy);
   mount('section links', initSectionLinks);
   mount('image preview', initImagePreview);

@@ -1,0 +1,180 @@
+---
+import type { LinkActionLabels } from '../../i18n/link-actions';
+interface Props {
+  href: string;
+  title: string;
+  feedbackId: string;
+  labels: LinkActionLabels & { copied: string; failed: string };
+  fragment?: boolean;
+}
+const { href, title, labels, feedbackId, fragment = false } = Astro.props;
+---
+
+<span
+  class="link-actions"
+  data-link-actions
+  data-href={href}
+  data-title={title}
+  data-labels={JSON.stringify(labels)}
+  data-feedback-id={feedbackId}
+  data-pagefind-ignore
+>
+  <button
+    type="button"
+    class="link-action"
+    data-link-copy
+    data-fragment-copy={fragment ? '' : undefined}
+    hidden
+    title={labels.copy}
+    aria-label={labels.copy}
+  >
+    <svg
+      data-copy-icon
+      viewBox="0 0 24 24"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      aria-hidden="true"
+      ><path
+        d="m10 13 4-4M8 15l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 3 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"
+        transform="translate(1 0)"></path></svg
+    >
+    <svg
+      data-copied-icon
+      viewBox="0 0 24 24"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg
+    >
+  </button>
+  <button
+    type="button"
+    class="link-action"
+    data-link-share
+    hidden
+    title={labels.share}
+    aria-label={labels.share}
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      ><path
+        d="M12 15V3m-4 4 4-4 4 4M7 10H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"
+      ></path></svg
+    >
+  </button>
+  <span
+    class="link-action-status"
+    data-link-status
+    data-fragment-copy-status={fragment ? '' : undefined}
+    role="status"></span>
+</span>
+<span
+  id={feedbackId}
+  class="link-action-feedback"
+  data-link-feedback
+  data-fragment-copy-feedback={fragment ? '' : undefined}
+  data-pagefind-ignore
+  hidden></span>
+
+<script>
+  import { initLinkActions } from '../../scripts/link-actions.js';
+  initLinkActions();
+  document.addEventListener('astro:page-load', initLinkActions);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) initLinkActions();
+  });
+</script>
+
+<style>
+  .link-actions {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+    color: var(--link-action-color, #a9bcc8);
+  }
+  .link-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 3px;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+  .link-action:hover,
+  .link-action:focus-visible {
+    color: var(--link-action-hover, #adffff);
+  }
+  .link-action:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+  }
+  [hidden],
+  [data-copied-icon],
+  [data-copied] [data-copy-icon] {
+    display: none;
+  }
+  [data-copied] [data-copied-icon] {
+    display: block;
+  }
+  .link-action-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .link-action-feedback {
+    display: block;
+    grid-column: 1 / -1;
+    flex-basis: 100%;
+    min-width: 0;
+    width: 100%;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .link-action-feedback[hidden] {
+    display: none;
+  }
+  .link-action-feedback :global(input) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0.3rem;
+    border: 1px solid #58e5ee66;
+    border-radius: 4px;
+    background: #0a2532;
+    color: #adffff;
+    font: inherit;
+    font-size: 0.75rem;
+  }
+  @media (pointer: coarse) {
+    .link-action {
+      width: 44px;
+      height: 44px;
+    }
+  }
+</style>

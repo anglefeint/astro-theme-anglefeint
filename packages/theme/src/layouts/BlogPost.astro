@@ -9,6 +9,7 @@ import themeRedqueen1 from '../assets/theme/red-queen/theme-redqueen1.webp';
 import themeRedqueen2 from '../assets/theme/red-queen/theme-redqueen2.gif';
 import FormattedDate from '../components/FormattedDate.astro';
 import ArticleToc from '../components/ArticleToc.astro';
+import LinkActions from '../components/shared/LinkActions.astro';
 import BackToTop from '../components/shared/BackToTop.astro';
 import TagLinks from '../components/TagLinks.astro';
 import type { MarkdownHeading } from 'astro';
@@ -19,7 +20,7 @@ import AiBackground from '../effects/ai-background/AiBackground.astro';
 import RedQueen from '../effects/red-queen/RedQueen.astro';
 import blogPostCssUrl from '../styles/blog-post.css?url';
 import mathCssUrl from '../styles/math.css?url';
-import { SITE_AUTHOR, SITE_TITLE } from '@anglefeint/site-config/site';
+import { SITE_AUTHOR, SITE_TITLE, SITE_URL } from '@anglefeint/site-config/site';
 import { publicDir } from 'virtual:anglefeint-social';
 import { resolveSocialImage } from '../social/resolve.mjs';
 import { imageData } from '../social/model.mjs';
@@ -181,7 +182,19 @@ const hasCommentsConfig = Boolean(
       data-anglefeint-search={search && (THEME.SEARCH?.ENABLED ?? true) ? '' : undefined}
     >
       <div class="title ai-title">
-        <h1 class="ai-title-text" data-pagefind-body data-pagefind-meta="title">{title}</h1>
+        <div class="ai-title-heading">
+          <h1 class="ai-title-text" data-pagefind-body data-pagefind-meta="title">{title}</h1>
+          <LinkActions
+            feedbackId="article-link-feedback"
+            href={new URL(Astro.url.pathname, Astro.site ?? SITE_URL).href}
+            title={title}
+            labels={{
+              ...messages.linkActions,
+              copied: messages.fragments.linkCopied,
+              failed: messages.fragments.copyLinkFailed,
+            }}
+          />
+        </div>
         <div class="ai-meta-terminal">
           $ {messages.blog.metaPublished}
           {fmt(pubDate)}
@@ -386,6 +399,7 @@ const hasCommentsConfig = Boolean(
     <script>
       import { initBlogpostEffects } from '../scripts/blogpost-effects.js';
       initBlogpostEffects();
+      document.addEventListener('astro:page-load', initBlogpostEffects);
     </script>
   </Fragment>
 </AiShell>

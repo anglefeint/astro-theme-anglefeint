@@ -6,7 +6,47 @@ body.ai-page main {
 body.ai-page main.ai-content {
   --article-content-width: 780px;
   --article-padding-inline: 0.625rem;
-  padding-top: calc(56px + 2em);
+  padding-top: calc(var(--article-nav-height, 56px) + 2em);
+}
+body.ai-page .ai-title-heading {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) 6rem;
+  align-items: start;
+  gap: 0.5rem;
+}
+body.ai-page .ai-title-heading h1 {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.ai-page .ai-title-heading > .link-actions {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  margin-top: 0.3rem;
+}
+body.ai-page .ai-prose-body :is(h2, h3)[id] {
+  scroll-margin-top: calc(var(--article-nav-height, 56px) + 1rem);
+}
+@media (max-width: 720px) {
+  body.ai-page main.ai-content {
+    --article-nav-height: 100px;
+  }
+  body.ai-page .ai-title-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  body.ai-page .ai-title-heading > .link-actions {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    margin-top: 0;
+    max-width: 100%;
+  }
+  body.ai-page .ai-title-heading h1 {
+    grid-column: 1;
+  }
 }
 .hero-shell {
   width: 100%;

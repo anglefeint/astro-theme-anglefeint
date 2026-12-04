@@ -1,3 +1,4 @@
+import { LINK_ACTION_LABELS, type LinkActionLabels } from './link-actions';
 import { FRAGMENT_LABELS, type FragmentMessages } from './fragments';
 import { TERMINAL_LABELS, type TerminalMessages } from './terminal';
 import { DECODER_PAGE_LABELS, type DecoderPageMessages } from './decoder';
@@ -102,6 +103,7 @@ export type Messages = {
     contact: string;
     regenerate: string;
   };
+  linkActions: LinkActionLabels;
   blog: {
     title: string;
     pageTitle: string;
@@ -509,6 +511,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
     decoder: DECODER_LABELS['pt-br'],
     decoderPage: DECODER_PAGE_LABELS['pt-br'],
     fragments: FRAGMENT_LABELS['pt-br'],
+    linkActions: LINK_ACTION_LABELS['pt-br'],
     windowControls: WINDOW_LABELS['pt-br'],
     scriptFolders: SCRIPT_FOLDER_LABELS['pt-br'],
     terminal: TERMINAL_LABELS['pt-br'],
@@ -637,6 +640,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
     decoder: DECODER_LABELS['de'],
     decoderPage: DECODER_PAGE_LABELS['de'],
     fragments: FRAGMENT_LABELS['de'],
+    linkActions: LINK_ACTION_LABELS['de'],
     windowControls: WINDOW_LABELS['de'],
     scriptFolders: SCRIPT_FOLDER_LABELS['de'],
     terminal: TERMINAL_LABELS['de'],
@@ -767,6 +771,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
     decoder: DECODER_LABELS['ru'],
     decoderPage: DECODER_PAGE_LABELS['ru'],
     fragments: FRAGMENT_LABELS['ru'],
+    linkActions: LINK_ACTION_LABELS['ru'],
     windowControls: WINDOW_LABELS['ru'],
     scriptFolders: SCRIPT_FOLDER_LABELS['ru'],
     terminal: TERMINAL_LABELS['ru'],
@@ -895,6 +900,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
     decoder: DECODER_LABELS['zh-hant'],
     decoderPage: DECODER_PAGE_LABELS['zh-hant'],
     fragments: FRAGMENT_LABELS['zh-hant'],
+    linkActions: LINK_ACTION_LABELS['zh-hant'],
     windowControls: WINDOW_LABELS['zh-hant'],
     scriptFolders: SCRIPT_FOLDER_LABELS['zh-hant'],
     terminal: TERMINAL_LABELS['zh-hant'],
@@ -1023,6 +1029,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
     decoder: DECODER_LABELS['en'],
     decoderPage: DECODER_PAGE_LABELS['en'],
     fragments: FRAGMENT_LABELS['en'],
+    linkActions: LINK_ACTION_LABELS['en'],
     windowControls: WINDOW_LABELS['en'],
     scriptFolders: SCRIPT_FOLDER_LABELS['en'],
     terminal: TERMINAL_LABELS['en'],
@@ -1148,6 +1155,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
     decoder: DECODER_LABELS['ja'],
     decoderPage: DECODER_PAGE_LABELS['ja'],
     fragments: FRAGMENT_LABELS['ja'],
+    linkActions: LINK_ACTION_LABELS['ja'],
     windowControls: WINDOW_LABELS['ja'],
     scriptFolders: SCRIPT_FOLDER_LABELS['ja'],
     terminal: TERMINAL_LABELS['ja'],
@@ -1273,6 +1281,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
     decoder: DECODER_LABELS['ko'],
     decoderPage: DECODER_PAGE_LABELS['ko'],
     fragments: FRAGMENT_LABELS['ko'],
+    linkActions: LINK_ACTION_LABELS['ko'],
     windowControls: WINDOW_LABELS['ko'],
     scriptFolders: SCRIPT_FOLDER_LABELS['ko'],
     terminal: TERMINAL_LABELS['ko'],
@@ -1398,6 +1407,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
     decoder: DECODER_LABELS['es'],
     decoderPage: DECODER_PAGE_LABELS['es'],
     fragments: FRAGMENT_LABELS['es'],
+    linkActions: LINK_ACTION_LABELS['es'],
     windowControls: WINDOW_LABELS['es'],
     scriptFolders: SCRIPT_FOLDER_LABELS['es'],
     terminal: TERMINAL_LABELS['es'],
@@ -1524,6 +1534,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
     decoder: DECODER_LABELS['zh'],
     decoderPage: DECODER_PAGE_LABELS['zh'],
     fragments: FRAGMENT_LABELS['zh'],
+    linkActions: LINK_ACTION_LABELS['zh'],
     windowControls: WINDOW_LABELS['zh'],
     scriptFolders: SCRIPT_FOLDER_LABELS['zh'],
     terminal: TERMINAL_LABELS['zh'],
