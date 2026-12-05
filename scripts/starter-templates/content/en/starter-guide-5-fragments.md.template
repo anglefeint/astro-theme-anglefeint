@@ -4,9 +4,11 @@ title: 'User Guide 4: Publish a Fragment'
 subtitle: 'Record short thoughts in Markdown, add images or code, share stable links, and optionally enable comments.'
 description: 'Enable Fragments, create and edit Markdown, use homepage previews, pagination and stable IDs, and optionally connect Giscus comments.'
 pubDate: '2026-11-11'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
+
+From 0.38.0, a system-share button appears beside the chain-link copy button when the browser supports it (usually over HTTPS). Both use the same stable root-feed `#ID` URL as the date link, including on numbered pages. Sharing uses the optional fragment title or the site title; link previews remain those of the feed. Cancellation is silent; other share errors suggest copying. No SDK, account connection or new configuration switch is required. The share labels use `messages.linkActions.share/shareFailed`; existing Fragment copy labels remain unchanged.
 
 This is part 4 of 8. [See the full tutorial sequence](/en/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Look up configuration fields](/en/blog/config-reference/).
 

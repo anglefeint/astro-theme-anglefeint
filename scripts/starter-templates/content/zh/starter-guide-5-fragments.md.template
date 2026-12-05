@@ -4,9 +4,11 @@ title: '使用指南 4：发布一条碎片'
 subtitle: '用 Markdown 记录简短想法，添加图片或代码，再分享稳定链接；需要时开启评论。'
 description: '从开启 Fragments、创建和编辑 Markdown，到首页预览、分页分享、多语言与可选 Giscus 评论。'
 pubDate: '2026-11-11'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
+
+从 0.38.0 起，浏览器支持系统分享时，链条复制按钮旁会显示分享按钮，通常需要 HTTPS。两个按钮和日期链接使用同一个根列表 `#ID` 稳定网址，分页也不改变它。分享标题采用片段标题，未填写时使用站点标题；链接预览仍属于片段列表。取消分享不报错，其他分享错误提示复制链接。不需要 SDK、账号绑定或新的配置开关。分享文案使用 `messages.linkActions.share/shareFailed`，现有片段复制文案不变。
 
 **版本说明：** 正常 build／CI doctor 自动补齐图片需要主题 0.36.2 或更新版本；0.36.1 需先运行 dev 或 prepare-covers。显式 `prepare-covers --check` 保持只读。
 

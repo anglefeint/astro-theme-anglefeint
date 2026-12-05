@@ -4,9 +4,13 @@ title: '設定字典：文章詳情頁'
 subtitle: '區分全站開關、文章欄位和介面文字，查詢目錄、數學、監視器、OUTPUT 與閱讀互動。'
 description: '說明文章詳情設定的型別、預設值、作用和限制，完整標記文章 frontmatter 中的相容與目前未使用欄位。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
+
+## 文章連結與分享
+
+從 0.38.0 起，文章標題區提供鏈條複製按鈕，瀏覽器支援時旁邊顯示方框向上箭頭的系統分享按鈕。桌面位於置中標題右側，手機位於標題下方。複製使用文章 canonical 網址；成功顯示勾號，無法存取剪貼簿時在下方提供可選取連結。分享傳遞標題與網址，通常需要 HTTPS；取消不報錯。無需 SDK、帳號綁定或新設定。文案可透過 `messages.linkActions.copy/share/shareFailed` 覆寫；複製回饋沿用 `messages.fragments.linkCopied/copyLinkFailed`。
 
 **版本說明：** 即時回應減少動態效果，以及作者與自動分享圖鍵一致性的修正，從 0.36.1 起提供，0.36.0 未包含。
 

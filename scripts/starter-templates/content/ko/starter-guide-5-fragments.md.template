@@ -4,9 +4,11 @@ title: '사용 가이드 4: Fragment 게시하기'
 subtitle: 'Markdown으로 짧은 생각을 기록하고 이미지나 코드를 넣어 안정적인 링크로 공유합니다. 댓글은 필요할 때 켜세요.'
 description: 'Fragments 활성화와 Markdown 생성·편집부터 홈 미리보기, 페이지 나누기와 공유, 다국어, 선택적인 Giscus 댓글까지 안내합니다.'
 pubDate: '2026-11-11'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
+
+0.38.0부터 지원되는 브라우저에서는 링크 복사 옆에 시스템 공유 버튼이 표시되며 보통 HTTPS가 필요합니다. 두 버튼은 날짜 링크와 같은 루트 피드 `#ID` URL을 사용하여 페이지 번호가 바뀌어도 유지됩니다. 공유 제목은 조각 제목 또는 사이트 제목이며 미리보기는 피드의 것을 사용합니다. 취소는 무시하고 다른 오류에는 복사를 안내합니다. SDK, 계정 연결이나 새 설정은 필요하지 않습니다. 문구는 `messages.linkActions.share/shareFailed`를 사용하며 기존 복사 문구는 유지됩니다.
 
 이 글은 입문 가이드의 4 / 8편입니다. [전체 가이드 순서](/ko/blog/starter-guide-1-configure-your-site/#tutorial-order) · [필드별 설정 사전](/ko/blog/config-reference/).
 

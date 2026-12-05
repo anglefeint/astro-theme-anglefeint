@@ -4,9 +4,13 @@ title: 'Referência de configuração: detalhes da publicação'
 subtitle: 'Recursos, frontmatter, estatísticas e textos da publicação'
 description: 'Tipos, padrões, prioridade, compatibilidade e limites da página de publicação.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
+
+## Links e compartilhamento de artigos
+
+A partir de 0.38.0, o título oferece um botão de corrente para copiar e, nos navegadores compatíveis, um botão de compartilhar com seta para cima saindo de um quadrado. No desktop ficam à direita do título centralizado; no celular, abaixo. A cópia usa a URL canonical, mostra uma marca de confirmação ou um link selecionável abaixo em caso de falha. Compartilhar envia título e URL, geralmente exige HTTPS e não mostra erro ao cancelar. Não exige SDK, conta vinculada ou nova opção. Textos: `messages.linkActions.copy/share/shareFailed`; retorno da cópia: `messages.fragments.linkCopied/copyLinkFailed`.
 
 **Nota de versão:** Resposta em tempo real a movimento reduzido e consistência entre autor e chave da imagem social exigem 0.36.1 ou posterior; não estão em 0.36.0.
 

@@ -10,6 +10,12 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.38.0: link actions and mobile navigation spacing
+
+Existing npm schema-1 integration starters can use `npx @anglefeint/astro-theme@latest upgrade`, then rebuild and redeploy. Article and Fragment link actions and the aligned archive controls arrive through the package; no new configuration, dependency requirement or schema migration is introduced. Native sharing depends on browser support and usually HTTPS. Personal content, site settings, media and custom pages remain untouched; customized replacement layouts do not automatically gain the standard layout changes. The new starter receives updated article/Fragment guides, while existing personal tutorial copies and READMEs are not overwritten. See the [0.38.0 record](docs/releases/0.38.0.md).
+
+现有 npm schema-1 项目按原升级命令更新，再构建部署即可；无需修改配置或迁移内容。分享依赖浏览器支持及通常所需的 HTTPS。个人文件和自行替换的页面不会被覆盖；教程更新仅随新 starter 分发。
+
 ## 0.37.0: Fragments atmosphere and patched Astro 7
 
 This release requires Astro `^7.4.7`; new starter projects target `^7.4.12`. Earlier Astro releases are affected by [dynamic tag-name attribute injection](https://github.com/advisories/GHSA-mh32-jxcr-mh9f) and [the Node adapter image-endpoint path check](https://github.com/advisories/GHSA-r3h5-4585-7x3w). The latter concerns on-demand Node deployments, not this static starter, but the release audit does not exempt it. Update an existing Astro 7 project within the same major version before the normal theme upgrade:

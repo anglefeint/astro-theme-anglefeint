@@ -4,9 +4,11 @@ title: '使用指南 4：發佈一條碎片'
 subtitle: '用 Markdown 記錄簡短想法，添加圖片或程式碼，再分享穩定連結；需要時開啟評論。'
 description: '從開啟 Fragments、建立和編輯 Markdown，到首頁預覽、分頁分享、多語言與選用 Giscus 評論。'
 pubDate: '2026-11-11'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
+
+從 0.38.0 起，瀏覽器支援時在鏈條旁顯示系統分享按鈕，通常需要 HTTPS。兩個按鈕與日期連結使用相同的根列表 `#ID` 穩定網址，不受分頁影響。分享採用片段標題，省略時使用網站標題；預覽仍為列表預覽。取消不報錯，其他分享錯誤提示複製。無需 SDK、帳號綁定或新開關。文案使用 `messages.linkActions.share/shareFailed`，既有複製文案不變。
 
 本篇是入門教學的第 4 / 8 篇。[檢視完整教學順序](/zh-hant/blog/starter-guide-1-configure-your-site/#tutorial-order) · [依欄位查設定字典](/zh-hant/blog/config-reference/)。
 

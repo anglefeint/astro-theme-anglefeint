@@ -4,9 +4,13 @@ title: '설정 사전: 글 상세 페이지'
 subtitle: '전역 스위치, 글 필드, UI 문구를 구분하고 목차, 수식, 모니터, OUTPUT, 읽기 상호작용을 조회합니다.'
 description: '글 상세 설정의 타입, 기본값, 역할, 제한과 frontmatter의 호환·현재 미사용 필드를 빠짐없이 설명합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
+
+## 글 링크와 공유
+
+0.38.0부터 글 제목 근처에 체인 모양 링크 복사 버튼과 지원되는 브라우저에서 사각형 위쪽 화살표 공유 버튼이 표시됩니다. 데스크톱에서는 중앙 제목 오른쪽, 모바일에서는 제목 아래에 배치합니다. 글의 canonical URL을 복사하며 성공하면 체크 표시, 실패하면 아래에 선택 가능한 링크를 제공합니다. 공유는 제목과 URL을 전달하며 보통 HTTPS가 필요합니다. 취소는 오류로 표시하지 않습니다. SDK, 계정 연결이나 새 설정이 필요하지 않습니다. 문구는 `messages.linkActions.copy/share/shareFailed`, 복사 결과는 `messages.fragments.linkCopied/copyLinkFailed`로 변경할 수 있습니다.
 
 **버전 안내:** 동작 줄이기의 실시간 반영과 작성자·공유 이미지 키의 일관성 수정은 0.36.1부터 제공하며 0.36.0에는 없습니다.
 

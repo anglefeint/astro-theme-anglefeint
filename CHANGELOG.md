@@ -13,6 +13,13 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.38.0] - 2026-12-05
+
+- Refresh compatible main lockfile dependencies to clear the blocking release audit, including ESLint/RSS transitive packages and maintainer-only Wrangler/Miniflare; keep dependency ranges and overrides unchanged.
+- Add consistent article and Fragment chain-link copying and browser-native sharing, with copy checkmarks, full-width failure fallback and stable Fragment links. Keep desktop titles centered and place mobile actions below titles.
+- Fix article, Blog and Tags navigation offsets for wrapped/mobile headers. Align Tags and Cards/List in one measured control row, preserve cached article reading state, and retain independent Fragment chrome behavior.
+- Deliver the package CLI executable-bit fix and UTF-8 machine-readable exports without a BOM. Refresh package/upgrade references and nine-language demo/starter guide pairs. No new configuration, dependency requirement or schema migration. See the [0.38.0 release record](docs/releases/0.38.0.md).
+
 ## [0.37.3] - 2026-11-17
 
 - Highlight the Frontier arrow, bottom marker and current menu item on Decoder Lab and Fragments, including paginated Fragments. Use Decoder mint and Protoss crystal blue without adding animation or changing other navigation items.

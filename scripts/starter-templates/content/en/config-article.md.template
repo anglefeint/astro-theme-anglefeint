@@ -4,9 +4,13 @@ title: 'Configuration Reference: Article Detail Pages'
 subtitle: 'Global article controls, all frontmatter fields, output labels and interaction messages.'
 description: 'Types, defaults, limits and examples for article pages, including sharing priority, compatibility-only metrics and current unsupported settings.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
+
+## Article links and sharing
+
+From 0.38.0, the article title area provides a chain-link copy button and, when supported, a square/up-arrow system-share button. Desktop actions sit to the right of a centered title; mobile actions sit below it. Copying uses the article canonical URL. Success shows a checkmark; denied clipboard access exposes a selectable link below the controls. Native sharing sends the title and URL, requires a supporting browser and usually HTTPS, and cancellation is silent. No SDK, account connection or new theme switch is required. Customize `messages.linkActions.copy/share/shareFailed` through the existing locale messages; article success/failure feedback reuses `messages.fragments.linkCopied/copyLinkFailed`.
 
 **Version note:** Live reduced-motion updates and consistent article-author/share-image keys require 0.36.1 or later; 0.36.0 does not include these fixes.
 

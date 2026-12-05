@@ -4,9 +4,11 @@ title: 'ユーザーガイド4：Fragment を投稿する'
 subtitle: 'Markdown で短い考え、画像、コードを記録して安定したリンクで共有し、必要ならコメントを有効にします。'
 description: 'Fragments の有効化と Markdown の作成・編集から、ホームのプレビュー、ページ分割と共有、多言語、任意の Giscus コメントまで。'
 pubDate: '2026-11-11'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
+
+0.38.0 以降、対応ブラウザーではリンクコピーの隣にシステム共有ボタンが表示されます。通常 HTTPS が必要です。どちらも日付リンクと同じフィード先頭の `#ID` URL を使い、ページ番号に依存しません。共有タイトルは断片のタイトル、未指定ならサイト名を使い、プレビューはフィードのものです。キャンセルは無視し、その他の失敗時はコピーを案内します。SDK、アカウント連携、新しい設定は不要です。文言は `messages.linkActions.share/shareFailed`、既存コピー文言は変更しません。
 
 入門ガイドの第4 / 8回です。[全ガイドの順序](/ja/blog/starter-guide-1-configure-your-site/#tutorial-order) · [設定リファレンス](/ja/blog/config-reference/)。
 
