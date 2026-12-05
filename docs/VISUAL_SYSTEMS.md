@@ -16,6 +16,10 @@ The shared header uses CSS viewport breakpoints, without device or user-agent de
 
 共享导航通过 CSS 视口断点响应宽度，不识别设备或 UA。720px 及以下时，56px 顶栏左侧显示带文字的三横线菜单，右侧保留搜索按钮。原生 details 向下展开可滚动面板，直接列出 Home、Blog、可选 About 和已启用的 Frontier 入口，底部保留语言标签与选择器；移动端不再嵌套 Frontier 菜单。点击外部、激活链接／搜索、按 Escape 或跨越断点时收起，Escape 会将焦点返回菜单。展开面板覆盖正文，收起时顶栏保持紧凑。桌面导航不变，桌面与移动端语言选择器使用独立 ID。文章、Cyber 和片段继续观察导航高度计算正文偏移。
 
+Contact alone uses the shared `ContactIcon.astro` in desktop Frontier and the mobile direct-link list. `theme.contactIcon` defaults to the bundled A SVG (independent of the site's favicon override), accepts a custom image URL or `false` to hide it, and prefixes public-root paths with Astro base. The decorative 20px image retains its colors and aspect ratio, with empty alt text. Other menu items are unchanged.
+
+仅 Contact 在桌面 Frontier 和移动端列表中共用 ContactIcon。`theme.contactIcon` 默认使用包内 A 标志（不随网站 favicon 覆盖而变化），可指定图片地址或设为 `false` 隐藏；public 根路径自动适配 Astro base。图标以 20px 装饰图片显示，保持原色和比例，alt 为空。其他菜单项不变。
+
 ## Performance evidence and visual intent
 
 For the 0.36.0 image/About startup work, source inspection and static builds establish resource paths, dimensions, stylesheet placement and lifecycle guards. They do not establish a new PageSpeed score. Associate a lab report with its URL, mobile/desktop profile, timestamp and deployed assets; an older production report does not describe unpublished local changes.

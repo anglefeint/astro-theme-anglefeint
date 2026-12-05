@@ -84,6 +84,8 @@ O título e nome Frontier são fixos e a área só desaparece sem nenhum subitem
 
 Veja idiomas e endereços no [dicionário de idiomas](/pt-br/blog/config-languages/#content-and-seo), e os campos próprios de About, Fragments e Decoder em seus dicionários. Não desligue navegação com texto vazio: o endereço pode continuar ou o botão perder clareza.
 
+`theme.contactIcon` configura o ícone à direita de Contact: omita ou use `''` para o logotipo A, `false` para ocultar, ou `'/icons/contact.svg'` para usar `public/icons/contact.svg`. Vale para desktop e dispositivos móveis; o logotipo padrão é independente do favicon.
+
 <a id="chrome-messages"></a>
 
 ### Sete textos do cabeçalho e rodapé

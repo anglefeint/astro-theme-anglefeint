@@ -116,6 +116,7 @@ const defaultThemeConfig: ThemeConfig = {
     music: { enabled: false, tracks: [] },
     blogPageSize: 10,
     homeLatestCount: 3,
+    contactIcon: '',
     enableAboutPage: true,
     enableDecoderPage: true,
     fragments: { enabled: false, pageSize: 20, comments: { enabled: false } },

@@ -15,6 +15,7 @@ const normalizedCommentNumber = commentsConfig.number.trim();
  * Theme behavior config.
  */
 export const THEME = {
+  CONTACT_ICON: THEME_CONFIG.theme.contactIcon ?? '',
   FRAGMENTS: fragmentSettings(THEME_CONFIG.theme.fragments),
   HOME: {
     SHOW_INITIALIZE: THEME_CONFIG.theme.home?.showInitialize ?? true,

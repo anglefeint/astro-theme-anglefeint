@@ -84,6 +84,8 @@ The component fixes the Frontier heading/name; it is omitted only without any ch
 
 For languages/URLs, see [language boundaries](/en/blog/config-languages/#content-and-seo). About, Fragments and Decoder settings remain in their own references. Empty labels do not disable navigation and can leave unclear buttons or retained destinations.
 
+Contact's right-side icon is configured with `theme.contactIcon`: omit it or use `''` for the default A logo, set `false` to hide it, or use an image path such as `'/icons/contact.svg'` (file: `public/icons/contact.svg`). This applies to desktop and mobile menus; the default uses the bundled logo independently of favicon overrides.
+
 <a id="chrome-messages"></a>
 
 ### Seven header/footer messages

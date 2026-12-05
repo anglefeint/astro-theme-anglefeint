@@ -84,6 +84,8 @@ Frontier 的標題和名稱由組件固定，所有子項都沒有時才不呈�
 
 語言和地址規則見[語言字典](/zh-hant/blog/config-languages/#content-and-seo)，About、Fragments、Decoder 各自的欄位仍在對應字典。不要靠設定空標籤來關導覽，會保留地址或留下不清楚的按鈕名稱。
 
+Contact 右側圖示透過 `theme.contactIcon` 設定：省略或設為 `''` 使用預設 A 標誌，設為 `false` 隱藏，或填圖片路徑，例如 `'/icons/contact.svg'`（檔案放在 `public/icons/contact.svg`）。桌面與行動版共用；預設標誌不隨 favicon 替換而變化。
+
 <a id="chrome-messages"></a>
 
 ### 頁頭與頁尾的七項文字

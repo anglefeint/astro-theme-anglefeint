@@ -84,6 +84,8 @@ Frontier 的标题和名称由组件固定，所有子项都没有时才不渲�
 
 语言和地址规则见[语言字典](/zh/blog/config-languages/#content-and-seo)，About、Fragments、Decoder 各自的字段仍在对应字典。不要靠设置空标签来关导航，会保留地址或留下不清楚的按钮名称。
 
+Contact 右侧图标通过 `theme.contactIcon` 配置：省略或设为 `''` 使用默认 A 标志，设为 `false` 隐藏，或填图片路径，如 `'/icons/contact.svg'`（文件放在 `public/icons/contact.svg`）。桌面和移动端共用；默认使用包内标志，不随 favicon 替换而变化。
+
 <a id="chrome-messages"></a>
 
 ### 页头与页脚的七项文案

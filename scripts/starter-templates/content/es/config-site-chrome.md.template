@@ -84,6 +84,8 @@ Frontier es fijo; solo se omite sin hijos. messages.decoderPage.fullTool afecta 
 
 Para idiomas/URLs consulta [límites de idiomas](/es/blog/config-languages/#content-and-seo). About, Fragments y Decoder conservan sus diccionarios. Etiquetas vacías no desactivan navegación y pueden dejar botones confusos o destinos retenidos.
 
+`theme.contactIcon` configura el icono a la derecha de Contact: omítelo o usa `''` para el logotipo A, `false` para ocultarlo, o `'/icons/contact.svg'` para usar `public/icons/contact.svg`. Se aplica en escritorio y móvil; el logotipo predeterminado es independiente del favicon.
+
 <a id="chrome-messages"></a>
 
 ### Siete textos de cabecera y pie

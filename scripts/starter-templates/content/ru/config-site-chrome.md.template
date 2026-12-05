@@ -84,6 +84,8 @@ Frontier и его название фиксированы компоненто�
 
 Правила — в [языках](/ru/blog/config-languages/#content-and-seo), поля About/Fragments/Decoder — у них. Пустые labels не выключают вход, оставляют адрес/непонятные кнопки.
 
+`theme.contactIcon` задаёт значок справа от Contact: отсутствие значения или `''` использует логотип A, `false` скрывает значок, а `'/icons/contact.svg'` использует файл `public/icons/contact.svg`. Настройка общая для компьютеров и телефонов; стандартный логотип не зависит от favicon.
+
 <a id="chrome-messages"></a>
 
 ### Семь текстов шапки и подвала

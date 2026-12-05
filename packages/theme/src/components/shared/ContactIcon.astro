@@ -1,0 +1,29 @@
+---
+import { THEME } from '@anglefeint/site-config/theme';
+import defaultIcon from '../../assets/theme/icons/favicon.svg?url';
+
+const configured = THEME.CONTACT_ICON;
+const customSrc = configured === false ? '' : configured.trim();
+const src =
+  customSrc.startsWith('/') && !customSrc.startsWith('//')
+    ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${customSrc}`
+    : customSrc || defaultIcon;
+---
+
+{
+  configured !== false && (
+    <img class="contact-icon" src={src} width="20" height="20" alt="" aria-hidden="true" />
+  )
+}
+
+<style>
+  .contact-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-left: 1rem;
+    object-fit: contain;
+    vertical-align: middle;
+  }
+</style>

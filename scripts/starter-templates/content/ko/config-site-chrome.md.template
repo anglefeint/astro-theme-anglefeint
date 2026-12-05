@@ -84,6 +84,8 @@ Frontier 제목·이름은 고정이며 하위 항목이 모두 없으면 렌더
 
 [언어 사전](/ko/blog/config-languages/#content-and-seo)과 각 모듈을 참고하세요. 빈 라벨로 내비게이션을 끄면 주소나 불명확한 버튼이 남습니다.
 
+Contact 오른쪽 아이콘은 `theme.contactIcon`으로 설정합니다. 생략하거나 `''`이면 기본 A 로고, `false`이면 숨김, `'/icons/contact.svg'`이면 사용자 이미지(`public/icons/contact.svg`)를 사용합니다. 데스크톱과 모바일에 함께 적용되며 기본 로고는 favicon 변경과 독립적입니다.
+
 <a id="chrome-messages"></a>
 
 ### 헤더·푸터 문구 일곱 개

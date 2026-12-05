@@ -84,6 +84,8 @@ Frontier 自体の名前は固定で、子項目が全部ない場合に非表�
 
 [言語・URL](/ja/blog/config-languages/#content-and-seo)と各 About・Fragments・Decoder 辞書を参照してください。空ラベルで入口を止めようとすると、リンクや意味不明なボタンが残ります。
 
+Contact の右側アイコンは `theme.contactIcon` で設定します。省略または `''` は既定の A ロゴ、`false` は非表示、`'/icons/contact.svg'` は独自画像（`public/icons/contact.svg`）です。デスクトップとモバイルに共通で、既定ロゴは favicon の変更に影響されません。
+
 <a id="chrome-messages"></a>
 
 ### ヘッダーとフッターの7文面

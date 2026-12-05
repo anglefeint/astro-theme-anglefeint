@@ -1,5 +1,6 @@
 ---
 import HeaderLink from '../HeaderLink.astro';
+import ContactIcon from './ContactIcon.astro';
 import '../../styles/neon-palette.css';
 interface Props {
   items: { label: string; href: string; emphasized?: boolean; palette?: 'decoder' | 'protoss' }[];
@@ -20,7 +21,7 @@ const { items } = Astro.props;
         {items.map((item) =>
           item.emphasized ? (
             <a class="frontier-contact" href={item.href}>
-              {item.label} <span aria-hidden="true">↗</span>
+              {item.label} <ContactIcon />
             </a>
           ) : (
             <HeaderLink href={item.href} class={item.palette && `neon-${item.palette}`}>
@@ -62,9 +63,8 @@ const { items } = Astro.props;
   .frontier-dropdown .frontier-dropdown-links .frontier-contact:focus-visible {
     color: var(--chrome-active, var(--accent));
   }
-  .frontier-contact span {
+  .frontier-contact :global(.contact-icon) {
     float: right;
-    margin-left: 1rem;
   }
   .frontier-dropdown {
     position: relative;

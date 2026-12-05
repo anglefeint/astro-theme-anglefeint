@@ -4,6 +4,7 @@ import { SOCIAL_LINKS } from '@anglefeint/site-config/social';
 import { THEME } from '@anglefeint/site-config/theme';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import FrontierMenu from './FrontierMenu.astro';
+import ContactIcon from './ContactIcon.astro';
 import { ABOUT_CONTACT_ID } from '../../utils/about-sections';
 import HeaderLink from '../HeaderLink.astro';
 import LangSwitcher from './LangSwitcher.astro';
@@ -141,7 +142,7 @@ const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
               item.emphasized ? (
                 <a href={item.href}>
                   {item.label}
-                  <span aria-hidden="true">↗</span>
+                  <ContactIcon />
                 </a>
               ) : (
                 <HeaderLink href={item.href} class={item.palette && `neon-${item.palette}`}>

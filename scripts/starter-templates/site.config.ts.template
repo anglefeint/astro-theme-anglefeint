@@ -28,6 +28,8 @@ export { normalizeI18nConfig } from '@anglefeint/astro-theme/config';
 // Locale overrides: i18n.locales.<code>.aiReadableContent; empty values hide each field.
 export const THEME_CONFIG = defineThemeConfig({
   analytics: { googleAnalyticsId: '' }, // Optional GA4 Measurement ID (G-...).
+  // Contact menu icon: blank uses the A logo; false hides it; a public image path replaces it.
+  // theme: { contactIcon: '/icons/contact.svg' },
   // Markdown/MDX math is enabled globally. Disable with theme: { math: { enabled: false } }.
   // Hide theme and Astro credits; copyright and custom site.tagline remain.
   // theme: { footer: { showCredits: false } },

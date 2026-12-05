@@ -84,6 +84,8 @@ Frontier-Name und -Titel sind fest; nur ohne alle Untereinträge entfällt es. m
 
 Sprachen und Adressen stehen im [Sprachenverzeichnis](/de/blog/config-languages/#content-and-seo), About/Fragments/Decoder in eigenen Verzeichnissen. Leere Labels deaktivieren Navigation nicht und lassen unklare Knöpfe zurück.
 
+`theme.contactIcon` steuert das Symbol rechts neben Contact: Ohne Wert oder mit `''` erscheint das A-Logo, `false` blendet es aus, und `'/icons/contact.svg'` verwendet `public/icons/contact.svg`. Die Einstellung gilt für Desktop und Mobilgeräte; das Standardlogo ist unabhängig vom Favicon.
+
 <a id="chrome-messages"></a>
 
 ### Sieben Header- und Fußzeilentexte

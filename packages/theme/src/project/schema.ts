@@ -97,6 +97,8 @@ export interface ThemeConfig {
     music: { enabled: boolean; tracks: { title: string; artist?: string; src: string }[] };
     blogPageSize: number;
     homeLatestCount: number;
+    /** Contact navigation icon: blank uses the bundled A; false hides it; string sets an image URL. */
+    contactIcon?: string | false;
     enableAboutPage: boolean;
     enableDecoderPage: boolean;
     fragments?: { enabled?: boolean; pageSize?: number; comments?: { enabled?: boolean } };
