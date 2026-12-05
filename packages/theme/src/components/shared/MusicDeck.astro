@@ -56,7 +56,18 @@ const resolvedTracks = tracks.map((track) => ({
       disabled
       aria-expanded={!initiallyCollapsed}
       aria-label={initiallyCollapsed ? labels.open : labels.close}
-      >{initiallyCollapsed ? 'OPEN' : 'MIN'}</button
+      ><span data-control-label>{initiallyCollapsed ? 'OPEN' : 'MIN'}</span><svg
+        class="music-deck__compact-icon"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7"></path></svg
+      ></button
     >
   </div>
   <div class="music-deck__header">
@@ -104,21 +115,60 @@ const resolvedTracks = tracks.map((track) => ({
         class="music-deck__btn"
         data-action="prev"
         disabled
-        aria-label={labels.prev}>PREV</button
+        aria-label={labels.prev}
+        ><span data-control-label>PREV</span><svg
+          class="music-deck__compact-icon"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"><path d="M5 5v14M19 5l-11 7 11 7Z"></path></svg
+        ></button
       >
       <button
         type="button"
         class="music-deck__btn music-deck__btn--primary"
         data-action="play"
         disabled
-        aria-label={labels.play}>PLAY</button
+        aria-label={labels.play}
+        ><span data-control-label>PLAY</span><svg
+          class="music-deck__compact-icon"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          ><path class="music-deck__play-glyph" d="m9 5 10 7-10 7Z"></path><path
+            class="music-deck__pause-glyph"
+            d="M8 5v14M16 5v14"></path></svg
+        ></button
       >
       <button
         type="button"
         class="music-deck__btn"
         data-action="next"
         disabled
-        aria-label={labels.next}>NEXT</button
+        aria-label={labels.next}
+        ><span data-control-label>NEXT</span><svg
+          class="music-deck__compact-icon"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"><path d="M19 5v14M5 5l11 7-11 7Z"></path></svg
+        ></button
       >
     </div>
     <div class="music-deck__playlist" data-expanded="false">

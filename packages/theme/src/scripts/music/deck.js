@@ -50,7 +50,7 @@ export async function mountMusicDeck(root) {
     q('[data-eyebrow]').textContent = collapsed
       ? tracks[state?.trackIndex ?? 0].title
       : 'AUDIO CHANNEL';
-    expand.textContent = collapsed ? 'OPEN' : 'MIN';
+    expand.querySelector('[data-control-label]').textContent = collapsed ? 'OPEN' : 'MIN';
     expand.setAttribute('aria-expanded', String(!collapsed));
     expand.setAttribute('aria-label', collapsed ? labels.open : labels.close);
   };
@@ -67,7 +67,7 @@ export async function mountMusicDeck(root) {
     q('[data-title]').textContent = tracks[state.trackIndex].title;
     q('[data-artist]').textContent = tracks[state.trackIndex].artist;
     const active = state.status === 'playing' || state.status === 'loading';
-    play.textContent = active ? 'PAUSE' : 'PLAY';
+    play.querySelector('[data-control-label]').textContent = active ? 'PAUSE' : 'PLAY';
     if (collapsed) q('[data-eyebrow]').textContent = tracks[state.trackIndex].title;
     q('[data-state]').textContent = {
       idle: 'STANDBY',
