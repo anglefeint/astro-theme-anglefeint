@@ -285,20 +285,34 @@ const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
     .internal-links {
       justify-self: start;
     }
+    .internal-links :global(a) {
+      padding-block: 0.65em;
+    }
     .nav-right {
-      justify-self: end;
+      justify-self: start;
+      padding: 0.2rem 0.5em 0.45rem;
+      box-sizing: border-box;
     }
     .nav-status {
       display: none !important;
     }
     .social-links {
       display: flex;
+      max-width: 100%;
     }
     .social-menu-wrap {
       display: none;
     }
-    .lang-switcher {
+    .social-links :global(.lang-switcher) {
       margin-right: 0;
+      padding-inline: 0;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .social-links :global(.lang-select) {
+      width: clamp(6rem, 30vw, 9rem);
+      min-width: 0;
+      flex-shrink: 1;
     }
   }
 </style>

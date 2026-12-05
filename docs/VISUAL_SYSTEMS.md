@@ -10,6 +10,12 @@ sync_targets: [README.md, ASTRO_THEME_LISTING.md, CLAUDE.md]
 
 # Visual Systems
 
+## Responsive header alignment
+
+The shared header uses CSS viewport breakpoints, without device or user-agent detection. At widths up to 720px, navigation and search/language controls occupy two left-aligned rows with matching horizontal insets and compact vertical spacing. The visible language label is retained; the select width scales from 6rem to 9rem and can shrink within the controls row. Wider layouts retain their existing single-row grid. Header-height observers continue to provide the article, Cyber and Fragments content offsets.
+
+共享导航通过 CSS 视口断点响应宽度，不识别设备或 UA。720px 及以下时，导航与搜索／语言控件分为两行，统一左侧内边距并收紧垂直留白；保留语言标签，选择框宽度在 6rem 至 9rem 之间随视口调整，并允许在工具行内收缩。更宽布局沿用原有单行网格，文章、Cyber 和片段继续通过导航高度观察器计算正文偏移。
+
 ## Performance evidence and visual intent
 
 For the 0.36.0 image/About startup work, source inspection and static builds establish resource paths, dimensions, stylesheet placement and lifecycle guards. They do not establish a new PageSpeed score. Associate a lab report with its URL, mobile/desktop profile, timestamp and deployed assets; an older production report does not describe unpublished local changes.
