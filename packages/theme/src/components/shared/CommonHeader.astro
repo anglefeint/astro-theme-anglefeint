@@ -46,6 +46,20 @@ const labels = {
   statusAria: props.labels?.statusAria ?? 'System status',
   language: props.labels?.language ?? 'Language',
 };
+const menuLabel =
+  (
+    {
+      en: 'Menu',
+      zh: '菜单',
+      'zh-hant': '選單',
+      ja: 'メニュー',
+      ko: '메뉴',
+      de: 'Menü',
+      es: 'Menú',
+      'pt-br': 'Menu',
+      ru: 'Меню',
+    } as Record<string, string>
+  )[locale.toLowerCase()] ?? 'Menu';
 const contactLabel = getMessages(locale).about.contact;
 const showAbout = THEME.ABOUT_PAGE_ENABLED;
 const showDecoder = THEME.DECODER_PAGE_ENABLED ?? true;
@@ -96,6 +110,57 @@ const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
 
 <header>
   <nav>
+    <details class="mobile-menu">
+      <summary>
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg
+        >
+        <span>{menuLabel}</span>
+      </summary>
+      <div class="mobile-menu-panel">
+        <div class="mobile-menu-links">
+          <HeaderLink href={homeHref}>{labels.home}</HeaderLink>
+          <HeaderLink data-home-passage href={alternatePathForLocale(locale, '/blog/')}
+            >{labels.blog}</HeaderLink
+          >
+          {
+            showAbout && (
+              <HeaderLink href={alternatePathForLocale(locale, '/about/')}>
+                {labels.about}
+              </HeaderLink>
+            )
+          }
+          {
+            frontierItems.map((item) =>
+              item.emphasized ? (
+                <a href={item.href}>
+                  {item.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <HeaderLink href={item.href} class={item.palette && `neon-${item.palette}`}>
+                  {item.label}
+                </HeaderLink>
+              )
+            )
+          }
+        </div>
+        <div class="mobile-menu-language">
+          <LangSwitcher
+            id="mobile-lang-select"
+            label={labels.language}
+            currentLocale={locale}
+            options={localeOptions}
+          />
+        </div>
+      </div>
+    </details>
     <div class="nav-left">
       <h2><a href={homeHref}>{SITE_TITLE}</a></h2>
     </div>
@@ -128,7 +193,37 @@ const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
   {props.scanlines && <div class="ai-scanlines" aria-hidden="true" />}
 </header>
 
+<script>
+  const closeMenus = (restoreFocus = false) => {
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>('.mobile-menu[open]')) {
+      menu.open = false;
+      if (restoreFocus) menu.querySelector('summary')?.focus();
+    }
+  };
+  document.addEventListener('pointerdown', (event) => {
+    if (!(event.target instanceof Node)) return;
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>('.mobile-menu[open]')) {
+      if (!menu.contains(event.target)) menu.open = false;
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest('.mobile-menu-panel a, [data-search-open]')
+    )
+      closeMenus();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenus(true);
+  });
+  window.matchMedia('(max-width: 720px)').addEventListener('change', () => closeMenus());
+</script>
+
 <style>
+  .mobile-menu {
+    display: none;
+  }
+
   header {
     margin: 0;
     padding: 0 1em;
@@ -276,43 +371,111 @@ const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
   }
   @media (max-width: 720px) {
     nav {
-      grid-template-columns: 1fr;
-      gap: 0;
+      position: relative;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem;
     }
-    .nav-left {
+    .nav-left,
+    .internal-links,
+    .social-menu-wrap {
       display: none;
-    }
-    .internal-links {
-      justify-self: start;
-    }
-    .internal-links :global(a) {
-      padding-block: 0.65em;
-    }
-    .nav-right {
-      justify-self: start;
-      padding: 0.2rem 0.5em 0.45rem;
-      box-sizing: border-box;
     }
     .nav-status {
       display: none !important;
     }
-    .social-links {
-      display: flex;
-      max-width: 100%;
+    .nav-right {
+      grid-column: 2;
+      justify-self: end;
     }
-    .social-menu-wrap {
+    .social-links > :global(.lang-switcher) {
       display: none;
     }
-    .social-links :global(.lang-switcher) {
-      margin-right: 0;
-      padding-inline: 0;
-      min-width: 0;
-      flex-shrink: 1;
+    .social-links :global(.search-trigger) {
+      width: 44px;
+      height: 44px;
     }
-    .social-links :global(.lang-select) {
-      width: clamp(6rem, 30vw, 9rem);
+    .mobile-menu {
+      display: block;
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .mobile-menu summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 56px;
+      cursor: pointer;
+      list-style: none;
+      color: var(--chrome-link, rgb(var(--text)));
+      font-size: 0.9rem;
+    }
+    .mobile-menu summary::-webkit-details-marker {
+      display: none;
+    }
+    .mobile-menu[open] summary {
+      color: var(--chrome-active, var(--accent));
+    }
+    .mobile-menu summary:focus-visible {
+      outline: 2px solid var(--chrome-active, var(--accent));
+      outline-offset: 2px;
+    }
+    .mobile-menu-panel {
+      position: absolute;
+      top: 100%;
+      left: -1em;
+      right: -1em;
+      z-index: 100;
+      box-sizing: border-box;
+      max-height: calc(100dvh - 56px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0.5rem 1em 1rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--chrome-border, rgb(var(--border)));
+      box-shadow: 0 16px 28px rgb(0 0 0 / 0.35);
+    }
+    .mobile-menu-links {
+      display: grid;
+    }
+    .mobile-menu-links :global(a) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 0.45rem 0.65rem;
+      box-sizing: border-box;
+      border-left: 2px solid transparent;
+      color: var(--chrome-link, rgb(var(--text)));
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .mobile-menu-links :global(a.active) {
+      color: var(--neon-accent, var(--chrome-active, var(--accent)));
+      border-left-color: currentColor;
+      background: color-mix(in srgb, var(--chrome-active, var(--accent)) 8%, transparent);
+    }
+    .mobile-menu-links :global(a:hover),
+    .mobile-menu-links :global(a:focus-visible) {
+      background: color-mix(in srgb, var(--chrome-active, var(--accent)) 12%, transparent);
+    }
+    .mobile-menu-language {
+      margin-top: 0.65rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--chrome-border, rgb(var(--border)));
+    }
+    .mobile-menu-language :global(.lang-switcher) {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0;
+      padding-inline: 0.75rem;
       min-width: 0;
-      flex-shrink: 1;
+    }
+    .mobile-menu-language :global(.lang-select) {
+      min-width: 0;
+      width: 10rem;
+      max-width: 65%;
+      min-height: 44px;
     }
   }
 </style>

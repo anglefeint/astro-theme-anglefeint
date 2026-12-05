@@ -12,9 +12,9 @@ sync_targets: [README.md, ASTRO_THEME_LISTING.md, CLAUDE.md]
 
 ## Responsive header alignment
 
-The shared header uses CSS viewport breakpoints, without device or user-agent detection. At widths up to 720px, navigation and search/language controls occupy two left-aligned rows with matching horizontal insets and compact vertical spacing. The visible language label is retained; the select width scales from 6rem to 9rem and can shrink within the controls row. Wider layouts retain their existing single-row grid. Header-height observers continue to provide the article, Cyber and Fragments content offsets.
+The shared header uses CSS viewport breakpoints, without device or user-agent detection. At widths up to 720px, a labeled hamburger menu sits on the left and the existing search trigger sits on the right of a 56px row. Native details expands a scrollable panel below the row: Home, Blog, optional About and enabled Frontier destinations are direct links, followed by the labeled language selector. There is no nested Frontier menu on mobile. Outside pointer interaction, link/search activation, Escape and crossing the breakpoint close the panel; Escape restores summary focus. The panel overlays content while open; the collapsed header remains compact. Desktop navigation is unchanged. Mobile and desktop language selects have distinct IDs. Header-height observers continue to provide article, Cyber and Fragments content offsets.
 
-共享导航通过 CSS 视口断点响应宽度，不识别设备或 UA。720px 及以下时，导航与搜索／语言控件分为两行，统一左侧内边距并收紧垂直留白；保留语言标签，选择框宽度在 6rem 至 9rem 之间随视口调整，并允许在工具行内收缩。更宽布局沿用原有单行网格，文章、Cyber 和片段继续通过导航高度观察器计算正文偏移。
+共享导航通过 CSS 视口断点响应宽度，不识别设备或 UA。720px 及以下时，56px 顶栏左侧显示带文字的三横线菜单，右侧保留搜索按钮。原生 details 向下展开可滚动面板，直接列出 Home、Blog、可选 About 和已启用的 Frontier 入口，底部保留语言标签与选择器；移动端不再嵌套 Frontier 菜单。点击外部、激活链接／搜索、按 Escape 或跨越断点时收起，Escape 会将焦点返回菜单。展开面板覆盖正文，收起时顶栏保持紧凑。桌面导航不变，桌面与移动端语言选择器使用独立 ID。文章、Cyber 和片段继续观察导航高度计算正文偏移。
 
 ## Performance evidence and visual intent
 

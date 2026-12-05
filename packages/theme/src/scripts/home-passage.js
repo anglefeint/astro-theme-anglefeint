@@ -63,9 +63,9 @@ export function initHomePassage() {
     }
   };
   root.addEventListener('click', handleClick, { signal: listeners.signal });
-  document
-    .querySelector('header a[data-home-passage]')
-    ?.addEventListener('click', handleClick, { signal: listeners.signal });
+  for (const link of document.querySelectorAll('header a[data-home-passage]')) {
+    link.addEventListener('click', handleClick, { signal: listeners.signal });
+  }
   const resume = () => {
     if (!disposed) paused = false;
   };
