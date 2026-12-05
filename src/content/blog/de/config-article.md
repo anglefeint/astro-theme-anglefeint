@@ -4,9 +4,13 @@ title: 'Konfigurationsverzeichnis: Artikeldetailseite'
 subtitle: 'Funktionsschalter, 22 Beitragsfelder und Texte der Artikeloberfläche.'
 description: 'Typen, Vorgaben, Grenzen und Kompatibilitätsstatus von frontmatter, OUTPUT, Bildern und Artikelinteraktionen.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
+
+## Artikellinks und Teilen
+
+Ab 0.38.0 gibt es beim Artikeltitel ein Kettensymbol zum Kopieren und in unterstützten Browsern ein Teilen-Symbol mit Aufwärtspfeil aus einem Quadrat. Am Desktop stehen sie rechts vom zentrierten Titel, mobil darunter. Kopiert wird die canonical URL; Erfolg zeigt ein Häkchen, bei Fehlern erscheint darunter ein auswählbarer Link. Teilen übergibt Titel und URL, benötigt meist HTTPS und meldet Abbrechen nicht als Fehler. Kein SDK, keine Kontoverknüpfung und kein neuer Schalter. Texte: `messages.linkActions.copy/share/shareFailed`; Kopierrückmeldung: `messages.fragments.linkCopied/copyLinkFailed`.
 
 **Versionshinweis:** Live-Anpassung an reduzierte Bewegung und einheitliche Autoren-/Vorschaubildschlüssel erfordern mindestens 0.36.1; die Korrekturen fehlen in 0.36.0.
 

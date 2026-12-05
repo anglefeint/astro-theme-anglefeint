@@ -4,9 +4,11 @@ title: 'Guia 4: publicar um Fragment'
 subtitle: 'Registre ideias curtas em Markdown, acrescente imagens ou código e compartilhe um link estável; habilite comentários quando precisar.'
 description: 'Da habilitação e criação de Fragments à edição, prévia inicial, paginação, compartilhamento, traduções e comentários Giscus opcionais.'
 pubDate: '2026-11-11'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
+
+A partir de 0.38.0, navegadores compatíveis mostram compartilhar ao lado de copiar, geralmente com HTTPS. Ambos usam a mesma URL estável `#ID` da raiz do feed que a data, mesmo em páginas numeradas. O título compartilhado é o do fragmento ou do site; a prévia continua sendo a do feed. Cancelar não mostra erro; outras falhas orientam copiar. Não exige SDK, conta vinculada ou nova opção. Textos: `messages.linkActions.share/shareFailed`; os textos de cópia existentes são mantidos.
 
 Esta é a parte 4 de 8 do guia inicial. [Veja a ordem completa](/pt-br/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Consulte a referência por campo](/pt-br/blog/config-reference/).
 

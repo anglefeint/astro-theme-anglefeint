@@ -4,9 +4,11 @@ title: 'Anleitung 4: Ein Fragment veröffentlichen'
 subtitle: 'Kurze Gedanken, Bilder und Code mit stabilen IDs und optionalen Kommentaren veröffentlichen.'
 description: 'Fragments aktivieren, erstellen, übersetzen und teilen; Bilder, Startseitenvorschau, Seiteneinteilung und Kommentare.'
 pubDate: '2026-11-11'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
+
+Ab 0.38.0 zeigen unterstützte Browser neben Kopieren auch systemweites Teilen, meist mit HTTPS. Beide verwenden wie der Datumslink die stabile `#ID`-URL der Feed-Wurzel, auch auf nummerierten Seiten. Geteilt wird der Fragmenttitel oder der Website-Titel; die Vorschau bleibt die des Feeds. Abbrechen bleibt still, andere Fehler verweisen auf Kopieren. Kein SDK, keine Kontoverknüpfung und kein neuer Schalter. Texte: `messages.linkActions.share/shareFailed`; bestehende Kopiertexte bleiben erhalten.
 
 Dies ist Teil 4 von 8 der Einführung. [Reihenfolge aller Tutorials](/de/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Konfiguration nach Feldern](/de/blog/config-reference/).
 

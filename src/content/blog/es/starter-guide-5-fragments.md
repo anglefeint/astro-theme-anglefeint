@@ -4,9 +4,11 @@ title: 'Guía 4: publicar un fragment'
 subtitle: 'Notas breves con imágenes, código e identidad estable'
 description: 'Activa Fragments, crea contenido, comparte enlaces estables y configura comentarios opcionales.'
 pubDate: '2026-11-11'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
+
+Desde 0.38.0, los navegadores compatibles muestran un botón de compartir junto al de copiar, normalmente con HTTPS. Ambos usan la misma URL estable `#ID` de la raíz del feed que la fecha, incluso en páginas numeradas. Se comparte el título del fragmento o el del sitio; la vista previa sigue siendo la del feed. Cancelar no muestra errores; otros fallos indican copiar. No necesita SDK, vincular cuentas ni nuevas opciones. Textos: `messages.linkActions.share/shareFailed`; se conservan los textos de copia existentes.
 
 Esta es la parte 4 de 8. [Consulta el orden completo](/es/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Busca campos de configuración](/es/blog/config-reference/).
 
