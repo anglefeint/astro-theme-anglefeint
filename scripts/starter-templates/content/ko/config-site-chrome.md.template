@@ -86,6 +86,8 @@ Frontier 제목·이름은 고정이며 하위 항목이 모두 없으면 렌더
 
 Contact 오른쪽 아이콘은 `theme.contactIcon`으로 설정합니다. 생략하거나 `''`이면 기본 A 로고, `false`이면 숨김, `'/icons/contact.svg'`이면 사용자 이미지(`public/icons/contact.svg`)를 사용합니다. 데스크톱과 모바일에 함께 적용되며 기본 로고는 favicon 변경과 독립적입니다.
 
+너비 720px 이하에서는 상단에 메뉴와 검색을 표시합니다. 펼친 메뉴에 활성화된 링크(Decoder Lab, Fragments 포함)를 직접 나열하고 언어 선택기를 하단에 둡니다. Frontier 하위 메뉴는 넓은 화면에서만 사용합니다.
+
 <a id="chrome-messages"></a>
 
 ### 헤더·푸터 문구 일곱 개

@@ -86,6 +86,8 @@ Frontier 的標題和名稱由組件固定，所有子項都沒有時才不呈�
 
 Contact 右側圖示透過 `theme.contactIcon` 設定：省略或設為 `''` 使用預設 A 標誌，設為 `false` 隱藏，或填圖片路徑，例如 `'/icons/contact.svg'`（檔案放在 `public/icons/contact.svg`）。桌面與行動版共用；預設標誌不隨 favicon 替換而變化。
 
+視口寬度 720px 及以下時，頂欄顯示選單與搜尋；下拉面板直接列出已啟用的入口（含 Decoder Lab、Fragments），底部放語言選擇器，不再巢狀顯示 Frontier。較寬版面保留原有導覽。
+
 <a id="chrome-messages"></a>
 
 ### 頁頭與頁尾的七項文字

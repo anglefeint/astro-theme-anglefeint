@@ -86,6 +86,8 @@ Frontier 自体の名前は固定で、子項目が全部ない場合に非表�
 
 Contact の右側アイコンは `theme.contactIcon` で設定します。省略または `''` は既定の A ロゴ、`false` は非表示、`'/icons/contact.svg'` は独自画像（`public/icons/contact.svg`）です。デスクトップとモバイルに共通で、既定ロゴは favicon の変更に影響されません。
 
+幅 720px 以下ではヘッダーにメニューと検索を表示します。開いたパネルには有効なリンク（Decoder Lab、Fragments を含む）を直接並べ、言語選択を下部に配置します。Frontier の入れ子メニューは広い画面のみです。
+
 <a id="chrome-messages"></a>
 
 ### ヘッダーとフッターの7文面

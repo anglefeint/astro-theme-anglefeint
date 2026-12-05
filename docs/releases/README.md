@@ -29,7 +29,11 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.37.3](./0.37.3.md), fixed Frontier current-page highlights for Decoder Lab/Fragments and eleven shared neon palettes. Its ledger and linked GitHub Release distinguish preparation from verified delivery.
+Current release source: [0.39.0](./0.39.0.md), responsive mobile navigation, four-control compact music player, configurable Contact icon and site icon defaults. See its ledger and linked GitHub Release for the selected checks and final delivery.
+
+Previous release source: [0.38.0](./0.38.0.md), shared article/Fragment link actions and mobile navigation spacing.
+
+Previous release source: [0.37.3](./0.37.3.md), fixed Frontier current-page highlights for Decoder Lab/Fragments and eleven shared neon palettes. Its ledger and linked GitHub Release distinguish preparation from verified delivery.
 
 Previous release source: [0.37.2](./0.37.2.md), Open Graph/Twitter share metadata for both static Home redirect modes, preserving routing and existing image configuration. Its ledger and linked GitHub Release distinguish the selected plan from verified delivery.
 

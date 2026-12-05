@@ -86,6 +86,8 @@ For languages/URLs, see [language boundaries](/en/blog/config-languages/#content
 
 Contact's right-side icon is configured with `theme.contactIcon`: omit it or use `''` for the default A logo, set `false` to hide it, or use an image path such as `'/icons/contact.svg'` (file: `public/icons/contact.svg`). This applies to desktop and mobile menus; the default uses the bundled logo independently of favicon overrides.
 
+At viewport widths up to 720px, the header shows Menu and Search. The dropdown lists enabled destinations directly (including Decoder Lab and Fragments), with the language selector at the bottom; Frontier is only a nested menu on wider layouts.
+
 <a id="chrome-messages"></a>
 
 ### Seven header/footer messages

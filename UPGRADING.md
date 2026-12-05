@@ -10,6 +10,12 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.39.0: mobile navigation, player controls and site icons
+
+Use the normal npm schema-1 upgrade command, then rebuild and redeploy. No dependency or project-schema migration is required. The package supplies the mobile menu, four-control compact player and icon fallbacks; existing personal favicon/Apple Touch files take priority and are not overwritten. To replace the Contact icon, optionally set `theme.contactIcon: '/icons/contact.svg'` and add `public/icons/contact.svg`; set `false` to hide it, or omit it for the bundled A. Contact defaults are independent of favicon overrides. Website icons do not guarantee the image shown in an iOS Web Share sheet. New-starter tutorials/config comments are synchronized; upgrades preserve personal copies. See the [0.39.0 record](docs/releases/0.39.0.md).
+
+按原 npm schema-1 升级命令更新，再构建部署，无需配置或依赖迁移。个人 favicon 与 Apple Touch 图片优先且不覆盖；Contact 图标可通过 `theme.contactIcon` 自定义或隐藏，默认 A 标志独立于 favicon。网站图标不能保证替换 iOS 系统分享面板的预览图片。个人教程、配置及内容继续保留。
+
 ## 0.38.0: link actions and mobile navigation spacing
 
 Existing npm schema-1 integration starters can use `npx @anglefeint/astro-theme@latest upgrade`, then rebuild and redeploy. Article and Fragment link actions and the aligned archive controls arrive through the package; no new configuration, dependency requirement or schema migration is introduced. Native sharing depends on browser support and usually HTTPS. Personal content, site settings, media and custom pages remain untouched; customized replacement layouts do not automatically gain the standard layout changes. The new starter receives updated article/Fragment guides, while existing personal tutorial copies and READMEs are not overwritten. See the [0.38.0 record](docs/releases/0.38.0.md).

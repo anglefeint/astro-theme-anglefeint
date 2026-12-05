@@ -86,6 +86,8 @@ Para idiomas/URLs consulta [límites de idiomas](/es/blog/config-languages/#cont
 
 `theme.contactIcon` configura el icono a la derecha de Contact: omítelo o usa `''` para el logotipo A, `false` para ocultarlo, o `'/icons/contact.svg'` para usar `public/icons/contact.svg`. Se aplica en escritorio y móvil; el logotipo predeterminado es independiente del favicon.
 
+Hasta 720px de ancho, la cabecera muestra Menú y búsqueda. El panel enumera directamente los destinos habilitados, incluidos Decoder Lab y Fragments, con el selector de idioma al final. Frontier conserva su submenú en pantallas más anchas.
+
 <a id="chrome-messages"></a>
 
 ### Siete textos de cabecera y pie

@@ -86,6 +86,8 @@ Sprachen und Adressen stehen im [Sprachenverzeichnis](/de/blog/config-languages/
 
 `theme.contactIcon` steuert das Symbol rechts neben Contact: Ohne Wert oder mit `''` erscheint das A-Logo, `false` blendet es aus, und `'/icons/contact.svg'` verwendet `public/icons/contact.svg`. Die Einstellung gilt für Desktop und Mobilgeräte; das Standardlogo ist unabhängig vom Favicon.
 
+Bis 720px Breite zeigt der Header Menü und Suche. Das aufgeklappte Menü enthält alle aktivierten Ziele direkt, einschließlich Decoder Lab und Fragments; die Sprachauswahl steht unten. Frontier bleibt nur auf breiteren Bildschirmen verschachtelt.
+
 <a id="chrome-messages"></a>
 
 ### Sieben Header- und Fußzeilentexte

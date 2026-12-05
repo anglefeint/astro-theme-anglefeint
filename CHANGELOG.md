@@ -13,6 +13,14 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.39.0] - 2026-12-05
+
+- Add a compact mobile Menu/Search header with direct page links and a language selector at the bottom; retain desktop navigation and feature switches.
+- Make the Contact navigation icon configurable through `theme.contactIcon`, with a bundled A default, custom image URLs and `false` to hide it.
+- Reduce the collapsed mobile music player to one row with track title and aligned previous/play-pause/next/expand SVG controls; keep desktop and expanded layouts.
+- Ship matching favicon SVG, multi-size ICO and Apple Touch PNG defaults, preferring existing site files and supporting bundled fallbacks/base paths. Native share-sheet previews remain browser-controlled.
+- Synchronize nine-language demo/starter configuration guides and upgrade references. No dependency requirement or schema migration. See the [0.39.0 release record](docs/releases/0.39.0.md).
+
 ## [0.38.0] - 2026-12-05
 
 - Refresh compatible main lockfile dependencies to clear the blocking release audit, including ESLint/RSS transitive packages and maintainer-only Wrangler/Miniflare; keep dependency ranges and overrides unchanged.
