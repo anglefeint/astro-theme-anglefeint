@@ -8,6 +8,10 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## Iconos del sitio
+
+Sustituye `public/favicon.svg` y `public/favicon.ico` para el navegador, y `public/apple-touch-icon.png` por un PNG cuadrado de 180×180 para iOS. El nuevo starter incluye la marca A de Anglefeint. Los archivos public existentes tienen prioridad y las actualizaciones no sobrescriben tus iconos; si faltan, se usan los del paquete. Se declaran en páginas normales y redirecciones de inicio, con soporte de Astro base. Son independientes de `site.ogImage`; Safari/iOS decide la vista previa al compartir.
+
 Para sustituir tus datos, empieza por [instalación e identidad](/es/blog/starter-guide-1-configure-your-site/). El dominio está en [despliegue](/es/blog/starter-guide-deployment/). Otros módulos en el [índice](/es/blog/config-reference/).
 
 Configura en src/site.config.ts. Los valores son del paquete, no nombre, cuentas o dominio del autor del demo. Combina en defineThemeConfig({...}) conservando imports, exports y demás módulos.
@@ -79,6 +83,10 @@ Sin array nav público, orden ni elementos personalizados. La cabecera se compon
 Frontier es fijo; solo se omite sin hijos. messages.decoderPage.fullTool afecta página completa y enlace del pie, no Decoder Lab fijo de cabecera.
 
 Para idiomas/URLs consulta [límites de idiomas](/es/blog/config-languages/#content-and-seo). About, Fragments y Decoder conservan sus diccionarios. Etiquetas vacías no desactivan navegación y pueden dejar botones confusos o destinos retenidos.
+
+`theme.contactIcon` configura el icono a la derecha de Contact: omítelo o usa `''` para el logotipo A, `false` para ocultarlo, o `'/icons/contact.svg'` para usar `public/icons/contact.svg`. Se aplica en escritorio y móvil; el logotipo predeterminado es independiente del favicon.
+
+Hasta 720px de ancho, la cabecera muestra Menú y búsqueda. El panel enumera directamente los destinos habilitados, incluidos Decoder Lab y Fragments, con el selector de idioma al final. Frontier conserva su submenú en pantallas más anchas.
 
 <a id="chrome-messages"></a>
 

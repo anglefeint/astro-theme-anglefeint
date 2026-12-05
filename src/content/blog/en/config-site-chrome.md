@@ -8,6 +8,10 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## Website icons
+
+Replace `public/favicon.svg` and `public/favicon.ico` for browser icons; replace `public/apple-touch-icon.png` with a square 180×180 PNG for iOS. New starters include the approved Anglefeint A mark. Existing public files take priority over package defaults, and upgrades do not overwrite your icons; missing files use bundled defaults. Both normal pages and home redirects declare the icons, with Astro base paths supported. These files are separate from `site.ogImage`; Safari/iOS decides the final share-panel preview.
+
 To replace your information, start with [Installation and site identity](/en/blog/starter-guide-1-configure-your-site/). Domain publishing is in the [deployment tutorial](/en/blog/starter-guide-deployment/). Other modules are in the [configuration index](/en/blog/config-reference/).
 
 Settings live in src/site.config.ts. Defaults are package defaults, not the demo author's name, accounts or domain. Merge snippets into existing defineThemeConfig({...}), retaining imports, exports and other modules.
@@ -79,6 +83,10 @@ There is no public nav array, menu-order field or custom menu-item setting. Stan
 The component fixes the Frontier heading/name; it is omitted only without any children. Changing messages.decoderPage.fullTool affects the full tool page and footer tool link, not the fixed header Decoder Lab label.
 
 For languages/URLs, see [language boundaries](/en/blog/config-languages/#content-and-seo). About, Fragments and Decoder settings remain in their own references. Empty labels do not disable navigation and can leave unclear buttons or retained destinations.
+
+Contact's right-side icon is configured with `theme.contactIcon`: omit it or use `''` for the default A logo, set `false` to hide it, or use an image path such as `'/icons/contact.svg'` (file: `public/icons/contact.svg`). This applies to desktop and mobile menus; the default uses the bundled logo independently of favicon overrides.
+
+At viewport widths up to 720px, the header shows Menu and Search. The dropdown lists enabled destinations directly (including Decoder Lab and Fragments), with the language selector at the bottom; Frontier is only a nested menu on wider layouts.
 
 <a id="chrome-messages"></a>
 

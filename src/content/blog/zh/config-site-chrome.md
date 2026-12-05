@@ -8,6 +8,10 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## 网站图标
+
+浏览器图标替换 `public/favicon.svg` 和 `public/favicon.ico`；iOS 图标替换 `public/apple-touch-icon.png`，使用 180×180 正方形 PNG。新 starter 内置已确认的 Anglefeint A 标记。已有 public 文件优先，升级不会覆盖个人图标；缺失文件使用包内默认图标。普通页面和首页跳转页都声明图标，并适配 Astro base 子路径。它们与 `site.ogImage` 独立，分享面板最终预览由 Safari／iOS 决定。
+
 第一次替换自己的信息，先看[安装与站点信息](/zh/blog/starter-guide-1-configure-your-site/)；域名部署操作见[发布教程](/zh/blog/starter-guide-deployment/)。其他模块从[配置字典总入口](/zh/blog/config-reference/)进入。
 
 以下配置写在 src/site.config.ts，默认值来自主题包，不是 demo 的个人名称、账号或域名。保留现有 defineThemeConfig({...}) 的 import、export 和其他模块，合并片段即可。
@@ -79,6 +83,10 @@ site.ogImage 是字符串字段，不直接填写 Astro image import 对象；�
 Frontier 的标题和名称由组件固定，所有子项都没有时才不渲染。更改 messages.decoderPage.fullTool 会影响完整工具页面及页脚工具链接，当前不会替换页头固定的 Decoder Lab。
 
 语言和地址规则见[语言字典](/zh/blog/config-languages/#content-and-seo)，About、Fragments、Decoder 各自的字段仍在对应字典。不要靠设置空标签来关导航，会保留地址或留下不清楚的按钮名称。
+
+Contact 右侧图标通过 `theme.contactIcon` 配置：省略或设为 `''` 使用默认 A 标志，设为 `false` 隐藏，或填图片路径，如 `'/icons/contact.svg'`（文件放在 `public/icons/contact.svg`）。桌面和移动端共用；默认使用包内标志，不随 favicon 替换而变化。
+
+视口宽度 720px 及以下时，顶栏显示菜单与搜索；下拉面板直接列出已启用的入口（含 Decoder Lab、Fragments），底部放语言选择器，不再嵌套 Frontier。更宽布局保留原有导航。
 
 <a id="chrome-messages"></a>
 

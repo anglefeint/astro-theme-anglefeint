@@ -8,6 +8,10 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## 사이트 아이콘
+
+브라우저 아이콘은 `public/favicon.svg`와 `public/favicon.ico`, iOS 아이콘은 180×180 정사각형 PNG인 `public/apple-touch-icon.png`를 교체합니다. 새 starter에는 Anglefeint A 마크가 포함됩니다. 기존 public 파일이 우선이며 업그레이드는 개인 아이콘을 덮어쓰지 않습니다. 파일이 없으면 패키지 기본 아이콘을 사용합니다. 일반 페이지와 홈 리디렉션에 선언되며 Astro base 경로를 지원합니다. `site.ogImage`와 별개이며 공유 미리보기는 Safari／iOS가 결정합니다.
+
 처음 내 정보를 바꾼다면 [설치와 사이트 정보](/ko/blog/starter-guide-1-configure-your-site/), 도메인 배포는 [배포 가이드](/ko/blog/starter-guide-deployment/)를 읽으세요. 다른 모듈은 [설정 사전 시작 페이지](/ko/blog/config-reference/)에 있습니다.
 
 설정은 src/site.config.ts이며 기본값은 demo 개인 정보가 아닌 테마 패키지 기준입니다. 기존 defineThemeConfig({...})의 import, export, 다른 모듈을 유지하며 합치세요.
@@ -79,6 +83,10 @@ site.config 필드가 아닌 현재 읽는 환경변수입니다. 모두 string�
 Frontier 제목·이름은 고정이며 하위 항목이 모두 없으면 렌더링하지 않습니다. messages.decoderPage.fullTool은 전체 도구·푸터에 적용하지만 헤더 Decoder Lab은 바꾸지 않습니다.
 
 [언어 사전](/ko/blog/config-languages/#content-and-seo)과 각 모듈을 참고하세요. 빈 라벨로 내비게이션을 끄면 주소나 불명확한 버튼이 남습니다.
+
+Contact 오른쪽 아이콘은 `theme.contactIcon`으로 설정합니다. 생략하거나 `''`이면 기본 A 로고, `false`이면 숨김, `'/icons/contact.svg'`이면 사용자 이미지(`public/icons/contact.svg`)를 사용합니다. 데스크톱과 모바일에 함께 적용되며 기본 로고는 favicon 변경과 독립적입니다.
+
+너비 720px 이하에서는 상단에 메뉴와 검색을 표시합니다. 펼친 메뉴에 활성화된 링크(Decoder Lab, Fragments 포함)를 직접 나열하고 언어 선택기를 하단에 둡니다. Frontier 하위 메뉴는 넓은 화면에서만 사용합니다.
 
 <a id="chrome-messages"></a>
 

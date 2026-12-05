@@ -8,6 +8,10 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## サイトアイコン
+
+ブラウザー用は `public/favicon.svg` と `public/favicon.ico`、iOS 用は 180×180 の正方形 PNG の `public/apple-touch-icon.png` を置き換えます。新しい starter は Anglefeint の A マークを含みます。既存の public ファイルを優先し、更新で個人アイコンを上書きしません。ファイルがなければパッケージ標準を使います。通常ページとホームのリダイレクトに宣言し、Astro base に対応します。`site.ogImage` とは別で、共有プレビューは Safari／iOS が決定します。
+
 最初の情報変更は[インストールとサイト情報](/ja/blog/starter-guide-1-configure-your-site/)、ドメインの公開は[配備ガイド](/ja/blog/starter-guide-deployment/)へ。他のモジュールは[総合案内](/ja/blog/config-reference/)から探せます。
 
 設定先は src/site.config.ts です。既定値はテーマパッケージ由来で、デモの名前・アカウント・ドメインではありません。既存 defineThemeConfig({...}) の import、export、他モジュールを残して統合します。
@@ -79,6 +83,10 @@ site.ogImage は文字列で、Astro image import オブジェクトは指定し
 Frontier 自体の名前は固定で、子項目が全部ない場合に非表示です。messages.decoderPage.fullTool は完全ツールとフッターを変えますが、ヘッダーの Decoder Lab は変えません。
 
 [言語・URL](/ja/blog/config-languages/#content-and-seo)と各 About・Fragments・Decoder 辞書を参照してください。空ラベルで入口を止めようとすると、リンクや意味不明なボタンが残ります。
+
+Contact の右側アイコンは `theme.contactIcon` で設定します。省略または `''` は既定の A ロゴ、`false` は非表示、`'/icons/contact.svg'` は独自画像（`public/icons/contact.svg`）です。デスクトップとモバイルに共通で、既定ロゴは favicon の変更に影響されません。
+
+幅 720px 以下ではヘッダーにメニューと検索を表示します。開いたパネルには有効なリンク（Decoder Lab、Fragments を含む）を直接並べ、言語選択を下部に配置します。Frontier の入れ子メニューは広い画面のみです。
 
 <a id="chrome-messages"></a>
 

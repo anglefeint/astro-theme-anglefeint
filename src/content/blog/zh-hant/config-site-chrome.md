@@ -8,6 +8,10 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## 網站圖示
+
+瀏覽器圖示使用 `public/favicon.svg` 與 `public/favicon.ico`；iOS 圖示使用 `public/apple-touch-icon.png`，建議為 180×180 正方形 PNG。新 starter 內建 Anglefeint A 標記。既有 public 檔案優先，升級不覆寫個人圖示；缺少時使用套件預設。一般頁面與首頁轉址頁均宣告圖示，支援 Astro base 子路徑。圖示與 `site.ogImage` 獨立，分享面板預覽由 Safari／iOS 決定。
+
 第一次替換自己的資訊，先看[安裝與網站資訊](/zh-hant/blog/starter-guide-1-configure-your-site/)；網域部署操作見[發佈教學](/zh-hant/blog/starter-guide-deployment/)。其他模組從[設定字典總入口](/zh-hant/blog/config-reference/)進入。
 
 以下設定寫在 src/site.config.ts，預設值來自主題套件，不是 demo 的個人名稱、帳號或網域。保留現有 defineThemeConfig({...}) 的 import、export 和其他模組，合併片段即可。
@@ -79,6 +83,10 @@ site.ogImage 是字串欄位，不直接填寫 Astro image import 物件；文�
 Frontier 的標題和名稱由組件固定，所有子項都沒有時才不呈現。更改 messages.decoderPage.fullTool 會影響完整工具頁面及頁尾工具連結，目前不會替換頁頭固定的 Decoder Lab。
 
 語言和地址規則見[語言字典](/zh-hant/blog/config-languages/#content-and-seo)，About、Fragments、Decoder 各自的欄位仍在對應字典。不要靠設定空標籤來關導覽，會保留地址或留下不清楚的按鈕名稱。
+
+Contact 右側圖示透過 `theme.contactIcon` 設定：省略或設為 `''` 使用預設 A 標誌，設為 `false` 隱藏，或填圖片路徑，例如 `'/icons/contact.svg'`（檔案放在 `public/icons/contact.svg`）。桌面與行動版共用；預設標誌不隨 favicon 替換而變化。
+
+視口寬度 720px 及以下時，頂欄顯示選單與搜尋；下拉面板直接列出已啟用的入口（含 Decoder Lab、Fragments），底部放語言選擇器，不再巢狀顯示 Frontier。較寬版面保留原有導覽。
 
 <a id="chrome-messages"></a>
 

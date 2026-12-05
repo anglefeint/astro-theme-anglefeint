@@ -8,6 +8,10 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## Website-Symbole
+
+Browser-Symbole ersetzen Sie über `public/favicon.svg` und `public/favicon.ico`, das iOS-Symbol über `public/apple-touch-icon.png` als quadratisches 180×180-PNG. Neue Starter enthalten das Anglefeint-A. Vorhandene public-Dateien haben Vorrang und werden beim Upgrade nicht überschrieben; fehlende Dateien verwenden Paketstandards. Normale Seiten und Home-Weiterleitungen deklarieren die Symbole und unterstützen Astro base. Sie sind unabhängig von `site.ogImage`; Safari/iOS bestimmt die Freigabevorschau.
+
 Für erste eigene Angaben lies [Installation und Website-Angaben](/de/blog/starter-guide-1-configure-your-site/), für Domain und Deployment [Veröffentlichen](/de/blog/starter-guide-deployment/). Andere Module im [Gesamtverzeichnis](/de/blog/config-reference/).
 
 Die Werte liegen in src/site.config.ts. Vorgaben stammen aus dem Paket, nicht von Namen, Konten und Domains der Demo. Erhalte import, export und andere Module im bestehenden defineThemeConfig({...}) und vereinige benötigte Ausschnitte.
@@ -79,6 +83,10 @@ Kein öffentliches nav-Array, keine Reihenfolge oder eigene Menüfelder. Standar
 Frontier-Name und -Titel sind fest; nur ohne alle Untereinträge entfällt es. messages.decoderPage.fullTool ändert Werkzeugseite und Fußzeilenlink, nicht Header-Decoder Lab.
 
 Sprachen und Adressen stehen im [Sprachenverzeichnis](/de/blog/config-languages/#content-and-seo), About/Fragments/Decoder in eigenen Verzeichnissen. Leere Labels deaktivieren Navigation nicht und lassen unklare Knöpfe zurück.
+
+`theme.contactIcon` steuert das Symbol rechts neben Contact: Ohne Wert oder mit `''` erscheint das A-Logo, `false` blendet es aus, und `'/icons/contact.svg'` verwendet `public/icons/contact.svg`. Die Einstellung gilt für Desktop und Mobilgeräte; das Standardlogo ist unabhängig vom Favicon.
+
+Bis 720px Breite zeigt der Header Menü und Suche. Das aufgeklappte Menü enthält alle aktivierten Ziele direkt, einschließlich Decoder Lab und Fragments; die Sprachauswahl steht unten. Frontier bleibt nur auf breiteren Bildschirmen verschachtelt.
 
 <a id="chrome-messages"></a>
 

@@ -8,6 +8,10 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## Значки сайта
+
+Для браузера замените `public/favicon.svg` и `public/favicon.ico`, для iOS — `public/apple-touch-icon.png` квадратным PNG 180×180. Новый starter включает знак A Anglefeint. Существующие файлы public имеют приоритет и не перезаписываются при обновлении; при их отсутствии используются файлы пакета. Значки объявлены на обычных страницах и перенаправлениях главной с поддержкой Astro base. Они независимы от `site.ogImage`; предпросмотр отправки определяет Safari/iOS.
+
 Для первой замены данных см. [установку и сведения сайта](/ru/blog/starter-guide-1-configure-your-site/), для домена — [размещение](/ru/blog/starter-guide-deployment/). Другие модули — в [общем справочнике](/ru/blog/config-reference/).
 
 Настройки в src/site.config.ts, стандарты из пакета, не личные имена/аккаунты/домен demo. Объединяйте с существующим defineThemeConfig({...}), сохраняя import/export и модули.
@@ -79,6 +83,10 @@ site.ogImage — строка, не объект Astro image import. Тип fron
 Frontier и его название фиксированы компонентом, отсутствует только без всех подпунктов. messages.decoderPage.fullTool меняет полную страницу/ссылку подвала, не фиксированный Decoder Lab шапки.
 
 Правила — в [языках](/ru/blog/config-languages/#content-and-seo), поля About/Fragments/Decoder — у них. Пустые labels не выключают вход, оставляют адрес/непонятные кнопки.
+
+`theme.contactIcon` задаёт значок справа от Contact: отсутствие значения или `''` использует логотип A, `false` скрывает значок, а `'/icons/contact.svg'` использует файл `public/icons/contact.svg`. Настройка общая для компьютеров и телефонов; стандартный логотип не зависит от favicon.
+
+При ширине до 720px шапка показывает меню и поиск. В панели все включённые ссылки, включая Decoder Lab и Fragments, доступны напрямую; выбор языка находится внизу. Вложенное меню Frontier сохраняется на широких экранах.
 
 <a id="chrome-messages"></a>
 
