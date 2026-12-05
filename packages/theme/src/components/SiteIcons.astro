@@ -1,0 +1,21 @@
+---
+import faviconSvg from '../assets/theme/icons/favicon.svg?url';
+import faviconIco from '../assets/theme/icons/favicon.ico?url';
+import appleTouchIcon from '../assets/theme/icons/apple-touch-icon.png?url';
+import { publicDir } from 'virtual:anglefeint-social';
+import { resolveSiteIcons } from '../utils/site-icons.mjs';
+
+const icons = resolveSiteIcons({
+  publicDir,
+  base: import.meta.env.BASE_URL,
+  fallback: {
+    'favicon.svg': faviconSvg,
+    'favicon.ico': faviconIco,
+    'apple-touch-icon.png': appleTouchIcon,
+  },
+});
+---
+
+<link rel="icon" type="image/svg+xml" href={icons['favicon.svg']} />
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href={icons['favicon.ico']} />
+<link rel="apple-touch-icon" sizes="180x180" href={icons['apple-touch-icon.png']} />

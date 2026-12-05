@@ -8,6 +8,10 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## Website-Symbole
+
+Browser-Symbole ersetzen Sie über `public/favicon.svg` und `public/favicon.ico`, das iOS-Symbol über `public/apple-touch-icon.png` als quadratisches 180×180-PNG. Neue Starter enthalten das Anglefeint-A. Vorhandene public-Dateien haben Vorrang und werden beim Upgrade nicht überschrieben; fehlende Dateien verwenden Paketstandards. Normale Seiten und Home-Weiterleitungen deklarieren die Symbole und unterstützen Astro base. Sie sind unabhängig von `site.ogImage`; Safari/iOS bestimmt die Freigabevorschau.
+
 Für erste eigene Angaben lies [Installation und Website-Angaben](/de/blog/starter-guide-1-configure-your-site/), für Domain und Deployment [Veröffentlichen](/de/blog/starter-guide-deployment/). Andere Module im [Gesamtverzeichnis](/de/blog/config-reference/).
 
 Die Werte liegen in src/site.config.ts. Vorgaben stammen aus dem Paket, nicht von Namen, Konten und Domains der Demo. Erhalte import, export und andere Module im bestehenden defineThemeConfig({...}) und vereinige benötigte Ausschnitte.

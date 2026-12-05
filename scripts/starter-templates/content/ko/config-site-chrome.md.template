@@ -8,6 +8,10 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## 사이트 아이콘
+
+브라우저 아이콘은 `public/favicon.svg`와 `public/favicon.ico`, iOS 아이콘은 180×180 정사각형 PNG인 `public/apple-touch-icon.png`를 교체합니다. 새 starter에는 Anglefeint A 마크가 포함됩니다. 기존 public 파일이 우선이며 업그레이드는 개인 아이콘을 덮어쓰지 않습니다. 파일이 없으면 패키지 기본 아이콘을 사용합니다. 일반 페이지와 홈 리디렉션에 선언되며 Astro base 경로를 지원합니다. `site.ogImage`와 별개이며 공유 미리보기는 Safari／iOS가 결정합니다.
+
 처음 내 정보를 바꾼다면 [설치와 사이트 정보](/ko/blog/starter-guide-1-configure-your-site/), 도메인 배포는 [배포 가이드](/ko/blog/starter-guide-deployment/)를 읽으세요. 다른 모듈은 [설정 사전 시작 페이지](/ko/blog/config-reference/)에 있습니다.
 
 설정은 src/site.config.ts이며 기본값은 demo 개인 정보가 아닌 테마 패키지 기준입니다. 기존 defineThemeConfig({...})의 import, export, 다른 모듈을 유지하며 합치세요.

@@ -8,6 +8,10 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## サイトアイコン
+
+ブラウザー用は `public/favicon.svg` と `public/favicon.ico`、iOS 用は 180×180 の正方形 PNG の `public/apple-touch-icon.png` を置き換えます。新しい starter は Anglefeint の A マークを含みます。既存の public ファイルを優先し、更新で個人アイコンを上書きしません。ファイルがなければパッケージ標準を使います。通常ページとホームのリダイレクトに宣言し、Astro base に対応します。`site.ogImage` とは別で、共有プレビューは Safari／iOS が決定します。
+
 最初の情報変更は[インストールとサイト情報](/ja/blog/starter-guide-1-configure-your-site/)、ドメインの公開は[配備ガイド](/ja/blog/starter-guide-deployment/)へ。他のモジュールは[総合案内](/ja/blog/config-reference/)から探せます。
 
 設定先は src/site.config.ts です。既定値はテーマパッケージ由来で、デモの名前・アカウント・ドメインではありません。既存 defineThemeConfig({...}) の import、export、他モジュールを残して統合します。

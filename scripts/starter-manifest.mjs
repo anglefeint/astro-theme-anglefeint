@@ -268,6 +268,7 @@ export const STARTER_MANAGED_FILES = [
   'public/fonts/ff2a407fe06752facf8828a86955e988.woff2',
   'public/favicon.ico',
   'public/favicon.svg',
+  'public/apple-touch-icon.png',
   ...STARTER_CONTENT_MANAGED_FILES,
   ...STARTER_STATIC_MANAGED_FILES,
   ...STARTER_SUPPORT_SCRIPTS,

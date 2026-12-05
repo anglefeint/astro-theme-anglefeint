@@ -46,6 +46,12 @@ CyberShell mounts `scripts/cyber-chrome.js` for Blog and Tags, observing navigat
 
 The package command entry `src/cli.mjs` is executable in Git and the npm bin path, rather than depending on shell-specific permission recovery. `machine/generate.mjs` writes UTF-8 exports without a BOM so Markdown frontmatter/headings begin at the first character; the demo supplies charset headers separately in `public/_headers`. Package export encoding and demo hosting headers have distinct ownership. CLI 可执行权限与导出无 BOM 编码属于包；demo charset 响应头属于托管文件。
 
+## Website icons
+
+`components/SiteIcons.astro` supplies favicon SVG, genuine 16/32/48/64px ICO and 180px PNG apple-touch-icon links for BaseHead and HomeRedirectHead. `utils/site-icons.mjs` prefers each existing regular public file, prefixes its URL with Astro base, and otherwise uses the matching imported package asset URL. Bundled defaults in `assets/theme/icons/` support older starters without creating or overwriting user files. The starter manifest ships all three public defaults; custom icon files remain user-owned during package upgrades. `tests/site-icons.test.mjs` covers partial overrides, missing assets, subpaths, source preservation, distribution identity and file formats. This does not change OG images or guarantee a particular native share-sheet preview.
+
+网站图标统一由 SiteIcons 提供，public 文件逐个优先，缺少时回退包内资源，并支持 base 子路径。模板包含 SVG、多尺寸 ICO 和 180px Apple PNG；升级不覆盖个人图标。图标与 OG 图片独立，分享面板仍由系统决定。
+
 ## Article statistics
 
 `utils/metrics.ts` removes fenced/inline code, HTML, images and Markdown links, strips selected Markdown markers and collapses whitespace. CJK Han/Hiragana/Katakana/Hangul characters count individually; remaining text uses whitespace-delimited words. Math/MDX source is not specially excluded. Article pages display word count and estimated tokens (`round(max(words, 1) * 1.3)`), respecting independent frontmatter `wordCount` and `tokenCount` overrides; changing wordCount does not recalculate tokens. The OUTPUT styling and optional model label are retained. Reading time, latency and confidence are not displayed, including explicit frontmatter values. Their existing content-schema fields and exported metric-helper results remain accepted for compatibility, but the standard article route no longer supplies calculated defaults for those fields. Counts are heuristic source-text estimates, not model tokenization or actual AI usage.

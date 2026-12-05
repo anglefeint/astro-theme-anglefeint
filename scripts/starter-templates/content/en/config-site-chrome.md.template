@@ -8,6 +8,10 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## Website icons
+
+Replace `public/favicon.svg` and `public/favicon.ico` for browser icons; replace `public/apple-touch-icon.png` with a square 180×180 PNG for iOS. New starters include the approved Anglefeint A mark. Existing public files take priority over package defaults, and upgrades do not overwrite your icons; missing files use bundled defaults. Both normal pages and home redirects declare the icons, with Astro base paths supported. These files are separate from `site.ogImage`; Safari/iOS decides the final share-panel preview.
+
 To replace your information, start with [Installation and site identity](/en/blog/starter-guide-1-configure-your-site/). Domain publishing is in the [deployment tutorial](/en/blog/starter-guide-deployment/). Other modules are in the [configuration index](/en/blog/config-reference/).
 
 Settings live in src/site.config.ts. Defaults are package defaults, not the demo author's name, accounts or domain. Merge snippets into existing defineThemeConfig({...}), retaining imports, exports and other modules.

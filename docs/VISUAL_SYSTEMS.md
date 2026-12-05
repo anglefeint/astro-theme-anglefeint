@@ -42,6 +42,12 @@ Global mathematics is enabled in the current starter. `packages/theme/src/styles
 
 This theme uses four distinct atmospheres by route.
 
+## Website icon artwork
+
+The approved Anglefeint icon uses a bold ivory angular A on a dark teal/black background with one green/cyan/magenta crossbar. Browser SVG uses softly rounded corners; the real ICO contains 16/32/48/64px PNG entries. Apple Touch Icon is an opaque square 180×180 PNG; iOS supplies its own corner mask. The same artwork is shipped in starter public files and package fallbacks, with no loading script or animation. Existing custom public files take priority. Website icon metadata is independent of article OG artwork.
+
+已确认的网站图标为深色底象牙白角形 A，横线使用绿／青／洋红渐变。浏览器使用 SVG 与真正的多尺寸 ICO，Apple 图标为 180×180 不透明方形 PNG，由系统处理圆角；模板与包内回退使用相同素材，保留用户 public 图标优先级，不改变文章 OG 图。
+
 ## Shared link controls
 
 Articles and Fragments share `components/shared/LinkActions.astro`: the existing 15px, 1.6-stroke chain-link SVG, a temporary checkmark after copying, and an adjacent square/up-arrow share icon. Transparent buttons use the cool muted/cyan article palette and the existing muted/gold Fragment palette; touch pointers get 44px targets without enlarging the glyph. Article actions sit beside the title on desktop and on their own right-aligned row below the title on mobile, preserving long-title width. Desktop title columns reserve equal side space so controls do not shift the heading off center. Fragment actions remain beside the timestamp; copy/share failure feedback spans a separate row below the controls in both contexts. Native sharing is capability-gated and both controls remain hidden without JavaScript. Article top spacing and h2/h3 scroll margins use the observed site-header height rather than assuming a single 56px row. No scene effects change.

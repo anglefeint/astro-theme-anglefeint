@@ -8,6 +8,10 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## 网站图标
+
+浏览器图标替换 `public/favicon.svg` 和 `public/favicon.ico`；iOS 图标替换 `public/apple-touch-icon.png`，使用 180×180 正方形 PNG。新 starter 内置已确认的 Anglefeint A 标记。已有 public 文件优先，升级不会覆盖个人图标；缺失文件使用包内默认图标。普通页面和首页跳转页都声明图标，并适配 Astro base 子路径。它们与 `site.ogImage` 独立，分享面板最终预览由 Safari／iOS 决定。
+
 第一次替换自己的信息，先看[安装与站点信息](/zh/blog/starter-guide-1-configure-your-site/)；域名部署操作见[发布教程](/zh/blog/starter-guide-deployment/)。其他模块从[配置字典总入口](/zh/blog/config-reference/)进入。
 
 以下配置写在 src/site.config.ts，默认值来自主题包，不是 demo 的个人名称、账号或域名。保留现有 defineThemeConfig({...}) 的 import、export 和其他模块，合并片段即可。

@@ -8,6 +8,10 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## Ícones do site
+
+Substitua `public/favicon.svg` e `public/favicon.ico` para o navegador, e `public/apple-touch-icon.png` por um PNG quadrado de 180×180 para iOS. O novo starter inclui a marca A de Anglefeint. Arquivos public existentes têm prioridade e atualizações não sobrescrevem seus ícones; arquivos ausentes usam os padrões do pacote. As declarações incluem páginas comuns e redirecionamentos iniciais, com suporte ao Astro base. São independentes de `site.ogImage`; Safari/iOS decide a prévia de compartilhamento.
+
 Para trocar suas informações pela primeira vez, veja [instalação e informações do site](/pt-br/blog/starter-guide-1-configure-your-site/); para domínio, veja o [guia de publicação](/pt-br/blog/starter-guide-deployment/). Outros módulos estão no [índice de configuração](/pt-br/blog/config-reference/).
 
 As configurações ficam em src/site.config.ts. Os padrões são do pacote, não o nome, contas ou domínio pessoais do demo. Preserve import, export e os outros módulos do defineThemeConfig({...}) existente e mescle os trechos.

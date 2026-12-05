@@ -8,6 +8,10 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
+## Значки сайта
+
+Для браузера замените `public/favicon.svg` и `public/favicon.ico`, для iOS — `public/apple-touch-icon.png` квадратным PNG 180×180. Новый starter включает знак A Anglefeint. Существующие файлы public имеют приоритет и не перезаписываются при обновлении; при их отсутствии используются файлы пакета. Значки объявлены на обычных страницах и перенаправлениях главной с поддержкой Astro base. Они независимы от `site.ogImage`; предпросмотр отправки определяет Safari/iOS.
+
 Для первой замены данных см. [установку и сведения сайта](/ru/blog/starter-guide-1-configure-your-site/), для домена — [размещение](/ru/blog/starter-guide-deployment/). Другие модули — в [общем справочнике](/ru/blog/config-reference/).
 
 Настройки в src/site.config.ts, стандарты из пакета, не личные имена/аккаунты/домен demo. Объединяйте с существующим defineThemeConfig({...}), сохраняя import/export и модули.

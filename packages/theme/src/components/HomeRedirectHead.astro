@@ -1,5 +1,6 @@
 ---
 import FallbackImage from '../assets/theme/social/anglefeint-og.jpg';
+import SiteIcons from './SiteIcons.astro';
 import { resolveSocialImage } from '../social/resolve.mjs';
 import { publicDir } from 'virtual:anglefeint-social';
 import { THEME_CONFIG } from '@anglefeint/user-config';
@@ -29,6 +30,7 @@ const ogLocale = getLocaleOgLocale(locale);
 ---
 
 <meta charset="utf-8" />
+<SiteIcons />
 <meta name="robots" content="noindex, follow" />
 <meta http-equiv="refresh" content={`0;url=${destination}`} />
 <link rel="canonical" href={canonicalURL} />
