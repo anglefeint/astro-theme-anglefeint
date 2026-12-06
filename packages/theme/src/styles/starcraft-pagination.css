@@ -1,0 +1,60 @@
+/* Layout only. The Fragments scene supplies the existing alloy control surfaces. */
+body.starcraft-page .pagination-wrap {
+  margin-top: 2.4rem;
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+}
+body.starcraft-page .pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+body.starcraft-page .pagination .pg-item {
+  padding-inline: 0.82rem;
+  text-decoration: none;
+}
+body.starcraft-page .pagination .pg-item.pg-nav {
+  padding-inline: 0.92rem;
+}
+body.starcraft-page .pagination-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  padding: 0.42rem 0.56rem;
+  border: 1px solid;
+}
+body.starcraft-page .pagination-jump-label {
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+}
+body.starcraft-page .pagination-jump-input {
+  width: 4.2rem;
+  padding: 0.32rem 0.4rem;
+  border: 1px solid;
+  font-size: 0.94rem;
+}
+body.starcraft-page .pagination-jump-btn {
+  padding-inline: 0.62rem;
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  body.starcraft-page .pagination {
+    gap: 0.36rem;
+  }
+  body.starcraft-page .pagination .pg-item {
+    padding-inline: 0.62rem;
+  }
+  body.starcraft-page .pagination-jump {
+    gap: 0.42rem;
+  }
+  body.starcraft-page .pagination-jump-label {
+    font-size: 0.78rem;
+  }
+  body.starcraft-page .pagination-jump-input {
+    width: 3.5rem;
+    font-size: 0.84rem;
+  }
+}

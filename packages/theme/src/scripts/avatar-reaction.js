@@ -1,4 +1,8 @@
 import { createEffectScope } from './effects/lifecycle.js';
+import {
+  AVATAR_REACTION_POINTER_MEDIA,
+  AVATAR_REACTION_MOTION_MEDIA,
+} from './avatar-reaction-media.js';
 
 /**
  * One preloaded strip plays in both directions, preserving the current pose.
@@ -8,8 +12,10 @@ import { createEffectScope } from './effects/lifecycle.js';
  */
 export function initAvatarReaction(root, trigger, image) {
   const scope = createEffectScope('avatar reaction');
-  const fine = window.matchMedia?.('(hover: hover) and (pointer: fine)');
-  const motion = window.matchMedia?.('(prefers-reduced-motion: no-preference)');
+  const fine = window.matchMedia?.(AVATAR_REACTION_POINTER_MEDIA);
+  const motion = window.matchMedia?.(AVATAR_REACTION_MOTION_MEDIA);
+  const eligible = () => fine?.matches && motion?.matches;
+  let preparation = 0;
   let animation;
   let hovered = false;
   let focused = false;
@@ -25,7 +31,7 @@ export function initAvatarReaction(root, trigger, image) {
     delete root.dataset.avatarActive;
   };
   const sync = () => {
-    if (!fine?.matches || !motion?.matches) {
+    if (!eligible()) {
       clear();
       return;
     }
@@ -59,9 +65,19 @@ export function initAvatarReaction(root, trigger, image) {
   };
 
   const prepare = async () => {
+    const revision = ++preparation;
+    const source = image.currentSrc;
+    if (!eligible() || !image.complete || image.naturalWidth <= 1) return;
     try {
       if (typeof image.decode === 'function') await image.decode();
-      if (!scope.disposed && image.complete && image.naturalWidth > 0) {
+      if (
+        !scope.disposed &&
+        revision === preparation &&
+        eligible() &&
+        source === image.currentSrc &&
+        image.complete &&
+        image.naturalWidth > 1
+      ) {
         root.dataset.avatarReady = 'true';
         hovered = trigger.matches?.(':hover') ?? false;
         focused = trigger.matches?.(':focus-visible') ?? false;
@@ -89,8 +105,13 @@ export function initAvatarReaction(root, trigger, image) {
     focused = false;
     sync();
   });
-  if (fine) scope.listen(fine, 'change', sync);
-  if (motion) scope.listen(motion, 'change', sync);
+  const mediaChanged = () => {
+    delete root.dataset.avatarReady;
+    clear();
+    void prepare();
+  };
+  if (fine) scope.listen(fine, 'change', mediaChanged);
+  if (motion) scope.listen(motion, 'change', mediaChanged);
   scope.add(clear);
   scope.add(() => delete root.dataset.avatarReady);
   void prepare();

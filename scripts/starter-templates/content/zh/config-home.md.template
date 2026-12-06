@@ -177,24 +177,7 @@ i18n: {
 
 这个例子说明路径与类型，不会绕过更高优先级的 site.hero。无需为了改首页介绍删除默认配置或修改依赖源码。
 
-## 5. 点击文章时的 Matrix 穿越
-
-<a id="home-passage"></a>
-
-### `theme.effects.enableHomePassage`
-
-- **类型**：`boolean`。
-- **主题默认值**：`false`。
-- **作用**：在首页，普通点击最新文章标题以及导航中带该效果的博客入口时，先播放 Matrix 穿越，再导航。正常时间轴约 8 秒，有完成／异常回退导航处理。
-- **状态与限制**：条件生效；需要 JavaScript。减少动态效果、修饰键点击、非左键、下载链接、外站链接或新窗口目标等情况保留原生行为。它不延迟首页正文出现，也不控制 About Oracle 或宽屏终端预览。
-
-```ts
-theme: { effects: { enableHomePassage: true } },
-```
-
-关闭时这些链接直接导航。这个布尔开关没有提供时长、场景颜色或目标网址的配置；不要添加 homePassageDuration 等未公开字段。
-
-## 6. 首页也会用到的共享设置
+## 5. 首页也会用到的共享设置
 
 <a id="shared-settings"></a>
 

@@ -1,0 +1,76 @@
+/* A full-height carrier keeps the original -20px -> cover-height scan path. */
+.cyber-cover-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform: translateY(-100%);
+  transition: transform 1.2s linear;
+}
+.cyber-cover-scan::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 20px);
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 182, 228, 0.74),
+    rgba(234, 148, 214, 0.88),
+    rgba(170, 200, 255, 0.9),
+    rgba(234, 148, 214, 0.88),
+    rgba(255, 182, 228, 0.74),
+    transparent
+  );
+  box-shadow:
+    0 0 24px rgba(232, 150, 214, 0.62),
+    0 0 48px rgba(110, 182, 255, 0.32);
+}
+.blog-entry:is(:hover, :focus-within) .cyber-cover-scan {
+  transform: translateY(20px);
+}
+.cyber-card-glow {
+  display: none;
+}
+.blog-browser[data-view='cards'] .cyber-card-glow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 10px rgba(112, 196, 255, 0.3),
+    0 0 24px rgba(214, 146, 210, 0.2),
+    inset 0 0 18px rgba(136, 204, 255, 0.08);
+}
+.blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-within) .cyber-card-glow {
+  animation: cyber-card-glow-opacity 0.45s ease-in-out infinite;
+}
+[data-cyber-paused]
+  .blog-browser[data-view='cards']
+  .blog-entry:is(:hover, :focus-within)
+  .cyber-card-glow {
+  animation-play-state: paused;
+}
+@keyframes cyber-card-glow-opacity {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cyber-cover-scan {
+    display: none;
+    transition: none;
+  }
+  .blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-within) .cyber-card-glow {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -37,8 +37,9 @@
   position: fixed;
   width: 300px;
   height: 300px;
-  left: calc(var(--mouse-x, -9999px) - 150px);
-  top: calc(var(--mouse-y, -9999px) - 150px);
+  left: -150px;
+  top: -150px;
+  transform: translate(var(--mouse-x, -9999px), var(--mouse-y, -9999px));
   background: radial-gradient(circle, rgba(124, 210, 248, 0.1) 0%, transparent 70%);
   pointer-events: none;
   z-index: 1;
@@ -46,39 +47,6 @@
 }
 body.ai-page:not(:hover) .ai-mouse-glow {
   opacity: 0.5;
-}
-/* 深度模糊：上下边缘虚化 */
-.ai-depth-blur {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 15;
-  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 15%,
-    black 85%,
-    transparent 100%
-  );
-  backdrop-filter: blur(0);
-  transition: backdrop-filter 0.3s;
-}
-.ai-depth-blur::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: transparent;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  mask-image: linear-gradient(to bottom, black 0%, transparent 12%, transparent 88%, black 100%);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    transparent 12%,
-    transparent 88%,
-    black 100%
-  );
 }
 /* 思考中三连点 */
 .ai-thinking-dots {

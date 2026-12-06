@@ -3,6 +3,8 @@ import coverData from 'virtual:anglefeint-blog-covers';
 import { blogCover } from '../utils/blog-cover';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
+import BlogCover from './BlogCover.astro';
+import CyberCardGlow from '../effects/cyber-card-feedback/CyberCardGlow.astro';
 import { cleanTags, tagSlug } from '../utils/tags';
 import { THEME } from '@anglefeint/site-config/theme';
 import '../styles/neon-palette.css';
@@ -114,24 +116,24 @@ const eagerCovers = new Set(
         posts.map((post, index) => (
           <li>
             <div class="blog-entry">
+              <CyberCardGlow />
               <span class="archive-index" aria-hidden="true">
                 {String(startIndex + index + 1).padStart(2, '0')}
               </span>
               {post.data.heroImage && (
-                <div class="img-wrapper">
-                  <img
-                    {...blogCover(coverData, post.filePath, post.data.heroImage)}
-                    loading={eagerCovers.has(post.id) ? 'eager' : 'lazy'}
-                    fetchpriority={eagerCovers.has(post.id) ? 'high' : 'auto'}
-                    decoding="async"
-                    sizes={
+                <BlogCover
+                  attributes={{
+                    ...blogCover(coverData, post.filePath, post.data.heroImage),
+                    loading: eagerCovers.has(post.id) ? 'eager' : 'lazy',
+                    fetchpriority: eagerCovers.has(post.id) ? 'high' : 'auto',
+                    decoding: 'async',
+                    sizes:
                       index === 0
                         ? '(max-width: 1344px) calc(100vw - 4rem), 1248px'
-                        : '(max-width: 720px) calc(100vw - 4rem), (max-width: 1100px) calc((100vw - 6rem) / 2), (max-width: 1344px) calc((100vw - 8rem) / 3), 400px'
-                    }
-                    alt=""
-                  />
-                </div>
+                        : '(max-width: 720px) calc(100vw - 4rem), (max-width: 1100px) calc((100vw - 6rem) / 2), (max-width: 1344px) calc((100vw - 8rem) / 3), 400px',
+                    alt: '',
+                  }}
+                />
               )}
               <div class="archive-copy">
                 <h2 class="title">
@@ -175,6 +177,7 @@ const eagerCovers = new Set(
 
 <script>
   import { applyNeonVariant, NEON_COLOR_COUNT } from '../scripts/effects/neon-palette.js';
+  import { activateBlogCovers } from '../scripts/blog-cover-loading.js';
   import { selectVisualVariant } from '../utils/visual-variant.js';
 
   function initBlogViews() {
@@ -184,6 +187,7 @@ const eagerCovers = new Set(
       const buttons = browser.querySelectorAll<HTMLButtonElement>('[data-blog-view]');
       const update = (view: string) => {
         browser.dataset.view = view === 'list' ? 'list' : 'cards';
+        activateBlogCovers(browser);
         buttons.forEach((button) => {
           button.setAttribute(
             'aria-pressed',

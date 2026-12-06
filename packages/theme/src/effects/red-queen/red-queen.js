@@ -36,6 +36,7 @@ function mount(shell, prefersReducedMotion, scope, autoPlay) {
   var width = 320;
   var height = 240;
   var canvas = null;
+  var sizeObserver = null;
   var ctx = null;
   var currentFrame = null;
   var playToken = 0;
@@ -275,9 +276,15 @@ function mount(shell, prefersReducedMotion, scope, autoPlay) {
     stage.appendChild(canvas);
     ctx = canvas.getContext('2d');
     resizeCanvas();
+    if (typeof ResizeObserver === 'function') {
+      sizeObserver = new ResizeObserver(resizeCanvas);
+      sizeObserver.observe(stage);
+    }
   }
 
   function destroyCanvas() {
+    sizeObserver?.disconnect();
+    sizeObserver = null;
     if (!canvas) return;
     canvas.remove();
     canvas = null;
@@ -287,11 +294,12 @@ function mount(shell, prefersReducedMotion, scope, autoPlay) {
   function resizeCanvas() {
     if (!canvas) return;
     var rect = stage.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = Math.max(2, Math.round(rect.width * dpr));
     var h = Math.max(2, Math.round(rect.height * dpr));
-    canvas.width = w;
-    canvas.height = h;
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     width = w;

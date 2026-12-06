@@ -47,7 +47,14 @@ test(
       await fixture.build({ enabled: false, comments: false });
       for (const file of ['en/blog/index.html', 'en/tags/cover-test/index.html']) {
         const html = parse(await fixture.read(file));
-        const images = html.querySelectorAll('.blog-cards .img-wrapper img');
+        const images = html.querySelectorAll('.blog-cards template[data-blog-cover] img');
+        const fallbacks = html
+          .querySelectorAll('.blog-cards noscript')
+          .map((node) => parse(node.innerHTML).querySelector('img'));
+        assert.equal(fallbacks.length, images.length);
+        images.forEach((image, index) =>
+          assert.deepEqual(image.attributes, fallbacks[index].attributes)
+        );
         assert.equal(images.length, 3);
         assert.equal(images.filter((image) => image.getAttribute('loading') === 'eager').length, 2);
         assert.equal(

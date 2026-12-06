@@ -1,0 +1,57 @@
+/* Steady monitor treatment: ordinary image + static texture + one moving strip. */
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 0 1px, transparent 1px 3px);
+}
+.hero-ambient::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, rgba(120, 220, 255, 0.06) 50%, transparent);
+  animation: hero-ambient-sweep 10s linear infinite;
+  animation-play-state: paused;
+}
+.hero-shell[data-hero-state='steady'] .hero-ambient {
+  opacity: 1;
+}
+.hero-shell[data-hero-state='steady'] .hero-canvas-wrap {
+  visibility: hidden;
+}
+.hero-shell[data-hero-state='steady'][data-hero-paused='false'] .hero-ambient::after {
+  animation-play-state: running;
+}
+@keyframes hero-ambient-sweep {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(440%);
+  }
+}
+.hero-shell .hero-pane {
+  transition: border-color 180ms ease;
+}
+.hero-shell:focus-within .hero-pane {
+  border-color: rgba(180, 224, 248, 0.65);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-shell:hover .hero-pane {
+    border-color: rgba(180, 224, 248, 0.65);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ambient::after {
+    animation: none;
+  }
+  .hero-shell .hero-pane {
+    transition: none;
+  }
+}

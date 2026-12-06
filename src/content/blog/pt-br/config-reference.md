@@ -49,7 +49,6 @@ O índice segue os tipos públicos atuais, incluindo campos não usados. Abra a 
 | `theme.home.showInitialize`                                           | [Controles de avisos de inicialização](/pt-br/blog/config-home/#startup-switches)            |
 | `theme.home.showFollow`                                               | [Controles de avisos de inicialização](/pt-br/blog/config-home/#startup-switches)            |
 | `theme.home.showTrace`                                                | [Controles de avisos de inicialização](/pt-br/blog/config-home/#startup-switches)            |
-| `theme.effects.enableHomePassage`                                     | [Travessia por clique](/pt-br/blog/config-home/#home-passage)                                |
 | `i18n.locales.<locale>.messages.home.latest`                          | [Textos da página inicial](/pt-br/blog/config-home/#home-messages)                           |
 | `i18n.locales.<locale>.messages.home.viewAll`                         | [Textos da página inicial](/pt-br/blog/config-home/#home-messages)                           |
 | `i18n.locales.<locale>.messages.home.noPosts`                         | [Textos da página inicial](/pt-br/blog/config-home/#home-messages)                           |

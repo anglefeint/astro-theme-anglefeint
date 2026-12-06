@@ -10,6 +10,16 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## Unreleased: performance and independent Fragments scene
+
+Homepage article and Blog links now always navigate directly. Remove `theme.effects.enableHomePassage` from personal configuration if present; the setting, its defaults and compatibility adapter mapping have been removed. Existing JavaScript values are ignored, but TypeScript configuration should remove the obsolete field. Homepage inline previews and About Oracle remain available and load their 3D player on interaction. Historical upgrade sections below describe their original releases.
+
+首页文章与 Blog 导航现在始终直接跳转。个人配置如有 `theme.effects.enableHomePassage`，请删除该项；其默认值和兼容适配器映射也已移除。首页小屏交互预览与 About Oracle 继续保留，并按交互加载 3D 播放器。下方历史升级段落仍记录对应旧版本的行为。
+
+Fragments now uses `StarCraftShell` and `body.starcraft-page`/`.starcraft-content`, with independent temple, pagination and music styles. Personal CSS that targets Fragments through `body.cyber-page` or `.cyber-content` must update those selectors. Existing Fragment URLs, translations, comments, enablement/page-size settings and pagination window/jump behavior remain. Blog/Tags keep their Cyber scene and palette settings. Article covers now play their Canvas intro once; persistent random glitches/noise and the screen-edge text blur are removed. Normal-motion PC effects remain enabled; reduced-motion rules follow the explicit user preference.
+
+Fragments 现使用独立 StarCraftShell 及 body.starcraft-page／.starcraft-content；个人 CSS 若借用旧赛博选择器定位片段页，请更新选择器。原链接、语言、评论、开关、每页数量和分页跳转保持。Blog／Tags 仍使用赛博场景。文章封面入场后停止 Canvas，移除持续随机故障／噪点和屏幕边缘文字模糊；普通 PC 动效仍启用，减少动态效果仅跟随用户明确偏好。本节为未发布源码变更，不代表已有新 npm 或 starter 版本。
+
 ## 0.40.0: Fragment detail pages and homepage preview paging
 
 Use `npx @anglefeint/astro-theme@latest upgrade`, then rebuild and deploy the complete `dist/` tree, including the new static preview JSON files. No dependency, configuration or project-schema migration is required. Fragments keeps its existing enablement switch; titles remain optional. Dates/copy/share now use `/<locale>/fragments/ID/`, while existing `/<locale>/fragments/#ID` links and `fragment/ID` comment discussions remain compatible. Homepage previews still start with three entries but can page through the collection on demand. A visible return-arrow button supports page jumps on mobile numeric keyboards, without requiring Return. Reduced motion disables the decorative block-cursor blink. New-starter guides are synchronized; upgrades preserve personal guides/content/config/media. Custom replacement layouts remain user-owned. The demo's homepage count changes to eight through its own config; package/starter defaults remain three. See the [0.40.0 record](docs/releases/0.40.0.md).

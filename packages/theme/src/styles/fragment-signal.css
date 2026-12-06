@@ -61,6 +61,10 @@
   object-fit: cover;
   image-rendering: pixelated;
 }
+.fragment-signal-avatar-reaction-source {
+  display: contents;
+}
+
 .fragment-signal .fragment-signal-avatar-reaction {
   position: absolute;
   top: 0;

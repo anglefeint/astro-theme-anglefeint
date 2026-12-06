@@ -27,16 +27,14 @@ theme: {
     showFollow: true,
     showTrace: true,
   },
-  effects: { enableHomePassage: false },
 },
 ```
 
-| Поле                              | По умолчанию | Что меняется                                                                                                                                   |
-| --------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme.home.showInitialize`       | `true`       | Строка запуска Initialize/done; false скрывает её                                                                                              |
-| `theme.home.showFollow`           | `true`       | Блок Wake Up/Follow; false независимо скрывает его                                                                                             |
-| `theme.home.showTrace`            | `true`       | Нижний статус PIRATE SIGNAL/TRACE; false скрывает блок                                                                                         |
-| `theme.effects.enableHomePassage` | `false`      | Ссылки заголовков статей главной запускают примерно 8-секундный проход Matrix перед переходом; при уменьшении движения переход остаётся прямым |
+| Поле                        | По умолчанию | Что меняется                                           |
+| --------------------------- | ------------ | ------------------------------------------------------ |
+| `theme.home.showInitialize` | `true`       | Строка запуска Initialize/done; false скрывает её      |
+| `theme.home.showFollow`     | `true`       | Блок Wake Up/Follow; false независимо скрывает его     |
+| `theme.home.showTrace`      | `true`       | Нижний статус PIRATE SIGNAL/TRACE; false скрывает блок |
 
 Эти поля не выключают весь дождь кода и не переключают глобальную палитру. `showTrace` также не управляет широкоформатным терминалом внизу справа.
 

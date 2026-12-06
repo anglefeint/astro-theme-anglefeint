@@ -27,16 +27,14 @@ theme: {
     showFollow: true,
     showTrace: true,
   },
-  effects: { enableHomePassage: false },
 },
 ```
 
-| 필드                              | 기본값  | 바뀌는 내용                                                                                                |
-| --------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| `theme.home.showInitialize`       | `true`  | Initialize／done 시작 문구를 표시하며 false면 해당 부분을 숨깁니다.                                        |
-| `theme.home.showFollow`           | `true`  | Wake Up／Follow 안내를 표시하며 false면 독립적으로 숨깁니다.                                               |
-| `theme.home.showTrace`            | `true`  | 홈 아래 PIRATE SIGNAL／TRACE 상태 영역을 표시하며 false면 숨깁니다.                                        |
-| `theme.effects.enableHomePassage` | `false` | 켜면 홈 글 제목 링크가 약 8초의 Matrix 이동 효과 뒤 탐색할 수 있습니다. 동작 줄이기에서는 바로 탐색합니다. |
+| 필드                        | 기본값 | 바뀌는 내용                                                         |
+| --------------------------- | ------ | ------------------------------------------------------------------- |
+| `theme.home.showInitialize` | `true` | Initialize／done 시작 문구를 표시하며 false면 해당 부분을 숨깁니다. |
+| `theme.home.showFollow`     | `true` | Wake Up／Follow 안내를 표시하며 false면 독립적으로 숨깁니다.        |
+| `theme.home.showTrace`      | `true` | 홈 아래 PIRATE SIGNAL／TRACE 상태 영역을 표시하며 false면 숨깁니다. |
 
 전체 코드 비를 끄거나 사이트 전체 색상을 바꾸는 필드는 아닙니다. `showTrace`는 오른쪽 아래 와이드스크린 터미널의 스위치도 아닙니다.
 

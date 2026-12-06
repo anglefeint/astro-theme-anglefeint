@@ -162,7 +162,7 @@ body.cyber-page .img-wrapper {
   overflow: hidden;
 }
 /* 水平扫线 - 日式樱花+赛博蓝 */
-body.cyber-page .img-wrapper::before {
+body.cyber-page .img-wrapper:not([data-blog-cover-wrapper])::before {
   content: '';
   position: absolute;
   left: 0;
@@ -186,7 +186,7 @@ body.cyber-page .img-wrapper::before {
   pointer-events: none;
   transition: top 1.2s linear;
 }
-body.cyber-page ul li > .blog-entry:hover .img-wrapper::before {
+body.cyber-page ul li > .blog-entry:hover .img-wrapper:not([data-blog-cover-wrapper])::before {
   top: 100%;
 }
 body.cyber-page .img-wrapper::after {
@@ -272,5 +272,22 @@ body.cyber-page footer {
   }
   body.cyber-page ul li:first-child .title {
     font-size: 1.563em;
+  }
+}
+
+/* This follows an explicit user motion preference, never a screen-size gate. */
+@media (prefers-reduced-motion: reduce) {
+  body.cyber-page .img-wrapper::before {
+    display: none;
+    transition: none;
+  }
+  body.cyber-page ul li img,
+  body.cyber-page .img-wrapper::after,
+  body.cyber-page .title,
+  body.cyber-page .date {
+    transition: none;
+  }
+  body.cyber-page ul li > .blog-entry:hover .title {
+    animation: none;
   }
 }

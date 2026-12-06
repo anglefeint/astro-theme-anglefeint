@@ -1,3 +1,4 @@
+import { bindPaginationJump } from './pagination-jump.js';
 import { randomUnit, selectVisualVariant } from '../utils/visual-variant.js';
 import { applyNeonVariant } from './effects/neon-palette.js';
 
@@ -38,43 +39,6 @@ export function initCyberPagination(root = document, random = randomUnit) {
       items.forEach((item) => setItem(item, select()));
     }
 
-    const form = wrap.querySelector('.pagination-jump');
-    if (!(form instanceof HTMLFormElement)) return;
-
-    const blogRoot = form.getAttribute('data-blog-root') || '/blog/';
-    const totalPages = Math.max(1, parseInt(form.getAttribute('data-total-pages') || '1', 10));
-    const enterToGo = form.getAttribute('data-enter-to-go') !== 'false';
-    const input = form.querySelector('.pagination-jump-input');
-    if (!(input instanceof HTMLInputElement)) return;
-
-    const normalizeRoot = (root) => {
-      if (!root) return '/blog/';
-      return root.endsWith('/') ? root : `${root}/`;
-    };
-
-    const toHref = (pageNum) => {
-      const root = normalizeRoot(blogRoot);
-      return pageNum === 1 ? root : `${root}${pageNum}/`;
-    };
-
-    const runJump = () => {
-      const normalized = (input.value || '').replace(/[^\d]/g, '');
-      const value = Number.parseInt(normalized || '1', 10);
-      if (!Number.isFinite(value)) return;
-      const target = Math.max(1, Math.min(totalPages, Math.round(value)));
-      window.location.assign(toHref(target));
-    };
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      runJump();
-    });
-
-    if (!enterToGo) {
-      input.addEventListener('keydown', (event) => {
-        if (event.key !== 'Enter') return;
-        event.preventDefault();
-      });
-    }
+    bindPaginationJump(wrap.querySelector('.pagination-jump'));
   });
 }

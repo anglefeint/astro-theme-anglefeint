@@ -177,24 +177,7 @@ i18n: {
 
 The example documents path/type rather than overriding higher-priority site.hero. Do not remove defaults or modify dependency source merely to change the introduction.
 
-## 5. Matrix passage when opening a post
-
-<a id="home-passage"></a>
-
-### `theme.effects.enableHomePassage`
-
-- **Type:** `boolean`.
-- **Theme default:** `false`.
-- **Purpose:** ordinary homepage clicks on latest titles and marked blog navigation play the Matrix passage before navigating. The normal timeline is about eight seconds, with completion/error fallback navigation.
-- **Status and limits:** conditional; JavaScript required. Reduced motion, modifier clicks, non-left clicks, downloads, external URLs and new-window targets retain native behavior. It does not delay homepage text or control About Oracle/widescreen previews.
-
-```ts
-theme: { effects: { enableHomePassage: true } },
-```
-
-With the switch off, these links navigate directly. It exposes no duration, scene-color or destination setting; do not add an unsupported homePassageDuration.
-
-## 6. Shared settings also used by the homepage
+## 5. Shared settings also used by the homepage
 
 <a id="shared-settings"></a>
 

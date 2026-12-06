@@ -1,5 +1,9 @@
 ---
 import '../styles/fragment-signal.css';
+import {
+  AVATAR_REACTION_MEDIA,
+  AVATAR_REACTION_PLACEHOLDER,
+} from '../scripts/avatar-reaction-media.js';
 import type { FragmentPreview } from '../utils/fragment-preview';
 
 interface Props {
@@ -36,16 +40,19 @@ const { entries, totalCount, avatar, archiveHref, labels } = Astro.props;
     </picture>
     {
       avatar.reactionSrc && (
-        <img
-          class="fragment-signal-avatar-reaction"
-          data-avatar-reaction
-          src={avatar.reactionSrc}
-          width="128"
-          height="2048"
-          loading="eager"
-          decoding="async"
-          alt=""
-        />
+        <picture class="fragment-signal-avatar-reaction-source">
+          <source media={AVATAR_REACTION_MEDIA} srcset={avatar.reactionSrc} />
+          <img
+            class="fragment-signal-avatar-reaction"
+            data-avatar-reaction
+            src={AVATAR_REACTION_PLACEHOLDER}
+            width="128"
+            height="2048"
+            loading="eager"
+            decoding="async"
+            alt=""
+          />
+        </picture>
       )
     }
   </summary>

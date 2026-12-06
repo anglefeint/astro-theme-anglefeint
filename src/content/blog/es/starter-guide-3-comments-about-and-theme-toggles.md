@@ -27,16 +27,14 @@ theme: {
     showFollow: true,
     showTrace: true,
   },
-  effects: { enableHomePassage: false },
 },
 ```
 
-| Campo                             | Predeterminado | Qué cambia                                                                                                                                                     |
-| --------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme.home.showInitialize`       | `true`         | Muestra el texto de arranque Initialize/done; false oculta esa sección.                                                                                        |
-| `theme.home.showFollow`           | `true`         | Muestra Wake Up/Follow; false lo oculta independientemente.                                                                                                    |
-| `theme.home.showTrace`            | `true`         | Muestra PIRATE SIGNAL/TRACE inferior; false lo oculta.                                                                                                         |
-| `theme.effects.enableHomePassage` | `false`        | Permite una transición Matrix de unos ocho segundos antes de navegar desde títulos de entradas del inicio; movimiento reducido conserva la navegación directa. |
+| Campo                       | Predeterminado | Qué cambia                                                              |
+| --------------------------- | -------------- | ----------------------------------------------------------------------- |
+| `theme.home.showInitialize` | `true`         | Muestra el texto de arranque Initialize/done; false oculta esa sección. |
+| `theme.home.showFollow`     | `true`         | Muestra Wake Up/Follow; false lo oculta independientemente.             |
+| `theme.home.showTrace`      | `true`         | Muestra PIRATE SIGNAL/TRACE inferior; false lo oculta.                  |
 
 No desactivan toda la lluvia de código ni cambian la paleta global. `showTrace` no controla la terminal inferior derecha de pantalla ancha.
 

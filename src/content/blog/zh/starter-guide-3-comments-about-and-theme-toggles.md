@@ -27,16 +27,14 @@ theme: {
     showFollow: true,
     showTrace: true,
   },
-  effects: { enableHomePassage: false },
 },
 ```
 
-| 字段                              | 默认值  | 改变什么                                                                              |
-| --------------------------------- | ------- | ------------------------------------------------------------------------------------- |
-| `theme.home.showInitialize`       | `true`  | 显示 Initialize／done 启动文字段；设为 false 隐藏该段                                 |
-| `theme.home.showFollow`           | `true`  | 显示 Wake Up／Follow 提示段；设为 false 独立隐藏                                      |
-| `theme.home.showTrace`            | `true`  | 显示首页底部的 PIRATE SIGNAL／TRACE 状态区；设为 false 隐藏该区                       |
-| `theme.effects.enableHomePassage` | `false` | 开启后，首页文章标题链接可触发约 8 秒的 Matrix 穿越后导航；减少动态效果时保持直接导航 |
+| 字段                        | 默认值 | 改变什么                                                        |
+| --------------------------- | ------ | --------------------------------------------------------------- |
+| `theme.home.showInitialize` | `true` | 显示 Initialize／done 启动文字段；设为 false 隐藏该段           |
+| `theme.home.showFollow`     | `true` | 显示 Wake Up／Follow 提示段；设为 false 独立隐藏                |
+| `theme.home.showTrace`      | `true` | 显示首页底部的 PIRATE SIGNAL／TRACE 状态区；设为 false 隐藏该区 |
 
 这些字段没有提供关闭整页代码雨或切换全站配色的能力。`showTrace` 也不是右下角宽屏终端的开关。
 

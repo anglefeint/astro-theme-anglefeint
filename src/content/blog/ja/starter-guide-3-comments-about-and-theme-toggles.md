@@ -27,16 +27,14 @@ theme: {
     showFollow: true,
     showTrace: true,
   },
-  effects: { enableHomePassage: false },
 },
 ```
 
-| 項目                              | 既定値  | 変更する内容                                                                                                |
-| --------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
-| `theme.home.showInitialize`       | `true`  | Initialize／done の起動文面。false でその段落を隠します。                                                   |
-| `theme.home.showFollow`           | `true`  | Wake Up／Follow の案内。false で独立して隠します。                                                          |
-| `theme.home.showTrace`            | `true`  | 下部 PIRATE SIGNAL／TRACE 状態領域。false で隠します。                                                      |
-| `theme.effects.enableHomePassage` | `false` | 有効時はホームの記事タイトルから約8秒の Matrix 演出後に移動します。動きを減らす場合は直接移動を維持します。 |
+| 項目                        | 既定値 | 変更する内容                                              |
+| --------------------------- | ------ | --------------------------------------------------------- |
+| `theme.home.showInitialize` | `true` | Initialize／done の起動文面。false でその段落を隠します。 |
+| `theme.home.showFollow`     | `true` | Wake Up／Follow の案内。false で独立して隠します。        |
+| `theme.home.showTrace`      | `true` | 下部 PIRATE SIGNAL／TRACE 状態領域。false で隠します。    |
 
 これらはページ全体のコード雨や全体配色を切り替える項目ではありません。`showTrace` も右下のワイド画面用ターミナルのスイッチではありません。
 

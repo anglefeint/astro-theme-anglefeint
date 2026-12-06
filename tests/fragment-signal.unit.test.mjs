@@ -88,7 +88,7 @@ test('signal dismissal stays local while other widgets are used, with header tra
   }
 });
 
-test('reaction decoding starts at mount and only enables hover after readiness, with safe teardown', async () => {
+test('eligible reaction decodes after loading and only enables hover after readiness, with safe teardown', async () => {
   const keys = ['window', 'document'];
   const saved = keys.map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
   try {
@@ -96,6 +96,8 @@ test('reaction decoding starts at mount and only enables hover after readiness, 
     globalThis.document = new globalThis.EventTarget();
     const root = new globalThis.EventTarget();
     root.dataset = {};
+    globalThis.window.matchMedia = () =>
+      Object.assign(new globalThis.EventTarget(), { matches: true });
     const reaction = new globalThis.EventTarget();
     let finishDecode;
     let decodeCalls = 0;
@@ -120,10 +122,12 @@ test('reaction decoding starts at mount and only enables hover after readiness, 
         'img[data-avatar-reaction]': reaction,
       })[selector] ?? null;
     const dispose = initFragmentSignal(root);
-    assert.equal(decodeCalls, 1, 'decoding begins without waiting for hover');
+    assert.equal(decodeCalls, 0, 'an incomplete image is not decoded');
     assert.equal(root.dataset.avatarReady, undefined);
     reaction.complete = true;
     reaction.naturalWidth = 128;
+    reaction.dispatchEvent(new globalThis.Event('load'));
+    assert.equal(decodeCalls, 1, 'eligible loaded image decodes without waiting for hover');
     finishDecode();
     await Promise.resolve();
     assert.equal(root.dataset.avatarReady, 'true');

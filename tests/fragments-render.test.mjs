@@ -34,6 +34,19 @@ test(
       await fixture.build();
       for (const locale of fragmentLocales) {
         doc = parse(await fixture.read(`${locale}/fragments/index.html`));
+        assert.equal(doc.querySelector('body').getAttribute('class'), 'starcraft-page');
+        assert.equal(doc.querySelector('[data-cyber-layer]'), null);
+        assert.equal(doc.querySelector('[data-cyber-spotlight]'), null);
+        assert.equal(doc.querySelector('[data-cyber-rain]'), null);
+        assert.equal(doc.querySelector('[data-pagination-component="cyber"]'), null);
+        assert.equal(doc.querySelector('.cyber-content'), null);
+        assert(doc.querySelector('.fragments-space'));
+        for (const sheet of doc.querySelectorAll('link[rel="stylesheet"]')) {
+          assert.doesNotMatch(
+            sheet.getAttribute('href'),
+            /theme-cyber|blog-list|music-scenes\/cyber/
+          );
+        }
         const backTop = doc.querySelector('[data-back-to-top]');
         assert(backTop, `${locale} uses shared back-to-top`);
         assert.equal(backTop.getAttribute('data-back-to-top-layout'), 'feed');
@@ -87,8 +100,8 @@ test(
           links.indexOf(`/${locale}/fragments/`) === links.indexOf(`/${locale}/decoder/`) + 1
         );
         const secondPage = parse(await fixture.read(`${locale}/fragments/2/index.html`));
-        const pagination = secondPage.querySelector('[data-pagination-component="cyber"]');
-        assert.ok(pagination, `${locale} uses the shared Cyber pagination`);
+        const pagination = secondPage.querySelector('[data-pagination-component="starcraft"]');
+        assert.ok(pagination, `${locale} uses independent StarCraft pagination`);
         assert.equal(
           pagination.querySelector('[aria-current="page"]').getAttribute('href'),
           `/${locale}/fragments/2/`
@@ -176,7 +189,7 @@ test(
         repaged.querySelector('meta[property="og:image"]').getAttribute('content'),
         /\/site-share\.jpg\?v=[a-f0-9]{12}$/
       );
-      assert.equal(repaged.querySelector('[data-pagination-component="cyber"]'), null);
+      assert.equal(repaged.querySelector('[data-pagination-component="starcraft"]'), null);
       assert.equal(
         repaged
           .querySelector('[data-fragment-id="First001"] [data-fragment-link]')

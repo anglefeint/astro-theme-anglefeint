@@ -187,16 +187,55 @@ async function playerFixture({
     }
   }
   let imageAttempts = 0;
+  let sizeCallback;
+  let disconnected = 0;
+  const measured = { width: 34, height: 25.5 };
+  stage.getBoundingClientRect = () => measured;
+  const canvases = [];
+  function createCanvas() {
+    const result = { className: '', style: {}, getContext: () => ctx, remove() {}, writes: 0 };
+    let width = 300,
+      height = 150;
+    Object.defineProperties(result, {
+      width: {
+        get: () => width,
+        set(value) {
+          width = value;
+          result.writes++;
+        },
+      },
+      height: {
+        get: () => height,
+        set(value) {
+          height = value;
+          result.writes++;
+        },
+      },
+    });
+    canvases.push(result);
+    return result;
+  }
   const context = vm.createContext({
     createEffectScope: () => scope,
     createDecoderPool: () => createDecoderPool(Decoder),
     document: {
       hidden: false,
-      createElement: () => ({ className: '', style: {}, getContext: () => ctx, remove() {} }),
+      createElement: createCanvas,
     },
     window: { location: { href: 'https://example.com/en/post/' }, devicePixelRatio: 1 },
     performance: { now: () => now },
     fetch: async () => ({ arrayBuffer: async () => new ArrayBuffer(1) }),
+    ResizeObserver: class {
+      constructor(callback) {
+        sizeCallback = callback;
+      }
+      observe(target) {
+        assert.equal(target, stage);
+      }
+      disconnect() {
+        disconnected++;
+      }
+    },
     ImageDecoder: Decoder,
     ArrayBuffer,
     URL,
@@ -231,6 +270,10 @@ async function playerFixture({
   };
   return {
     decoders,
+    canvases,
+    measured,
+    resize: () => sizeCallback(),
+    disconnected: () => disconnected,
     frames,
     timers,
     flush,
@@ -303,4 +346,30 @@ test('preload timeout closes a pending decoder and safely discards its eventual 
   assert.equal(f.frames[0].closes, 1);
   assert.equal(f.timers.size, 0);
   f.dispose();
+});
+
+test('monitor canvas follows expansion, skips unchanged/hidden sizes and disconnects after playback', async () => {
+  const f = await playerFixture();
+  try {
+    f.start();
+    await f.flush();
+    const canvas = f.canvases[0];
+    assert.equal(canvas.width, 34);
+    f.measured.width = 246;
+    f.measured.height = 181;
+    f.resize();
+    assert.equal(canvas.width, 246);
+    assert.equal(canvas.height, 181);
+    const writes = canvas.writes;
+    f.resize();
+    assert.equal(canvas.writes, writes);
+    f.measured.width = 0;
+    f.measured.height = 0;
+    f.resize();
+    assert.equal(canvas.writes, writes);
+    for (let i = 0; i < 500 && (await f.tick()); i++);
+    assert.equal(f.disconnected(), 1);
+  } finally {
+    f.dispose();
+  }
 });

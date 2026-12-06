@@ -11,6 +11,7 @@ const { variant = 'blog' } = Astro.props;
 <script>
   import { initCyberRainAndDust } from '../scripts/cyber-rain-dust.js';
   initCyberRainAndDust();
+  document.addEventListener('astro:page-load', initCyberRainAndDust);
 </script>
 
 <style is:global>

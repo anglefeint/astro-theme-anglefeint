@@ -11,14 +11,29 @@ function fixture() {
   viewport.scrollTo = (value) => viewport.calls.push(value);
   const button = new globalThis.EventTarget();
   const classes = new Set();
+  let writes = 0;
+  let tabIndex;
+  Object.defineProperty(button, 'tabIndex', {
+    get: () => tabIndex,
+    set(value) {
+      writes++;
+      tabIndex = value;
+    },
+  });
   button.classList = {
-    toggle: (name, value) => (value ? classes.add(name) : classes.delete(name)),
+    toggle: (name, value) => {
+      writes++;
+      return value ? classes.add(name) : classes.delete(name);
+    },
     remove: (name) => classes.delete(name),
   };
   const attributes = new Map();
-  button.setAttribute = (name, value) => attributes.set(name, value);
+  button.setAttribute = (name, value) => {
+    writes++;
+    attributes.set(name, value);
+  };
   const page = { documentElement: { scrollTop: 0 } };
-  return { viewport, button, classes, attributes, page };
+  return { viewport, button, classes, attributes, page, writes: () => writes };
 }
 
 test('shared control shows past 400px, restores keyboard state and hides on return', () => {
@@ -56,4 +71,30 @@ test('click respects current reduced motion and disposal prevents duplicate hand
   f.button.dispatchEvent(new globalThis.Event('click'));
   assert.equal(f.viewport.calls.length, 3);
   dispose();
+});
+
+test('scroll and resize write only when the 400px visibility boundary is crossed', () => {
+  const f = fixture();
+  const dispose = bindBackToTop(f.button, f);
+  try {
+    assert.equal(f.writes(), 3, 'initialize all three visual/accessibility properties');
+    for (const y of [0, 50, 300, 400]) {
+      f.viewport.scrollY = y;
+      f.viewport.dispatchEvent(new globalThis.Event('scroll'));
+      f.viewport.dispatchEvent(new globalThis.Event('resize'));
+    }
+    assert.equal(f.writes(), 3);
+    for (const y of [401, 500, 800]) {
+      f.viewport.scrollY = y;
+      f.viewport.dispatchEvent(new globalThis.Event('scroll'));
+    }
+    assert.equal(f.writes(), 6);
+    assert.equal(f.attributes.get('aria-hidden'), 'false');
+    f.viewport.scrollY = 400;
+    f.viewport.dispatchEvent(new globalThis.Event('scroll'));
+    assert.equal(f.writes(), 9);
+    assert.equal(f.button.tabIndex, -1);
+  } finally {
+    dispose();
+  }
 });

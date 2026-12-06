@@ -177,24 +177,7 @@ i18n: {
 
 O exemplo mostra caminho e tipo, sem ultrapassar a prioridade de site.hero. Não apague padrões nem altere dependências para editar a apresentação inicial.
 
-## 5. Passagem Matrix ao clicar em artigos
-
-<a id="home-passage"></a>
-
-### `theme.effects.enableHomePassage`
-
-- **Tipo:** `boolean`.
-- **Padrão do tema:** `false`.
-- **Efeito:** em cliques comuns nos títulos de recentes e entradas de blog marcadas da navegação inicial, executa a passagem Matrix antes de navegar. A sequência normal dura cerca de 8 segundos e tem navegação alternativa após conclusão ou falha.
-- **Estado e limites:** condicional, exige JavaScript. Redução de movimento, teclas modificadoras, botões que não sejam o esquerdo, downloads, links externos ou de nova janela preservam a ação nativa. Não atrasa o corpo inicial nem controla Oracle de About ou a prévia do terminal largo.
-
-```ts
-theme: { effects: { enableHomePassage: true } },
-```
-
-Quando desligado, os links navegam diretamente. Essa opção booleana não configura duração, cores ou destino; não acrescente homePassageDuration ou outros campos não publicados.
-
-## 6. Opções compartilhadas usadas na página inicial
+## 5. Opções compartilhadas usadas na página inicial
 
 <a id="shared-settings"></a>
 

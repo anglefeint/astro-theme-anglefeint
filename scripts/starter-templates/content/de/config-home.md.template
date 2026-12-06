@@ -177,24 +177,7 @@ i18n: {
 
 Das Beispiel zeigt Pfad und Typ, umgeht aber nicht site.hero mit höherer Priorität. Lösche keine Vorgaben und ändere keine Abhängigkeiten für die Einführung.
 
-## 5. Matrix-Passage beim Artikel-Klick
-
-<a id="home-passage"></a>
-
-### `theme.effects.enableHomePassage`
-
-- **Typ:** `boolean`.
-- **Theme-Standard:** `false`.
-- **Wirkung:** Normale Klicks auf aktuelle Artikeltitel und markierte Blog-Navigation spielen vor Navigation eine Matrix-Passage. Der reguläre Ablauf dauert etwa acht Sekunden und besitzt Abschluss-/Fehler-Fallbacks zur Navigation.
-- **Status und Grenzen:** bedingt, benötigt JavaScript. Reduzierte Bewegung, Modifikatortasten, andere Maustasten, Downloads, externe Links und neue Fenster behalten natives Verhalten. Verzögert nicht den Haupttext und steuert weder About Oracle noch Breitbild-Vorschau.
-
-```ts
-theme: { effects: { enableHomePassage: true } },
-```
-
-Deaktiviert navigieren Links direkt. Der Schalter bietet keine Dauer-, Farb- oder Zielkonfiguration. Ergänze keine unveröffentlichten Felder wie homePassageDuration.
-
-## 6. Gemeinsame Einstellungen auf der Startseite
+## 5. Gemeinsame Einstellungen auf der Startseite
 
 <a id="shared-settings"></a>
 

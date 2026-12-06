@@ -50,7 +50,6 @@ export const THEME_CONFIG = defineThemeConfig({
         { label: 'View on GitHub', href: 'https://github.com/anglefeint/astro-theme-anglefeint' },
       ],
     },
-    effects: { enableHomePassage: false },
     music: {
       enabled: true,
       tracks: [

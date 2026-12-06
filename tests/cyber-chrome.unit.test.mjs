@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initCyberChrome } from '../packages/theme/src/scripts/cyber-chrome.js';
 
-test('archive chrome follows wrapped navigation and controls, restores and excludes Fragments', () => {
+test('archive chrome follows wrapped navigation and controls, restores and ignores non-Cyber shells', () => {
   const names = ['window', 'document', 'ResizeObserver'];
   const previous = names.map((name) => Object.getOwnPropertyDescriptor(globalThis, name));
   const window = new EventTarget(),
@@ -17,13 +17,11 @@ test('archive chrome follows wrapped navigation and controls, restores and exclu
   };
   let headerHeight = 56,
     controlsHeight = 0,
-    fragments = false,
     hasControls = true;
   const header = { getBoundingClientRect: () => ({ height: headerHeight }) };
   const controls = { getBoundingClientRect: () => ({ height: controlsHeight }) };
   const main = {
-    querySelector: (selector) =>
-      selector === '[data-fragments]' ? (fragments ? {} : null) : hasControls ? controls : null,
+    querySelector: () => (hasControls ? controls : null),
   };
   document.querySelector = (selector) => (selector === 'main.cyber-content' ? main : header);
   const observers = [];
@@ -68,7 +66,7 @@ test('archive chrome follows wrapped navigation and controls, restores and exclu
     initCyberChrome();
     assert.deepEqual(observers[2].targets, [header]);
     assert.equal(values.has('--blog-controls-height'), false);
-    fragments = true;
+    document.querySelector = () => null;
     initCyberChrome();
     assert.equal(observers.length, 3);
     assert.equal(values.size, 0);

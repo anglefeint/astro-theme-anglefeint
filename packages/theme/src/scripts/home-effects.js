@@ -4,7 +4,7 @@ import { createEffectScope, mountOptionalEffect } from './effects/lifecycle.js';
 import { initHomeMatrix } from './home-matrix.js';
 import { createHomeMirror } from './home-mirror.js';
 import { initHomeRabbitDecode } from './home-rabbit-decode.js';
-import { initHomePassage } from './home-passage.js';
+// Shared presentation for the interaction-loaded inline preview and About Oracle.
 import '../styles/home-passage.css';
 
 const instances = new WeakMap();
@@ -39,9 +39,8 @@ export function initHomeEffects() {
     return () => detachMirror?.();
   });
   const rabbits = mount('rabbit', initHomeRabbitDecode);
-  const passage = mount('passage', initHomePassage);
   const preview = mount('signal preview', () => initSignalPreview(listeners.signal));
-  const controls = [rain, mirror, rabbits, passage, preview].filter(Boolean);
+  const controls = [rain, mirror, rabbits, preview].filter(Boolean);
   let frozen = false,
     disposed = false;
   const sync = () => {
@@ -56,10 +55,8 @@ export function initHomeEffects() {
     preview?.resume();
     if (reduced.matches) {
       rain?.pause();
-      passage?.pause();
     } else {
       rain?.resume();
-      passage?.resume();
     }
   };
   const pause = () => {

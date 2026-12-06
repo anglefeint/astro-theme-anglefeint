@@ -126,7 +126,6 @@ export interface ThemeConfig {
     };
     effects: {
       enableRedQueen: boolean;
-      enableHomePassage: boolean;
     };
     comments: {
       /** Opt in to one discussion per locale-independent article slug. */

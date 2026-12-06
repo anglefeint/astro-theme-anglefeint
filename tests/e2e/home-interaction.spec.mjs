@@ -1,15 +1,17 @@
-/* global window, CanvasRenderingContext2D */
+/* global window, document, CanvasRenderingContext2D */
 import { test, expect } from '@playwright/test';
 
 test.use({ screenshot: 'off', viewport: { width: 1600, height: 900 } });
 
-test('pointer movement wakes rain glyphs inside the existing renderer', async ({ page }) => {
+test('pointer movement retains chrome feedback without waking rain glyphs', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.addInitScript(() => {
     window.awakenedGlyphs = 0;
+    window.rainGlyphs = 0;
     const original = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (...args) {
       if (this.canvas.id === 'matrix-bg') {
+        window.rainGlyphs++;
         const channels = String(this.fillStyle)
           .match(/[\d.]+/g)
           ?.map(Number);
@@ -36,7 +38,14 @@ test('pointer movement wakes rain glyphs inside the existing renderer', async ({
   ]) {
     await page.mouse.move(x, y, { steps: 8 });
   }
-  await expect.poll(() => page.evaluate(() => window.awakenedGlyphs)).toBeGreaterThan(0);
+  await expect.poll(() => page.evaluate(() => window.rainGlyphs)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.awakenedGlyphs)).toBe(0);
+  expect(await page.evaluate(() => document.body.style.getPropertyValue('--matrix-mx'))).toBe(
+    '1400px'
+  );
+  expect(await page.evaluate(() => document.body.style.getPropertyValue('--matrix-my'))).toBe(
+    '700px'
+  );
 });
 
 test('door proximity reveals a hint without opening or mounting the passage', async ({ page }) => {

@@ -1,7 +1,6 @@
 export const TOTAL_DURATION_MS = 8000;
 export const SCREEN_EXPAND_MS = 2500;
 export const PASSAGE_DURATION_MS = TOTAL_DURATION_MS - SCREEN_EXPAND_MS;
-export const PASSAGE_FALLBACK_MS = TOTAL_DURATION_MS + 1500;
 // Fixed views share the original camera path; only environmental time keeps advancing.
 export function passageProgress(mode, progress) {
   if (mode === 'corridor') return 0.06;

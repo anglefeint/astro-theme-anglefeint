@@ -1,0 +1,88 @@
+---
+import type { PaginationModel } from '../../utils/pagination';
+import '../../styles/starcraft-pagination.css';
+interface Props {
+  model: PaginationModel;
+  blogRoot: string;
+  labels: {
+    previous: string;
+    next: string;
+    paginationAria: string;
+    jumpTo: string;
+    jumpInputLabel: string;
+    jumpGo: string;
+  };
+  config: { jump: { enabled: boolean; enterToGo: boolean } };
+}
+const { model, blogRoot, labels, config } = Astro.props;
+const href = (page: number) => (page === 1 ? blogRoot : `${blogRoot}${page}/`);
+---
+
+{
+  model.totalPages > 1 && (
+    <div class="pagination-wrap" data-pagination-component="starcraft">
+      <nav class="pagination" aria-label={labels.paginationAria}>
+        {model.currentPage > 1 && (
+          <a class="pg-item pg-nav" href={href(model.currentPage - 1)} aria-label={labels.previous}>
+            {labels.previous}
+          </a>
+        )}
+        {model.items.map((item) =>
+          item.kind === 'ellipsis' ? (
+            <span class="pg-item pg-ellipsis" aria-hidden="true">
+              ...
+            </span>
+          ) : (
+            <a
+              class:list={['pg-item', { current: item.page === model.currentPage }]}
+              href={href(item.page)}
+              aria-current={item.page === model.currentPage ? 'page' : undefined}
+            >
+              {item.page}
+            </a>
+          )
+        )}
+        {model.currentPage < model.totalPages && (
+          <a class="pg-item pg-nav" href={href(model.currentPage + 1)} aria-label={labels.next}>
+            {labels.next}
+          </a>
+        )}
+      </nav>
+      {config.jump.enabled && model.showJump && (
+        <form
+          class="pagination-jump"
+          data-blog-root={blogRoot}
+          data-total-pages={String(model.totalPages)}
+          data-enter-to-go={config.jump.enterToGo ? 'true' : 'false'}
+          aria-label={labels.jumpTo}
+        >
+          <label class="sr-only" for="pagination-jump-input">
+            {labels.jumpInputLabel}
+          </label>
+          <span class="pagination-jump-label">{labels.jumpTo}</span>
+          <input
+            id="pagination-jump-input"
+            class="pagination-jump-input"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            value={model.currentPage}
+          />
+          <button type="submit" class="pagination-jump-btn">
+            {labels.jumpGo}
+          </button>
+        </form>
+      )}
+    </div>
+  )
+}
+<script>
+  import { bindPaginationJump } from '../../scripts/pagination-jump.js';
+  function init() {
+    document
+      .querySelectorAll('[data-pagination-component="starcraft"] .pagination-jump')
+      .forEach(bindPaginationJump);
+  }
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

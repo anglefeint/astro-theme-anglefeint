@@ -14,6 +14,9 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
   var frameMs = 1000 / fps;
   var points = [];
   var edges = [];
+  var width = 0;
+  var height = 0;
+  var pixelRatio = 0;
 
   function seededRandom(seed) {
     var s = seed >>> 0;
@@ -24,14 +27,23 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
   }
 
   function resize() {
-    var rect = canvas.getBoundingClientRect();
+    // CSS drift transforms must not feed back into the graph's layout dimensions.
+    var w = canvas.clientWidth;
+    var h = canvas.clientHeight;
     var dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
-    canvas.width = Math.max(2, Math.round(rect.width * dpr));
-    canvas.height = Math.max(2, Math.round(rect.height * dpr));
+    if (w <= 0 || h <= 0) return false;
+    if (width === w && height === h && pixelRatio === dpr) return false;
+    var geometryChanged = width !== w || height !== h;
+    width = w;
+    height = h;
+    pixelRatio = dpr;
+    var backingWidth = Math.max(2, Math.round(w * dpr));
+    var backingHeight = Math.max(2, Math.round(h * dpr));
+    if (canvas.width !== backingWidth) canvas.width = backingWidth;
+    if (canvas.height !== backingHeight) canvas.height = backingHeight;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!geometryChanged) return true;
 
-    var w = rect.width;
-    var h = rect.height;
     var rand = seededRandom(0xa13f09);
     var count = Math.max(20, Math.min(36, Math.round((w * h) / 32000)));
     var connectDist = Math.min(160, Math.max(90, Math.min(w, h) * 0.18));
@@ -59,6 +71,7 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
       }
       if (edges.length >= maxEdges) break;
     }
+    return true;
   }
 
   function render(ts) {
@@ -70,8 +83,8 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
 
     last = ts;
     var t = (ts - start) * 0.001;
-    var w = canvas.clientWidth;
-    var h = canvas.clientHeight;
+    var w = width;
+    var h = height;
     ctx.clearRect(0, 0, w, h);
 
     for (var i = 0; i < edges.length; i++) {
@@ -148,9 +161,12 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
   resize();
   render(performance.now());
 
-  scope.listen(window, 'resize', resize, { passive: true });
+  const onResize = () => {
+    if (resize() && prefersReducedMotion) render(performance.now());
+  };
+  scope.listen(window, 'resize', onResize, { passive: true });
   if (observeResize) {
-    const observer = new ResizeObserver(resize);
+    const observer = new ResizeObserver(onResize);
     observer.observe(canvas);
     scope.add(() => observer.disconnect());
   }

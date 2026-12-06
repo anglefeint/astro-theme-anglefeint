@@ -177,24 +177,7 @@ i18n: {
 
 El ejemplo documenta ruta/tipo, sin imponerse al site.hero de mayor prioridad. No elimines valores ni modifiques dependencias para cambiar la presentación.
 
-## 5. Transición Matrix al abrir una entrada
-
-<a id="home-passage"></a>
-
-### `theme.effects.enableHomePassage`
-
-- **Tipo:** `boolean`.
-- **Predeterminado del tema:** `false`.
-- **Función:** los clics normales de inicio en títulos recientes y navegación de blog marcada reproducen la transición antes de navegar. Dura unos ocho segundos y navega al completarse o por recuperación ante error.
-- **Estado y límites:** condicional, requiere JavaScript. Movimiento reducido, modificadores, botones distintos al izquierdo, descargas, URLs externas y nuevas ventanas conservan conducta nativa. No retrasa el texto de inicio ni controla Oracle/pasillo de About o pantalla ancha.
-
-```ts
-theme: { effects: { enableHomePassage: true } },
-```
-
-Apagado, navega directamente. No ofrece duración, colores ni destino configurables; no añadas homePassageDuration inexistente.
-
-## 6. Ajustes compartidos también usados en inicio
+## 5. Ajustes compartidos también usados en inicio
 
 <a id="shared-settings"></a>
 

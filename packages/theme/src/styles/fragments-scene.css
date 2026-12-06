@@ -1,0 +1,278 @@
+/* Fragments-only temple frames and alloy controls; no inherited effect resets. */
+body.starcraft-page {
+  .fragments-feed .fragment-card {
+    border: 16px solid transparent;
+    border-image: url('../assets/theme/frames/fragment-temple-frame.svg') 32 stretch;
+    background: transparent;
+    background-clip: padding-box;
+    box-shadow: inset 0 0 0 1px rgba(87, 82, 113, 0.25);
+  }
+  .fragments-feed .fragment-card::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: -21px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 22px;
+    background: linear-gradient(105deg, #17152c 10%, #655582 45%, #302444 50%, #19172e 85%);
+    clip-path: polygon(48% 0, 82% 22%, 100% 72%, 50% 100%, 0 76%, 22% 26%);
+    pointer-events: none;
+  }
+  .fragments-feed .fragment-card::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 8px -11px;
+    width: auto;
+    height: auto;
+    background:
+      url('../assets/theme/frames/fragment-temple-glyphs.svg') left center / 7px 28px no-repeat,
+      url('../assets/theme/frames/fragment-temple-glyphs.svg') right center / 7px 28px no-repeat;
+    pointer-events: none;
+  }
+  .fragments-feed .link-actions {
+    --link-action-color: #94a3b2;
+    --link-action-hover: #ffe39a;
+  }
+  .fragments-feed .fragment-date {
+    color: #94a3b2;
+    text-shadow: 0 1px 0 #05080d;
+  }
+  .fragments-feed .fragment-date {
+    font-family: 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+  }
+  .fragments-feed a.fragment-date {
+    color: #daf5f7;
+    text-shadow: 0 0 4px #74dfff33;
+  }
+  .fragments-feed a.fragment-date .fragment-date-chevron {
+    --fragment-blade-edge: #9befff;
+    --fragment-blade-core: #f0ffff;
+    --fragment-blade-core-opacity: 0.95;
+    filter: drop-shadow(0 0 1px #ceffffaa) drop-shadow(0 0 4px #65cfff66);
+  }
+  .fragments-feed a.fragment-date:is(:hover, :focus-visible) {
+    color: #efffff;
+    text-shadow:
+      0 0 2px #ffffffbb,
+      0 0 7px #7be8ffcc,
+      0 0 15px #40aaff88;
+  }
+  .fragments-feed a.fragment-date:is(:hover, :focus-visible) .fragment-date-chevron {
+    --fragment-blade-edge: #8decff;
+    --fragment-blade-core: #ffffff;
+    --fragment-blade-core-opacity: 1;
+    filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px #8dedffff)
+      drop-shadow(0 0 9px #52c9ffcc) drop-shadow(0 0 15px #367cff80);
+  }
+  .fragments-feed .fragment-card :is(h2, h3) {
+    color: #cdd3d9;
+    font-family: 'Verdana', 'Geneva', 'Atkinson', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    line-height: 1.45;
+    text-shadow:
+      0 -1px 0 #d4e0ea26,
+      0 1px 0 #454f5c,
+      0 2px 0 #05080e;
+  }
+  .fragments-feed .fragment-card h2 {
+    margin-top: 0.2rem;
+    padding-bottom: 0.4rem;
+    background: linear-gradient(90deg, #b39b56 0 1.2rem, #35404d 1.2rem, transparent) left bottom /
+      min(14rem, 65%) 1px no-repeat;
+  }
+  .fragments-feed .fragment-body a {
+    color: #c5d3e3;
+    text-shadow: none;
+  }
+  .fragments-feed [data-fragment-comments] {
+    color: #d8cba6;
+    border: 2px solid;
+    border-color: #90775a #4b3540 #382832 #70513e;
+    border-radius: 9px 6px 10px 5px;
+    background:
+      radial-gradient(ellipse at 20% 0%, #98765340, transparent 55%),
+      linear-gradient(160deg, #302331, #1b151f);
+    box-shadow:
+      inset 0 0 0 1px #b49a6d33,
+      inset 0 1px 1px #ae8d5a22,
+      inset 0 -2px 2px #100b14;
+    text-shadow: 0 1px 1px #09060b;
+  }
+  .fragments-feed [data-fragment-comments]:is(:hover, :focus-visible) {
+    color: #f0dfad;
+    border-color: #b29a73 #705063 #50384a #96724f;
+    background:
+      radial-gradient(ellipse at 20% 0%, #ab89534d, transparent 55%),
+      linear-gradient(160deg, #3b2b3b, #241a29);
+    box-shadow:
+      inset 0 0 0 1px #cfb17c44,
+      inset 0 1px 1px #ae8d5a33,
+      inset 0 -2px 2px #100b14;
+  }
+  .fragments-feed [data-fragment-comments]:focus-visible {
+    outline: 2px solid #d8cba6;
+    outline-offset: 3px;
+  }
+  .pagination .pg-item,
+  .pagination-jump-btn {
+    position: relative;
+    box-sizing: border-box;
+    min-width: 52px;
+    min-height: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    padding-block: 0;
+    border: 2px solid;
+    border-color: #414b4f #0c1318 #04070b #242b2e;
+    border-radius: 1px;
+    background:
+      radial-gradient(ellipse at 0% 100%, #9b593311, transparent 65%),
+      radial-gradient(ellipse at 28% 0%, #ffffff30, #ffffff0b 32%, transparent 64%) center top /
+        100% 36% no-repeat,
+      var(--bc-face, linear-gradient(#070b0f, #020406 40%, #000102 65%, #030609));
+    color: #d7d9d4;
+    font-family: 'Verdana', 'Geneva', 'Atkinson', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    line-height: 1;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: 0.025em;
+    text-shadow: 0 1px 0 #020409;
+    box-shadow:
+      inset 0 0 0 1px #05080d,
+      inset 0 0 0 3px #1b2224,
+      inset 0 0 0 4px #060a10,
+      0 1px 0 #020407;
+  }
+  .pagination .pg-item:not(.current):not(.pg-ellipsis) {
+    --bc-face: linear-gradient(#0f1215, #06090c 45%, #010203);
+    box-shadow:
+      inset 0 0 0 1px #070a0c,
+      inset 0 0 0 3px #1f2728,
+      inset 0 1px 1px 3px #cdd4cd1f,
+      inset 0 -2px 3px 3px #000c,
+      0 1px 0 #020407;
+  }
+  .pagination .pg-item:is(:hover, :focus-visible),
+  .pagination-jump-btn:is(:hover, :focus-visible) {
+    color: #e1e9e8;
+    border-color: #637075 #233238 #101a20 #3d484d;
+    box-shadow:
+      inset 0 0 0 1px #070d15,
+      inset 0 0 0 3px #29363c,
+      inset 0 0 0 4px #070c14,
+      0 1px 0 #020407;
+  }
+  .pagination .pg-item.current {
+    --bc-face: linear-gradient(#000102, #030609);
+    color: #bfeaff;
+    box-shadow:
+      inset 0 0 0 1px #04080e,
+      inset 0 0 0 3px #1b2224,
+      inset 0 0 0 4px #04070c,
+      inset 0 0 9px 5px #000e,
+      0 1px 0 #020407;
+  }
+  .pagination .pg-item.current::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 2px solid;
+    border-color: #010203 #222829 #444b49 #080b0c;
+    box-shadow:
+      0 0 0 1px #010203,
+      inset 0 0 0 1px #0f1215;
+    pointer-events: none;
+  }
+  .pagination .pg-item.pg-ellipsis {
+    min-width: 0;
+    width: 1.2rem;
+    padding-inline: 0.15rem;
+    border: 0;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: #9cbbc6;
+    font-family: 'Consolas', 'Liberation Mono', monospace;
+    letter-spacing: 0.12em;
+    text-shadow: none;
+    font-size: 0;
+    opacity: 1;
+  }
+  .pagination .pg-item.pg-ellipsis::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow:
+      -6px 0 currentColor,
+      6px 0 currentColor;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .pagination-jump {
+    border-color: #28323d;
+    border-radius: 2px;
+    background: #0c1118d9;
+  }
+  .pagination-jump-label {
+    color: #9eaab5;
+  }
+  .pagination-jump-input {
+    color: #d3dbe1;
+    border-color: #2e3c4a;
+    border-radius: 2px;
+    background: #070c12;
+    font-variant-numeric: tabular-nums;
+  }
+  .pagination .pg-item:focus-visible,
+  .pagination-jump-btn:focus-visible,
+  .pagination-jump-input:focus {
+    outline: 2px solid #b2dfea;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  .ai-back-to-top {
+    color: #d8cba6;
+    border: 3px solid;
+    border-color: #90775a #4b3540 #382832 #70513e;
+    border-radius: 42% 36% 43% 34%;
+    background:
+      radial-gradient(ellipse at 22% 15%, #98765355, transparent 38%),
+      radial-gradient(ellipse at 80% 85%, #5a354c55, transparent 45%),
+      radial-gradient(ellipse, #302331, #1b151f 72%);
+    box-shadow:
+      inset 0 0 0 1px #b49a6d44,
+      inset 2px 2px 3px #ae8d5a22,
+      inset -2px -3px 3px #100b14,
+      0 3px 8px #0008;
+    text-shadow: 0 1px 1px #09060b;
+    backdrop-filter: none;
+  }
+  .ai-back-to-top:is(:hover, :focus-visible) {
+    color: #f0dfad;
+    border-color: #b29a73 #705063 #50384a #96724f;
+    box-shadow:
+      inset 0 0 0 1px #cfb17c66,
+      inset 2px 2px 3px #ae8d5a33,
+      inset -2px -3px 3px #100b14,
+      0 3px 8px #0008;
+  }
+  .ai-back-to-top:focus-visible {
+    outline: 2px solid #d8cba6;
+    outline-offset: 4px;
+  }
+  /* Brood War atmosphere: alloy, organic shadow and psionic light share one instrument. */
+}

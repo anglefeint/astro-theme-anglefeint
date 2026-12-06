@@ -49,7 +49,6 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `theme.home.showInitialize`                                           | [시작 안내 스위치](/ko/blog/config-home/#startup-switches)                 |
 | `theme.home.showFollow`                                               | [시작 안내 스위치](/ko/blog/config-home/#startup-switches)                 |
 | `theme.home.showTrace`                                                | [시작 안내 스위치](/ko/blog/config-home/#startup-switches)                 |
-| `theme.effects.enableHomePassage`                                     | [클릭 이동 효과](/ko/blog/config-home/#home-passage)                       |
 | `i18n.locales.<locale>.messages.home.latest`                          | [홈 UI 문구](/ko/blog/config-home/#home-messages)                          |
 | `i18n.locales.<locale>.messages.home.viewAll`                         | [홈 UI 문구](/ko/blog/config-home/#home-messages)                          |
 | `i18n.locales.<locale>.messages.home.noPosts`                         | [홈 UI 문구](/ko/blog/config-home/#home-messages)                          |

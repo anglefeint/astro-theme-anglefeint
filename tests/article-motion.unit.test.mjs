@@ -80,6 +80,7 @@ async function fixture(
     {
       ...imports,
       initArticleMotion,
+      initArticleChrome: init('chrome'),
       initCodeCopy: init('copy'),
       initSectionLinks: init('sections'),
       initImagePreview: init('images'),
@@ -179,7 +180,7 @@ test('failed motion startup releases its listener/resources without removing rea
     globalThis.console.warn = warn;
   }
   assert.equal(warnings.length, 1);
-  assert.deepEqual([...f.active.keys()], ['copy', 'sections', 'images', 'progress']);
+  assert.deepEqual([...f.active.keys()], ['chrome', 'copy', 'sections', 'images', 'progress']);
   const count = f.calls.length;
   f.change(true);
   f.window.dispatchEvent(new globalThis.Event('pageshow'));

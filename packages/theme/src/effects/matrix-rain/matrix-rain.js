@@ -1,4 +1,5 @@
 import { MATRIX_CHARACTERS as chars, MATRIX_CODE_FONT as matrixFont } from './glyphs.js';
+import { createHeadGlyphCache } from './head-glyph-cache.js';
 const instances = new WeakMap();
 
 /**
@@ -13,6 +14,11 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  const heads = createHeadGlyphCache({
+    characters: chars,
+    fontFamily: matrixFont,
+    fonts: document.fonts,
+  });
 
   let animationId = 0;
   let running = false;
@@ -29,12 +35,6 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
   const frameIntervalMs = 1000 / matrixFps;
   let width = 0;
   let height = 0;
-  let offsetX = 0,
-    offsetY = 0;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  let pointerX = -1000,
-    pointerY = -1000,
-    pointerAt = -Infinity;
 
   function randomChar() {
     return chars[Math.floor(Math.random() * chars.length)];
@@ -45,8 +45,6 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
     const rect = sizing === 'viewport' ? null : canvas.getBoundingClientRect();
     width = rect ? rect.width : window.innerWidth;
     height = rect ? rect.height : window.innerHeight;
-    offsetX = rect?.left ?? 0;
-    offsetY = rect?.top ?? 0;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     if (sizing === 'viewport') {
@@ -60,14 +58,35 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
       { size: fontSize, spacing: fontSize, brightness: 1, velocity: 1, glow: 8 },
       { size: 32, spacing: 135, brightness: 0.85, velocity: 1.35, glow: 12 },
     ];
+    const headStyles = [];
     for (const layer of layers) {
+      const font = `${layer.size}px ${matrixFont}`;
+      const head = {
+        font,
+        color: `rgba(216, 255, 229, ${Math.min(1, layer.brightness)})`,
+        glow: layer.glow,
+      };
+      headStyles.push(head);
+      const stylesByTrail = new Map();
       for (let i = 0; i < Math.ceil(width / layer.spacing); i += 1) {
         const y = Math.random() * height;
         const row = Math.floor(y / layer.size);
         const trail = 14 + Math.floor(Math.random() * 10);
+        let styles = stylesByTrail.get(trail);
+        if (!styles) {
+          styles = Array.from({ length: trail }, (_, j) => {
+            const opacity = j === 0 ? 1 : 0.2 + 0.6 * (1 - j / trail);
+            const alpha = Math.min(1, opacity * layer.brightness);
+            return j === 0 ? `rgba(216, 255, 229, ${alpha})` : `rgba(0, 255, 65, ${alpha})`;
+          });
+          stylesByTrail.set(trail, styles);
+        }
         cols.push({
           ...layer,
-          x: i * layer.spacing + (layer.size === 32 ? 45 : 0),
+          x: Math.round(i * layer.spacing + (layer.size === 32 ? 45 : 0)),
+          font,
+          head,
+          styles,
           y,
           speed: speed * layer.velocity * (0.75 + Math.random() * 0.55),
           trail,
@@ -78,6 +97,7 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
         });
       }
     }
+    heads.configure(headStyles, dpr);
   }
 
   function draw(now) {
@@ -93,14 +113,16 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
     lastTime = now;
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, width, height);
+    ctx.shadowColor = '#50ff90';
+    let activeFont;
 
     for (let i = 0; i < cols.length; i += 1) {
       const col = cols[i];
-      const x = Math.round(col.x);
-      const dx = x - pointerX;
-      const nearby = fine.matches && now - pointerAt < 140 && Math.abs(dx) < 110;
-      const fade = Math.exp(-elapsed * 3.2);
-      ctx.font = `${col.size}px ${matrixFont}`;
+      const x = col.x;
+      if (activeFont !== col.font) {
+        ctx.font = col.font;
+        activeFont = col.font;
+      }
 
       const prevRow = Math.floor(col.y / col.size);
       col.y += col.speed * dt;
@@ -114,23 +136,12 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
       while (col.drops.length > col.trail) col.drops.pop();
 
       for (let j = col.drops.length - 1; j >= 0; j -= 1) {
+        ctx.fillStyle = col.styles[j];
         const drop = col.drops[j];
-        drop.wake = (drop.wake ?? 0) * fade;
-        if (nearby) {
-          const dy = drop.y - pointerY;
-          const distance = dx * dx + dy * dy;
-          if (distance < 12100) drop.wake = Math.max(drop.wake, (1 - distance / 12100) * 0.85);
-        }
-        const opacity = j === 0 ? 1 : 0.2 + 0.6 * (1 - j / col.trail);
-        const alpha = Math.min(1, opacity * col.brightness + drop.wake * 0.35);
-        ctx.fillStyle =
-          j === 0
-            ? `rgba(216, 255, 229, ${alpha})`
-            : `rgba(${Math.round(216 * drop.wake)}, 255, ${Math.round(65 + 164 * drop.wake)}, ${alpha})`;
-        // Only the leading glyph gets bloom, keeping canvas blur work bounded.
-        ctx.shadowColor = '#50ff90';
-        ctx.shadowBlur = j === 0 ? col.glow : 0;
-        ctx.fillText(col.drops[j].c, x, col.drops[j].y);
+        if (j === 0 && heads.draw(ctx, drop.c, x, drop.y, col.head)) continue;
+        // Font loading, unsupported pixel phases or cache failure use the original head.
+        if (j === 0) ctx.shadowBlur = col.glow;
+        ctx.fillText(drop.c, x, drop.y);
       }
       ctx.shadowBlur = 0;
 
@@ -147,13 +158,14 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
   resize();
   const pause = () => {
     running = false;
-    pointerAt = -Infinity;
+    heads.pause();
     cancelAnimationFrame(animationId);
     animationId = 0;
   };
   const resume = () => {
     if (running || disposed) return;
     running = true;
+    heads.resume();
     lastTime = 0;
     lastFrameTime = 0;
     animationId = window.requestAnimationFrame(draw);
@@ -174,6 +186,7 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
       observer?.disconnect();
       frames.clear();
       cols.length = 0;
+      heads.dispose();
       canvas.width = canvas.height = 0;
       instances.delete(canvas);
     },
@@ -186,26 +199,9 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
     'mousemove',
     (event) => {
       if (!running) return;
-      if (sizing !== 'viewport') {
-        const rect = canvas.getBoundingClientRect();
-        offsetX = rect.left;
-        offsetY = rect.top;
-      }
-      if (fine.matches) {
-        pointerX = event.clientX - offsetX;
-        pointerY = event.clientY - offsetY;
-        pointerAt = performance.now();
-      }
       onPointerMove?.(event);
     },
     { signal: listeners.signal, passive: true }
-  );
-  document.addEventListener(
-    'pointerleave',
-    () => {
-      pointerAt = -Infinity;
-    },
-    { signal: listeners.signal }
   );
   return controller;
 }

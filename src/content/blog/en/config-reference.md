@@ -49,7 +49,6 @@ This index follows the current public configuration type, including unused field
 | `theme.home.showInitialize`                                           | [Startup switches](/en/blog/config-home/#startup-switches)                           |
 | `theme.home.showFollow`                                               | [Startup switches](/en/blog/config-home/#startup-switches)                           |
 | `theme.home.showTrace`                                                | [Startup switches](/en/blog/config-home/#startup-switches)                           |
-| `theme.effects.enableHomePassage`                                     | [Passage navigation](/en/blog/config-home/#home-passage)                             |
 | `i18n.locales.<locale>.messages.home.latest`                          | [Homepage messages](/en/blog/config-home/#home-messages)                             |
 | `i18n.locales.<locale>.messages.home.viewAll`                         | [Homepage messages](/en/blog/config-home/#home-messages)                             |
 | `i18n.locales.<locale>.messages.home.noPosts`                         | [Homepage messages](/en/blog/config-home/#home-messages)                             |

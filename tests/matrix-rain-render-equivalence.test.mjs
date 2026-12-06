@@ -1,0 +1,252 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import { URL } from 'node:url';
+import { createHeadGlyphCache } from '../packages/theme/src/effects/matrix-rain/head-glyph-cache.js';
+import {
+  MATRIX_CHARACTERS,
+  MATRIX_CODE_FONT,
+} from '../packages/theme/src/effects/matrix-rain/glyphs.js';
+
+const baseline = await readFile(
+  new URL('./fixtures/matrix-rain/baseline.js', import.meta.url),
+  'utf8'
+);
+const optimized = await readFile(
+  new URL('../packages/theme/src/effects/matrix-rain/matrix-rain.js', import.meta.url),
+  'utf8'
+);
+
+// Record effective state at each paint, rather than requiring redundant setters to match.
+// This compares rendering commands, not browser rasterization or GPU performance.
+function harness(source, { width, height, dpr, fine, sizing, fps }) {
+  const stats = { random: 0, exp: 0, round: 0, font: 0, shadowColor: 0, shadowBlur: 0, glyphs: 0 };
+  let seed = 0xabc123,
+    clock = 0,
+    nextFrame = 0,
+    paints = [],
+    pointerEvents = 0,
+    wakes = 0;
+  const frames = new Map();
+  const math = Object.create(Math);
+  math.random = () => {
+    stats.random++;
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  };
+  for (const name of ['exp', 'round'])
+    math[name] = (...args) => {
+      stats[name]++;
+      return Math[name](...args);
+    };
+  const target = () => {
+    const listeners = new Map();
+    return {
+      addEventListener(name, fn, options) {
+        if (options?.signal?.aborted) return;
+        const group = listeners.get(name) ?? new Set();
+        listeners.set(name, group);
+        group.add(fn);
+        options?.signal?.addEventListener('abort', () => group.delete(fn), { once: true });
+      },
+      emit(name, event = {}) {
+        listeners.get(name)?.forEach((fn) => fn(event));
+      },
+    };
+  };
+  let state;
+  const resetState = () => {
+    state = {
+      font: '10px sans-serif',
+      fillStyle: '#000',
+      shadowColor: 'transparent',
+      shadowBlur: 0,
+    };
+  };
+  resetState();
+  const ctx = {
+    setTransform(...args) {
+      paints.push(['transform', ...args]);
+    },
+    fillRect(...args) {
+      paints.push(['rect', ...args, state.fillStyle, state.shadowBlur]);
+    },
+    fillText(text, x, y) {
+      stats.glyphs++;
+      if (state.shadowBlur === 0 && !state.fillStyle.startsWith('rgba(0, 255, 65,')) wakes++;
+      paints.push([
+        'glyph',
+        text,
+        x,
+        y,
+        state.font,
+        state.fillStyle,
+        state.shadowColor,
+        state.shadowBlur,
+      ]);
+    },
+  };
+  for (const name of Object.keys(state))
+    Object.defineProperty(ctx, name, {
+      get: () => state[name],
+      set(value) {
+        if (name in stats) stats[name]++;
+        state[name] = value;
+      },
+    });
+  class Canvas {
+    style = {};
+    bounds = { width, height, left: 48, top: 72 };
+    getContext() {
+      return ctx;
+    }
+    getBoundingClientRect() {
+      return this.bounds;
+    }
+    set width(value) {
+      this.backingWidth = value;
+      resetState();
+    }
+    get width() {
+      return this.backingWidth;
+    }
+    set height(value) {
+      this.backingHeight = value;
+      resetState();
+    }
+    get height() {
+      return this.backingHeight;
+    }
+  }
+  const canvas = new Canvas();
+  const win = Object.assign(target(), {
+    innerWidth: width,
+    innerHeight: height,
+    devicePixelRatio: dpr,
+  });
+  win.requestAnimationFrame = (fn) => {
+    frames.set(++nextFrame, fn);
+    return nextFrame;
+  };
+  win.cancelAnimationFrame = (id) => frames.delete(id);
+  const doc = target();
+  const media = { matches: fine };
+  const sandbox = vm.createContext({
+    Math: math,
+    chars: MATRIX_CHARACTERS,
+    matrixFont: MATRIX_CODE_FONT,
+    createHeadGlyphCache,
+    window: win,
+    cancelAnimationFrame: win.cancelAnimationFrame,
+    document: doc,
+    HTMLCanvasElement: Canvas,
+    AbortController: globalThis.AbortController,
+    performance: { now: () => clock },
+    matchMedia: () => media,
+    ResizeObserver: class {
+      observe() {}
+      disconnect() {}
+    },
+  });
+  const mount = vm.runInContext(
+    source.replace(/^import[\s\S]*?;\r?\n/gm, '').replace('export function', 'function') +
+      '\nmountMatrixRain;',
+    sandbox
+  );
+  const options = { sizing, fps, onPointerMove: () => pointerEvents++ };
+  const control = mount(canvas, options);
+  assert.equal(mount(canvas, options), control, 'mounting remains idempotent');
+  const notifications = [];
+  const unsubscribe = control.subscribeFrame((now) => notifications.push(now));
+  return {
+    stats,
+    control,
+    unsubscribe,
+    notifications,
+    snapshot() {
+      const result = {
+        paints,
+        random: stats.random,
+        pointerEvents,
+        backing: [canvas.width, canvas.height],
+      };
+      paints = [];
+      return result;
+    },
+    step(now) {
+      clock = now;
+      const pending = [...frames.values()];
+      frames.clear();
+      pending.forEach((fn) => fn(now));
+      assert.ok(frames.size <= 1, 'at most one rain frame is scheduled');
+    },
+    pointer(x, y) {
+      doc.emit('mousemove', { clientX: x, clientY: y });
+    },
+    leave: () => doc.emit('pointerleave'),
+    resize() {
+      win.innerWidth = Math.round(width * 0.8);
+      win.innerHeight = Math.round(height * 0.7);
+      win.devicePixelRatio = 3;
+      canvas.bounds = { width: win.innerWidth, height: win.innerHeight, left: 24, top: 36 };
+      win.emit('resize');
+    },
+    setFine: (value) => (media.matches = value),
+    get wakes() {
+      return wakes;
+    },
+  };
+}
+
+for (const options of [
+  { width: 1440, height: 900, dpr: 1, fine: true, sizing: 'viewport', fps: 45 },
+  { width: 375, height: 812, dpr: 3, fine: false, sizing: 'viewport', fps: 60 },
+  { width: 320, height: 180, dpr: 2, fine: true, sizing: 'element', fps: 15 },
+  { width: 1920, height: 1080, dpr: 2, fine: true, sizing: 'viewport', fps: NaN },
+]) {
+  test(`rain retains the unlit reference despite pointer input: ${options.width}px ${options.sizing}, ${options.fps} FPS`, (t) => {
+    // The old renderer's coarse-pointer path is the reference appearance without wake.
+    const before = harness(baseline, { ...options, fine: false }),
+      after = harness(optimized, options);
+    const both = (fn) => [before, after].forEach(fn);
+    const compare = () => {
+      assert.deepEqual(after.snapshot(), before.snapshot());
+      assert.deepEqual(after.notifications, before.notifications);
+    };
+    compare();
+    both((run) => {
+      run.control.start();
+      run.control.resume();
+    });
+    let now = 0;
+    for (let i = 0; i < 480; i++) {
+      if (i === 80) both((run) => run.control.pause());
+      if (i === 86) both((run) => run.control.resume());
+      if (i === 180) both((run) => run.resize());
+      if (i === 240) both((run) => run.setFine(false));
+      if (i === 260) after.setFine(options.fine);
+      if (i === 300) both((run) => run.unsubscribe());
+      if (i % 35 < 12)
+        both((run) =>
+          run.pointer(90 + ((i * 37) % options.width), 80 + ((i * 19) % options.height))
+        );
+      if (i % 35 === 12) both((run) => run.leave());
+      now += [16, 17, 33, 80, 250, 5][i % 6];
+      both((run) => run.step(now));
+      compare();
+    }
+    assert.equal(after.wakes, 0, 'neither fine nor coarse pointers wake glyphs');
+    assert.equal(after.stats.glyphs, before.stats.glyphs);
+    for (const key of ['font', 'shadowColor', 'shadowBlur', 'exp', 'round'])
+      assert.ok(after.stats[key] < before.stats[key], `${key} work is reduced`);
+    t.diagnostic(JSON.stringify({ before: before.stats, after: after.stats }));
+    both((run) => {
+      run.control.dispose();
+      run.control.dispose();
+      run.pointer(100, 100);
+      run.step(now + 1000);
+    });
+    compare();
+  });
+}

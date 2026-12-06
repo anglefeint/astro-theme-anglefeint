@@ -1,3 +1,5 @@
+@import './article-hero-ambient.css';
+
 body.ai-page main {
   width: calc(100% - 2em);
   max-width: 100%;

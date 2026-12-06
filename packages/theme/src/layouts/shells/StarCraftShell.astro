@@ -1,0 +1,55 @@
+---
+import type { Locale } from '@anglefeint/site-i18n/config';
+import ThemeFrame from '../../components/shared/ThemeFrame.astro';
+import starcraftCssUrl from '../../styles/starcraft-shell.css?url';
+import fragmentsSpaceUrl from '../../assets/theme/backgrounds/fragments-space-v21.webp?url';
+
+interface Props {
+  locale?: Locale;
+  title: string;
+  description: string;
+  pageType?: 'website' | 'article';
+  publishedTime?: Date;
+  seoLocaleHrefs?: Partial<Record<Locale, string>>;
+  includeAlternateLinks?: boolean;
+  localeHrefs?: Partial<Record<Locale, string>>;
+}
+
+const {
+  locale,
+  title,
+  description,
+  pageType,
+  publishedTime,
+  seoLocaleHrefs,
+  localeHrefs,
+  includeAlternateLinks = true,
+} = Astro.props as Props;
+---
+
+<ThemeFrame
+  includeAlternateLinks={includeAlternateLinks}
+  locale={locale}
+  title={title}
+  description={description}
+  pageType={pageType}
+  publishedTime={publishedTime}
+  seoLocaleHrefs={seoLocaleHrefs}
+  bodyClass="starcraft-page"
+  mainClass="page-main starcraft-content"
+  localeHrefs={localeHrefs}
+>
+  <link slot="head" rel="stylesheet" href={starcraftCssUrl} />
+  <Fragment slot="body-start">
+    <div
+      class="fragments-space"
+      style={{ backgroundImage: `url("${fragmentsSpaceUrl}")` }}
+      aria-hidden="true"
+    >
+    </div>
+    <slot name="body-start" />
+  </Fragment>
+  <slot name="head" slot="head" />
+  <slot />
+  <slot name="body-end" slot="body-end" />
+</ThemeFrame>

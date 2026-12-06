@@ -1,9 +1,16 @@
 import { mountCyberDust } from '../effects/cyber-dust/cyber-dust.js';
 import { mountCyberRain } from '../effects/cyber-rain/cyber-rain.js';
 
+import { bindCyberAtmosphere } from './cyber-atmosphere-lifecycle.js';
+
+let disposeAtmosphere;
+let mountedRoot;
 export function initCyberRainAndDust() {
   const rainRoot = document.querySelector('[data-cyber-rain]');
   const dustRoot = document.querySelector('[data-cyber-dust]');
+  const root = rainRoot ?? dustRoot;
+  if (root && root === mountedRoot) return disposeAtmosphere;
+  disposeAtmosphere?.();
   if (!(rainRoot instanceof HTMLElement) && !(dustRoot instanceof HTMLElement)) return;
 
   const hash = (value) => {
@@ -24,6 +31,27 @@ export function initCyberRainAndDust() {
     return (seed >>> 0) / 4294967296;
   };
 
-  if (rainRoot instanceof HTMLElement) mountCyberRain(rainRoot, { random: rand });
-  if (dustRoot instanceof HTMLElement) mountCyberDust(dustRoot, { random: rand });
+  const controllers = [];
+  try {
+    if (rainRoot instanceof HTMLElement)
+      controllers.push(mountCyberRain(rainRoot, { random: rand }));
+    if (dustRoot instanceof HTMLElement)
+      controllers.push(mountCyberDust(dustRoot, { random: rand }));
+    const dispose = bindCyberAtmosphere({
+      controllers,
+      layers: [...document.querySelectorAll('[data-cyber-layer]')],
+      spotlights: [...document.querySelectorAll('[data-cyber-spotlight]')],
+      host: document.body,
+      onDispose: () => {
+        mountedRoot = undefined;
+        disposeAtmosphere = undefined;
+      },
+    });
+    mountedRoot = root;
+    disposeAtmosphere = dispose;
+    return disposeAtmosphere;
+  } catch (error) {
+    controllers.forEach((controller) => controller.dispose());
+    throw error;
+  }
 }

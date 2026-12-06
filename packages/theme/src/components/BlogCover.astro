@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import CyberCoverScan from '../effects/cyber-card-feedback/CyberCoverScan.astro';
+interface Props {
+  attributes: HTMLAttributes<'img'>;
+}
+const { attributes } = Astro.props;
+---
+
+<div class="img-wrapper" data-blog-cover-wrapper>
+  <template data-blog-cover><img {...attributes} /></template>
+  <script is:inline>
+    // Parse-time activation preserves early card requests; templates stay inert in List.
+    (() => {
+      const template = document.currentScript.previousElementSibling;
+      if (template.closest('[data-blog-browser]').dataset.view !== 'list') {
+        template.replaceWith(template.content.cloneNode(true));
+      }
+    })();
+  </script>
+  <noscript><img {...attributes} /></noscript>
+  <CyberCoverScan />
+</div>

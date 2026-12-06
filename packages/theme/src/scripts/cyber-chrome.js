@@ -5,8 +5,7 @@ export function initCyberChrome() {
   cleanup?.();
   const main = document.querySelector('main.cyber-content');
   const header = document.querySelector('body > header');
-  // Fragments already owns its navigation and sticky-title offsets.
-  if (!main || !header || main.querySelector('[data-fragments]')) return;
+  if (!main || !header) return;
   const scope = createEffectScope('cyber-chrome');
   const controls = main.querySelector('.blog-controls');
   const update = () => {

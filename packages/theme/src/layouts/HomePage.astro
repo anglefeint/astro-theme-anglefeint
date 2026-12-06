@@ -10,6 +10,7 @@ import FragmentSignal from '../components/FragmentSignal.astro';
 import fragmentAvatar from '../assets/theme/avatars/matrix-typist.gif?url';
 import fragmentAvatarStill from '../assets/theme/avatars/matrix-typist-still.png?url';
 import fragmentAvatarReaction from '../assets/theme/avatars/matrix-typist-hover-strip.png?url';
+import { AVATAR_REACTION_MEDIA } from '../scripts/avatar-reaction-media.js';
 import HomeWhiteRabbit from '../components/HomeWhiteRabbit.astro';
 import KeyButton from '../effects/key-button/KeyButton.astro';
 import BlinkCursor from '../effects/blink-cursor/BlinkCursor.astro';
@@ -62,7 +63,7 @@ if (fragments.length) {
           rel="preload"
           as="image"
           href={fragmentAvatarReaction}
-          media="(prefers-reduced-motion: no-preference)"
+          media={AVATAR_REACTION_MEDIA}
         />
       )
     }
@@ -111,10 +112,7 @@ if (fragments.length) {
         >{String(latestPosts.length).padStart(2, '0')} / {String(totalPosts).padStart(2, '0')}</span
       >
     </div>
-    <ul
-      class="home-post-list"
-      data-home-passage-enabled={String(THEME.EFFECTS.ENABLE_HOME_PASSAGE)}
-    >
+    <ul class="home-post-list">
       {
         latestPosts.length > 0 ? (
           latestPosts.map((post, index) => (

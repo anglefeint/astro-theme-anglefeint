@@ -73,7 +73,7 @@ for (const width of [1280, 390]) {
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${origin}/zh/fragments/`);
-    const pagination = page.locator('[data-pagination-component="cyber"]');
+    const pagination = page.locator('[data-pagination-component="starcraft"]');
     await expect(pagination).toHaveAttribute('data-pagination-ready', '');
     await expect(pagination.locator('[aria-current="page"]')).toHaveText('1');
     await pagination.getByRole('link', { name: '2', exact: true }).click();

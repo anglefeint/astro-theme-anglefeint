@@ -1,0 +1,280 @@
+body.starcraft-page .fragments-feed .fragment-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #a9bcc8;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+body.starcraft-page .fragments-feed .fragment-back:hover {
+  color: #adffff;
+}
+body.starcraft-page .fragments-feed.fragment-detail .fragments-heading {
+  position: relative;
+  top: auto;
+  margin-bottom: 1rem;
+}
+body.starcraft-page .fragments-feed.fragment-detail .fragment-title {
+  margin: 0.45rem 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant-caps: normal;
+  text-shadow: none;
+}
+body.starcraft-page .fragments-feed {
+  max-width: 850px;
+  margin: 0.65rem auto 1rem;
+}
+body.starcraft-page .fragments-feed .fragments-heading {
+  position: sticky;
+  top: var(--fragments-nav-height, 80px);
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-bottom: 1.35rem;
+  margin-inline: -0.65rem;
+  padding: 0.65rem;
+  background: transparent;
+}
+body.starcraft-page .fragments-feed h1 {
+  position: relative;
+  margin: 0;
+  color: #d3e0e3;
+  font:
+    400 clamp(1.8rem, 4vw, 2.5rem) / 1.15 'Georgia',
+    'Times New Roman',
+    serif;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.085em;
+  text-shadow:
+    0 1px 0 #020407,
+    0 2px 2px #0008;
+}
+body.starcraft-page .fragments-feed .fragment-title-part {
+  position: relative;
+  display: inline-block;
+}
+body.starcraft-page .fragments-feed .fragment-title-part + .fragment-title-part {
+  margin-left: 0.065em;
+}
+body.starcraft-page .fragments-feed .fragment-title-part:nth-child(2) {
+  color: #b5ced4;
+  transform: translateY(-0.055em) skewX(-3deg);
+}
+body.starcraft-page .fragments-feed .fragment-title-part:nth-child(3) {
+  color: #93b7c0;
+  transform: translateY(-0.08em) skewX(1deg);
+}
+body.starcraft-page .fragments-feed .fragment-title-part::after {
+  content: '';
+  position: absolute;
+  left: 0.08em;
+  right: 0.04em;
+  bottom: -0.22em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor 45%, transparent);
+  opacity: 0.25;
+}
+body.starcraft-page .fragments-feed .fragment-title-part:nth-child(2)::after {
+  left: 0.18em;
+  right: 0.12em;
+  bottom: -0.18em;
+}
+body.starcraft-page .fragments-feed .fragment-title-part:nth-child(3)::after {
+  right: 0.2em;
+  bottom: -0.24em;
+}
+body.starcraft-page .fragments-feed .fragments-description {
+  flex: 1 1 13rem;
+  position: relative;
+  margin: 0;
+  padding-left: 0.75rem;
+  border-left: 1px solid #73969f55;
+  color: #9fb2bb;
+  font:
+    400 0.9rem / 1.45 'Georgia',
+    'Times New Roman',
+    serif;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.07em;
+  text-shadow: 0 1px 1px #0008;
+}
+body.starcraft-page .fragments-feed .fragment-description-part {
+  position: relative;
+}
+body.starcraft-page .fragments-feed .fragment-description-part:nth-child(even) {
+  top: -0.04em;
+  margin-left: 0.06em;
+}
+body.starcraft-page .fragments-feed .fragments-description::before {
+  content: '';
+  position: absolute;
+  top: 0.2em;
+  left: -2px;
+  width: 3px;
+  height: 0.4em;
+  background: #91b8bd;
+}
+body.starcraft-page .fragments-feed .fragment-card {
+  position: relative;
+  scroll-margin-top: calc(
+    var(--fragments-nav-height, 80px) + var(--fragments-title-height, 5rem) + 0.75rem
+  );
+  margin: 0.65rem 0;
+  padding: clamp(0.8rem, 1.8vw, 1rem);
+  border: 1px solid transparent;
+  background: #07131ae8;
+  overflow-wrap: anywhere;
+  display: flow-root;
+}
+body.starcraft-page .fragments-feed .fragment-card + .fragment-card {
+  margin-top: 1.3rem;
+}
+body.starcraft-page .fragments-feed time {
+  color: inherit;
+  font-size: 0.75rem;
+}
+body.starcraft-page .fragments-feed .fragment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.25em;
+  line-height: 1.25;
+}
+body.starcraft-page .fragments-feed .fragment-date {
+  color: #a9bcc8;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    text-shadow 0.2s;
+}
+body.starcraft-page .fragments-feed a.fragment-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1;
+  padding-block: 0.25rem;
+  text-decoration: none;
+}
+body.starcraft-page .fragments-feed .fragment-date-chevron {
+  display: block;
+  align-self: center;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  overflow: visible;
+  transition: filter 0.2s;
+}
+body.starcraft-page .fragments-feed .fragment-date-chevron .fragment-blade-edge {
+  fill: var(--fragment-blade-edge);
+  transition: fill 0.2s;
+}
+body.starcraft-page .fragments-feed .fragment-date-chevron .fragment-blade-core {
+  fill: var(--fragment-blade-core);
+  opacity: var(--fragment-blade-core-opacity);
+  transition:
+    fill 0.2s,
+    opacity 0.2s;
+}
+body.starcraft-page .fragments-feed a.fragment-date time {
+  display: block;
+  font-size: inherit;
+  line-height: inherit;
+}
+body.starcraft-page .fragments-feed .fragment-link-status {
+  margin: 0.45rem 0;
+  color: #a9bcc8;
+  font-size: 0.8rem;
+}
+body.starcraft-page .fragments-feed h2 {
+  margin: 0.45rem 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+body.starcraft-page .fragments-feed .fragment-body {
+  margin: 0.45rem 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+body.starcraft-page .fragments-feed .fragment-body p {
+  margin: 0.4rem 0;
+  line-height: inherit;
+}
+body.starcraft-page .fragments-feed .fragment-body > :first-child {
+  margin-top: 0;
+}
+body.starcraft-page .fragments-feed .fragment-body > :last-child {
+  margin-bottom: 0;
+}
+body.starcraft-page .fragments-feed .fragment-body ul,
+body.starcraft-page .fragments-feed .fragment-body ol {
+  display: block;
+  margin: 0.4rem 0;
+  padding-left: 1.3rem;
+  list-style: revert;
+}
+body.starcraft-page .fragments-feed .fragment-body li {
+  width: auto;
+  margin: 0.12rem 0;
+  text-align: start;
+  line-height: inherit;
+}
+body.starcraft-page .fragments-feed .fragment-body blockquote {
+  margin: 0.5rem 0;
+  padding-left: 0.8rem;
+  border-left: 2px solid #74d8df66;
+}
+body.starcraft-page .fragments-feed .fragment-body h3 {
+  margin: 0.55rem 0 0.35rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+body.starcraft-page .fragments-feed .fragment-body p code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+body.starcraft-page .fragments-feed .fragment-body img {
+  max-width: 100%;
+  height: auto;
+}
+body.starcraft-page .fragments-feed .fragment-body pre {
+  margin: 0.5rem 0;
+  overflow-x: auto;
+}
+body.starcraft-page .fragments-feed .fragment-body a {
+  color: #7cffff;
+  text-decoration: underline;
+}
+body.starcraft-page .fragments-feed .fragment-card [data-fragment-comments] {
+  position: relative;
+  float: right;
+  margin: 0.25rem 0 0 0.5rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+body.starcraft-page .fragments-feed button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #58e5ee88;
+  border-radius: 6px;
+  color: #adffff;
+  background: #0a2532;
+  cursor: pointer;
+}
+body.starcraft-page .fragments-feed :is(button, a):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}

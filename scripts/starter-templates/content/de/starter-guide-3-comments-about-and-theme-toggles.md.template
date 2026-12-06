@@ -27,16 +27,14 @@ theme: {
     showFollow: true,
     showTrace: true,
   },
-  effects: { enableHomePassage: false },
 },
 ```
 
-| Feld                              | Standard | Änderung                                                                                                                                     |
-| --------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme.home.showInitialize`       | `true`   | Zeigt Initialize/done-Starttext; false verbirgt diesen Abschnitt                                                                             |
-| `theme.home.showFollow`           | `true`   | Zeigt Wake Up/Follow-Hinweise; false verbirgt sie unabhängig                                                                                 |
-| `theme.home.showTrace`            | `true`   | Zeigt PIRATE SIGNAL/TRACE unten auf der Startseite; false verbirgt diesen Bereich                                                            |
-| `theme.effects.enableHomePassage` | `false`  | Artikel-Titellinks können eine etwa achtsekündige Matrix-Passage vor Navigation starten; bei reduzierter Bewegung erfolgt direkte Navigation |
+| Feld                        | Standard | Änderung                                                                          |
+| --------------------------- | -------- | --------------------------------------------------------------------------------- |
+| `theme.home.showInitialize` | `true`   | Zeigt Initialize/done-Starttext; false verbirgt diesen Abschnitt                  |
+| `theme.home.showFollow`     | `true`   | Zeigt Wake Up/Follow-Hinweise; false verbirgt sie unabhängig                      |
+| `theme.home.showTrace`      | `true`   | Zeigt PIRATE SIGNAL/TRACE unten auf der Startseite; false verbirgt diesen Bereich |
 
 Diese Felder schalten weder den gesamten Coderegen ab noch ändern sie das globale Farbschema. `showTrace` steuert auch nicht das Breitbild-Terminal unten rechts.
 

@@ -146,9 +146,14 @@ export function createHomeMirror(background, { onDispose } = {}) {
   function measure() {
     rect = canvas.getBoundingClientRect();
     const dpr = Math.min(1.5, devicePixelRatio || 1);
-    canvas.width = sample.width = Math.round(rect.width * dpr);
-    canvas.height = sample.height = Math.round(rect.height * dpr);
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    const width = Math.round(rect.width * dpr);
+    const height = Math.round(rect.height * dpr);
+    const resized = canvas.width !== width || canvas.height !== height;
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    if (sample.width !== width) sample.width = width;
+    if (sample.height !== height) sample.height = height;
+    if (resized) gl.viewport(0, 0, width, height);
     const color = getComputedStyle(canvas.closest('main'))
       .borderTopColor.match(/[\d.]+/g)
       ?.map(Number);
@@ -161,6 +166,9 @@ export function createHomeMirror(background, { onDispose } = {}) {
         color[3] ?? 1
       );
   }
+  function setState(state) {
+    if (canvas.dataset.state !== state) canvas.dataset.state = state;
+  }
   const move = (event) => {
     if (
       repairStart !== undefined ||
@@ -172,12 +180,12 @@ export function createHomeMirror(background, { onDispose } = {}) {
       return;
     pointer = [(event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height];
     hovered = pointer[0] >= 0 && pointer[0] <= 1 && pointer[1] >= 0 && pointer[1] <= 1;
-    canvas.dataset.state = hovered ? 'liquid' : 'cracked';
+    setState(hovered ? 'liquid' : 'cracked');
   };
   const leave = () => {
     if (repairStart !== undefined) return;
     hovered = false;
-    canvas.dataset.state = 'cracked';
+    setState('cracked');
   };
   function draw(now) {
     if (disposed || paused || document.hidden || now - last < 1000 / 30) return;
@@ -189,7 +197,8 @@ export function createHomeMirror(background, { onDispose } = {}) {
       return;
     }
     const repair = progress * progress * (3 - 2 * progress);
-    canvas.style.opacity = String(1 - repair);
+    const opacity = String(1 - repair);
+    if (canvas.style.opacity !== opacity) canvas.style.opacity = opacity;
     if (rect.bottom < 0 || rect.top > innerHeight) return;
     blend += (Number(hovered && !reduced.matches) - blend) * (1 - Math.exp(-dt * 4.5));
     ctx.clearRect(0, 0, sample.width, sample.height);
@@ -243,7 +252,7 @@ export function createHomeMirror(background, { onDispose } = {}) {
     onDispose?.();
   };
   function finishRepair() {
-    canvas.dataset.state = 'repaired';
+    setState('repaired');
     surface.hidden = true;
     dispose();
   }
@@ -252,7 +261,7 @@ export function createHomeMirror(background, { onDispose } = {}) {
     repairStart = performance.now();
     hovered = false;
     surface.disabled = true;
-    canvas.dataset.state = 'repairing';
+    setState('repairing');
     if (reduced.matches) finishRepair();
   }
   function clickRegion(event) {
@@ -270,7 +279,7 @@ export function createHomeMirror(background, { onDispose } = {}) {
       mend();
   }
   measure();
-  canvas.dataset.state = 'cracked';
+  setState('cracked');
   draw(performance.now());
   document.addEventListener('pointermove', move, { passive: true });
   document.addEventListener('pointerleave', leave);

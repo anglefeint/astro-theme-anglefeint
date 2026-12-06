@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { localePath, type Locale } from '@anglefeint/site-i18n/config';
+import { getMessages } from '@anglefeint/site-i18n/messages';
+import BlogCards from './BlogCards.astro';
+import '../styles/tag-results.css';
+
+interface Props {
+  locale: Locale;
+  label: string;
+  posts: CollectionEntry<'blog'>[];
+  startIndex: number;
+  totalPosts: number;
+}
+const { locale, label, posts, startIndex, totalPosts } = Astro.props;
+const labels = getMessages(locale).blog;
+---
+
+<section class="tag-results" aria-labelledby="tag-results-title">
+  <nav class="tag-results-nav" aria-label={labels.tags}>
+    <a href={localePath(locale, '/tags/')}>
+      <span aria-hidden="true">←</span>
+      {labels.tags}
+    </a>
+    <a href={localePath(locale, '/blog/')}>
+      {labels.allPosts}
+      <span aria-hidden="true">↗</span>
+    </a>
+  </nav>
+  <div class="tag-results-heading">
+    <h1 id="tag-results-title"><span aria-hidden="true">#</span>{label}</h1>
+  </div>
+  <BlogCards {posts} {locale} {startIndex} {totalPosts}>
+    <p class="tag-results-count" slot="controls">
+      <span>{labels.taggedPosts}</span><strong>{totalPosts}</strong>
+    </p>
+  </BlogCards>
+</section>

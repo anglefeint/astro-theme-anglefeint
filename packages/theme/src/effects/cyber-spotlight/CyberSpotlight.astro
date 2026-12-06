@@ -83,6 +83,10 @@ const { sizing = 'container' } = Astro.props;
       transform: rotate(60deg);
     }
   }
+  [data-spotlight-paused] .cyber-spotlight-tl,
+  [data-spotlight-paused] .cyber-spotlight-tr {
+    animation-play-state: paused;
+  }
   @media (prefers-reduced-motion: reduce) {
     .cyber-spotlight-tl,
     .cyber-spotlight-tr {

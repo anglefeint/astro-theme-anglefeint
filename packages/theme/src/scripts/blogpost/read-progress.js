@@ -47,11 +47,16 @@ function mount(scope) {
   }
 
   if (progress) {
-    function onScroll() {
+    var frame = 0;
+    var previousProgress;
+    function updateProgress() {
       var scrollTop = window.scrollY || document.documentElement.scrollTop;
       var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
       var p = scrollHeight > 0 ? Math.min(1, scrollTop / scrollHeight) : 1;
-      progress.style.setProperty('--read-progress', String(p));
+      if (p !== previousProgress) {
+        progress.style.setProperty('--read-progress', String(p));
+        previousProgress = p;
+      }
       if (!hasScrolled && scrollTop > 6) hasScrolled = true;
       if (!hasScrolled) return;
       if (!stageSeen.p10 && p >= 0.1) {
@@ -72,8 +77,16 @@ function mount(scope) {
       }
     }
 
-    onScroll();
-    scope.listen(window, 'scroll', onScroll, { passive: true });
+    function scheduleProgress() {
+      if (frame) return;
+      frame = scope.requestAnimationFrame(function () {
+        frame = 0;
+        updateProgress();
+      });
+    }
+    updateProgress();
+    scope.listen(window, 'scroll', scheduleProgress, { passive: true });
+    scope.listen(window, 'resize', scheduleProgress, { passive: true });
   }
 }
 

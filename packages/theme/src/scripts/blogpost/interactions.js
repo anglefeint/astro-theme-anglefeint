@@ -1,26 +1,7 @@
 import { createEffectScope } from '../effects/lifecycle.js';
+import { mountPointerGlow } from './pointer-glow.js';
 function mount(prefersReducedMotion, scope) {
-  const glow = document.querySelector('.ai-mouse-glow');
-  if (glow && window.__anglefeintPostGlowBound__ !== true) {
-    window.__anglefeintPostGlowBound__ = true;
-    scope.add(() => {
-      window.__anglefeintPostGlowBound__ = false;
-    });
-    let raf = 0;
-    let x = 0;
-    let y = 0;
-    scope.listen(document, 'mousemove', function (e) {
-      x = e.clientX;
-      y = e.clientY;
-      if (!raf) {
-        raf = scope.requestAnimationFrame(function () {
-          glow.style.setProperty('--mouse-x', x + 'px');
-          glow.style.setProperty('--mouse-y', y + 'px');
-          raf = 0;
-        });
-      }
-    });
-  }
+  scope.add(mountPointerGlow(document.querySelector('.ai-mouse-glow')));
 
   document
     .querySelectorAll('.ai-prose-body a[href]:not([data-section-link])')

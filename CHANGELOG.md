@@ -13,6 +13,16 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- Remove the obsolete homepage article-click 3D passage and `theme.effects.enableHomePassage`; keep ordinary navigation, interaction-loaded inline previews and About Oracle. Remove the old field from personal configuration.
+- Cache Matrix rain head glyphs and reuse matching atlases across resize; avoid redundant mirror backing-size/state writes. Gate avatar reaction loading by hover, fine-pointer and motion capability.
+- Render article cover Canvas animation once, then release its buffers and retain the responsive image with CSS monitor texture/light. Modularize pointer glow, reuse network geometry, coalesce reading progress and avoid unchanged back-to-top writes; remove the text-overlapping edge blur.
+- Gate Red Queen mounting by its visible article breakpoint, update its backing size on expansion and release playback resources when hidden.
+- Separate tag-result composition/styles from the Blog archive. Use transform-driven cover scans, fixed-shadow opacity feedback, view-aware cover discovery with no-JavaScript fallback, and coordinated Cyber scene pause/resume/cleanup.
+- Give Fragments an independent StarCraft shell, space/temple styles, pagination and music scene. Remove hidden Cyber DOM and inherited archive-card rules; preserve routes, translations, content, comments and neutral pagination behavior. Custom Fragment CSS targeting `body.cyber-page` should target `body.starcraft-page` instead.
+- This section records pending source changes. No new npm version or generated starter delivery is claimed.
+
 ## [0.40.0] - 2026-12-06
 
 - Generate individual Fragment pages from existing sources, with self-canonical metadata, real translation alternates and stable detail URLs for dates/copy/share. Retain old root-feed hash links and comment identities; keep optional titles inside the card and detail dates non-clickable.
