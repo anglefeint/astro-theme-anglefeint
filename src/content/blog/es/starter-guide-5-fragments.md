@@ -119,15 +119,9 @@ dev, build y doctor (incluido CI) preparan selectivamente los derivados compatib
 
 ## 5. Vista de inicio y paginación
 
-Con Fragments activo y contenido en el idioma actual, aparece un avatar de píxeles bajo la cabecera de inicio. Ábrelo para ver hasta los tres fragments más recientes. No necesita otro control de inicio y `homeLatestCount` de entradas no cambia esta cantidad.
+Si Fragments está activo y el idioma actual tiene contenido, el avatar de inicio muestra primero las tres entradas más recientes. La vista previa pagina de tres en tres: usa las flechas o escribe un número y pulsa Enter o el icono de retorno. Un cursor de bloque parpadeante indica que se puede editar; durante la edición aparece el cursor nativo y con movimiento reducido la decoración es estática. Todo → abre la lista completa. Las páginas adicionales se cargan bajo demanda y se guardan durante la visita; un error conserva el contenido actual. Sin JavaScript siguen disponibles la primera vista y el enlace general, con controles ocultos.
 
-La vista puede incluir texto, primera imagen utilizable y extracto del primer bloque de código, no todo el cuerpo. Imágenes/código tienen altura limitada y recorte; se omiten elementos posteriores. Pulsa la tarjeta para abrir el fragment. El pie «cantidad vista / total del idioma →» abre la lista completa. Con dos muestra `2 / 2`, no siempre tres. Sin contenido no hay entrada de inicio.
-
-La lista completa usa `theme.fragments.pageSize`. En el ejemplo chino, la primera página es `/zh/fragments/` y la segunda `/zh/fragments/2/`. La apariencia y salto comparten `theme.pagination`; `blogPageSize` no define esta cantidad.
-
-Cambiar idioma en la lista abre la primera página del destino, no necesariamente la misma traducción o número de página. Las cantidades pueden diferir; cada idioma tiene su total.
-
-La vista previa muestra tres entradas por página. Usa las flechas o escribe un número y pulsa Enter o el botón de salto; el enlace independiente de la misma fila abre todos los fragmentos. Las páginas se cargan bajo demanda y cada entrada abre su detalle.
+La vista limita texto, primera imagen y primer bloque de código; cada entrada abre su detalle. Las listas vacías no tienen entrada en inicio. `homeLatestCount` de artículos no afecta a esta vista. La lista completa usa por separado `theme.fragments.pageSize` y `theme.pagination`, por ejemplo `/es/fragments/2/`; `blogPageSize` pertenece a artículos. Cambiar el idioma de la lista abre su primera página.
 
 ## 6. Compartir un fragment
 

@@ -10,6 +10,12 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.40.0: Fragment detail pages and homepage preview paging
+
+Use `npx @anglefeint/astro-theme@latest upgrade`, then rebuild and deploy the complete `dist/` tree, including the new static preview JSON files. No dependency, configuration or project-schema migration is required. Fragments keeps its existing enablement switch; titles remain optional. Dates/copy/share now use `/<locale>/fragments/ID/`, while existing `/<locale>/fragments/#ID` links and `fragment/ID` comment discussions remain compatible. Homepage previews still start with three entries but can page through the collection on demand. A visible return-arrow button supports page jumps on mobile numeric keyboards, without requiring Return. Reduced motion disables the decorative block-cursor blink. New-starter guides are synchronized; upgrades preserve personal guides/content/config/media. Custom replacement layouts remain user-owned. The demo's homepage count changes to eight through its own config; package/starter defaults remain three. See the [0.40.0 record](docs/releases/0.40.0.md).
+
+按原升级命令更新后，重新构建并部署完整 dist（包含新增静态预览 JSON），无需配置或 schema 迁移。旧锚点链接及评论身份保持兼容，标题仍可省略。首页预览支持翻页和手机可点的回车图标跳转；减少动态偏好下块状光标不闪烁。个人文件继续保留；demo 首页八篇仅为 demo 配置，模板默认仍三篇。
+
 ## 0.39.0: mobile navigation, player controls and site icons
 
 Use the normal npm schema-1 upgrade command, then rebuild and redeploy. No dependency or project-schema migration is required. The package supplies the mobile menu, four-control compact player and icon fallbacks; existing personal favicon/Apple Touch files take priority and are not overwritten. To replace the Contact icon, optionally set `theme.contactIcon: '/icons/contact.svg'` and add `public/icons/contact.svg`; set `false` to hide it, or omit it for the bundled A. Contact defaults are independent of favicon overrides. Website icons do not guarantee the image shown in an iOS Web Share sheet. New-starter tutorials/config comments are synchronized; upgrades preserve personal copies. See the [0.39.0 record](docs/releases/0.39.0.md).

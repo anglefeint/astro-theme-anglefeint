@@ -110,21 +110,44 @@ const { entries, totalCount, avatar, archiveHref, labels } = Astro.props;
           ></button
         >
         <div class="fragment-signal-page-number">
-          <input
-            type="text"
-            inputmode="numeric"
-            enterkeyhint="go"
-            pattern="[0-9]*"
-            data-signal-page
-            value="1"
-            aria-label={labels.jump}
-            autocomplete="off"
-          />
-          <button class="fragment-signal-jump" type="submit" data-signal-go>{labels.go}</button>
+          <span class="fragment-signal-page-bracket" aria-hidden="true">[</span>
+          <label class="fragment-signal-page-edit">
+            <input
+              type="text"
+              inputmode="numeric"
+              enterkeyhint="go"
+              pattern="[0-9]*"
+              data-signal-page
+              value="1"
+              aria-label={labels.jump}
+              autocomplete="off"
+            />
+            <span class="fragment-signal-page-caret" aria-hidden="true"></span>
+          </label>
           <span aria-hidden="true">/</span><span data-signal-page-total
             >{Math.ceil(totalCount / 3)}</span
           >
+          <span class="fragment-signal-page-bracket" aria-hidden="true">]</span>
         </div>
+        <button
+          class="fragment-signal-jump"
+          type="submit"
+          data-signal-go
+          aria-label={labels.go}
+          title={labels.go}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"><path d="M12 3v5a2 2 0 0 1-2 2H3m3-3-3 3 3 3"></path></svg
+          >
+        </button>
         <button type="button" data-signal-next aria-label={labels.next}
           ><svg
             width="14"
@@ -142,7 +165,7 @@ const { entries, totalCount, avatar, archiveHref, labels } = Astro.props;
         href={archiveHref}
         aria-label={`${labels.all} ${labels.title}`}
       >
-        <span>{labels.all} {labels.title}</span><span aria-hidden="true">→</span>
+        <span>{labels.all}</span><span aria-hidden="true">→</span>
       </a>
     </div>
     <p class="fragment-signal-page-status" data-signal-page-status role="status" hidden></p>

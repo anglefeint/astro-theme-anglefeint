@@ -119,15 +119,9 @@ Normale Aufrufe von dev, build und doctor, auch in CI, verwenden korrekte Bildva
 
 ## 5. Startseitenvorschau und Seiteneinteilung
 
-Bei aktivierten Fragments und Inhalten der aktuellen Sprache zeigt die Startseite unter dem Header einen Pixelavatar. Er öffnet bis zu drei neueste Einträge. Eine zusätzliche Startseiteneinstellung ist nicht nötig; `homeLatestCount` steuert nur Artikel, nicht Fragments.
+Bei aktivierten Fragmenten mit Inhalten der aktuellen Sprache zeigt der Startseiten-Avatar zunächst die neuesten drei Einträge. Die Vorschau blättert in Dreierseiten: Pfeile verwenden oder eine Seitenzahl eingeben und Enter beziehungsweise das Rückpfeil-Symbol anklicken. Ein blinkender Blockcursor zeigt die Bearbeitbarkeit; bei Eingabe wird der native Cursor verwendet, bei reduzierter Bewegung bleibt die Dekoration statisch. Alle → öffnet die vollständige Liste. Weitere Seiten werden bei Bedarf geladen und für den Besuch zwischengespeichert; Fehler lassen vorhandene Inhalte stehen. Ohne JavaScript bleiben erste Vorschau und Listenlink nutzbar, die Seitensteuerung ist verborgen.
 
-Die Vorschau kann Text, das erste geeignete Bild und den ersten Codeblock enthalten, nicht den vollständigen Inhalt. Bilder und Code sind höhenbegrenzt und werden abgeschnitten. Mehrere Bilder oder Codeblöcke erscheinen nicht vollständig. Die ganze Karte führt zum Fragment, „Vorschauanzahl / Gesamtanzahl der Sprache →“ unten zur vollständigen Liste. Bei zwei Einträgen steht `2 / 2`, nicht immer drei. Leere Listen haben keinen Startseiteneinstieg.
-
-Die vollständige Liste verwendet `theme.fragments.pageSize`. Ihre erste Seite ist etwa `/zh/fragments/`, die zweite `/zh/fragments/2/`. Aussehen und Seitenwechsel teilen `theme.pagination`; `blogPageSize` bestimmt nicht die Fragment-Anzahl.
-
-Ein Sprachwechsel öffnet die erste Seite der Zielsprache, nicht zwingend dieselbe Übersetzung oder Seitennummer. Übersetzungsanzahlen dürfen abweichen; jede Sprache zählt unabhängig.
-
-Die Startseitenvorschau zeigt drei Einträge pro Seite. Pfeile, Seitenzahl plus Enter oder die Sprungtaste blättern; der separate Link in derselben Zeile öffnet alle Fragmente. Weitere Seiten werden bei Bedarf geladen; Einträge öffnen ihre Detailseite.
+Die Vorschau begrenzt Text, erstes Bild und ersten Codeauszug; Einträge öffnen ihre Detailseite. Leere Listen haben keinen Eingang. Artikel-`homeLatestCount` beeinflusst sie nicht. Die vollständige Liste nutzt getrennt `theme.fragments.pageSize` und die Darstellung von `theme.pagination`, etwa `/de/fragments/2/`; Artikel-`blogPageSize` bleibt unabhängig. Sprachwechsel öffnen die erste Zielseite.
 
 ## 6. Ein Fragment teilen
 

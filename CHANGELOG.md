@@ -13,6 +13,14 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.40.0] - 2026-12-06
+
+- Generate individual Fragment pages from existing sources, with self-canonical metadata, real translation alternates and stable detail URLs for dates/copy/share. Retain old root-feed hash links and comment identities; keep optional titles inside the card and detail dates non-clickable.
+- Add brighter cyan-silver date links with tapered psi-blade chevrons and layered hover/focus glow, retaining the Fragments scene and plain detail timestamps.
+- Add three-entry homepage preview paging through static JSON, cached on demand, with page jumps, failure recovery and stale-response protection. Keep preview JSON out of sitemap and machine exports unduplicated.
+- Refine the one-row Matrix terminal footer: borderless arrows, bracketed editable page readout, return-arrow jump button for mobile, short All → link, and an idle block cursor respecting reduced motion. Preserve typed page values when focusing jump.
+- Set the public demo homepage to eight articles; theme/starter defaults remain three. Synchronize nine-language Fragment guidance, package README and upgrade references. No new dependency, setting or schema migration. See the [0.40.0 release record](docs/releases/0.40.0.md).
+
 ## [0.39.0] - 2026-12-05
 
 - Add a compact mobile Menu/Search header with direct page links and a language selector at the bottom; retain desktop navigation and feature switches.

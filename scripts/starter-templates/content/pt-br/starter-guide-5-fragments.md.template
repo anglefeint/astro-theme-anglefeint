@@ -119,15 +119,9 @@ Dev, build e doctor, inclusive em CI, preparam as imagens locais compatíveis, r
 
 ## 5. Prévia inicial e paginação da lista
 
-Com Fragments habilitado e conteúdo no idioma atual, aparece um avatar pixelado abaixo do header da página inicial. Ao abri-lo, você vê no máximo os três registros mais recentes. Não há outra opção inicial para ligar, e `homeLatestCount` controla artigos, não essa quantidade.
+Com Fragments ativo e conteúdo no idioma atual, o avatar da página inicial mostra primeiro as três entradas mais recentes. A prévia tem páginas de três: use as setas ou informe a página e pressione Enter ou o ícone de retorno. O cursor em bloco piscante indica edição; durante a digitação usa o cursor nativo e, com movimento reduzido, a decoração fica estática. Tudo → abre a lista completa. As demais páginas carregam sob demanda e ficam em cache durante a visita; falhas preservam o conteúdo atual. Sem JavaScript, a primeira prévia e o link geral funcionam, com os controles ocultos.
 
-A prévia pode conter resumo de texto, a primeira imagem válida e o primeiro bloco de código, não o corpo completo. Imagens e código têm altura limitada e excesso recortado; múltiplas imagens ou blocos não aparecem integralmente. Clique no card para abrir o registro. O link inferior “itens mostrados / total do idioma →” abre a lista completa: com dois itens, mostra `2 / 2`, não três fixos. Sem conteúdo, o avatar não aparece.
-
-A lista completa usa `theme.fragments.pageSize`. No exemplo em chinês, a primeira página é `/zh/fragments/` e a segunda `/zh/fragments/2/`. Estilo e salto de página compartilham `theme.pagination`; `blogPageSize` não define a quantidade de Fragments.
-
-A troca de idioma abre a primeira página da lista de destino, sem garantir o mesmo item ou número de página. Cada idioma pode ter outra quantidade de traduções e seu próprio total.
-
-A prévia mostra três entradas por página. Use as setas ou digite a página e pressione Enter ou o botão de ir; o link independente na mesma linha abre todos os fragmentos. As páginas carregam sob demanda e cada entrada abre seu detalhe.
+A prévia limita texto, primeira imagem e primeiro trecho de código; cada entrada abre seu detalhe. Listas vazias não têm entrada na página inicial. O `homeLatestCount` dos artigos não afeta a prévia. A lista completa usa separadamente `theme.fragments.pageSize` e `theme.pagination`, como `/pt-br/fragments/2/`; `blogPageSize` é dos artigos. A troca de idioma da lista abre a primeira página de destino.
 
 ## 6. Compartilhar um Fragment
 

@@ -2,9 +2,13 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
+## Fragment details and terminal preview paging
+
+Each Fragment now has a static `/<locale>/fragments/ID/` page with its own metadata, unchanged comments and optional title inside the original card. Dates/copy/share use that page; old feed hashes remain supported. The homepage window initially renders three bounded previews, then loads static JSON on demand for arrow/page-number navigation. Its one-row Matrix footer has an editable page number with a block-cursor cue, a return-arrow jump button usable on mobile, and a short All → archive link. No new setting, dependency or server runtime is required. Fragment full-feed paging and article homepage counts remain independent.
+
 ## 0.38.0 links, sharing and mobile layout
 
-Article titles now include the existing chain-link copy control and a system-share button when supported. Fragments shares the same controls and retains stable feed `#ID` links. Sharing requires browser support, usually HTTPS; it opens the system panel rather than automatically posting to an account. Clipboard failures expose a selectable URL. No SDK, backend, account binding or new configuration is needed.
+Article titles now include the existing chain-link copy control and a system-share button when supported. Fragments shares the same controls, using stable detail URLs while retaining legacy feed `#ID` links. Sharing requires browser support, usually HTTPS; it opens the system panel rather than automatically posting to an account. Clipboard failures expose a selectable URL. No SDK, backend, account binding or new configuration is needed.
 
 Blog Tags and Cards/List share one aligned row. Articles, archives and the tag directory account for the actual navigation height on mobile. The package CLI is executable and machine-readable Markdown/text exports use UTF-8 without a BOM. Existing npm schema-1 starters can upgrade, rebuild and redeploy; personal content/configuration/media remain untouched. See the [0.38.0 release record](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/docs/releases/0.38.0.md).
 

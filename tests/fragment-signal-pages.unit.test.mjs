@@ -44,6 +44,7 @@ class Node extends globalThis.EventTarget {
     this.tagName = tag;
     this.children = [];
     this.attributes = {};
+    this.style = {};
     this.value = '';
     this.hidden = false;
   }
@@ -136,6 +137,8 @@ test('pager loads on demand, preserves content on failure, retries, clamps jumps
     assert.equal(rendered[0].children[0].children[1].textContent, '<b>literal excerpt</b>');
     fail = true;
     input.value = '999';
+    input.dispatchEvent(new globalThis.Event('input'));
+    assert.equal(input.style.width, '3ch');
     input.dispatchEvent(new globalThis.Event('blur'));
     assert.equal(input.value, '999', 'focusing the jump button must preserve the entered page');
     jump('999');

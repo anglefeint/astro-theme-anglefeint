@@ -119,15 +119,11 @@ Normal dev, build and doctor runs, including CI, reuse correct responsive files 
 
 ## 5. Homepage preview and pagination
 
-When Fragments is enabled and the current language has content, a pixel avatar appears below the homepage header. Open it to preview up to the latest three fragments. No separate homepage switch is required, and article `homeLatestCount` does not control this count.
+When Fragments is enabled and the current language has content, a pixel avatar appears below the homepage header. It initially previews the latest three fragments. The window has its own three-items-per-page controls: use the arrows, or enter a page number and press Enter or click the return-arrow jump icon. Its blinking block cursor indicates that the number is editable; editing uses the native caret, and reduced motion keeps the decorative cursor static. The short All → link opens the complete list. Additional preview pages load on demand and are cached for that page visit; errors retain the current preview and offer guidance. Without JavaScript, the initial previews and the All link remain available, while paging controls stay hidden.
 
-The preview can contain text, the first usable image and an excerpt of the first code block, not the full body. Images/code are height-limited and cropped; additional images and blocks are omitted. Click the card to open its fragment. The footer's “preview count / current-language total →” opens the full list. With two fragments it shows `2 / 2`, rather than always three. Empty lists have no homepage entry.
+Previews contain bounded text, the first usable image and an excerpt of the first code block, not full content. Click a preview to open its individual page. Empty lists have no homepage entrance. No extra homepage switch is required; article `homeLatestCount` does not control Fragment previews.
 
-The full list uses `theme.fragments.pageSize`. In the Chinese example its first page is `/zh/fragments/`, second `/zh/fragments/2/`. Pagination appearance and jump behavior share `theme.pagination`; blog `blogPageSize` does not set fragment page size.
-
-Switching list languages opens the target language's first page, not necessarily the same translated fragment or page number. Translation counts may differ, and each language has its own total.
-
-The homepage preview has its own three-items-per-page controls: use the arrows or type a page number and press Enter or use the jump button. The single-row footer also has an independent All Fragments link. Pages load on demand; clicking an entry opens its detail page.
+The full list uses `theme.fragments.pageSize`, independently of the three-item homepage pages. Its URLs include `/zh/fragments/` and `/zh/fragments/2/`. Pagination appearance/jump settings share `theme.pagination`; article `blogPageSize` is separate. Switching list languages opens the target list's first page because translated counts may differ.
 
 ## 6. Share a fragment
 

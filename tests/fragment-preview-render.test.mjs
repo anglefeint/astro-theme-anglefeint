@@ -77,7 +77,9 @@ test(
       assert.equal(root.getAttribute('data-preview-total'), '4');
       assert(root.querySelector('[data-signal-pager]'));
       assert.equal(root.querySelector('[data-signal-go]').getAttribute('type'), 'submit');
-      assert(root.querySelector('[data-signal-go]').textContent.trim());
+      assert(root.querySelector('[data-signal-go]').getAttribute('aria-label'));
+      assert(root.querySelector('[data-signal-go] svg'));
+      assert(root.querySelector('.fragment-signal-page-caret'));
       assert.equal(root.querySelector('[data-signal-page]').getAttribute('enterkeyhint'), 'go');
       assert.equal(
         root.querySelector('.fragment-signal-archive').getAttribute('href'),

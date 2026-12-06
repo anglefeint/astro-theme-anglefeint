@@ -20,6 +20,7 @@ test(
       await rm(invalid);
       await assert.rejects(fixture.read('en/fragments/index.html'), { code: 'ENOENT' });
       await assert.rejects(fixture.read('en/fragments/First001/index.html'), { code: 'ENOENT' });
+      await assert.rejects(fixture.read('en/fragments/preview/1.json'), { code: 'ENOENT' });
       assert.doesNotMatch(await fixture.read('en/index.html'), /href="\/en\/fragments\//);
       await fixture.build({ comments: false });
       let doc = parse(await fixture.read('en/fragments/index.html'));

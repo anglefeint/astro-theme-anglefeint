@@ -77,10 +77,17 @@ export function initFragmentSignalPages(root) {
   let current = 1,
     sequence = 0,
     pending;
+  const syncInputWidth = () => {
+    input.style.width = `${Math.max(1, Math.min(6, input.value.length))}ch`;
+  };
+  const setInput = (page) => {
+    input.value = String(page);
+    syncInputWidth();
+  };
   const update = (busy = false) => {
     previous.disabled = busy || current === 1;
     next.disabled = busy || current === totalPages;
-    input.value = String(current);
+    setInput(current);
     list.setAttribute('aria-busy', String(busy));
   };
   const element = (tag, className, text) => {
@@ -138,7 +145,7 @@ export function initFragmentSignalPages(root) {
     });
   const go = async (page) => {
     if (!Number.isSafeInteger(page)) {
-      input.value = String(current);
+      setInput(current);
       return;
     }
     page = Math.max(1, Math.min(totalPages, page));
@@ -180,11 +187,12 @@ export function initFragmentSignalPages(root) {
   };
   scope.listen(previous, 'click', () => void go(current - 1));
   scope.listen(next, 'click', () => void go(current + 1));
+  scope.listen(input, 'input', syncInputWidth);
   scope.listen(form, 'submit', (event) => {
     event.preventDefault();
     const value = input.value.trim();
     if (/^\d+$/.test(value)) void go(Number(value));
-    else input.value = String(current);
+    else setInput(current);
   });
   scope.add(() => {
     pending?.abort();
