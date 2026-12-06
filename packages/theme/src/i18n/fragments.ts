@@ -1,5 +1,6 @@
 export type FragmentMessages = {
   title: string;
+  backToFeed: string;
   description: string;
   empty: string;
   comments: string;
@@ -17,6 +18,7 @@ export type FragmentMessages = {
 };
 export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
   en: {
+    backToFeed: 'Back to Fragments',
     title: 'Fragments',
     description: 'Brief thoughts, kept along the way.',
     empty: 'No fragments yet.',
@@ -34,6 +36,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: 'Unable to locate this fragment. Refresh the page and try again.',
   },
   zh: {
+    backToFeed: '返回碎片列表',
     title: '碎片',
     description: '沿途记录的几句话。',
     empty: '还没有碎片。',
@@ -51,6 +54,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: '暂时无法定位这条碎片，请刷新页面后重试。',
   },
   'zh-hant': {
+    backToFeed: '返回碎片列表',
     title: '碎片',
     description: '沿途記錄的幾句話。',
     empty: '還沒有碎片。',
@@ -68,6 +72,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: '暫時無法定位這則碎片，請重新整理頁面後再試。',
   },
   ja: {
+    backToFeed: 'Fragments に戻る',
     title: '断片',
     description: '日々の短い思いを残す場所。',
     empty: 'まだ断片はありません。',
@@ -85,6 +90,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: '断片の位置を確認できません。ページを再読み込みしてお試しください。',
   },
   ko: {
+    backToFeed: 'Fragments로 돌아가기',
     title: '조각',
     description: '일상의 짧은 생각을 기록합니다.',
     empty: '아직 조각이 없습니다.',
@@ -102,6 +108,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: '조각의 위치를 확인할 수 없습니다. 페이지를 새로고침한 후 다시 시도하세요.',
   },
   es: {
+    backToFeed: 'Volver a Fragmentos',
     title: 'Fragmentos',
     description: 'Pensamientos breves del camino.',
     empty: 'Todavía no hay fragmentos.',
@@ -119,6 +126,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: 'No se pudo localizar el fragmento. Actualiza la página e inténtalo de nuevo.',
   },
   'pt-br': {
+    backToFeed: 'Voltar aos Fragmentos',
     title: 'Fragmentos',
     description: 'Breves pensamentos pelo caminho.',
     empty: 'Ainda não há fragmentos.',
@@ -137,6 +145,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: 'Não foi possível localizar o fragmento. Atualize a página e tente novamente.',
   },
   de: {
+    backToFeed: 'Zurück zu Fragmenten',
     title: 'Fragmente',
     description: 'Kurze Gedanken am Wegesrand.',
     empty: 'Noch keine Fragmente.',
@@ -155,6 +164,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: 'Das Fragment konnte nicht gefunden werden. Seite neu laden und erneut versuchen.',
   },
   ru: {
+    backToFeed: 'Вернуться к фрагментам',
     title: 'Фрагменты',
     description: 'Короткие мысли по пути.',
     empty: 'Фрагментов пока нет.',

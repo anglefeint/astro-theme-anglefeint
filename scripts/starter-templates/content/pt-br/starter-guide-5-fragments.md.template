@@ -129,19 +129,9 @@ A troca de idioma abre a primeira página da lista de destino, sem garantir o me
 
 ## 6. Compartilhar um Fragment
 
-Fragments são exibidos na lista, sem uma página de detalhe individual. Compartilhe pelo link da data ou pelo botão de copiar ao lado, por exemplo:
+Cada fragmento também gera uma página individual a partir do mesmo Markdown. Data e copiar/compartilhar usam `https://your-domain.example/pt-br/fragments/q8Lm3XzP/`; substitua domínio, idioma e ID. A página mostra o cartão completo, retorno à lista e a mesma discussão. Novas notas ou outra paginação não alteram a URL. O título continua opcional; os metadados usam o texto quando necessário. Hreflang inclui apenas traduções existentes do mesmo ID; sem tradução, o menu abre a lista do idioma. Canonical e sitemap não garantem indexação.
 
-```text
-https://your-domain.example/zh/fragments/#q8Lm3XzP
-```
-
-Substitua domínio e ID pelos valores reais. O link da data e a cópia usam a raiz da lista mais o ID, sem depender da página atual do registro. Depois de adicionar conteúdo, mudar a data ou pageSize, novo build e publicação atualizam também o índice de localização.
-
-Se o item não estiver na página atual, JavaScript lê sob demanda o índice estático daquele idioma, navega para a página correta e o localiza. Sem JavaScript, a paginação comum continua disponível, mas não a localização automática entre páginas nem a cópia. Se a área de transferência impedir a cópia, o link fica selecionável para copiar manualmente.
-
-Não use um endereço com `/2/` como link permanente. Uma página antiga ainda existente pode corrigir um hash desatualizado; se o número da página já não existir, ocorre o 404 normal, que o script não intercepta. Conteúdo apagado, ID inexistente ou falha do índice geram avisos, sem restaurar registros removidos.
-
-Todos os links de Fragments usam a imagem de compartilhamento da lista daquele idioma, sem imagem por ID. Para alterar a padrão, veja as [instruções de compartilhamento do guia de imagens](/pt-br/blog/starter-guide-images/).
+Links antigos `/pt-br/fragments/#q8Lm3XzP` e prévias da página inicial continuam funcionando. Saltos entre páginas por hash exigem JavaScript; links individuais não. IDs removidos retornam 404. A imagem compartilhada mantém o padrão do site/tema; falhas de cópia oferecem uma URL selecionável.
 
 ## 7. Adicionar uma tradução do mesmo Fragment
 

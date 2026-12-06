@@ -162,7 +162,7 @@ Each invocation creates a new entry. These are alternatives, not a sequence to e
 
 Files appear in `src/content/fragments/<locale>/`, with names such as `2026-11-13-aB3dE6gH.md`; the terminal prints actual paths. Edit the body and retain the generated eight-character alphanumeric ID. Translations created together share ID and publication time. Do not rerun creation commands to edit an existing entry.
 
-Lists use `/<locale>/fragments/`, such as `/en/fragments/` and `/zh/fragments/`. A language's homepage shows the avatar preview when it has fragments. Stable sharing uses `/<locale>/fragments/#ID`, not page numbers as identity. Changing IDs affects links and discussion matching. Fragment comments default off.
+Lists use `/<locale>/fragments/`, such as `/en/fragments/` and `/zh/fragments/`. A language's homepage shows the avatar preview when it has fragments. Stable sharing uses `/<locale>/fragments/ID/`, not page numbers as identity. Changing IDs affects links and discussion matching. Fragment comments default off.
 
 Tutorial: [Publish a fragment](https://demo.anglefeint.com/en/blog/starter-guide-5-fragments/). Reference: [Fragments](https://demo.anglefeint.com/en/blog/config-fragments/).
 

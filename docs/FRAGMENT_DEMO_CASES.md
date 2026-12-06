@@ -48,7 +48,7 @@ depends_on: [docs/fragment-demo-cases.json, docs/VALIDATION_POLICY.md]
 - 首页窗口：当前最新三条的预览、整体滚动、点击进入原碎片、底部预览数/总数；图片/代码/混合案例按稳定 ID 单独定位。
 - 富内容案例：通过上表稳定 ID 定位引用式图片、相对本地图片、HTML 图片、横竖图、多图、HTML/围栏代码、长代码、长链接、嵌套列表，不依赖固定页码。
 - 边界案例：按稳定 ID 定位表格、很长的标题、无标题短内容、相同时间但不同 ID 的记录。
-- 分享定位：使用 /zh/fragments/#ID 或 /en/fragments/#ID，第二页的 ID 应经现有索引定位到正确页。
+- 单条页面：日期及复制／分享使用 /zh/fragments/ID/ 或 /en/fragments/ID/；旧 /zh/fragments/#ID 或 /en/fragments/#ID 仍经现有索引定位到正确分页。
 - 小屏：长标题、长标记、代码和大尺寸图片不应把页面或浮层撑宽。
 
 浏览器、交互与视觉回归由用户执行；添加这些样例不表示它们已通过浏览器验收。按当前 validation policy，agent 只选择相关的非浏览器技术检查。

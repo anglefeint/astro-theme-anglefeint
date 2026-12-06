@@ -10,6 +10,9 @@ interface Props {
   locale?: Locale;
   title: string;
   description: string;
+  pageType?: 'website' | 'article';
+  publishedTime?: Date;
+  seoLocaleHrefs?: Partial<Record<Locale, string>>;
   includeAlternateLinks?: boolean;
   localeHrefs?: Partial<Record<Locale, string>>;
 }
@@ -18,6 +21,9 @@ const {
   locale,
   title,
   description,
+  pageType,
+  publishedTime,
+  seoLocaleHrefs,
   localeHrefs,
   includeAlternateLinks = true,
 } = Astro.props as Props;
@@ -28,6 +34,9 @@ const {
   locale={locale}
   title={title}
   description={description}
+  pageType={pageType}
+  publishedTime={publishedTime}
+  seoLocaleHrefs={seoLocaleHrefs}
   bodyClass="cyber-page"
   mainClass="page-main cyber-content"
   localeHrefs={localeHrefs}

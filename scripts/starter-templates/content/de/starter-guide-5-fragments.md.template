@@ -129,19 +129,9 @@ Ein Sprachwechsel öffnet die erste Seite der Zielsprache, nicht zwingend diesel
 
 ## 6. Ein Fragment teilen
 
-Fragments erscheinen in Listen und erhalten keine eigene Detailseite pro Eintrag. Teile den Datumslink oder verwende den Kopierknopf daneben, etwa:
+Jedes Fragment erhält aus derselben Markdown-Datei eine eigene Seite. Datum und Kopieren/Teilen verwenden `https://your-domain.example/de/fragments/q8Lm3XzP/`; Domain, Sprache und ID ersetzen. Die Seite zeigt die vollständige Karte, einen Link zurück zur Liste und dieselbe Diskussion. Neue Beiträge oder eine andere Seitengröße ändern die URL nicht. Titel bleiben optional; Suchmetadaten stammen ersatzweise aus dem Text. Hreflang enthält nur vorhandene Übersetzungen derselben ID; fehlende Sprachen führen im Menü zur Liste. Eigene Canonical-URLs und Sitemap-Einträge garantieren keine Indexierung.
 
-```text
-https://your-domain.example/zh/fragments/#q8Lm3XzP
-```
-
-Ersetze Domain und ID durch echte Werte. Datum und Kopierknopf verwenden Listenwurzel plus ID, unabhängig von der derzeitigen Seite. Neue Inhalte, Datums- oder pageSize-Änderungen aktualisieren nach Build und Deployment auch den Positionsindex.
-
-Liegt das Ziel auf einer anderen Seite, lädt JavaScript bei Bedarf den statischen Sprachindex, wechselt auf seine Seite und positioniert es. Ohne JavaScript bleiben Seiten manuell erreichbar, automatischer Seitenwechsel und Kopierknopf jedoch nicht. Bei eingeschränkter Zwischenablage erscheint ein auswählbarer Link zum manuellen Kopieren.
-
-Teile URLs mit `/2/` aus der Adressleiste nicht als dauerhafte Links. Noch vorhandene alte Seiten können veraltete Anker korrigieren; nicht mehr vorhandene Seitennummern führen dagegen zur normalen 404, die das Skript nicht übernimmt. Gelöschte Inhalte, unbekannte IDs und Indexfehler melden einen Hinweis, stellen aber nichts wieder her.
-
-Alle Freigabelinks verwenden dasselbe Seiten-Freigabebild der jeweiligen Fragment-Liste, kein eigenes Bild pro ID. Das Standardbild erklärt das [Bildertutorial](/de/blog/starter-guide-images/).
+Alte `/de/fragments/#q8Lm3XzP`-Links und Startseitenvorschauen bleiben gültig. Seitenübergreifende Hash-Sprünge benötigen JavaScript, direkte Detail-Links nicht. Gelöschte IDs liefern 404. Das Vorschaubild bleibt der Website-/Theme-Standard; bei Kopierfehlern erscheint eine auswählbare URL.
 
 ## 7. Übersetzungen desselben Fragments ergänzen
 

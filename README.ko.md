@@ -162,7 +162,7 @@ npm run new-fragment -- --locales en,zh
 
 파일은 `src/content/fragments/<locale>/`, 이름은 `2026-11-13-aB3dE6gH.md` 형태이며 실제 경로는 터미널에 나옵니다. 본문을 편집하고 생성된 영문·숫자 8자리 ID를 유지하세요. 같은 호출의 번역은 ID·시간을 공유합니다. 같은 콘텐츠를 계속 쓸 때는 명령을 다시 실행하지 마세요.
 
-목록은 `/<locale>/fragments/`이며 예시는 `/en/fragments/`, `/zh/fragments/`입니다. 해당 언어 홈에 콘텐츠가 있으면 아바타 입구를 표시합니다. 안정적 공유는 `/<locale>/fragments/#ID`이며 페이지 번호를 정체성으로 쓰지 마세요. ID 변경은 링크·댓글을 바꿉니다. 댓글 기본은 꺼짐입니다.
+목록은 `/<locale>/fragments/`이며 예시는 `/en/fragments/`, `/zh/fragments/`입니다. 해당 언어 홈에 콘텐츠가 있으면 아바타 입구를 표시합니다. 안정적 공유는 `/<locale>/fragments/ID/`이며 페이지 번호를 정체성으로 쓰지 마세요. ID 변경은 링크·댓글을 바꿉니다. 댓글 기본은 꺼짐입니다.
 
 가이드: [Fragment 게시하기](https://demo.anglefeint.com/ko/blog/starter-guide-5-fragments/). 참조: [Fragments](https://demo.anglefeint.com/ko/blog/config-fragments/).
 

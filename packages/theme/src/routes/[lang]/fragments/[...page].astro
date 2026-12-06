@@ -3,7 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { getCollection, render } from 'astro:content';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { hasMathMarkup } from '../../../utils/math-markup';
-import { fragmentFeedHtml } from '../../../utils/fragment-html';
+import { fragmentFeedHtml, fragmentMetadata } from '../../../utils/fragment-html';
 import imageData from 'virtual:anglefeint-blog-covers';
 import { rewriteFragmentImages } from '../../../covers/fragment-render.mjs';
 import CyberShell from '../../../layouts/shells/CyberShell.astro';
@@ -30,10 +30,12 @@ export const getStaticPaths = (async () => {
       totalPages: total,
       revision,
     } = buildFragmentIndex(entries, locale, THEME.FRAGMENTS.pageSize);
-    return Array.from({ length: total }, (_, index) => ({
+    const pages = Array.from({ length: total }, (_, index) => ({
       params: { lang: locale, page: index ? String(index + 1) : undefined },
       props: {
         locale,
+        detail: false,
+        translations: {} as Record<string, string>,
         current: index + 1,
         total,
         indexHref: `${localePath(locale, '/fragments/')}index/${revision}.json`,
@@ -43,10 +45,30 @@ export const getStaticPaths = (async () => {
         ),
       },
     }));
+    const details = localized.map((entry) => ({
+      params: { lang: locale, page: entry.data.id },
+      props: {
+        locale,
+        detail: true,
+        translations: Object.fromEntries(
+          ENABLED_LOCALES.filter((code) =>
+            entries.some(
+              (candidate) =>
+                candidate.id.split('/')[0] === code && candidate.data.id === entry.data.id
+            )
+          ).map((code) => [code, localePath(code, `/fragments/${entry.data.id}/`)])
+        ),
+        current: 1,
+        total: 1,
+        indexHref: '',
+        entries: [entry],
+      },
+    }));
+    return [...pages, ...details];
   });
 }) satisfies GetStaticPaths;
 
-const { locale, current, total, entries, indexHref } = Astro.props;
+const { locale, current, total, entries, indexHref, detail, translations } = Astro.props;
 const feedHref = localePath(locale, '/fragments/');
 const messages = getMessages(locale);
 const labels = messages.fragments;
@@ -66,14 +88,28 @@ for (const entry of entries) {
     !hasImage
   );
   hasImage ||= rendered.hasImage;
-  cards.push({ entry, html: rendered.html });
+  cards.push({
+    entry,
+    html: rendered.html,
+    metadata: fragmentMetadata(rendered.html, entry.data.title, labels.description),
+  });
 }
 const needsMath = THEME.MATH.ENABLED && cards.some(({ html }) => hasMathMarkup(html));
 // Locale switches always target page one: pagination counts may differ by language.
 const localeHrefs = Object.fromEntries(
-  ENABLED_LOCALES.map((code) => [code, localePath(code, '/fragments/')])
+  ENABLED_LOCALES.map((code) => [
+    code,
+    (detail && translations[code]) || localePath(code, '/fragments/'),
+  ])
 );
 // Preserve the localized word while arranging it as a few quiet, separate pieces.
+const metadata = detail
+  ? cards[0].metadata
+  : { title: labels.title, description: labels.description };
+const detailEntry = detail ? entries[0] : undefined;
+const DateElement = detail ? 'span' : 'a';
+const FragmentTitle = detail ? 'h1' : 'h2';
+const backHref = detailEntry ? `${feedHref}#${detailEntry.data.id}` : feedHref;
 const titleGlyphs = Array.from(
   new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(labels.title),
   (part) => part.segment
@@ -95,10 +131,13 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
 
 <CyberShell
   locale={locale}
-  title={`${labels.title} | ${SITE_TITLE}`}
-  description={labels.description}
+  title={`${metadata.title} | ${SITE_TITLE}`}
+  description={metadata.description}
+  pageType={detail ? 'article' : 'website'}
+  publishedTime={detailEntry?.data.pubDate}
+  seoLocaleHrefs={detail ? translations : undefined}
   localeHrefs={localeHrefs}
-  includeAlternateLinks={current === 1}
+  includeAlternateLinks={detail || current === 1}
 >
   <div
     slot="body-start"
@@ -109,13 +148,14 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
   </div>
   {needsMath && <link slot="head" rel="stylesheet" href={mathCssUrl} />}
   <section
-    class="fragments-feed"
-    data-machine-page="fragments"
+    class:list={['fragments-feed', { 'fragment-detail': detail }]}
+    aria-label={detail ? labels.title : undefined}
+    data-machine-page={detail ? undefined : 'fragments'}
     data-machine-locale={locale}
     data-fragments
     data-fragment-root={feedHref}
     data-fragment-page={current}
-    data-fragment-index={indexHref}
+    data-fragment-index={detail ? undefined : indexHref}
     data-fragment-link-labels={JSON.stringify({
       copy: labels.copyLink,
       copied: labels.linkCopied,
@@ -125,17 +165,31 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
     })}
   >
     <div class="fragments-heading">
-      <h1 aria-label={labels.title}>
-        {titleParts.map((part) => <span class="fragment-title-part">{part}</span>)}
-      </h1>
-      <p class="fragments-description">
-        {descriptionParts.map((part) => <span class="fragment-description-part">{part}</span>)}
-      </p>
+      {
+        detail ? (
+          <a class="fragment-back" href={backHref}>
+            ← {labels.backToFeed}
+          </a>
+        ) : (
+          <>
+            <h1 aria-label={labels.title}>
+              {titleParts.map((part) => (
+                <span class="fragment-title-part">{part}</span>
+              ))}
+            </h1>
+            <p class="fragments-description">
+              {descriptionParts.map((part) => (
+                <span class="fragment-description-part">{part}</span>
+              ))}
+            </p>
+          </>
+        )
+      }
     </div>
     <p class="fragment-link-status" data-fragment-link-status role="status" hidden></p>
     {!cards.length && <p>{labels.empty}</p>}
     {
-      cards.map(({ entry, html }) => (
+      cards.map(({ entry, html, metadata: cardMetadata }) => (
         <article
           class="fragment-card"
           id={entry.data.id}
@@ -143,7 +197,11 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
           tabindex="-1"
         >
           <div class="fragment-meta">
-            <a class="fragment-date" data-fragment-link href={`${feedHref}#${entry.data.id}`}>
+            <DateElement
+              class="fragment-date"
+              data-fragment-link={detail ? undefined : true}
+              href={detail ? undefined : `${feedHref}${entry.data.id}/`}
+            >
               <time datetime={entry.data.pubDate.toISOString()}>
                 {entry.data.pubDate.toLocaleString(getLocaleHreflang(locale), {
                   dateStyle: 'medium',
@@ -152,11 +210,29 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
                 })}{' '}
                 UTC
               </time>
-            </a>
+              {!detail && (
+                <svg
+                  class="fragment-date-chevron"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <g class="fragment-blade-edge">
+                    <path d="M3 1 7.6 3.4 13.5 8 10.5 7.3 5 3.9Z" />
+                    <path d="m13.5 8-5.9 4.6L3 15l2-2.9 5.5-3.4Z" />
+                  </g>
+                  <g class="fragment-blade-core">
+                    <path d="m4.1 2.3 3.9 2.2 4.4 3.1-2.8-1.3Z" />
+                    <path d="M12.4 8.4 8 11.5l-3.9 2.2 5.5-4Z" />
+                  </g>
+                </svg>
+              )}
+            </DateElement>
             <LinkActions
               feedbackId={`fragment-link-feedback-${entry.data.id}`}
-              href={`${feedHref}#${entry.data.id}`}
-              title={entry.data.title ?? SITE_TITLE}
+              href={`${feedHref}${entry.data.id}/`}
+              title={cardMetadata.title}
               labels={{
                 ...messages.linkActions,
                 copy: labels.copyLink,
@@ -166,7 +242,9 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
               fragment
             />
           </div>
-          {entry.data.title && <h2>{entry.data.title}</h2>}
+          {entry.data.title?.trim() && (
+            <FragmentTitle class="fragment-title">{entry.data.title}</FragmentTitle>
+          )}
           <div class="fragment-body">
             <Fragment set:html={html} />
           </div>
@@ -327,9 +405,29 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
       letter-spacing: 0.025em;
       text-transform: uppercase;
     }
-    .fragments-feed .fragment-date:is(:hover, :focus-visible) {
-      color: #ffe39a;
-      text-shadow: 0 1px 0 #05080d;
+    .fragments-feed a.fragment-date {
+      color: #daf5f7;
+      text-shadow: 0 0 4px #74dfff33;
+    }
+    .fragments-feed a.fragment-date .fragment-date-chevron {
+      --fragment-blade-edge: #9befff;
+      --fragment-blade-core: #f0ffff;
+      --fragment-blade-core-opacity: 0.95;
+      filter: drop-shadow(0 0 1px #ceffffaa) drop-shadow(0 0 4px #65cfff66);
+    }
+    .fragments-feed a.fragment-date:is(:hover, :focus-visible) {
+      color: #efffff;
+      text-shadow:
+        0 0 2px #ffffffbb,
+        0 0 7px #7be8ffcc,
+        0 0 15px #40aaff88;
+    }
+    .fragments-feed a.fragment-date:is(:hover, :focus-visible) .fragment-date-chevron {
+      --fragment-blade-edge: #8decff;
+      --fragment-blade-core: #ffffff;
+      --fragment-blade-core-opacity: 1;
+      filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px #8dedffff)
+        drop-shadow(0 0 9px #52c9ffcc) drop-shadow(0 0 15px #367cff80);
     }
     .fragments-feed .fragment-card :is(h2, h3) {
       color: #cdd3d9;
@@ -844,6 +942,34 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
   }
 </style>
 <style>
+  .fragment-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #a9bcc8;
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+  .fragment-back:hover {
+    color: #adffff;
+  }
+  .fragment-detail .fragments-heading {
+    position: relative;
+    top: auto;
+    margin-bottom: 1rem;
+  }
+  .fragment-detail .fragment-title {
+    margin: 0.45rem 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: normal;
+    text-transform: none;
+    font-variant-caps: normal;
+    text-shadow: none;
+  }
   .fragments-feed {
     max-width: 850px;
     margin: 0.65rem auto 1rem;
@@ -974,10 +1100,39 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
       color 0.2s,
       text-shadow 0.2s;
   }
-  .fragment-date:is(:hover, :focus-visible) {
-    color: #adffff;
+  a.fragment-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1;
+    padding-block: 0.25rem;
     text-decoration: none;
-    text-shadow: 0 0 8px #7feaff66;
+  }
+  .fragment-date-chevron {
+    display: block;
+    align-self: center;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    overflow: visible;
+    transition: filter 0.2s;
+  }
+  .fragment-date-chevron .fragment-blade-edge {
+    fill: var(--fragment-blade-edge);
+    transition: fill 0.2s;
+  }
+  .fragment-date-chevron .fragment-blade-core {
+    fill: var(--fragment-blade-core);
+    opacity: var(--fragment-blade-core-opacity);
+    transition:
+      fill 0.2s,
+      opacity 0.2s;
+  }
+  a.fragment-date time {
+    display: block;
+    font-size: inherit;
+    line-height: inherit;
   }
   .fragment-link-status {
     margin: 0.45rem 0;

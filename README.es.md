@@ -162,7 +162,7 @@ Cada ejecución crea uno nuevo. Son alternativas según necesidad, no pasos cons
 
 Archivos en `src/content/fragments/<locale>/`, nombres como `2026-11-13-aB3dE6gH.md`; la terminal muestra los reales. Edita cuerpo y conserva el ID alfanumérico de ocho caracteres; traducciones de la misma ejecución comparten ID y fecha. Para continuar uno existente no repitas creación.
 
-Lista en `/<locale>/fragments/`, por ejemplo `/en/fragments/` o `/zh/fragments/`. Si hay contenido actual aparece avatar de vista previa en inicio. Enlace estable `/<locale>/fragments/#ID`: no uses página como identidad. Cambiar ID afecta enlaces/comentarios; estos apagados por defecto.
+Lista en `/<locale>/fragments/`, por ejemplo `/en/fragments/` o `/zh/fragments/`. Si hay contenido actual aparece avatar de vista previa en inicio. Enlace estable `/<locale>/fragments/ID/`: no uses página como identidad. Cambiar ID afecta enlaces/comentarios; estos apagados por defecto.
 
 Tutorial: [publicar un fragment](https://demo.anglefeint.com/es/blog/starter-guide-5-fragments/). Referencia: [Fragments](https://demo.anglefeint.com/es/blog/config-fragments/).
 

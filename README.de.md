@@ -162,7 +162,7 @@ Jeder Aufruf erzeugt einen neuen Eintrag. Wähle eine Variante statt alle auszuf
 
 Dateien liegen in `src/content/fragments/<locale>/`, etwa `2026-11-13-aB3dE6gH.md`; tatsächliche Pfade stehen im Terminal. Bearbeite den Text und erhalte die erzeugte achtstellige alphanumerische ID. Übersetzungen desselben Aufrufs teilen ID und Zeit. Für weitere Änderungen nicht erneut erstellen.
 
-Listen liegen unter `/<locale>/fragments/`, etwa `/en/fragments/` oder `/zh/fragments/`. Startseiten mit Fragmenten zeigen den Avatar. Teile stabil `/<locale>/fragments/#ID` statt Seitenzahlen als Identität. ID-Änderungen betreffen Links und Kommentare. Kommentare bleiben standardmäßig aus.
+Listen liegen unter `/<locale>/fragments/`, etwa `/en/fragments/` oder `/zh/fragments/`. Startseiten mit Fragmenten zeigen den Avatar. Teile stabil `/<locale>/fragments/ID/` statt Seitenzahlen als Identität. ID-Änderungen betreffen Links und Kommentare. Kommentare bleiben standardmäßig aus.
 
 Anleitung: [Ein Fragment veröffentlichen](https://demo.anglefeint.com/de/blog/starter-guide-5-fragments/). Referenz: [Fragments](https://demo.anglefeint.com/de/blog/config-fragments/).
 

@@ -129,19 +129,9 @@ Cambiar idioma en la lista abre la primera página del destino, no necesariament
 
 ## 6. Compartir un fragment
 
-No hay páginas individuales de detalle. Comparte el enlace de fecha o el botón de copiar adyacente, por ejemplo:
+Cada fragmento genera también una página individual desde el mismo Markdown. La fecha y copiar/compartir usan `https://your-domain.example/es/fragments/q8Lm3XzP/`; sustituye dominio, idioma e ID. Muestra la tarjeta completa, regreso a la lista y la misma conversación. Añadir notas o cambiar la paginación no altera esa URL. El título sigue siendo opcional; los metadatos se extraen del texto. Hreflang incluye solo traducciones existentes del mismo ID; sin traducción, el menú vuelve a la lista del idioma. Canonical y sitemap no garantizan indexación.
 
-```text
-https://your-domain.example/zh/fragments/#q8Lm3XzP
-```
-
-Sustituye dominio e ID. Esos enlaces usan la raíz de lista más el ID, independientemente de su página actual. Añadir contenido o cambiar fecha/pageSize actualiza el índice de posición tras recompilar y desplegar.
-
-Si está en otra página, JavaScript carga bajo demanda el índice estático del idioma, navega y lo localiza. La paginación normal funciona sin JavaScript; la localización entre páginas y la copia no. Si el portapapeles está bloqueado, se ofrece un enlace seleccionable para copiar manualmente.
-
-No uses direcciones con `/2/` como enlaces permanentes. Las páginas antiguas existentes pueden corregir anclas obsoletas, pero un número ya inexistente devuelve 404 normal; el script no controla las páginas 404. Contenido eliminado, IDs desconocidos o fallos de índice muestran un aviso sin restaurar fragments borrados.
-
-Los enlaces comparten la imagen de la lista del idioma, sin imágenes individuales por ID. Consulta [imágenes para compartir](/es/blog/starter-guide-images/) para cambiarla.
+Los enlaces antiguos `/es/fragments/#q8Lm3XzP` y las vistas previas siguen funcionando. Los saltos entre páginas con hash requieren JavaScript; los enlaces individuales no. Un ID eliminado devuelve 404. La imagen compartida sigue siendo la del sitio/tema; si falla la copia, se ofrece una URL seleccionable.
 
 ## 7. Añadir una traducción del mismo fragment
 

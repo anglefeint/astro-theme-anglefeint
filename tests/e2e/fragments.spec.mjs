@@ -81,7 +81,7 @@ for (const width of [1280, 390]) {
     await expect(pagination.locator('[aria-current="page"]')).toHaveText('2');
     await expect(page.locator('[data-fragment-link]')).toHaveAttribute(
       'href',
-      '/zh/fragments/#First001'
+      '/zh/fragments/First001/'
     );
     const input = pagination.locator('.pagination-jump-input');
     await input.fill('0');
@@ -96,7 +96,7 @@ for (const width of [1280, 390]) {
   });
 }
 
-test('fragment dates and copy links stay on the current page without fetching an index', async ({
+test('fragment dates open the dedicated page and copy its URL without fetching an index', async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -115,14 +115,13 @@ test('fragment dates and copy links stay on the current page without fetching an
   });
   await page.goto(`${origin}/zh/fragments/2/`);
   const date = page.locator('[data-fragment-link]');
-  await expect(date).toHaveAttribute('href', '/zh/fragments/#First001');
+  await expect(date).toHaveAttribute('href', '/zh/fragments/First001/');
   await date.click();
-  await expect(page).toHaveURL(`${origin}/zh/fragments/2/#First001`);
-  await expect(page.locator('[data-fragment-id="First001"]')).toBeFocused();
+  await expect(page).toHaveURL(`${origin}/zh/fragments/First001/`);
   await page.locator('[data-fragment-copy]').click();
   await expect
     .poll(() => page.evaluate(() => window.fragmentCopied))
-    .toBe(`${origin}/zh/fragments/#First001`);
+    .toBe(`${origin}/zh/fragments/First001/`);
   await expect(page.locator('[data-fragment-copy]')).toHaveAttribute('data-copied', '');
   expect(indexes).toHaveLength(0);
 });
@@ -136,7 +135,6 @@ test('a stable root link locates a fragment across pages, then handles another h
   });
   await page.goto(`${origin}/en/fragments/#First001`);
   await expect(page).toHaveURL(`${origin}/en/fragments/2/#First001`);
-  await expect(page.locator('[data-fragment-id="First001"]')).toBeFocused();
   expect(indexes).toHaveLength(1);
   await page.evaluate(() => {
     window.location.hash = 'Third003';
@@ -181,7 +179,7 @@ test('clipboard rejection exposes a selectable canonical link', async ({ page })
   await page.locator('[data-fragment-copy]').click();
   const input = page.locator('[data-fragment-copy-feedback] input');
   await expect(input).toBeFocused();
-  await expect(input).toHaveValue(`${origin}/en/fragments/#First001`);
+  await expect(input).toHaveValue(`${origin}/en/fragments/First001/`);
   expect(await input.evaluate((node) => node.selectionEnd - node.selectionStart)).toBe(
     (await input.inputValue()).length
   );
@@ -284,7 +282,7 @@ test('without JavaScript dates remain native links and copy controls stay hidden
     await page.goto(`${origin}/en/fragments/2/`);
     await expect(page.locator('[data-fragment-link]')).toHaveAttribute(
       'href',
-      '/en/fragments/#First001'
+      '/en/fragments/First001/'
     );
     await expect(page.locator('[data-fragment-copy]')).toBeHidden();
     await expect(page.locator('[data-fragment-id="First001"]')).toContainText('First001');

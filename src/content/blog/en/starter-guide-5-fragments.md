@@ -129,19 +129,15 @@ Switching list languages opens the target language's first page, not necessarily
 
 ## 6. Share a fragment
 
-Fragments appear in a list without individual detail pages. Share the card's date link or adjacent copy-link button, for example:
+Each fragment has a generated detail page, using the same Markdown source as the list. Click its date to open it; copy/share controls use this stable URL:
 
 ```text
-https://your-domain.example/zh/fragments/#q8Lm3XzP
+https://your-domain.example/zh/fragments/q8Lm3XzP/
 ```
 
-Replace the domain and ID. Date/copy links use the list root plus ID, independent of the fragment's current page. Adding content or changing dates/pageSize updates the positioning index after rebuilding and deployment.
+Replace the domain, language and ID. Adding notes or changing page size does not change the detail URL. The page shows one full card, a return-to-feed link and the same comment discussion. Titles are optional: search metadata falls back to readable body text. Actual same-ID translations receive language alternates; missing translations fall back to the language list in the menu. Detail pages have their own canonical URLs and enter the sitemap; this does not guarantee indexing.
 
-If the target is on another page, JavaScript loads the language's static index on demand, navigates to that page and locates it. Ordinary pagination remains usable without JavaScript, but cross-page positioning and copying do not. If clipboard copying is blocked, a selectable link is offered for manual copying.
-
-Do not use an address containing `/2/` as a permanent sharing link. Existing old pages can correct stale anchors, but a page number that no longer exists returns the usual 404; the positioning script does not control 404 pages. Deleted content, unknown IDs or index-load errors display a message rather than restoring removed fragments.
-
-Fragment links share the language list's page-sharing image, without individual images per ID. See [sharing-image guidance](/en/blog/starter-guide-images/) to change the default.
+Legacy `/zh/fragments/#q8Lm3XzP` links and homepage previews remain supported. Cross-page hash positioning still uses JavaScript and the generated index; direct detail links work without it. Deleted IDs return the normal 404. Do not use numeric pagination URLs as permanent links. Sharing retains the configured site/theme image fallback, not a newly generated per-ID image. Clipboard failures offer a selectable URL, and native sharing depends on browser support.
 
 ## 7. Add a translation of the same fragment
 

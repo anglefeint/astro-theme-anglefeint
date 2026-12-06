@@ -12,3 +12,23 @@ export function fragmentFeedHtml(html: string, firstImage: boolean) {
   });
   return { html: root.toString(), hasImage: images.length > 0 };
 }
+
+/** Metadata is derived from the same rendered content, including untitled notes. */
+export function fragmentMetadata(html: string, title: string | undefined, fallback: string) {
+  const root = parse(html);
+  root.querySelectorAll('script, style, [aria-hidden="true"]').forEach((node) => node.remove());
+  const text = root.structuredText.replace(/\s+/g, ' ').trim();
+  const shorten = (value: string, limit: number) => {
+    const chars = Array.from(value);
+    return chars.length > limit
+      ? `${chars
+          .slice(0, limit - 1)
+          .join('')
+          .trimEnd()}…`
+      : value;
+  };
+  return {
+    title: title?.trim() || shorten(text, 64) || fallback,
+    description: shorten(text, 160) || title?.trim() || fallback,
+  };
+}

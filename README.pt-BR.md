@@ -162,7 +162,7 @@ Cada execução cria uma entrada nova. Escolha a alternativa necessária; não e
 
 Arquivos em `src/content/fragments/<locale>/`, com nomes como `2026-11-13-aB3dE6gH.md`. O terminal mostra os caminhos reais. Edite o corpo e preserve o ID alfanumérico de oito caracteres. Traduções da mesma chamada compartilham ID e data. Não execute novamente a criação para editar a mesma entrada.
 
-A lista fica em `/<locale>/fragments/`, como `/en/fragments/` e `/zh/fragments/`. Com conteúdo no idioma atual, a página inicial mostra a entrada do avatar. Links estáveis usam `/<locale>/fragments/#ID`; página não é identidade. Mudar ID afeta links e comentários. Comentários de fragments vêm desativados.
+A lista fica em `/<locale>/fragments/`, como `/en/fragments/` e `/zh/fragments/`. Com conteúdo no idioma atual, a página inicial mostra a entrada do avatar. Links estáveis usam `/<locale>/fragments/ID/`; página não é identidade. Mudar ID afeta links e comentários. Comentários de fragments vêm desativados.
 
 Tutorial: [Publique um fragment](https://demo.anglefeint.com/pt-br/blog/starter-guide-5-fragments/). Referência: [Fragments](https://demo.anglefeint.com/pt-br/blog/config-fragments/).
 

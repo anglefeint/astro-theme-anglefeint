@@ -19,6 +19,7 @@ test(
       await fixture.build({ enabled: false });
       await rm(invalid);
       await assert.rejects(fixture.read('en/fragments/index.html'), { code: 'ENOENT' });
+      await assert.rejects(fixture.read('en/fragments/First001/index.html'), { code: 'ENOENT' });
       assert.doesNotMatch(await fixture.read('en/index.html'), /href="\/en\/fragments\//);
       await fixture.build({ comments: false });
       let doc = parse(await fixture.read('en/fragments/index.html'));
@@ -111,7 +112,7 @@ test(
         });
         assert.equal(
           secondPage.querySelector('[data-fragment-link]').getAttribute('href'),
-          `/${locale}/fragments/#First001`
+          `/${locale}/fragments/First001/`
         );
         assert.equal(
           secondPage.querySelector('[data-fragment-copy]').getAttribute('aria-label'),
@@ -149,7 +150,7 @@ test(
       );
       assert.equal(
         repaged.querySelector('[data-fragment-link]').getAttribute('href'),
-        '/en/fragments/#First001'
+        '/en/fragments/First001/'
       );
       const smallerIndex = repaged
         .querySelector('[data-fragment-index]')
@@ -179,7 +180,7 @@ test(
         repaged
           .querySelector('[data-fragment-id="First001"] [data-fragment-link]')
           .getAttribute('href'),
-        '/en/fragments/#First001'
+        '/en/fragments/First001/'
       );
       await assert.rejects(fixture.read('en/fragments/2/index.html'), { code: 'ENOENT' });
       await writeFile(
