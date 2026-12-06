@@ -76,6 +76,9 @@ test(
       const root = doc.querySelector('[data-fragment-signal]');
       assert.equal(root.getAttribute('data-preview-total'), '4');
       assert(root.querySelector('[data-signal-pager]'));
+      assert.equal(root.querySelector('[data-signal-go]').getAttribute('type'), 'submit');
+      assert(root.querySelector('[data-signal-go]').textContent.trim());
+      assert.equal(root.querySelector('[data-signal-page]').getAttribute('enterkeyhint'), 'go');
       assert.equal(
         root.querySelector('.fragment-signal-archive').getAttribute('href'),
         '/en/fragments/'

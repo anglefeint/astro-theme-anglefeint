@@ -127,7 +127,7 @@ A lista completa usa `theme.fragments.pageSize`. No exemplo em chinês, a primei
 
 A troca de idioma abre a primeira página da lista de destino, sem garantir o mesmo item ou número de página. Cada idioma pode ter outra quantidade de traduções e seu próprio total.
 
-A prévia mostra três entradas por página. Use as setas ou digite a página e pressione Enter; o link independente na mesma linha abre todos os fragmentos. As páginas carregam sob demanda e cada entrada abre seu detalhe.
+A prévia mostra três entradas por página. Use as setas ou digite a página e pressione Enter ou o botão de ir; o link independente na mesma linha abre todos os fragmentos. As páginas carregam sob demanda e cada entrada abre seu detalhe.
 
 ## 6. Compartilhar um Fragment
 

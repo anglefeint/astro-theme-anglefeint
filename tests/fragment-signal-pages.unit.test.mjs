@@ -135,6 +135,9 @@ test('pager loads on demand, preserves content on failure, retries, clamps jumps
     const rendered = n['.fragment-signal-entries'].children;
     assert.equal(rendered[0].children[0].children[1].textContent, '<b>literal excerpt</b>');
     fail = true;
+    input.value = '999';
+    input.dispatchEvent(new globalThis.Event('blur'));
+    assert.equal(input.value, '999', 'focusing the jump button must preserve the entered page');
     jump('999');
     await flush();
     assert.equal(input.value, '2');

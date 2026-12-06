@@ -14,6 +14,7 @@ interface Props {
     previous: string;
     next: string;
     jump: string;
+    go: string;
     error: string;
   };
 }
@@ -108,20 +109,22 @@ const { entries, totalCount, avatar, archiveHref, labels } = Astro.props;
             aria-hidden="true"><path d="m10 3-5 5 5 5"></path></svg
           ></button
         >
-        <label class="fragment-signal-page-number">
+        <div class="fragment-signal-page-number">
           <input
             type="text"
             inputmode="numeric"
+            enterkeyhint="go"
             pattern="[0-9]*"
             data-signal-page
             value="1"
             aria-label={labels.jump}
             autocomplete="off"
           />
+          <button class="fragment-signal-jump" type="submit" data-signal-go>{labels.go}</button>
           <span aria-hidden="true">/</span><span data-signal-page-total
             >{Math.ceil(totalCount / 3)}</span
           >
-        </label>
+        </div>
         <button type="button" data-signal-next aria-label={labels.next}
           ><svg
             width="14"

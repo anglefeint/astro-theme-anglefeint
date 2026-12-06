@@ -127,7 +127,7 @@ La lista completa usa `theme.fragments.pageSize`. En el ejemplo chino, la primer
 
 Cambiar idioma en la lista abre la primera página del destino, no necesariamente la misma traducción o número de página. Las cantidades pueden diferir; cada idioma tiene su total.
 
-La vista previa muestra tres entradas por página. Usa las flechas o escribe un número y pulsa Enter; el enlace independiente de la misma fila abre todos los fragmentos. Las páginas se cargan bajo demanda y cada entrada abre su detalle.
+La vista previa muestra tres entradas por página. Usa las flechas o escribe un número y pulsa Enter o el botón de salto; el enlace independiente de la misma fila abre todos los fragmentos. Las páginas se cargan bajo demanda y cada entrada abre su detalle.
 
 ## 6. Compartir un fragment
 

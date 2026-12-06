@@ -310,6 +310,16 @@
     background 160ms,
     box-shadow 160ms;
 }
+.fragment-signal-pager .fragment-signal-jump {
+  width: auto;
+  min-width: 30px;
+  padding-inline: 0.2rem;
+  font: inherit;
+  font-size: 0.65rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: #c8ffd7;
+}
 .fragment-signal-pager button:disabled {
   opacity: 0.3;
   cursor: default;

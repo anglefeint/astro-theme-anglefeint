@@ -127,7 +127,7 @@ Die vollständige Liste verwendet `theme.fragments.pageSize`. Ihre erste Seite i
 
 Ein Sprachwechsel öffnet die erste Seite der Zielsprache, nicht zwingend dieselbe Übersetzung oder Seitennummer. Übersetzungsanzahlen dürfen abweichen; jede Sprache zählt unabhängig.
 
-Die Startseitenvorschau zeigt drei Einträge pro Seite. Pfeile oder Seitenzahl plus Enter blättern; der separate Link in derselben Zeile öffnet alle Fragmente. Weitere Seiten werden bei Bedarf geladen; Einträge öffnen ihre Detailseite.
+Die Startseitenvorschau zeigt drei Einträge pro Seite. Pfeile, Seitenzahl plus Enter oder die Sprungtaste blättern; der separate Link in derselben Zeile öffnet alle Fragmente. Weitere Seiten werden bei Bedarf geladen; Einträge öffnen ihre Detailseite.
 
 ## 6. Ein Fragment teilen
 

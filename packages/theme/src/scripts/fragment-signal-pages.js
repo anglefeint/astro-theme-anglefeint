@@ -186,9 +186,6 @@ export function initFragmentSignalPages(root) {
     if (/^\d+$/.test(value)) void go(Number(value));
     else input.value = String(current);
   });
-  scope.listen(input, 'blur', () => {
-    input.value = String(current);
-  });
   scope.add(() => {
     pending?.abort();
     cache.clear();
