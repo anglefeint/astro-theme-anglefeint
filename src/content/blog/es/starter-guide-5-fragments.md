@@ -119,29 +119,15 @@ dev, build y doctor (incluido CI) preparan selectivamente los derivados compatib
 
 ## 5. Vista de inicio y paginación
 
-Con Fragments activo y contenido en el idioma actual, aparece un avatar de píxeles bajo la cabecera de inicio. Ábrelo para ver hasta los tres fragments más recientes. No necesita otro control de inicio y `homeLatestCount` de entradas no cambia esta cantidad.
+Si Fragments está activo y el idioma actual tiene contenido, el avatar de inicio muestra primero las tres entradas más recientes. La vista previa pagina de tres en tres: usa las flechas o escribe un número y pulsa Enter o el icono de retorno. Un cursor de bloque parpadeante indica que se puede editar; durante la edición aparece el cursor nativo y con movimiento reducido la decoración es estática. Todo → abre la lista completa. Las páginas adicionales se cargan bajo demanda y se guardan durante la visita; un error conserva el contenido actual. Sin JavaScript siguen disponibles la primera vista y el enlace general, con controles ocultos.
 
-La vista puede incluir texto, primera imagen utilizable y extracto del primer bloque de código, no todo el cuerpo. Imágenes/código tienen altura limitada y recorte; se omiten elementos posteriores. Pulsa la tarjeta para abrir el fragment. El pie «cantidad vista / total del idioma →» abre la lista completa. Con dos muestra `2 / 2`, no siempre tres. Sin contenido no hay entrada de inicio.
-
-La lista completa usa `theme.fragments.pageSize`. En el ejemplo chino, la primera página es `/zh/fragments/` y la segunda `/zh/fragments/2/`. La apariencia y salto comparten `theme.pagination`; `blogPageSize` no define esta cantidad.
-
-Cambiar idioma en la lista abre la primera página del destino, no necesariamente la misma traducción o número de página. Las cantidades pueden diferir; cada idioma tiene su total.
+La vista limita texto, primera imagen y primer bloque de código; cada entrada abre su detalle. Las listas vacías no tienen entrada en inicio. `homeLatestCount` de artículos no afecta a esta vista. La lista completa usa por separado `theme.fragments.pageSize` y `theme.pagination`, por ejemplo `/es/fragments/2/`; `blogPageSize` pertenece a artículos. Cambiar el idioma de la lista abre su primera página.
 
 ## 6. Compartir un fragment
 
-No hay páginas individuales de detalle. Comparte el enlace de fecha o el botón de copiar adyacente, por ejemplo:
+Cada fragmento genera también una página individual desde el mismo Markdown. La fecha y copiar/compartir usan `https://your-domain.example/es/fragments/q8Lm3XzP/`; sustituye dominio, idioma e ID. Muestra la tarjeta completa, regreso a la lista y la misma conversación. Añadir notas o cambiar la paginación no altera esa URL. El título sigue siendo opcional; los metadatos se extraen del texto. Hreflang incluye solo traducciones existentes del mismo ID; sin traducción, el menú vuelve a la lista del idioma. Canonical y sitemap no garantizan indexación.
 
-```text
-https://your-domain.example/zh/fragments/#q8Lm3XzP
-```
-
-Sustituye dominio e ID. Esos enlaces usan la raíz de lista más el ID, independientemente de su página actual. Añadir contenido o cambiar fecha/pageSize actualiza el índice de posición tras recompilar y desplegar.
-
-Si está en otra página, JavaScript carga bajo demanda el índice estático del idioma, navega y lo localiza. La paginación normal funciona sin JavaScript; la localización entre páginas y la copia no. Si el portapapeles está bloqueado, se ofrece un enlace seleccionable para copiar manualmente.
-
-No uses direcciones con `/2/` como enlaces permanentes. Las páginas antiguas existentes pueden corregir anclas obsoletas, pero un número ya inexistente devuelve 404 normal; el script no controla las páginas 404. Contenido eliminado, IDs desconocidos o fallos de índice muestran un aviso sin restaurar fragments borrados.
-
-Los enlaces comparten la imagen de la lista del idioma, sin imágenes individuales por ID. Consulta [imágenes para compartir](/es/blog/starter-guide-images/) para cambiarla.
+Los enlaces antiguos `/es/fragments/#q8Lm3XzP` y las vistas previas siguen funcionando. Los saltos entre páginas con hash requieren JavaScript; los enlaces individuales no. Un ID eliminado devuelve 404. La imagen compartida sigue siendo la del sitio/tema; si falla la copia, se ofrece una URL seleccionable.
 
 ## 7. Añadir una traducción del mismo fragment
 

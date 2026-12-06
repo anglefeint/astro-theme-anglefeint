@@ -119,29 +119,15 @@ Dev, build e doctor, inclusive em CI, preparam as imagens locais compatíveis, r
 
 ## 5. Prévia inicial e paginação da lista
 
-Com Fragments habilitado e conteúdo no idioma atual, aparece um avatar pixelado abaixo do header da página inicial. Ao abri-lo, você vê no máximo os três registros mais recentes. Não há outra opção inicial para ligar, e `homeLatestCount` controla artigos, não essa quantidade.
+Com Fragments ativo e conteúdo no idioma atual, o avatar da página inicial mostra primeiro as três entradas mais recentes. A prévia tem páginas de três: use as setas ou informe a página e pressione Enter ou o ícone de retorno. O cursor em bloco piscante indica edição; durante a digitação usa o cursor nativo e, com movimento reduzido, a decoração fica estática. Tudo → abre a lista completa. As demais páginas carregam sob demanda e ficam em cache durante a visita; falhas preservam o conteúdo atual. Sem JavaScript, a primeira prévia e o link geral funcionam, com os controles ocultos.
 
-A prévia pode conter resumo de texto, a primeira imagem válida e o primeiro bloco de código, não o corpo completo. Imagens e código têm altura limitada e excesso recortado; múltiplas imagens ou blocos não aparecem integralmente. Clique no card para abrir o registro. O link inferior “itens mostrados / total do idioma →” abre a lista completa: com dois itens, mostra `2 / 2`, não três fixos. Sem conteúdo, o avatar não aparece.
-
-A lista completa usa `theme.fragments.pageSize`. No exemplo em chinês, a primeira página é `/zh/fragments/` e a segunda `/zh/fragments/2/`. Estilo e salto de página compartilham `theme.pagination`; `blogPageSize` não define a quantidade de Fragments.
-
-A troca de idioma abre a primeira página da lista de destino, sem garantir o mesmo item ou número de página. Cada idioma pode ter outra quantidade de traduções e seu próprio total.
+A prévia limita texto, primeira imagem e primeiro trecho de código; cada entrada abre seu detalhe. Listas vazias não têm entrada na página inicial. O `homeLatestCount` dos artigos não afeta a prévia. A lista completa usa separadamente `theme.fragments.pageSize` e `theme.pagination`, como `/pt-br/fragments/2/`; `blogPageSize` é dos artigos. A troca de idioma da lista abre a primeira página de destino.
 
 ## 6. Compartilhar um Fragment
 
-Fragments são exibidos na lista, sem uma página de detalhe individual. Compartilhe pelo link da data ou pelo botão de copiar ao lado, por exemplo:
+Cada fragmento também gera uma página individual a partir do mesmo Markdown. Data e copiar/compartilhar usam `https://your-domain.example/pt-br/fragments/q8Lm3XzP/`; substitua domínio, idioma e ID. A página mostra o cartão completo, retorno à lista e a mesma discussão. Novas notas ou outra paginação não alteram a URL. O título continua opcional; os metadados usam o texto quando necessário. Hreflang inclui apenas traduções existentes do mesmo ID; sem tradução, o menu abre a lista do idioma. Canonical e sitemap não garantem indexação.
 
-```text
-https://your-domain.example/zh/fragments/#q8Lm3XzP
-```
-
-Substitua domínio e ID pelos valores reais. O link da data e a cópia usam a raiz da lista mais o ID, sem depender da página atual do registro. Depois de adicionar conteúdo, mudar a data ou pageSize, novo build e publicação atualizam também o índice de localização.
-
-Se o item não estiver na página atual, JavaScript lê sob demanda o índice estático daquele idioma, navega para a página correta e o localiza. Sem JavaScript, a paginação comum continua disponível, mas não a localização automática entre páginas nem a cópia. Se a área de transferência impedir a cópia, o link fica selecionável para copiar manualmente.
-
-Não use um endereço com `/2/` como link permanente. Uma página antiga ainda existente pode corrigir um hash desatualizado; se o número da página já não existir, ocorre o 404 normal, que o script não intercepta. Conteúdo apagado, ID inexistente ou falha do índice geram avisos, sem restaurar registros removidos.
-
-Todos os links de Fragments usam a imagem de compartilhamento da lista daquele idioma, sem imagem por ID. Para alterar a padrão, veja as [instruções de compartilhamento do guia de imagens](/pt-br/blog/starter-guide-images/).
+Links antigos `/pt-br/fragments/#q8Lm3XzP` e prévias da página inicial continuam funcionando. Saltos entre páginas por hash exigem JavaScript; links individuais não. IDs removidos retornam 404. A imagem compartilhada mantém o padrão do site/tema; falhas de cópia oferecem uma URL selecionável.
 
 ## 7. Adicionar uma tradução do mesmo Fragment
 

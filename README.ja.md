@@ -162,7 +162,7 @@ npm run new-fragment -- --locales en,zh
 
 保存先は `src/content/fragments/<locale>/`、名前の例は `2026-11-13-aB3dE6gH.md` で実際のパスをターミナルに出します。本文を編集し、生成した英数字8文字 ID は維持してください。同時生成は ID・公開日を共有します。同じ内容の追記に作成コマンドを再実行しません。
 
-一覧は `/<locale>/fragments/`、例は `/en/fragments/`、`/zh/fragments/` です。その言語に内容があればホームにアバター入口が出ます。安定リンクは `/<locale>/fragments/#ID` でページ番号を識別子にしません。ID 変更はリンク・コメントに影響し、コメントは既定無効です。
+一覧は `/<locale>/fragments/`、例は `/en/fragments/`、`/zh/fragments/` です。その言語に内容があればホームにアバター入口が出ます。安定リンクは `/<locale>/fragments/ID/` でページ番号を識別子にしません。ID 変更はリンク・コメントに影響し、コメントは既定無効です。
 
 手順：[Fragment 投稿](https://demo.anglefeint.com/ja/blog/starter-guide-5-fragments/)。項目：[Fragments](https://demo.anglefeint.com/ja/blog/config-fragments/)。
 

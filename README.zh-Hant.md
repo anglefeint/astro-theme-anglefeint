@@ -162,7 +162,7 @@ npm run new-fragment -- --locales en,zh
 
 檔案生成在 `src/content/fragments/<語言>/`，檔案名類似 `2026-11-13-aB3dE6gH.md`，終端機會印出實際路徑。編輯該檔案內文即可，保留生成的八位字母數字 ID；同次生成的譯文共享 ID 和發佈時間。繼續修改同一條內容時不要再次執行建立指令。
 
-列表地址為 `/<語言>/fragments/`，例如英文 `/en/fragments/`、中文 `/zh/fragments/`；對應語言首頁有碎片時顯示頭像預覽入口。穩定分享地址使用 `/<語言>/fragments/#ID`，不要把頁碼當成內容身分；改 ID 會影響連結和評論關聯。碎片評論預設關閉。
+列表地址為 `/<語言>/fragments/`，例如英文 `/en/fragments/`、中文 `/zh/fragments/`；對應語言首頁有碎片時顯示頭像預覽入口。穩定分享地址使用 `/<語言>/fragments/ID/`，不要把頁碼當成內容身分；改 ID 會影響連結和評論關聯。碎片評論預設關閉。
 
 操作教學：[發佈一條碎片](https://demo.anglefeint.com/zh-hant/blog/starter-guide-5-fragments/)。欄位參考：[Fragments](https://demo.anglefeint.com/zh-hant/blog/config-fragments/)。
 
