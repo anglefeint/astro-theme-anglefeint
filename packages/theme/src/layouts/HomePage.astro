@@ -162,7 +162,7 @@ if (fragments.length) {
           }}
           archiveHref={localePath(locale, '/fragments/')}
           entries={latestFragments.map(({ entry, preview }) => ({
-            href: `${localePath(locale, '/fragments/')}#${entry.data.id}`,
+            href: localePath(locale, `/fragments/${entry.data.id}/`),
             date: entry.data.pubDate,
             title: entry.data.title,
             preview,
@@ -171,6 +171,10 @@ if (fragments.length) {
             title: messages.fragments.title,
             close: messages.fragments.close,
             all: messages.home.viewAll,
+            previous: messages.fragments.previous,
+            next: messages.fragments.next,
+            jump: messages.blog.jumpInputLabel,
+            error: messages.fragments.previewError,
           }}
         />
       )

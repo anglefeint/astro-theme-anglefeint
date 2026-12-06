@@ -1,6 +1,7 @@
 export type FragmentMessages = {
   title: string;
   backToFeed: string;
+  previewError: string;
   description: string;
   empty: string;
   comments: string;
@@ -18,6 +19,7 @@ export type FragmentMessages = {
 };
 export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
   en: {
+    previewError: 'Unable to load previews. Try again or open all Fragments.',
     backToFeed: 'Back to Fragments',
     title: 'Fragments',
     description: 'Brief thoughts, kept along the way.',
@@ -36,6 +38,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: 'Unable to locate this fragment. Refresh the page and try again.',
   },
   zh: {
+    previewError: '暂时无法加载预览，请重试或打开全部碎片。',
     backToFeed: '返回碎片列表',
     title: '碎片',
     description: '沿途记录的几句话。',
@@ -54,6 +57,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: '暂时无法定位这条碎片，请刷新页面后重试。',
   },
   'zh-hant': {
+    previewError: '暫時無法載入預覽，請重試或開啟全部碎片。',
     backToFeed: '返回碎片列表',
     title: '碎片',
     description: '沿途記錄的幾句話。',
@@ -72,6 +76,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: '暫時無法定位這則碎片，請重新整理頁面後再試。',
   },
   ja: {
+    previewError: 'プレビューを読み込めません。再試行するか一覧を開いてください。',
     backToFeed: 'Fragments に戻る',
     title: '断片',
     description: '日々の短い思いを残す場所。',
@@ -90,6 +95,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: '断片の位置を確認できません。ページを再読み込みしてお試しください。',
   },
   ko: {
+    previewError: '미리보기를 불러올 수 없습니다. 다시 시도하거나 전체 목록을 여세요.',
     backToFeed: 'Fragments로 돌아가기',
     title: '조각',
     description: '일상의 짧은 생각을 기록합니다.',
@@ -108,6 +114,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: '조각의 위치를 확인할 수 없습니다. 페이지를 새로고침한 후 다시 시도하세요.',
   },
   es: {
+    previewError: 'No se pudo cargar la vista previa. Reintenta o abre todos los fragmentos.',
     backToFeed: 'Volver a Fragmentos',
     title: 'Fragmentos',
     description: 'Pensamientos breves del camino.',
@@ -126,6 +133,8 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: 'No se pudo localizar el fragmento. Actualiza la página e inténtalo de nuevo.',
   },
   'pt-br': {
+    previewError:
+      'Não foi possível carregar a prévia. Tente novamente ou abra todos os fragmentos.',
     backToFeed: 'Voltar aos Fragmentos',
     title: 'Fragmentos',
     description: 'Breves pensamentos pelo caminho.',
@@ -145,6 +154,7 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: 'Não foi possível localizar o fragmento. Atualize a página e tente novamente.',
   },
   de: {
+    previewError: 'Vorschau nicht verfügbar. Erneut versuchen oder alle Fragmente öffnen.',
     backToFeed: 'Zurück zu Fragmenten',
     title: 'Fragmente',
     description: 'Kurze Gedanken am Wegesrand.',
@@ -164,6 +174,8 @@ export const FRAGMENT_LABELS: Record<string, FragmentMessages> = {
     indexError: 'Das Fragment konnte nicht gefunden werden. Seite neu laden und erneut versuchen.',
   },
   ru: {
+    previewError:
+      'Не удалось загрузить предпросмотр. Повторите попытку или откройте все фрагменты.',
     backToFeed: 'Вернуться к фрагментам',
     title: 'Фрагменты',
     description: 'Короткие мысли по пути.',

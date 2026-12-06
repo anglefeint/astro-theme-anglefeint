@@ -127,6 +127,8 @@ Die vollständige Liste verwendet `theme.fragments.pageSize`. Ihre erste Seite i
 
 Ein Sprachwechsel öffnet die erste Seite der Zielsprache, nicht zwingend dieselbe Übersetzung oder Seitennummer. Übersetzungsanzahlen dürfen abweichen; jede Sprache zählt unabhängig.
 
+Die Startseitenvorschau zeigt drei Einträge pro Seite. Pfeile oder Seitenzahl plus Enter blättern; der separate Link in derselben Zeile öffnet alle Fragmente. Weitere Seiten werden bei Bedarf geladen; Einträge öffnen ihre Detailseite.
+
 ## 6. Ein Fragment teilen
 
 Jedes Fragment erhält aus derselben Markdown-Datei eine eigene Seite. Datum und Kopieren/Teilen verwenden `https://your-domain.example/de/fragments/q8Lm3XzP/`; Domain, Sprache und ID ersetzen. Die Seite zeigt die vollständige Karte, einen Link zurück zur Liste und dieselbe Diskussion. Neue Beiträge oder eine andere Seitengröße ändern die URL nicht. Titel bleiben optional; Suchmetadaten stammen ersatzweise aus dem Text. Hreflang enthält nur vorhandene Übersetzungen derselben ID; fehlende Sprachen führen im Menü zur Liste. Eigene Canonical-URLs und Sitemap-Einträge garantieren keine Indexierung.

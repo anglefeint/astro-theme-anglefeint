@@ -1,5 +1,6 @@
 import { createEffectScope } from './effects/lifecycle.js';
 import { initAvatarReaction } from './avatar-reaction.js';
+import { initFragmentSignalPages } from './fragment-signal-pages.js';
 
 const instances = new WeakMap();
 
@@ -19,6 +20,7 @@ export function initFragmentSignal(root, header = null) {
   );
   if (!disclosure || !trigger || !closeButton) return;
   const scope = createEffectScope('fragment signal');
+  scope.add(initFragmentSignalPages(root));
   const reaction = /** @type {HTMLImageElement | null} */ (
     root.querySelector('img[data-avatar-reaction]')
   );

@@ -7,13 +7,27 @@ interface Props {
   totalCount: number;
   avatar: { src: string; stillSrc: string; reactionSrc?: string };
   archiveHref: string;
-  labels: { title: string; close: string; all: string };
+  labels: {
+    title: string;
+    close: string;
+    all: string;
+    previous: string;
+    next: string;
+    jump: string;
+    error: string;
+  };
 }
 
 const { entries, totalCount, avatar, archiveHref, labels } = Astro.props;
 ---
 
-<details class="fragment-signal" data-fragment-signal>
+<details
+  class="fragment-signal"
+  data-fragment-signal
+  data-preview-root={`${archiveHref}preview/`}
+  data-preview-total={totalCount}
+  data-preview-error={labels.error}
+>
   <summary class="fragment-signal-trigger" aria-label={labels.title}>
     <picture class="fragment-signal-avatar-idle">
       <source media="(prefers-reduced-motion: reduce)" srcset={avatar.stillSrc} />
@@ -80,14 +94,55 @@ const { entries, totalCount, avatar, archiveHref, labels } = Astro.props;
           ))
         }
       </ol>
+    </div>
+    <div class="fragment-signal-footer">
+      <form class="fragment-signal-pager" data-signal-pager hidden>
+        <button type="button" data-signal-prev aria-label={labels.previous} disabled
+          ><svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"><path d="m10 3-5 5 5 5"></path></svg
+          ></button
+        >
+        <label class="fragment-signal-page-number">
+          <input
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            data-signal-page
+            value="1"
+            aria-label={labels.jump}
+            autocomplete="off"
+          />
+          <span aria-hidden="true">/</span><span data-signal-page-total
+            >{Math.ceil(totalCount / 3)}</span
+          >
+        </label>
+        <button type="button" data-signal-next aria-label={labels.next}
+          ><svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg
+          ></button
+        >
+      </form>
       <a
         class="fragment-signal-archive"
         href={archiveHref}
         aria-label={`${labels.all} ${labels.title}`}
       >
-        {`${entries.length} / ${totalCount} →`}
+        <span>{labels.all} {labels.title}</span><span aria-hidden="true">→</span>
       </a>
     </div>
+    <p class="fragment-signal-page-status" data-signal-page-status role="status" hidden></p>
   </div>
 </details>
 

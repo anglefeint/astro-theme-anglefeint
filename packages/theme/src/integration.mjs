@@ -110,6 +110,7 @@ export default function anglefeint(themeConfig) {
         ...STANDARD_ROUTES,
         ['/[lang]/fragments/[...page]', '[lang]/fragments/[...page].astro'],
         ['/[lang]/fragments/index/[revision].json', '[lang]/fragments/index/[revision].json.ts'],
+        ['/[lang]/fragments/preview/[page].json', '[lang]/fragments/preview/[page].json.ts'],
       ]
     : STANDARD_ROUTES;
   let siteContext = { title: themeConfig.site.title, description: themeConfig.site.description };
@@ -190,7 +191,7 @@ export default function anglefeint(themeConfig) {
     sitemap({
       filter(page) {
         const pathname = new URL(page).pathname;
-        if (/\/fragments\/index\/[a-f0-9]{16}\.json$/.test(pathname)) return false;
+        if (/\/fragments\/(?:index\/[a-f0-9]{16}|preview\/\d+)\.json$/.test(pathname)) return false;
         return prefixMode === 'always'
           ? pathname !== '/'
           : pathname !== `/${defaultLocale}/` && pathname !== `/${defaultLocale}`;

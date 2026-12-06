@@ -271,38 +271,115 @@
   color: inherit;
   font: inherit;
 }
-.fragment-signal .fragment-signal-archive {
+.fragment-signal [hidden] {
+  display: none !important;
+}
+.fragment-signal-footer {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: max-content;
-  min-height: 44px;
-  margin: 0.7rem 0 0 auto;
-  padding: 0.2rem 0.6rem;
-  box-sizing: border-box;
-  border-radius: 4px;
-  color: #90ffa9;
-  font-size: 1rem;
-  font-weight: 600;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 0.4rem;
+  margin: 0 1rem;
+  padding: 0.45rem 0 0.65rem;
+  border-top: 1px solid #60ff8038;
+  font-family: 'Consolas', 'Liberation Mono', monospace;
   font-variant-numeric: tabular-nums;
-  line-height: 1.4;
-  text-decoration: none;
-  transform-origin: right center;
+}
+.fragment-signal-pager {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0.2rem;
+  margin: 0;
+}
+.fragment-signal-pager button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  padding: 0;
+  color: #a6ffc0;
+  background: #60ff8008;
+  border: 1px solid #60ff8033;
+  border-radius: 0;
+  cursor: pointer;
   transition:
-    color 160ms ease,
-    text-shadow 160ms ease,
-    transform 160ms ease;
+    color 160ms,
+    background 160ms,
+    box-shadow 160ms;
+}
+.fragment-signal-pager button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.fragment-signal-pager button:not(:disabled):is(:hover, :focus-visible) {
+  color: #eaffef;
+  background: #60ff801f;
+  box-shadow:
+    inset 0 0 10px #60ff8012,
+    0 0 8px #60ff8033;
+}
+.fragment-signal-page-number {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #8bdca1;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.fragment-signal-page-number input {
+  box-sizing: border-box;
+  width: 2.3rem;
+  min-width: 0;
+  height: 36px;
+  padding: 0 0.15rem;
+  border: 1px solid #60ff8038;
+  border-radius: 0;
+  color: #c8ffd7;
+  background: #000b04;
+  font: inherit;
+  text-align: center;
+  caret-color: #b5ffcb;
+}
+.fragment-signal .fragment-signal-archive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  min-width: 0;
+  min-height: 44px;
+  margin-left: auto;
+  color: #a6ffc0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color 160ms,
+    text-shadow 160ms;
+}
+.fragment-signal-archive span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .fragment-signal .fragment-signal-archive:is(:hover, :focus-visible) {
   color: #e0ffe8;
   text-decoration: none;
   text-shadow: 0 0 10px #60ff8070;
-  transform: scale(1.06);
 }
-@media (prefers-reduced-motion: reduce) {
-  .fragment-signal .fragment-signal-archive:is(:hover, :focus-visible) {
-    transform: none;
-  }
+.fragment-signal-pager :is(button, input):focus-visible {
+  outline: 1px solid #b5ffcb;
+  outline-offset: 2px;
+}
+.fragment-signal-page-status {
+  margin: 0 1rem 0.7rem;
+  color: #b9ffd0;
+  font-size: 0.7rem;
+  line-height: 1.4;
 }
 .fragment-signal .fragment-signal-entry:hover,
 .fragment-signal-trigger:hover {

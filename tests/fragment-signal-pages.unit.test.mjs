@@ -1,0 +1,191 @@
+import test from 'node:test';
+import { URL } from 'node:url';
+import { setImmediate, setTimeout, clearTimeout } from 'node:timers';
+import assert from 'node:assert/strict';
+import {
+  initFragmentSignalPages,
+  validateSignalPage,
+} from '../packages/theme/src/scripts/fragment-signal-pages.js';
+
+const payload = (page) => ({
+  version: 1,
+  page,
+  totalCount: 7,
+  totalPages: 3,
+  entries: Array.from({ length: page === 3 ? 1 : 3 }, (_, i) => ({
+    href: `/en/fragments/Test00${page}${i}/`,
+    date: '2026-11-13T00:00:00Z',
+    preview: { text: '<b>literal excerpt</b>', code: '<script>literal code</script>' },
+  })),
+});
+const options = (page) => ({
+  page,
+  totalCount: 7,
+  archiveURL: new URL('https://example.com/en/fragments/'),
+});
+
+test('preview pages reject mismatched deployments, external destinations and unsafe media', () => {
+  assert.equal(validateSignalPage(payload(2), options(2)).length, 3);
+  for (const mutate of [
+    (data) => data.totalCount++,
+    (data) => data.entries.pop(),
+    (data) => (data.entries[0].href = 'https://evil.example/en/fragments/Test0020/'),
+    (data) => (data.entries[0].preview.image = { src: 'javascript:alert(1)' }),
+  ]) {
+    const data = payload(2);
+    mutate(data);
+    assert.throws(() => validateSignalPage(data, options(2)));
+  }
+});
+
+class Node extends globalThis.EventTarget {
+  constructor(tag = '') {
+    super();
+    this.tagName = tag;
+    this.children = [];
+    this.attributes = {};
+    this.value = '';
+    this.hidden = false;
+  }
+  get childNodes() {
+    return this.children;
+  }
+  append(...nodes) {
+    this.children.push(...nodes);
+  }
+  replaceChildren(...nodes) {
+    this.children = nodes;
+  }
+  setAttribute(key, value) {
+    this.attributes[key] = value;
+  }
+  cloneNode() {
+    const node = new Node(this.tagName);
+    node.textContent = this.textContent;
+    return node;
+  }
+}
+const flush = () => new Promise((resolve) => setImmediate(resolve));
+function setup(fetch) {
+  const old = ['window', 'document', 'fetch'].map((key) => [
+    key,
+    Object.getOwnPropertyDescriptor(globalThis, key),
+  ]);
+  Object.assign(globalThis, {
+    window: { location: new URL('https://example.com/en/'), setTimeout, clearTimeout },
+    document: { createElement: (tag) => new Node(tag) },
+    fetch,
+  });
+  const root = new Node();
+  root.dataset = {
+    previewRoot: '/en/fragments/preview/',
+    previewTotal: '7',
+    previewError: 'Retry or open all.',
+  };
+  const nodes = Object.fromEntries(
+    [
+      '[data-signal-pager]',
+      '[data-signal-page]',
+      '[data-signal-prev]',
+      '[data-signal-next]',
+      '.fragment-signal-entries',
+      '.fragment-signal-scroll',
+      '[data-signal-page-status]',
+    ].map((key) => [key, new Node(key)])
+  );
+  nodes['.fragment-signal-entries'].append(new Node('initial'));
+  root.querySelector = (key) => nodes[key];
+  const dispose = initFragmentSignalPages(root);
+  return {
+    nodes,
+    dispose,
+    restore: () => {
+      dispose();
+      for (const [key, descriptor] of old) {
+        if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+        else delete globalThis[key];
+      }
+    },
+  };
+}
+
+test('pager loads on demand, preserves content on failure, retries, clamps jumps and caches pages', async () => {
+  let requests = 0,
+    fail = false;
+  const f = setup(async (url) => {
+    requests++;
+    if (fail) throw new Error('offline');
+    return { ok: true, json: async () => payload(Number(url.pathname.match(/(\d+)\.json$/)[1])) };
+  });
+  try {
+    const n = f.nodes,
+      input = n['[data-signal-page]'],
+      next = n['[data-signal-next]'],
+      prev = n['[data-signal-prev]'];
+    const jump = (value) => {
+      input.value = value;
+      n['[data-signal-pager]'].dispatchEvent(new globalThis.Event('submit', { cancelable: true }));
+    };
+    assert.equal(requests, 0);
+    assert.equal(prev.disabled, true);
+    next.dispatchEvent(new globalThis.Event('click'));
+    await flush();
+    assert.equal(input.value, '2');
+    assert.equal(requests, 1);
+    const rendered = n['.fragment-signal-entries'].children;
+    assert.equal(rendered[0].children[0].children[1].textContent, '<b>literal excerpt</b>');
+    fail = true;
+    jump('999');
+    await flush();
+    assert.equal(input.value, '2');
+    assert.equal(n['[data-signal-page-status]'].hidden, false);
+    assert.equal(n['.fragment-signal-entries'].children, rendered);
+    fail = false;
+    jump('999');
+    await flush();
+    assert.equal(input.value, '3');
+    assert.equal(next.disabled, true);
+    jump('0');
+    await flush();
+    assert.equal(input.value, '1');
+    next.dispatchEvent(new globalThis.Event('click'));
+    await flush();
+    assert.equal(requests, 3, 'returning to page 2 uses cached data');
+    jump('not-a-page');
+    assert.equal(input.value, '2');
+    f.dispose();
+    next.dispatchEvent(new globalThis.Event('click'));
+    await flush();
+    assert.equal(requests, 3);
+  } finally {
+    f.restore();
+  }
+});
+
+test('obsolete preview response cannot replace a later page selection', async () => {
+  const pending = new Map();
+  const f = setup(
+    (url, { signal }) =>
+      new Promise((resolve) =>
+        pending.set(Number(url.pathname.match(/(\d+)\.json$/)[1]), { resolve, signal })
+      )
+  );
+  try {
+    const n = f.nodes,
+      input = n['[data-signal-page]'];
+    const jump = (value) => {
+      input.value = value;
+      n['[data-signal-pager]'].dispatchEvent(new globalThis.Event('submit', { cancelable: true }));
+    };
+    jump('3');
+    jump('2');
+    assert.equal(pending.get(3).signal.aborted, true);
+    pending.get(2).resolve({ ok: true, json: async () => payload(2) });
+    await flush();
+    pending.get(3).resolve({ ok: true, json: async () => payload(3) });
+    await flush();
+    assert.equal(input.value, '2');
+  } finally {
+    f.restore();
+  }
+});

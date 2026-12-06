@@ -127,6 +127,8 @@ The full list uses `theme.fragments.pageSize`. In the Chinese example its first 
 
 Switching list languages opens the target language's first page, not necessarily the same translated fragment or page number. Translation counts may differ, and each language has its own total.
 
+The homepage preview has its own three-items-per-page controls: use the arrows or type a page number and press Enter. The single-row footer also has an independent All Fragments link. Pages load on demand; clicking an entry opens its detail page.
+
 ## 6. Share a fragment
 
 Each fragment has a generated detail page, using the same Markdown source as the list. Click its date to open it; copy/share controls use this stable URL:

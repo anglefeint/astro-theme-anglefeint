@@ -127,6 +127,8 @@ A lista completa usa `theme.fragments.pageSize`. No exemplo em chinês, a primei
 
 A troca de idioma abre a primeira página da lista de destino, sem garantir o mesmo item ou número de página. Cada idioma pode ter outra quantidade de traduções e seu próprio total.
 
+A prévia mostra três entradas por página. Use as setas ou digite a página e pressione Enter; o link independente na mesma linha abre todos os fragmentos. As páginas carregam sob demanda e cada entrada abre seu detalhe.
+
 ## 6. Compartilhar um Fragment
 
 Cada fragmento também gera uma página individual a partir do mesmo Markdown. Data e copiar/compartilhar usam `https://your-domain.example/pt-br/fragments/q8Lm3XzP/`; substitua domínio, idioma e ID. A página mostra o cartão completo, retorno à lista e a mesma discussão. Novas notas ou outra paginação não alteram a URL. O título continua opcional; os metadados usam o texto quando necessário. Hreflang inclui apenas traduções existentes do mesmo ID; sem tradução, o menu abre a lista do idioma. Canonical e sitemap não garantem indexação.

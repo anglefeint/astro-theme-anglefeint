@@ -33,6 +33,7 @@ export { normalizeI18nConfig } from './site.config.runtime.ts';
 // Locale overrides: i18n.locales.<code>.aiReadableContent; empty values hide each field.
 export const THEME_CONFIG = defineThemeConfig({
   theme: {
+    homeLatestCount: 8,
     fragments: { enabled: true, comments: { enabled: true } },
     comments: {
       enabled: true,
