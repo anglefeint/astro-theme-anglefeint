@@ -410,3 +410,38 @@ test('missing edge mapping still reconstructs the selected image', async (t) => 
   f.step(2500);
   assert.equal(f.root.dataset.heroState, 'steady');
 });
+
+test('pixel reveal reuses only the current sample and invalidates it on image preparation or size changes', async (t) => {
+  const f = fixture(t);
+  f.rect.width = 320;
+  f.rect.height = 160;
+  await f.prepare();
+  const sampleCount = () => f.draws.filter((args) => args[0] === f.buffers[1]).length;
+  const composites = () => f.draws.filter((args) => args[0] === f.buffers[2]).length;
+  f.step(0);
+  f.step(1800);
+  f.step(1801);
+  f.step(1802);
+  assert.equal(sampleCount(), 1);
+  assert.equal(composites(), 3, 'every reveal frame still composites the current sample');
+  f.step(2800);
+  assert.equal(sampleCount(), 2, 'a new block size produces a fresh sample');
+  await f.resize();
+  f.step(2801);
+  assert.equal(sampleCount(), 2, 'equivalent prepare preserves it');
+  f.load();
+  await Promise.resolve();
+  await Promise.resolve();
+  f.step(2802);
+  assert.equal(sampleCount(), 3, 'same-URL image load refreshes the base and sample');
+  f.image.currentSrc = 'https://site.test/second.webp';
+  f.load();
+  await Promise.resolve();
+  await Promise.resolve();
+  f.step(2803);
+  assert.equal(sampleCount(), 4, 'a new source must not reuse old pixels');
+  f.window.devicePixelRatio = 2;
+  await f.resize();
+  f.step(2804);
+  assert.equal(sampleCount(), 5, 'a changed backing size invalidates the sample');
+});

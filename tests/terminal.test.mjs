@@ -152,3 +152,67 @@ test('invalid and aborted terminal hosts remain harmless', (t) => {
   createTerminal({ root, signal: abort.signal }).dispose();
   assert.equal(root.children.length, 0);
 });
+
+test('wheel interception exists only for focused, scrollable transcript mode and tears down on state changes', async (t) => {
+  const f = nativeEnvironment(t),
+    root = f.node('div'),
+    input = f.node('textarea');
+  const active = new Set();
+  const add = f.document.addEventListener.bind(f.document),
+    remove = f.document.removeEventListener.bind(f.document);
+  f.document.addEventListener = (type, fn, options) => {
+    if (type === 'wheel') {
+      assert.equal(options.passive, false);
+      active.add(fn);
+    }
+    return add(type, fn, options);
+  };
+  f.document.removeEventListener = (type, fn, options) => {
+    if (type === 'wheel') active.delete(fn);
+    return remove(type, fn, options);
+  };
+  let accept = true;
+  const terminal = createTerminal({
+    root,
+    inputElement: input,
+    acceptsWheel: () => accept,
+    onCommand: async () => ({ reader: { title: 'Read', path: '/a', content: 'a\nb' } }),
+  });
+  f.cleanup.push(terminal.dispose);
+  assert.equal(active.size, 0);
+  terminal.setFocused(true);
+  terminal.setFocused(true);
+  assert.equal(active.size, 1);
+  assert.equal(f.event(f.document, 'wheel', { deltaY: 1 }).defaultPrevented, true);
+  assert.equal(f.event(f.document, 'wheel', { deltaY: 1, ctrlKey: true }).defaultPrevented, false);
+  accept = false;
+  assert.equal(f.event(f.document, 'wheel', { deltaY: 1 }).defaultPrevented, false);
+  accept = true;
+  const history = root.querySelector('.terminal-output__history');
+  history.scrollHeight = history.clientHeight;
+  terminal.resize();
+  assert.equal(active.size, 0);
+  history.scrollHeight = 504;
+  terminal.resize();
+  assert.equal(active.size, 1);
+  f.event(input, 'blur');
+  assert.equal(active.size, 0);
+  f.event(input, 'focus');
+  assert.equal(active.size, 1);
+  await terminal.run('vi /a');
+  assert.equal(active.size, 0);
+  assert.equal(f.event(f.document, 'wheel', { deltaY: 1 }).defaultPrevented, false);
+  key(f, 'Escape');
+  assert.equal(active.size, 1);
+  f.document.hidden = true;
+  f.event(f.document, 'visibilitychange');
+  assert.equal(active.size, 0);
+  f.document.hidden = false;
+  f.event(f.document, 'visibilitychange');
+  assert.equal(active.size, 1);
+  terminal.setFocused(false);
+  assert.equal(active.size, 0);
+  terminal.setFocused(true);
+  terminal.dispose();
+  assert.equal(active.size, 0);
+});

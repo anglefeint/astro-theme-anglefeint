@@ -13,6 +13,14 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.41.2] - 2026-12-07
+
+- Cache exact Matrix head-glyph phases at quarter-step DPR values from 1 to 2 through demand-driven eight-glyph bitmap batches. Keep bounded per-layer atlases, native fallbacks, font/resize/pause cleanup and unchanged rain motion, tails, glow and mirror behavior.
+- Fit homepage Fragment thumbnails inside intact bounded frames without increasing window or entry heights; refine hover/focus with a soft full-record Matrix wash and brief CSS signals, retaining static reduced-motion feedback.
+- Reuse the article intro's current reduced sample until its dimensions or prepared base changes; retain per-frame tint/composition, timing and complete cover framing without a frame-rate cap.
+- Attach terminal wheel interception only while the interactive transcript is focused, scrollable and visible outside native reader mode. Skip unchanged DOM writes and reuse normal transcript measurements within each draw, retaining live input-wrap/layout updates and separate controller/renderer ownership.
+- Synchronize current architecture/visual/cover references and correct stale Canvas-terminal and cover-scaling descriptions. No configuration, dependency or project-schema migration is required.
+
 ## [0.41.1] - 2026-12-07
 
 - Stretch the full article cover into its compact monitor in both CSS and Canvas, intentionally allowing distortion; retain pixel reconstruction without edge derivatives and exclude paused time from intro playback.

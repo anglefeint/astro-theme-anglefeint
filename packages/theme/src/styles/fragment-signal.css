@@ -201,6 +201,10 @@
   border-top: 1px dashed #60ff802a;
 }
 .fragment-signal .fragment-signal-entry {
+  --fragment-preview-lines: 4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
   height: clamp(144px, 23dvh, 184px);
   box-sizing: border-box;
   overflow: hidden;
@@ -211,6 +215,9 @@
   border-left: 2px solid transparent;
 }
 .fragment-signal-entry-meta {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -228,23 +235,35 @@
   font-size: 0.68rem;
 }
 .fragment-signal-entry strong {
+  flex-shrink: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.4;
   display: block;
   margin-top: 0.3rem;
   font-size: 0.82rem;
 }
 .fragment-signal .fragment-signal-entry p {
+  flex-shrink: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--fragment-preview-lines);
+  overflow: hidden;
   margin: 0.35rem 0 0;
   font-size: 0.82rem;
-  line-height: 1.8;
+  line-height: 1.65;
   color: inherit;
   text-shadow: none;
 }
 .fragment-signal .fragment-signal-thumbnail {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 140px;
-  aspect-ratio: 16 / 9;
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  max-height: 76px;
+  aspect-ratio: auto;
   object-fit: cover;
   margin-top: 0.6rem;
   border: 1px solid #60ff8030;
@@ -252,6 +271,8 @@
   box-sizing: border-box;
 }
 .fragment-signal .fragment-signal-code {
+  flex: 1 1 0;
+  min-height: 0;
   max-height: 8rem;
   overflow: hidden;
   margin: 0.6rem 0 0;
@@ -267,6 +288,13 @@
     monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+/* Reserve a complete media box inside the existing fixed-height entry. */
+.fragment-signal-entry:has(.fragment-signal-thumbnail, .fragment-signal-code) {
+  --fragment-preview-lines: 2;
+}
+.fragment-signal-entry:has(.fragment-signal-thumbnail) .fragment-signal-code {
+  display: none;
 }
 .fragment-signal .fragment-signal-code code {
   padding: 0;
@@ -447,22 +475,111 @@
   font-size: 0.7rem;
   line-height: 1.4;
 }
-.fragment-signal .fragment-signal-entry:hover,
 .fragment-signal-trigger:hover {
   color: #e0ffe8;
   text-shadow: 0 0 8px #60ff8050;
 }
-.fragment-signal .fragment-signal-entry:is(:hover, :focus-visible) {
-  color: #e4ffec;
-  border-left-color: #b9ffd0;
-  background: linear-gradient(90deg, #60ff8030, #60ff8012);
-  box-shadow:
-    inset 0 0 0 1px #8effad55,
-    inset 0 0 22px #60ff8010;
+/* Reveal the record's underlying structure; keep content still and readable. */
+.fragment-signal-entry > * {
+  position: relative;
+  z-index: 1;
 }
-.fragment-signal .fragment-signal-entry:is(:hover, :focus-visible) time,
-.fragment-signal .fragment-signal-entry:is(:hover, :focus-visible) .fragment-signal-index {
-  color: #b9ffd0;
+.fragment-signal-entry-meta {
+  padding-inline-start: 0.8rem;
+}
+.fragment-signal-entry-meta::before {
+  content: '>';
+  position: absolute;
+  inset-inline-start: 0;
+  color: #c9ffda;
+  text-shadow: 0 0 5px #60ff8070;
+  opacity: 0;
+  pointer-events: none;
+}
+.fragment-signal .fragment-signal-entry:is(:hover, :focus-visible) {
+  background:
+    radial-gradient(ellipse 320px 110px at 1rem 1rem, #60ff8024, transparent 85%),
+    linear-gradient(105deg, #60ff801c, #60ff8010 55%, #60ff8009);
+}
+.fragment-signal-entry:is(:hover, :focus-visible) .fragment-signal-entry-meta::before {
+  opacity: 1;
+}
+.fragment-signal-entry::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 84px;
+  background:
+    linear-gradient(90deg, #80ffad18 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(0deg, #80ffad12 1px, transparent 1px) 0 0 / 18px 18px;
+  mask-image: radial-gradient(ellipse at 20% 0%, #000, transparent 76%);
+  opacity: 0;
+  pointer-events: none;
+}
+.fragment-signal-entry::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #60ff8038 25%, #ceffdbb3 65%, transparent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.fragment-signal-entry:has(strong)::after {
+  top: 2.75rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fragment-signal-entry:is(:hover, :focus-visible)::before {
+    animation: fragment-signal-structure 850ms ease-out 1;
+  }
+  .fragment-signal-entry:is(:hover, :focus-visible)::after {
+    animation: fragment-signal-row 650ms ease-out 1;
+  }
+}
+@keyframes fragment-signal-structure {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.65;
+  }
+  48% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fragment-signal-row {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  75% {
+    transform: scaleX(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.fragment-signal .fragment-signal-entry:is(:hover, :focus-visible) strong {
+  color: #d5ffe0;
+  text-shadow: 0 0 3px #60ff8033;
+}
+.fragment-signal .fragment-signal-entry:is(:hover, :focus-visible) time {
+  color: #97cfa4;
+}
+.fragment-signal .fragment-signal-entry:is(:hover, :focus-visible) .fragment-signal-thumbnail {
+  border-color: #82fca35e;
 }
 @keyframes fragment-signal-glint {
   to {
@@ -485,6 +602,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .fragment-signal *,
+  .fragment-signal *::before,
   .fragment-signal *::after {
     animation: none !important;
     transition: none !important;

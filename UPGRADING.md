@@ -10,6 +10,12 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.41.2: bounded rain caching and rendering refinements
+
+Existing npm schema-1 projects use `npx @anglefeint/astro-theme@latest upgrade` (or `--to 0.41.2`), rebuild and redeploy. No new setting, runtime dependency or schema migration is required; personal files remain preserved. Matrix fractional-DPR preparation, homepage preview presentation, article-intro sample reuse and terminal listener/DOM refinements arrive through the package. Rain density/speed/glow, mirror behavior, compact cover fill and native terminal commands/reader remain unchanged. Unsupported or over-budget glyph caches retain native drawing. Local Firefox observations do not guarantee the same performance on every device.
+
+现有 npm schema-1 项目升级到 0.41.2 后重新构建部署即可；无需新增配置、运行依赖或项目结构迁移，个人文件保留。小数 DPR 列头分批缓存、首页碎片预览、封面当前缩图复用和终端监听／DOM 优化由包交付。保留代码雨密度／速度／发光、镜面、紧凑头图完整拉伸及终端命令／阅读模式；不支持或超预算时沿用原始字形绘制，不承诺所有设备都有相同提速。
+
 ## 0.41.1: cover framing and media/Decoder refinements
 
 Upgrade existing npm schema-1 projects with `npx @anglefeint/astro-theme@latest upgrade` (or `--to 0.41.1`), rebuild and redeploy. No new settings, runtime dependency or schema migration is required. Personal files remain preserved. Article covers now intentionally stretch into compact monitor proportions without cropping; custom object-fit/Canvas overrides should account for the distortion. Red Queen defaults to one directly joined MP4, starts independently of page-image loading and no longer shows the oval warmup. Existing source/secondarySource props and original files remain; a single native source now uses the same 500ms final hold as the last playlist item. Decoder and Fragments refinements remain package-owned and do not change tutorial/configuration commands. Local FFmpeg is only for maintainer regeneration, not consumer builds.

@@ -1,23 +1,37 @@
 import { createHeadGlyphAtlas } from './head-glyph-atlas.js';
+import { sameGlyphGrid } from './glyph-phases.js';
 
-const requestIdle = (run) =>
-  globalThis.requestIdleCallback
-    ? globalThis.requestIdleCallback(run, { timeout: 250 })
-    : globalThis.setTimeout(run, 0);
-const cancelIdle = (id) =>
-  globalThis.cancelIdleCallback ? globalThis.cancelIdleCallback(id) : globalThis.clearTimeout(id);
+// Yield a frame between batches, even when several idle callbacks would fit in one idle period.
+const requestIdle = (run) => {
+  const task = { frame: null, idle: null };
+  task.frame = globalThis.requestAnimationFrame(() => {
+    task.frame = null;
+    task.idle = globalThis.requestIdleCallback
+      ? globalThis.requestIdleCallback(run, { timeout: 250 })
+      : globalThis.setTimeout(run, 0);
+  });
+  return task;
+};
+const cancelIdle = (task) => {
+  if (task.frame !== null) globalThis.cancelAnimationFrame(task.frame);
+  if (task.idle !== null) {
+    if (globalThis.cancelIdleCallback) globalThis.cancelIdleCallback(task.idle);
+    else globalThis.clearTimeout(task.idle);
+  }
+};
 
-// Owns readiness, bounded per-layer atlases and cleanup; the renderer owns motion.
+// Own font readiness, round-robin batch scheduling and cleanup; the renderer owns motion.
 export function createHeadGlyphCache({
   characters,
   fontFamily,
   fonts = globalThis.document?.fonts,
   createCanvas = () => globalThis.document?.createElement('canvas'),
+  createBitmap = globalThis.createImageBitmap?.bind(globalThis),
   schedule = requestIdle,
   cancel = cancelIdle,
 }) {
   const atlases = new Map();
-  let styles = [],
+  let jobs = [],
     styleValues = [],
     dpr = 1,
     ready = false,
@@ -25,7 +39,9 @@ export function createHeadGlyphCache({
     disposed = false;
   let generation = 0,
     fontEpoch = 0,
-    task = null;
+    task = null,
+    preparing = null,
+    cursor = 0;
   function cancelPending() {
     generation++;
     if (task !== null) cancel(task);
@@ -33,30 +49,62 @@ export function createHeadGlyphCache({
   }
   function clear() {
     cancelPending();
-    atlases.forEach((atlas) => atlas.dispose());
+    preparing = null;
+    jobs.forEach((job) => job.atlas?.dispose());
+    jobs = [];
     atlases.clear();
   }
   function build() {
-    if (!active || !ready || disposed || !Number.isInteger(dpr) || dpr < 1 || dpr > 2) return;
+    if (
+      !active ||
+      !ready ||
+      disposed ||
+      task !== null ||
+      preparing ||
+      !Number.isFinite(dpr) ||
+      dpr < 1 ||
+      dpr > 2 ||
+      !Number.isInteger(dpr * 4)
+    )
+      return;
+    let job;
+    for (let i = 0; i < jobs.length; i++) {
+      const candidate = jobs[cursor++ % jobs.length];
+      if (!candidate.attempted || candidate.atlas?.pending) {
+        job = candidate;
+        break;
+      }
+    }
+    if (!job) return;
     const ticket = generation;
-    let index = 0;
-    const next = () => {
-      while (index < styles.length && atlases.has(styles[index])) index++;
-      if (!active || disposed || ticket !== generation || index >= styles.length) return;
-      task = schedule(() => {
-        if (disposed || ticket !== generation) return;
-        task = null;
-        const style = styles[index++];
-        try {
-          const atlas = createHeadGlyphAtlas({ ...style, characters, dpr, createCanvas });
-          if (atlas) atlases.set(style, atlas);
-        } catch {
-          // Native head rendering remains available when an optional atlas cannot be built.
+    task = schedule(async () => {
+      if (disposed || ticket !== generation) return;
+      task = null;
+      const operation = {};
+      preparing = operation;
+      try {
+        if (!job.attempted) {
+          job.attempted = true;
+          job.atlas = createHeadGlyphAtlas({
+            ...job.style,
+            characters,
+            dpr,
+            createCanvas,
+            createBitmap,
+          });
         }
-        next();
-      });
-    };
-    next();
+        await job.atlas?.prepareBatch();
+      } catch {
+        job.atlas?.dispose();
+        job.atlas = undefined;
+        // Optional allocation/bitmap failures retain native heads until invalidation.
+      } finally {
+        if (preparing === operation) {
+          preparing = null;
+          build();
+        }
+      }
+    });
   }
   function invalidate() {
     fontEpoch++;
@@ -75,10 +123,18 @@ export function createHeadGlyphCache({
       .then((loaded) => {
         if (!loaded || disposed || ticket !== fontEpoch) return;
         ready = true;
+        resetJobs();
         build();
       })
       .catch(() => {});
   }
+  function resetJobs() {
+    jobs = styleValues.map((style) => ({ style, attempted: false, atlas: undefined }));
+    cursor = 0;
+    atlases.clear();
+    styles.forEach((style, index) => atlases.set(style, jobs[index]));
+  }
+  let styles = [];
   fonts?.addEventListener?.('loading', invalidate);
   fonts?.addEventListener?.('loadingdone', prepare);
   return {
@@ -92,29 +148,36 @@ export function createHeadGlyphCache({
           return (
             style.font === previous.font &&
             style.color === previous.color &&
-            style.glow === previous.glow
+            style.glow === previous.glow &&
+            sameGlyphGrid(style.pixelGrid, previous.pixelGrid)
           );
         });
       if (unchanged) {
-        // Resize creates new style objects; keep their rasters and any pending build.
-        const reused = styles.map((style) => atlases.get(style));
-        atlases.clear();
         styles = [...nextStyles];
+        atlases.clear();
         styles.forEach((style, index) => {
-          if (reused[index]) atlases.set(style, reused[index]);
+          if (jobs[index]) atlases.set(style, jobs[index]);
         });
-        if (task === null) build();
+        build();
         return;
       }
       clear();
       styles = [...nextStyles];
-      styleValues = nextStyles.map(({ font, color, glow }) => ({ font, color, glow }));
+      styleValues = nextStyles.map(({ font, color, glow, pixelGrid }) => ({
+        font,
+        color,
+        glow,
+        pixelGrid: pixelGrid ? { ...pixelGrid } : undefined,
+      }));
       dpr = nextDpr;
+      resetJobs();
       build();
     },
     draw(target, glyph, x, y, style) {
       if (!active || disposed) return false;
-      return atlases.get(style)?.draw(target, glyph, x, y) ?? false;
+      const drawn = atlases.get(style)?.atlas?.draw(target, glyph, x, y) ?? false;
+      if (!drawn) build();
+      return drawn;
     },
     resume() {
       if (active || disposed) return;

@@ -9,6 +9,8 @@ export function createHeroIntro(canvas) {
   const pixelCtx = pixelCanvas.getContext('2d');
   if (!baseCtx || !pixelCtx) return;
   let edgeImage, edgeRect, baseRect, baseSource;
+  let sampledWidth = 0,
+    sampledHeight = 0;
   const EDGE_PHASE = 1.8;
   const REVEAL_PHASE = 2.5;
   function sizeCanvas(rect, dpr) {
@@ -35,6 +37,7 @@ export function createHeroIntro(canvas) {
       baseCanvas.height = canvas.height;
       baseRect = [0, 0, canvas.width, canvas.height];
       baseCtx.drawImage(img, ...baseRect);
+      sampledWidth = sampledHeight = 0;
       edgeImage = edge;
       if (!edge) {
         edgeRect = undefined;
@@ -83,8 +86,12 @@ export function createHeroIntro(canvas) {
             pixelCanvas.width = smallW;
             pixelCanvas.height = smallH;
           }
-          pixelCtx.clearRect(0, 0, smallW, smallH);
-          pixelCtx.drawImage(baseCanvas, 0, 0, smallW, smallH);
+          if (sampledWidth !== smallW || sampledHeight !== smallH) {
+            pixelCtx.clearRect(0, 0, smallW, smallH);
+            pixelCtx.drawImage(baseCanvas, 0, 0, smallW, smallH);
+            sampledWidth = smallW;
+            sampledHeight = smallH;
+          }
           ctx.imageSmoothingEnabled = false;
           ctx.drawImage(pixelCanvas, 0, 0, smallW, smallH, 0, 0, w, h);
           ctx.imageSmoothingEnabled = true;
@@ -106,6 +113,7 @@ export function createHeroIntro(canvas) {
         buffer.height = 0;
       }
       edgeImage = edgeRect = baseRect = baseSource = undefined;
+      sampledWidth = sampledHeight = 0;
     },
   };
 }

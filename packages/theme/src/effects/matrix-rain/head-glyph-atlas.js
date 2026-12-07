@@ -1,16 +1,30 @@
 import { glyphPadding } from './glyph-padding.js';
+import { createGlyphPhases } from './glyph-phases.js';
 
 const MAX_PIXELS = 4 * 1024 * 1024;
+const BATCH_SIZE = 8;
 
-// Rasterization only: no page selectors, animation clocks or font-loading listeners.
-export function createHeadGlyphAtlas({ characters, font, color, glow, dpr, createCanvas }) {
-  // Fractional backing-pixel phases need a separate cache policy. Keep native text there.
-  if (!Number.isInteger(dpr) || dpr < 1 || dpr > 2 || !Number.isFinite(glow) || glow < 0) return;
+// Own pixels and a bounded demand queue, not scheduling, fonts or page lifecycle.
+export function createHeadGlyphAtlas({
+  characters,
+  font,
+  color,
+  glow,
+  dpr,
+  pixelGrid,
+  createCanvas,
+  createBitmap = globalThis.createImageBitmap?.bind(globalThis),
+}) {
+  const phases = createGlyphPhases(dpr, pixelGrid);
+  if (!phases || !createBitmap || !Number.isFinite(glow) || glow < 0) return;
   const glyphs = [...new Set(characters)];
   if (!glyphs.length || glyphs.length > 256) return;
   const canvas = createCanvas();
   const ctx = canvas?.getContext('2d');
   if (!ctx) return;
+  const release = () => {
+    canvas.width = canvas.height = 0;
+  };
   ctx.font = font;
   const metrics = glyphs.map((glyph) => ctx.measureText(glyph));
   const bounds = [
@@ -19,45 +33,116 @@ export function createHeadGlyphAtlas({ characters, font, color, glow, dpr, creat
     'actualBoundingBoxAscent',
     'actualBoundingBoxDescent',
   ];
-  if (metrics.some((m) => bounds.some((key) => !Number.isFinite(m[key])))) return;
+  if (metrics.some((m) => bounds.some((key) => !Number.isFinite(m[key])))) {
+    release();
+    return;
+  }
   // shadowBlur is in backing pixels, independent of the text's scale transform.
   const padding = glyphPadding(glow);
   const extent = (key) => Math.ceil(Math.max(0, ...metrics.map((m) => m[key])) * dpr) + padding;
-  const left = extent('actualBoundingBoxLeft');
-  const top = extent('actualBoundingBoxAscent');
-  const cellWidth = left + extent('actualBoundingBoxRight');
-  const cellHeight = top + extent('actualBoundingBoxDescent');
-  const columns = Math.ceil(Math.sqrt(glyphs.length));
-  const rows = Math.ceil(glyphs.length / columns);
-  if (cellWidth * columns * cellHeight * rows > MAX_PIXELS) return;
+  const left = extent(bounds[0]),
+    top = extent(bounds[2]);
+  const cellWidth = left + extent(bounds[1]) + 1;
+  const cellHeight = top + extent(bounds[3]) + 1;
+  const count = glyphs.length * phases.length;
+  const columns = Math.ceil(Math.sqrt(count)),
+    rows = Math.ceil(count / columns);
+  if (cellWidth * columns * cellHeight * rows > MAX_PIXELS) {
+    release();
+    return;
+  }
+  const scratch = createCanvas();
+  const paint = scratch?.getContext('2d');
+  if (!paint) {
+    release();
+    if (scratch) scratch.width = scratch.height = 0;
+    return;
+  }
   canvas.width = cellWidth * columns;
   canvas.height = cellHeight * rows;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.font = font;
-  ctx.fillStyle = color;
-  ctx.shadowColor = '#50ff90';
-  ctx.shadowBlur = glow;
-  const entries = new Map();
-  glyphs.forEach((glyph, index) => {
-    const sx = (index % columns) * cellWidth;
-    const sy = Math.floor(index / columns) * cellHeight;
-    ctx.fillText(glyph, (sx + left) / dpr, (sy + top) / dpr);
-    entries.set(glyph, { sx, sy });
-  });
-  let disposed = false;
+  scratch.width = cellWidth * BATCH_SIZE;
+  scratch.height = cellHeight;
+  const entries = new Map(),
+    pending = new Set();
+  let index = 0,
+    disposed = false,
+    preparing = false;
+  for (const phase of phases)
+    for (const glyph of glyphs) {
+      entries.set(`${glyph}:${phase.x}:${phase.y}`, {
+        glyph,
+        ...phase,
+        sx: (index % columns) * cellWidth,
+        sy: Math.floor(index / columns) * cellHeight,
+        ready: false,
+      });
+      index++;
+    }
   return {
+    get pending() {
+      return !disposed && pending.size > 0;
+    },
+    async prepareBatch() {
+      if (disposed || preparing || !pending.size) return;
+      preparing = true;
+      let bitmap;
+      try {
+        const batch = [...pending].slice(0, BATCH_SIZE);
+        batch.forEach((entry) => {
+          pending.delete(entry);
+          entry.preparing = true;
+        });
+        paint.setTransform(1, 0, 0, 1, 0, 0);
+        paint.clearRect(0, 0, scratch.width, scratch.height);
+        paint.setTransform(dpr, 0, 0, dpr, 0, 0);
+        paint.font = font;
+        paint.fillStyle = color;
+        paint.shadowColor = '#50ff90';
+        paint.shadowBlur = glow;
+        batch.forEach((entry, i) =>
+          paint.fillText(entry.glyph, (i * cellWidth + left + entry.x) / dpr, (top + entry.y) / dpr)
+        );
+        // Resolve only this small batch, so deferred shadows cannot accumulate in the atlas.
+        bitmap = await createBitmap(scratch);
+        if (disposed) return;
+        batch.forEach((entry, i) => {
+          ctx.drawImage(
+            bitmap,
+            i * cellWidth,
+            0,
+            cellWidth,
+            cellHeight,
+            entry.sx,
+            entry.sy,
+            cellWidth,
+            cellHeight
+          );
+          entry.ready = true;
+          entry.preparing = false;
+        });
+      } finally {
+        bitmap?.close();
+        preparing = false;
+      }
+    },
     draw(target, glyph, x, y) {
-      const entry = entries.get(glyph);
-      if (disposed || !entry || !Number.isInteger(x * dpr) || !Number.isInteger(y * dpr))
+      if (disposed) return false;
+      const px = x * dpr,
+        py = y * dpr;
+      const entry = entries.get(`${glyph}:${px - Math.floor(px)}:${py - Math.floor(py)}`);
+      if (!entry) return false;
+      if (!entry.ready) {
+        if (!entry.preparing) pending.add(entry);
         return false;
+      }
       target.drawImage(
         canvas,
         entry.sx,
         entry.sy,
         cellWidth,
         cellHeight,
-        x - left / dpr,
-        y - top / dpr,
+        (Math.floor(px) - left) / dpr,
+        (Math.floor(py) - top) / dpr,
         cellWidth / dpr,
         cellHeight / dpr
       );
@@ -67,7 +152,9 @@ export function createHeadGlyphAtlas({ characters, font, color, glow, dpr, creat
       if (disposed) return;
       disposed = true;
       entries.clear();
-      canvas.width = canvas.height = 0;
+      pending.clear();
+      release();
+      scratch.width = scratch.height = 0;
     },
   };
 }

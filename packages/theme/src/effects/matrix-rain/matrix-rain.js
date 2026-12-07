@@ -70,6 +70,7 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
     for (const layer of layers) {
       const font = `${layer.size}px ${matrixFont}`;
       const head = {
+        pixelGrid: { xStep: layer.spacing, xOffset: layer.size === 32 ? 45 : 0, yStep: layer.size },
         font,
         color: `rgba(216, 255, 229, ${Math.min(1, layer.brightness)})`,
         glow: layer.glow,

@@ -172,6 +172,7 @@ function harness(
         return id;
       },
       cancel: (id) => idleTasks.delete(id),
+      createBitmap: async () => ({ close() {} }),
       createCanvas() {
         const ctx = {
           measureText: () => ({
@@ -181,6 +182,8 @@ function harness(
             actualBoundingBoxDescent: 6,
           }),
           setTransform() {},
+          clearRect() {},
+          drawImage() {},
           fillText() {},
         };
         const canvas = { width: 300, height: 150, getContext: () => ctx };
@@ -236,11 +239,11 @@ function harness(
       doc.fonts.status = status;
       doc.fonts.emit(name);
     },
-    flushAtlases() {
+    async flushAtlases() {
       while (idleTasks.size) {
         const [id, run] = idleTasks.entries().next().value;
         idleTasks.delete(id);
-        run();
+        await run();
       }
     },
     snapshot(visibleOnly = false) {
@@ -292,72 +295,77 @@ function harness(
   };
 }
 
-test('font changes invalidate head atlases and clipping metrics together; disposal cancels both lifetimes', async () => {
-  const f = harness(optimized, {
-    width: 320,
-    height: 180,
-    dpr: 1,
-    fine: false,
-    sizing: 'viewport',
-    fps: 45,
-    withFonts: true,
+for (const cacheDpr of [1, 1.25, 1.5, 2])
+  test(`font/cache/clipping lifetimes compose at DPR ${cacheDpr}`, async () => {
+    const f = harness(optimized, {
+      width: 320,
+      height: 180,
+      dpr: cacheDpr,
+      fine: false,
+      sizing: 'viewport',
+      fps: 45,
+      withFonts: true,
+    });
+    const settle = async () => {
+      for (let i = 0; i < 8; i++) await Promise.resolve();
+    };
+    assert.equal(f.cacheStats().fontListeners, 4, 'both independent caches listen to font changes');
+    f.control.start();
+    await settle();
+    await f.flushAtlases();
+    assert(f.cacheStats().pixels > 0);
+    f.step(1);
+    await f.flushAtlases();
+    f.step(40);
+    const ready = f.cacheStats();
+    assert.equal(ready.measurements, new Set(MATRIX_CHARACTERS).size * 3);
+    assert(ready.copies > 0, 'exercise ready head atlases together with clipping');
+    f.step(40);
+    assert.equal(f.cacheStats().measurements, ready.measurements);
+    f.fontEvent('loading', 'loading');
+    assert.equal(f.cacheStats().pixels, 0, 'release old font rasters immediately');
+    const copies = f.cacheStats().copies;
+    f.step(80);
+    assert.equal(f.cacheStats().copies, copies, 'loading uses native heads');
+    assert.equal(
+      f.cacheStats().measurements,
+      ready.measurements,
+      'loading bypasses clipping metrics'
+    );
+    f.fontEvent('loadingdone', 'loaded');
+    await settle();
+    await f.flushAtlases();
+    f.step(120);
+    await f.flushAtlases();
+    f.step(160);
+    assert.equal(
+      f.cacheStats().measurements,
+      ready.measurements * 2,
+      'font event invalidated ink metrics'
+    );
+    assert(f.cacheStats().copies > copies, 'new font atlases are usable again');
+    f.fontEvent('loading', 'loading');
+    f.fontEvent('loadingdone', 'loaded');
+    await settle();
+    assert(f.cacheStats().idleTasks > 0);
+    f.control.dispose();
+    f.control.dispose();
+    const disposed = f.cacheStats();
+    assert.deepEqual(
+      {
+        listeners: disposed.fontListeners,
+        pixels: disposed.pixels,
+        tasks: disposed.idleTasks,
+        frames: disposed.frames,
+      },
+      { listeners: 0, pixels: 0, tasks: 0, frames: 0 }
+    );
+    f.fontEvent('loadingdone', 'loaded');
+    await settle();
+    await f.flushAtlases();
+    f.step(160);
+    assert.deepEqual(f.cacheStats(), disposed, 'late font events cannot revive disposed work');
   });
-  const settle = async () => {
-    for (let i = 0; i < 8; i++) await Promise.resolve();
-  };
-  assert.equal(f.cacheStats().fontListeners, 4, 'both independent caches listen to font changes');
-  f.control.start();
-  await settle();
-  f.flushAtlases();
-  assert(f.cacheStats().pixels > 0);
-  f.step(1);
-  const ready = f.cacheStats();
-  assert.equal(ready.measurements, new Set(MATRIX_CHARACTERS).size * 3);
-  assert(ready.copies > 0, 'exercise ready head atlases together with clipping');
-  f.step(40);
-  assert.equal(f.cacheStats().measurements, ready.measurements);
-  f.fontEvent('loading', 'loading');
-  assert.equal(f.cacheStats().pixels, 0, 'release old font rasters immediately');
-  const copies = f.cacheStats().copies;
-  f.step(80);
-  assert.equal(f.cacheStats().copies, copies, 'loading uses native heads');
-  assert.equal(
-    f.cacheStats().measurements,
-    ready.measurements,
-    'loading bypasses clipping metrics'
-  );
-  f.fontEvent('loadingdone', 'loaded');
-  await settle();
-  f.flushAtlases();
-  f.step(120);
-  assert.equal(
-    f.cacheStats().measurements,
-    ready.measurements * 2,
-    'font event invalidated ink metrics'
-  );
-  assert(f.cacheStats().copies > copies, 'new font atlases are usable again');
-  f.fontEvent('loading', 'loading');
-  f.fontEvent('loadingdone', 'loaded');
-  await settle();
-  assert(f.cacheStats().idleTasks > 0);
-  f.control.dispose();
-  f.control.dispose();
-  const disposed = f.cacheStats();
-  assert.deepEqual(
-    {
-      listeners: disposed.fontListeners,
-      pixels: disposed.pixels,
-      tasks: disposed.idleTasks,
-      frames: disposed.frames,
-    },
-    { listeners: 0, pixels: 0, tasks: 0, frames: 0 }
-  );
-  f.fontEvent('loadingdone', 'loaded');
-  await settle();
-  f.flushAtlases();
-  f.step(160);
-  assert.deepEqual(f.cacheStats(), disposed, 'late font events cannot revive disposed work');
-});
 
 test('offscreen clipping preserves visible draw order, randomness and frame subscriptions', (t) => {
   const options = { width: 1440, height: 900, dpr: 2, fine: false, sizing: 'viewport', fps: 45 };

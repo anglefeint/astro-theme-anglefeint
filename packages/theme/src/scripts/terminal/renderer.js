@@ -55,8 +55,22 @@ export function createTerminalRenderer(
     return changed;
   };
   resetPadding(padding);
-  const maximum = () =>
-    Math.max(0, Math.ceil((history.scrollHeight - history.clientHeight) / lineHeight));
+  // Measurements are local to this update: wrapping can change with every input.
+  const measure = () => {
+    const height = history.scrollHeight,
+      viewport = history.clientHeight;
+    return { height, viewport, maximum: Math.max(0, Math.ceil((height - viewport) / lineHeight)) };
+  };
+  const maximum = () => measure().maximum;
+  const setText = (node, value) => {
+    if (node.textContent !== value) node.textContent = value;
+  };
+  const setHidden = (node, value) => {
+    if (node.hidden !== value) node.hidden = value;
+  };
+  const setScroll = (value) => {
+    if (history.scrollTop !== value) history.scrollTop = value;
+  };
   const updateFooter = (reader) => {
     const total = Math.max(reader.lines.length, Math.ceil(readerText.scrollHeight / lineHeight));
     const first = Math.min(total, Math.floor(reader.top) + 1);
@@ -65,7 +79,7 @@ export function createTerminalRenderer(
       Math.floor(reader.top) + Math.max(1, Math.floor(history.clientHeight / lineHeight))
     );
     const value = `${first}–${last} / ${total}\n${reader.status || reader.hint}`;
-    if (footer.textContent !== value) footer.textContent = value;
+    setText(footer, value);
   };
   const events = new AbortController();
   history.addEventListener(
@@ -90,26 +104,31 @@ export function createTerminalRenderer(
       resetPadding(nextPadding);
       if (previousReader) {
         previousReader.top = Math.min(previousReader.top, maximum());
-        history.scrollTop = previousReader.top * lineHeight;
+        setScroll(previousReader.top * lineHeight);
         updateFooter(previousReader);
       }
       // Layout is native; no backing storage, DPR reset or pixel cache to rebuild.
       return false;
     },
     draw({ lines, prompt, input, cursor: active, scroll = 0, reader }) {
-      root.classList.toggle('terminal-output--reading', Boolean(reader));
-      heading.hidden = footer.hidden = !reader;
-      text.textContent = reader ? input : prompt + input;
-      cursor.hidden = !active;
+      const reading = Boolean(reader);
+      if (root.classList.contains('terminal-output--reading') !== reading)
+        root.classList.toggle('terminal-output--reading', reading);
+      setHidden(heading, !reading);
+      setHidden(footer, !reading);
+      setText(text, reading ? input : prompt + input);
+      setHidden(cursor, !active);
+      let metrics;
       if (reader) {
         if (previousReader !== reader) {
           readerText.textContent = reader.lines.join('\n');
           history.replaceChildren(readerText);
           previousLines = undefined;
         }
-        heading.textContent = `${reader.title}\n${reader.path}`;
+        setText(heading, `${reader.title}\n${reader.path}`);
         updateFooter(reader);
-        history.scrollTop = reader.top * lineHeight;
+        setScroll(reader.top * lineHeight);
+        metrics = measure();
       } else {
         if (previousReader) readerText.textContent = '';
         if (previousLines !== lines || previousReader) {
@@ -129,13 +148,11 @@ export function createTerminalRenderer(
           );
           previousLines = lines;
         }
-        history.scrollTop = Math.max(
-          0,
-          history.scrollHeight - history.clientHeight - scroll * lineHeight
-        );
+        metrics = measure();
+        setScroll(Math.max(0, metrics.height - metrics.viewport - scroll * lineHeight));
       }
       previousReader = reader;
-      return maximum();
+      return metrics.maximum;
     },
     dispose() {
       events.abort();

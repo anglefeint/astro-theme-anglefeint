@@ -61,7 +61,23 @@ export function createTerminal({
     busy = false,
     historyIndex = 0;
   let currentPrompt = prompt;
-  let reader;
+  let reader,
+    wheelListening = false;
+  const wheelOptions = { signal: ownSignal, passive: false };
+  function onWheel(event) {
+    if (!focused || !maxScroll || event.ctrlKey || reader || !acceptsWheel(event)) return;
+    scroll = Math.max(0, Math.min(maxScroll, scroll + Math.sign(event.deltaY) * 3));
+    event.preventDefault();
+    draw();
+  }
+  function syncWheel() {
+    const needed =
+      interactive && focused && !reader && maxScroll > 0 && !disposed && !document.hidden;
+    if (needed === wheelListening) return;
+    wheelListening = needed;
+    if (needed) document.addEventListener('wheel', onWheel, wheelOptions);
+    else document.removeEventListener('wheel', onWheel, wheelOptions);
+  }
   const inputLabel = inputElement?.getAttribute('aria-label');
   function closeReader() {
     reader = undefined;
@@ -88,7 +104,7 @@ export function createTerminal({
     if (outputElement) outputElement.textContent = transcript.slice(-20).join('\n').slice(-4096);
   }
   function draw() {
-    if (!disposed)
+    if (!disposed) {
       maxScroll = renderer.draw({
         lines: transcript,
         prompt: currentPrompt,
@@ -97,6 +113,8 @@ export function createTerminal({
         scroll,
         reader,
       });
+      syncWheel();
+    }
   }
   let pendingPadding;
   const resizeTask = createFrameTask(() => {
@@ -113,12 +131,14 @@ export function createTerminal({
     if (disposed) return;
     if (renderer.resize(nextPadding)) draw();
     else maxScroll = renderer.maxScroll;
+    syncWheel();
   }
   function setFocused(value) {
     if (disposed) return;
     focused = interactive && Boolean(value);
     if (focused) inputElement?.focus({ preventScroll: true });
     else if (inputElement && document.activeElement === inputElement) inputElement.blur();
+    syncWheel();
   }
   async function run(command) {
     if (disposed || busy) return;
@@ -168,6 +188,7 @@ export function createTerminal({
   function dispose() {
     if (disposed) return;
     disposed = true;
+    syncWheel();
     resizeTask.dispose();
     pendingPadding = undefined;
     listeners.abort();
@@ -191,6 +212,7 @@ export function createTerminal({
     () => {
       renderer.root.toggleAttribute('data-terminal-paused', document.hidden);
       if (!document.hidden) draw();
+      else syncWheel();
     },
     { signal: ownSignal }
   );
@@ -207,6 +229,7 @@ export function createTerminal({
       'blur',
       () => {
         focused = false;
+        syncWheel();
       },
       { signal: ownSignal }
     );
@@ -317,18 +340,6 @@ export function createTerminal({
         draw();
       },
       { signal: ownSignal }
-    );
-    document.addEventListener(
-      'wheel',
-      (event) => {
-        if (!focused || !maxScroll || event.ctrlKey || reader) return;
-        if (!acceptsWheel(event)) return;
-        if (reader) reader.move(Math.sign(event.deltaY) * 3, maxScroll);
-        else scroll = Math.max(0, Math.min(maxScroll, scroll + Math.sign(event.deltaY) * 3));
-        event.preventDefault();
-        draw();
-      },
-      { signal: ownSignal, passive: false }
     );
   }
   signal?.addEventListener('abort', dispose, { signal: ownSignal, once: true });
