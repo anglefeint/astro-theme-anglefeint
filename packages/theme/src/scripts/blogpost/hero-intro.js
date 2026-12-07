@@ -30,11 +30,12 @@ export function createHeroIntro(canvas) {
     var iw = img.naturalWidth;
     var ih = img.naturalHeight;
     var scale = Math.max(w / iw, h / ih);
-    var sw = w / scale;
-    var sh = h / scale;
-    var sx = (iw - sw) / 2;
-    var sy = (ih - sh) / 2;
-    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+    var dw = iw * scale;
+    var dh = ih * scale;
+    // Draw the whole responsive source; Canvas clips the centered overflow.
+    // naturalWidth/Height may be density-corrected, so use only their ratio,
+    // never their values as source-pixel crop coordinates.
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
   }
 
   function buildEdge(img) {

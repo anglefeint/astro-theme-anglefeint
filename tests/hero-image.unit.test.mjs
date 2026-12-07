@@ -189,7 +189,8 @@ for (const cached of [false, true]) {
     assert.equal(f.root.dataset.heroState, 'intro');
     assert.equal(f.buffers.length, 5);
     const sourceDraw = f.draws.find((args) => args[0] === f.image);
-    assert.deepEqual(sourceDraw.slice(1, 5), [0, 0, 1200, 600]);
+    assert.equal(sourceDraw.length, 5, 'draw the complete source without source-pixel cropping');
+    assert.deepEqual(sourceDraw.slice(1), [0, 0, 32, 16]);
     f.step(0);
     f.step(1800);
     f.step(4299);
@@ -248,11 +249,43 @@ test('intro retains same-size reuse, DPR cap, resize debounce and same-size imag
       .filter((a) => a[0] === f.image)
       .at(-1)
       .slice(1, 5),
-    [0, 80, 1600, 640]
+    [0, -2, 40, 20]
   );
   for (let i = 0; i < 3; i++) f.window.dispatchEvent(new globalThis.Event('resize'));
   assert.equal(f.timers.size, 1);
 });
+
+for (const [label, imageSize, viewport, dpr] of [
+  ['mobile density-corrected', [400, 225], [320, 160], 3],
+  ['mobile full resolution', [1200, 675], [320, 160], 3],
+  ['desktop wide monitor', [1200, 675], [600, 200], 1],
+  ['portrait source', [600, 1200], [320, 160], 2],
+]) {
+  test(`whole-source cover drawing remains centered for ${label}`, (t) => {
+    const f = fixture(t);
+    [f.image.naturalWidth, f.image.naturalHeight] = imageSize;
+    [f.rect.width, f.rect.height] = viewport;
+    f.window.devicePixelRatio = dpr;
+    f.prepare();
+    const draws = f.draws.filter((args) => args[0] === f.image);
+    assert.equal(draws.length, 2, 'base and edge rasterization share whole-source drawing');
+    const targets = [f.buffers[1], f.buffers[4]];
+    draws.forEach((args, index) => {
+      assert.equal(args.length, 5, 'responsive source coordinates must not be supplied');
+      const [, x, y, width, height] = args;
+      const target = targets[index];
+      assert(Math.abs(width / height - imageSize[0] / imageSize[1]) < 1e-9);
+      assert(width >= target.width && height >= target.height, 'cover the complete viewport');
+      assert(Math.abs(x * 2 + width - target.width) < 1e-9, 'center horizontally');
+      assert(Math.abs(y * 2 + height - target.height) < 1e-9, 'center vertically');
+      if (label.startsWith('mobile')) {
+        const factor = index === 0 ? 1 : 0.5;
+        const expected = [0, -20, 640, 360].map((n) => n * factor);
+        args.slice(1).forEach((value, i) => assert(Math.abs(value - expected[i]) < 1e-9));
+      }
+    });
+  });
+}
 
 test('offscreen and hidden states pause intro and CSS ambient; completion never restarts the loop', (t) => {
   const f = fixture(t);

@@ -15,6 +15,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Draw the entire responsive cover into the article intro Canvas with centered destination scaling, avoiding density-corrected dimensions as source-pixel crop coordinates. Retain intro timing and buffer lifecycle.
 - Keep Fragment copy/share controls borderless by limiting authored-content button styles to the body. Use the bundled site icon for tag archives' All posts link.
 - Unify Blog and Tag list rows with opposing cyan/magenta corners and shared touch/keyboard feedback; keep Cards presentation unchanged.
 - Position mobile article reading-stage notices below the header and preserve readable table columns inside build-time horizontal scroll containers, without adding client-side loading or table controllers.
