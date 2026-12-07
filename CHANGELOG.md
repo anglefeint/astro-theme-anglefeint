@@ -13,6 +13,13 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.41.3] - 2026-12-08
+
+- Keep music LEDs statically lit and remove their breathing keyframes/visibility observations. Remove About's full-screen micro-flicker layer while retaining terminal interaction, static scanlines, vignette and glow.
+- Remove article prose backdrop blur/saturation while retaining its layered dark surface, border and shadows. Home blur, article network rendering and network color filters remain unchanged.
+- Prepare normal/hover Blog and Tag card colors at build time in a disposable hashed cache; replace runtime image color filters with a 0.3s opacity crossfade. Keep article/Fragment sources independent and List recipes inert. Hover companions are lazy/low-priority; paired images add resource costs. SVG, animated and transparent covers retain the original single-image CSS path.
+- No configuration, dependency or project-schema migration is required. Encoded colors/crossfade frames are not claimed pixel-identical; post-change GPU savings and browser appearance remain unverified.
+
 ## [0.41.2] - 2026-12-07
 
 - Cache exact Matrix head-glyph phases at quarter-step DPR values from 1 to 2 through demand-driven eight-glyph bitmap batches. Keep bounded per-layer atlases, native fallbacks, font/resize/pause cleanup and unchanged rain motion, tails, glow and mirror behavior.

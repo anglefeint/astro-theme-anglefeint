@@ -119,8 +119,6 @@ body.ai-page .ai-content .prose {
       rgba(6, 10, 16, 0.97) 100%
     ),
     radial-gradient(ellipse 80% 50% at 50% 0%, rgba(70, 110, 150, 0.06), transparent 60%);
-  backdrop-filter: blur(16px) saturate(1.1);
-  -webkit-backdrop-filter: blur(16px) saturate(1.1);
   border-radius: 8px;
   padding: 2em;
   border: 1px solid rgba(140, 155, 175, 0.35);

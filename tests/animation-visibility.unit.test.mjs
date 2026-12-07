@@ -238,29 +238,26 @@ test('reduced motion fills progress once without timers', (t) => {
 test('About decorations observe stable containers and retain local pause state across document changes', (t) => {
   const f = fixture(t);
   const toc = new Node(),
-    title = new Node(),
-    flicker = new Node();
+    title = new Node();
   f.document.querySelectorAll = (selector) => {
-    assert.equal(selector, '.about-toc, .hacker-title-bar, .terminal-backdrop__flicker');
-    return [toc, title, flicker];
+    assert.equal(selector, '.about-toc, .hacker-title-bar');
+    return [toc, title];
   };
   const dispose = initAboutDecorations();
   f.cleanups.push(dispose);
-  assert.deepEqual(f.observers[0].targets, [toc, title, flicker]);
+  assert.deepEqual(f.observers[0].targets, [toc, title]);
   f.observers[0].fn([{ target: toc, isIntersecting: false }]);
   assert.ok(toc.hasAttribute('data-motion-paused'));
   assert.ok(!title.hasAttribute('data-motion-paused'));
   f.document.hidden = true;
   event(f.document, 'visibilitychange');
   assert.ok(title.hasAttribute('data-motion-paused'));
-  assert.ok(flicker.hasAttribute('data-motion-paused'));
   f.document.hidden = false;
   event(f.document, 'visibilitychange');
   assert.ok(toc.hasAttribute('data-motion-paused'));
   assert.ok(!title.hasAttribute('data-motion-paused'));
   f.motion.matches = true;
   event(f.motion, 'change');
-  assert.ok(flicker.hasAttribute('data-motion-paused'));
   dispose();
   assert.ok(f.observers[0].disconnected);
   f.observers[0].fn([{ target: title, isIntersecting: false }]);

@@ -9,6 +9,7 @@ depends_on:
   [
     packages/theme/src/covers/prepare.mjs,
     packages/theme/src/covers/integration.mjs,
+    packages/theme/src/covers/card-tones.mjs,
     packages/theme/src/covers/project.mjs,
     packages/theme/src/covers/fragment-sources.mjs,
     packages/theme/src/covers/fragment-markdown.mjs,
@@ -138,3 +139,11 @@ The existing cover integration serves/copies these bytes through `_blog-covers/`
 The client pixel-reveal buffer reuses only the current reduced sample while its dimensions and prepared base stay unchanged. A new sample size or a fresh base preparation invalidates it, including forced reloads at the same URL; source/edge changes and changed backing dimensions retain their existing preparation boundaries. Final composition/tint still runs each animation frame. This adds neither a cache of all pixelation levels nor a frame-rate cap, and changes no derivative recipe, request selection or asset ownership. See `scripts/blogpost/hero-intro.js` and `tests/hero-image.unit.test.mjs` (under the theme source and repository tests respectively).
 
 客户端像素恢复仅复用当前档位的缩图；尺寸或已准备底图不变时不重复缩图，换档或重新准备底图时失效，包括同 URL 强制重载；源图／边缘图及 backing 尺寸变化沿用原准备边界。每帧最终合成和染色继续执行，不缓存所有档位、不增加帧率上限，不改变派生配方、请求选择或素材归属。实现与测试见上方源码表。
+
+## Prepared card color
+
+During dev/build, `covers/card-tones.mjs` prepares normal and hover tones for referenced raster article-cover variants, using the former CSS saturation/contrast/brightness/sepia/hue endpoint parameters. WebP quality 85/effort 4 controls resource size; this is an additional lossy encode, not a lossless or pixel-identical transformation. The disposable `.astro/anglefeint-card-tones` cache checks recipe/input/output hashes, repairs missing/corrupt bytes and rejects escaping cache paths. Neither originals nor the persistent cover manifest are rewritten; config sync and explicit cover check do not generate this cache. The existing integration serves/exports hashed derivatives, and package directory exports already include the module. No starter file/configuration is added.
+
+`blogCardCover` supplies paired responsive images only to Blog/Tag cards. Article covers, their matching edge maps and Fragment images retain the ordinary variants. SVG/multi-frame/transparent assets retain the original CSS filter path; transparent covers use one image to preserve background coverage. Normal and hover images share geometry/cropping. `BlogCover.astro` keeps both recipes in the same inert List template, activating them only for Cards; noscript supplies matching images. Primary priorities stay unchanged, hover images are lazy/low-priority, and each visible card may download/decode two images. CSS crossfades the hover image over 0.3s, with reduced-motion transitions disabled. This retains endpoint intent but intermediate frames differ from interpolating the original CSS filter parameters. GPU savings and visual equivalence require separate browser validation; static build checks establish wiring and export only.
+
+开发／构建时为文章引用的栅格封面生成常态、悬停态调色，沿用原 CSS 两端参数，以 WebP 85／effort 4 控制体积；这是额外有损编码，不宣称无损或逐像素一致。缓存检查配方、输入和输出哈希，缺失／损坏重建、路径不能越界，不改原图与持久清单，配置同步及显式检查不编码。仅 Blog／标签卡片选择双态图，文章封面、边缘图与片段仍用普通派生，SVG／动态图及透明图片保留单图 CSS 回退。两态图同尺寸／裁剪，列表模板保持惰性，无脚本有对应图片；主图优先级不变，悬停图原生懒加载、低优先级，每个可见卡片可能请求及解码两张图。0.3 秒交叉淡变在减少动画时禁用，与原滤镜中间插值不宣称完全一致；静态构建仅验证资源连接与导出，不代替视觉或 GPU 验证。

@@ -1,6 +1,6 @@
 ---
 import coverData from 'virtual:anglefeint-blog-covers';
-import { blogCover } from '../utils/blog-cover';
+import { blogCardCover } from '../utils/blog-cover';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
 import BlogCover from './BlogCover.astro';
@@ -113,64 +113,69 @@ const eagerCovers = new Set(
     </div>
     <ul class="blog-cards">
       {
-        posts.map((post, index) => (
-          <li>
-            <div class="blog-entry">
-              <CyberCardGlow />
-              <span class="archive-row-surface" aria-hidden="true" />
-              <span class="archive-index" aria-hidden="true">
-                {String(startIndex + index + 1).padStart(2, '0')}
-              </span>
-              {post.data.heroImage && (
-                <BlogCover
-                  attributes={{
-                    ...blogCover(coverData, post.filePath, post.data.heroImage),
-                    loading: eagerCovers.has(post.id) ? 'eager' : 'lazy',
-                    fetchpriority: eagerCovers.has(post.id) ? 'high' : 'auto',
-                    decoding: 'async',
-                    sizes:
-                      index === 0
-                        ? '(max-width: 1344px) calc(100vw - 4rem), 1248px'
-                        : '(max-width: 720px) calc(100vw - 4rem), (max-width: 1100px) calc((100vw - 6rem) / 2), (max-width: 1344px) calc((100vw - 8rem) / 3), 400px',
-                    alt: '',
-                  }}
-                />
-              )}
-              <div class="archive-copy">
-                <h2 class="title">
-                  <a
-                    class="archive-post-link"
-                    href={localePath(resolvedLocale, `/blog/${blogIdToSlugAnyLocale(post.id)}`)}
-                  >
-                    {post.data.title}
-                  </a>
-                </h2>
-                {THEME.TAGS.ENABLED && cleanTags(post.data.tags).length > 0 && (
-                  <div class="archive-tags">
-                    {cleanTags(post.data.tags)
-                      .slice(0, 2)
-                      .map((tag) => (
-                        <a rel="tag" href={localePath(resolvedLocale, `/tags/${tagSlug(tag)}/`)}>
-                          {tag}
-                        </a>
-                      ))}
-                  </div>
-                )}
-              </div>
-              <p class="date">
-                <span class="archive-card-date">
-                  <FormattedDate date={post.data.pubDate} locale={resolvedLocale} />
+        posts.map((post, index) => {
+          const cover =
+            post.data.heroImage && blogCardCover(coverData, post.filePath, post.data.heroImage);
+          return (
+            <li>
+              <div class="blog-entry">
+                <CyberCardGlow />
+                <span class="archive-row-surface" aria-hidden="true" />
+                <span class="archive-index" aria-hidden="true">
+                  {String(startIndex + index + 1).padStart(2, '0')}
                 </span>
-                <time class="archive-numeric-date" datetime={post.data.pubDate.toISOString()}>
-                  {numericDate(post.data.pubDate)}
-                </time>
-              </p>
-              <span class="archive-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </div>
-          </li>
-        ))
+                {cover && (
+                  <BlogCover
+                    attributes={{
+                      ...cover.normal,
+                      loading: eagerCovers.has(post.id) ? 'eager' : 'lazy',
+                      fetchpriority: eagerCovers.has(post.id) ? 'high' : 'auto',
+                      decoding: 'async',
+                      sizes:
+                        index === 0
+                          ? '(max-width: 1344px) calc(100vw - 4rem), 1248px'
+                          : '(max-width: 720px) calc(100vw - 4rem), (max-width: 1100px) calc((100vw - 6rem) / 2), (max-width: 1344px) calc((100vw - 8rem) / 3), 400px',
+                      alt: '',
+                    }}
+                    hover={cover.hover}
+                  />
+                )}
+                <div class="archive-copy">
+                  <h2 class="title">
+                    <a
+                      class="archive-post-link"
+                      href={localePath(resolvedLocale, `/blog/${blogIdToSlugAnyLocale(post.id)}`)}
+                    >
+                      {post.data.title}
+                    </a>
+                  </h2>
+                  {THEME.TAGS.ENABLED && cleanTags(post.data.tags).length > 0 && (
+                    <div class="archive-tags">
+                      {cleanTags(post.data.tags)
+                        .slice(0, 2)
+                        .map((tag) => (
+                          <a rel="tag" href={localePath(resolvedLocale, `/tags/${tagSlug(tag)}/`)}>
+                            {tag}
+                          </a>
+                        ))}
+                    </div>
+                  )}
+                </div>
+                <p class="date">
+                  <span class="archive-card-date">
+                    <FormattedDate date={post.data.pubDate} locale={resolvedLocale} />
+                  </span>
+                  <time class="archive-numeric-date" datetime={post.data.pubDate.toISOString()}>
+                    {numericDate(post.data.pubDate)}
+                  </time>
+                </p>
+                <span class="archive-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </div>
+            </li>
+          );
+        })
       }
     </ul>
   </div>

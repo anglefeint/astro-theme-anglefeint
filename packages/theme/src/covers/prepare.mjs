@@ -307,6 +307,12 @@ export function coverData(state, base = '/') {
       width: record.width,
       height: record.height,
       variants: record.variants.map(({ file, width, height }) => ({
+        ...(state.cardTones?.[file]
+          ? {
+              cardSrc: `${base.replace(/\/$/, '')}/_blog-covers/${state.cardTones[file].normal.file}`,
+              cardHoverSrc: `${base.replace(/\/$/, '')}/_blog-covers/${state.cardTones[file].hover.file}`,
+            }
+          : {}),
         ...(state.edges?.[file]
           ? { edgeSrc: `${base.replace(/\/$/, '')}/_blog-covers/${state.edges[file].file}` }
           : {}),

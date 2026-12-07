@@ -1,0 +1,18 @@
+/* Prepared endpoint images replace full-image filters, with no animation clock. */
+body.cyber-page ul li .img-wrapper .blog-cover-hover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+body.cyber-page ul li > .blog-entry:hover .blog-cover-hover {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cyber-page ul li .img-wrapper .blog-cover-hover {
+    transition: none;
+  }
+}

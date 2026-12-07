@@ -5,7 +5,7 @@ let cleanup;
 // ThemeFrame selects shared decorative clocks. Audio and route effects stay independent.
 export function initSharedDecorations() {
   cleanup?.();
-  const nodes = document.querySelectorAll('[data-effect-cursor], .music-deck__led');
+  const nodes = document.querySelectorAll('[data-effect-cursor]');
   if (!nodes.length) return;
   const scope = createEffectScope('shared decorations');
   const visibility = mountAnimationVisibility(nodes);

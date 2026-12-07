@@ -29,7 +29,9 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.41.2](./0.41.2.md), bounded fractional-DPR Matrix caching, fixed-height homepage previews and cover/terminal rendering refinements. See its ledger and GitHub Release for selected validation and delivery identities.
+Current release source: [0.41.3](./0.41.3.md), static music indicators, removal of article blur/About micro-flicker and build-prepared card colors. See its ledger and GitHub Release for validation and delivery identities.
+
+Previous release source: [0.41.2](./0.41.2.md), bounded fractional-DPR Matrix caching, fixed-height homepage previews and cover/terminal rendering refinements. See its ledger and GitHub Release for selected validation and delivery identities.
 
 Previous release source: [0.41.1](./0.41.1.md), complete compact cover framing, directly joined native media, Decoder caching/lazy history and isolated menu refinements. See its ledger and GitHub Release for selected validation and delivery identities.
 

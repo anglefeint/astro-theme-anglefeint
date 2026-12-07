@@ -20,32 +20,6 @@ const frames = (root, name) => {
   return found;
 };
 
-test('CRT uses fixed white plus opacity with the same endpoint alpha and interpolation as before', () => {
-  const root = postcss.parse(read('styles/terminal.css'));
-  const flicker = rules(root).find((rule) => rule.selector === '.terminal-backdrop__flicker');
-  const alpha = Number(value(flicker, 'background').match(/,\s*([\d.]+)\)$/)[1]);
-  assert.equal(value(flicker, 'animation'), 'terminal-flicker 0.08s infinite');
-  assert.equal(
-    value(flicker, 'opacity'),
-    '0',
-    'reduced motion retains the original transparent resting layer'
-  );
-  const stops = frames(root, 'terminal-flicker').nodes;
-  const opacity = stops.map((rule) => {
-    assert.ok(rule.nodes.every((node) => node.type !== 'decl' || node.prop === 'opacity'));
-    const v = value(rule, 'opacity');
-    const fraction = v.match(/^calc\((\d+)\s*\/\s*(\d+)\)$/);
-    return fraction ? Number(fraction[1]) / Number(fraction[2]) : Number(v);
-  });
-  const before = [0.012, 0, 0.005];
-  for (let segment = 0; segment < 2; segment++)
-    for (const weight of [0, 0.1, 0.25, 0.5, 0.75, 1]) {
-      const original = before[segment] * (1 - weight) + before[segment + 1] * weight;
-      const current = alpha * (opacity[segment] * (1 - weight) + opacity[segment + 1] * weight);
-      assert.ok(Math.abs(original - current) < 1e-12);
-    }
-});
-
 test('title sweep transform preserves beam width, period and original track-space positions', () => {
   const root = postcss.parse(read('styles/about/panel.css'));
   const beam = rules(root).find((rule) => rule.selector === '.hacker-title-bar::after');

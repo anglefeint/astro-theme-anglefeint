@@ -3,11 +3,16 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepareCoverEdges } from './edges.mjs';
+import { prepareCardTones } from './card-tones.mjs';
 import { prepareCovers, coverData, coverFiles } from './prepare.mjs';
 import markdown from '../markdown.mjs';
 import { fragmentImagePlugin } from './fragment-markdown.mjs';
 
-const filesFor = (state) => [...coverFiles(state), ...(state.edgeFiles ?? [])];
+const filesFor = (state) => [
+  ...coverFiles(state),
+  ...(state.edgeFiles ?? []),
+  ...(state.cardFiles ?? []),
+];
 const filePath = (state, item) => path.join(item.directory ?? state.generated, item.file);
 
 const virtualId = 'virtual:anglefeint-blog-covers';
@@ -29,7 +34,10 @@ export default function blogCovers({ mathEnabled = true, fragmentsEnabled = fals
           check: !['dev', 'build'].includes(command),
           fragmentsEnabled,
         });
-        if (['dev', 'build'].includes(command)) await prepareCoverEdges(state);
+        if (['dev', 'build'].includes(command)) {
+          await prepareCoverEdges(state);
+          await prepareCardTones(state);
+        }
         data = coverData(state, config.base);
         if (state.encoded)
           logger.info(
@@ -104,6 +112,7 @@ export default function blogCovers({ mathEnabled = true, fragmentsEnabled = fals
                   fragmentsEnabled,
                 });
                 await prepareCoverEdges(updated);
+                await prepareCardTones(updated);
                 const updatedData = coverData(updated, config.base);
                 const differs =
                   updated.encoded > 0 || JSON.stringify(updatedData) !== JSON.stringify(data);

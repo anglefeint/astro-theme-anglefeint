@@ -1,7 +1,14 @@
 export type ResponsiveImage = {
   width: number;
   height: number;
-  variants: { src: string; width: number; height: number; edgeSrc?: string }[];
+  variants: {
+    src: string;
+    width: number;
+    height: number;
+    edgeSrc?: string;
+    cardSrc?: string;
+    cardHoverSrc?: string;
+  }[];
 };
 
 /** Build-only data shared by the page adapters and virtual manifest. */

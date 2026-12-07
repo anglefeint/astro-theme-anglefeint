@@ -47,7 +47,20 @@ test(
       await fixture.build({ enabled: false, comments: false });
       for (const file of ['en/blog/index.html', 'en/tags/cover-test/index.html']) {
         const html = parse(await fixture.read(file));
-        const images = html.querySelectorAll('.blog-cards template[data-blog-cover] img');
+        const images = html.querySelectorAll(
+          '.blog-cards template[data-blog-cover] img:not(.blog-cover-hover)'
+        );
+        const hovers = html.querySelectorAll(
+          '.blog-cards template[data-blog-cover] .blog-cover-hover'
+        );
+        assert.equal(hovers.length, 3);
+        for (const image of hovers) {
+          assert.match(image.getAttribute('src'), /\.card-.*-hover\.webp$/);
+          assert.equal(image.getAttribute('loading'), 'lazy');
+          assert.equal(image.getAttribute('fetchpriority'), 'low');
+          assert.equal(image.getAttribute('aria-hidden'), 'true');
+          assert.ok(html.querySelector('[data-blog-cover-toned]'));
+        }
         const fallbacks = html
           .querySelectorAll('.blog-cards noscript')
           .map((node) => parse(node.innerHTML).querySelector('img'));
@@ -64,6 +77,14 @@ test(
         assert.equal(images[2].getAttribute('loading'), 'lazy');
         for (const image of images) {
           assert.match(image.getAttribute('src'), /^\/notes\/_blog-covers\//);
+          assert.match(image.getAttribute('src'), /\.card-.*-normal\.webp$/);
+          for (const entry of image.getAttribute('srcset').split(', ')) {
+            const src = entry.split(' ')[0];
+            const bytes = await readFile(
+              path.join(fixture.root, 'dist', src.replace(/^\/notes\//, ''))
+            );
+            assert.ok(bytes.length > 0, 'prepared card tone is deployed');
+          }
           assert.equal(image.getAttribute('srcset').split(', ').length, 5);
           assert.ok(!image.getAttribute('srcset').includes('/_astro/'));
         }
@@ -77,6 +98,7 @@ test(
         const article = parse(await fixture.read(`en/blog/post-${index}/index.html`));
         const hero = article.querySelector('.hero-base-image');
         assert.match(hero.getAttribute('src'), /^\/notes\/_blog-covers\//);
+        assert.doesNotMatch(hero.getAttribute('srcset'), /\.card-/);
         assert.equal(hero.getAttribute('srcset').split(', ').length, 5);
         assert.match(hero.getAttribute('sizes'), /780px/);
         assert.equal(hero.getAttribute('width'), '1000');

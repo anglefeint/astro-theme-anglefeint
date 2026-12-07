@@ -105,13 +105,11 @@
   border-radius: 999px;
   background: var(--music-accent);
   box-shadow: 0 0 12px var(--music-accent);
-  animation: musicPulse 1.8s infinite ease-in-out;
 }
 
 .music-deck__led--alt {
   background: var(--music-accent-alt);
   box-shadow: 0 0 12px var(--music-accent-alt);
-  animation-delay: 0.35s;
 }
 
 .music-deck__header {
@@ -536,18 +534,6 @@
   color: var(--music-text);
 }
 
-@keyframes musicPulse {
-  0%,
-  100% {
-    opacity: 0.72;
-    transform: scale(0.94);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
 .music-deck__compact-icon {
   display: none;
 }
@@ -778,14 +764,7 @@
   flex: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .music-deck__led {
-    animation: none;
-  }
   .music-deck button {
     transition: none;
   }
-}
-
-.music-deck__led[data-motion-paused] {
-  animation-play-state: paused;
 }

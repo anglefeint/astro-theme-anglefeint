@@ -1,14 +1,29 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import CyberCoverScan from '../effects/cyber-card-feedback/CyberCoverScan.astro';
+import '../styles/blog-cover.css';
 interface Props {
   attributes: HTMLAttributes<'img'>;
+  hover?: HTMLAttributes<'img'>;
 }
-const { attributes } = Astro.props;
+const { attributes, hover } = Astro.props;
+const hoverAttributes = hover && {
+  ...hover,
+  sizes: attributes.sizes,
+  class: 'blog-cover-hover',
+  loading: 'lazy' as const,
+  fetchpriority: 'low' as const,
+  decoding: 'async' as const,
+  alt: '',
+  'aria-hidden': true as const,
+};
 ---
 
-<div class="img-wrapper" data-blog-cover-wrapper>
-  <template data-blog-cover><img {...attributes} /></template>
+<div class="img-wrapper" data-blog-cover-wrapper data-blog-cover-toned={hover ? '' : undefined}>
+  <template data-blog-cover>
+    <img {...attributes} />
+    {hoverAttributes && <img {...hoverAttributes} />}
+  </template>
   <script is:inline>
     // Parse-time activation preserves early card requests; templates stay inert in List.
     (() => {
@@ -18,6 +33,6 @@ const { attributes } = Astro.props;
       }
     })();
   </script>
-  <noscript><img {...attributes} /></noscript>
+  <noscript><img {...attributes} />{hoverAttributes && <img {...hoverAttributes} />}</noscript>
   <CyberCoverScan />
 </div>

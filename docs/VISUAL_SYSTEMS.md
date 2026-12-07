@@ -442,7 +442,7 @@ The default-off music deck restores the legacy terminal panel: layered shell-col
 
 移动端（720px 及以下）收起状态为单行曲名及上一首、播放／暂停、下一首、展开四个按钮，统一使用 20px SVG 和 44px 点击区域并居中对齐，展开使用向外的对角箭头。长曲名省略，进度以底边装饰细线显示；指示灯和拖动进度条在展开后恢复。复用现有音频实例、状态及本地化无障碍名称，宽屏和展开布局保持不变。
 
-Scoped music-deck selectors isolate the chrome from page styles, including home-page list markers. The panel scrolls within the viewport on short screens; expanded mobile controls retain the legacy padding and progress rail dimensions. Twin LEDs breathe continuously, with a reduced-motion opt-out. Playback/core/storage remain independent of this presentation and do not call page-effect scripts.
+Scoped music-deck selectors isolate the chrome from page styles, including home-page list markers. The panel scrolls within the viewport on short screens; expanded mobile controls retain the legacy padding and progress rail dimensions. Twin LEDs retain their colors and static glow without a continuous breathing animation. Playback/core/storage remain independent of this presentation and do not call page-effect scripts.
 
 The music deck displays `LOCKED` with a localized click-to-continue message when automatic session resume is blocked; media errors remain `OFFLINE`. Session resume does not change navigation or page-effect lifecycles.
 
@@ -450,7 +450,7 @@ Both the deck's overflow area and its playlist use thin shell-accent scrollbars 
 
 The music palette inherits the shell’s `--chrome-*` variables: Matrix green, Cyberpunk pink/ice blue, AI ice blue/pink, and Hacker terminal green/neutral text. Hacker maps its hover token to the primary accent because its active-link token is neutral; Cyberpunk uses the link token for its secondary light. Panel tint, controls, selected tracks, progress glow and scrollbars derive from the same local music variables. Standalone decks retain fallback colors; no playback script or user configuration is needed.
 
-On Hacker/About, the deck also follows the terminal panel’s neutral border, black surface, monospace type and compact corners. Green remains on playback/status accents and interactive highlights instead of tinting the whole frame; LED animation and the other shells are unchanged.
+On Hacker/About, the deck also follows the terminal panel’s neutral border, black surface, monospace type and compact corners. Green remains on playback/status accents and interactive highlights instead of tinting the whole frame; LEDs use the shared static treatment; the other scene styling is unchanged.
 
 ### About title and Hacker Decryptor
 
@@ -662,9 +662,9 @@ About's progress modal inserts its 48 segments together, retains the 80–140ms 
 
 ### Shared decorative clocks and sizing boundaries
 
-ThemeFrame's thin `scripts/shared-decorations.js` adapter selects shared `BlinkCursor` elements and music LEDs; `animation-visibility.js` pauses their CSS clocks while offscreen, hidden/frozen or reduced motion is active. Shapes, colors, periods and visible keyframes are unchanged. It does not import the audio engine or pause playback. `home-border-signal.js` uses externally managed lifecycle mode: Home alone supplies page pause/resume and reduced-motion decisions, while the local binding observes intersection. Article and shared decorations retain autonomous document lifecycle handling.
+ThemeFrame's thin `scripts/shared-decorations.js` adapter selects shared `BlinkCursor` elements; `animation-visibility.js` pauses their CSS clocks while offscreen, hidden/frozen or reduced motion is active. Shapes, colors, periods and visible keyframes are unchanged. It does not import the audio engine or pause playback. `home-border-signal.js` uses externally managed lifecycle mode: Home alone supplies page pause/resume and reduced-motion decisions, while the local binding observes intersection. Article and shared decorations retain autonomous document lifecycle handling.
 
-ThemeFrame 通过薄适配器选择通用闪烁光标与音乐指示灯，交给可见性模块暂停离屏、隐藏／冻结及减少动画时的 CSS 时钟，保留形状、配色、周期与可见关键帧，不依赖音频引擎、不暂停音乐。首页边框使用外部生命周期模式，只由首页总控制器处理页面暂停／恢复和减少动画，本地绑定仅负责交集观察；文章及共享装饰继续独立管理文档生命周期。
+ThemeFrame 通过薄适配器选择通用闪烁光标，交给可见性模块暂停离屏、隐藏／冻结及减少动画时的 CSS 时钟，保留形状、配色、周期与可见关键帧，不依赖音频引擎、不暂停音乐。首页边框使用外部生命周期模式，只由首页总控制器处理页面暂停／恢复和减少动画，本地绑定仅负责交集观察；文章及共享装饰继续独立管理文档生命周期。
 
 `terminal/controller.js` coalesces surface/header-padding notifications using the existing frame task. The DOM renderer changes padding only when needed and leaves font layout, wrapping and scrolling to the browser; no DPR or backing work remains. Terminal commands and page positioning stay independent.
 
@@ -676,13 +676,13 @@ ThemeFrame 通过薄适配器选择通用闪烁光标与音乐指示灯，交给
 
 ### About decorative paint and pause ownership
 
-`about/decorations.js` is mounted/disposed by the existing About composition and supplies stable directory/title-bar containers plus the CRT layer to the shared animation-visibility binding. Container observation avoids pausing a moving runner outside the viewport and stranding it. Local CSS selectors pause the runner and title pseudo-element; existing directory hover pause, 6s orbit, geometry, palette and reduced-motion fallback remain. Contact's reused BlinkCursor is owned by ThemeFrame's existing shared-decoration binding, so it is not bound again by About.
+`about/decorations.js` is mounted/disposed by the existing About composition and supplies stable directory/title-bar containers to the shared animation-visibility binding. Container observation avoids pausing a moving runner outside the viewport and stranding it. Local CSS selectors pause the runner and title pseudo-element; existing directory hover pause, 6s orbit, geometry, palette and reduced-motion fallback remain. Contact's reused BlinkCursor is owned by ThemeFrame's existing shared-decoration binding, so it is not bound again by About.
 
-The CRT layer retains the 0.08s/default-easing cycle with a fixed white alpha of 0.012 and opacity stops 1/0/(5/12), matching the prior effective alpha stops 0.012/0/0.005; the reduced-motion resting opacity is zero. The title beam retains its 35% width, left origin -35%, palette and 3.8s linear cycle; transform travels 135/35 of its own width, matching the former -35%→100% track-space left movement. No new canvas, animation clock, large raster buffer or Decoder network change is introduced. These preserve numerical visual parameters; browser compositing/pixel equality and FPS gains are not asserted without measurement.
+The full-screen CRT flicker layer and its keyframes have been removed; static scanlines, vignette, glow and native terminal remain. The title beam retains its 35% width, left origin -35%, palette and 3.8s linear cycle; transform travels 135/35 of its own width, matching the former -35%→100% track-space left movement. No new canvas, animation clock, large raster buffer or Decoder network change is introduced. These preserve numerical visual parameters; browser compositing/pixel equality and FPS gains are not asserted without measurement.
 
-About 独立装饰适配器由原页面组合挂载和清理，观察稳定的目录／标题容器及 CRT 层，避免追踪移动光点而把它停在视口外。局部 CSS 暂停目录光点和标题伪元素，保留目录原悬停暂停、六秒轨道、几何、配色及减少动画回退；Contact 复用光标由 ThemeFrame 已有共享装饰绑定负责，About 不重复绑定。
+About 独立装饰适配器由原页面组合挂载和清理，观察稳定的目录／标题容器，避免追踪移动光点而把它停在视口外。局部 CSS 暂停目录光点和标题伪元素，保留目录原悬停暂停、六秒轨道、几何、配色及减少动画回退；Contact 复用光标由 ThemeFrame 已有共享装饰绑定负责，About 不重复绑定。
 
-CRT 保留 0.08 秒与原缓动，以固定白色 alpha 0.012 配合透明度 1／0／5÷12，等效保留原 0.012／0／0.005 强度，减少动画时静态透明。标题光带保留 35% 宽度、-35% 起点、配色与 3.8 秒线性周期，以自身宽度的 135÷35 倍平移替代原容器坐标 -35%→100% 的 left 变化。不增加 Canvas、动画时钟、大位图缓存，也不修改 Decoder 网络。数值参数等价不代表已经验证浏览器像素或帧率。
+全屏 CRT 微弱闪烁层及关键帧已删除，静态扫描线、暗角、光晕与原生终端保留。标题光带保留 35% 宽度、-35% 起点、配色与 3.8 秒线性周期，以自身宽度的 135÷35 倍平移替代原容器坐标 -35%→100% 的 left 变化。不增加 Canvas、动画时钟、大位图缓存，也不修改 Decoder 网络。数值参数等价不代表已经验证浏览器像素或帧率。
 
 ### Native presentation and media delivery
 
@@ -695,3 +695,13 @@ Cyber shell CSS now owns atmosphere/header/footer rather than card presentation.
 Blog cover hover scans use a 0.65s transform sweep, a cold-white 2px core and pale cyan-green 6px/14px afterglow, replacing the blue/pink beam. This is a moving scan beam rather than a full-image CRT stripe overlay.
 
 Blog 封面扫光采用 0.65 秒位移动画、2px 冷白亮芯与 6px／14px 淡青绿余辉，替代蓝粉光束；它是移动扫描光束，并非铺满图片的 CRT 条纹。
+
+### Static treatments and prepared card color
+
+Music LEDs now stay statically lit; their breathing keyframes, pause selectors and shared visibility observations are removed. The About terminal no longer creates a full-screen flicker element. Article `.prose` keeps its layered dark background, border and shadows without `backdrop-filter`; this does not remove the article network or its color filter, the header/player filters, or the Home panel blur.
+
+音乐指示灯改为静态亮灯，删除呼吸动画及其暂停、观察逻辑；About 终端不再创建全屏微弱闪烁层。文章正文面板保留深色分层背景、边框与阴影，移除背景模糊；文章网络图及其调色、导航／播放器滤镜和首页面板模糊均未修改。
+
+Blog/Tag raster card covers use prepared normal/hover color images from `covers/card-tones.mjs`, with a 0.3s opacity crossfade replacing live full-image color filters. Endpoint filter parameters are retained, but encoded image colors and intermediate crossfade frames are not claimed pixel-identical to browser filter interpolation. Hover images use native lazy loading and low fetch priority. The paired resources add download/decoded-image memory costs; no unconditional `will-change` or new frame loop is introduced. SVG/animated/transparent covers retain the CSS fallback. See [cover assets](BLOG_COVER_ASSETS.md#prepared-card-color).
+
+Blog／标签页的普通栅格封面提前生成常态与悬停态颜色，用 0.3 秒透明度过渡替代运行时整图调色。沿用两端滤镜参数，但 WebP 编码及中间交叉淡变不宣称与浏览器滤镜插值逐像素一致。悬停图使用原生懒加载与低请求优先级，两份资源会增加下载及解码图片内存；不添加常驻图层提示或动画循环，SVG／动态图及透明图片仍沿用 CSS 回退。
