@@ -1,5 +1,6 @@
 import { createDecoderController } from './controller.js';
 import { createDecoderClock } from './clock.js';
+import { mountDecoderReadings } from './readings.js';
 let cleanup;
 export function initDecoderPage() {
   cleanup?.();
@@ -9,11 +10,15 @@ export function initDecoderPage() {
   const clock = createDecoderClock();
   const controller = createDecoderController(root, data.decoder, clock, data.page);
   controller.start();
+  const disposeReadings = mountDecoderReadings(root);
   const onPageHide = () => cleanup?.();
   cleanup = () => {
     window.removeEventListener('pagehide', onPageHide);
+    document.removeEventListener('astro:before-swap', onPageHide);
+    disposeReadings();
     controller.stop();
     clock.dispose();
   };
   window.addEventListener('pagehide', onPageHide, { once: true });
+  document.addEventListener('astro:before-swap', onPageHide, { once: true });
 }

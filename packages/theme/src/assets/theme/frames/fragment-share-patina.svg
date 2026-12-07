@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="96" viewBox="0 0 128 96" fill="none">
+  <!-- Sparse, static mineral grain and shallow wear; transparent between marks. -->
+  <path d="M2 9 21 7 31 12 17 14ZM72 28 93 23 108 29 90 34ZM32 63 50 60 67 66 48 69ZM100 78 118 75 125 81 109 85Z" fill="#94a9c9" fill-opacity=".05"/>
+  <path d="M4 42 24 39 31 43M43 16 57 15M79 66 92 63 101 65M18 87 29 85M108 10 119 11" stroke="#b5c1d1" stroke-opacity=".055" stroke-width=".5"/>
+  <path d="M5 43 24 40 30 44M44 17 58 16M80 67 92 64 102 66M60 83 68 80 70 73M113 44 109 50 111 55" stroke="#020306" stroke-opacity=".18" stroke-width=".6"/>
+  <path d="M12 26h1M47 37h1M64 7h1M88 49h1M107 65h1M35 80h1M75 91h1M122 33h1" stroke="#9fafd0" stroke-opacity=".08" stroke-width=".6"/>
+</svg>

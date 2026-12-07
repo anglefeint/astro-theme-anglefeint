@@ -12,6 +12,12 @@ depends_on: [docs/DOC_SYNC_WORKFLOW.md, docs/ARCHITECTURE.md, docs/VISUAL_SYSTEM
 
 # 代码与文档核对记录：2026-09-14
 
+## 2026-12-07 0.41.1 cover, media, Decoder and menu reconciliation
+
+Review the uncommitted delta after 0.41.0 against current source/callers/tests. The shipped candidate uses nonuniform complete cover fill, no backdrop derivative, optional-edge pixel reveal, pause-excluded intro time, one directly joined 4.2s Red Queen film without boot warmup/window-load dependency, per-play shared Decoder glyph caching, lazy history, card visibility binding and a Fragments-only static material skin. Reconcile English/Chinese current references and upgrade guidance; preserve historical release ledgers, setup READMEs and nine-language tutorial/template copies because no configuration/label/command contract changes. Package file ownership includes the added runtime modules/assets, so no new copied starter implementation path is added. The final MP4 receives offline timestamp/decode/faststart verification; release results and exact identities remain local evidence/GitHub Release, not fresh browser or demo claims.
+
+核对 0.41.0 后未提交差异，以源码／调用者／测试为准：头图整图非等比例拉伸且没有双层派生背景；边缘缺失仍重组、暂停不计时；红皇后单条 4.2 秒直接衔接，无椭圆预热及整页加载依赖；Decoder 共享图集、按需历史及卡片可见性管理；Fragments 专属静态材质菜单。同步现行中英文参考和升级说明，保留历史账本及无配置／标签／命令变化的 README、九语教程和模板。新增运行文件由包现有文件范围交付，不复制到 starter；媒体进行离线逐帧／时间戳／faststart 检查，不扩展为浏览器或 demo 验收结论。
+
 ## 2026-12-07 Authorized local Firefox native-media/text comparison
 
 User explicitly requested local Firefox before/after performance, visual and interaction checks. Firefox 161.0.1 ran headed at 1440×1000 against the task-start snapshot and current source, in ABBA order, with two samples per version. Across 120 input events per version, synchronous terminal input work averaged 4.09ms → 0.34ms; input-to-next-rAF averaged 5.19ms → 3.59ms. Whole-page mean frame intervals were 3.94ms → 3.68ms for About and 3.82ms → 3.67ms during Red Queen replay. These are local development observations with instrumented APIs and coarse timers, not production CPU/decoder measurements, paint-completion latency, statistical significance or 100× claims. Red Queen Canvas calls during each nine-second replay window fell from 2197–2213 to zero; native media decoding remains browser work. First-sequence source bodies were 2278495 → 935038 bytes; dev-server replay re-requested MP4s, so those bytes must not be described as a measured repeat-play cache saving.

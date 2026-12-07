@@ -14,7 +14,8 @@ export function initHeroCanvas(prefersReducedMotion) {
   let renderer,
     edge,
     frame = 0,
-    startedAt,
+    previousFrame,
+    elapsed = 0,
     resizeTimer = 0,
     revision = 0;
   let finished = false,
@@ -24,6 +25,7 @@ export function initHeroCanvas(prefersReducedMotion) {
   const stop = () => {
     playback.cancelAnimationFrame(frame);
     frame = 0;
+    previousFrame = undefined;
   };
   const finish = () => {
     if (finished) return;
@@ -38,8 +40,9 @@ export function initHeroCanvas(prefersReducedMotion) {
   const draw = (now) => {
     frame = 0;
     if (finished || document.hidden || !visible) return;
-    startedAt ??= now;
-    if (!renderer.render((now - startedAt) / 1000)) {
+    if (previousFrame !== undefined) elapsed += (now - previousFrame) / 1000;
+    previousFrame = now;
+    if (!renderer.render(elapsed)) {
       finish();
       return;
     }
@@ -60,17 +63,21 @@ export function initHeroCanvas(prefersReducedMotion) {
       const selected = Object.entries(sources).find(
         ([src]) => new URL(src, document.baseURI).href === current
       );
-      if (!selected) {
-        finish();
-        return;
-      }
-      const url = new URL(selected[1], document.baseURI).href;
-      const candidate = edge?.src === url ? edge : new Image();
-      if (candidate !== edge) {
-        candidate.decoding = 'async';
-        candidate.fetchPriority = 'low';
-        candidate.src = url;
-        await candidate.decode();
+      let candidate;
+      if (selected) {
+        const url = new URL(selected[1], document.baseURI).href;
+        candidate = edge?.src === url ? edge : new Image();
+        if (candidate !== edge) {
+          candidate.decoding = 'async';
+          candidate.fetchPriority = 'low';
+          candidate.src = url;
+          try {
+            await candidate.decode();
+          } catch {
+            // The optional edge derivative must not suppress pixel reconstruction.
+            candidate = undefined;
+          }
+        }
       }
       if (finished || ticket !== revision) return;
       if ((image.currentSrc || image.src) !== current) {
@@ -100,7 +107,7 @@ export function initHeroCanvas(prefersReducedMotion) {
       preparing = false;
       start();
     } catch {
-      // Missing derivatives keep the ordinary image, never client pixel analysis.
+      // Canvas/geometry failures keep the ordinary image, never client pixel analysis.
       finish();
     }
   };

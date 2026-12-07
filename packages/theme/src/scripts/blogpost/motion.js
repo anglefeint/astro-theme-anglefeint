@@ -30,9 +30,9 @@ export function initArticleMotion() {
         { timeout: 1200 }
       );
     } else {
+      group.setTimeout(startTv, 460);
       const afterLoad = () => {
         group.setTimeout(startNetwork, 120);
-        group.setTimeout(startTv, 460);
       };
       if (document.readyState === 'complete') afterLoad();
       else group.listen(window, 'load', afterLoad, { once: true });

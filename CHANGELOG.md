@@ -13,6 +13,13 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.41.1] - 2026-12-07
+
+- Stretch the full article cover into its compact monitor in both CSS and Canvas, intentionally allowing distortion; retain pixel reconstruction without edge derivatives and exclude paused time from intro playback.
+- Deliver Red Queen as one 4.2s variable-frame-rate MP4 with a direct cut, remove the oval/one-second warmup and page-load gate, and retain native loading/pause/replay cleanup. Original sources remain available.
+- Share a per-play numeric glyph atlas between Decoder Lab and About, lazily create expanded history details and pause offscreen reading-card pulses without changing the Decoder network or visible animation parameters.
+- Refine the isolated Fragments share-menu material/hover, restore its pseudo-element base, and thin/accelerate Blog cover scan feedback with cold-white/cyan-green coloring. No configuration migration or runtime dependency is added.
+
 ## [0.41.0] - 2026-12-07
 
 - Give only the Fragments share menu a Dark Templar/Dark Archon-inspired thin shadow-armor silhouette, restrained crimson background shading, green-white blade feedback and local platform icons. Keep article menu styling, sharing configuration and generic menu interactions unchanged.

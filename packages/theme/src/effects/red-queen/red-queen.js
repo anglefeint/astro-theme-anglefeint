@@ -82,12 +82,11 @@ export function mountRedQueen(
       current.setAttribute('aria-hidden', 'true');
       const screen = document.createElement('div');
       screen.className = 'rq-tv-screen';
-      const boot = document.createElement('span');
-      boot.className = 'rq-tv-boot';
-      screen.append(current, boot);
+      screen.append(current);
       stage.replaceChildren(screen);
       loading(true);
-      let released = false;
+      let released = false,
+        readyTimer = 0;
       const release = () => {
         if (released) return;
         released = true;
@@ -111,20 +110,21 @@ export function mountRedQueen(
         { once: true }
       );
       const reveal = () => {
-        if (!valid()) return;
+        if (!valid() || released || media !== current) return;
+        run.clearTimeout(readyTimer);
         loading(false);
-        collapsed(false);
-        later(
-          () => {
-            screen.classList.add('rq-tv-ready');
-            if (video)
-              void current.play().catch(() => {
-                if (valid()) stop();
-              });
-            else later(next, 1400 + (index ? 500 : 360));
-          },
-          index ? 0 : 1000
-        );
+        const show = () => {
+          if (!valid() || released || media !== current) return;
+          collapsed(false);
+          screen.classList.add('rq-tv-ready');
+          if (video)
+            void current.play().catch(() => {
+              if (valid()) stop();
+            });
+          else later(next, 1400 + (index ? 500 : 360));
+        };
+        if (document.hidden) pending = show;
+        else show();
       };
       if (video) {
         current.muted = true;
@@ -133,16 +133,18 @@ export function mountRedQueen(
         current.loop = false;
         current.disablePictureInPicture = true;
         run.listen(current, 'loadeddata', reveal, { once: true });
-        run.listen(current, 'ended', () => later(next, index ? 500 : 360), { once: true });
+        run.listen(current, 'ended', () => later(next, index === playlist.length - 1 ? 500 : 360), {
+          once: true,
+        });
       } else {
         current.alt = '';
         run.listen(current, 'load', reveal, { once: true });
       }
-      current.src = source;
       // Native network/media errors must return to an operable replay button.
-      later(() => {
+      readyTimer = later(() => {
         if (valid() && media === current && shell.classList.contains('rq-tv-loading')) stop();
       }, 12000);
+      current.src = source;
     };
     play(0);
   };
@@ -169,13 +171,8 @@ export function mountRedQueen(
     shell.removeAttribute('data-rq-paused');
   });
   collapsed(true);
-  if (autoPlay) {
-    const queue = () => {
-      autoTimer = scope.setTimeout(start, 2000);
-    };
-    if (document.readyState === 'complete') queue();
-    else scope.listen(window, 'load', queue, { once: true });
-  }
+  // Leave initial rendering a head start without waiting for unrelated page assets.
+  if (autoPlay) autoTimer = scope.setTimeout(start, 2000);
   instances.set(shell, scope.dispose);
   return scope.dispose;
 }

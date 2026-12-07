@@ -7,7 +7,8 @@ export function createHeroIntro(canvas) {
   const baseCtx = baseCanvas.getContext('2d');
   const pixelCanvas = document.createElement('canvas');
   const pixelCtx = pixelCanvas.getContext('2d');
-  let edgeImage, edgeRect, baseSource;
+  if (!baseCtx || !pixelCtx) return;
+  let edgeImage, edgeRect, baseRect, baseSource;
   const EDGE_PHASE = 1.8;
   const REVEAL_PHASE = 2.5;
   function sizeCanvas(rect, dpr) {
@@ -21,17 +22,8 @@ export function createHeroIntro(canvas) {
     return changed;
   }
 
-  function drawBase(ctx, img, w, h) {
-    var iw = img.naturalWidth;
-    var ih = img.naturalHeight;
-    var scale = Math.max(w / iw, h / ih);
-    var dw = iw * scale;
-    var dh = ih * scale;
-    // Draw the whole responsive source; Canvas clips the centered overflow.
-    // naturalWidth/Height may be density-corrected, so use only their ratio,
-    // never their values as source-pixel crop coordinates.
-    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
-  }
+  // Match CSS object-fit: fill: use the complete source at the monitor's width/height.
+  // The user intentionally accepts aspect-ratio distortion instead of cropping.
 
   return {
     prepare(img, rect, dpr, edge, force = false) {
@@ -41,15 +33,18 @@ export function createHeroIntro(canvas) {
       baseSource = source;
       baseCanvas.width = canvas.width;
       baseCanvas.height = canvas.height;
-      drawBase(baseCtx, img, canvas.width, canvas.height);
+      baseRect = [0, 0, canvas.width, canvas.height];
+      baseCtx.drawImage(img, ...baseRect);
       edgeImage = edge;
-      const scale = Math.max(canvas.width / edge.naturalWidth, canvas.height / edge.naturalHeight);
-      const width = edge.naturalWidth * scale,
-        height = edge.naturalHeight * scale;
-      edgeRect = [(canvas.width - width) / 2, (canvas.height - height) / 2, width, height];
+      if (!edge) {
+        edgeRect = undefined;
+        return;
+      }
+      edgeRect = baseRect;
     },
     render(elapsed) {
-      if (elapsed >= HERO_INTRO_DURATION) return false;
+      const edgeDuration = edgeImage ? EDGE_PHASE : 0;
+      if (elapsed >= edgeDuration + REVEAL_PHASE) return false;
       var w = canvas.width;
       var h = canvas.height;
       ctx.clearRect(0, 0, w, h);
@@ -57,22 +52,27 @@ export function createHeroIntro(canvas) {
       if (elapsed < EDGE_PHASE && edgeImage) {
         var edgeFade = Math.min(1, elapsed / 0.5);
         ctx.fillStyle = 'rgba(8, 16, 28, 1)';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(...baseRect);
         ctx.globalAlpha = edgeFade;
         ctx.drawImage(edgeImage, ...edgeRect);
         ctx.globalAlpha = 1;
 
-        var scanY = (elapsed / EDGE_PHASE) * h;
+        var scanY = baseRect[1] + (elapsed / EDGE_PHASE) * baseRect[3];
         ctx.fillStyle = 'rgba(120, 220, 255, 0.3)';
-        ctx.fillRect(0, scanY - 1, w, 2);
+        ctx.fillRect(baseRect[0], scanY - 1, baseRect[2], 2);
         var scanGlow = ctx.createLinearGradient(0, scanY - 30, 0, scanY + 30);
         scanGlow.addColorStop(0, 'rgba(120, 220, 255, 0)');
         scanGlow.addColorStop(0.5, 'rgba(120, 220, 255, 0.15)');
         scanGlow.addColorStop(1, 'rgba(120, 220, 255, 0)');
         ctx.fillStyle = scanGlow;
-        ctx.fillRect(0, scanY - 30, w, 60);
+        ctx.fillRect(
+          baseRect[0],
+          Math.max(baseRect[1], scanY - 30),
+          baseRect[2],
+          Math.min(baseRect[1] + baseRect[3], scanY + 30) - Math.max(baseRect[1], scanY - 30)
+        );
       } else {
-        var revealT = (elapsed - EDGE_PHASE) / REVEAL_PHASE;
+        var revealT = (elapsed - edgeDuration) / REVEAL_PHASE;
         var maxBlock = 32;
         var blockSize = Math.max(1, Math.round(maxBlock * (1 - revealT * revealT)));
 
@@ -95,7 +95,7 @@ export function createHeroIntro(canvas) {
         var tintAlpha = 0.18 * (1 - revealT);
         ctx.globalCompositeOperation = 'screen';
         ctx.fillStyle = 'rgba(100, 200, 255, ' + tintAlpha + ')';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(...baseRect);
         ctx.globalCompositeOperation = 'source-over';
       }
       return true;
@@ -105,7 +105,7 @@ export function createHeroIntro(canvas) {
         buffer.width = 0;
         buffer.height = 0;
       }
-      edgeImage = edgeRect = baseSource = undefined;
+      edgeImage = edgeRect = baseRect = baseSource = undefined;
     },
   };
 }

@@ -274,7 +274,7 @@ test('intro retains same-size reuse, DPR cap, resize debounce and same-size imag
       .filter((a) => a[0] === f.image)
       .at(-1)
       .slice(1, 5),
-    [0, -4, 80, 40]
+    [0, 0, 80, 32]
   );
   for (let i = 0; i < 3; i++) f.window.dispatchEvent(new globalThis.Event('resize'));
   assert.equal(f.timers.size, 1);
@@ -286,7 +286,7 @@ for (const [label, imageSize, viewport, dpr] of [
   ['desktop wide monitor', [1200, 675], [600, 200], 1],
   ['portrait source', [600, 1200], [320, 160], 2],
 ]) {
-  test(`whole-source cover drawing remains centered for ${label}`, async (t) => {
+  test(`whole-source fill drawing spans the monitor for ${label}`, async (t) => {
     const f = fixture(t);
     [f.image.naturalWidth, f.image.naturalHeight] = imageSize;
     [f.rect.width, f.rect.height] = viewport;
@@ -303,15 +303,11 @@ for (const [label, imageSize, viewport, dpr] of [
       assert.equal(args.length, 5, 'responsive source coordinates must not be supplied');
       const [, x, y, width, height] = args;
       const target = targets[index];
-      assert(Math.abs(width / height - imageSize[0] / imageSize[1]) < 1e-9);
-      assert(width >= target.width && height >= target.height, 'cover the complete viewport');
-      assert(Math.abs(x * 2 + width - target.width) < 1e-9, 'center horizontally');
-      assert(Math.abs(y * 2 + height - target.height) < 1e-9, 'center vertically');
-      if (label.startsWith('mobile')) {
-        const factor = index === 0 ? 1 : 0.5;
-        const expected = [0, -20, 640, 360].map((n) => n * factor);
-        args.slice(1).forEach((value, i) => assert(Math.abs(value - expected[i]) < 1e-9));
-      }
+      assert.deepEqual(
+        [x, y, width, height],
+        [0, 0, target.width, target.height],
+        'the entire source fills the compact monitor, allowing nonuniform scaling'
+      );
     });
   });
 }
@@ -329,6 +325,8 @@ test('offscreen and hidden states pause intro and CSS ambient; completion never 
   assert.equal(f.frames.size, 0);
   f.hidden(false);
   f.step(4500);
+  assert.equal(f.root.dataset.heroState, 'intro', 'hidden time does not consume the reveal');
+  f.step(8800);
   assert.equal(f.root.dataset.heroState, 'steady');
   f.hidden(true);
   assert.equal(f.root.dataset.heroPaused, 'true');
@@ -353,12 +351,17 @@ test('missing Canvas support retains the steady ordinary image', async (t) => {
   assert.equal(f.frames.size, 0);
 });
 
-test('edge preparation failure releases buffers and falls back to the ordinary image', async (t) => {
+test('edge download failure retains pixel reconstruction without client pixel analysis', async (t) => {
   const warn = globalThis.console.warn;
   globalThis.console.warn = () => {};
   try {
     const f = fixture(t, { edgeFailure: true });
     await f.prepare();
+    assert.equal(f.root.dataset.heroState, 'intro');
+    f.step(0);
+    f.step(1200);
+    assert.equal(f.stats().reads, 0);
+    f.step(2500);
     assert.equal(f.root.dataset.heroState, 'steady');
     assert.ok(f.buffers.every((c) => c.width === 0 && c.height === 0));
     assert.equal(f.frames.size, 0);
@@ -395,3 +398,15 @@ for (const prepared of [false, true]) {
     assert.deepEqual(f.stats(), before);
   });
 }
+
+test('missing edge mapping still reconstructs the selected image', async (t) => {
+  const f = fixture(t);
+  f.image.dataset.edgeSources = '{}';
+  await f.prepare();
+  assert.equal(f.root.dataset.heroState, 'intro');
+  f.step(0);
+  f.step(1250);
+  assert.equal(f.stats().reads, 0);
+  f.step(2500);
+  assert.equal(f.root.dataset.heroState, 'steady');
+});

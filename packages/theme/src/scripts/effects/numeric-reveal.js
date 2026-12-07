@@ -1,3 +1,4 @@
+import { createNumericGlyphAtlas } from './numeric-glyph-atlas.js';
 import { numericRevealDuration } from './numeric-reveal-timing.js';
 
 function playReveal(heading, clock, duration, onFinish, options) {
@@ -54,6 +55,14 @@ function playReveal(heading, clock, duration, onFinish, options) {
   const glyphs = Array.from({ length: 10 }, (_, i) => String(i));
   const color = options.color || '#35e76c';
   const highlight = options.highlight || '#72ff91';
+  const atlas =
+    typeof ctx.drawImage === 'function'
+      ? createNumericGlyphAtlas(document, { fontSize, dpr, color, highlight })
+      : undefined;
+  const paintDigit = (digit, x, y, bright) => {
+    if (atlas) atlas.draw(ctx, digit, x, y, bright);
+    else ctx.fillText(glyphs[digit], x, y);
+  };
   const stepX = 11;
   const stepY = fontSize * 1.3;
   // Fill the result box independently of text length, wrapping or letter spacing.
@@ -88,6 +97,7 @@ function playReveal(heading, clock, duration, onFinish, options) {
     overlay.replaceChildren();
     overlay.remove();
     digits.width = digits.height = 0;
+    atlas?.dispose();
     slots.length = 0;
     delete heading.dataset.decoding;
     heading.dataset.decoderState = 'done';
@@ -121,11 +131,11 @@ function playReveal(heading, clock, duration, onFinish, options) {
       const light = (Math.sin(elapsed / 110 + slot.phase * Math.PI * 2) + 1) / 2;
       ctx.globalAlpha = opacityRange[0] + light * (opacityRange[1] - opacityRange[0]);
       ctx.fillStyle = light > 0.85 ? highlight : color;
-      ctx.fillText(glyphs[slot.digit], slot.x, slot.y);
+      paintDigit(slot.digit, slot.x, slot.y, light > 0.85);
       // A faint displaced impression gives the changing digits a phosphor trail.
       if (trailOpacity > 0) {
         ctx.globalAlpha *= trailOpacity;
-        ctx.fillText(glyphs[(slot.digit + 3) % 10], slot.x, slot.y - 2);
+        paintDigit((slot.digit + 3) % 10, slot.x, slot.y - 2, light > 0.85);
       }
     }
   };

@@ -432,6 +432,9 @@ const imageSizes = `(max-width: 720px) 100vw, (max-width: 1100px) ${Math.ceil(10
       animation-delay: var(--reading-pulse-delay, 0s);
     }
   }
+  .decoder-reading[data-motion-paused]::before {
+    animation-play-state: paused;
+  }
   .decoder-reading:is(:hover, :focus-visible)::before {
     animation: none;
     opacity: 1;

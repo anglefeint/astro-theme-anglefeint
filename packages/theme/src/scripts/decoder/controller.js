@@ -2,6 +2,7 @@ import { textExamples as samples, cryptoExample } from './examples.js';
 import { decodeText, DECODER_INPUT_LIMIT } from './text.js';
 import { createNumericReveal } from '../effects/numeric-reveal.js';
 import { createPipeline } from './pipeline.js';
+import { renderDecoderHistory } from './history.js';
 import { copyResult, downloadResult } from './actions.js';
 
 let cryptoModule;
@@ -12,10 +13,13 @@ const loadCrypto = () =>
   }));
 export function createDecoderController(container, labels, clock, pageLabels = {}) {
   let listeners,
+    historyCleanup,
     animation,
     revision = 0;
   const stop = () => {
     revision++;
+    historyCleanup?.();
+    historyCleanup = undefined;
     listeners?.abort();
     listeners = undefined;
     animation?.dispose();
@@ -73,37 +77,15 @@ export function createDecoderController(container, labels, clock, pageLabels = {
       id;
     function renderHistory() {
       if (!history) return;
-      history.replaceChildren();
       const records = pipeline.list();
       exportButton.disabled = !records.length;
-      records.forEach((record, index) => {
-        const item = document.createElement('li'),
-          details = document.createElement('details'),
-          summary = document.createElement('summary');
-        summary.textContent = formatName(record.format);
-        const before = document.createElement('pre'),
-          after = document.createElement('pre');
-        before.textContent = record.input;
-        after.textContent = record.text;
-        const beforeLabel = document.createElement('p'),
-          afterLabel = document.createElement('p');
-        beforeLabel.textContent = labels.input;
-        afterLabel.textContent = labels.output;
-        details.append(summary, beforeLabel, before, afterLabel, after);
-        if (record.steps) {
-          const steps = document.createElement('ol');
-          record.steps.forEach((key) => {
-            const li = document.createElement('li');
-            li.textContent = pageLabels[key];
-            steps.append(li);
-          });
-          details.append(steps);
-        }
-        const back = document.createElement('button');
-        back.type = 'button';
-        back.textContent = pageLabels.back;
-        back.disabled = record.text.length > DECODER_INPUT_LIMIT;
-        back.addEventListener('click', () => {
+      historyCleanup?.();
+      historyCleanup = renderDecoderHistory(history, records, {
+        labels,
+        pageLabels,
+        formatName,
+        signal,
+        onBack(record, index) {
           pipeline.truncate(index + 1);
           continuing = true;
           reset();
@@ -113,12 +95,10 @@ export function createDecoderController(container, labels, clock, pageLabels = {
           syncControls();
           renderHistory();
           input.focus();
-        });
-        details.append(back);
-        item.append(details);
-        history.append(item);
+        },
       });
     }
+
     function reset() {
       revision++;
       animation?.dispose();

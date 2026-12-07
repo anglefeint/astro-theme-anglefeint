@@ -26,3 +26,23 @@ test('Fragments menu skin selectors never match the ordinary article surface or 
   });
   assert.ok(matchedFragmentRules > 0, 'the skin must actually match Fragment menu markup');
 });
+
+test('Fragments hover decorations retain their generated, positioned, initially hidden base', async () => {
+  const css = await readFile(
+    new URL('../packages/theme/src/styles/share-menu-fragments.css', import.meta.url),
+    'utf8'
+  );
+  const ast = postcss.parse(css);
+  for (const pseudo of ['before', 'after']) {
+    const selector = `.link-share-menu[data-skin='fragments'] > a::${pseudo}`;
+    const declarations = new Map();
+    ast.walkRules((rule) => {
+      if (rule.parent.type !== 'root' || !rule.selectors.includes(selector)) return;
+      rule.walkDecls((decl) => declarations.set(decl.prop, decl.value));
+    });
+    assert.equal(declarations.get('content'), "''", `${pseudo} must generate a box`);
+    assert.equal(declarations.get('position'), 'absolute');
+    assert.equal(declarations.get('pointer-events'), 'none');
+    assert.equal(declarations.get('opacity'), '0', 'idle rows have no permanent effect layer');
+  }
+});

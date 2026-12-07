@@ -10,6 +10,12 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.41.1: cover framing and media/Decoder refinements
+
+Upgrade existing npm schema-1 projects with `npx @anglefeint/astro-theme@latest upgrade` (or `--to 0.41.1`), rebuild and redeploy. No new settings, runtime dependency or schema migration is required. Personal files remain preserved. Article covers now intentionally stretch into compact monitor proportions without cropping; custom object-fit/Canvas overrides should account for the distortion. Red Queen defaults to one directly joined MP4, starts independently of page-image loading and no longer shows the oval warmup. Existing source/secondarySource props and original files remain; a single native source now uses the same 500ms final hold as the last playlist item. Decoder and Fragments refinements remain package-owned and do not change tutorial/configuration commands. Local FFmpeg is only for maintainer regeneration, not consumer builds.
+
+现有 npm schema-1 项目升级到 0.41.1 后重新构建部署即可，无新配置、运行依赖或结构迁移，个人文件保留。头图改为整图拉伸，允许失真但不裁切，自定义 CSS／Canvas 应注意；红皇后默认单条视频直接衔接，去掉椭圆预热且不等整页图片，原双源接口／素材保留，单源最终停留为 500ms。Decoder 与菜单优化均由包管理，教程及配置命令不变，用户构建不需要 FFmpeg。
+
 ## 0.41.0: native rendering, performance and sharing
 
 Existing npm schema-1 projects can use `npx @anglefeint/astro-theme@latest upgrade` (or `--to 0.41.0`), rebuild and redeploy. No new runtime dependency or project-schema migration is required. Article/Fragment sharing now uses native sharing where available and otherwise shows a platform menu. Optional `theme.sharing.platforms` selects/reorders `x`, `telegram` and `email`; omission retains all three. Supply at least one unique supported value. Existing copy links and stable Fragment IDs remain.

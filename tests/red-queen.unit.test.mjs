@@ -9,10 +9,17 @@ function setup(t, options = {}) {
     toggle = f.node('button');
   stage.className = 'rq-tv-stage';
   toggle.className = 'rq-tv-toggle';
-  stage.setAttribute('data-rq-src', '/one.mp4');
-  stage.setAttribute('data-rq-src2', '/two.mp4');
+  const {
+    readyState = 'complete',
+    source = '/one.mp4',
+    secondarySource = '/two.mp4',
+    ...playerOptions
+  } = options;
+  stage.setAttribute('data-rq-src', source);
+  stage.setAttribute('data-rq-src2', secondarySource);
   root.append(stage, toggle);
-  const dispose = mountRedQueen(root, options);
+  f.document.readyState = readyState;
+  const dispose = mountRedQueen(root, playerOptions);
   f.cleanup.push(dispose);
   return { ...f, root, stage, toggle, dispose };
 }
@@ -25,7 +32,7 @@ test('reduced motion and idle mount create no native media, requests or timers',
   f.dispose();
   assert.equal(f.root.hidden, false);
 });
-test('native video playback retains warmup, playlist holds and final collapse without frame timers', async (t) => {
+test('native video playback starts at first-frame readiness and retains playlist holds and final collapse without frame timers', async (t) => {
   const f = setup(t);
   f.event(f.toggle, 'click');
   let video = f.stage.querySelector('video');
@@ -33,7 +40,8 @@ test('native video playback retains warmup, playlist holds and final collapse wi
   assert.ok(video.muted && video.playsInline);
   assert.equal(f.frames.size, 0);
   f.event(video, 'loadeddata');
-  f.timer(1000);
+  assert.equal(video.playCount, 1, 'play immediately without a warmup timer');
+  assert.equal(f.stage.querySelector('.rq-tv-boot'), null);
   await settle();
   assert.equal(video.playCount, 1);
   assert.equal(f.toggle.getAttribute('aria-expanded'), 'true');
@@ -43,7 +51,6 @@ test('native video playback retains warmup, playlist holds and final collapse wi
   video = f.stage.querySelector('video');
   assert.equal(video.src, '/two.mp4');
   f.event(video, 'loadeddata');
-  f.timer(0);
   await settle();
   f.event(video, 'ended');
   f.timer(500);
@@ -57,7 +64,6 @@ test('visibility pauses native playback; replay and disposal reject stale load/e
   f.event(f.toggle, 'click');
   const old = f.stage.querySelector('video');
   f.event(old, 'loadeddata');
-  f.timer(1000);
   await settle();
   f.document.hidden = true;
   f.event(f.document, 'visibilitychange');
@@ -77,12 +83,58 @@ test('visibility pauses native playback; replay and disposal reject stale load/e
   assert.equal(f.timers.size, 0);
   assert.equal(current.src, '');
 });
-test('autoplay waits for ready document and errors return an enabled replay button', (t) => {
-  const f = setup(t, { autoPlay: true });
+test('autoplay is scheduled before document load and errors return an enabled replay button', (t) => {
+  const f = setup(t, { autoPlay: true, readyState: 'loading' });
   assert.equal(f.stage.children.length, 0);
   f.timer(2000);
   const video = f.stage.querySelector('video');
   f.event(video, 'error');
   assert.equal(f.toggle.disabled, false);
   assert.ok(f.root.classList.contains('rq-tv-collapsed'));
+});
+
+test('first frame becoming ready in background waits for visibility and cancels loading timeout', (t) => {
+  const f = setup(t);
+  f.event(f.toggle, 'click');
+  const video = f.stage.querySelector('video');
+  f.document.hidden = true;
+  f.event(f.document, 'visibilitychange');
+  f.event(video, 'loadeddata');
+  assert.equal(video.playCount, 0);
+  assert.equal(f.timers.size, 0, 'a ready source must not keep a failure timeout');
+  f.document.hidden = false;
+  f.event(f.document, 'visibilitychange');
+  assert.equal(video.playCount, 1);
+  assert.equal(f.root.classList.contains('rq-tv-collapsed'), false);
+});
+
+test('manual replay cancels scheduled autoplay; pending readiness is inert after disposal', (t) => {
+  const f = setup(t, { autoPlay: true, readyState: 'loading' });
+  f.event(f.toggle, 'click');
+  assert.ok([...f.timers.values()].every((timer) => timer.delay !== 2000));
+  const video = f.stage.querySelector('video');
+  f.document.hidden = true;
+  f.event(video, 'loadeddata');
+  f.dispose();
+  f.document.hidden = false;
+  f.event(f.document, 'visibilitychange');
+  assert.equal(video.playCount, 0);
+  assert.equal(f.timers.size, 0);
+});
+
+test('combined source uses one native video with no playlist swap, then the final hold/collapse', (t) => {
+  const f = setup(t, { source: '/combined.mp4', secondarySource: '' });
+  f.event(f.toggle, 'click');
+  const video = f.stage.querySelector('video');
+  f.event(video, 'loadeddata');
+  assert.equal(video.src, '/combined.mp4');
+  assert.equal(video.playCount, 1);
+  assert.equal(f.stage.querySelector('video'), video);
+  f.event(video, 'ended');
+  assert.equal(f.stage.querySelector('video'), video, 'retain last frame during final hold');
+  f.timer(500);
+  f.timer(260);
+  assert.equal(f.stage.children.length, 0);
+  assert.equal(f.timers.size, 0);
+  assert.equal(video.src, '');
 });

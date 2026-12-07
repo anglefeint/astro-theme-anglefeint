@@ -151,10 +151,13 @@ test('switching before idle startup cancels old work and disposal blocks late ca
 test('load/timer fallback follows latest preference and cached pages retain one live listener', async (t) => {
   const f = await fixture(t, { idle: false, ready: 'loading' });
   f.change(true);
-  assert.equal(f.tasks.size, 0);
+  assert.equal(f.tasks.size, 1);
+  f.flush();
+  assert.equal(f.active.get('tv'), true, 'timer fallback mounts TV before page load');
+  assert.equal(f.active.has('network'), false, 'network retains its existing load policy');
   f.document.readyState = 'complete';
   f.window.dispatchEvent(new globalThis.Event('load'));
-  assert.deepEqual(f.scheduled, [120, 460]);
+  assert.deepEqual(f.scheduled, [460, 460, 120]);
   f.flush();
   assert.equal(f.active.get('network'), true);
   const cached = new globalThis.Event('pagehide');

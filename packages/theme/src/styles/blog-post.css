@@ -174,7 +174,7 @@ body.ai-page .ai-content .ai-response-wrap .article-tags a:focus-visible {
 .hero-base-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   display: block;
 }
 .hero-canvas-wrap {
@@ -479,7 +479,7 @@ body.ai-page .last-updated-on {
   max-height: calc(100dvh - 150px);
   width: auto;
   height: auto;
-  object-fit: contain;
+  object-fit: fill;
   border-radius: 4px;
 }
 .article-image-preview > p {

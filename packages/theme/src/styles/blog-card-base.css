@@ -68,23 +68,23 @@ body.cyber-page .img-wrapper:not([data-blog-cover-wrapper])::before {
   left: 0;
   right: 0;
   top: -20px;
-  height: 10px;
+  height: 2px;
   z-index: 3;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 182, 228, 0.74),
-    rgba(234, 148, 214, 0.88),
-    rgba(170, 200, 255, 0.9),
-    rgba(234, 148, 214, 0.88),
-    rgba(255, 182, 228, 0.74),
+    rgba(150, 232, 218, 0.5),
+    rgba(195, 248, 237, 0.8),
+    rgba(238, 255, 252, 0.95),
+    rgba(195, 248, 237, 0.8),
+    rgba(150, 232, 218, 0.5),
     transparent
   );
   box-shadow:
-    0 0 24px rgba(232, 150, 214, 0.62),
-    0 0 48px rgba(110, 182, 255, 0.32);
+    0 0 6px rgba(142, 236, 215, 0.5),
+    0 0 14px rgba(100, 210, 190, 0.2);
   pointer-events: none;
-  transition: top 1.2s linear;
+  transition: top 0.65s linear;
 }
 body.cyber-page ul li > .blog-entry:hover .img-wrapper:not([data-blog-cover-wrapper])::before {
   top: 100%;

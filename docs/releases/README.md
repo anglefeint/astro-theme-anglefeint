@@ -29,7 +29,9 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.41.0](./0.41.0.md), native media/text rendering, bounded effect lifecycles and configurable article/Fragment sharing. See its ledger and GitHub Release for selected validation and delivery identities.
+Current release source: [0.41.1](./0.41.1.md), complete compact cover framing, directly joined native media, Decoder caching/lazy history and isolated menu refinements. See its ledger and GitHub Release for selected validation and delivery identities.
+
+Previous release source: [0.41.0](./0.41.0.md), native media/text rendering, bounded effect lifecycles and configurable article/Fragment sharing. See its ledger and GitHub Release for selected validation and delivery identities.
 
 Previous release source: [0.40.0](./0.40.0.md), individual Fragment pages, stable sharing and paged homepage previews with a mobile-friendly Matrix terminal footer. See its ledger and GitHub Release for validation and delivery identities.
 

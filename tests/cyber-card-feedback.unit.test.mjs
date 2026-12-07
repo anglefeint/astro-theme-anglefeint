@@ -16,7 +16,9 @@ test('card feedback animates transform/opacity with motion reduction gated only 
   );
   const carrier = ast.nodes.find((node) => node.selector === '.cyber-cover-scan');
   assert(carrier.nodes.some((d) => d.prop === 'transform' && d.value === 'translateY(-100%)'));
-  assert(carrier.nodes.some((d) => d.prop === 'transition' && d.value === 'transform 1.2s linear'));
+  assert(
+    carrier.nodes.some((d) => d.prop === 'transition' && d.value === 'transform 0.65s linear')
+  );
   const hover = ast.nodes.find(
     (node) => node.selector === '.blog-entry:is(:hover, :focus-within) .cyber-cover-scan'
   );

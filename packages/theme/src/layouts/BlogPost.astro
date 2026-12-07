@@ -6,8 +6,7 @@ import { hasMathMarkup } from '../utils/math-markup';
 import { wrapArticleTables } from '../utils/article-tables';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { resolveArticleLocaleHrefs } from '../utils/article-locales';
-import themeRedqueen1 from '../assets/theme/red-queen/theme-redqueen1.mp4?url';
-import themeRedqueen2 from '../assets/theme/red-queen/theme-redqueen2.mp4?url';
+import themeRedqueen from '../assets/theme/red-queen/theme-redqueen.mp4?url';
 import FormattedDate from '../components/FormattedDate.astro';
 import ArticleToc from '../components/ArticleToc.astro';
 import LinkActions from '../components/shared/LinkActions.astro';
@@ -152,8 +151,7 @@ const hasCommentsConfig = Boolean(
     {
       enableRedQueen && (
         <RedQueen
-          source={themeRedqueen1}
-          secondarySource={themeRedqueen2}
+          source={themeRedqueen}
           badge={messages.blog.rqBadge}
           replayLabel={messages.blog.rqReplayAria}
           placement="article"

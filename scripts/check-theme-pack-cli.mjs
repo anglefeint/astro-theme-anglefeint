@@ -69,6 +69,7 @@ function main() {
       'package/src/scripts/fragments/share-menu-frame.js',
       'package/src/styles/share-menu-fragments.css',
       'package/src/effects/red-queen/red-queen.js',
+      'package/src/assets/theme/red-queen/theme-redqueen.mp4',
       'package/src/assets/theme/red-queen/theme-redqueen1.mp4',
       'package/src/assets/theme/red-queen/theme-redqueen2.mp4',
       'package/src/assets/theme/avatars/matrix-typist.webp',
