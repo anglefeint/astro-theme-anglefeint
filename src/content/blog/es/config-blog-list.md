@@ -4,7 +4,7 @@ title: 'Referencia de configuración: Blog List y etiquetas'
 subtitle: 'Listas, paginación y textos compartidos'
 description: 'Tipos, valores, límites y ejemplos del archivo, etiquetas y paginación.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -276,7 +276,7 @@ Esto describe implementación, no campos adicionales:
 - Blog y etiquetas comparten Cards/List. Sin preferencia guardada, cards es inicial. JavaScript permite cambiar; localStorage se comparte entre blog, etiquetas e idiomas. Sin almacenamiento cambia, sin garantizar persistencia.
 - No hay campos para vista inicial, ocultar selector, sus textos, columnas ni colores. Selector y barra usan tablas locales del componente, con inglés para idiomas nuevos sin entrada. messages.blog.title no los cambia.
 - Las tarjetas muestran título, fecha, portada y hasta dos etiquetas. Sin ajustes de extracto, candidatos prioritarios de portada ni ordenar por updatedDate. Cambiar metadescripción no añade description a tarjetas.
-- Los primeros dos candidatos con portada usan eager/high; demás lazy. Ocultar en List no garantiza que no descarguen. Consulta preparación/tamaños en [imágenes](/es/blog/starter-guide-images/).
+- Las dos primeras portadas activadas usan eager/high; las demás, lazy. Con JavaScript, la vista List guardada mantiene las plantillas inactivas hasta cambiar a Cards; las imágenes ya cargadas permanecen. Sin JavaScript, Cards muestra imágenes alternativas. [imágenes](/es/blog/starter-guide-images/).
 - Cambiar idioma en blog mantiene página si existe, si no primera. En etiquetas busca mismo texto: primera página de esa etiqueta o directorio si no existe. No traduce ni asocia sinónimos.
 - Cantidad y transición de inicio están en [inicio](/es/blog/config-home/). Navegación, búsqueda, pie y comentarios no se redefinen aquí.
 

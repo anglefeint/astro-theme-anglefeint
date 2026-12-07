@@ -49,7 +49,6 @@ Der folgende Index folgt den öffentlichen Konfigurationstypen und enthält auch
 | `theme.home.showInitialize`                                               | [Startmeldungen aktivieren](/de/blog/config-home/#startup-switches)                       |
 | `theme.home.showFollow`                                                   | [Startmeldungen aktivieren](/de/blog/config-home/#startup-switches)                       |
 | `theme.home.showTrace`                                                    | [Startmeldungen aktivieren](/de/blog/config-home/#startup-switches)                       |
-| `theme.effects.enableHomePassage`                                         | [Übergang beim Klicken](/de/blog/config-home/#home-passage)                               |
 | `i18n.locales.<Sprachcode>.messages.home.latest`                          | [Texte der Startseite](/de/blog/config-home/#home-messages)                               |
 | `i18n.locales.<Sprachcode>.messages.home.viewAll`                         | [Texte der Startseite](/de/blog/config-home/#home-messages)                               |
 | `i18n.locales.<Sprachcode>.messages.home.noPosts`                         | [Texte der Startseite](/de/blog/config-home/#home-messages)                               |

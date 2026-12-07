@@ -4,7 +4,7 @@ title: 'Configuration Reference: Blog List and Tag Lists'
 subtitle: 'Archive size, tags, shared pagination, interface text and current view boundaries.'
 description: 'Types, defaults, behavior and limitations for blog archives, tag directories, pagination windows, jump forms and visual variants.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -276,7 +276,7 @@ The following describe current implementation, not additional configuration fiel
 - Blog and tag lists share the Cards/List switch. With no saved preference, cards is the default. JavaScript enables switching; the same localStorage preference is shared across blogs, tags and languages. Switching still works without storage, but persistence is not guaranteed.
 - There are no site.config fields for default view, disabling the switch, switch text, list column names or card colors. The switch and archive bar use built-in component locale tables, falling back to English for custom languages without an entry. messages.blog.title cannot change them.
 - Cards render title, date, cover and at most two tags. There are no settings for card excerpts, cover-priority candidate count or updatedDate sorting. Changing the archive meta description does not make article description a card excerpt.
-- The first two candidates that actually have covers use eager/high; others are lazy. Hiding covers in List view does not guarantee those candidates will not download. See the [image tutorial](/en/blog/starter-guide-images/) for preparation and size control.
+- The first two activated covers use eager/high; others are lazy. With JavaScript, a restored List view leaves cover templates inactive until switching to Cards; covers already loaded in Cards remain mounted. Without JavaScript, Cards uses fallback images. [image tutorial](/en/blog/starter-guide-images/) for preparation and size control.
 - Switching language on a main blog page retains the page number if it exists in the target language, otherwise returns to its first page. On tag lists, the same tag text is sought: the target tag's first page if present, otherwise the target tag directory. Tags are not translated or matched by synonyms.
 - Homepage latest-post count and passage effects are covered in the [homepage reference](/en/blog/config-home/). Public navigation, search, footer and comments are not redefined here.
 

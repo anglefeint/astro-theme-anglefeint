@@ -27,16 +27,14 @@ theme: {
     showFollow: true,
     showTrace: true,
   },
-  effects: { enableHomePassage: false },
 },
 ```
 
-| 欄位                              | 預設值  | 改變什麼                                                                              |
-| --------------------------------- | ------- | ------------------------------------------------------------------------------------- |
-| `theme.home.showInitialize`       | `true`  | 顯示 Initialize／done 啟動文欄位；設為 false 隱藏該段                                 |
-| `theme.home.showFollow`           | `true`  | 顯示 Wake Up／Follow 提示段；設為 false 獨立隱藏                                      |
-| `theme.home.showTrace`            | `true`  | 顯示首頁底部的 PIRATE SIGNAL／TRACE 狀態區；設為 false 隱藏該區                       |
-| `theme.effects.enableHomePassage` | `false` | 開啟後，首頁文章標題連結可觸發約 8 秒的 Matrix 穿越後導覽；減少動態效果時保持直接導覽 |
+| 欄位                        | 預設值 | 改變什麼                                                        |
+| --------------------------- | ------ | --------------------------------------------------------------- |
+| `theme.home.showInitialize` | `true` | 顯示 Initialize／done 啟動文欄位；設為 false 隱藏該段           |
+| `theme.home.showFollow`     | `true` | 顯示 Wake Up／Follow 提示段；設為 false 獨立隱藏                |
+| `theme.home.showTrace`      | `true` | 顯示首頁底部的 PIRATE SIGNAL／TRACE 狀態區；設為 false 隱藏該區 |
 
 這些欄位沒有提供關閉整頁程式碼雨或切換全站配色的能力。`showTrace` 也不是右下角寬屏終端機的開關。
 

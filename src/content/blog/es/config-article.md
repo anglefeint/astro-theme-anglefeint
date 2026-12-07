@@ -4,13 +4,23 @@ title: 'Referencia de configuración: detalle de artículos'
 subtitle: 'Controles, frontmatter, OUTPUT y textos'
 description: 'Tipos, valores, límites y ejemplos de artículos, incluidos campos de compatibilidad o sin uso.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-07'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
 
 ## Enlaces y compartir artículos
 
-Desde 0.38.0, el título incluye un botón de cadena para copiar y, si el navegador lo permite, un botón de compartir con una flecha hacia arriba sobre un cuadro. En escritorio están a la derecha del título centrado; en móvil, debajo. Se copia la URL canonical: aparece una marca de verificación al copiar o un enlace seleccionable debajo si falla. Compartir envía el título y la URL, normalmente requiere HTTPS y no muestra errores al cancelar. No necesita SDK, cuentas vinculadas ni nuevas opciones. Textos: `messages.linkActions.copy/share/shareFailed`; resultados de copia: `messages.fragments.linkCopied/copyLinkFailed`.
+Los artículos y Fragments tienen botones independientes para copiar y compartir. Se copia la URL canonical o el enlace permanente del Fragment, con confirmación o campo de copia manual. Compartir abre el panel del sistema cuando está disponible; en caso contrario, muestra enlaces a plataformas. Cancelar no muestra errores. El tema no requiere SDK ni cuentas vinculadas.
+
+En `src/site.config.ts`, `theme.sharing.platforms` selecciona los destinos alternativos y su orden. El valor predeterminado es `['x', 'telegram', 'email']`. Debe haber al menos uno; los valores repetidos o desconocidos generan un error de configuración. No cambia el uso compartido nativo ni el botón de copia. Combina el ejemplo con el objeto theme existente. Textos: `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`; se conservan los mensajes de resultado existentes.
+
+```ts
+defineThemeConfig({
+  theme: {
+    sharing: { platforms: ['x', 'telegram', 'email'] },
+  },
+});
+```
 
 **Nota de versión:** La respuesta en vivo al movimiento reducido y la coherencia entre autor y clave de imagen social requieren 0.36.1 o posterior; no están en 0.36.0.
 

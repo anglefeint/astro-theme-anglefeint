@@ -27,16 +27,14 @@ theme: {
     showFollow: true,
     showTrace: true,
   },
-  effects: { enableHomePassage: false },
 },
 ```
 
-| Campo                             | Padrão  | Efeito                                                                                                                                          |
-| --------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme.home.showInitialize`       | `true`  | Mostra o trecho Initialize/done; false o oculta.                                                                                                |
-| `theme.home.showFollow`           | `true`  | Mostra o trecho Wake Up/Follow; false o oculta independentemente.                                                                               |
-| `theme.home.showTrace`            | `true`  | Mostra PIRATE SIGNAL/TRACE na parte inferior; false oculta essa área.                                                                           |
-| `theme.effects.enableHomePassage` | `false` | Permite uma passagem Matrix de cerca de 8 segundos antes de navegar pelo título do artigo; com redução de movimento, mantém a navegação direta. |
+| Campo                       | Padrão | Efeito                                                                |
+| --------------------------- | ------ | --------------------------------------------------------------------- |
+| `theme.home.showInitialize` | `true` | Mostra o trecho Initialize/done; false o oculta.                      |
+| `theme.home.showFollow`     | `true` | Mostra o trecho Wake Up/Follow; false o oculta independentemente.     |
+| `theme.home.showTrace`      | `true` | Mostra PIRATE SIGNAL/TRACE na parte inferior; false oculta essa área. |
 
 Esses campos não desligam a chuva de código inteira nem trocam as cores globais. `showTrace` também não controla o terminal de telas largas no canto inferior direito.
 

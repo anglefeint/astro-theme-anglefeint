@@ -41,7 +41,6 @@ export const THEME_CONFIG = defineThemeConfig({
   // Sharing requires specific mapping, empty term/number and strict: '1'.
   // Article contents are enabled by default. Per-post `toc: true/false` overrides this.
   // theme: { toc: { enabled: false } },
-  // Home click passage: theme: { effects: { enableHomePassage: false } }
   // Tag browsing: theme: { tags: { enabled: false } }
   // Automatic article share images: theme: { socialImage: { enabled: false } }
   // Per-post `ogImage` always takes priority and does not change the hero image.

@@ -4,7 +4,7 @@ title: '配置字典：Fragments'
 subtitle: '碎片列表、首页预览、独立评论与稳定链接。'
 description: '按实际实现查阅 Fragments 开关、分页、评论、界面文案和内容字段，区分有效设置与当前未使用字段。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -122,13 +122,13 @@ i18n: {
 
 ## Fragments 还会用到哪些通用配置？
 
-| 路径                                                                                                         | 默认值与作用                                             | 限制、示例与完整说明                                                                                                                                          |
-| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme.pagination.*`                                                                                         | 共用 Blog List 的八个分页字段及默认值                    | 多于一页才显示分页；如 `theme: { pagination: { windowSize: 5 } }`。类型、范围和逐字段示例见[分页设置](/zh/blog/config-blog-list/#pagination-window)及其后各节 |
-| `i18n.locales.<语言>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string，内置当前语言文案，控制碎片分页的可见及无障碍文字 | 如 `previous: '上一页'`；见[分页文案字典](/zh/blog/config-blog-list/#pagination-messages)，不要改同名 fragments 字段                                          |
-| `i18n.locales.<语言>.messages.blog.backToTop`                                                                | string，内置当前语言文案                                 | 完整列表返回顶部按钮；如 `backToTop: '回到顶部'`，见[文章界面文案](/zh/blog/config-article/#article-messages)                                                 |
-| `i18n.locales.<语言>.messages.home.viewAll`                                                                  | string，内置当前语言文案                                 | 首页窗口底部归档链接的无障碍名称还会结合碎片标题；如 `viewAll: '查看全部'`，见[首页文案](/zh/blog/config-home/#home-messages)                                 |
-| `theme.math.enabled`                                                                                         | boolean / `true`                                         | 完整列表按当前页内容决定是否需要数学样式；如 `theme: { math: { enabled: false } }`，见[数学开关](/zh/blog/config-article/#feature-switches)                   |
+| 路径                                                                                                         | 默认值与作用                                                                         | 限制、示例与完整说明                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `theme.pagination.*`                                                                                         | 共用 windowSize、showJumpThreshold 与 jump 设置；style.* 不影响独立 StarCraft 分页。 | 多于一页才显示分页；如 `theme: { pagination: { windowSize: 5 } }`。类型、范围和逐字段示例见[分页设置](/zh/blog/config-blog-list/#pagination-window)及其后各节 |
+| `i18n.locales.<语言>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string，内置当前语言文案，控制碎片分页的可见及无障碍文字                             | 如 `previous: '上一页'`；见[分页文案字典](/zh/blog/config-blog-list/#pagination-messages)，不要改同名 fragments 字段                                          |
+| `i18n.locales.<语言>.messages.blog.backToTop`                                                                | string，内置当前语言文案                                                             | 完整列表返回顶部按钮；如 `backToTop: '回到顶部'`，见[文章界面文案](/zh/blog/config-article/#article-messages)                                                 |
+| `i18n.locales.<语言>.messages.home.viewAll`                                                                  | string，内置当前语言文案                                                             | 首页窗口底部归档链接的无障碍名称还会结合碎片标题；如 `viewAll: '查看全部'`，见[首页文案](/zh/blog/config-home/#home-messages)                                 |
+| `theme.math.enabled`                                                                                         | boolean / `true`                                                                     | 完整列表按当前页内容决定是否需要数学样式；如 `theme: { math: { enabled: false } }`，见[数学开关](/zh/blog/config-article/#feature-switches)                   |
 
 `theme.comments` 的完整公共参数见[Giscus 评论字典](/zh/blog/config-comments/)；本篇明确列出碎片需要的连接字段和绑定差异，不把文章的映射设置当成碎片配置。`theme.toc.enabled`、文章 OUTPUT、Red Queen 等文章功能不控制碎片列表；碎片也没有 Blog List 的 Cards/List 切换。
 
@@ -164,10 +164,10 @@ title: '今天的小发现'
 
 这些行为由实现决定，当前没有额外公开字段：
 
-- **首页条数：** 当前语言最新三条，不足三条就显示实际数量。底部是“当前显示条数 / 当前语言总数”的归档链接；不会读取其他语言补足数量。
+- **首页条数：** 首页初始渲染当前语言最多三条。底部显示预览当前页／总页数、前后页与跳页控件，并保留独立归档链接；后续内容按每页三条按需加载，不读取其他语言补足。
 - **首页摘要：** 从渲染后的内容提取文字、第一张可用 HTTP(S) 图片及第一个代码块。文字最多 180 个 Unicode 码点；代码最多 8 行、800 个码点，超出追加省略号。窗口卡片限制预览高度，超出的部分不展示；完整内容仍在列表中。标题单独显示。不是完整 Markdown 渲染，也没有可配置的 previewCount 或 previewHeight。
 - **图片：** 支持处理的本地图片通过已有图片清单提供尺寸和 srcset；远程或不支持处理的图片不保证自动优化。完整列表每页第一张图片 eager / high，其余图片 lazy，统一异步解码。准备原图、生成尺寸和检查产物见[图片教程](/zh/blog/starter-guide-images/)，不需要手动给碎片添加 heroImage。
-- **稳定链接：** 分享地址是 `/<语言>/fragments/#<ID>`。脚本通过定位索引找到当前页，必要时跳转；新增内容或调整 pageSize 后仍按 ID 定位。删除内容或改 ID 无法保留原目标。关闭 JavaScript 后普通分页仍可使用，跨页自动定位与复制按钮不可依赖。
+- **稳定链接：** 日期、复制与分享使用详情地址 `/<locale>/fragments/<ID>/`。旧 `/<locale>/fragments/#<ID>` 链接继续使用定位索引。普通详情链接无需 JavaScript；复制／分享与旧哈希跨页定位依赖 JavaScript。保留 ID 才能保持链接及讨论关联。
 - **语言切换：** 列表的语言切换链接进入目标语言的碎片首页，不保证直接定位同 ID 的译文。
 - **公开内容：** 碎片 Markdown 聚合出口是 `/<语言>/fragments/index.md`。它不是站内搜索或文章 RSS 的启用开关；公开内容不要放敏感信息。
 

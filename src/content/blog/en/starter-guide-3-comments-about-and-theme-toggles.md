@@ -27,16 +27,14 @@ theme: {
     showFollow: true,
     showTrace: true,
   },
-  effects: { enableHomePassage: false },
 },
 ```
 
-| Field                             | Default | What changes                                                                                                                                       |
-| --------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme.home.showInitialize`       | `true`  | Shows the Initialize/done startup text; false hides that section.                                                                                  |
-| `theme.home.showFollow`           | `true`  | Shows the Wake Up/Follow prompt; false hides it independently.                                                                                     |
-| `theme.home.showTrace`            | `true`  | Shows the bottom PIRATE SIGNAL/TRACE area; false hides it.                                                                                         |
-| `theme.effects.enableHomePassage` | `false` | Allows homepage post-title links to play an approximately eight-second Matrix passage before navigation; reduced motion retains direct navigation. |
+| Field                       | Default | What changes                                                      |
+| --------------------------- | ------- | ----------------------------------------------------------------- |
+| `theme.home.showInitialize` | `true`  | Shows the Initialize/done startup text; false hides that section. |
+| `theme.home.showFollow`     | `true`  | Shows the Wake Up/Follow prompt; false hides it independently.    |
+| `theme.home.showTrace`      | `true`  | Shows the bottom PIRATE SIGNAL/TRACE area; false hides it.        |
 
 These fields do not disable all code rain or change the global palette. `showTrace` does not control the lower-right widescreen terminal.
 

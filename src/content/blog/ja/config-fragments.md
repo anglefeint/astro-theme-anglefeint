@@ -4,7 +4,7 @@ title: '設定リファレンス：Fragments'
 subtitle: '一覧、ホームプレビュー、独立コメント、安定リンク。'
 description: 'スイッチ、ページ分割、コメント、文面、内容項目を実装に沿って調べ、有効設定と未使用項目を区別します。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -122,13 +122,13 @@ i18n: {
 
 ## Fragments が使う共通設定
 
-| パス                                                                                                           | 既定値と役割                                 | 制約、例、詳細                                                                                                                          |
-| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme.pagination.*`                                                                                           | Blog List の8項目と既定値を共有              | 複数ページで表示。例 `theme: { pagination: { windowSize: 5 } }`。[ページ分割](/ja/blog/config-blog-list/#pagination-window)以降を参照。 |
-| `i18n.locales.<locale>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string、現在言語の内蔵表示・アクセシブル文面 | 例 `previous: '前のページ'`。[ページ文面](/ja/blog/config-blog-list/#pagination-messages)。同名 fragments 項目ではありません。          |
-| `i18n.locales.<locale>.messages.blog.backToTop`                                                                | string、内蔵現在言語                         | 一覧のトップへ戻る。例 `backToTop: 'ページの先頭へ'`。[記事文面](/ja/blog/config-article/#article-messages)。                           |
-| `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string、内蔵現在言語                         | ホーム下部リンク名は Fragment 見出しと組合せ。例 `viewAll: 'すべて表示'`。[ホーム文面](/ja/blog/config-home/#home-messages)。           |
-| `theme.math.enabled`                                                                                           | boolean / `true`                             | 各ページ内容で数学 CSS を判断。例 `theme: { math: { enabled: false } }`。[数学](/ja/blog/config-article/#feature-switches)。            |
+| パス                                                                                                           | 既定値と役割                                                                                                      | 制約、例、詳細                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `theme.pagination.*`                                                                                           | windowSize、showJumpThreshold、jump 設定を共有します。style.* は独立した StarCraft ページ分割には適用されません。 | 複数ページで表示。例 `theme: { pagination: { windowSize: 5 } }`。[ページ分割](/ja/blog/config-blog-list/#pagination-window)以降を参照。 |
+| `i18n.locales.<locale>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string、現在言語の内蔵表示・アクセシブル文面                                                                      | 例 `previous: '前のページ'`。[ページ文面](/ja/blog/config-blog-list/#pagination-messages)。同名 fragments 項目ではありません。          |
+| `i18n.locales.<locale>.messages.blog.backToTop`                                                                | string、内蔵現在言語                                                                                              | 一覧のトップへ戻る。例 `backToTop: 'ページの先頭へ'`。[記事文面](/ja/blog/config-article/#article-messages)。                           |
+| `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string、内蔵現在言語                                                                                              | ホーム下部リンク名は Fragment 見出しと組合せ。例 `viewAll: 'すべて表示'`。[ホーム文面](/ja/blog/config-home/#home-messages)。           |
+| `theme.math.enabled`                                                                                           | boolean / `true`                                                                                                  | 各ページ内容で数学 CSS を判断。例 `theme: { math: { enabled: false } }`。[数学](/ja/blog/config-article/#feature-switches)。            |
 
 Giscus の全項目は[コメント辞書](/ja/blog/config-comments/)にあります。ここは接続と差異だけで、記事 mapping を Fragment 設定と見なしません。記事の目次、OUTPUT、Red Queen は一覧を制御せず、Cards/List 切替もありません。
 
@@ -164,10 +164,10 @@ description、heroImage、tags、draft、個別 comments の使用処理はな�
 
 以下に追加公開項目はありません。
 
-- **件数：** 現在言語の最新3件まで。下部は表示数／その言語の総数で、他言語から補いません。
+- **件数：** ホームは現在言語の最大3件を初期表示します。下部にはプレビューの現在／総ページ数、前後移動、ページ指定、独立した一覧リンクがあります。後続ページは3件ずつ必要時に取得し、他言語から補いません。
 - **抜粋：** 描画内容から文面、最初の有効 HTTP(S) 画像、最初のコードを抽出。文面180 Unicode 符号点、コード8行・800符号点までで省略記号を加えます。高さ超過は隠し、全内容は一覧へ。タイトルは別。完全 Markdown ではなく previewCount・previewHeight もありません。
 - **画像：** 対応ローカル画像は既存マニフェストからサイズ・srcset を得ます。外部・未対応は最適化を保証しません。各一覧ページ最初は eager/high、他は lazy、全て async デコード。[画像ガイド](/ja/blog/starter-guide-images/)に従い、heroImage は不要です。
-- **安定リンク：** `/<locale>/fragments/#<ID>`。索引で現ページを探して必要なら移動し、追加・pageSize 変更にも ID で追従します。削除・改 ID は旧対象を保てません。JS なしでも通常ページ分割は可能ですが自動横断・コピーは頼れません。
+- **安定リンク：** 日付・コピー・共有は詳細 URL `/<locale>/fragments/<ID>/` を使います。旧 `/<locale>/fragments/#<ID>` は位置索引で対応します。通常の詳細リンクは JavaScript なしでも使えますが、コピー・共有・旧ハッシュのページ横断移動には必要です。リンクと議論を維持するには ID を変更しないでください。
 - **言語切替：** 対象言語の最初の一覧へ移り、同 ID の訳文へ直接位置合わせは保証しません。
 - **公開内容：** `/<locale>/fragments/index.md` に統合。検索・記事 RSS のスイッチではなく、公開内容に秘密を入れないでください。
 

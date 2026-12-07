@@ -49,7 +49,6 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `theme.home.showInitialize`                                           | [Переключатели стартовых подсказок](/ru/blog/config-home/#startup-switches)              |
 | `theme.home.showFollow`                                               | [Переключатели стартовых подсказок](/ru/blog/config-home/#startup-switches)              |
 | `theme.home.showTrace`                                                | [Переключатели стартовых подсказок](/ru/blog/config-home/#startup-switches)              |
-| `theme.effects.enableHomePassage`                                     | [Переход по нажатию](/ru/blog/config-home/#home-passage)                                 |
 | `i18n.locales.<locale>.messages.home.latest`                          | [Тексты главной](/ru/blog/config-home/#home-messages)                                    |
 | `i18n.locales.<locale>.messages.home.viewAll`                         | [Тексты главной](/ru/blog/config-home/#home-messages)                                    |
 | `i18n.locales.<locale>.messages.home.noPosts`                         | [Тексты главной](/ru/blog/config-home/#home-messages)                                    |

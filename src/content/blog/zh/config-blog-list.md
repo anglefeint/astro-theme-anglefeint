@@ -4,7 +4,7 @@ title: '配置字典：Blog List 与标签列表'
 subtitle: '查询每页文章数、标签开关、分页窗口、跳页、样式和列表界面文案。'
 description: '说明博客归档与标签列表实际使用的配置字段、主题默认值、范围限制、共享行为和示例，并区分浏览器偏好与站点配置。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -276,7 +276,7 @@ i18n: {
 - 博客和标签文章列表共用 Cards／List 切换。没有记忆时默认 cards；启用 JavaScript 后可切换，浏览器 localStorage 使用同一偏好键，所以跨博客、标签及语言页面共用选择。存储不可用时仍可切换，但不保证记住。
 - 当前没有 site.config 的默认视图、禁用切换按钮、视图文字、列表列名或卡片颜色字段。切换按钮和归档栏使用组件内置语言表，自定义语言没有专用表项时使用英文；不能用 messages.blog.title 修改它们。
 - 当前渲染卡片的标题、日期、封面及最多两个标签；没有配置项开启卡片摘要、改变封面优先候选数量或指定按 updatedDate 排序。description 不会因改列表元描述就成为卡片摘要。
-- 列表前两张实际有封面的候选使用 eager／high，其余 lazy。List 视图隐藏封面不保证这些候选不会下载；图片准备与体积控制见[图片教程](/zh/blog/starter-guide-images/)。
+- 激活后的前两张封面使用 eager／high，其余 lazy。有 JavaScript 时，已记住的 List 视图不激活封面模板，切到 Cards 才加载；已在 Cards 加载的图片继续保留。无 JavaScript 时以 Cards 后备图片展示。 [图片教程](/zh/blog/starter-guide-images/)。
 - 主博客分页切换语言时，目标语言有相应页码就保留页码，否则回该语言博客第一页。标签列表切换语言会寻找相同标签文字，存在则进该标签第一页，不存在则进目标语言标签目录；不会自动翻译标签或匹配近义词。
 - homepage 最新文章数量和穿越效果见[首页字典](/zh/blog/config-home/)。公共导航、搜索开关、页脚和评论不在本篇重新定义。
 

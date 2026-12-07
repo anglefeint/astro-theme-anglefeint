@@ -4,7 +4,7 @@ title: 'Referência de configuração: Blog List e listas de tags'
 subtitle: 'Paginação, tags, textos e limites da visualização'
 description: 'Campos de listas e tags, padrões de paginação, variantes e textos compartilhados.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -276,7 +276,7 @@ São comportamentos atuais, não novos campos:
 - Blog e listas por tag compartilham Cards/List. Sem preferência salva, começa em cards. JavaScript permite trocar; localStorage usa a mesma chave entre blog, tags e idiomas. Sem armazenamento, ainda troca, mas pode não lembrar.
 - Não há campo em site.config para visão padrão, desativar a troca, textos da visão, nomes de colunas ou cores de cards. Controles e barra de arquivo usam tabelas de idioma internas do componente e inglês para idiomas personalizados sem entrada própria. messages.blog.title não os altera.
 - Cards mostram título, data, capa e até duas tags. Sem opção para resumos, quantidade de candidatos prioritários de capa ou ordem por updatedDate. Alterar a metadescrição não transforma description em resumo do card.
-- As duas primeiras candidatas que realmente têm capa usam eager/high; as demais, lazy. Ocultar capas em List não garante que essas candidatas não baixem. Veja preparação e tamanho no [tutorial de imagens](/pt-br/blog/starter-guide-images/).
+- As duas primeiras capas ativadas usam eager/high; as demais, lazy. Com JavaScript, a visualização List salva mantém os modelos inativos até mudar para Cards; imagens já carregadas permanecem. Sem JavaScript, Cards mostra imagens alternativas. [tutorial de imagens](/pt-br/blog/starter-guide-images/).
 - Ao trocar idioma na paginação principal, preserva a página se existir no destino; caso contrário, abre a primeira. Em listas por tag, procura o mesmo texto da tag e abre sua primeira página; sem correspondência, abre o diretório do destino. Não traduz tags nem busca sinônimos.
 - Quantidade de recentes e efeito de travessia da página inicial estão no [dicionário da página inicial](/pt-br/blog/config-home/). Navegação, busca, rodapé e comentários não são redefinidos aqui.
 

@@ -4,13 +4,23 @@ title: 'Referência de configuração: detalhes da publicação'
 subtitle: 'Recursos, frontmatter, estatísticas e textos da publicação'
 description: 'Tipos, padrões, prioridade, compatibilidade e limites da página de publicação.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-07'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
 
 ## Links e compartilhamento de artigos
 
-A partir de 0.38.0, o título oferece um botão de corrente para copiar e, nos navegadores compatíveis, um botão de compartilhar com seta para cima saindo de um quadrado. No desktop ficam à direita do título centralizado; no celular, abaixo. A cópia usa a URL canonical, mostra uma marca de confirmação ou um link selecionável abaixo em caso de falha. Compartilhar envia título e URL, geralmente exige HTTPS e não mostra erro ao cancelar. Não exige SDK, conta vinculada ou nova opção. Textos: `messages.linkActions.copy/share/shareFailed`; retorno da cópia: `messages.fragments.linkCopied/copyLinkFailed`.
+Artigos e Fragments têm botões independentes de copiar e compartilhar. A cópia usa a URL canonical ou o link permanente do Fragment, com confirmação ou campo para cópia manual. O compartilhamento abre o painel do sistema quando disponível; caso contrário, oferece links de plataformas. Cancelar não exibe erro. O tema não exige SDK nem vínculo de contas.
+
+Em `src/site.config.ts`, `theme.sharing.platforms` define os destinos alternativos e sua ordem. O padrão é `['x', 'telegram', 'email']`. Mantenha ao menos um; valores repetidos ou desconhecidos causam erro de configuração. Isso não altera o compartilhamento nativo nem o botão de cópia. Mescle o exemplo com o objeto theme existente. Textos: `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`; os retornos existentes continuam válidos.
+
+```ts
+defineThemeConfig({
+  theme: {
+    sharing: { platforms: ['x', 'telegram', 'email'] },
+  },
+});
+```
 
 **Nota de versão:** Resposta em tempo real a movimento reduzido e consistência entre autor e chave da imagem social exigem 0.36.1 ou posterior; não estão em 0.36.0.
 

@@ -4,7 +4,7 @@ title: '設定字典：Blog List 與標籤列表'
 subtitle: '查詢每頁文章數、標籤開關、分頁視窗、跳頁、樣式和列表介面文字。'
 description: '說明部落格歸檔與標籤列表實際使用的設定欄位、主題預設值、範圍限制、共享行為和範例，並區分瀏覽器偏好與網站設定。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -276,7 +276,7 @@ i18n: {
 - 部落格和標籤文章列表共用 Cards／List 切換。沒有記憶時預設 cards；啟用 JavaScript 後可切換，瀏覽器 localStorage 使用同一偏好鍵，所以跨部落格、標籤及語言頁面共用選擇。存儲不可用時仍可切換，但不保證記住。
 - 目前沒有 site.config 的預設視圖、停用切換按鈕、視圖文字、列表列名或卡片顏色欄位。切換按鈕和歸檔欄使用組件內建語言表，自訂語言沒有專用表項時使用英文；不能用 messages.blog.title 修改它們。
 - 目前呈現卡片的標題、日期、封面及最多兩個標籤；沒有設定項開啟卡片摘要、改變封面優先候選數量或指定按 updatedDate 排序。description 不會因改列表中繼描述就成為卡片摘要。
-- 列表前兩張實際有封面的候選使用 eager／high，其余 lazy。List 視圖隱藏封面不保證這些候選不會下載；圖片準備與體積控制見[圖片教學](/zh-hant/blog/starter-guide-images/)。
+- 啟用後的前兩張封面使用 eager／high，其餘 lazy。有 JavaScript 時，已記住的 List 視圖不啟用封面範本，切到 Cards 才載入；已在 Cards 載入的圖片繼續保留。無 JavaScript 時使用 Cards 後備圖片。 [圖片教學](/zh-hant/blog/starter-guide-images/)。
 - 主部落格分頁切換語言時，目標語言有相應頁碼就保留頁碼，否則回該語言部落格第一頁。標籤列表切換語言會尋找相同標籤文字，存在則進該標籤第一頁，不存在則進目標語言標籤目錄；不會自動翻譯標籤或匹配近義詞。
 - homepage 最新文章數量和穿越效果見[首頁字典](/zh-hant/blog/config-home/)。公共導覽、搜尋開關、頁尾和評論不在本篇重新定義。
 
