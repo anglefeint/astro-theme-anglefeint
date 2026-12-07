@@ -15,6 +15,9 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Keep Fragment copy/share controls borderless by limiting authored-content button styles to the body. Use the bundled site icon for tag archives' All posts link.
+- Unify Blog and Tag list rows with opposing cyan/magenta corners and shared touch/keyboard feedback; keep Cards presentation unchanged.
+- Position mobile article reading-stage notices below the header and preserve readable table columns inside build-time horizontal scroll containers, without adding client-side loading or table controllers.
 - Remove the obsolete homepage article-click 3D passage and `theme.effects.enableHomePassage`; keep ordinary navigation, interaction-loaded inline previews and About Oracle. Remove the old field from personal configuration.
 - Cache Matrix rain head glyphs and reuse matching atlases across resize; avoid redundant mirror backing-size/state writes. Gate avatar reaction loading by hover, fine-pointer and motion capability.
 - Render article cover Canvas animation once, then release its buffers and retain the responsive image with CSS monitor texture/light. Modularize pointer glow, reuse network geometry, coalesce reading progress and avoid unchanged back-to-top writes; remove the text-overlapping edge blur.

@@ -26,6 +26,10 @@ The consumer owns articles, assets, music/images, site-config values, custom pag
 
 ## Static routes and content
 
+`BlogPost.astro` passes rendered Markdown/MDX HTML through the build-only `utils/article-tables.ts`. It preserves native table content/semantics and wraps outer tables in keyboard-focusable scroll containers, with a column-count CSS variable (including colspan). `styles/article-tables.css`, imported by the article stylesheet, owns readable column sizing and local horizontal scrolling. No browser table-rewriting or scroll-loading code is added. `tests/article-tables.unit.test.mjs` covers content preservation, nested tables and repeated wrapping.
+
+文章布局在构建时为 Markdown／MDX 表格添加可键盘聚焦的横向滚动容器，保留原生表格内容与语义，并按列数（含 colspan）提供宽度依据。表格样式独立维护，不增加客户端 DOM 改写或滚动加载逻辑；单元测试覆盖内容保留、嵌套及重复处理。
+
 `integration.mjs` registers package-owned files in `routes/`: `/`, robots.txt, localized Home, Blog pagination, article slugs, Tags/index archives, About, Decoder, RSS and terminal JSON. Existing getStaticPaths/content queries are preserved. Custom project pages still live in src/pages outside these paths. A copied standard route is rejected with migration guidance; `new-page` reserves standard path prefixes instead of creating collisions. The demo's development-only player preview remains project-owned and emits no production route.
 
 `content-schema.ts` uses Astro's glob loader over the consumer's `src/content/blog/**/*.{md,mdx}`. Required frontmatter is title, description and pubDate. Optional image, author, tags, TOC/search, updatedDate, source/context and AI-stat fields retain their current validation. No draft or future-date filter is introduced. Posts are filtered by locale ID and sorted by publication date. Related articles remain within the current locale. `utils/metrics.ts` derives estimates from source text, respecting explicit overrides; these are not real AI usage or confidence measurements.
@@ -34,9 +38,9 @@ Default locale prefix mode affects Home only: always gives a root meta-refresh/n
 
 Both Home redirect branches use `components/HomeRedirectHead.astro` to emit Open Graph and large-image Twitter Card metadata directly in the static redirect HTML. It uses the destination Home's site title and localized description, the existing `site.ogImage` resolution (including public-file revisions), and the bundled image fallback. Canonical and social URLs point to the destination; meta-refresh and `noindex, follow` remain unchanged. No ordinary page shell/effects or hosting redirect rule is added. `tests/home-redirect-render.test.mjs` builds both prefix modes and compares their redirect metadata with the destination Home, covering fallback and custom images.
 
-Tag result routes compose `components/TagResults.astro` and its dedicated `styles/tag-results.css`. The view owns localized return links, the tag heading and one result count supplied through BlogCards' existing controls slot. It reuses BlogCards' cards/list storage, article/tag links and cover pipeline without changing that component or the main Blog route. Every style requires the tag-results root (including the main-element spacing selector); the inline toolbar, compact mobile grid and lighter list panel do not apply to the Blog archive. Route generation, locale switching, pagination and machine metadata remain owned by the existing tag route.
+Tag result routes compose `components/TagResults.astro` and its dedicated `styles/tag-results.css`. The view owns localized return links, the tag heading and one result count supplied through BlogCards' existing controls slot. It reuses BlogCards' cards/list storage, article/tag links and cover pipeline without changing that component or the main Blog route. Every style requires the tag-results root (including the main-element spacing selector); only page heading/navigation/toolbar layout differs; list rows are shared with Blog through `styles/blog-list-rows.css`. Tag styles do not override row geometry, decoration or feedback. Route generation, locale switching, pagination and machine metadata remain owned by the existing tag route.
 
-标签结果页使用独立组件与样式文件，负责本地化返回导航、标签标题和单次数量展示；文章与视图切换继续复用 BlogCards，未改博客总列表及共用组件。所有样式依赖标签页根节点，工具栏回归文档流、手机列表扩宽与轻量外框仅在标签结果页生效；路由、分页、语言跳转和机器元数据仍由原路由负责。
+标签结果页使用独立组件与样式文件，负责本地化返回导航、标签标题和单次数量展示；文章与视图切换继续复用 BlogCards，未改博客总列表及共用组件。所有样式依赖标签页根节点，工具栏与标题布局仅在标签结果页生效；列表条目由 blog-list-rows.css 与 Blog 共用，不再独立覆盖条目外观；路由、分页、语言跳转和机器元数据仍由原路由负责。
 
 ## Responsive header and Contact icon
 
@@ -109,6 +113,10 @@ Music remains optional/default-off with a nonempty playlist. Native audio core, 
 The image integration gates Fragment discovery during setup and dev refresh using the existing enabled flag. `covers/project.mjs` reads that same setting for CLI preparation/doctor, while the low-level collector remains independent of project config. Disabled Fragment content cannot require its images or derivatives; re-enabling restores ordinary validation without deleting files.
 
 `utils/article-author.ts` keeps article bylines and generated social-image keys identical for omitted, blank or padded authors. `utils/blog-pagination.ts` validates positive safe integers at `defineThemeConfig` and the runtime adapter boundary before route allocation; the default stays 10. These helpers have no page-presentation dependencies.
+
+Article chrome's single header observer supplies `--article-nav-height` to main and the sibling stage toast. The mobile toast uses that local value for top-right placement below navigation; the music player's layout/state remains independent. Cleanup removes both custom properties. Rendering/reading state remains in the existing article modules.
+
+文章导航观察器向正文和同级阶段提示分别提供导航高度，手机提示据此定位到导航下方靠右，清理时同时移除；不引入播放器尺寸或状态依赖。
 
 Article reading progress keeps its own frame-coalesced scroll/resize updates in `scripts/blogpost/read-progress.js`: each pending frame reads the latest position and height once, skips an unchanged progress value and preserves one-time stage notifications. Initial progress is synchronous; disposal cancels pending frames/timers. The shared `scripts/back-to-top.js` independently writes class, aria-hidden and tabIndex only on visibility transitions across 400px, including initial synchronization. No shared scroll scheduler or coupling is introduced. BlogPost removes the full-screen masked edge-blur overlay; the prose panel's background-only blur remains.
 

@@ -131,6 +131,13 @@ test('article spacing follows wrapped header height and disposes its observer', 
   let height = 56,
     observer;
   const values = new Map();
+  const toastValues = new Map();
+  const toast = {
+    style: {
+      setProperty: (key, value) => toastValues.set(key, value),
+      removeProperty: (key) => toastValues.delete(key),
+    },
+  };
   const header = { getBoundingClientRect: () => ({ height }) };
   const main = {
     style: {
@@ -140,7 +147,10 @@ test('article spacing follows wrapped header height and disposes its observer', 
   };
   Object.assign(globalThis, {
     window: new EventTarget(),
-    document: { querySelector: (selector) => (selector === 'body > header' ? header : main) },
+    document: {
+      querySelector: (selector) =>
+        ({ 'body > header': header, 'main.ai-content': main, '.ai-stage-toast': toast })[selector],
+    },
     ResizeObserver: class {
       constructor(callback) {
         this.callback = callback;
@@ -157,19 +167,23 @@ test('article spacing follows wrapped header height and disposes its observer', 
   try {
     const dispose = initArticleChrome();
     assert.equal(values.get('--article-nav-height'), '56px');
+    assert.equal(toastValues.get('--article-nav-height'), '56px');
     height = 112;
     observer.callback();
     assert.equal(values.get('--article-nav-height'), '112px');
+    assert.equal(toastValues.get('--article-nav-height'), '112px');
     height = 128;
     const cachedObserver = observer;
     window.dispatchEvent(new Event('pageshow'));
     assert.equal(values.get('--article-nav-height'), '128px');
+    assert.equal(toastValues.get('--article-nav-height'), '128px');
     assert.equal(observer, cachedObserver);
     dispose();
     height = 144;
     window.dispatchEvent(new Event('pageshow'));
     assert.equal(observer.disconnected, true);
     assert.equal(values.size, 0);
+    assert.equal(toastValues.size, 0);
   } finally {
     names.forEach((name, i) =>
       previous[i] ? Object.defineProperty(globalThis, name, previous[i]) : delete globalThis[name]

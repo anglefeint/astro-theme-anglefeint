@@ -31,6 +31,13 @@ body.cyber-page .tag-results .tag-results-nav a:focus-visible {
   outline: 2px solid var(--tag-result-accent);
   outline-offset: 3px;
 }
+body.cyber-page .tag-results .tag-results-site-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
 body.cyber-page .tag-results .tag-results-heading {
   padding-bottom: 1.2rem;
   border-bottom: 1px solid rgba(133, 218, 236, 0.25);
@@ -89,48 +96,6 @@ body.cyber-page .tag-results .blog-view-toolbar button[aria-pressed='true'] {
   background: var(--neon-bg);
   text-shadow: 0 0 6px var(--neon-glow);
 }
-body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-panel {
-  padding: 0;
-  border-top: 1px solid rgba(133, 218, 236, 0.2);
-  border-bottom: 1px solid rgba(220, 158, 207, 0.25);
-  background: linear-gradient(115deg, rgba(8, 24, 38, 0.7), rgba(9, 14, 25, 0.5));
-}
-body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-panel::before,
-body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-panel::after,
-body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-heading,
-body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-index {
-  display: none;
-}
-body.cyber-page .tag-results .blog-browser[data-view='list'] .blog-cards > li > .blog-entry {
-  grid-template-columns: minmax(0, 1fr) 8rem 1rem;
-  gap: 0.4rem 1rem;
-  min-height: 100px;
-  padding: 1.1rem 1rem;
-}
-body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-copy {
-  grid-column: 1;
-  grid-row: 1;
-}
-body.cyber-page .tag-results .blog-browser[data-view='list'] .blog-cards .title {
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
-  line-height: 1.45;
-}
-body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-tags {
-  margin-top: 0.5rem;
-}
-body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-tags a {
-  padding: 0.2rem 0.35rem;
-  border-color: rgba(133, 218, 236, 0.2);
-}
-body.cyber-page .tag-results .blog-browser[data-view='list'] .blog-cards .date {
-  grid-column: 2;
-  grid-row: 1;
-  font-size: 0.8rem;
-}
-body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-arrow {
-  grid-column: 3;
-  grid-row: 1;
-}
 @media (max-width: 720px) {
   body.cyber-page main.page-main:has(> .tag-results) {
     max-width: calc(100% - 2rem);
@@ -142,17 +107,7 @@ body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-arrow {
   body.cyber-page .tag-results .tag-results-heading {
     padding-bottom: 0.9rem;
   }
-  body.cyber-page .tag-results .blog-browser[data-view='list'] .blog-cards > li > .blog-entry {
-    grid-template-columns: minmax(0, 1fr) 1rem;
-    padding: 0.9rem 0.8rem;
-  }
-  body.cyber-page .tag-results .blog-browser[data-view='list'] .blog-cards .date {
-    grid-column: 1;
-    grid-row: 2;
-    text-align: left;
-  }
-  body.cyber-page .tag-results .blog-browser[data-view='list'] .archive-arrow {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
+}
+body.cyber-page .tag-results .blog-browser > .archive-panel > .archive-heading {
+  display: none;
 }

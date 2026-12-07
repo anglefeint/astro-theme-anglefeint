@@ -45,7 +45,7 @@ test('archive view persists across reloads, locales and tag archives', async ({ 
   await page.locator('[data-blog-view="list"]').click();
   await expect(browser).toHaveAttribute('data-view', 'list');
   await expect(browser.locator('.img-wrapper').first()).toBeHidden();
-  await expect(browser.locator('.archive-index').first()).toBeVisible();
+  await expect(browser.locator('.archive-index').first()).toBeHidden();
   await expect(browser.locator('.archive-arrow').first()).toBeVisible();
   await expect(browser.locator('.archive-numeric-date').first()).toHaveText(
     /^\s*\d{4}\.\d{2}\.\d{2}\s*$/

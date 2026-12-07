@@ -261,12 +261,13 @@ body.starcraft-page .fragments-feed .fragment-card [data-fragment-comments] {
   padding: 0.3rem 0.65rem;
   font-size: 0.75rem;
   line-height: 1.4;
+  cursor: pointer;
   transition:
     color 0.2s,
     border-color 0.2s,
     background-color 0.2s;
 }
-body.starcraft-page .fragments-feed button {
+body.starcraft-page .fragments-feed .fragment-body button {
   padding: 0.5rem 0.9rem;
   border: 1px solid #58e5ee88;
   border-radius: 6px;
@@ -274,7 +275,7 @@ body.starcraft-page .fragments-feed button {
   background: #0a2532;
   cursor: pointer;
 }
-body.starcraft-page .fragments-feed :is(button, a):focus-visible {
+body.starcraft-page .fragments-feed .fragment-body :is(button, a):focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }

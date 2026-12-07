@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import coverData from 'virtual:anglefeint-blog-covers';
 import { blogCover } from '../utils/blog-cover';
 import { hasMathMarkup } from '../utils/math-markup';
+import { wrapArticleTables } from '../utils/article-tables';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { resolveArticleLocaleHrefs } from '../utils/article-locales';
 import themeRedqueen1 from '../assets/theme/red-queen/theme-redqueen1.webp';
@@ -71,7 +72,7 @@ const {
   seoLocaleHrefs,
   filePath,
 } = Astro.props;
-const articleHtml = await Astro.slots.render('default');
+const articleHtml = wrapArticleTables(await Astro.slots.render('default'));
 const needsMath = (THEME.MATH?.ENABLED ?? false) && hasMathMarkup(articleHtml);
 const cover = heroImage ? blogCover(coverData, filePath, heroImage) : undefined;
 const resolvedLocale: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE;

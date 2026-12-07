@@ -1,4 +1,5 @@
 @import './article-hero-ambient.css';
+@import './article-tables.css';
 
 body.ai-page main {
   width: calc(100% - 2em);
@@ -406,6 +407,18 @@ body.ai-page .title h1 {
 .ai-stage-toast.visible {
   opacity: 1;
   transform: translateY(0);
+}
+@media (max-width: 720px) {
+  .ai-stage-toast {
+    top: calc(var(--article-nav-height, 56px) + 0.5rem);
+    right: max(0.75rem, env(safe-area-inset-right, 0px));
+    bottom: auto;
+    box-sizing: border-box;
+    max-width: calc(
+      100vw - 1.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)
+    );
+    overflow-wrap: anywhere;
+  }
 }
 @media (min-width: 1360px) {
   .ai-stage-toast {

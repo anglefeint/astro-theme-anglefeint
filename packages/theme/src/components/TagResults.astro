@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { localePath, type Locale } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import BlogCards from './BlogCards.astro';
+import siteIcon from '../assets/theme/icons/favicon.svg?url';
 import '../styles/tag-results.css';
 
 interface Props {
@@ -24,7 +25,14 @@ const labels = getMessages(locale).blog;
     </a>
     <a href={localePath(locale, '/blog/')}>
       {labels.allPosts}
-      <span aria-hidden="true">↗</span>
+      <img
+        class="tag-results-site-icon"
+        src={siteIcon}
+        width="20"
+        height="20"
+        alt=""
+        aria-hidden="true"
+      />
     </a>
   </nav>
   <div class="tag-results-heading">
