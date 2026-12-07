@@ -6,8 +6,8 @@ import { hasMathMarkup } from '../utils/math-markup';
 import { wrapArticleTables } from '../utils/article-tables';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { resolveArticleLocaleHrefs } from '../utils/article-locales';
-import themeRedqueen1 from '../assets/theme/red-queen/theme-redqueen1.webp';
-import themeRedqueen2 from '../assets/theme/red-queen/theme-redqueen2.gif';
+import themeRedqueen1 from '../assets/theme/red-queen/theme-redqueen1.mp4?url';
+import themeRedqueen2 from '../assets/theme/red-queen/theme-redqueen2.mp4?url';
 import FormattedDate from '../components/FormattedDate.astro';
 import ArticleToc from '../components/ArticleToc.astro';
 import LinkActions from '../components/shared/LinkActions.astro';
@@ -74,7 +74,7 @@ const {
 } = Astro.props;
 const articleHtml = wrapArticleTables(await Astro.slots.render('default'));
 const needsMath = (THEME.MATH?.ENABLED ?? false) && hasMathMarkup(articleHtml);
-const cover = heroImage ? blogCover(coverData, filePath, heroImage) : undefined;
+const cover = heroImage ? blogCover(coverData, filePath, heroImage, true) : undefined;
 const resolvedLocale: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE;
 const articleAuthor = resolveArticleAuthor(author, SITE_AUTHOR);
 const authorHref =
@@ -152,8 +152,8 @@ const hasCommentsConfig = Boolean(
     {
       enableRedQueen && (
         <RedQueen
-          source={themeRedqueen1.src}
-          secondarySource={themeRedqueen2.src}
+          source={themeRedqueen1}
+          secondarySource={themeRedqueen2}
           badge={messages.blog.rqBadge}
           replayLabel={messages.blog.rqReplayAria}
           placement="article"

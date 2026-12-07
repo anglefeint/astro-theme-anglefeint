@@ -40,20 +40,24 @@
 .terminal-backdrop__flicker {
   position: absolute;
   inset: 0;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.012);
+  opacity: 0;
   animation: terminal-flicker 0.08s infinite;
   pointer-events: none;
 }
 @keyframes terminal-flicker {
   0% {
-    background: rgba(255, 255, 255, 0.012);
+    opacity: 1;
   }
   50% {
-    background: transparent;
+    opacity: 0;
   }
   100% {
-    background: rgba(255, 255, 255, 0.005);
+    opacity: calc(5 / 12);
   }
+}
+.terminal-backdrop__flicker[data-motion-paused] {
+  animation-play-state: paused;
 }
 .terminal-backdrop__glow {
   position: absolute;
@@ -84,9 +88,89 @@
   white-space: pre;
 }
 
-/* Host presentation only: elevate the existing canvas while reading, no extra viewer DOM. */
+/* Host presentation only: elevate the existing text surface while reading. */
 .terminal-backdrop--reading {
-  touch-action: none;
+  touch-action: pan-y;
   z-index: var(--terminal-reader-z, 150);
   pointer-events: auto;
+}
+
+.terminal-backdrop__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+.terminal-output__history {
+  min-height: 0;
+  overflow: hidden;
+}
+.terminal-output__history:empty {
+  display: none;
+}
+.terminal-output__line {
+  min-height: var(--terminal-row-height, 21px);
+}
+.terminal-output__heading,
+.terminal-output__footer,
+.terminal-output__command {
+  flex: 0 0 auto;
+}
+.terminal-output__heading,
+.terminal-output__command {
+  color: var(--terminal-command);
+}
+.terminal-output__heading[hidden],
+.terminal-output__footer[hidden] {
+  display: none;
+}
+.terminal-output__command {
+  white-space: pre-wrap;
+}
+.terminal-output__cursor {
+  display: inline-block;
+  width: 8px;
+  height: calc(1em - 2px);
+  background: var(--terminal-cursor);
+  vertical-align: -0.12em;
+  animation: terminal-dom-cursor 1060ms step-end infinite;
+}
+.terminal-output__cursor[hidden] {
+  display: none;
+}
+[data-terminal-paused] .terminal-output__cursor {
+  animation-play-state: paused;
+}
+[data-terminal-static] .terminal-output__cursor {
+  animation: none;
+}
+.terminal-output--reading .terminal-output__history {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  color: #dedee4;
+}
+.terminal-output--reading .terminal-output__heading {
+  margin-bottom: 1em;
+}
+.terminal-output--reading .terminal-output__footer {
+  margin-block: 1em;
+}
+@keyframes terminal-dom-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .terminal-output__cursor {
+    animation: none;
+  }
+}
+.terminal-output__footer {
+  min-height: calc(2 * var(--terminal-row-height, 21px));
 }

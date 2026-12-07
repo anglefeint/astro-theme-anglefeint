@@ -13,7 +13,25 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
-## Unreleased
+## [0.41.0] - 2026-12-07
+
+- Give only the Fragments share menu a Dark Templar/Dark Archon-inspired thin shadow-armor silhouette, restrained crimson background shading, green-white blade feedback and local platform icons. Keep article menu styling, sharing configuration and generic menu interactions unchanged.
+
+- Keep article/Fragment share controls visible, use native sharing when supported and otherwise offer a shared lightweight X/Telegram/email menu configurable through `theme.sharing.platforms` (selection and ordering, same three defaults). Retain the separate copy-link action, nine-language labels and scoped lifecycle cleanup without third-party SDKs.
+
+- Replace Red Queen's per-frame image decoder with native video/CSS monitor playback, and About terminal Canvas rendering with native DOM wrapping, scrolling and CSS cursor while retaining command/filesystem/session ownership. Deliver music through one processed entry, share resource cleanup without merging page states, move cover edge work into the existing build/export pipeline, and move card styling out of the Cyber shell. Use pre-encoded videos and lossless WebP idle avatar; originals remain available. Browser appearance/performance acceptance remains separate from non-browser checks.
+
+- Replace About Contact's crossing scan/waveform with an accessible terminal command entry and shared block cursor. Preserve CRT alpha/timing via fixed-color opacity animation and title sweep geometry/timing via transform; pause About decorations through stable containers without changing Decoder network rendering.
+
+- Coalesce terminal resize notifications, retain unchanged backing/layout/cursor caches and separate cursor invalidation from release. Give Home sole ownership of border lifecycle, pause shared cursor/music LED clocks when invisible, add tag-shortcut cleanup/offscreen pause, and deduplicate navigation CSS measurements without changing visual parameters or Decoder network rendering.
+
+- Restore only the terminal cursor region on blink; initialize fixed numeric-reveal drawing state once. Pause offscreen/hidden article decorations and the unchanged home border scan, stop faded thinking pulses, and pause/resume About progress-modal delays with its visibility. Keep Decoder network rendering unchanged.
+
+- Separate music deck presentation from audio control, skip unchanged and hidden-detail writes, coalesce Matrix reflection geometry reads and About reading updates per frame, and move the About pointer glow with transforms. Preserve effect styling and reading milestones.
+
+- Defer WhiteRabbit Canvas/context creation until an eligible trigger, reuse current-path samples and particles across replay/resize, avoid unchanged backing resets and redundant per-frame state. Preserve four modes, one-second/30fps playback and SVG fallback; dispose releases retained resources.
+
+- Skip Matrix glyph paints only when measured ink and glow are entirely outside the canvas, preserving simulation, visible density/speed, head glow and shared mirror frames. Select/restore the measurement font explicitly, share atlas/clipping padding and cover font invalidation/teardown with a combined test. Add no raster cache or animation loop; measured local gains are modest, not a 100× speedup.
 
 - Draw the entire responsive cover into the article intro Canvas with centered destination scaling, avoiding density-corrected dimensions as source-pixel crop coordinates. Retain intro timing and buffer lifecycle.
 - Keep Fragment copy/share controls borderless by limiting authored-content button styles to the body. Use the bundled site icon for tag archives' All posts link.

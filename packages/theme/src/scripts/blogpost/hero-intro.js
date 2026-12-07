@@ -7,12 +7,7 @@ export function createHeroIntro(canvas) {
   const baseCtx = baseCanvas.getContext('2d');
   const pixelCanvas = document.createElement('canvas');
   const pixelCtx = pixelCanvas.getContext('2d');
-  const edgeCanvas = document.createElement('canvas');
-  const edgeCtx = edgeCanvas.getContext('2d');
-  const edgeWorkCanvas = document.createElement('canvas');
-  const edgeWorkCtx = edgeWorkCanvas.getContext('2d');
-  if (!baseCtx || !pixelCtx || !edgeCtx || !edgeWorkCtx) return;
-  let edgeReady = false;
+  let edgeImage, edgeRect, baseSource;
   const EDGE_PHASE = 1.8;
   const REVEAL_PHASE = 2.5;
   function sizeCanvas(rect, dpr) {
@@ -38,83 +33,20 @@ export function createHeroIntro(canvas) {
     ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
   }
 
-  function buildEdge(img) {
-    var w = canvas.width;
-    var h = canvas.height;
-    edgeCanvas.width = w;
-    edgeCanvas.height = h;
-    baseCanvas.width = w;
-    baseCanvas.height = h;
-    drawBase(baseCtx, img, w, h);
-    var workW = Math.max(2, Math.round(w * 0.5));
-    var workH = Math.max(2, Math.round(h * 0.5));
-    edgeWorkCanvas.width = workW;
-    edgeWorkCanvas.height = workH;
-    drawBase(edgeWorkCtx, img, workW, workH);
-
-    var srcImage = edgeWorkCtx.getImageData(0, 0, workW, workH);
-    var d = srcImage.data;
-    var out = edgeWorkCtx.createImageData(workW, workH);
-    var od = out.data;
-    var rowStride = workW * 4;
-
-    for (var y = 1; y < workH - 1; y++) {
-      var row = y * rowStride;
-      var rowAbove = row - rowStride;
-      var rowBelow = row + rowStride;
-      for (var x = 1; x < workW - 1; x++) {
-        var i = row + x * 4;
-        var iLeft = i - 4;
-        var iRight = i + 4;
-        var iAbove = rowAbove + x * 4;
-        var iAboveLeft = iAbove - 4;
-        var iAboveRight = iAbove + 4;
-        var iBelow = rowBelow + x * 4;
-        var iBelowLeft = iBelow - 4;
-        var iBelowRight = iBelow + 4;
-
-        var lumAboveLeft =
-          d[iAboveLeft] * 0.299 + d[iAboveLeft + 1] * 0.587 + d[iAboveLeft + 2] * 0.114;
-        var lumAbove = d[iAbove] * 0.299 + d[iAbove + 1] * 0.587 + d[iAbove + 2] * 0.114;
-        var lumAboveRight =
-          d[iAboveRight] * 0.299 + d[iAboveRight + 1] * 0.587 + d[iAboveRight + 2] * 0.114;
-        var lumLeft = d[iLeft] * 0.299 + d[iLeft + 1] * 0.587 + d[iLeft + 2] * 0.114;
-        var lumRight = d[iRight] * 0.299 + d[iRight + 1] * 0.587 + d[iRight + 2] * 0.114;
-        var lumBelowLeft =
-          d[iBelowLeft] * 0.299 + d[iBelowLeft + 1] * 0.587 + d[iBelowLeft + 2] * 0.114;
-        var lumBelow = d[iBelow] * 0.299 + d[iBelow + 1] * 0.587 + d[iBelow + 2] * 0.114;
-        var lumBelowRight =
-          d[iBelowRight] * 0.299 + d[iBelowRight + 1] * 0.587 + d[iBelowRight + 2] * 0.114;
-
-        var gx =
-          -lumAboveLeft - 2 * lumLeft - lumBelowLeft + lumAboveRight + 2 * lumRight + lumBelowRight;
-        var gy =
-          -lumAboveLeft -
-          2 * lumAbove -
-          lumAboveRight +
-          lumBelowLeft +
-          2 * lumBelow +
-          lumBelowRight;
-        var mag = Math.min(255, Math.sqrt(gx * gx + gy * gy));
-
-        od[i] = Math.min(255, mag * 0.4);
-        od[i + 1] = Math.min(255, mag * 0.85);
-        od[i + 2] = Math.min(255, mag * 1.0);
-        od[i + 3] = mag > 20 ? Math.min(255, mag * 1.5) : 0;
-      }
-    }
-
-    edgeWorkCtx.putImageData(out, 0, 0);
-    edgeCtx.clearRect(0, 0, w, h);
-    edgeCtx.imageSmoothingEnabled = true;
-    edgeCtx.drawImage(edgeWorkCanvas, 0, 0, workW, workH, 0, 0, w, h);
-    edgeReady = true;
-  }
-
   return {
-    prepare(img, rect, dpr, force = false) {
+    prepare(img, rect, dpr, edge, force = false) {
       const changed = sizeCanvas(rect, Math.min(dpr || 1, 2));
-      if (changed || force || !edgeReady) buildEdge(img);
+      const source = img.currentSrc || img.src;
+      if (!force && !changed && edgeImage === edge && baseSource === source) return;
+      baseSource = source;
+      baseCanvas.width = canvas.width;
+      baseCanvas.height = canvas.height;
+      drawBase(baseCtx, img, canvas.width, canvas.height);
+      edgeImage = edge;
+      const scale = Math.max(canvas.width / edge.naturalWidth, canvas.height / edge.naturalHeight);
+      const width = edge.naturalWidth * scale,
+        height = edge.naturalHeight * scale;
+      edgeRect = [(canvas.width - width) / 2, (canvas.height - height) / 2, width, height];
     },
     render(elapsed) {
       if (elapsed >= HERO_INTRO_DURATION) return false;
@@ -122,12 +54,12 @@ export function createHeroIntro(canvas) {
       var h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      if (elapsed < EDGE_PHASE && edgeReady) {
+      if (elapsed < EDGE_PHASE && edgeImage) {
         var edgeFade = Math.min(1, elapsed / 0.5);
         ctx.fillStyle = 'rgba(8, 16, 28, 1)';
         ctx.fillRect(0, 0, w, h);
         ctx.globalAlpha = edgeFade;
-        ctx.drawImage(edgeCanvas, 0, 0);
+        ctx.drawImage(edgeImage, ...edgeRect);
         ctx.globalAlpha = 1;
 
         var scanY = (elapsed / EDGE_PHASE) * h;
@@ -169,11 +101,11 @@ export function createHeroIntro(canvas) {
       return true;
     },
     dispose() {
-      for (const buffer of [canvas, baseCanvas, pixelCanvas, edgeCanvas, edgeWorkCanvas]) {
+      for (const buffer of [canvas, baseCanvas, pixelCanvas]) {
         buffer.width = 0;
         buffer.height = 0;
       }
-      edgeReady = false;
+      edgeImage = edgeRect = baseSource = undefined;
     },
   };
 }

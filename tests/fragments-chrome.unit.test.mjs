@@ -1,3 +1,4 @@
+import { installFrameQueue } from './fixtures/scheduled-ui.mjs';
 /* global EventTarget, Event */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,8 +9,15 @@ test('fragment chrome resizes, replaces observers and cleans up across page life
   const previous = names.map((name) => Object.getOwnPropertyDescriptor(globalThis, name));
   const window = new EventTarget();
   const document = new EventTarget();
+  const { flushFrames } = installFrameQueue(window);
   const style = () => ({
     values: new Map(),
+    getPropertyValue(name) {
+      return this.values.get(name) || '';
+    },
+    getPropertyPriority() {
+      return '';
+    },
     setProperty(name, value) {
       this.values.set(name, value);
     },
@@ -50,6 +58,7 @@ test('fragment chrome resizes, replaces observers and cleans up across page life
     headerHeight = 96;
     titleHeight = 88;
     observers[0].callback();
+    flushFrames();
     assert.equal(document.body.style.values.get('--fragments-nav-height'), '96px');
     assert.equal(feed.style.values.get('--fragments-title-height'), '88px');
 

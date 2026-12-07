@@ -57,6 +57,7 @@ const items = cleanTags(tags);
   initTagColors();
   import { initTagShortcut } from '../scripts/tag-shortcut.js';
   initTagShortcut();
+  document.addEventListener('astro:page-load', initTagShortcut);
 </script>
 <style>
   .tag-links {

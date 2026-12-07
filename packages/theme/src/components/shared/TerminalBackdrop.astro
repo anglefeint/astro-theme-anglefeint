@@ -2,14 +2,17 @@
 import '../../styles/terminal.css';
 interface Props {
   class?: string;
+  contentClass?: string;
+  /** Compatibility alias for existing hosts; no Canvas context is created. */
   canvasClass?: string;
   inputLabel?: string;
 }
-const { class: className, canvasClass, inputLabel } = Astro.props;
+const { class: className, contentClass, canvasClass, inputLabel } = Astro.props;
 ---
 
 <div class:list={['terminal-backdrop', className]} aria-hidden="true">
-  <canvas class:list={['terminal-backdrop__canvas', canvasClass]}></canvas>
+  <div class:list={['terminal-backdrop__content terminal-output', contentClass ?? canvasClass]}>
+  </div>
   <div class="terminal-backdrop__scanlines"></div>
   <div class="terminal-backdrop__vignette"></div>
   <div class="terminal-backdrop__flicker"></div>

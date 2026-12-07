@@ -138,6 +138,7 @@
   bottom: 0;
   left: -35%;
   width: 35%;
+  transform: translateX(0);
   background: linear-gradient(
     90deg,
     rgba(11, 15, 20, 0.4),
@@ -149,8 +150,12 @@
 }
 @keyframes hacker-bar-sweep {
   to {
-    left: 100%;
+    /* A 35%-wide beam travels 135% of the track, matching the original left sweep. */
+    transform: translateX(calc(100% * 135 / 35));
   }
+}
+.hacker-title-bar[data-motion-paused]::after {
+  animation-play-state: paused;
 }
 /* Reading window shares the tool window surface and title bar. */
 .hacker-response {
@@ -372,8 +377,9 @@
   position: fixed;
   width: 300px;
   height: 300px;
-  left: calc(var(--mouse-x, -9999px) - 150px);
-  top: calc(var(--mouse-y, -9999px) - 150px);
+  left: -150px;
+  top: -150px;
+  transform: translate(var(--mouse-x, -9999px), var(--mouse-y, -9999px));
   background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
   pointer-events: none;
   z-index: 1;

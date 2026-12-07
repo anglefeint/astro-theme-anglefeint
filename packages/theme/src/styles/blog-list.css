@@ -1,3 +1,5 @@
+@import './blog-card-base.css';
+
 @import './blog-list-rows.css';
 
 /* Archive views share their preference across blog, tag and locale routes. */
@@ -209,11 +211,6 @@ body.cyber-page .blog-browser[data-view='cards'] .blog-entry::after {
     linear-gradient(currentColor, currentColor) top right / 1px calc(100% - var(--card-cut))
       no-repeat;
 }
-body.cyber-page .blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-within) {
-  border-color: transparent;
-  box-shadow: 0 0 16px rgba(104, 201, 255, 0.12);
-  animation: cyber-neon-flicker 0.45s ease-in-out infinite;
-}
 body.cyber-page .blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-within)::before,
 body.cyber-page .blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-within)::after {
   filter: drop-shadow(0 0 4px currentColor);
@@ -225,6 +222,7 @@ body.cyber-page .blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-w
 }
 /* Blog cards use a fixed glow layer instead of animated shadow geometry. */
 body.cyber-page .blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-within) {
+  border-color: transparent;
   animation: none;
   box-shadow: none;
 }

@@ -172,6 +172,8 @@ body.starcraft-page .fragments-feed .fragment-date-chevron {
   height: 1em;
   flex-shrink: 0;
   overflow: visible;
+  /* Align the blade optically with the date glyphs, above the font's line-box center. */
+  transform: translateY(calc(-0.08em - 1px));
   transition: filter 0.2s;
 }
 body.starcraft-page .fragments-feed .fragment-date-chevron .fragment-blade-edge {

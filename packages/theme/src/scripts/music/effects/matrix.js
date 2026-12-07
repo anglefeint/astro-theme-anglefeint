@@ -24,12 +24,12 @@ export function mount(root) {
   };
   on(root, 'pointermove', (event) => {
     if (!state.visible || reduced.matches || !fine.matches || event.pointerType === 'touch') return;
-    const rect = root.getBoundingClientRect();
-    position = { x: event.clientX - rect.left, y: event.clientY - rect.top };
-    root.dataset.matrixHover = 'true';
+    position = { x: event.clientX, y: event.clientY };
     if (!frame)
       frame = requestAnimationFrame(() => {
-        reflection.style.transform = `translate(${position.x - 110}px, ${position.y - 75}px)`;
+        const rect = root.getBoundingClientRect();
+        if (root.dataset.matrixHover !== 'true') root.dataset.matrixHover = 'true';
+        reflection.style.transform = `translate(${position.x - rect.left - 110}px, ${position.y - rect.top - 75}px)`;
         frame = 0;
       });
   });
@@ -54,10 +54,14 @@ export function mount(root) {
     );
   });
   const refresh = () => {
-    root.dataset.matrixPlaying = String(state.playing && state.visible && !reduced.matches);
+    const playing = String(state.playing && state.visible && !reduced.matches);
+    if (root.dataset.matrixPlaying !== playing) root.dataset.matrixPlaying = playing;
     if (!state.visible || reduced.matches) stop();
   };
   on(reduced, 'change', refresh);
+  on(fine, 'change', () => {
+    if (!fine.matches) stop();
+  });
   on(window, 'blur', stop);
   return {
     setState(next) {

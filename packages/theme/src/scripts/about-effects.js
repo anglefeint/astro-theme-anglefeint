@@ -2,6 +2,7 @@ import { createEffectScope, mountOptionalEffect } from './effects/lifecycle.js';
 import { initTerminalBackground } from './about/background.js';
 import { initAboutInteractions } from './about/interactions.js';
 import { initAboutModals } from './about/modals.js';
+import { initAboutDecorations } from './about/decorations.js';
 import { initAboutReadingUi } from './about/reading-ui.js';
 import { isReducedMotion, readAboutRuntimeConfig } from './about/runtime.js';
 import { initOracle } from './about/oracle.js';
@@ -36,6 +37,7 @@ export function initAboutEffects() {
   mount('initAboutModals', () => initAboutModals(runtimeConfig, reduced, decoderClock));
   mount('initAboutInteractions', () => initAboutInteractions(reduced));
   mount('initOracle', () => initOracle());
+  mount('initAboutDecorations', initAboutDecorations);
   window.addEventListener('pagehide', dispose, { signal: listeners.signal });
   document.addEventListener('astro:before-swap', dispose, { signal: listeners.signal });
   return dispose;

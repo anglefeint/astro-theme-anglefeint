@@ -307,6 +307,9 @@ export function coverData(state, base = '/') {
       width: record.width,
       height: record.height,
       variants: record.variants.map(({ file, width, height }) => ({
+        ...(state.edges?.[file]
+          ? { edgeSrc: `${base.replace(/\/$/, '')}/_blog-covers/${state.edges[file].file}` }
+          : {}),
         src: `${base.replace(/\/$/, '')}/_blog-covers/${file}`,
         width,
         height,

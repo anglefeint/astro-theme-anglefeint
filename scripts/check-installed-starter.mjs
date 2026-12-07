@@ -572,11 +572,13 @@ try {
         const html = await read(`dist/${route}/index.html`);
         assert.match(html, /data-music-deck/);
         assert.match(html, /Install test/);
-        for (const attribute of ['data-core', 'data-storage']) {
-          const asset = html.match(new RegExp(`${attribute}="([^"]+)"`))?.[1];
-          assert.ok(asset, `Missing ${attribute}`);
+        const deck = html.match(/<aside\b[^>]*data-music-deck[^>]*>/)?.[0];
+        assert.ok(deck, 'Missing music root');
+        assert.doesNotMatch(deck, /\bdata-(?:core|storage|mount|view)=/);
+        const scripts = [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map((match) => match[1]);
+        assert.ok(scripts.length, 'Missing bundled script entries');
+        for (const asset of scripts.filter((src) => src.startsWith('/_astro/')))
           assert.ok((await read(`dist${asset}`)).length > 0);
-        }
       }
     }
   }

@@ -3,6 +3,7 @@ import { initArticleChrome } from './blogpost/chrome.js';
 import { initSectionLinks } from './blogpost/section-links.js';
 import { initImagePreview } from './blogpost/image-preview.js';
 import { initReadProgress } from './blogpost/read-progress.js';
+import { initArticleDecorations } from './blogpost/decorations.js';
 import { initArticleMotion } from './blogpost/motion.js';
 
 import { createEffectScope, mountOptionalEffect } from './effects/lifecycle.js';
@@ -18,6 +19,7 @@ export function initBlogpostEffects() {
   mount('image preview', initImagePreview);
   mount('reading progress', initReadProgress);
   mount('motion', initArticleMotion);
+  mount('decorations', initArticleDecorations);
   const dispose = () => {
     scope.dispose();
     if (disposePost === dispose) disposePost = undefined;

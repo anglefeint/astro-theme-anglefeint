@@ -1,0 +1,185 @@
+/* Fragments-owned shadow/psionic surface. Ordinary article menus keep their skin. */
+.link-share-menu[data-skin='fragments'] {
+  width: 17rem;
+  isolation: isolate;
+  padding: 0.8rem 0.9rem;
+  border: 0;
+  border-radius: 1px;
+  background:
+    radial-gradient(ellipse at 8% 10%, #9b866c14, transparent 32%),
+    radial-gradient(ellipse at 80% 84%, #8d806910, transparent 38%),
+    linear-gradient(135deg, #9b886609, transparent 24%, #01030322 55%, transparent 76%, #8b78650a),
+    radial-gradient(ellipse at 100% 55%, #981c3659, transparent 66%),
+    radial-gradient(ellipse at 12% 100%, #60132430, transparent 58%),
+    linear-gradient(115deg, #090d0bf5, #100a0ef5 55%, #210b13f5);
+  color: #cbd0c4;
+  box-shadow:
+    inset 0 0 16px #0006,
+    0 6px 18px #000b;
+  clip-path: var(--fragment-share-outline);
+}
+.link-share-menu[data-skin='fragments'] > .fragment-share-menu__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__armor {
+  fill: var(--fragment-share-metal, #19221d);
+  stroke: none;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__bevel-light {
+  fill: var(--fragment-share-glint, #6f7c69);
+  opacity: 0.48;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__bevel-shadow {
+  fill: #030806b3;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__metal-lit {
+  stop-color: #3d4034;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__metal-body {
+  stop-color: #24271f;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__metal-shade {
+  stop-color: #11130f;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__metal-glint {
+  stop-color: #807f6a;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__metal-muted {
+  stop-color: #4d503e;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__seams {
+  stroke: #050906c4;
+  stroke-width: 0.65px;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__wear {
+  stroke: #a7997d40;
+  stroke-width: 0.4px;
+}
+.link-share-menu[data-skin='fragments'] .fragment-share-menu__cloak {
+  stroke: #8f92775c;
+  stroke-width: 0.75px;
+}
+.link-share-menu[data-skin='fragments'] > a {
+  position: relative;
+  z-index: 1;
+  gap: 0.7rem;
+  min-height: 46px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: #cbd0c4;
+  text-shadow: 0 1px 1px #000;
+  transition: color 150ms ease;
+}
+.link-share-menu[data-skin='fragments'] > a + a {
+  border-top-color: #020403a6;
+  box-shadow: inset 0 1px 0 #aa95731a;
+}
+.link-share-menu[data-skin='fragments'] > a > svg {
+  flex: 0 0 18px;
+  color: #a9aea1;
+  pointer-events: none;
+  transition: color 150ms ease;
+}
+.link-share-menu[data-skin='fragments'] > a > span {
+  min-width: 0;
+}
+.link-share-menu[data-skin='fragments'] > a::before,
+.link-share-menu[data-skin='fragments'] > a::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.link-share-menu[data-skin='fragments'] > a::before {
+  left: 2px;
+  top: calc(50% - 10px);
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(#263e2e, #dce7c6 46%, #a6c49b 62%, #263d2e);
+  clip-path: polygon(0 0, 100% 24%, 100% 77%, 0 100%);
+  transform: scaleY(0.45);
+  transition:
+    opacity 160ms ease,
+    transform 180ms ease;
+}
+.link-share-menu[data-skin='fragments'] > a::after {
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #a99a7d38, transparent) left top / 25% 1px no-repeat,
+    linear-gradient(270deg, #ba687a99, #6f243d55, transparent) right bottom / 65% 1px no-repeat,
+    radial-gradient(ellipse at 100% 50%, #8c1b3459, transparent 58%),
+    linear-gradient(100deg, #17231fe6, #2a1018f2 28%, #39101eeb 72%, #45131ff2);
+  box-shadow:
+    inset 0 0 0 1px #87505a38,
+    inset -2px 0 0 #9c3a4d99;
+  transition: opacity 180ms ease;
+}
+.link-share-menu[data-skin='fragments'] > a:is(:hover, :focus-visible, :active) {
+  border-color: transparent;
+  background: transparent;
+  color: #eee8d8;
+}
+.link-share-menu[data-skin='fragments'] > a:is(:hover, :focus-visible, :active) > svg {
+  color: #d5cbb9;
+}
+.link-share-menu[data-skin='fragments'] > a:is(:hover, :focus-visible, :active)::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.link-share-menu[data-skin='fragments'] > a:is(:hover, :focus-visible, :active)::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-share-menu[data-skin='fragments'] > a,
+  .link-share-menu[data-skin='fragments'] > a::before,
+  .link-share-menu[data-skin='fragments'] > a::after,
+  .link-share-menu[data-skin='fragments'] > a > svg {
+    transition: none;
+  }
+}
+.link-share-menu[data-skin='fragments'] > a:focus-visible {
+  outline: 1px solid #94a18a;
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .link-share-menu[data-skin='fragments'] {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    clip-path: none;
+  }
+  .link-share-menu[data-skin='fragments'] > .fragment-share-menu__frame,
+  .link-share-menu[data-skin='fragments'] > a::before,
+  .link-share-menu[data-skin='fragments'] > a::after {
+    display: none;
+  }
+  .link-share-menu[data-skin='fragments'] > a,
+  .link-share-menu[data-skin='fragments'] > a + a,
+  .link-share-menu[data-skin='fragments'] > a > svg {
+    color: LinkText;
+    text-shadow: none;
+    filter: none;
+    box-shadow: none;
+  }
+  .link-share-menu[data-skin='fragments'] > a:is(:hover, :focus-visible, :active) {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+    box-shadow: none;
+    outline-color: HighlightText;
+    text-shadow: none;
+  }
+  .link-share-menu[data-skin='fragments'] > a:is(:hover, :focus-visible, :active) > svg {
+    color: HighlightText;
+    filter: none;
+  }
+}

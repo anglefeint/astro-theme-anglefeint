@@ -1,154 +1,155 @@
 import { createEffectScope } from '../effects/lifecycle.js';
 import { createHeroIntro } from './hero-intro.js';
 
-function mount(prefersReducedMotion, scope) {
+export function initHeroCanvas(prefersReducedMotion) {
   const shell = document.querySelector('.hero-shell');
+  const image = shell?.querySelector('.hero-base-image');
   const canvas = shell?.querySelector('.hero-canvas');
   const wrap = shell?.querySelector('.hero-canvas-wrap');
   const stack = shell?.querySelector('.hero-stack');
-  const image = shell?.querySelector('.hero-base-image');
-  if (!canvas || !wrap || !stack || !image) return;
-
-  const playback = createEffectScope('hero-intro-playback');
+  if (!image || !canvas || !wrap || !stack) return;
+  const scope = createEffectScope('hero');
+  const playback = createEffectScope('hero-playback');
   scope.add(playback.dispose);
-  let renderer;
-  let finished = false;
-  let preparing = false;
-  let inViewport = true;
-  let frame = 0;
-  let startedAt;
-  let resizeTimer = 0;
-
-  function stop() {
-    if (frame) playback.cancelAnimationFrame(frame);
+  let renderer,
+    edge,
+    frame = 0,
+    startedAt,
+    resizeTimer = 0,
+    revision = 0;
+  let finished = false,
+    visible = true,
+    preparing = false,
+    scheduled = false;
+  const stop = () => {
+    playback.cancelAnimationFrame(frame);
     frame = 0;
-  }
-  function finish() {
+  };
+  const finish = () => {
     if (finished) return;
     finished = true;
+    revision++;
     playback.dispose();
+    canvas.width = canvas.height = 0;
+    renderer = edge = undefined;
     wrap.classList.remove('ready');
     shell.dataset.heroState = 'steady';
-  }
-  function render(time) {
+  };
+  const draw = (now) => {
     frame = 0;
-    if (document.hidden || !inViewport || finished) return;
-    startedAt ??= time;
-    if (!renderer.render((time - startedAt) / 1000)) {
+    if (finished || document.hidden || !visible) return;
+    startedAt ??= now;
+    if (!renderer.render((now - startedAt) / 1000)) {
       finish();
       return;
     }
-    frame = playback.requestAnimationFrame(render);
-  }
-  function start() {
-    if (!finished && renderer && !frame && !document.hidden && inViewport) {
-      frame = playback.requestAnimationFrame(render);
-    }
-  }
-  function syncVisibility() {
-    const paused = document.hidden || !inViewport;
-    shell.dataset.heroPaused = String(paused);
-    if (paused) stop();
-    else start();
-  }
-  function updateImage(force = false) {
-    try {
-      renderer.prepare(image, stack.getBoundingClientRect(), window.devicePixelRatio, force);
-      return true;
-    } catch (error) {
-      finish();
-      console.warn('[hero intro] image preparation failed', error);
-      return false;
-    }
-  }
-  function prepare() {
-    preparing = false;
+    frame = playback.requestAnimationFrame(draw);
+  };
+  const start = () => {
+    if (!finished && renderer && !frame && visible && !document.hidden)
+      frame = playback.requestAnimationFrame(draw);
+  };
+  const prepare = async (force = false) => {
+    scheduled = false;
     if (finished || !image.complete || !image.naturalWidth) return;
+    const ticket = ++revision;
+    preparing = true;
     try {
-      renderer = createHeroIntro(canvas);
-      if (!renderer) {
+      const sources = JSON.parse(image.dataset.edgeSources || '{}');
+      const current = image.currentSrc || image.src;
+      const selected = Object.entries(sources).find(
+        ([src]) => new URL(src, document.baseURI).href === current
+      );
+      if (!selected) {
         finish();
         return;
       }
-      playback.add(() => {
-        renderer.dispose();
-        renderer = undefined;
-      });
-      if (!updateImage(true)) return;
+      const url = new URL(selected[1], document.baseURI).href;
+      const candidate = edge?.src === url ? edge : new Image();
+      if (candidate !== edge) {
+        candidate.decoding = 'async';
+        candidate.fetchPriority = 'low';
+        candidate.src = url;
+        await candidate.decode();
+      }
+      if (finished || ticket !== revision) return;
+      if ((image.currentSrc || image.src) !== current) {
+        preparing = false;
+        void prepare();
+        return;
+      }
+      edge = candidate;
+      if (!renderer) {
+        renderer = createHeroIntro(canvas);
+        if (!renderer) {
+          finish();
+          return;
+        }
+        const owned = renderer;
+        playback.add(() => owned.dispose());
+      }
+      renderer.prepare(
+        image,
+        stack.getBoundingClientRect(),
+        window.devicePixelRatio,
+        edge,
+        force === true
+      );
       shell.dataset.heroState = 'intro';
       wrap.classList.add('ready');
+      preparing = false;
       start();
-    } catch (error) {
+    } catch {
+      // Missing derivatives keep the ordinary image, never client pixel analysis.
       finish();
-      console.warn('[hero intro] preparation failed', error);
     }
-  }
-  function imageReady() {
-    if (finished || !image.complete || !image.naturalWidth) return;
-    if (renderer) {
-      updateImage(true);
-      return;
-    }
-    if (preparing) return;
-    preparing = true;
-    // Let the ordinary responsive image paint first, then prepare the intro once.
-    if (typeof window.requestIdleCallback === 'function') {
+  };
+  const schedule = () => {
+    if (finished || preparing || scheduled || !visible || document.hidden) return;
+    scheduled = true;
+    if (typeof window.requestIdleCallback === 'function')
       playback.requestIdleCallback(prepare, { timeout: 1200 });
-    } else {
-      const afterLoad = () => playback.setTimeout(prepare, 180);
-      if (document.readyState === 'complete') afterLoad();
-      else playback.listen(window, 'load', afterLoad, { once: true });
-    }
-  }
-
-  scope.add(() => {
-    wrap.classList.remove('ready');
-    delete shell.dataset.heroState;
-    delete shell.dataset.heroPaused;
+    else playback.setTimeout(prepare, 180);
+  };
+  const sync = () => {
+    shell.dataset.heroPaused = String(document.hidden || !visible);
+    if (document.hidden || !visible) stop();
+    else if (renderer) start();
+    else schedule();
+  };
+  scope.listen(document, 'visibilitychange', sync);
+  scope.listen(image, 'load', () => {
+    if (renderer) void prepare(true);
+    else schedule();
   });
-  scope.listen(document, 'visibilitychange', syncVisibility);
-  if (typeof IntersectionObserver !== 'undefined') {
+  scope.listen(image, 'error', finish);
+  scope.listen(
+    window,
+    'resize',
+    () => {
+      if (!renderer || finished) return;
+      playback.clearTimeout(resizeTimer);
+      resizeTimer = playback.setTimeout(prepare, 180);
+    },
+    { passive: true }
+  );
+  if (typeof IntersectionObserver === 'function') {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries[0]) return;
-        inViewport = entries[0].isIntersecting;
-        syncVisibility();
+        visible = entries[0]?.isIntersecting ?? visible;
+        sync();
       },
       { threshold: 0.02 }
     );
     observer.observe(shell);
     scope.add(() => observer.disconnect());
   }
-  syncVisibility();
-  if (prefersReducedMotion) {
+  scope.add(() => {
     finish();
-    return;
-  }
-  playback.listen(image, 'load', imageReady);
-  playback.listen(image, 'error', finish);
-  playback.listen(
-    window,
-    'resize',
-    () => {
-      if (!renderer) return;
-      if (resizeTimer) playback.clearTimeout(resizeTimer);
-      resizeTimer = playback.setTimeout(() => {
-        resizeTimer = 0;
-        updateImage();
-      }, 180);
-    },
-    { passive: true }
-  );
-  imageReady();
-}
-
-export function initHeroCanvas(prefersReducedMotion) {
-  const scope = createEffectScope('hero-canvas');
-  try {
-    mount(prefersReducedMotion, scope);
-  } catch (error) {
-    scope.dispose();
-    throw error;
-  }
+    delete shell.dataset.heroState;
+    delete shell.dataset.heroPaused;
+  });
+  if (prefersReducedMotion) finish();
+  else sync();
   return scope.dispose;
 }

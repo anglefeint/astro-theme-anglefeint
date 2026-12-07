@@ -1,3 +1,4 @@
+import type { SharePlatform } from '../utils/share-platforms.ts';
 import type { MachineReadableSupplement } from '../machine-readable.mjs';
 export type { MachineReadableSupplement };
 import type { DeepPartial } from '../utils/merge';
@@ -104,6 +105,8 @@ export interface ThemeConfig {
     fragments?: { enabled?: boolean; pageSize?: number; comments?: { enabled?: boolean } };
     tags: { enabled: boolean };
     socialImage: { enabled: boolean };
+    /** Native-share fallback destinations, in display order; at least one is required. */
+    sharing?: { platforms: SharePlatform[] };
     toc: {
       enabled: boolean;
     };

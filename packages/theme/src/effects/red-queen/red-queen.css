@@ -155,3 +155,57 @@
     transform: rotate(360deg);
   }
 }
+
+/* Native playback replaces JS frame decoding; the monitor atmosphere is CSS-owned. */
+.rq-tv-screen {
+  overflow: hidden;
+}
+.rq-tv-media {
+  position: absolute;
+  width: 132%;
+  height: 132%;
+  max-width: none;
+  left: calc(-16% + min(74px, 18%));
+  top: -16%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0;
+}
+.rq-tv-media--secondary {
+  top: calc(-16% + 5px);
+}
+.rq-tv-ready .rq-tv-media {
+  opacity: 1;
+}
+.rq-tv-screen::after {
+  content: '';
+  position: absolute;
+  inset: -36px 0 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    repeating-linear-gradient(transparent 0 35px, rgba(188, 238, 255, 0.065) 35px 36px),
+    rgba(154, 230, 255, 0.1);
+  animation: rq-native-scan 1.285714s linear infinite;
+}
+.rq-tv-boot {
+  position: absolute;
+  width: 72px;
+  height: 88px;
+  left: calc(50% - 36px);
+  top: calc(52% - 44px);
+  border: 1px solid rgba(176, 226, 250, 0.66);
+  border-radius: 50%;
+  background: rgba(124, 186, 224, 0.15);
+}
+.rq-tv-ready .rq-tv-boot {
+  display: none;
+}
+[data-rq-paused] .rq-tv-screen::after {
+  animation-play-state: paused;
+}
+@keyframes rq-native-scan {
+  to {
+    transform: translateY(36px);
+  }
+}

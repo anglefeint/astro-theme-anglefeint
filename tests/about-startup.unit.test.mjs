@@ -80,6 +80,9 @@ function environment(t) {
   install('HTMLElement', Node);
   install('requestAnimationFrame', () => 1);
   install('cancelAnimationFrame', () => {});
+  win.setTimeout = globalThis.setTimeout;
+  win.requestAnimationFrame = globalThis.requestAnimationFrame;
+  win.cancelAnimationFrame = globalThis.cancelAnimationFrame;
   install('matchMedia', () => ({ matches: true }));
   install('location', { pathname: '/en/about/', hash: '' });
   install('localStorage', { getItem: () => null, setItem() {} });

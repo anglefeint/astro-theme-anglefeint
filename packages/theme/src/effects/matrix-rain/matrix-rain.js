@@ -1,5 +1,6 @@
 import { MATRIX_CHARACTERS as chars, MATRIX_CODE_FONT as matrixFont } from './glyphs.js';
 import { createHeadGlyphCache } from './head-glyph-cache.js';
+import { createGlyphBounds, glyphIntersectsViewport } from './glyph-bounds.js';
 const instances = new WeakMap();
 
 /**
@@ -24,6 +25,11 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
   let running = false;
   let disposed = false;
   const listeners = new AbortController();
+  const glyphBounds = createGlyphBounds(chars);
+  document.fonts?.addEventListener?.('loading', glyphBounds.clear, { signal: listeners.signal });
+  document.fonts?.addEventListener?.('loadingdone', glyphBounds.clear, {
+    signal: listeners.signal,
+  });
   const frames = new Set();
   let lastTime = 0;
   let lastFrameTime = 0;
@@ -35,6 +41,7 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
   const frameIntervalMs = 1000 / matrixFps;
   let width = 0;
   let height = 0;
+  let pixelRatio = 1;
 
   function randomChar() {
     return chars[Math.floor(Math.random() * chars.length)];
@@ -42,6 +49,7 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
 
   function resize() {
     const dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
+    pixelRatio = dpr;
     const rect = sizing === 'viewport' ? null : canvas.getBoundingClientRect();
     width = rect ? rect.width : window.innerWidth;
     height = rect ? rect.height : window.innerHeight;
@@ -135,9 +143,23 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
 
       while (col.drops.length > col.trail) col.drops.pop();
 
+      const bounds =
+        document.fonts?.status === 'loaded' ? glyphBounds.measure(ctx, col.font) : null;
       for (let j = col.drops.length - 1; j >= 0; j -= 1) {
-        ctx.fillStyle = col.styles[j];
         const drop = col.drops[j];
+        if (
+          !glyphIntersectsViewport(
+            bounds,
+            x,
+            drop.y,
+            width,
+            height,
+            j === 0 ? col.glow : 0,
+            pixelRatio
+          )
+        )
+          continue;
+        ctx.fillStyle = col.styles[j];
         if (j === 0 && heads.draw(ctx, drop.c, x, drop.y, col.head)) continue;
         // Font loading, unsupported pixel phases or cache failure use the original head.
         if (j === 0) ctx.shadowBlur = col.glow;
@@ -187,6 +209,7 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
       frames.clear();
       cols.length = 0;
       heads.dispose();
+      glyphBounds.clear();
       canvas.width = canvas.height = 0;
       instances.delete(canvas);
     },

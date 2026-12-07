@@ -4,13 +4,23 @@ title: '設定リファレンス：記事詳細ページ'
 subtitle: '全体スイッチ、記事項目、UI 文面を区別し、目次、数式、モニター、OUTPUT、読書操作を調べます。'
 description: '記事詳細設定の型、既定値、役割、制約を説明し、frontmatter の互換・未使用項目をすべて明記します。'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-07'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
 
 ## 記事リンクと共有
 
-0.38.0 以降、記事タイトル付近にチェーン形のリンクコピーボタンと、対応ブラウザーでは四角から上向き矢印が出る共有ボタンが表示されます。PC では中央揃えタイトルの右側、モバイルでは下に配置します。コピーは記事の canonical URL を使い、成功時はチェックマーク、失敗時は下に選択可能なリンクを表示します。共有はタイトルと URL を送り、通常 HTTPS が必要です。キャンセルはエラーにしません。SDK、アカウント連携、新しい設定は不要です。文言は `messages.linkActions.copy/share/shareFailed`、コピー結果は `messages.fragments.linkCopied/copyLinkFailed` で変更できます。
+記事と Fragments には独立したコピーと共有ボタンがあります。コピーは canonical URL または固定のフラグメントリンクを使い、成功時はチェック、クリップボードが使えない場合は手動コピー欄を表示します。共有は対応時にシステムの画面を開き、非対応時は共有先リンクを表示します。キャンセルはエラーにせず、テーマに SDK やアカウント連携は不要です。
+
+`src/site.config.ts` の `theme.sharing.platforms` で代替メニューの共有先と順序を指定します。既定値は `['x', 'telegram', 'email']` です。最低 1 件が必要で、重複や未知の値は設定エラーになります。システム共有とコピーボタンは変わりません。例を既存の theme にマージしてください。メニュー文言は `messages.linkActions.shareX/shareTelegram/shareEmail/newTab` で、既存の結果メッセージも利用します。
+
+```ts
+defineThemeConfig({
+  theme: {
+    sharing: { platforms: ['x', 'telegram', 'email'] },
+  },
+});
+```
 
 **バージョンについて：** 動きの軽減への即時追従と、記事著者・共有画像キーの整合性修正は 0.36.1 以降で提供します。0.36.0 には含まれません。
 

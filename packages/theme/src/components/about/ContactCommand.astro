@@ -1,0 +1,57 @@
+---
+import BlinkCursor from '../../effects/blink-cursor/BlinkCursor.astro';
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<span class="contact-command">
+  <span class="contact-command__prompt" aria-hidden="true">&gt;</span>
+  <span class="contact-command__bracket" aria-hidden="true">[</span>
+  <span class="contact-command__label">{label}</span>
+  <span class="contact-command__bracket" aria-hidden="true">]</span>
+  <BlinkCursor
+    period={1200}
+    style="--cursor-width:0.45em;--cursor-height:0.9em;--cursor-gap:0.15ch"
+  />
+</span>
+
+<style>
+  .contact-command {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15ch;
+    max-width: 100%;
+    vertical-align: middle;
+  }
+  .contact-command__prompt {
+    margin-right: 0.25ch;
+    color: #efbd66;
+    opacity: 0.65;
+    transition: opacity 120ms ease;
+  }
+  .contact-command__bracket {
+    opacity: 0;
+    color: #efbd66;
+    transition: opacity 120ms ease;
+  }
+  .contact-command__prompt,
+  .contact-command__bracket {
+    flex: 0 0 auto;
+  }
+  .contact-command__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  :global(.about-contact-link:is(:hover, :focus-visible)) .contact-command__prompt,
+  :global(.about-contact-link:is(:hover, :focus-visible)) .contact-command__bracket {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-command__prompt,
+    .contact-command__bracket {
+      transition: none;
+    }
+  }
+</style>

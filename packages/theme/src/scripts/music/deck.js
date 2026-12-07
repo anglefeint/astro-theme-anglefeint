@@ -1,8 +1,18 @@
-export async function mountMusicDeck(root) {
-  const [{ createPlayer }, { readMusicState, writeMusicState }] = await Promise.all([
-    import(/* @vite-ignore */ root.dataset.core),
-    import(/* @vite-ignore */ root.dataset.storage),
-  ]);
+import { createPlayer as defaultCreatePlayer } from './core.js';
+import {
+  readMusicState as defaultReadState,
+  writeMusicState as defaultWriteState,
+} from './storage.js';
+import { createDeckView } from './deck-view.js';
+
+export async function mountMusicDeck(
+  root,
+  {
+    createPlayer = defaultCreatePlayer,
+    readMusicState = defaultReadState,
+    writeMusicState = defaultWriteState,
+  } = {}
+) {
   const tracks = JSON.parse(root.dataset.tracks);
   const labels = JSON.parse(root.dataset.labels);
   const storage = () => sessionStorage;
@@ -22,15 +32,13 @@ export async function mountMusicDeck(root) {
   let lastWrite = 0;
   const abort = new AbortController();
   const q = (selector) => root.querySelector(selector);
-  const play = q('[data-action="play"]');
   const expand = q('[data-action="expand"]');
   const playlist = q('.music-deck__playlist');
   let queueOpen = false;
   let previousVolume = saved?.volume || 0.5;
   const seek = q('[data-seek]');
   const volume = q('[data-volume]');
-  const time = (seconds) =>
-    `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+  const view = createDeckView(root, tracks, labels);
   const persist = () => {
     if (state && !suspended && !restoring)
       writeMusicState(storage, {
@@ -42,17 +50,7 @@ export async function mountMusicDeck(root) {
       });
   };
   const renderCollapse = () => {
-    root.dataset.collapsed = String(collapsed);
-    for (const el of root.querySelectorAll(
-      '.music-deck__status-row, .music-deck__track, .music-deck__signal-row, .music-deck__playlist, .music-deck__footer'
-    ))
-      el.hidden = collapsed;
-    q('[data-eyebrow]').textContent = collapsed
-      ? tracks[state?.trackIndex ?? 0].title
-      : 'AUDIO CHANNEL';
-    expand.querySelector('[data-control-label]').textContent = collapsed ? 'OPEN' : 'MIN';
-    expand.setAttribute('aria-expanded', String(!collapsed));
-    expand.setAttribute('aria-label', collapsed ? labels.open : labels.close);
+    view.render(state, collapsed);
   };
   const selected = tracks.findIndex((track) => track.src === saved?.src);
   player.selectTrack(selected < 0 ? 0 : selected, selected < 0 ? 0 : saved.time);
@@ -63,48 +61,7 @@ export async function mountMusicDeck(root) {
     if (!suspended && !restoring) {
       shouldResume = state.status === 'playing' || state.status === 'loading';
     }
-    root.dataset.status = state.status;
-    q('[data-title]').textContent = tracks[state.trackIndex].title;
-    q('[data-artist]').textContent = tracks[state.trackIndex].artist;
-    const active = state.status === 'playing' || state.status === 'loading';
-    play.querySelector('[data-control-label]').textContent = active ? 'PAUSE' : 'PLAY';
-    if (collapsed) q('[data-eyebrow]').textContent = tracks[state.trackIndex].title;
-    q('[data-state]').textContent = {
-      idle: 'STANDBY',
-      loading: 'BOOTING',
-      playing: 'STREAMING',
-      paused: 'STANDBY',
-      error: 'OFFLINE',
-      blocked: 'LOCKED',
-    }[state.status];
-    const mute = q('[data-action="mute"]');
-    mute.textContent = state.volume === 0 ? 'UNMUTE' : 'MUTE';
-    mute.setAttribute('aria-label', state.volume === 0 ? labels.unmute : labels.mute);
-    mute.setAttribute('aria-pressed', String(state.volume === 0));
-    root.style.setProperty(
-      '--music-progress',
-      `${state.duration ? Math.min(100, (state.currentTime / state.duration) * 100) : 0}%`
-    );
-    play.setAttribute('aria-label', active ? labels.pause : labels.play);
-    const status = q('[data-status]');
-    if (status.textContent !== labels[state.status]) status.textContent = labels[state.status];
-    seek.disabled = !state.duration;
-    seek.max = String(state.duration || 100);
-    seek.value = String(state.currentTime);
-    seek.setAttribute(
-      'aria-valuetext',
-      `${time(state.currentTime)} / ${state.duration ? time(state.duration) : '--:--'}`
-    );
-    q('[data-time]').textContent =
-      `${time(state.currentTime)} / ${state.duration ? time(state.duration) : '--:--'}`;
-    volume.value = String(state.volume);
-    for (const button of root.querySelectorAll('[data-track]')) {
-      button.dataset.active = String(Number(button.dataset.track) === state.trackIndex);
-      button.setAttribute(
-        'aria-pressed',
-        String(Number(button.dataset.track) === state.trackIndex)
-      );
-    }
+    view.render(state, collapsed);
     if (statusChanged || Date.now() - lastWrite > 1000) {
       persist();
       lastWrite = Date.now();

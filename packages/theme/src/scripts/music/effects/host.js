@@ -1,6 +1,5 @@
 // Effects depend only on the deck's presentation state, never on the audio engine.
-const root = document.querySelector('[data-music-deck][data-effect]');
-if (root) {
+export function mountMusicEffect(root, load = () => import('./matrix.js')) {
   const abort = new AbortController();
   let effect;
   root.addEventListener(
@@ -11,7 +10,7 @@ if (root) {
     },
     { once: true }
   );
-  void import(/* @vite-ignore */ root.dataset.effect)
+  void load()
     .then(({ mount }) => {
       if (abort.signal.aborted || !root.isConnected) return;
       effect = mount(root);
@@ -39,4 +38,8 @@ if (root) {
     .catch(() => {
       // An optional visual failure must not affect playback or controls.
     });
+  return () => {
+    abort.abort();
+    effect?.destroy();
+  };
 }

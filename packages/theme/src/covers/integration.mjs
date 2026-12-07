@@ -2,9 +2,13 @@ import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { prepareCoverEdges } from './edges.mjs';
 import { prepareCovers, coverData, coverFiles } from './prepare.mjs';
 import markdown from '../markdown.mjs';
 import { fragmentImagePlugin } from './fragment-markdown.mjs';
+
+const filesFor = (state) => [...coverFiles(state), ...(state.edgeFiles ?? [])];
+const filePath = (state, item) => path.join(item.directory ?? state.generated, item.file);
 
 const virtualId = 'virtual:anglefeint-blog-covers';
 
@@ -25,6 +29,7 @@ export default function blogCovers({ mathEnabled = true, fragmentsEnabled = fals
           check: !['dev', 'build'].includes(command),
           fragmentsEnabled,
         });
+        if (['dev', 'build'].includes(command)) await prepareCoverEdges(state);
         data = coverData(state, config.base);
         if (state.encoded)
           logger.info(
@@ -61,8 +66,9 @@ export default function blogCovers({ mathEnabled = true, fragmentsEnabled = fals
           const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
           if (!pathname.startsWith(prefix) || !['GET', 'HEAD'].includes(req.method)) return next();
           const name = pathname.slice(prefix.length);
-          if (!coverFiles(state).some((item) => item.file === name)) return next();
-          readFile(path.join(state.generated, name))
+          const item = filesFor(state).find((item) => item.file === name);
+          if (!item) return next();
+          readFile(filePath(state, item))
             .then((bytes) => {
               res.setHeader('Content-Type', 'image/webp');
               res.setHeader('Cache-Control', 'no-cache');
@@ -97,6 +103,7 @@ export default function blogCovers({ mathEnabled = true, fragmentsEnabled = fals
                   base: config.base,
                   fragmentsEnabled,
                 });
+                await prepareCoverEdges(updated);
                 const updatedData = coverData(updated, config.base);
                 const differs =
                   updated.encoded > 0 || JSON.stringify(updatedData) !== JSON.stringify(data);
@@ -121,7 +128,7 @@ export default function blogCovers({ mathEnabled = true, fragmentsEnabled = fals
       },
       'astro:build:done': async ({ dir }) => {
         const directory = path.join(fileURLToPath(dir), '_blog-covers'),
-          files = coverFiles(state);
+          files = filesFor(state);
         if (files.length) await mkdir(directory, { recursive: true });
         if (files.length) {
           const outputRoot = await realpath(fileURLToPath(dir));
@@ -135,7 +142,7 @@ export default function blogCovers({ mathEnabled = true, fragmentsEnabled = fals
             throw new Error('[covers] Output directory escapes the build destination.');
         }
         for (const variant of files) {
-          const bytes = await readFile(path.join(state.generated, variant.file));
+          const bytes = await readFile(filePath(state, variant));
           if (createHash('sha256').update(bytes).digest('hex') !== variant.sha256)
             throw new Error('[covers] A variant changed during build; prepare covers again.');
           const target = path.join(directory, variant.file);

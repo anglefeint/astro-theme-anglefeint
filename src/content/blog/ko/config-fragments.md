@@ -4,7 +4,7 @@ title: '설정 사전: Fragments'
 subtitle: 'Fragment 목록, 홈 미리보기, 독립 댓글, 안정적인 링크입니다.'
 description: '실제 구현으로 Fragments 스위치, 페이지 나누기, 댓글, UI 문구, 콘텐츠 필드를 조회하고 유효·현재 미사용 설정을 구분합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -122,13 +122,13 @@ i18n: {
 
 ## Fragments가 사용하는 공통 설정
 
-| 경로                                                                                                           | 기본값·역할                                          | 제한·예시·전체 설명                                                                                                                                                         |
-| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme.pagination.*`                                                                                           | Blog List의 여덟 페이지 필드·기본값을 공유합니다.    | 둘 이상 페이지일 때 표시합니다. 예: `theme: { pagination: { windowSize: 5 } }`. [페이지 설정](/ko/blog/config-blog-list/#pagination-window) 이후 각 절을 참고하세요.        |
-| `i18n.locales.<locale>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string, 현재 언어 내장값이며 가시·접근성 문구입니다. | 예: `previous: '이전 페이지'`. [페이지 문구](/ko/blog/config-blog-list/#pagination-messages)를 참고하고 같은 fragments 필드는 바꾸지 마세요.                                |
-| `i18n.locales.<locale>.messages.blog.backToTop`                                                                | string, 현재 언어 내장 문구                          | 전체 목록 맨 위로 버튼입니다. 예: `backToTop: '맨 위로'`. [글 UI](/ko/blog/config-article/#article-messages)를 참고하세요.                                                  |
-| `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string, 현재 언어 내장 문구                          | 홈 하단 보관함 링크 이름은 Fragment 제목도 함께 씁니다. 예: `viewAll: '전체 보기'`. [홈 문구](/ko/blog/config-home/#home-messages)를 참고하세요.                            |
-| `theme.math.enabled`                                                                                           | boolean / `true`                                     | 현재 페이지 내용에 따라 수식 스타일 필요 여부를 정합니다. 예: `theme: { math: { enabled: false } }`. [수식 스위치](/ko/blog/config-article/#feature-switches)를 참고하세요. |
+| 경로                                                                                                           | 기본값·역할                                                                                                        | 제한·예시·전체 설명                                                                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `theme.pagination.*`                                                                                           | windowSize, showJumpThreshold, jump 설정을 공유합니다. style.*는 독립 StarCraft 페이지 스타일에 적용되지 않습니다. | 둘 이상 페이지일 때 표시합니다. 예: `theme: { pagination: { windowSize: 5 } }`. [페이지 설정](/ko/blog/config-blog-list/#pagination-window) 이후 각 절을 참고하세요.        |
+| `i18n.locales.<locale>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string, 현재 언어 내장값이며 가시·접근성 문구입니다.                                                               | 예: `previous: '이전 페이지'`. [페이지 문구](/ko/blog/config-blog-list/#pagination-messages)를 참고하고 같은 fragments 필드는 바꾸지 마세요.                                |
+| `i18n.locales.<locale>.messages.blog.backToTop`                                                                | string, 현재 언어 내장 문구                                                                                        | 전체 목록 맨 위로 버튼입니다. 예: `backToTop: '맨 위로'`. [글 UI](/ko/blog/config-article/#article-messages)를 참고하세요.                                                  |
+| `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string, 현재 언어 내장 문구                                                                                        | 홈 하단 보관함 링크 이름은 Fragment 제목도 함께 씁니다. 예: `viewAll: '전체 보기'`. [홈 문구](/ko/blog/config-home/#home-messages)를 참고하세요.                            |
+| `theme.math.enabled`                                                                                           | boolean / `true`                                                                                                   | 현재 페이지 내용에 따라 수식 스타일 필요 여부를 정합니다. 예: `theme: { math: { enabled: false } }`. [수식 스위치](/ko/blog/config-article/#feature-switches)를 참고하세요. |
 
 `theme.comments` 전체는 [Giscus 사전](/ko/blog/config-comments/)에 있습니다. 글 매핑을 Fragment 설정으로 취급하지 마세요. `theme.toc.enabled`, 글 OUTPUT, Red Queen은 목록을 제어하지 않으며 Cards/List 전환도 없습니다.
 
@@ -164,10 +164,10 @@ title: '오늘의 작은 발견'
 
 구현이 정하며 추가 공개 필드는 없습니다.
 
-- **홈 개수:** 현재 언어 최신 세 개, 부족하면 실제 수입니다. 하단은 “현재 표시 수 / 현재 언어 전체 수” 보관함 링크입니다. 다른 언어로 보충하지 않습니다.
+- **홈 개수:** 홈은 현재 언어의 최대 세 항목을 처음 표시합니다. 하단에는 미리보기 현재/전체 페이지, 이전·다음과 페이지 이동, 별도 보관함 링크가 있습니다. 다음 페이지는 세 항목씩 필요할 때 불러오며 다른 언어로 보충하지 않습니다.
 - **홈 요약:** 렌더링 결과에서 텍스트, 첫 유효 HTTP(S) 이미지, 첫 코드 블록을 추출합니다. 텍스트는 Unicode 코드 포인트 최대 180개, 코드는 최대 8줄·800개이며 초과 시 말줄임을 붙입니다. 카드 높이 초과는 숨기고 전체는 목록에 남습니다. 제목은 별도 표시합니다. 완전한 Markdown 렌더링이 아니며 previewCount·previewHeight 설정은 없습니다.
 - **이미지:** 지원 로컬 이미지는 기존 manifest의 크기·srcset을 쓰지만 원격·미지원은 최적화를 보장하지 않습니다. 목록 페이지 첫 이미지는 eager / high, 나머지는 lazy이며 비동기 디코딩합니다. 원본·크기·검사는 [이미지 가이드](/ko/blog/starter-guide-images/)를 참고하세요. heroImage를 추가할 필요는 없습니다.
-- **안정적 링크:** `/<locale>/fragments/#<ID>`입니다. 스크립트가 인덱스로 현재 페이지를 찾아 필요하면 이동합니다. 콘텐츠·pageSize 변경 후에도 ID 기준이며 삭제·ID 변경은 원 대상을 유지하지 못합니다. JavaScript 없이 일반 페이지 링크는 되지만 페이지 간 자동 위치·복사는 의존할 수 없습니다.
+- **안정적 링크:** 날짜·복사·공유는 상세 URL `/<locale>/fragments/<ID>/`를 사용합니다. 이전 `/<locale>/fragments/#<ID>`는 위치 인덱스로 지원합니다. 일반 상세 링크는 JavaScript 없이도 작동하지만 복사·공유와 이전 해시의 페이지 간 이동에는 필요합니다. 링크와 토론 연결을 유지하려면 ID를 변경하지 마세요.
 - **언어 전환:** 대상 언어 첫 목록으로 가며 같은 ID 번역을 바로 찾는다고 보장하지 않습니다.
 - **공개 콘텐츠:** Markdown 합계 출력은 `/<locale>/fragments/index.md`입니다. 사이트 검색·글 RSS 활성 스위치가 아니며 공개 콘텐츠에 민감 정보를 넣지 마세요.
 

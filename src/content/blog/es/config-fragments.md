@@ -4,7 +4,7 @@ title: 'Referencia de configuración: Fragments'
 subtitle: 'Lista, vistas previas, comentarios e identidad estable'
 description: 'Campos públicos, valores y límites de Fragments, con textos y comportamiento fijo.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -122,13 +122,13 @@ i18n: {
 
 ## Ajustes compartidos usados por Fragments
 
-| Ruta                                                                                                           | Predeterminado y función                                   | Límites, ejemplos y referencia                                                                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme.pagination.*`                                                                                           | Comparte los ocho campos/valores de paginación Blog List   | Solo aparece con varias páginas; ejemplo `theme: { pagination: { windowSize: 5 } }`. Tipos/rangos/ejemplos en [paginación](/es/blog/config-blog-list/#pagination-window) y siguientes secciones |
-| `i18n.locales.<locale>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string, texto integrado para etiquetas visibles/accesibles | Ejemplo `previous: 'Página anterior'`; consulta [textos de paginación](/es/blog/config-blog-list/#pagination-messages), no los campos homónimos de fragments                                    |
-| `i18n.locales.<locale>.messages.blog.backToTop`                                                                | string, texto integrado                                    | Botón volver arriba de lista completa; ejemplo `backToTop: 'Volver arriba'`. Consulta [textos de artículos](/es/blog/config-article/#article-messages)                                          |
-| `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string, texto integrado                                    | Nombre accesible del archivo en pie de inicio, combinado con título de fragments; ejemplo `viewAll: 'Ver todo'`. Consulta [inicio](/es/blog/config-home/#home-messages)                         |
-| `theme.math.enabled`                                                                                           | boolean / `true`                                           | Las listas solo incluyen estilos matemáticos en páginas que los necesitan. Ejemplo `theme: { math: { enabled: false } }`; consulta [matemáticas](/es/blog/config-article/#feature-switches)     |
+| Ruta                                                                                                           | Predeterminado y función                                                                                  | Límites, ejemplos y referencia                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `theme.pagination.*`                                                                                           | Comparte windowSize, showJumpThreshold y jump; style.* no afecta a la paginación StarCraft independiente. | Solo aparece con varias páginas; ejemplo `theme: { pagination: { windowSize: 5 } }`. Tipos/rangos/ejemplos en [paginación](/es/blog/config-blog-list/#pagination-window) y siguientes secciones |
+| `i18n.locales.<locale>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string, texto integrado para etiquetas visibles/accesibles                                                | Ejemplo `previous: 'Página anterior'`; consulta [textos de paginación](/es/blog/config-blog-list/#pagination-messages), no los campos homónimos de fragments                                    |
+| `i18n.locales.<locale>.messages.blog.backToTop`                                                                | string, texto integrado                                                                                   | Botón volver arriba de lista completa; ejemplo `backToTop: 'Volver arriba'`. Consulta [textos de artículos](/es/blog/config-article/#article-messages)                                          |
+| `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string, texto integrado                                                                                   | Nombre accesible del archivo en pie de inicio, combinado con título de fragments; ejemplo `viewAll: 'Ver todo'`. Consulta [inicio](/es/blog/config-home/#home-messages)                         |
+| `theme.math.enabled`                                                                                           | boolean / `true`                                                                                          | Las listas solo incluyen estilos matemáticos en páginas que los necesitan. Ejemplo `theme: { math: { enabled: false } }`; consulta [matemáticas](/es/blog/config-article/#feature-switches)     |
 
 Consulta [Giscus](/es/blog/config-comments/) para conexión/presentación. El mapping de artículos no controla asociación de fragments. Índice de contenido, OUTPUT y Red Queen no controlan estas listas, que tampoco tienen selector Cards/List de Blog List.
 
@@ -164,10 +164,10 @@ Escribe aquí el contenido. Añade imágenes y código directamente en el cuerpo
 
 No hay campos públicos adicionales para:
 
-- **Cantidad en inicio:** últimos tres del idioma actual o menos disponibles. El pie muestra vistos/total del idioma; otros no rellenan ausentes.
+- **Cantidad en inicio:** El inicio muestra inicialmente hasta tres entradas del idioma actual. El pie incluye página actual/total, anterior/siguiente, salto de página y un enlace al archivo independiente. Las páginas posteriores cargan tres entradas bajo demanda, sin completar con otros idiomas.
 - **Extracto:** obtiene texto, primera imagen HTTP(S) utilizable y primer bloque de código del HTML renderizado. Texto hasta 180 puntos Unicode; código hasta ocho líneas/800 puntos, con puntos suspensivos al recortar. Las tarjetas recortan exceso de altura; la lista conserva el contenido. Títulos separados. No es Markdown completo; no hay previewCount/previewHeight.
 - **Imágenes:** archivos locales admitidos reciben dimensiones/srcset del manifiesto. No garantiza optimizar remotos/no admitidos. Primera imagen de cada página eager/high; resto lazy, todas decoding asíncrono. Consulta [imágenes](/es/blog/starter-guide-images/) para originales, variantes y validación; no necesita heroImage.
-- **Enlaces estables:** `/<locale>/fragments/#<ID>`. El índice encuentra página y navega si hace falta, aun tras añadir o cambiar pageSize. Borrar/cambiar IDs pierde destino. Sin JavaScript funciona paginación, sin garantizar localización/copiar entre páginas.
+- **Enlaces estables:** Fecha, copia y compartir usan `/<locale>/fragments/<ID>/`. Los enlaces antiguos `/<locale>/fragments/#<ID>` conservan el índice de ubicación. Los enlaces normales al detalle funcionan sin JavaScript; copiar, compartir y localizar hashes entre páginas lo requieren. Conserva los ID para mantener enlaces y discusiones.
 - **Idiomas:** abre primera página destino, no necesariamente mismo ID.
 - **Salida pública:** Markdown combinado `/<locale>/fragments/index.md`. No activa búsqueda/RSS de artículos. No publiques datos sensibles.
 

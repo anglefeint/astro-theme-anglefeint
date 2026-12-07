@@ -5,8 +5,8 @@ import { createTerminal } from '../terminal/controller.js';
 
 // About owns activation/layout policy; terminal rendering is page-independent.
 export function initTerminalBackground(runtimeConfig, prefersReducedMotion, aboutWindow) {
-  const canvas = document.querySelector('.hacker-bg-canvas');
-  if (!canvas) return () => {};
+  const root = document.querySelector('.hacker-bg-terminal, .hacker-bg-canvas');
+  if (!root) return () => {};
   const listeners = new AbortController();
   const lines = runtimeConfig.effects?.backgroundLines;
   const config = runtimeConfig.terminal;
@@ -22,14 +22,14 @@ export function initTerminalBackground(runtimeConfig, prefersReducedMotion, abou
       })
     : null;
   terminal = createTerminal({
-    canvas,
+    root,
     inputElement: document.querySelector('.terminal-backdrop__input'),
     outputElement: document.querySelector('.terminal-backdrop__log'),
     prompt: session?.prompt,
     labels: config?.labels,
     onModeChange: (mode) => {
       reading = mode === 'reader';
-      canvas.closest('.terminal-backdrop')?.classList.toggle('terminal-backdrop--reading', reading);
+      root.closest('.terminal-backdrop')?.classList.toggle('terminal-backdrop--reading', reading);
       position();
     },
     onComplete: session
@@ -62,7 +62,7 @@ export function initTerminalBackground(runtimeConfig, prefersReducedMotion, abou
   });
   const position = () => {
     const header = document.querySelector('header');
-    terminal.resize({
+    terminal.scheduleResize({
       y: reading ? 32 : Math.max(80, (header?.getBoundingClientRect().bottom || 56) + 26),
     });
   };

@@ -1,4 +1,5 @@
 import { createEffectScope } from './effects/lifecycle.js';
+import { bindCssMeasurements } from './effects/css-measurements.js';
 
 let cleanup;
 export function initCyberChrome() {
@@ -8,30 +9,12 @@ export function initCyberChrome() {
   if (!main || !header) return;
   const scope = createEffectScope('cyber-chrome');
   const controls = main.querySelector('.blog-controls');
-  const update = () => {
-    document.body.style.setProperty(
-      '--cyber-nav-height',
-      `${header.getBoundingClientRect().height}px`
-    );
-    if (controls) {
-      document.body.style.setProperty(
-        '--blog-controls-height',
-        `${controls.getBoundingClientRect().height}px`
-      );
-    }
-  };
-  const observer = new ResizeObserver(update);
-  observer.observe(header);
-  if (controls) observer.observe(controls);
-  scope.listen(window, 'pageshow', update);
+  const bindings = [{ source: header, target: document.body, property: '--cyber-nav-height' }];
+  if (controls)
+    bindings.push({ source: controls, target: document.body, property: '--blog-controls-height' });
+  scope.add(bindCssMeasurements(bindings));
   scope.listen(window, 'pagehide', scope.dispose, { once: true });
   scope.listen(document, 'astro:before-swap', scope.dispose, { once: true });
-  scope.add(() => {
-    observer.disconnect();
-    document.body.style.removeProperty('--cyber-nav-height');
-    document.body.style.removeProperty('--blog-controls-height');
-  });
-  update();
   cleanup = scope.dispose;
   return scope.dispose;
 }

@@ -64,7 +64,8 @@ body.ai-page:not(:hover) .ai-mouse-glow {
   height: 6px;
   background: rgba(150, 226, 255, 0.82);
   border-radius: 50%;
-  animation: ai-dot-pulse 0.8s ease-in-out infinite;
+  /* Finite fallback also stops invisible work when JavaScript is unavailable. */
+  animation: ai-dot-pulse 0.8s ease-in-out 3;
 }
 .ai-thinking-dots span:nth-child(2) {
   animation-delay: 0.15s;
@@ -348,4 +349,15 @@ body.ai-page .ai-content .prose .ai-prose-body > p:first-of-type::first-letter {
   margin-right: 0.1em;
   color: rgba(160, 226, 252, 0.94);
   text-shadow: 0 0 22px rgba(124, 206, 246, 0.3);
+}
+
+/* Local decorative clocks stop while their target or document is invisible. */
+.ai-block-cursor[data-motion-paused],
+.hero-frame-dot[data-motion-paused],
+.ai-thinking-dots[data-motion-paused],
+.ai-thinking-dots[data-motion-paused] span {
+  animation-play-state: paused;
+}
+.ai-thinking-dots[data-thinking-done] span {
+  animation: none;
 }

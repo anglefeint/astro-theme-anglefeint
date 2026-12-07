@@ -123,5 +123,10 @@ const messages = getMessages(locale);
       }
     </slot>
     <slot name="body-end" />
+    <script>
+      import { initSharedDecorations } from '../../scripts/shared-decorations.js';
+      initSharedDecorations();
+      document.addEventListener('astro:page-load', initSharedDecorations);
+    </script>
   </body>
 </html>

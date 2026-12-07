@@ -1,4 +1,5 @@
 ---
+import ContactCommand from './ContactCommand.astro';
 import { ABOUT_CONTACT_ID } from '../../utils/about-sections';
 interface Props {
   label: string;
@@ -19,7 +20,11 @@ const { label, headings } = Astro.props;
               href={`#${encodeURIComponent(heading.id)}`}
               class:list={[{ 'about-contact-link': heading.id === ABOUT_CONTACT_ID }]}
             >
-              {heading.label}
+              {heading.id === ABOUT_CONTACT_ID ? (
+                <ContactCommand label={heading.label} />
+              ) : (
+                heading.label
+              )}
             </a>
           ))}
         </div>
@@ -177,91 +182,8 @@ const { label, headings } = Astro.props;
       0 0 4px #efbd6640,
       0 0 10px #efbd6628;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .about-contact-link::before {
-      content: '';
-      position: absolute;
-      top: 20%;
-      left: 0;
-      right: 0;
-      height: 1px;
-      pointer-events: none;
-      opacity: 0;
-      background: linear-gradient(90deg, transparent, #ffe6aacc, transparent);
-      box-shadow: 0 0 7px #efbd6670;
-      animation: about-contact-crt 6s linear infinite;
-    }
-    .about-contact-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 12px;
-      transform: translateY(-50%);
-      pointer-events: none;
-      opacity: 0;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8H12C20 8 20 2 28 2S36 14 44 14S52 2 60 2S68 14 76 14S84 2 92 2S100 14 108 14S116 8 124 8H160' fill='none' stroke='%23ffe6aa' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
-        center / 100% 100% no-repeat;
-      filter: drop-shadow(0 0 3px #efbd6690);
-      clip-path: inset(0 100% 0 0);
-      animation: about-contact-waveform 6s linear infinite;
-    }
-    .about-contact-link:is(:hover, :focus-visible)::before,
-    .about-contact-link:is(:hover, :focus-visible)::after {
-      animation-play-state: paused;
-      visibility: hidden;
-    }
-  }
-  @keyframes about-contact-crt {
-    0%,
-    66% {
-      top: 20%;
-      opacity: 0;
-    }
-    3%,
-    69% {
-      opacity: 0.7;
-    }
-    19%,
-    85% {
-      opacity: 0.7;
-    }
-    22%,
-    65%,
-    88%,
-    100% {
-      top: 80%;
-      opacity: 0;
-    }
-  }
-  @keyframes about-contact-waveform {
-    0%,
-    33%,
-    66% {
-      clip-path: inset(0 100% 0 0);
-      opacity: 0;
-    }
-    36%,
-    69% {
-      opacity: 0.75;
-    }
-    44%,
-    77% {
-      clip-path: inset(0);
-      opacity: 0.6;
-    }
-    52%,
-    85% {
-      opacity: 0.15;
-    }
-    55%,
-    65%,
-    88%,
-    100% {
-      clip-path: inset(0);
-      opacity: 0;
-    }
+  .about-toc[data-motion-paused] .about-toc-runner {
+    animation-play-state: paused;
   }
   @media (max-width: 600px) {
     .about-toc {

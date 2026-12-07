@@ -4,7 +4,7 @@ title: '設定リファレンス：Blog List とタグ一覧'
 subtitle: '記事件数、タグ、ページ番号、ジャンプ、外観、一覧文面を調べます。'
 description: 'アーカイブとタグ一覧の設定、既定値、範囲、共有動作、例を説明し、ブラウザー設定と区別します。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -276,7 +276,7 @@ i18n: {
 - ブログとタグは共通の Cards/List 切替で、保存なしは cards。JS で切替でき、同じ localStorage キーで言語間も共用します。保存不能でも操作可能ですが記憶は保証しません。
 - 既定表示、切替無効化、表示文面、列名、カード色の site.config はありません。コンポーネント内の言語表を使い、新言語に項目がなければ英語です。messages.blog.title では変わりません。
 - カードはタイトル・日時・カバー・最大2タグ。抜粋、カバー優先候補数、updatedDate 並び順の設定はありません。メタ説明を変えても description がカード抜粋にはなりません。
-- 実カバーのある先頭2候補は eager/high、他は lazy。List で隠しても取得しない保証はありません。[画像ガイド](/ja/blog/starter-guide-images/)へ。
+- 有効化された先頭2枚のカバーは eager/high、残りは lazy です。JavaScript がある場合、保存済みの List 表示ではテンプレートを有効化せず、Cards に切り替えてから取得します。取得済みの画像は保持されます。JavaScript なしでは Cards の代替画像を表示します。 [画像ガイド](/ja/blog/starter-guide-images/)へ。
 - ブログ言語切替は同番号があれば維持、なければ最初へ。タグは同じ文字列があればその最初へ、なければタグ目次へ。自動翻訳や同義語照合はしません。
 - ホーム最新件数・演出は[ホーム辞書](/ja/blog/config-home/)へ。ナビゲーション、検索、フッター、コメントは再定義しません。
 

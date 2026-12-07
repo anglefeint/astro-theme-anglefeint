@@ -2,19 +2,6 @@ import { test, expect } from '@playwright/test';
 
 async function openTerminal(page, locale = 'en') {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.addInitScript(() => {
-    const clear = globalThis.CanvasRenderingContext2D.prototype.clearRect;
-    const text = globalThis.CanvasRenderingContext2D.prototype.fillText;
-    globalThis.CanvasRenderingContext2D.prototype.clearRect = function (...args) {
-      if (this.canvas.classList.contains('hacker-bg-canvas')) globalThis.terminalRows = [];
-      return clear.apply(this, args);
-    };
-    globalThis.CanvasRenderingContext2D.prototype.fillText = function (...args) {
-      if (this.canvas.classList.contains('hacker-bg-canvas'))
-        (globalThis.terminalRows ||= []).push(args[0]);
-      return text.apply(this, args);
-    };
-  });
   await page.goto(`/${locale}/about/`);
   await page.mouse.click(100, 350);
 }
@@ -22,7 +9,7 @@ async function command(page, value) {
   await page.keyboard.type(value);
   await page.keyboard.press('Enter');
 }
-const rows = (page) => page.evaluate(() => (globalThis.terminalRows || []).join('\n'));
+const rows = (page) => page.locator('.terminal-backdrop__content').innerText();
 
 test('JSON terminal lists, navigates, reads and clears with command history and path completion', async ({
   page,
@@ -64,7 +51,9 @@ test('JSON terminal lists, navigates, reads and clears with command history and 
   expect(errors).toEqual([]);
 });
 
-test('article content is lazy, local, cached and read in the original Canvas', async ({ page }) => {
+test('article content is lazy, local, cached and read in the original native terminal surface', async ({
+  page,
+}) => {
   const documents = [];
   page.on('request', (request) => {
     if (request.url().includes('/terminal/')) documents.push(request.url());
@@ -74,15 +63,15 @@ test('article content is lazy, local, cached and read in the original Canvas', a
   const file = await page
     .locator('#hacker-runtime-config')
     .evaluate((node) => JSON.parse(node.textContent).terminal.entries.find((entry) => entry.url));
-  const originalCanvas = await page.locator('.hacker-bg-canvas').elementHandle();
+  const originalSurface = await page.locator('.terminal-backdrop__content').elementHandle();
   await command(page, `vi "${file.path}"`);
   const reader = page.locator('.terminal-backdrop');
   await expect(reader).toHaveClass(/terminal-backdrop--reading/);
   await expect.poll(() => rows(page)).toContain('只读');
   expect(
     await page.evaluate(
-      (node) => node === globalThis.document.querySelector('.hacker-bg-canvas'),
-      originalCanvas
+      (node) => node === globalThis.document.querySelector('.terminal-backdrop__content'),
+      originalSurface
     )
   ).toBe(true);
   await expect(page.locator('#terminal-reader, .terminal-reader-text')).toHaveCount(0);
@@ -138,5 +127,5 @@ test('terminal reader stays usable on narrow screens and late reads are cancelle
   release();
   await page.waitForTimeout(100);
   await expect(reader).not.toHaveClass(/terminal-backdrop--reading/);
-  expect(await page.locator('.hacker-bg-canvas').evaluate((node) => node.width)).toBe(0);
+  await expect(page.locator('.terminal-backdrop__content')).toBeEmpty();
 });

@@ -1,8 +1,10 @@
+import { createFrameTask } from '../effects/frame-task.js';
 import { createTerminalReader } from './reader.js';
 import { createTerminalRenderer } from './renderer.js';
 
 // Input/transcript lifecycle; commands and document readers are injected by the host.
 export function createTerminal({
+  root,
   canvas,
   inputElement,
   outputElement,
@@ -24,9 +26,10 @@ export function createTerminal({
   labels = {},
   signal,
 } = {}) {
-  const renderer = createTerminalRenderer(canvas, {
+  const renderer = createTerminalRenderer(root ?? canvas, {
     fontSize,
     lineHeight,
+    reducedMotion,
     fontFamily,
     padding,
     colors: {
@@ -42,7 +45,7 @@ export function createTerminal({
   if (!renderer || signal?.aborted) {
     if (inputElement) inputElement.disabled = true;
     renderer?.dispose();
-    return { dispose() {}, setFocused() {}, resize() {}, async run() {} };
+    return { dispose() {}, setFocused() {}, resize() {}, scheduleResize() {}, async run() {} };
   }
   if (inputElement) inputElement.disabled = !interactive;
   const listeners = new AbortController();
@@ -50,8 +53,7 @@ export function createTerminal({
   let disposed = false,
     focused = false,
     input = '',
-    commands = [],
-    timer = 0;
+    commands = [];
   let cursorVisible = true,
     transcript = [...lines].map(String),
     scroll = 0,
@@ -96,24 +98,21 @@ export function createTerminal({
         reader,
       });
   }
-  function stopBlink() {
-    clearTimeout(timer);
-    timer = 0;
-  }
-  function blink() {
-    stopBlink();
-    if (disposed || reducedMotion || document.hidden) return;
-    timer = setTimeout(() => {
-      cursorVisible = !cursorVisible;
-      draw();
-      blink();
-    }, 530);
+  let pendingPadding;
+  const resizeTask = createFrameTask(() => {
+    const next = pendingPadding;
+    pendingPadding = undefined;
+    resize(next);
+  });
+  function scheduleResize(nextPadding) {
+    if (disposed) return;
+    if (nextPadding) pendingPadding = { ...pendingPadding, ...nextPadding };
+    resizeTask.schedule();
   }
   function resize(nextPadding) {
-    if (!disposed) {
-      renderer.resize(nextPadding);
-      draw();
-    }
+    if (disposed) return;
+    if (renderer.resize(nextPadding)) draw();
+    else maxScroll = renderer.maxScroll;
   }
   function setFocused(value) {
     if (disposed) return;
@@ -169,7 +168,8 @@ export function createTerminal({
   function dispose() {
     if (disposed) return;
     disposed = true;
-    stopBlink();
+    resizeTask.dispose();
+    pendingPadding = undefined;
     listeners.abort();
     observer?.disconnect();
     transcript.length = commands.length = 0;
@@ -182,17 +182,15 @@ export function createTerminal({
     }
     renderer.dispose();
   }
-  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => resize()) : null;
-  observer?.observe(canvas);
-  window.addEventListener('resize', () => resize(), { signal: ownSignal, passive: true });
+  const observer =
+    typeof ResizeObserver === 'function' ? new ResizeObserver(() => scheduleResize()) : null;
+  observer?.observe(renderer.root);
+  window.addEventListener('resize', () => scheduleResize(), { signal: ownSignal, passive: true });
   document.addEventListener(
     'visibilitychange',
     () => {
-      stopBlink();
-      if (!document.hidden) {
-        draw();
-        blink();
-      }
+      renderer.root.toggleAttribute('data-terminal-paused', document.hidden);
+      if (!document.hidden) draw();
     },
     { signal: ownSignal }
   );
@@ -320,41 +318,10 @@ export function createTerminal({
       },
       { signal: ownSignal }
     );
-    let touchY;
-    canvas.addEventListener?.(
-      'pointerdown',
-      (event) => {
-        if (!reader || event.pointerType !== 'touch') return;
-        touchY = event.clientY;
-        canvas.setPointerCapture?.(event.pointerId);
-      },
-      { signal: ownSignal }
-    );
-    canvas.addEventListener?.(
-      'pointermove',
-      (event) => {
-        if (!reader || touchY === undefined || event.pointerType !== 'touch') return;
-        const amount = Math.trunc((touchY - event.clientY) / lineHeight);
-        if (amount) {
-          reader.move(amount, maxScroll);
-          touchY = event.clientY;
-          draw();
-        }
-      },
-      { signal: ownSignal }
-    );
-    for (const type of ['pointerup', 'pointercancel'])
-      canvas.addEventListener?.(
-        type,
-        () => {
-          touchY = undefined;
-        },
-        { signal: ownSignal }
-      );
     document.addEventListener(
       'wheel',
       (event) => {
-        if (!focused || !maxScroll || event.ctrlKey) return;
+        if (!focused || !maxScroll || event.ctrlKey || reader) return;
         if (!acceptsWheel(event)) return;
         if (reader) reader.move(Math.sign(event.deltaY) * 3, maxScroll);
         else scroll = Math.max(0, Math.min(maxScroll, scroll + Math.sign(event.deltaY) * 3));
@@ -366,6 +333,6 @@ export function createTerminal({
   }
   signal?.addEventListener('abort', dispose, { signal: ownSignal, once: true });
   resize();
-  blink();
-  return { dispose, setFocused, resize, run };
+  draw();
+  return { dispose, setFocused, resize, scheduleResize, run };
 }

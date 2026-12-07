@@ -47,6 +47,13 @@ function playReveal(heading, clock, duration, onFinish, options) {
     boundedOpacity(options.opacityRange?.[1], 1),
   ].sort((a, b) => a - b);
   const trailOpacity = boundedOpacity(options.trailOpacity, 0.16);
+  // These properties are constant for this one-shot canvas, not per-frame state.
+  ctx.font = `${fontSize}px monospace`;
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'center';
+  const glyphs = Array.from({ length: 10 }, (_, i) => String(i));
+  const color = options.color || '#35e76c';
+  const highlight = options.highlight || '#72ff91';
   const stepX = 11;
   const stepY = fontSize * 1.3;
   // Fill the result box independently of text length, wrapping or letter spacing.
@@ -102,30 +109,25 @@ function playReveal(heading, clock, duration, onFinish, options) {
     if (now - last < 1000 / 30) return;
     last = now;
     if (elapsed >= fadeStart) {
-      heading.dataset.decoderState = 'revealing';
+      if (heading.dataset.decoderState !== 'revealing') heading.dataset.decoderState = 'revealing';
       const progress = Math.min(1, (elapsed - fadeStart) / fadeMs);
       const opacity = progress * progress * (3 - 2 * progress);
       original.style.opacity = String(opacity);
       overlay.style.opacity = String(1 - opacity);
     }
     ctx.clearRect(0, 0, bounds.width, decodeHeight);
-    ctx.font = `${fontSize}px monospace`;
-    ctx.textBaseline = 'top';
-    ctx.textAlign = 'center';
-    ctx.save();
     for (const slot of slots) {
       if (Math.random() < 0.45) slot.digit = Math.floor(Math.random() * 10);
       const light = (Math.sin(elapsed / 110 + slot.phase * Math.PI * 2) + 1) / 2;
       ctx.globalAlpha = opacityRange[0] + light * (opacityRange[1] - opacityRange[0]);
-      ctx.fillStyle = light > 0.85 ? options.highlight || '#72ff91' : options.color || '#35e76c';
-      ctx.fillText(String(slot.digit), slot.x, slot.y);
+      ctx.fillStyle = light > 0.85 ? highlight : color;
+      ctx.fillText(glyphs[slot.digit], slot.x, slot.y);
       // A faint displaced impression gives the changing digits a phosphor trail.
       if (trailOpacity > 0) {
         ctx.globalAlpha *= trailOpacity;
-        ctx.fillText(String((slot.digit + 3) % 10), slot.x, slot.y - 2);
+        ctx.fillText(glyphs[(slot.digit + 3) % 10], slot.x, slot.y - 2);
       }
     }
-    ctx.restore();
   };
   draw(start);
   detach = clock?.subscribeFrame(draw);

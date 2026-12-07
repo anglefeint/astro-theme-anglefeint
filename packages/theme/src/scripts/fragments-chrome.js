@@ -1,8 +1,8 @@
 import { createEffectScope } from './effects/lifecycle.js';
+import { bindCssMeasurements } from './effects/css-measurements.js';
 
 let cleanup;
-
-// Track wrapped/localized chrome without a scroll handler or animation loop.
+// Sources and variables belong to this page; the binding owns only measurement work.
 export function initFragmentsChrome() {
   cleanup?.();
   const feed = document.querySelector('[data-fragments]');
@@ -10,24 +10,14 @@ export function initFragmentsChrome() {
   const header = document.querySelector('body > header');
   if (!feed || !heading || !header) return;
   const scope = createEffectScope('fragments-chrome');
-  const body = document.body;
-  function update() {
-    body.style.setProperty('--fragments-nav-height', `${header.getBoundingClientRect().height}px`);
-    feed.style.setProperty(
-      '--fragments-title-height',
-      `${heading.getBoundingClientRect().height}px`
-    );
-  }
-  const observer = new ResizeObserver(update);
-  observer.observe(header);
-  observer.observe(heading);
-  scope.add(() => {
-    observer.disconnect();
-    body.style.removeProperty('--fragments-nav-height');
-    feed.style.removeProperty('--fragments-title-height');
-  });
+  scope.add(
+    bindCssMeasurements([
+      { source: header, target: document.body, property: '--fragments-nav-height' },
+      { source: heading, target: feed, property: '--fragments-title-height' },
+    ])
+  );
   scope.listen(document, 'astro:before-swap', scope.dispose, { once: true });
   scope.listen(window, 'pagehide', scope.dispose, { once: true });
-  update();
   cleanup = scope.dispose;
+  return scope.dispose;
 }

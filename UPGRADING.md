@@ -10,7 +10,15 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
-## Unreleased: performance and independent Fragments scene
+## 0.41.0: native rendering, performance and sharing
+
+Existing npm schema-1 projects can use `npx @anglefeint/astro-theme@latest upgrade` (or `--to 0.41.0`), rebuild and redeploy. No new runtime dependency or project-schema migration is required. Article/Fragment sharing now uses native sharing where available and otherwise shows a platform menu. Optional `theme.sharing.platforms` selects/reorders `x`, `telegram` and `email`; omission retains all three. Supply at least one unique supported value. Existing copy links and stable Fragment IDs remain.
+
+现有 npm schema-1 项目可升级到 0.41.0 后重新构建部署；分享菜单可通过 theme.sharing.platforms 选择和排序，未配置时保留三个默认平台，至少一项且不重复。无需项目结构迁移，个人内容和配置保留。
+
+About's terminal now renders native text. Standard configuration, commands, history and file URLs remain; custom instrumentation that reads Canvas pixels must switch to `.terminal-backdrop__content` text/scroll APIs. `contentClass` names the native surface; `canvasClass` and the `createTerminal({ canvas })` mounting option remain compatibility adapters without drawing a Canvas. The renderer can wrap and rasterize text differently from the old Canvas implementation. Red Queen's source props remain strings, with native MP4/WebM recommended; arbitrary image animations use a bounded 1400ms fallback rather than frame-accurate ImageDecoder playback. Built-in original files remain available. No new runtime/FFmpeg dependency or config migration is required; disposable `.astro` edge caches regenerate on dev/build.
+
+About 终端改用原生文本，配置、命令、历史和文档 URL 保留；读取 Canvas 像素的自定义检测需改读原生内容与滚动接口。旧 canvasClass 和 canvas 挂载参数保留适配，排版／字体栅格可能与旧版不同。红皇后推荐视频源，任意动画图片只提供 1400ms 回退窗口，不承诺旧 ImageDecoder 的逐帧时序；内置原素材仍可用。普通构建无新依赖、无 FFmpeg 要求或配置迁移，边缘缓存可随时重新生成。
 
 Homepage article and Blog links now always navigate directly. Remove `theme.effects.enableHomePassage` from personal configuration if present; the setting, its defaults and compatibility adapter mapping have been removed. Existing JavaScript values are ignored, but TypeScript configuration should remove the obsolete field. Homepage inline previews and About Oracle remain available and load their 3D player on interaction. Historical upgrade sections below describe their original releases.
 
@@ -19,6 +27,10 @@ Homepage article and Blog links now always navigate directly. Remove `theme.effe
 Fragments now uses `StarCraftShell` and `body.starcraft-page`/`.starcraft-content`, with independent temple, pagination and music styles. Personal CSS that targets Fragments through `body.cyber-page` or `.cyber-content` must update those selectors. Existing Fragment URLs, translations, comments, enablement/page-size settings and pagination window/jump behavior remain. Blog/Tags keep their Cyber scene and palette settings. Article covers now play their Canvas intro once; persistent random glitches/noise and the screen-edge text blur are removed. Normal-motion PC effects remain enabled; reduced-motion rules follow the explicit user preference.
 
 Fragments 现使用独立 StarCraftShell 及 body.starcraft-page／.starcraft-content；个人 CSS 若借用旧赛博选择器定位片段页，请更新选择器。原链接、语言、评论、开关、每页数量和分页跳转保持。Blog／Tags 仍使用赛博场景。文章封面入场后停止 Canvas，移除持续随机故障／噪点和屏幕边缘文字模糊；普通 PC 动效仍启用，减少动态效果仅跟随用户明确偏好。本节为未发布源码变更，不代表已有新 npm 或 starter 版本。
+
+The same pending source changes also unify Blog/Tag list rows, move mobile article stage notices below navigation, and wrap wide article tables in local horizontal scrollers. Table content/semantics and responsive cover requests remain; the cover intro uses whole-image destination scaling to avoid density-related source cropping. These fixes add no configuration or author migration. Customized CSS targeting list rows or article tables should be reviewed against the shared row styles and new `.article-table-scroll` container after updating. No new npm/starter delivery is claimed here.
+
+同批待发布源码还统一 Blog／Tag 列表条目、将手机阅读提示移到导航下方，并为宽表格增加独立横向滚动容器。表格内容与语义、响应式封面请求保持；封面入场改为整图目标缩放，避免密度相关的源图裁切问题。无需新增配置或迁移文章；如有自定义列表／表格 CSS，升级后请结合共用列表样式及新的 `.article-table-scroll` 容器检查。本节不代表新 npm／starter 已交付。
 
 ## 0.40.0: Fragment detail pages and homepage preview paging
 

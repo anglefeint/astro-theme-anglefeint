@@ -785,3 +785,7 @@
     transition: none;
   }
 }
+
+.music-deck__led[data-motion-paused] {
+  animation-play-state: paused;
+}

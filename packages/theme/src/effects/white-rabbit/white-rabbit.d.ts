@@ -8,7 +8,10 @@ export interface WhiteRabbitController {
   dispose(): void;
 }
 
-/** Binds a trigger to a WhiteRabbit visual; the caller owns page lifecycle. */
+/**
+ * Binds without acquiring Canvas resources; the first eligible trigger prepares them.
+ * Unavailable Canvas keeps the SVG fallback. The caller owns page lifecycle.
+ */
 export function mountWhiteRabbit(
   trigger: Element | null,
   element: Element | null,

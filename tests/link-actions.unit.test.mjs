@@ -1,3 +1,4 @@
+import { installFrameQueue } from './fixtures/scheduled-ui.mjs';
 /* global EventTarget, Event, setImmediate, setTimeout, clearTimeout, window */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,7 +35,7 @@ class Node extends EventTarget {
 }
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 
-test('shared link actions preserve fragment permalinks, capability gating, cancel, failure and cleanup', async () => {
+test('shared link actions keep sharing visible with menu fallback, cancellation, failure and cleanup', async () => {
   const names = ['window', 'document', 'navigator'];
   const previous = names.map((name) => Object.getOwnPropertyDescriptor(globalThis, name));
   const window = new EventTarget();
@@ -47,6 +48,7 @@ test('shared link actions preserve fragment permalinks, capability gating, cance
   const root = new Node();
   const labels = {
     copy: 'Copy',
+    share: 'Share',
     copied: 'Copied',
     failed: 'Manual copy',
     shareFailed: 'Share failed',
@@ -56,6 +58,8 @@ test('shared link actions preserve fragment permalinks, capability gating, cance
     title: 'Fragment title',
     labels: JSON.stringify(labels),
     feedbackId: 'test-feedback',
+    sharePlatforms: JSON.stringify(['email', 'x']),
+    shareMenuSkin: 'fragments',
   };
   const nodes = Object.fromEntries(
     ['copy', 'share', 'status', 'feedback'].map((key) => [key, new Node()])
@@ -65,21 +69,43 @@ test('shared link actions preserve fragment permalinks, capability gating, cance
   document.querySelectorAll = () => [root];
   document.createElement = () => new Node();
   const copied = [],
-    shared = [];
+    shared = [],
+    menus = [];
+  const init = () =>
+    initLinkActions({
+      createMenu: () => ({
+        open: (...args) => {
+          menus.push(args);
+        },
+        close() {},
+        dispose() {},
+      }),
+    });
   const navigator = { clipboard: { writeText: async (value) => copied.push(value) } };
   for (const [name, value] of Object.entries({ window, document, navigator }))
     Object.defineProperty(globalThis, name, { configurable: true, value });
   try {
-    initLinkActions();
+    init();
     assert.equal(nodes.copy.hidden, false);
-    assert.equal(nodes.share.hidden, true);
+    assert.equal(nodes.share.hidden, false);
+    nodes.share.dispatchEvent(new Event('click'));
+    await tick();
+    assert.equal(copied.length, 0, 'unsupported sharing opens choices instead of copying');
+    assert.equal(menus.length, 1);
+    assert.equal(menus[0][0], nodes.share);
+    assert.deepEqual(menus[0][3], ['email', 'x']);
+    assert.equal(typeof menus[0][4], 'function');
+    assert.deepEqual(menus[0][1], {
+      title: 'Fragment title',
+      url: 'https://example.org/zh/fragments/#Stable01',
+    });
     nodes.copy.dispatchEvent(new Event('click'));
     await tick();
     assert.deepEqual(copied, ['https://example.org/zh/fragments/#Stable01']);
     assert.equal(nodes.copy.dataset.copied, '');
     navigator.share = async (data) => shared.push(data);
     navigator.canShare = () => true;
-    initLinkActions();
+    init();
     assert.equal(nodes.share.hidden, false);
     nodes.share.dispatchEvent(new Event('click'));
     await tick();
@@ -91,6 +117,7 @@ test('shared link actions preserve fragment permalinks, capability gating, cance
     await tick();
     assert.equal(nodes.status.textContent, '');
     assert.equal(nodes.feedback.hidden, true);
+    assert.equal(copied.length, 1, 'cancelling native sharing does not copy');
     navigator.share = async () => {
       throw new Error('Unavailable');
     };
@@ -105,16 +132,46 @@ test('shared link actions preserve fragment permalinks, capability gating, cance
     assert.equal(nodes.feedback.children[0].value, copied[0]);
     assert.equal(nodes.feedback.children[0].selected, true);
     navigator.canShare = () => false;
-    initLinkActions();
-    assert.equal(nodes.share.hidden, true);
+    init();
+    assert.equal(nodes.share.hidden, false);
+    nodes.share.dispatchEvent(new Event('click'));
+    await tick();
+    assert.equal(menus.length, 2);
+    assert.equal(copied.length, 1);
+    navigator.clipboard.writeText = async (value) => copied.push(value);
     navigator.canShare = () => {
       throw new Error('Policy');
     };
-    initLinkActions();
-    assert.equal(nodes.share.hidden, true);
+    init();
+    assert.equal(nodes.share.hidden, false);
+    nodes.share.dispatchEvent(new Event('click'));
+    await tick();
+    assert.equal(menus.length, 3);
+    assert.equal(copied.length, 1);
+    delete root.dataset.shareMenuSkin;
+    init();
+    nodes.share.dispatchEvent(new Event('click'));
+    await tick();
+    assert.equal(menus.at(-1)[4], undefined, 'ordinary article controls do not request decoration');
+    let finishCopy,
+      pendingCopies = 0;
+    navigator.clipboard.writeText = () =>
+      new Promise((resolve) => {
+        pendingCopies++;
+        finishCopy = resolve;
+      });
+    nodes.copy.dispatchEvent(new Event('click'));
+    nodes.share.dispatchEvent(new Event('click'));
+    nodes.copy.dispatchEvent(new Event('click'));
+    assert.equal(menus.length, 4, 'pending copy blocks a concurrent menu action');
+    assert.equal(pendingCopies, 1, 'both buttons share one pending-operation guard');
     document.dispatchEvent(new Event('astro:before-swap'));
     assert.equal(nodes.copy.hidden, true);
-    initLinkActions();
+    finishCopy();
+    await tick();
+    assert.equal(nodes.share.dataset.copied, undefined, 'late copy cannot update disposed UI');
+    assert.equal(nodes.status.textContent, '');
+    init();
     window.dispatchEvent(new Event('pagehide'));
     assert.equal(nodes.copy.hidden, true);
   } finally {
@@ -132,8 +189,12 @@ test('article spacing follows wrapped header height and disposes its observer', 
     observer;
   const values = new Map();
   const toastValues = new Map();
+  const viewport = new EventTarget();
+  const { flushFrames } = installFrameQueue(viewport);
   const toast = {
     style: {
+      getPropertyValue: (key) => toastValues.get(key) || '',
+      getPropertyPriority: () => '',
       setProperty: (key, value) => toastValues.set(key, value),
       removeProperty: (key) => toastValues.delete(key),
     },
@@ -141,12 +202,14 @@ test('article spacing follows wrapped header height and disposes its observer', 
   const header = { getBoundingClientRect: () => ({ height }) };
   const main = {
     style: {
+      getPropertyValue: (key) => values.get(key) || '',
+      getPropertyPriority: () => '',
       setProperty: (key, value) => values.set(key, value),
       removeProperty: (key) => values.delete(key),
     },
   };
   Object.assign(globalThis, {
-    window: new EventTarget(),
+    window: viewport,
     document: {
       querySelector: (selector) =>
         ({ 'body > header': header, 'main.ai-content': main, '.ai-stage-toast': toast })[selector],
@@ -170,17 +233,20 @@ test('article spacing follows wrapped header height and disposes its observer', 
     assert.equal(toastValues.get('--article-nav-height'), '56px');
     height = 112;
     observer.callback();
+    flushFrames();
     assert.equal(values.get('--article-nav-height'), '112px');
     assert.equal(toastValues.get('--article-nav-height'), '112px');
     height = 128;
     const cachedObserver = observer;
     window.dispatchEvent(new Event('pageshow'));
+    flushFrames();
     assert.equal(values.get('--article-nav-height'), '128px');
     assert.equal(toastValues.get('--article-nav-height'), '128px');
     assert.equal(observer, cachedObserver);
     dispose();
     height = 144;
     window.dispatchEvent(new Event('pageshow'));
+    flushFrames();
     assert.equal(observer.disconnected, true);
     assert.equal(values.size, 0);
     assert.equal(toastValues.size, 0);

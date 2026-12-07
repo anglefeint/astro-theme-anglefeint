@@ -6,7 +6,8 @@ import type { ImageManifest } from '../covers/types';
 export function blogCover(
   data: Pick<ImageManifest, 'root' | 'posts' | 'sources'>,
   filePath: string | undefined,
-  original: { src: string; width: number; height: number }
+  original: { src: string; width: number; height: number },
+  withEdges = false
 ) {
   let key: string | undefined;
   if (filePath) {
@@ -20,6 +21,10 @@ export function blogCover(
   }
   const cover = key && data.sources[data.posts[key]];
   return (
-    responsiveImage(cover) ?? { src: original.src, width: original.width, height: original.height }
+    responsiveImage(cover, withEdges) ?? {
+      src: original.src,
+      width: original.width,
+      height: original.height,
+    }
   );
 }

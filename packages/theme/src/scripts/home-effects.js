@@ -3,6 +3,7 @@ import { initSignalPreview } from './home-signal-preview.js';
 import { createEffectScope, mountOptionalEffect } from './effects/lifecycle.js';
 import { initHomeMatrix } from './home-matrix.js';
 import { createHomeMirror } from './home-mirror.js';
+import { initHomeBorderSignal } from './home-border-signal.js';
 import { initHomeRabbitDecode } from './home-rabbit-decode.js';
 // Shared presentation for the interaction-loaded inline preview and About Oracle.
 import '../styles/home-passage.css';
@@ -29,6 +30,7 @@ export function initHomeEffects() {
     });
     return control;
   };
+  const border = mount('border signal', initHomeBorderSignal);
   const rain = mount('matrix', initHomeMatrix);
   let detachMirror;
   const mirror = mount('mirror', () =>
@@ -40,7 +42,7 @@ export function initHomeEffects() {
   });
   const rabbits = mount('rabbit', initHomeRabbitDecode);
   const preview = mount('signal preview', () => initSignalPreview(listeners.signal));
-  const controls = [rain, mirror, rabbits, preview].filter(Boolean);
+  const controls = [rain, mirror, rabbits, preview, border].filter(Boolean);
   let frozen = false,
     disposed = false;
   const sync = () => {
@@ -50,6 +52,8 @@ export function initHomeEffects() {
       controls.forEach((control) => control.pause());
       return;
     }
+    if (reduced.matches) border?.pause();
+    else border?.resume();
     mirror?.resume();
     rabbits?.resume();
     preview?.resume();

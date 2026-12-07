@@ -1,4 +1,7 @@
 ---
+import '../../styles/share-menu.css';
+import { THEME_CONFIG } from '@anglefeint/user-config';
+import { DEFAULT_SHARE_PLATFORMS } from '../../utils/share-platforms.ts';
 import type { LinkActionLabels } from '../../i18n/link-actions';
 interface Props {
   href: string;
@@ -13,8 +16,12 @@ const { href, title, labels, feedbackId, fragment = false } = Astro.props;
 <span
   class="link-actions"
   data-link-actions
+  data-share-menu-skin={fragment ? 'fragments' : undefined}
   data-href={href}
   data-title={title}
+  data-share-platforms={JSON.stringify(
+    THEME_CONFIG.theme.sharing?.platforms ?? DEFAULT_SHARE_PLATFORMS
+  )}
   data-labels={JSON.stringify(labels)}
   data-feedback-id={feedbackId}
   data-pagefind-ignore
@@ -92,7 +99,7 @@ const { href, title, labels, feedbackId, fragment = false } = Astro.props;
 <script>
   import { initLinkActions } from '../../scripts/link-actions.js';
   initLinkActions();
-  document.addEventListener('astro:page-load', initLinkActions);
+  document.addEventListener('astro:page-load', () => initLinkActions());
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) initLinkActions();
   });

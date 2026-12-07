@@ -384,6 +384,10 @@ body.page-home main::before {
   animation: home-border-signal 6s linear infinite;
 }
 
+body.page-home main[data-motion-paused]::before {
+  animation-play-state: paused;
+}
+
 @keyframes home-border-signal {
   0% {
     --home-signal-angle: 0deg;

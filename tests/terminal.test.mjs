@@ -1,143 +1,154 @@
-import { test } from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
+import { nativeEnvironment } from './fixtures/native-dom.mjs';
 import { createTerminal } from '../packages/theme/src/scripts/terminal/controller.js';
 
-function environment(run) {
-  const keys = ['document', 'window', 'Element', 'ResizeObserver', 'setTimeout', 'clearTimeout'];
-  const previous = new Map(
-    keys.map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)])
-  );
-  const document = new globalThis.EventTarget();
-  document.hidden = false;
-  const window = new globalThis.EventTarget();
-  window.devicePixelRatio = 3;
-  const timers = new Map();
-  let id = 0;
-  const observers = [];
-  Object.assign(globalThis, {
-    document,
-    window,
-    Element: class {},
-    ResizeObserver: class {
-      constructor(callback) {
-        this.callback = callback;
-        observers.push(this);
-      }
-      observe() {}
-      disconnect() {
-        this.disconnected = true;
-      }
-    },
-    setTimeout(callback) {
-      timers.set(++id, callback);
-      return id;
-    },
-    clearTimeout(timer) {
-      timers.delete(timer);
-    },
-  });
-  const canvas = () => {
-    const texts = [];
-    const context = {
-      setTransform() {},
-      clearRect() {},
-      fillRect() {},
-      fillText(text) {
-        texts.push(text);
-      },
-      measureText(text) {
-        return { width: text.length * 8 };
-      },
-    };
-    return {
-      texts,
-      width: 0,
-      height: 0,
-      getContext: () => context,
-      getBoundingClientRect: () => ({ width: 320, height: 180 }),
-    };
-  };
-  const key = (value) => {
-    const event = new globalThis.Event('keydown', { cancelable: true });
-    Object.defineProperty(event, 'key', { value });
-    document.dispatchEvent(event);
-    return event;
-  };
-  try {
-    run({ canvas, document, window, timers, observers, key });
-  } finally {
-    for (const [key, descriptor] of previous) {
-      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else delete globalThis[key];
-    }
-  }
-}
+const key = (f, value, extra = {}) => f.event(f.document, 'keydown', { key: value, ...extra });
 
-test('terminal instances use their own canvas, configuration and input state without About DOM', () => {
-  environment(({ canvas, key, timers, observers }) => {
-    const a = canvas(),
-      b = canvas();
-    const first = createTerminal({ canvas: a, lines: ['alpha'], prompt: '$ ', maxInputLength: 2 });
-    const second = createTerminal({ canvas: b, lines: ['beta'], reducedMotion: true });
-    assert.equal(a.width, 640); // Supplied dimensions and bounded DPR, not viewport dimensions.
-    assert.equal(a.height, 360);
-    assert.ok(a.texts.includes('alpha'));
-    assert.ok(!a.texts.includes('beta'));
-    first.setFocused(true);
-    key('a');
-    key('b');
-    key('c');
-    assert.equal(a.texts.at(-1), '$ ab');
-    assert.equal(b.texts.at(-1), '~ $ ');
-    key('Enter');
-    first.dispose();
-    first.dispose();
-    const draws = a.texts.length;
-    key('z');
-    assert.equal(a.texts.length, draws);
-    assert.equal(a.width, 0);
-    assert.equal(timers.size, 0);
-    second.dispose();
-    assert.ok(observers.every((observer) => observer.disconnected));
+test('native terminal preserves independent input, limits, history and completion without acquiring Canvas', async (t) => {
+  const f = nativeEnvironment(t),
+    first = f.node('div'),
+    second = f.node('div'),
+    calls = [];
+  first.getContext = () => assert.fail('DOM terminal must not acquire Canvas');
+  const a = createTerminal({
+    root: first,
+    lines: ['alpha'],
+    maxInputLength: 2,
+    onComplete: () => 'ls',
+    onCommand: async (command) => {
+      calls.push(command);
+      return { lines: ['result'] };
+    },
   });
+  const b = createTerminal({ root: second, lines: ['beta'], reducedMotion: true });
+  f.cleanup.push(a.dispose, b.dispose);
+  assert.ok(first.textContent.includes('alpha'));
+  assert.ok(!first.textContent.includes('beta'));
+  a.setFocused(true);
+  key(f, 'a');
+  key(f, 'b');
+  key(f, 'c');
+  assert.equal(first.querySelector('.terminal-output__input').textContent, '~ $ ab');
+  key(f, 'Enter');
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.deepEqual(calls, ['ab']);
+  assert.ok(first.textContent.includes('result'));
+  key(f, 'ArrowUp');
+  assert.equal(first.querySelector('.terminal-output__input').textContent, '~ $ ab');
+  key(f, 'Tab');
+  assert.equal(first.querySelector('.terminal-output__input').textContent, '~ $ ls');
+  assert.equal(second.querySelector('.terminal-output__input').textContent, '~ $ ');
+  assert.equal(f.timers.size, 0, 'cursor uses CSS, never a JS blink timer');
 });
 
-test('terminal pauses blinking while hidden, redraws statically on resize and aborts all resources', () => {
-  environment(({ canvas, document, window, timers, observers }) => {
-    const target = canvas();
-    const abort = new globalThis.AbortController();
-    const terminal = createTerminal({ canvas: target, signal: abort.signal });
-    assert.equal(timers.size, 1);
-    document.hidden = true;
-    document.dispatchEvent(new globalThis.Event('visibilitychange'));
-    assert.equal(timers.size, 0);
-    document.hidden = false;
-    document.dispatchEvent(new globalThis.Event('visibilitychange'));
-    assert.equal(timers.size, 1);
-    abort.abort();
-    assert.equal(timers.size, 0);
-    assert.equal(target.width, 0);
-    const count = target.texts.length;
-    window.dispatchEvent(new globalThis.Event('resize'));
-    assert.equal(target.texts.length, count);
-    assert.ok(observers.every((observer) => observer.disconnected));
-    terminal.dispose();
-    const staticCanvas = canvas();
-    const staticTerminal = createTerminal({ canvas: staticCanvas, reducedMotion: true });
-    assert.equal(timers.size, 0);
-    const before = staticCanvas.texts.length;
-    window.dispatchEvent(new globalThis.Event('resize'));
-    assert.ok(staticCanvas.texts.length > before);
-    staticTerminal.dispose();
+test('native reader keeps document navigation, scrolling, q exit and safe text rendering', async (t) => {
+  const f = nativeEnvironment(t),
+    root = f.node('div');
+  const terminal = createTerminal({
+    root,
+    onCommand: async () => ({
+      reader: { title: 'Read', path: '/a', content: '<script>literal</script>\nsecond' },
+    }),
   });
+  f.cleanup.push(terminal.dispose);
+  terminal.setFocused(true);
+  await terminal.run('cat /a');
+  const history = root.querySelector('.terminal-output__history');
+  assert.equal(history.textContent, '<script>literal</script>\nsecond');
+  assert.equal(history.children.length, 1);
+  assert.equal(history.children[0].textContent, '<script>literal</script>\nsecond');
+  key(f, 'PageDown');
+  assert.ok(history.scrollTop > 0);
+  history.scrollTop = 42;
+  f.event(history, 'scroll');
+  key(f, 'ArrowDown');
+  assert.equal(history.scrollTop, 63);
+  key(f, 'q');
+  key(f, 'Enter');
+  await Promise.resolve();
+  assert.ok(!root.classList.contains('terminal-output--reading'));
+  assert.ok(root.textContent.includes('~ $ '));
 });
 
-test('terminal gracefully handles unavailable Canvas and already aborted lifetimes', () => {
-  const missing = createTerminal({ canvas: { getContext: () => null } });
-  missing.setFocused(true);
+test('reader footer counts content rather than viewport whitespace and updates on resize', async (t) => {
+  const f = nativeEnvironment(t),
+    root = f.node('div');
+  const terminal = createTerminal({
+    root,
+    onCommand: async () => ({
+      reader: { title: 'Read', path: '/a', content: 'first\nsecond' },
+    }),
+  });
+  f.cleanup.push(terminal.dispose);
+  await terminal.run('vi /a');
+  const history = root.querySelector('.terminal-output__history');
+  const content = root.querySelector('.terminal-output__reader-text');
+  const footer = root.querySelector('.terminal-output__footer');
+  content.scrollHeight = 42;
+  history.scrollHeight = history.clientHeight = 126;
+  terminal.resize();
+  assert.ok(footer.textContent.startsWith('1–2 / 2'));
+  content.scrollHeight = history.scrollHeight = 504;
+  history.scrollTop = 210;
+  f.event(history, 'scroll');
+  assert.ok(footer.textContent.startsWith('11–16 / 24'));
+  history.clientHeight = 252;
+  terminal.resize();
+  assert.ok(footer.textContent.startsWith('11–22 / 24'));
+  history.clientHeight = history.scrollHeight;
+  terminal.resize();
+  assert.equal(history.scrollTop, 0);
+  assert.ok(footer.textContent.startsWith('1–24 / 24'));
+});
+
+test('terminal resource teardown aborts pending work, listeners and native cursor state', (t) => {
+  const f = nativeEnvironment(t),
+    root = f.node('div'),
+    abort = new globalThis.AbortController();
+  const terminal = createTerminal({ root, signal: abort.signal });
+  f.cleanup.push(terminal.dispose);
+  f.document.hidden = true;
+  f.event(f.document, 'visibilitychange');
+  assert.ok(root.hasAttribute('data-terminal-paused'));
+  terminal.scheduleResize({ y: 40 });
+  terminal.scheduleResize({ y: 50 });
+  assert.equal(f.frames.size, 1);
+  f.flush();
+  assert.equal(root.style.padding, '50px 24px 12px');
+  terminal.scheduleResize();
+  abort.abort();
+  assert.equal(f.frames.size, 0);
+  assert.equal(root.children.length, 0);
+  key(f, 'x');
+  assert.equal(root.children.length, 0);
+  assert.ok(f.observers.every((o) => o.disconnected));
+});
+
+test('existing Canvas hosts mount an adjacent native view and restore on disposal', (t) => {
+  const f = nativeEnvironment(t),
+    parent = f.node('div'),
+    canvas = f.node('canvas');
+  parent.append(canvas);
+  canvas.getContext = () => assert.fail('legacy canvas remains only a mounting anchor');
+  const terminal = createTerminal({ canvas, lines: ['legacy'] });
+  f.cleanup.push(terminal.dispose);
+  assert.ok(canvas.hidden);
+  assert.ok(parent.querySelector('.terminal-output').textContent.includes('legacy'));
+  terminal.dispose();
+  assert.equal(canvas.hidden, false);
+  assert.equal(parent.children.length, 1);
+});
+
+test('invalid and aborted terminal hosts remain harmless', (t) => {
+  const f = nativeEnvironment(t),
+    abort = new globalThis.AbortController();
+  abort.abort();
+  const missing = createTerminal({ root: null });
   missing.resize();
   missing.dispose();
-  const controller = new globalThis.AbortController();
-  controller.abort();
-  createTerminal({ canvas: { getContext: () => ({}) }, signal: controller.signal }).dispose();
+  const root = f.node('div');
+  createTerminal({ root, signal: abort.signal }).dispose();
+  assert.equal(root.children.length, 0);
 });

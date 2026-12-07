@@ -1,3 +1,4 @@
+import { installFrameQueue } from './fixtures/scheduled-ui.mjs';
 /* global EventTarget, Event */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,9 +9,12 @@ test('archive chrome follows wrapped navigation and controls, restores and ignor
   const previous = names.map((name) => Object.getOwnPropertyDescriptor(globalThis, name));
   const window = new EventTarget(),
     document = new EventTarget();
+  const { flushFrames } = installFrameQueue(window);
   const values = new Map();
   document.body = {
     style: {
+      getPropertyValue: (key) => values.get(key) || '',
+      getPropertyPriority: () => '',
       setProperty: (key, value) => values.set(key, value),
       removeProperty: (key) => values.delete(key),
     },
@@ -46,10 +50,12 @@ test('archive chrome follows wrapped navigation and controls, restores and ignor
     headerHeight = 112;
     controlsHeight = 44;
     observers[0].callback();
+    flushFrames();
     assert.equal(values.get('--cyber-nav-height'), '112px');
     assert.equal(values.get('--blog-controls-height'), '44px');
     controlsHeight = 96;
     observers[0].callback();
+    flushFrames();
     assert.equal(values.get('--blog-controls-height'), '96px');
     assert.equal(values.get('--cyber-nav-height'), '112px');
     window.dispatchEvent(new Event('pagehide'));
@@ -59,6 +65,7 @@ test('archive chrome follows wrapped navigation and controls, restores and ignor
     assert.equal(values.get('--cyber-nav-height'), '112px');
     headerHeight = 120;
     window.dispatchEvent(new Event('pageshow'));
+    flushFrames();
     assert.equal(values.get('--cyber-nav-height'), '120px');
     document.dispatchEvent(new Event('astro:before-swap'));
     assert.equal(values.size, 0);

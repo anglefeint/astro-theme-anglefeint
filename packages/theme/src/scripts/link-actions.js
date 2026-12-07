@@ -1,11 +1,21 @@
 import { createEffectScope } from './effects/lifecycle.js';
+import { shareLinkOrFallback } from './link-sharing.js';
+import { createShareMenu } from './share-menu.js';
+import { decorateFragmentShareMenu } from './fragments/share-menu.js';
 
 let cleanup;
-export function initLinkActions() {
+export function initLinkActions({ createMenu = createShareMenu } = {}) {
   cleanup?.();
   const scope = createEffectScope('link-actions');
+  const menu = createMenu();
+  scope.add(menu.dispose);
   document.querySelectorAll('[data-link-actions]').forEach((root) => {
+    const decorate =
+      root.dataset.shareMenuSkin === 'fragments' ? decorateFragmentShareMenu : undefined;
     const labels = JSON.parse(root.dataset.labels);
+    const platforms = root.dataset.sharePlatforms
+      ? JSON.parse(root.dataset.sharePlatforms)
+      : undefined;
     const href = new URL(root.dataset.href, window.location.href).href;
     const data = { title: root.dataset.title, url: href };
     const copy = root.querySelector('[data-link-copy]');
@@ -14,33 +24,27 @@ export function initLinkActions() {
     const feedback = document.getElementById(root.dataset.feedbackId);
     let pending = false,
       timer;
-    copy.hidden = false;
-    try {
-      share.hidden =
-        typeof navigator.share !== 'function' ||
-        (typeof navigator.canShare === 'function' && !navigator.canShare(data));
-    } catch {
-      share.hidden = true;
-    }
+    copy.hidden = share.hidden = false;
     const reset = () => {
-      copy.removeAttribute('data-copied');
-      copy.title = labels.copy;
-      copy.setAttribute('aria-label', labels.copy);
+      for (const [button, label] of [
+        [copy, labels.copy],
+        [share, labels.share],
+      ]) {
+        button.removeAttribute('data-copied');
+        button.title = label;
+        button.setAttribute('aria-label', label);
+      }
       status.textContent = '';
       feedback.replaceChildren();
       feedback.hidden = true;
     };
-    scope.listen(copy, 'click', async () => {
-      if (pending) return;
-      pending = true;
-      scope.clearTimeout(timer);
-      reset();
+    const copyLink = async (button) => {
       try {
         await navigator.clipboard.writeText(href);
         if (scope.disposed) return;
-        copy.dataset.copied = '';
-        copy.title = labels.copied;
-        copy.setAttribute('aria-label', labels.copied);
+        button.dataset.copied = '';
+        button.title = labels.copied;
+        button.setAttribute('aria-label', labels.copied);
         status.textContent = labels.copied;
         timer = scope.setTimeout(reset, 2000);
       } catch {
@@ -55,18 +59,15 @@ export function initLinkActions() {
         feedback.hidden = false;
         input.focus();
         input.select();
-      } finally {
-        pending = false;
       }
-    });
-    scope.listen(share, 'click', async () => {
+    };
+    const perform = async (action) => {
       if (pending) return;
       pending = true;
       scope.clearTimeout(timer);
       reset();
       try {
-        // Call directly during the click's user activation, without an awaited preflight.
-        await navigator.share(data);
+        await action();
       } catch (error) {
         if (!scope.disposed && error?.name !== 'AbortError') {
           status.textContent = labels.shareFailed;
@@ -76,7 +77,19 @@ export function initLinkActions() {
       } finally {
         pending = false;
       }
+    };
+    scope.listen(copy, 'click', () => {
+      menu.close();
+      return perform(() => copyLink(copy));
     });
+    scope.listen(share, 'click', () =>
+      perform(() =>
+        shareLinkOrFallback(data, {
+          navigator,
+          fallback: () => menu.open(share, data, labels, platforms, decorate),
+        })
+      )
+    );
     scope.add(() => {
       reset();
       copy.hidden = true;

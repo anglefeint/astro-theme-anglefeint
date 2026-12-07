@@ -1,3 +1,5 @@
+import { sampleRabbitSilhouette } from './rabbit-silhouette.js';
+
 // The owner supplies both the trigger and the visual; no homepage selectors/configuration.
 const instances = new WeakMap();
 export function mountWhiteRabbit(trigger, element, { mode = 'scatter' } = {}) {
@@ -5,8 +7,11 @@ export function mountWhiteRabbit(trigger, element, { mode = 'scatter' } = {}) {
   if (instances.has(element)) return instances.get(element);
   const canvas = element.querySelector('canvas');
   const icon = element.querySelector('svg');
-  const ctx = canvas?.getContext('2d');
-  if (!ctx || !icon) return;
+  if (!canvas || !icon) return;
+  let ctx;
+  let unavailable = false;
+  let sampledPath;
+  const scan = mode === 'scan';
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,39 +27,53 @@ export function mountWhiteRabbit(trigger, element, { mode = 'scatter' } = {}) {
   let width = 0;
   let height = 0;
   let particles = [];
+  let dirty = false;
   const stop = () => {
-    cancelAnimationFrame(frame);
+    if (frame) cancelAnimationFrame(frame);
     frame = 0;
-    element.removeAttribute('data-decoding');
-    ctx.clearRect(0, 0, width, height);
+    if (element.dataset.decoding !== undefined) element.removeAttribute('data-decoding');
+    if (dirty) {
+      ctx.clearRect(0, 0, width, height);
+      dirty = false;
+    }
   };
   function prepare() {
+    if (unavailable) return false;
     const rect = icon.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) return false;
+    if (!ctx) {
+      ctx = canvas.getContext('2d');
+      if (!ctx) {
+        unavailable = true;
+        return false;
+      }
+    }
     width = rect.width;
     height = rect.height;
     const dpr = Math.min(2, devicePixelRatio || 1);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    const backingWidth = Math.round(width * dpr);
+    const backingHeight = Math.round(height * dpr);
+    if (canvas.width !== backingWidth) canvas.width = backingWidth;
+    if (canvas.height !== backingHeight) canvas.height = backingHeight;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const silhouette = new Path2D(icon.querySelector('path').getAttribute('d'));
-    particles = [];
-    for (let y = 3; y < 34; y += 4) {
-      for (let x = 3; x < 30; x += 4) {
-        // Test the rabbit silhouette in its native SVG coordinates.
-        ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        const inside = ctx.isPointInPath(silhouette, x, y);
-        ctx.restore();
-        if (!inside) continue;
-        particles.push({
-          tx: (x / 32) * width,
-          ty: (y / 36) * height,
-          x: Math.random() * width,
-          y: Math.random() * height,
-          seed: Math.random() * 100,
-        });
-      }
+    const path = icon.querySelector('path')?.getAttribute('d');
+    if (!path) return false;
+    if (sampledPath !== path) {
+      particles = sampleRabbitSilhouette(ctx, new Path2D(path));
+      sampledPath = path;
     }
+    for (const cell of particles) {
+      cell.tx = cell.u * width;
+      cell.ty = cell.v * height;
+      cell.x = Math.random() * width;
+      cell.y = Math.random() * height;
+      cell.seed = Math.random() * 100;
+    }
+    ctx.font = `${Math.max(4, width / 4)}px ui-monospace, monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = '#60ff90';
+    return true;
   }
   function draw(now) {
     frame = 0;
@@ -71,18 +90,20 @@ export function mountWhiteRabbit(trigger, element, { mode = 'scatter' } = {}) {
     const settle = Math.max(0, (p - 0.55) / 0.45);
     const baseEase = settle * settle * (3 - 2 * settle);
     ctx.clearRect(0, 0, width, height);
-    ctx.font = `${Math.max(4, width / 4)}px ui-monospace, monospace`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    dirty = true;
+    const phaseBase = now / 180;
     for (const cell of particles) {
-      const scan = mode === 'scan';
-      const local = Math.max(0, Math.min(1, (p - (cell.tx / width) * 0.65) / 0.25));
-      const ease = scan ? local * local * (3 - 2 * local) : baseEase;
-      const phase = now / 180 + cell.seed;
+      let ease = baseEase;
+      if (scan) {
+        const local = Math.max(0, Math.min(1, (p - (cell.tx / width) * 0.65) / 0.25));
+        ease = local * local * (3 - 2 * local);
+      }
+      const phase = phaseBase + cell.seed;
+      const sine = Math.sin(phase);
       let x = cell.x;
       let y = cell.y;
       if (mode === 'scatter') {
-        x += Math.sin(phase) * width * 0.18;
+        x += sine * width * 0.18;
         y += Math.cos(phase * 0.8) * height * 0.16;
       } else if (mode === 'rain') {
         x = cell.tx;
@@ -90,18 +111,17 @@ export function mountWhiteRabbit(trigger, element, { mode = 'scatter' } = {}) {
         ctx.fillStyle = 'rgba(50,255,120,0.15)';
         ctx.fillText('0', x, y - height * 0.18);
       } else if (scan) {
-        x = cell.tx + Math.sin(phase) * width * 0.1;
+        x = cell.tx + sine * width * 0.1;
         y = cell.ty;
       } else {
         const slice = (Math.floor(elapsed / 90 + cell.seed) % 3) - 1;
         x = cell.tx + slice * width * 0.3;
-        y = cell.ty + Math.sin(phase) * height * 0.08;
+        y = cell.ty + sine * height * 0.08;
       }
       x = x * (1 - ease) + cell.tx * ease;
       y = y * (1 - ease) + cell.ty * ease;
-      const bright = Math.sin(phase) > 0.65;
+      const bright = sine > 0.65;
       ctx.fillStyle = bright ? 'rgba(220,255,235,0.95)' : 'rgba(85,255,140,0.7)';
-      ctx.shadowColor = '#60ff90';
       ctx.shadowBlur = bright ? 3 : 0;
       ctx.fillText(
         String(Math.floor(elapsed / 70 + cell.seed) % 2),
@@ -113,7 +133,6 @@ export function mountWhiteRabbit(trigger, element, { mode = 'scatter' } = {}) {
     if (mode === 'scan' && p < 0.9) {
       const x = (p / 0.9) * width;
       ctx.strokeStyle = 'rgba(225,255,235,0.9)';
-      ctx.shadowColor = '#60ff90';
       ctx.shadowBlur = 5;
       ctx.beginPath();
       ctx.moveTo(x, 0);
@@ -125,7 +144,7 @@ export function mountWhiteRabbit(trigger, element, { mode = 'scatter' } = {}) {
   const update = () => {
     const next = hovering || focused;
     if (next && !active && !paused && !disposed && !reduced.matches && !document.hidden) {
-      prepare();
+      if (!prepare()) return;
       element.dataset.decoding = 'true';
       start = performance.now();
       last = 0;
@@ -194,7 +213,10 @@ export function mountWhiteRabbit(trigger, element, { mode = 'scatter' } = {}) {
       reset();
       listeners.abort();
       particles = [];
-      canvas.width = canvas.height = 0;
+      sampledPath = undefined;
+      if (canvas.width) canvas.width = 0;
+      if (canvas.height) canvas.height = 0;
+      ctx = undefined;
       instances.delete(element);
     },
   };

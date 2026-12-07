@@ -4,7 +4,7 @@ title: 'Konfigurationsverzeichnis: Blog List und Taglisten'
 subtitle: 'Artikelanzahl, Tags, Seiteneinteilung und gemeinsame Listentexte.'
 description: 'Alle öffentlichen Listen- und Pagination-Felder, Vorgaben, Grenzen und Cards/List-Verhalten.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -276,7 +276,7 @@ Implementiertes Verhalten, keine neuen Felder:
 - Blog und Taglisten teilen Cards/List. Ohne gespeicherte Auswahl gilt cards. JavaScript erlaubt Wechsel; derselbe localStorage-Schlüssel teilt die Wahl über Blog, Tags und Sprachen. Ohne Speicher bleibt Wechsel möglich, Speicherung ungewiss.
 - Keine site.config-Felder für Startansicht, Abschalten des Schalters, Ansichtstexte, Spaltennamen oder Kartenfarben. Schalter und Archivleiste nutzen eine interne Sprachtabelle mit Englisch-Fallback für neue Sprachen, nicht messages.blog.title.
 - Karten zeigen Titel, Datum, Titelbild und höchstens zwei Tags. Keine Auszugsschalter, Zahl bevorzugter Bildkandidaten oder updatedDate-Sortierung. Eine Listen-Metabeschreibung macht description nicht zum Kartenauszug.
-- Erste zwei tatsächlich vorhandene Titelbildkandidaten laden eager/high, weitere lazy. List blendet Bilder aus, verhindert aber nicht sicher deren Download. Vorbereitung und Größen erklärt das [Bildertutorial](/de/blog/starter-guide-images/).
+- Die ersten zwei aktivierten Titelbilder laden eager/high, weitere lazy. Mit JavaScript bleiben Bildvorlagen in der gespeicherten List-Ansicht bis zum Wechsel zu Cards inaktiv; bereits geladene Bilder bleiben erhalten. Ohne JavaScript zeigt Cards Ersatzbilder. [Bildertutorial](/de/blog/starter-guide-images/).
 - Blog-Sprachwechsel erhält die Seitennummer, wenn vorhanden, sonst erste Zielseite. Tagwechsel sucht denselben Tagtext und öffnet dessen erste Seite, sonst das Zielverzeichnis. Keine Tagübersetzung oder Synonymerkennung.
 - Anzahl und Passage der Startseite stehen im [Startseitenverzeichnis](/de/blog/config-home/). Navigation, Suche, Fußzeile und Kommentare werden hier nicht neu definiert.
 

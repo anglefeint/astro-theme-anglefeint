@@ -4,13 +4,23 @@ title: '配置字典：文章详情页'
 subtitle: '区分全站开关、文章字段和界面文案，查询目录、数学、监视器、OUTPUT 与阅读交互。'
 description: '说明文章详情配置的类型、默认值、作用和限制，完整标记文章 frontmatter 中的兼容与当前未使用字段。'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-07'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
 
 ## 文章链接与分享
 
-从 0.38.0 起，文章标题区提供链条复制按钮，浏览器支持时旁边显示方框向上箭头的系统分享按钮。桌面按钮在居中标题右侧，手机位于标题下方。复制使用文章 canonical 正式网址；成功显示勾号，剪贴板权限被拒时在控件下方显示可选中的链接。系统分享传递标题和网址，需要浏览器支持，通常要求 HTTPS；取消不报错。不需要 SDK、账号绑定或新的 theme 开关。可用现有语言 messages 覆盖 `linkActions.copy/share/shareFailed`；文章复制反馈复用 `fragments.linkCopied/copyLinkFailed`。
+文章和 Fragments 提供独立的复制与分享按钮。复制使用文章 canonical 地址或片段稳定详情链接，成功显示勾号，剪贴板不可用时提供手动复制框。分享优先打开系统面板，不支持时展开平台链接菜单；取消原生分享不报错，主题不需要 SDK 或账号绑定。
+
+在 `src/site.config.ts` 中，`theme.sharing.platforms` 决定回退菜单的平台与顺序，默认 `['x', 'telegram', 'email']`。至少保留一项；重复或未知值会在读取配置时报错。只影响回退菜单，不改变原生分享或独立复制按钮。把示例合并到已有 theme 对象，勿重复定义。菜单文案为 `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`，现有复制、分享反馈文案继续有效。
+
+```ts
+defineThemeConfig({
+  theme: {
+    sharing: { platforms: ['x', 'telegram', 'email'] },
+  },
+});
+```
 
 **版本说明：** 实时响应减弱动画设置，以及文章作者与自动分享图键一致性的修复，从 0.36.1 起提供，0.36.0 不包含。
 

@@ -1,3 +1,5 @@
+import { glyphPadding } from './glyph-padding.js';
+
 const MAX_PIXELS = 4 * 1024 * 1024;
 
 // Rasterization only: no page selectors, animation clocks or font-loading listeners.
@@ -19,7 +21,7 @@ export function createHeadGlyphAtlas({ characters, font, color, glow, dpr, creat
   ];
   if (metrics.some((m) => bounds.some((key) => !Number.isFinite(m[key])))) return;
   // shadowBlur is in backing pixels, independent of the text's scale transform.
-  const padding = Math.ceil(glow * 3) + 4;
+  const padding = glyphPadding(glow);
   const extent = (key) => Math.ceil(Math.max(0, ...metrics.map((m) => m[key])) * dpr) + padding;
   const left = extent('actualBoundingBoxLeft');
   const top = extent('actualBoundingBoxAscent');

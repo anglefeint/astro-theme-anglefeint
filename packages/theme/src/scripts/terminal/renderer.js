@@ -1,144 +1,161 @@
-// Canvas output only. Text layout is cached between cursor blinks.
+// Browser-owned wrapping and scrolling; this view knows no commands or routes.
 export function createTerminalRenderer(
-  canvas,
-  { fontSize, lineHeight, fontFamily, padding, colors }
+  host,
+  { fontSize, lineHeight, fontFamily, padding, colors, reducedMotion }
 ) {
-  const ctx = canvas?.getContext('2d');
-  if (!ctx) return;
-  let width = 0,
-    height = 0,
-    dpr = 1,
-    inset = { ...padding },
-    cached,
-    rows = [],
-    pageSize = 1;
-  const glyphWidths = new Map();
-  function wrap(text) {
-    const result = [];
-    const available = Math.max(fontSize, width - inset.x * 2);
-    let line = '',
-      length = 0;
-    for (const char of text) {
-      if (glyphWidths.size >= 4096) glyphWidths.clear();
-      if (!glyphWidths.has(char)) glyphWidths.set(char, ctx.measureText(char).width);
-      const size = glyphWidths.get(char);
-      if (length + size > available && line) {
-        result.push(line);
-        line = '';
-        length = 0;
-      }
-      line += char;
-      length += size;
-    }
-    result.push(line);
-    return result;
+  if (!host?.ownerDocument || !host.replaceChildren) return;
+  const doc = host.ownerDocument;
+  const previousStyle = host.style.cssText;
+  const previousClass = host.className;
+  const previousStatic = host.getAttribute('data-terminal-static');
+  const previousPaused = host.getAttribute('data-terminal-paused');
+  // Existing canvas hosts remain valid mounting points without acquiring a 2D context.
+  const legacyCanvas = host.tagName === 'CANVAS';
+  const previousHidden = host.hidden;
+  const root = legacyCanvas ? doc.createElement('div') : host;
+  root.classList.add('terminal-output', 'terminal-backdrop__content');
+  if (legacyCanvas) {
+    host.insertAdjacentElement('afterend', root);
+    host.hidden = true;
   }
+  const make = (name, className) => {
+    const node = doc.createElement(name);
+    node.className = className;
+    return node;
+  };
+  const history = make('div', 'terminal-output__history');
+  const readerText = make('div', 'terminal-output__reader-text');
+  const command = make('div', 'terminal-output__command');
+  const text = make('span', 'terminal-output__input');
+  const cursor = make('span', 'terminal-output__cursor');
+  cursor.setAttribute('aria-hidden', 'true');
+  command.append(text, cursor);
+  const heading = make('div', 'terminal-output__heading');
+  const footer = make('div', 'terminal-output__footer');
+  root.replaceChildren(heading, history, footer, command);
+  Object.assign(root.style, {
+    fontSize: `${fontSize}px`,
+    lineHeight: `${lineHeight}px`,
+    fontFamily,
+    color: colors.text,
+    background: colors.background,
+  });
+  root.style.setProperty('--terminal-cursor', colors.cursor);
+  root.style.setProperty('--terminal-command', colors.command);
+  root.style.setProperty('--terminal-row-height', `${lineHeight}px`);
+  root.toggleAttribute('data-terminal-static', reducedMotion);
+  let inset = {},
+    previousLines,
+    previousReader;
+  const resetPadding = (next) => {
+    const value = { ...inset, ...next };
+    const changed = value.x !== inset.x || value.y !== inset.y;
+    inset = value;
+    if (changed) root.style.padding = `${inset.y}px ${inset.x}px 12px`;
+    return changed;
+  };
+  resetPadding(padding);
+  const maximum = () =>
+    Math.max(0, Math.ceil((history.scrollHeight - history.clientHeight) / lineHeight));
+  const updateFooter = (reader) => {
+    const total = Math.max(reader.lines.length, Math.ceil(readerText.scrollHeight / lineHeight));
+    const first = Math.min(total, Math.floor(reader.top) + 1);
+    const last = Math.min(
+      total,
+      Math.floor(reader.top) + Math.max(1, Math.floor(history.clientHeight / lineHeight))
+    );
+    const value = `${first}–${last} / ${total}\n${reader.status || reader.hint}`;
+    if (footer.textContent !== value) footer.textContent = value;
+  };
+  const events = new AbortController();
+  history.addEventListener(
+    'scroll',
+    () => {
+      if (previousReader) {
+        previousReader.top = history.scrollTop / lineHeight;
+        updateFooter(previousReader);
+      }
+    },
+    { signal: events.signal }
+  );
   return {
+    root,
+    get maxScroll() {
+      return maximum();
+    },
     get pageSize() {
-      return pageSize;
+      return Math.max(1, Math.floor(history.clientHeight / lineHeight));
     },
     resize(nextPadding) {
-      if (nextPadding) inset = { ...inset, ...nextPadding };
-      const bounds = canvas.getBoundingClientRect();
-      width = bounds.width;
-      height = bounds.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.ceil(width * dpr);
-      canvas.height = Math.ceil(height * dpr);
-      cached = undefined;
+      resetPadding(nextPadding);
+      if (previousReader) {
+        previousReader.top = Math.min(previousReader.top, maximum());
+        history.scrollTop = previousReader.top * lineHeight;
+        updateFooter(previousReader);
+      }
+      // Layout is native; no backing storage, DPR reset or pixel cache to rebuild.
+      return false;
     },
-    draw({ lines, prompt, input, cursor, scroll = 0, reader }) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = colors.background;
-      ctx.fillRect(0, 0, width, height);
-      ctx.font = `${fontSize}px ${fontFamily}`;
+    draw({ lines, prompt, input, cursor: active, scroll = 0, reader }) {
+      root.classList.toggle('terminal-output--reading', Boolean(reader));
+      heading.hidden = footer.hidden = !reader;
+      text.textContent = reader ? input : prompt + input;
+      cursor.hidden = !active;
       if (reader) {
-        if (!cached || cached.reader !== reader) {
-          rows = reader.lines.flatMap((text) => wrap(text));
-          cached = { reader };
+        if (previousReader !== reader) {
+          readerText.textContent = reader.lines.join('\n');
+          history.replaceChildren(readerText);
+          previousLines = undefined;
         }
-        const bodyY = inset.y + lineHeight * 2;
-        pageSize = Math.max(1, Math.floor((height - bodyY - lineHeight * 3 - 12) / lineHeight));
-        const maximum = Math.max(0, rows.length - pageSize);
-        const start = Math.min(reader.top, maximum);
-        reader.top = start;
-        ctx.fillStyle = colors.command;
-        ctx.fillText(wrap(reader.title)[0], inset.x, inset.y);
-        ctx.fillStyle = colors.listing || colors.text;
-        ctx.fillText(wrap(reader.path)[0], inset.x, inset.y + lineHeight);
-        ctx.fillStyle = colors.reader || '#dedee4';
-        rows
-          .slice(start, start + pageSize)
-          .forEach((text, i) => ctx.fillText(text, inset.x, bodyY + i * lineHeight));
-        const footerY = height - lineHeight * 2 - 12;
-        ctx.fillStyle = colors.command;
-        ctx.fillText(
-          `${Math.min(start + 1, rows.length)}–${Math.min(start + pageSize, rows.length)} / ${rows.length}`,
-          inset.x,
-          footerY
-        );
-        ctx.fillStyle = colors.text;
-        ctx.fillText(wrap(reader.status || reader.hint)[0], inset.x, footerY + lineHeight);
-        ctx.fillStyle = colors.command;
-        ctx.fillText(input, inset.x, height - 12);
-        if (cursor)
-          ctx.fillRect(
-            inset.x + ctx.measureText(input).width,
-            height - 12 - fontSize + 4,
-            8,
-            fontSize - 2
+        heading.textContent = `${reader.title}\n${reader.path}`;
+        updateFooter(reader);
+        history.scrollTop = reader.top * lineHeight;
+      } else {
+        if (previousReader) readerText.textContent = '';
+        if (previousLines !== lines || previousReader) {
+          history.replaceChildren(
+            ...lines.map((line) => {
+              const row = make('div', 'terminal-output__line');
+              row.textContent = line || '\u00a0';
+              row.style.color = /^(~|\/).*\$ /u.test(line)
+                ? colors.command
+                : line.startsWith('>>')
+                  ? colors.message
+                  : /^(total|drwx|-rw)/u.test(line)
+                    ? colors.listing || colors.text
+                    : colors.text;
+              return row;
+            })
           );
-        return maximum;
-      }
-      if (
-        !cached ||
-        cached.reader ||
-        cached.lines !== lines ||
-        cached.prompt !== prompt ||
-        cached.input !== input
-      ) {
-        rows = lines.flatMap((text) =>
-          wrap(text).map((part) => ({
-            text: part,
-            color: /^(~|\/).*\$ /u.test(text)
-              ? colors.command
-              : text.startsWith('>>')
-                ? colors.message
-                : /^(total|drwx|-rw)/u.test(text)
-                  ? colors.listing || colors.text
-                  : colors.text,
-          }))
-        );
-        rows.push(...wrap(prompt + input).map((text) => ({ text, color: colors.command })));
-        cached = { lines, prompt, input };
-      }
-      const capacity = Math.max(1, Math.floor((height - inset.y - 12) / lineHeight));
-      pageSize = capacity;
-      const maxScroll = Math.max(0, rows.length - capacity);
-      const offset = Math.min(scroll, maxScroll);
-      const start = Math.max(0, rows.length - capacity - offset);
-      rows.slice(start, start + capacity).forEach((row, i) => {
-        ctx.fillStyle = row.color;
-        ctx.fillText(row.text, inset.x, inset.y + i * lineHeight);
-      });
-      if (cursor && !offset) {
-        const last = rows.at(-1);
-        ctx.fillStyle = colors.cursor;
-        ctx.fillRect(
-          inset.x + ctx.measureText(last.text).width,
-          inset.y + (rows.length - start - 1) * lineHeight - fontSize + 4,
-          8,
-          fontSize - 2
+          previousLines = lines;
+        }
+        history.scrollTop = Math.max(
+          0,
+          history.scrollHeight - history.clientHeight - scroll * lineHeight
         );
       }
-      return maxScroll;
+      previousReader = reader;
+      return maximum();
     },
     dispose() {
-      rows = [];
-      cached = undefined;
-      glyphWidths.clear();
-      canvas.width = canvas.height = 0;
+      events.abort();
+      previousLines = previousReader = undefined;
+      readerText.textContent = '';
+      root.replaceChildren();
+      if (legacyCanvas) {
+        root.remove();
+        host.hidden = previousHidden;
+      } else {
+        root.style.cssText = previousStyle;
+        root.className = previousClass;
+        for (const [name, value] of [
+          ['data-terminal-static', previousStatic],
+          ['data-terminal-paused', previousPaused],
+        ]) {
+          if (value === null) root.removeAttribute(name);
+          else root.setAttribute(name, value);
+        }
+      }
     },
   };
 }

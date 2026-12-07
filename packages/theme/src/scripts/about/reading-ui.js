@@ -3,6 +3,10 @@ export function initAboutReadingUi(runtimeConfig, prefersReducedMotion) {
   const lifetime = createLifetime();
   const { signal } = lifetime;
   var progress = document.querySelector('.hacker-progress');
+  const backTop = document.querySelector('.hacker-back-to-top');
+  let frame = 0;
+  let lastProgress;
+  let backTopVisible;
   var toast = document.querySelector('.hacker-toast');
   var articlePanel = document.querySelector('.about-shell > .prose');
   function positionToast() {
@@ -36,7 +40,7 @@ export function initAboutReadingUi(runtimeConfig, prefersReducedMotion) {
     positionToast();
     toast.textContent = '> ' + msg;
     toast.classList.add('visible');
-    clearTimeout(toastTimer);
+    lifetime.clearTimeout(toastTimer);
     toastTimer = lifetime.timeout(function () {
       toast.classList.remove('visible');
     }, 1800);
@@ -47,9 +51,15 @@ export function initAboutReadingUi(runtimeConfig, prefersReducedMotion) {
       var scrollTop = window.scrollY || document.documentElement.scrollTop;
       var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
       var p = scrollHeight > 0 ? Math.min(1, scrollTop / scrollHeight) : 1;
-      progress.style.setProperty('--read-progress', String(p));
-      var btn = document.querySelector('.hacker-back-to-top');
-      if (btn) btn.classList.toggle('visible', scrollTop > 400);
+      if (lastProgress !== p) {
+        progress.style.setProperty('--read-progress', String(p));
+        lastProgress = p;
+      }
+      const visible = scrollTop > 400;
+      if (backTop && backTopVisible !== visible) {
+        backTop.classList.toggle('visible', visible);
+        backTopVisible = visible;
+      }
       if (!hasScrolled && scrollTop > 6) hasScrolled = true;
       if (!hasScrolled) return;
       if (!stageSeen.p30 && p >= 0.3) {
@@ -67,10 +77,18 @@ export function initAboutReadingUi(runtimeConfig, prefersReducedMotion) {
     }
 
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true, signal });
+    const schedule = () => {
+      if (!frame)
+        frame = lifetime.frame(() => {
+          frame = 0;
+          onScroll();
+        });
+    };
+    window.addEventListener('scroll', schedule, { passive: true, signal });
+    window.addEventListener('resize', schedule, { passive: true, signal });
+    lifetime.observe(new ResizeObserver(schedule)).observe(document.documentElement);
   }
 
-  var backTop = document.querySelector('.hacker-back-to-top');
   if (backTop) {
     backTop.addEventListener(
       'click',

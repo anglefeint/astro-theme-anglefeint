@@ -1,14 +1,8 @@
 ---
-import controllerUrl from '../../scripts/music/controller.js?url&no-inline';
-import mountUrl from '../../scripts/music/deck.js?url&no-inline';
-import coreUrl from '../../scripts/music/core.js?url&no-inline';
-import storageUrl from '../../scripts/music/storage.js?url&no-inline';
 import styleUrl from '../../styles/music-deck.css?url&no-inline';
 import type { MusicTrack } from '../../utils/music';
 import type { Messages } from '../../i18n/messages';
 import { musicSceneStyles, type MusicScene } from './music-scenes';
-import effectsHostUrl from '../../scripts/music/effects/host.js?url&no-inline';
-import matrixEffectUrl from '../../scripts/music/effects/matrix.js?url&no-inline';
 interface Props {
   tracks: MusicTrack[];
   labels: Messages['music'];
@@ -17,7 +11,7 @@ interface Props {
 }
 const { tracks, labels, scene = 'base', initiallyCollapsed = true } = Astro.props;
 const sceneStyle = musicSceneStyles[scene];
-const sceneEffect = scene === 'matrix' ? matrixEffectUrl : undefined;
+const sceneEffect = scene === 'matrix' ? 'matrix' : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const resolvedTracks = tracks.map((track) => ({
   ...track,
@@ -36,9 +30,6 @@ const resolvedTracks = tracks.map((track) => ({
   data-initially-collapsed={initiallyCollapsed === undefined
     ? undefined
     : String(initiallyCollapsed)}
-  data-core={coreUrl}
-  data-mount={mountUrl}
-  data-storage={storageUrl}
   data-tracks={JSON.stringify(resolvedTracks)}
   data-labels={JSON.stringify(labels)}
   aria-label={labels.label}
@@ -233,5 +224,8 @@ const resolvedTracks = tracks.map((track) => ({
   </div>
   <noscript>{labels.noScript}</noscript>
 </aside>
-<script is:inline type="module" src={controllerUrl}></script>
-{sceneEffect && <script is:inline type="module" src={effectsHostUrl} />}
+<script>
+  import { initMusicDeck } from '../../scripts/music/controller.js';
+  initMusicDeck();
+  document.addEventListener('astro:page-load', initMusicDeck);
+</script>

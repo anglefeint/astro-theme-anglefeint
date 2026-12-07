@@ -1,5 +1,6 @@
 import { deepMerge, type DeepPartial } from '../utils/merge.ts';
 import type { ThemeConfig, AboutConfig } from './schema.ts';
+import { DEFAULT_SHARE_PLATFORMS, normalizeSharePlatforms } from '../utils/share-platforms.ts';
 import { validateBlogPageSize } from '../utils/blog-pagination.ts';
 
 export const DEFAULT_ABOUT_CONFIG: AboutConfig = {
@@ -125,6 +126,7 @@ const defaultThemeConfig: ThemeConfig = {
     toc: { enabled: true },
     search: { enabled: true },
     socialImage: { enabled: true },
+    sharing: { platforms: [...DEFAULT_SHARE_PLATFORMS] },
     pagination: {
       windowSize: 7,
       showJumpThreshold: 12,
@@ -661,5 +663,9 @@ const defaultThemeConfig: ThemeConfig = {
 export function defineThemeConfig(config: DeepPartial<ThemeConfig>): ThemeConfig {
   const merged = deepMerge(defaultThemeConfig, config);
   validateBlogPageSize(merged.theme.blogPageSize);
+  merged.theme = {
+    ...merged.theme,
+    sharing: { platforms: normalizeSharePlatforms(merged.theme.sharing?.platforms) },
+  };
   return merged;
 }

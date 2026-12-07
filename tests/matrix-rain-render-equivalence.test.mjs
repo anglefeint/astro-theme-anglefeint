@@ -5,6 +5,10 @@ import vm from 'node:vm';
 import { URL } from 'node:url';
 import { createHeadGlyphCache } from '../packages/theme/src/effects/matrix-rain/head-glyph-cache.js';
 import {
+  createGlyphBounds,
+  glyphIntersectsViewport,
+} from '../packages/theme/src/effects/matrix-rain/glyph-bounds.js';
+import {
   MATRIX_CHARACTERS,
   MATRIX_CODE_FONT,
 } from '../packages/theme/src/effects/matrix-rain/glyphs.js';
@@ -20,7 +24,10 @@ const optimized = await readFile(
 
 // Record effective state at each paint, rather than requiring redundant setters to match.
 // This compares rendering commands, not browser rasterization or GPU performance.
-function harness(source, { width, height, dpr, fine, sizing, fps }) {
+function harness(
+  source,
+  { width, height, dpr, fine, sizing, fps, clip = false, withFonts = false }
+) {
   const stats = { random: 0, exp: 0, round: 0, font: 0, shadowColor: 0, shadowBlur: 0, glyphs: 0 };
   let seed = 0xabc123,
     clock = 0,
@@ -29,6 +36,10 @@ function harness(source, { width, height, dpr, fine, sizing, fps }) {
     pointerEvents = 0,
     wakes = 0;
   const frames = new Map();
+  const idleTasks = new Map(),
+    atlasCanvases = [];
+  let measurements = 0,
+    copies = 0;
   const math = Object.create(Math);
   math.random = () => {
     stats.random++;
@@ -53,6 +64,12 @@ function harness(source, { width, height, dpr, fine, sizing, fps }) {
       emit(name, event = {}) {
         listeners.get(name)?.forEach((fn) => fn(event));
       },
+      removeEventListener(name, fn) {
+        listeners.get(name)?.delete(fn);
+      },
+      listenerCount() {
+        return [...listeners.values()].reduce((n, group) => n + group.size, 0);
+      },
     };
   };
   let state;
@@ -66,6 +83,19 @@ function harness(source, { width, height, dpr, fine, sizing, fps }) {
   };
   resetState();
   const ctx = {
+    measureText() {
+      measurements++;
+      const size = Number.parseFloat(state.font);
+      return {
+        actualBoundingBoxLeft: 1,
+        actualBoundingBoxRight: size,
+        actualBoundingBoxAscent: size,
+        actualBoundingBoxDescent: size * 0.2,
+      };
+    },
+    drawImage() {
+      copies++;
+    },
     setTransform(...args) {
       paints.push(['transform', ...args]);
     },
@@ -131,12 +161,41 @@ function harness(source, { width, height, dpr, fine, sizing, fps }) {
   };
   win.cancelAnimationFrame = (id) => frames.delete(id);
   const doc = target();
+  if (clip || withFonts) doc.fonts = Object.assign(target(), { status: 'loaded' });
+  if (withFonts) Object.assign(doc.fonts, { ready: Promise.resolve(), load: async () => [] });
+  const makeHeadCache = (options) =>
+    createHeadGlyphCache({
+      ...options,
+      schedule: (run) => {
+        const id = ++nextFrame;
+        idleTasks.set(id, run);
+        return id;
+      },
+      cancel: (id) => idleTasks.delete(id),
+      createCanvas() {
+        const ctx = {
+          measureText: () => ({
+            actualBoundingBoxLeft: 1,
+            actualBoundingBoxRight: 32,
+            actualBoundingBoxAscent: 32,
+            actualBoundingBoxDescent: 6,
+          }),
+          setTransform() {},
+          fillText() {},
+        };
+        const canvas = { width: 300, height: 150, getContext: () => ctx };
+        atlasCanvases.push(canvas);
+        return canvas;
+      },
+    });
   const media = { matches: fine };
   const sandbox = vm.createContext({
     Math: math,
     chars: MATRIX_CHARACTERS,
     matrixFont: MATRIX_CODE_FONT,
-    createHeadGlyphCache,
+    createHeadGlyphCache: withFonts ? makeHeadCache : createHeadGlyphCache,
+    createGlyphBounds,
+    glyphIntersectsViewport,
     window: win,
     cancelAnimationFrame: win.cancelAnimationFrame,
     document: doc,
@@ -164,9 +223,43 @@ function harness(source, { width, height, dpr, fine, sizing, fps }) {
     control,
     unsubscribe,
     notifications,
-    snapshot() {
+    fonts: doc.fonts,
+    cacheStats: () => ({
+      measurements,
+      copies,
+      idleTasks: idleTasks.size,
+      fontListeners: doc.fonts?.listenerCount(),
+      pixels: atlasCanvases.reduce((n, canvas) => n + canvas.width * canvas.height, 0),
+      frames: frames.size,
+    }),
+    fontEvent(name, status) {
+      doc.fonts.status = status;
+      doc.fonts.emit(name);
+    },
+    flushAtlases() {
+      while (idleTasks.size) {
+        const [id, run] = idleTasks.entries().next().value;
+        idleTasks.delete(id);
+        run();
+      }
+    },
+    snapshot(visibleOnly = false) {
       const result = {
-        paints,
+        paints: visibleOnly
+          ? paints.filter((paint) => {
+              if (paint[0] !== 'glyph') return true;
+              const size = Number.parseFloat(paint[4]);
+              return glyphIntersectsViewport(
+                { left: 1, right: size, top: size, bottom: size * 0.2 },
+                paint[2],
+                paint[3],
+                canvas.bounds.width,
+                canvas.bounds.height,
+                paint[7],
+                Math.min(2, win.devicePixelRatio)
+              );
+            })
+          : paints,
         random: stats.random,
         pointerEvents,
         backing: [canvas.width, canvas.height],
@@ -198,6 +291,99 @@ function harness(source, { width, height, dpr, fine, sizing, fps }) {
     },
   };
 }
+
+test('font changes invalidate head atlases and clipping metrics together; disposal cancels both lifetimes', async () => {
+  const f = harness(optimized, {
+    width: 320,
+    height: 180,
+    dpr: 1,
+    fine: false,
+    sizing: 'viewport',
+    fps: 45,
+    withFonts: true,
+  });
+  const settle = async () => {
+    for (let i = 0; i < 8; i++) await Promise.resolve();
+  };
+  assert.equal(f.cacheStats().fontListeners, 4, 'both independent caches listen to font changes');
+  f.control.start();
+  await settle();
+  f.flushAtlases();
+  assert(f.cacheStats().pixels > 0);
+  f.step(1);
+  const ready = f.cacheStats();
+  assert.equal(ready.measurements, new Set(MATRIX_CHARACTERS).size * 3);
+  assert(ready.copies > 0, 'exercise ready head atlases together with clipping');
+  f.step(40);
+  assert.equal(f.cacheStats().measurements, ready.measurements);
+  f.fontEvent('loading', 'loading');
+  assert.equal(f.cacheStats().pixels, 0, 'release old font rasters immediately');
+  const copies = f.cacheStats().copies;
+  f.step(80);
+  assert.equal(f.cacheStats().copies, copies, 'loading uses native heads');
+  assert.equal(
+    f.cacheStats().measurements,
+    ready.measurements,
+    'loading bypasses clipping metrics'
+  );
+  f.fontEvent('loadingdone', 'loaded');
+  await settle();
+  f.flushAtlases();
+  f.step(120);
+  assert.equal(
+    f.cacheStats().measurements,
+    ready.measurements * 2,
+    'font event invalidated ink metrics'
+  );
+  assert(f.cacheStats().copies > copies, 'new font atlases are usable again');
+  f.fontEvent('loading', 'loading');
+  f.fontEvent('loadingdone', 'loaded');
+  await settle();
+  assert(f.cacheStats().idleTasks > 0);
+  f.control.dispose();
+  f.control.dispose();
+  const disposed = f.cacheStats();
+  assert.deepEqual(
+    {
+      listeners: disposed.fontListeners,
+      pixels: disposed.pixels,
+      tasks: disposed.idleTasks,
+      frames: disposed.frames,
+    },
+    { listeners: 0, pixels: 0, tasks: 0, frames: 0 }
+  );
+  f.fontEvent('loadingdone', 'loaded');
+  await settle();
+  f.flushAtlases();
+  f.step(160);
+  assert.deepEqual(f.cacheStats(), disposed, 'late font events cannot revive disposed work');
+});
+
+test('offscreen clipping preserves visible draw order, randomness and frame subscriptions', (t) => {
+  const options = { width: 1440, height: 900, dpr: 2, fine: false, sizing: 'viewport', fps: 45 };
+  const before = harness(baseline, options),
+    after = harness(optimized, { ...options, clip: true });
+  assert.deepEqual(after.snapshot(true), before.snapshot(true));
+  before.control.start();
+  after.control.start();
+  for (let frame = 1; frame <= 600; frame++) {
+    if (frame === 300) {
+      before.resize();
+      after.resize();
+    }
+    const time = (frame * 1000) / 60;
+    before.step(time);
+    after.step(time);
+    assert.deepEqual(after.snapshot(true), before.snapshot(true));
+    assert.deepEqual(after.notifications, before.notifications);
+  }
+  assert(after.stats.glyphs < before.stats.glyphs * 0.8);
+  t.diagnostic(
+    JSON.stringify({ beforeTextCalls: before.stats.glyphs, afterTextCalls: after.stats.glyphs })
+  );
+  before.control.dispose();
+  after.control.dispose();
+});
 
 for (const options of [
   { width: 1440, height: 900, dpr: 1, fine: true, sizing: 'viewport', fps: 45 },

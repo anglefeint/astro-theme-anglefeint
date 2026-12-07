@@ -85,6 +85,7 @@ async function fixture(
       initSectionLinks: init('sections'),
       initImagePreview: init('images'),
       initReadProgress: init('progress'),
+      initArticleDecorations: init('decorations'),
     }
   );
   const flush = () => {
@@ -114,7 +115,7 @@ test('live motion changes replace only animation resources and preserve deferred
     assert.equal(f.active.get(name), true);
   f.change(false);
   f.flush();
-  for (const name of ['copy', 'sections', 'images', 'progress'])
+  for (const name of ['copy', 'sections', 'images', 'progress', 'decorations'])
     assert.equal(f.calls.filter(([n]) => n === name).length, 1);
   for (const name of ['hero', 'network', 'tv', 'interactions'])
     assert.equal(f.active.get(name), false);
@@ -180,7 +181,10 @@ test('failed motion startup releases its listener/resources without removing rea
     globalThis.console.warn = warn;
   }
   assert.equal(warnings.length, 1);
-  assert.deepEqual([...f.active.keys()], ['chrome', 'copy', 'sections', 'images', 'progress']);
+  assert.deepEqual(
+    [...f.active.keys()],
+    ['chrome', 'copy', 'sections', 'images', 'progress', 'decorations']
+  );
   const count = f.calls.length;
   f.change(true);
   f.window.dispatchEvent(new globalThis.Event('pageshow'));

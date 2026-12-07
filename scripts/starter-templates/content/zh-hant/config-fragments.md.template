@@ -4,7 +4,7 @@ title: '設定字典：Fragments'
 subtitle: '碎片列表、首頁預覽、獨立評論與穩定連結。'
 description: '依實際實作查閱 Fragments 開關、分頁、評論、介面文字和內容欄位，區分有效設定與目前未使用欄位。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -122,13 +122,13 @@ i18n: {
 
 ## Fragments 還會用到哪些通用設定？
 
-| 路徑                                                                                                           | 預設值與作用                                             | 限制、範例與完整說明                                                                                                                                               |
-| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `theme.pagination.*`                                                                                           | 共用 Blog List 的八個分頁欄位及預設值                    | 多于一頁才顯示分頁；如 `theme: { pagination: { windowSize: 5 } }`。型別、範圍和逐欄位範例見[分頁設定](/zh-hant/blog/config-blog-list/#pagination-window)及其後各節 |
-| `i18n.locales.<locale>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string，內建目前語言文字，控制碎片分頁的可見及無障礙文字 | 如 `previous: '上一頁'`；見[分頁文字字典](/zh-hant/blog/config-blog-list/#pagination-messages)，不要改同名 fragments 欄位                                          |
-| `i18n.locales.<locale>.messages.blog.backToTop`                                                                | string，內建目前語言文字                                 | 完整列表回到頂端按鈕；如 `backToTop: '回到頂端'`，見[文章介面文字](/zh-hant/blog/config-article/#article-messages)                                                 |
-| `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string，內建目前語言文字                                 | 首頁視窗底部歸檔連結的無障礙名稱還會結合碎片標題；如 `viewAll: '查看全部'`，見[首頁文字](/zh-hant/blog/config-home/#home-messages)                                 |
-| `theme.math.enabled`                                                                                           | boolean / `true`                                         | 完整列表按目前頁內容決定是否需要數學樣式；如 `theme: { math: { enabled: false } }`，見[數學開關](/zh-hant/blog/config-article/#feature-switches)                   |
+| 路徑                                                                                                           | 預設值與作用                                                                         | 限制、範例與完整說明                                                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `theme.pagination.*`                                                                                           | 共用 windowSize、showJumpThreshold 與 jump 設定；style.* 不影響獨立 StarCraft 分頁。 | 多于一頁才顯示分頁；如 `theme: { pagination: { windowSize: 5 } }`。型別、範圍和逐欄位範例見[分頁設定](/zh-hant/blog/config-blog-list/#pagination-window)及其後各節 |
+| `i18n.locales.<locale>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string，內建目前語言文字，控制碎片分頁的可見及無障礙文字                             | 如 `previous: '上一頁'`；見[分頁文字字典](/zh-hant/blog/config-blog-list/#pagination-messages)，不要改同名 fragments 欄位                                          |
+| `i18n.locales.<locale>.messages.blog.backToTop`                                                                | string，內建目前語言文字                                                             | 完整列表回到頂端按鈕；如 `backToTop: '回到頂端'`，見[文章介面文字](/zh-hant/blog/config-article/#article-messages)                                                 |
+| `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string，內建目前語言文字                                                             | 首頁視窗底部歸檔連結的無障礙名稱還會結合碎片標題；如 `viewAll: '查看全部'`，見[首頁文字](/zh-hant/blog/config-home/#home-messages)                                 |
+| `theme.math.enabled`                                                                                           | boolean / `true`                                                                     | 完整列表按目前頁內容決定是否需要數學樣式；如 `theme: { math: { enabled: false } }`，見[數學開關](/zh-hant/blog/config-article/#feature-switches)                   |
 
 `theme.comments` 的完整公共參數見[Giscus 評論字典](/zh-hant/blog/config-comments/)；本篇明確列出碎片需要的連線欄位和綁定差異，不把文章的映射設定當成碎片設定。`theme.toc.enabled`、文章 OUTPUT、Red Queen 等文章功能不控制碎片列表；碎片也沒有 Blog List 的 Cards/List 切換。
 
@@ -164,10 +164,10 @@ title: '今天的小發現'
 
 這些行為由實作決定，目前沒有額外公開欄位：
 
-- **首頁條數：** 目前語言最新三條，不足三條就顯示實際數量。底部是「目前顯示條數 / 目前語言總數」的歸檔連結；不會讀取其他語言補足數量。
+- **首頁條數：** 首頁初始呈現目前語言最多三條。底部顯示預覽目前頁／總頁數、前後頁與跳頁控制項，並保留獨立歸檔連結；後續內容按每頁三條按需載入，不讀取其他語言補足。
 - **首頁摘要：** 從呈現後的內容提取文字、第一張可用 HTTP(S) 圖片及第一個程式碼塊。文字最多 180 個 Unicode 碼點；程式碼最多 8 行、800 個碼點，超出追加省略號。視窗卡片限制預覽高度，超出的部分不顯示；完整內容仍在列表中。標題單獨顯示。不是完整 Markdown 呈現，也沒有可設定的 previewCount 或 previewHeight。
 - **圖片：** 支援處理的本機圖片通過已有圖片清單提供尺寸和 srcset；遠程或不支援處理的圖片不保證自動最佳化。完整列表每頁第一張圖片 eager / high，其余圖片 lazy，統一非同步解碼。準備原圖、生成尺寸和檢查產物見[圖片教學](/zh-hant/blog/starter-guide-images/)，不需要手動給碎片添加 heroImage。
-- **穩定連結：** 分享地址是 `/<locale>/fragments/#<ID>`。腳本通過定位索引找到目前頁，必要時跳轉；新增內容或調整 pageSize 後仍按 ID 定位。刪除內容或改 ID 無法保留原目標。關閉 JavaScript 後一般分頁仍可使用，跨頁自動定位與複製按鈕不可相依。
+- **穩定連結：** 日期、複製與分享使用詳情地址 `/<locale>/fragments/<ID>/`。舊 `/<locale>/fragments/#<ID>` 連結繼續使用定位索引。一般詳情連結無需 JavaScript；複製／分享與舊雜湊跨頁定位依賴 JavaScript。保留 ID 才能維持連結及討論關聯。
 - **語言切換：** 列表的語言切換連結進入目標語言的碎片首頁，不保證直接定位同 ID 的譯文。
 - **公開內容：** 碎片 Markdown 聚合出口是 `/<locale>/fragments/index.md`。它不是站內搜尋或文章 RSS 的啟用開關；公開內容不要放敏感資訊。
 

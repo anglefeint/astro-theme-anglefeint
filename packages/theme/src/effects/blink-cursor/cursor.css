@@ -51,3 +51,7 @@
     animation: none !important;
   }
 }
+
+[data-effect-cursor][data-motion-paused] {
+  animation-play-state: paused;
+}

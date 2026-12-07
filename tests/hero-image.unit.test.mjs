@@ -6,7 +6,7 @@ function fixture(
   t,
   { cached = true, reduced = false, contextAvailable = true, edgeFailure = false, idle = true } = {}
 ) {
-  const saved = ['window', 'document', 'IntersectionObserver'].map((key) => [
+  const saved = ['window', 'document', 'IntersectionObserver', 'Image'].map((key) => [
     key,
     Object.getOwnPropertyDescriptor(globalThis, key),
   ]);
@@ -74,7 +74,13 @@ function fixture(
     complete: cached,
     naturalWidth: 1200,
     naturalHeight: 600,
-    currentSrc: '/first.webp',
+    currentSrc: 'https://site.test/first.webp',
+    dataset: {
+      edgeSources: JSON.stringify({
+        '/first.webp': '/first.edge.webp',
+        '/second.webp': '/second.edge.webp',
+      }),
+    },
   });
   const root = {
     dataset: {},
@@ -90,6 +96,7 @@ function fixture(
   };
   const document = Object.assign(new globalThis.EventTarget(), {
     hidden: false,
+    baseURI: 'https://site.test/',
     readyState: 'complete',
     querySelector: () => root,
     createElement: makeCanvas,
@@ -111,6 +118,13 @@ function fixture(
       requestIdleCallback: schedule(idles),
       cancelIdleCallback: (id) => idles.delete(id),
     });
+  globalThis.Image = class {
+    naturalWidth = 600;
+    naturalHeight = 300;
+    async decode() {
+      if (edgeFailure) throw new Error('missing edge derivative');
+    }
+  };
   globalThis.window = window;
   globalThis.document = document;
   globalThis.IntersectionObserver = class {
@@ -158,11 +172,21 @@ function fixture(
     idles,
     dispose,
     step,
-    prepare: () => flush(idles),
-    flushTimers: () => flush(timers),
-    resize: () => {
+    prepare: async () => {
+      flush(idles);
+      await Promise.resolve();
+      await Promise.resolve();
+    },
+    flushTimers: async () => {
+      flush(timers);
+      await Promise.resolve();
+      await Promise.resolve();
+    },
+    resize: async () => {
       window.dispatchEvent(new globalThis.Event('resize'));
       flush(timers);
+      await Promise.resolve();
+      await Promise.resolve();
     },
     load: () => {
       image.complete = true;
@@ -178,16 +202,15 @@ function fixture(
 }
 
 for (const cached of [false, true]) {
-  test(`intro reuses the ${cached ? 'cached' : 'loading'} DOM image, then stops and releases all backing buffers`, (t) => {
+  test(`intro reuses the ${cached ? 'cached' : 'loading'} DOM image, then stops and releases all backing buffers`, async (t) => {
     const f = fixture(t, { cached });
     assert.equal(f.stats().contextCalls, 0, 'ordinary image paints before deferred preparation');
     if (!cached) {
-      assert.equal(f.idles.size, 0);
       f.load();
     }
-    f.prepare();
+    await f.prepare();
     assert.equal(f.root.dataset.heroState, 'intro');
-    assert.equal(f.buffers.length, 5);
+    assert.equal(f.buffers.length, 3);
     const sourceDraw = f.draws.find((args) => args[0] === f.image);
     assert.equal(sourceDraw.length, 5, 'draw the complete source without source-pixel cropping');
     assert.deepEqual(sourceDraw.slice(1), [0, 0, 32, 16]);
@@ -201,10 +224,10 @@ for (const cached of [false, true]) {
     assert.equal(f.frames.size + f.timers.size + f.idles.size, 0);
     assert.ok(f.buffers.every((c) => c.width === 0 && c.height === 0));
     const before = f.stats();
-    f.image.currentSrc = '/second.webp';
+    f.image.currentSrc = 'https://site.test/second.webp';
     f.load();
     f.rect.width = 40;
-    f.resize();
+    await f.resize();
     f.hidden(true);
     f.hidden(false);
     f.visible(false);
@@ -218,38 +241,40 @@ for (const cached of [false, true]) {
   });
 }
 
-test('intro retains same-size reuse, DPR cap, resize debounce and same-size image refresh', (t) => {
+test('intro retains same-size reuse, DPR cap, resize debounce and same-size image refresh', async (t) => {
   const f = fixture(t);
-  f.prepare();
+  await f.prepare();
   const before = f.stats();
-  for (let i = 0; i < 5; i++) f.resize();
+  for (let i = 0; i < 5; i++) await f.resize();
   assert.deepEqual(f.stats(), before);
   f.rect.width = 40;
-  f.resize();
+  await f.resize();
   assert.equal(f.canvas.width, 40);
-  assert.equal(f.stats().reads, before.reads + 1);
+  assert.equal(f.stats().reads, 0);
   f.window.devicePixelRatio = 2;
-  f.resize();
+  await f.resize();
   assert.equal(f.canvas.width, 80);
   assert.equal(f.canvas.height, 32);
   const capped = f.stats();
   f.window.devicePixelRatio = 3;
-  f.resize();
+  await f.resize();
   assert.deepEqual(f.stats(), capped);
   f.rect.width = 40.1;
-  f.resize();
+  await f.resize();
   assert.equal(f.canvas.style.width, '40.1px');
   assert.deepEqual(f.stats(), capped);
   f.image.naturalWidth = 1600;
   f.image.naturalHeight = 800;
   f.load();
-  assert.equal(f.stats().reads, capped.reads + 1);
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(f.stats().reads, 0);
   assert.deepEqual(
     f.draws
       .filter((a) => a[0] === f.image)
       .at(-1)
       .slice(1, 5),
-    [0, -2, 40, 20]
+    [0, -4, 80, 40]
   );
   for (let i = 0; i < 3; i++) f.window.dispatchEvent(new globalThis.Event('resize'));
   assert.equal(f.timers.size, 1);
@@ -261,15 +286,19 @@ for (const [label, imageSize, viewport, dpr] of [
   ['desktop wide monitor', [1200, 675], [600, 200], 1],
   ['portrait source', [600, 1200], [320, 160], 2],
 ]) {
-  test(`whole-source cover drawing remains centered for ${label}`, (t) => {
+  test(`whole-source cover drawing remains centered for ${label}`, async (t) => {
     const f = fixture(t);
     [f.image.naturalWidth, f.image.naturalHeight] = imageSize;
     [f.rect.width, f.rect.height] = viewport;
     f.window.devicePixelRatio = dpr;
-    f.prepare();
+    await f.prepare();
     const draws = f.draws.filter((args) => args[0] === f.image);
-    assert.equal(draws.length, 2, 'base and edge rasterization share whole-source drawing');
-    const targets = [f.buffers[1], f.buffers[4]];
+    assert.equal(
+      draws.length,
+      1,
+      'base rasterization draws the whole responsive source; edges are prebuilt'
+    );
+    const targets = [f.buffers[1]];
     draws.forEach((args, index) => {
       assert.equal(args.length, 5, 'responsive source coordinates must not be supplied');
       const [, x, y, width, height] = args;
@@ -287,9 +316,9 @@ for (const [label, imageSize, viewport, dpr] of [
   });
 }
 
-test('offscreen and hidden states pause intro and CSS ambient; completion never restarts the loop', (t) => {
+test('offscreen and hidden states pause intro and CSS ambient; completion never restarts the loop', async (t) => {
   const f = fixture(t);
-  f.prepare();
+  await f.prepare();
   f.step(100);
   f.visible(false);
   assert.equal(f.frames.size, 0);
@@ -308,28 +337,28 @@ test('offscreen and hidden states pause intro and CSS ambient; completion never 
   assert.equal(f.frames.size, 0);
 });
 
-test('reduced motion uses the ordinary image without creating contexts or scheduling intro work', (t) => {
+test('reduced motion uses the ordinary image without creating contexts or scheduling intro work', async (t) => {
   const f = fixture(t, { reduced: true });
   f.load();
-  f.resize();
+  await f.resize();
   assert.equal(f.root.dataset.heroState, 'steady');
   assert.equal(f.stats().contextCalls, 0);
   assert.equal(f.frames.size + f.idles.size + f.timers.size, 0);
 });
 
-test('missing Canvas support retains the steady ordinary image', (t) => {
+test('missing Canvas support retains the steady ordinary image', async (t) => {
   const f = fixture(t, { contextAvailable: false });
-  f.prepare();
+  await f.prepare();
   assert.equal(f.root.dataset.heroState, 'steady');
   assert.equal(f.frames.size, 0);
 });
 
-test('edge preparation failure releases buffers and falls back to the ordinary image', (t) => {
+test('edge preparation failure releases buffers and falls back to the ordinary image', async (t) => {
   const warn = globalThis.console.warn;
   globalThis.console.warn = () => {};
   try {
     const f = fixture(t, { edgeFailure: true });
-    f.prepare();
+    await f.prepare();
     assert.equal(f.root.dataset.heroState, 'steady');
     assert.ok(f.buffers.every((c) => c.width === 0 && c.height === 0));
     assert.equal(f.frames.size, 0);
@@ -338,10 +367,10 @@ test('edge preparation failure releases buffers and falls back to the ordinary i
   }
 });
 
-test('load/timer fallback and image errors end without leaving deferred work', (t) => {
+test('load/timer fallback and image errors end without leaving deferred work', async (t) => {
   const f = fixture(t, { idle: false });
   assert.equal(f.timers.size, 1);
-  f.flushTimers();
+  await f.flushTimers();
   assert.equal(f.frames.size, 1);
   f.image.dispatchEvent(new globalThis.Event('error'));
   assert.equal(f.root.dataset.heroState, 'steady');
@@ -349,10 +378,10 @@ test('load/timer fallback and image errors end without leaving deferred work', (
 });
 
 for (const prepared of [false, true]) {
-  test(`disposal cancels pending work and releases prepared=${prepared} intro`, (t) => {
+  test(`disposal cancels pending work and releases prepared=${prepared} intro`, async (t) => {
     const f = fixture(t);
     if (prepared) {
-      f.prepare();
+      await f.prepare();
       f.window.dispatchEvent(new globalThis.Event('resize'));
     }
     f.dispose();
@@ -362,7 +391,7 @@ for (const prepared of [false, true]) {
     if (prepared) assert.ok(f.buffers.every((c) => c.width === 0 && c.height === 0));
     const before = f.stats();
     f.load();
-    f.resize();
+    await f.resize();
     assert.deepEqual(f.stats(), before);
   });
 }

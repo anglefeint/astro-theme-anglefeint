@@ -92,7 +92,8 @@ export function initAboutModals(
       if (template) modalBody.replaceChildren(template.content.cloneNode(true));
       modalEl.classList.add('hacker-modal-wide');
       cleanupScripts = mountScriptFolders(modalBody, runtimeConfig.scriptFolderLabels || {});
-    } else if (data.type === 'progress') cleanupProgress = renderProgressModal(modalBody);
+    } else if (data.type === 'progress')
+      cleanupProgress = renderProgressModal(modalBody, prefersReducedMotion);
     shell.open();
   }
   const listeners = new AbortController();
