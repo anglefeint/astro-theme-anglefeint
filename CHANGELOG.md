@@ -13,6 +13,13 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.41.5] - 2026-12-08
+
+- Tighten Cyber spotlight backing rectangles at build time while retaining finite reach, pivots and sweep timing. Prepare Tags beam colors instead of filtering the complete light host; retain group opacity and separate scene ownership. Raster edges can differ from the old rendering.
+- Remove low-value full-screen glitch, faint haze and ambient flicker layers. Merge the main fog tint into the static base, retaining background depth without its independent node or drifting/breathing clock.
+- Keep Blog/Tag selected-card glow stationary, choose the Blog Tags shortcut accent once per mount, and remove clipped image-level outer shadows. Retain rain, sweeping beams, cover crossfade/scan, cut corners, keyboard feedback and cached-page/disposal boundaries.
+- No configuration, dependency or project-schema migration is required. Custom CSS targeting removed decorative layers must be adjusted. Local Firefox measurements show environment-specific GPU-time reductions, not universal device-utilization or input-latency gains. See the [release record](docs/releases/0.41.5.md).
+
 ## [0.41.4] - 2026-12-08
 
 - Replace the article network Canvas color filter with a module-owned, once-prepared drawing palette; retain geometry, alpha, signals, drawing cadence and lifecycle. Overlapping colors closely approximate the former filter without claiming pixel identity.

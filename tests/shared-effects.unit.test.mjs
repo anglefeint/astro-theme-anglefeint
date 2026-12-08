@@ -167,39 +167,39 @@ test('measurement binding reads shared sources once per frame, skips equal write
   assert.equal(second.values.has('--nav'), false);
 });
 
-test('tag shortcut owns one timer and binding, pauses locally and restores original colors on disposal', async (t) => {
+test('static tag accent survives cached pages without timers and restores authored state on disposal', (t) => {
   const f = fixture(t),
     link = new Node();
   link.classList.add('neon-v4', 'tag');
   const dispose = mountTagShortcut(link);
   f.cleanup.push(dispose);
   assert.equal(mountTagShortcut(link), dispose);
-  assert.equal(f.intervals.size, 1);
-  assert.equal([...f.intervals.values()][0].delay, 3000);
-  f.intersections[0].callback([{ target: link, isIntersecting: false }]);
-  assert.equal(f.intervals.size, 0);
-  f.intersections[0].callback([{ target: link, isIntersecting: true }]);
-  assert.equal(f.intervals.size, 1);
+  const colors = [...link.classList];
+  assert.equal(colors.filter((name) => /^neon-v\d+$/.test(name)).length, 1);
+  assert.equal(f.intervals.size + f.frames.size + f.intersections.length, 0);
   emit(link, 'pointerenter');
-  assert.equal(f.intervals.size, 0);
   emit(link, 'pointerleave');
-  assert.equal(f.intervals.size, 1);
   emit(f.viewport, 'pagehide', { persisted: true });
-  assert.equal(f.intervals.size, 0);
   emit(f.viewport, 'pageshow');
-  assert.equal(f.intervals.size, 1);
-  emit(link, 'focusout');
+  emit(f.page, 'visibilitychange');
+  assert.deepEqual([...link.classList], colors);
+  assert.equal(mountTagShortcut(link), dispose);
+  assert.equal(f.intervals.size + f.frames.size + f.intersections.length, 0);
   dispose();
-  await Promise.resolve();
-  assert.equal(f.intervals.size, 0);
-  assert.ok(f.intersections[0].disconnected);
+  dispose();
   assert.deepEqual([...link.classList].sort(), ['neon-v4', 'tag']);
   assert.equal(link.hasAttribute('data-color-ready'), false);
+  link.setAttribute('data-color-ready', 'authored');
   const next = mountTagShortcut(link);
   f.cleanup.push(next);
   assert.notEqual(next, dispose);
   emit(f.page, 'astro:before-swap');
-  assert.equal(f.intervals.size, 0);
+  assert.deepEqual([...link.classList].sort(), ['neon-v4', 'tag']);
+  assert.equal(link.getAttribute('data-color-ready'), 'authored');
+  const final = mountTagShortcut(link);
+  f.cleanup.push(final);
+  emit(f.viewport, 'pagehide', { persisted: false });
+  assert.deepEqual([...link.classList].sort(), ['neon-v4', 'tag']);
 });
 
 test('shared decorations pause only CSS clocks and keep cached-page bindings alive', (t) => {

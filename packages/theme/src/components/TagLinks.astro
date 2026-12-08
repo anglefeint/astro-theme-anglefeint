@@ -120,9 +120,7 @@ const items = cleanTags(tags);
     line-height: 1.4;
     text-decoration: none;
     transform-origin: right center;
-    transition:
-      color 1.5s ease,
-      transform 160ms ease;
+    transition: transform 160ms ease;
   }
   .tag-links.tag-shortcut a span {
     display: inline-block;
@@ -136,9 +134,6 @@ const items = cleanTags(tags);
     text-decoration: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .tag-links.tag-shortcut a span {
-      animation: none;
-    }
     .tag-links.tag-shortcut a {
       transition: none;
     }

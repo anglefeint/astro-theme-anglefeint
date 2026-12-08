@@ -1,0 +1,78 @@
+.cyber-spotlight {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+  z-index: var(--spotlight-layer, 0);
+  --beam-soft: 120, 192, 255;
+  --beam-mid: 96, 182, 255;
+  --beam-core: 206, 234, 255;
+}
+.cyber-spotlight[data-sizing='viewport'] {
+  position: fixed;
+}
+.cyber-spotlight-surface {
+  --spotlight-size: calc(hypot(100cqw, 100cqh) * 1.3 / 1.41421356);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--spotlight-size);
+  height: var(--spotlight-size);
+  contain: layout paint;
+}
+.cyber-spotlight-tl,
+.cyber-spotlight-tr {
+  position: absolute;
+  top: calc(var(--spotlight-size) * var(--beam-top));
+  left: 0;
+  width: calc(var(--spotlight-size) * var(--beam-width));
+  height: calc(var(--spotlight-size) * var(--beam-height));
+  transform-origin: 0 var(--beam-pivot);
+  background: conic-gradient(
+    from 0deg at 0 var(--beam-pivot),
+    transparent 0deg 81.5deg,
+    rgba(var(--beam-soft), 0.18) 83.5deg,
+    rgba(var(--beam-mid), 0.32) 86.5deg,
+    rgba(var(--beam-core), 0.92) 89.5deg,
+    rgba(var(--beam-mid), 0.32) 92.5deg,
+    rgba(var(--beam-soft), 0.18) 95.5deg,
+    transparent 98.5deg 360deg
+  );
+}
+.cyber-spotlight-tl {
+  animation: cyber-spotlight-sweep-tl var(--spotlight-left-duration, 12s) ease-in-out infinite;
+}
+.cyber-spotlight-tr {
+  left: 100%;
+  animation: cyber-spotlight-sweep-tr var(--spotlight-right-duration, 24s) ease-in-out infinite;
+  animation-delay: -1.5s;
+}
+@keyframes cyber-spotlight-sweep-tl {
+  0%,
+  100% {
+    transform: rotate(calc(var(--beam-angle) + 50deg));
+  }
+  50% {
+    transform: rotate(calc(var(--beam-angle) - 50deg));
+  }
+}
+@keyframes cyber-spotlight-sweep-tr {
+  0%,
+  100% {
+    transform: rotate(calc(var(--beam-angle) - 60deg));
+  }
+  50% {
+    transform: rotate(calc(var(--beam-angle) + 60deg));
+  }
+}
+[data-spotlight-paused] .cyber-spotlight-tl,
+[data-spotlight-paused] .cyber-spotlight-tr {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cyber-spotlight-tl,
+  .cyber-spotlight-tr {
+    animation: none;
+    transform: rotate(var(--beam-angle));
+  }
+}

@@ -485,30 +485,30 @@ test('hidden signals bind configured text and reveal only the selected DOM subtr
   await expect(first).not.toHaveAttribute('data-hidden-signal');
 });
 
-test('Cyber environment retains six independent CSS layers without a page shell', async ({
-  page,
-}) => {
+test('Cyber environment retains two static CSS layers without a page shell', async ({ page }) => {
   await page.goto(`${origin}/effects-test/`);
   await page.waitForFunction(() => window.effectFixture);
   const first = page.locator('#environment-first'),
     second = page.locator('#environment-second');
-  await expect(first.locator('[data-cyber-layer]')).toHaveCount(6);
-  await expect(first.locator('[data-cyber-layer=fog]')).toHaveCSS('animation-duration', '20s');
-  await expect(first.locator('[data-cyber-layer=glitch]')).toHaveCSS('animation-duration', '12s');
+  await expect(first.locator('[data-cyber-layer]')).toHaveCount(2);
+  await expect(first.locator('[data-cyber-layer=fog]')).toHaveCount(0);
+  await expect(first.locator('[data-cyber-layer=base]')).toHaveCSS('animation-name', 'none');
   await page.evaluate(() => window.effectFixture.environments[0].pause());
-  await expect(first.locator('[data-cyber-layer=flicker]')).toHaveCSS(
-    'animation-play-state',
-    'paused'
+  await expect(first.locator('[data-cyber-layer=base]')).toHaveAttribute(
+    'data-environment-paused',
+    ''
   );
-  await expect(second.locator('[data-cyber-layer=flicker]')).toHaveCSS(
-    'animation-play-state',
-    'running'
+  await expect(second.locator('[data-cyber-layer=base]')).not.toHaveAttribute(
+    'data-environment-paused'
+  );
+  await page.evaluate(() => window.effectFixture.environments[0].resume());
+  await expect(first.locator('[data-cyber-layer=base]')).not.toHaveAttribute(
+    'data-environment-paused'
   );
   await page.evaluate(() => window.effectFixture.environments[0].dispose());
   await expect(first.locator('[data-cyber-layer]')).toHaveCount(0);
   await expect(first.locator('span')).toHaveText('Keep this content');
-  await expect(second.locator('[data-cyber-layer]')).toHaveCount(6);
+  await expect(second.locator('[data-cyber-layer]')).toHaveCount(2);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(second.locator('[data-cyber-layer=glitch]')).toBeHidden();
-  await expect(second.locator('[data-cyber-layer=fog]')).toHaveCSS('animation-name', 'none');
+  await expect(second.locator('[data-cyber-layer=base]')).toHaveCSS('animation-name', 'none');
 });

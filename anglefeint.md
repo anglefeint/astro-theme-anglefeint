@@ -89,7 +89,7 @@ machine_summary: Current Chinese overview of the Anglefeint Astro theme reposito
 
 默认语言首页由 `i18n.routing.defaultLocalePrefix` 控制：`always` 时 `/` 重定向到 `/<default-locale>/`；`never` 时反向。这个设置不移除博客、标签等路由的语言前缀。
 
-这里的首页跳转是静态 HTML meta refresh，并带 canonical 和 noindex，不是主题实现的服务端 301/302。博客列表与两个标签路由通过 [CyberAtmosphere](packages/theme/src/components/CyberAtmosphere.astro) 共用雨滴/尘埃初始化；标签页保留光柱和闪烁，使用更柔和的冰蓝/淡紫配色与较慢扫光。系统减少动态效果时，标签页保留静态背景，隐藏雨滴/尘埃/故障闪烁并停止背景动画。
+这里的首页跳转是静态 HTML meta refresh，并带 canonical 和 noindex，不是主题实现的服务端 301/302。博客列表与两个标签路由通过 [CyberAtmosphere](packages/theme/src/components/CyberAtmosphere.astro) 挂载雨滴，当前不挂载尘埃；通用雨／尘埃适配器仍支持独立使用。双光柱由 CyberShell 挂载，标签页使用更柔和的冰蓝／淡紫配色与较慢扫光。全屏故障闪光、淡薄雾及闪动光晕已删除，主要雾光静态并入底色；环境只有底色和暗角两层。卡片选中时稳定发光，Tags 快捷入口每次挂载只选一次固定霓虹色，封面仍保留一次扫线和悬停变色。系统减少动态效果时隐藏雨、停止光柱扫动，保留静态背景和反馈。实现边界见 [视觉参考](docs/VISUAL_SYSTEMS.md#2-blog-list-bodycyber-page) 与 [复用效果](docs/REUSABLE_EFFECTS.md#cyber-environment)。
 
 ## 3. 阅读与内容发现
 

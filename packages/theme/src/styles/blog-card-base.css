@@ -113,22 +113,14 @@ body.cyber-page ul li img {
   display: block;
   width: 100%;
   height: auto;
-  transition: box-shadow 0.3s;
 }
 /* Animated/SVG covers keep their original CSS fallback rather than losing motion. */
 body.cyber-page ul li .img-wrapper:not([data-blog-cover-toned]) img {
   filter: saturate(0.75) contrast(1.05) brightness(0.88) sepia(0.15) hue-rotate(-2deg);
-  transition:
-    filter 0.3s,
-    box-shadow 0.3s;
+  transition: filter 0.3s;
 }
 body.cyber-page ul li > .blog-entry:hover .img-wrapper:not([data-blog-cover-toned]) img {
   filter: saturate(0.88) contrast(1.11) brightness(0.94) sepia(0.08) hue-rotate(-6deg);
-}
-body.cyber-page ul li > .blog-entry:hover img {
-  box-shadow:
-    0 0 15px rgba(116, 194, 255, 0.22),
-    0 0 30px rgba(224, 148, 212, 0.2);
 }
 body.cyber-page .title {
   margin: 0;

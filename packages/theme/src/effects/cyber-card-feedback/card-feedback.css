@@ -47,30 +47,11 @@
     inset 0 0 18px rgba(136, 204, 255, 0.08);
 }
 .blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-within) .cyber-card-glow {
-  animation: cyber-card-glow-opacity 0.45s ease-in-out infinite;
-}
-[data-cyber-paused]
-  .blog-browser[data-view='cards']
-  .blog-entry:is(:hover, :focus-within)
-  .cyber-card-glow {
-  animation-play-state: paused;
-}
-@keyframes cyber-card-glow-opacity {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
   .cyber-cover-scan {
     display: none;
     transition: none;
-  }
-  .blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-within) .cyber-card-glow {
-    animation: none;
-    opacity: 1;
   }
 }
