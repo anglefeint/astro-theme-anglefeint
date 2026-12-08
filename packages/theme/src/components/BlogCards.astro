@@ -132,9 +132,7 @@ const eagerCovers = new Set(
                       fetchpriority: eagerCovers.has(post.id) ? 'high' : 'auto',
                       decoding: 'async',
                       sizes:
-                        index === 0
-                          ? '(max-width: 1344px) calc(100vw - 4rem), 1248px'
-                          : '(max-width: 720px) calc(100vw - 4rem), (max-width: 1100px) calc((100vw - 6rem) / 2), (max-width: 1344px) calc((100vw - 8rem) / 3), 400px',
+                        '(max-width: 720px) calc(100vw - 4rem), (max-width: 1100px) calc((100vw - 6rem) / 2), (max-width: 1344px) calc((100vw - 8rem) / 3), 400px',
                       alt: '',
                     }}
                     hover={cover.hover}

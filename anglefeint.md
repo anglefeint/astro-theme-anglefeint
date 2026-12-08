@@ -89,7 +89,7 @@ machine_summary: Current Chinese overview of the Anglefeint Astro theme reposito
 
 默认语言首页由 `i18n.routing.defaultLocalePrefix` 控制：`always` 时 `/` 重定向到 `/<default-locale>/`；`never` 时反向。这个设置不移除博客、标签等路由的语言前缀。
 
-这里的首页跳转是静态 HTML meta refresh，并带 canonical 和 noindex，不是主题实现的服务端 301/302。博客列表与两个标签路由通过 [CyberAtmosphere](packages/theme/src/components/CyberAtmosphere.astro) 挂载雨滴，当前不挂载尘埃；通用雨／尘埃适配器仍支持独立使用。双光柱由 CyberShell 挂载，标签页使用更柔和的冰蓝／淡紫配色与较慢扫光。全屏故障闪光、淡薄雾及闪动光晕已删除，主要雾光静态并入底色；环境只有底色和暗角两层。卡片选中时稳定发光，Tags 快捷入口每次挂载只选一次固定霓虹色，封面仍保留一次扫线和悬停变色。系统减少动态效果时隐藏雨、停止光柱扫动，保留静态背景和反馈。实现边界见 [视觉参考](docs/VISUAL_SYSTEMS.md#2-blog-list-bodycyber-page) 与 [复用效果](docs/REUSABLE_EFFECTS.md#cyber-environment)。
+这里的首页跳转是静态 HTML meta refresh，并带 canonical 和 noindex，不是主题实现的服务端 301/302。博客列表与两个标签路由通过 [CyberAtmosphere](packages/theme/src/components/CyberAtmosphere.astro) 挂载雨滴，当前不挂载尘埃；通用雨／尘埃适配器仍支持独立使用。Blog 与标签页均不挂载双光柱；独立光柱由 About 右侧 Searchlights／探照灯入口按需创建，默认关闭，关闭取消动画、移除节点与开启期监听。探照灯在背景终端之上、正文和侧栏之下，开启仅文字／图标变黄。全屏故障闪光、淡薄雾及闪动光晕已删除，主要雾光静态并入底色；环境只有底色和暗角两层。卡片选中时稳定发光，Tags 入口位于共享导航的下拉菜单／移动菜单，封面仍保留一次扫线和悬停变色。系统减少动态效果时隐藏雨，About 开启光柱时保留静态方向，保留静态背景和反馈。实现边界见 [视觉参考](docs/VISUAL_SYSTEMS.md#2-blog-list-bodycyber-page) 与 [复用效果](docs/REUSABLE_EFFECTS.md#cyber-environment)。
 
 ## 3. 阅读与内容发现
 
@@ -225,9 +225,15 @@ Decoder Lab composes `packages/theme/src/components/shared/NetworkBackdrop.astro
 
 以下为 0.36.0 的源码实现，实际 npm/starter/公告状态见[交付记录](docs/releases/0.36.0.md)，不以本地技术检查声称线上性能成绩。原图、个人内容与四种视觉身份保留。
 
-- **持久图片**：Blog 列表/标签、文章主封面与本地 Fragment 图片共用一个派生目录、编码器和哈希规则。dev/本地 doctor 准备，构建与 CI doctor 只读校验并复制；无需部署缓存。CLI 仍是 `prepare-covers [--check]`，生成目录仍为 `src/assets/blog/covers/`。原图与清单/派生文件一起提交。具体输入、格式、回退、定制目录限制与故障处理见[图片工作流](docs/BLOG_COVER_ASSETS.md)。
+- **持久图片**：Blog 列表/标签、文章主封面与本地 Fragment 图片共用一个派生目录、编码器和哈希规则。dev／构建／本地和 CI doctor 均按需准备或复用，显式 --check 与配置同步只读校验；无需部署缓存。CLI 仍是 `prepare-covers [--check]`，生成目录仍为 `src/assets/blog/covers/`。原图与清单/派生文件一起提交。具体输入、格式、回退、定制目录限制与故障处理见[图片工作流](docs/BLOG_COVER_ASSETS.md)。
 - **模块分层**：来源扫描/路径、Markdown 标记、最终 HTML 各自独立；图片集成私有管理清单快照和编译器配置。页面不依赖扫描器/编译器，封面与碎片共用尺寸候选选择和类型。加载优先级和布局尺寸仍由页面负责。
 - **详情封面与公式**：Canvas 复用页面选中的响应式封面，将整张图非等比例拉伸到紧凑监视器内（允许失真，不裁切、不留边），避免另取原图；像素恢复仅在档位或底图变化时重建当前缩图，每帧合成照常执行。文章与碎片分页依据实际渲染公式决定是否加载数学 CSS，代码/价格不按美元符号猜测。
 - **About 首屏与工具**：正文和窗口栏直接显示，按钮绑定后启用；分节标题用完整文字占位。Oracle/解码器按交互加载重资源，显式等待样式/字体，关闭/切换/销毁守卫阻止过期结果激活。机制和源码职责见[About 技术边界](docs/VISUAL_SYSTEMS.md#about-startup-ownership-and-failure-behavior)。
 
 LCP、CLS 和 Speed Index 的候选原因不能直接当作实测结论。旧线上报告不代表当前未发布源码；静态构建、宽高与资源哈希检查也不证明新分数。保留动效，先处理资源、几何占位和加载时机；新测量及用户视觉验收与技术检查分开记录。各轮实际检查见[核对记录](docs/CODE_DOC_AUDIT.md)。
+
+## 当前工作区的归档与预览补充
+
+Blog 与标签结果共用等大 2:1 封面框，完整拉伸原图、允许失真，不裁剪；无首张通栏大图。demo 的 `theme.blogPageSize` 明确为 12，包默认仍为 10，可通过原配置入口修改。卡片保留原色，悬停轻微提亮；封面反光仅在下边缘，青蓝主色搭配电光黄右下切角，未保留试验编号和标题下分隔线。分页按钮由内嵌连续多边形边框绘制，保留原尺寸和跳页。
+
+首页随笔按共享常量每页六条，窗口最多显示三条，在当页内部滚动；底部分页／跳页／全部链接独立固定，单页仍保留。未新增无限滚动。素材修复的原图、母版与过程记录在 design/covers；图片资源更新不等于 npm 已发布。代码对应与证据见 [视觉说明](docs/VISUAL_SYSTEMS.md)、[图片资产](docs/BLOG_COVER_ASSETS.md) 和 [审计记录](docs/CODE_DOC_AUDIT.md)。

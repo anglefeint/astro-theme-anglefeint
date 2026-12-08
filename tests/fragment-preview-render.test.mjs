@@ -47,13 +47,23 @@ test(
         path.join(content, 'Older004.md'),
         '---\nid: Older004\npubDate: 2026-11-09\n---\nOlder preview content.'
       );
+      for (const [id, date] of [
+        ['Older005', '2026-11-08'],
+        ['Older006', '2026-11-07'],
+        ['Older007', '2026-11-06'],
+      ]) {
+        await writeFile(
+          path.join(content, `${id}.md`),
+          `---\nid: ${id}\npubDate: ${date}\n---\nOlder preview content.`
+        );
+      }
       await prepareCovers({ root: fixture.root });
       await fixture.build({ comments: false });
       const doc = parse(await fixture.read('en/index.html'), {
         blockTextElements: { script: true, style: true },
       });
       const entries = doc.querySelectorAll('.fragment-signal-entry');
-      assert.equal(entries.length, 3);
+      assert.equal(entries.length, 6);
       const localImage = entries[0].querySelector('.fragment-signal-thumbnail');
       assert(localImage);
       assert.equal(localImage.getAttribute('alt'), '');
@@ -74,8 +84,13 @@ test(
       for (const entry of entries) assert.equal(entry.querySelector('a'), null);
       assert.equal(entries[0].getAttribute('href'), '/en/fragments/Third003/');
       const root = doc.querySelector('[data-fragment-signal]');
-      assert.equal(root.getAttribute('data-preview-total'), '4');
+      assert.equal(root.getAttribute('data-preview-total'), '7');
       assert(root.querySelector('[data-signal-pager]'));
+      assert.equal(root.querySelector('[data-signal-page-total]').textContent, '2');
+      assert.equal(
+        root.querySelector('.fragment-signal-footer').querySelector('.fragment-signal-scroll'),
+        null
+      );
       assert.equal(root.querySelector('[data-signal-go]').getAttribute('type'), 'submit');
       assert(root.querySelector('[data-signal-go]').getAttribute('aria-label'));
       assert(root.querySelector('[data-signal-go] svg'));
@@ -87,9 +102,9 @@ test(
       );
       const second = JSON.parse(await fixture.read('en/fragments/preview/2.json'));
       assert.equal(second.totalPages, 2);
-      assert.equal(second.totalCount, 4);
+      assert.equal(second.totalCount, 7);
       assert.equal(second.entries.length, 1);
-      assert.equal(second.entries[0].href, '/en/fragments/Older004/');
+      assert.equal(second.entries[0].href, '/en/fragments/Older007/');
       assert.equal(second.entries[0].preview.text, 'Older preview content.');
       const first = JSON.parse(await fixture.read('en/fragments/preview/1.json'));
       assert(first.entries[0].preview.image.src.includes('_blog-covers/'));

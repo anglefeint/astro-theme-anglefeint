@@ -532,7 +532,7 @@ body.page-home .home-hero-copy {
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #83b98f;
+  color: var(--matrix-green);
   margin: 1.2rem 0 0.65rem;
 }
 
@@ -548,7 +548,7 @@ body.page-home .home-hero-copy {
     SFMono-Regular,
     Menlo,
     monospace;
-  color: #76a782;
+  color: #60ff80;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
 }

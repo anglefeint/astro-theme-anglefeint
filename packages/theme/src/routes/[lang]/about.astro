@@ -1,4 +1,5 @@
 ---
+import SpotlightToggle from '@anglefeint/astro-theme/components/about/SpotlightToggle.astro';
 import AboutContents from '@anglefeint/astro-theme/components/about/AboutContents.astro';
 import AboutWindowControls from '@anglefeint/astro-theme/components/about/AboutWindowControls.astro';
 import { ABOUT_CONTACT_ID, ABOUT_SECTION_IDS } from '@anglefeint/astro-theme/utils/about-sections';
@@ -269,6 +270,7 @@ const aboutRuntimeConfig = {
         </svg>
         <span>{messages.nav.about}</span>
       </button>
+      <SpotlightToggle locale={locale} />
     </nav>
 
     <template id="hacker-scripts-folders-tpl">

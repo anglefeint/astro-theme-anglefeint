@@ -5,6 +5,7 @@ import { THEME } from '@anglefeint/site-config/theme';
 import { ENABLED_LOCALES, localePath } from '@anglefeint/site-i18n/config';
 import { fragmentsForLocale } from '../../../../utils/fragments';
 import { fragmentPreview } from '../../../../utils/fragment-preview';
+import { FRAGMENT_PREVIEW_PAGE_SIZE } from '../../../../utils/fragment-preview-pagination.js';
 import { rewriteFragmentImages } from '../../../../covers/fragment-render.mjs';
 import imageData from 'virtual:anglefeint-blog-covers';
 
@@ -13,7 +14,7 @@ export const getStaticPaths = (async () => {
   const all = await getCollection('fragments');
   return ENABLED_LOCALES.flatMap((lang) => {
     const entries = fragmentsForLocale(all, lang);
-    const totalPages = Math.ceil(entries.length / 3);
+    const totalPages = Math.ceil(entries.length / FRAGMENT_PREVIEW_PAGE_SIZE);
     return Array.from({ length: totalPages }, (_, index) => ({
       params: { lang, page: String(index + 1) },
       props: {
@@ -21,7 +22,10 @@ export const getStaticPaths = (async () => {
         page: index + 1,
         totalPages,
         totalCount: entries.length,
-        entries: entries.slice(index * 3, index * 3 + 3),
+        entries: entries.slice(
+          index * FRAGMENT_PREVIEW_PAGE_SIZE,
+          (index + 1) * FRAGMENT_PREVIEW_PAGE_SIZE
+        ),
       },
     }));
   });

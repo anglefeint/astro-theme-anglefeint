@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-08",
+  "tool": "built-in image_gen edit",
+  "purpose": "Reconstruct coherent right-side workstation and waterfront scenery instead of color padding; no CSS or frame changes.",
+  "records": [
+    {
+      "name": "hacker-01",
+      "project": "src/assets/blog/default-covers/hacker-01.webp",
+      "bundled": "packages/theme/src/assets/blog/default-covers/hacker-01.webp",
+      "master": "design/covers/workstation-city-repair-v1/hacker-01-repaired.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 310258,
+      "previousSha256": "155d2b1ffd034cf31ef5c1e4873a6c9fd90314bbbfdc25379f1578112325b676",
+      "repairedSha256": "7ff2d3ead262d5e3ff00848aba1c18aeeba9012479e333770dfb982e45500c10"
+    },
+    {
+      "name": "cyber-03",
+      "project": "src/assets/blog/default-covers/cyber-03.webp",
+      "bundled": "packages/theme/src/assets/blog/default-covers/cyber-03.webp",
+      "master": "design/covers/workstation-city-repair-v1/cyber-03-repaired.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 475244,
+      "previousSha256": "4273620729887f3ca2ccd528e308dca611c55db42c277d12015dc5a6dce87275",
+      "repairedSha256": "cb6ca5e48ee1db849f5786143ab0eb3583f0f549fcc7b20f102275fbf51fbcc3"
+    }
+  ]
+}

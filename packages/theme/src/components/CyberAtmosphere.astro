@@ -17,16 +17,6 @@ const { variant = 'blog' } = Astro.props;
 <style is:global>
   /* Both tag routes share this palette; the blog keeps its original atmosphere. */
   body:has([data-atmosphere='tags']) {
-    /* Prepare hue-rotate(18deg) then saturate(0.7) in the color stops.
-       Group opacity stays separate to preserve the two beams' overlap. */
-    .cyber-spotlight {
-      --beam-soft: 156, 182, 233;
-      --beam-mid: 139, 170, 229;
-      --beam-core: 219, 230, 247;
-      opacity: 0.42;
-      --spotlight-left-duration: 18s;
-      --spotlight-right-duration: 30s;
-    }
     .cyber-rain {
       opacity: 0.7;
       --cyber-rain-background: linear-gradient(

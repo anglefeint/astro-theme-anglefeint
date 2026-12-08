@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-08",
+  "tool": "built-in image_gen edit",
+  "reason": "Continue window density to the right edge; refine depth, translucency and softness to match existing panels.",
+  "source": "src/assets/blog/default-covers/ai-01.webp",
+  "bundled": "packages/theme/src/assets/blog/default-covers/ai-01.webp",
+  "master": "design/covers/right-edge-repair-v2/ai-01-repaired.png",
+  "width": 1774,
+  "height": 887,
+  "bytes": 265178,
+  "previousSha256": "ab56bd04fbba59fe01fc44d7ec765de8752654d30ed2be7b77c9e8495ecc567e",
+  "repairedSha256": "d05483d93767f6653f3975d5fa5e16e8c039d0d0bfbee0ece8d01bad61aa9ac8",
+  "unchangedWaveSha256": "fcc90c6f97f3a988d7ed91fb4e7e2848bf1c138460980cbb0455c92e65465af3"
+}

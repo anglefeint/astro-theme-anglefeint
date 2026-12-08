@@ -45,7 +45,7 @@ Com `theme.fragments.enabled: false`, dev, build e prepare-covers/doctor ignoram
 
 - **Tipo / padrão:** number / `20`.
 - **Estado / efeito:** ativo; controla a paginação completa e o índice de ID para página.
-- **Limites:** deve ser **inteiro seguro de 1 a 100**. Frações, zero, negativos ou valores fora do intervalo geram erro, sem truncamento automático. pageSize é validado mesmo com fragments desativados. A prévia inicial continua com as três entradas mais recentes, independente deste campo e de `theme.homeLatestCount`.
+- **Limites:** deve ser **inteiro seguro de 1 a 100**. Frações, zero, negativos ou valores fora do intervalo geram erro, sem truncamento automático. pageSize é validado mesmo com fragments desativados. A prévia inicial continua com as seis entradas mais recentes, independente deste campo e de `theme.homeLatestCount`.
 - **Exemplo:** `theme: { fragments: { pageSize: 10 } }`.
 
 No mesmo idioma, ordena pubDate do mais novo ao mais antigo e desempata por `localeCompare` do ID. Não ordena por nome de arquivo nem exclui datas futuras. Mudar a quantidade pode mudar a página de um conteúdo; compartilhe o link estável abaixo.
@@ -164,7 +164,7 @@ Escreva o conteúdo aqui. Insira imagens e código diretamente no corpo Markdown
 
 São definidos pela implementação, sem campos públicos adicionais:
 
-- **Quantidade inicial:** O início renderiza até três entradas do idioma atual. O rodapé mostra página atual/total, anterior/próxima, salto de página e um link separado para o arquivo. As páginas seguintes carregam três entradas sob demanda, sem completar com outros idiomas.
+- **Quantidade inicial:** O início renderiza até seis entradas do idioma atual. O rodapé mostra página atual/total, anterior/próxima, salto de página e um link separado para o arquivo. As páginas seguintes carregam seis entradas sob demanda, sem completar com outros idiomas.
 - **Resumo inicial:** extrai texto, primeira imagem HTTP(S) utilizável e primeiro bloco de código do conteúdo renderizado. Texto até 180 pontos de código Unicode; código até 8 linhas e 800 pontos, acrescentando reticências ao exceder. Os cards limitam a altura e ocultam o excesso; o conteúdo completo continua na lista. O título aparece separado. Não é renderização Markdown completa nem há previewCount ou previewHeight configuráveis.
 - **Imagens:** imagens locais compatíveis recebem dimensões e srcset pelo manifesto existente. Imagens remotas ou não compatíveis não têm otimização garantida. Na lista completa, a primeira imagem de cada página é eager / high e as demais lazy, todas com decodificação assíncrona. Veja originais, tamanhos e validação no [tutorial de imagens](/pt-br/blog/starter-guide-images/); não precisa adicionar heroImage aos fragments.
 - **Links estáveis:** Data, cópia e compartilhamento usam `/<locale>/fragments/<ID>/`. Links antigos `/<locale>/fragments/#<ID>` continuam usando o índice de localização. Links normais de detalhes funcionam sem JavaScript; copiar, compartilhar e localizar hashes entre páginas exigem JavaScript. Preserve os IDs para manter links e discussões.
@@ -172,3 +172,5 @@ São definidos pela implementação, sem campos públicos adicionais:
 - **Conteúdo público:** a saída Markdown agregada é `/<locale>/fragments/index.md`. Não controla a busca interna nem RSS de publicações. Não inclua informações sensíveis em conteúdo público.
 
 Avatar, animação de hover, bordas da janela e altura da prévia de código não são opções de site.config atualmente. O dicionário não oferece configurações inexistentes. Volte ao [índice de configuração](/pt-br/blog/config-reference/) para outros módulos.
+
+A prévia inicial contém até seis entradas por página e mostra no máximo três de cada vez. A rolagem ocorre dentro desse grupo; os controles ficam em um rodapé fixo separado, mesmo com uma única página. Isso independe de `theme.fragments.pageSize` e `theme.blogPageSize`.

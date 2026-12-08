@@ -119,11 +119,11 @@ const progress = {
 
 ## 5. 首页预览和列表分页
 
-开启 Fragments 且当前语言有内容时，首页导航下方显示像素头像入口，首次展示最新三条。窗口独立按每页三条翻页，可点左右尖括号，也可输入页码后按回车或点击回车箭头图标跳转。数字后的闪烁块状光标提示可编辑，输入时使用原生光标；减少动态偏好下装饰光标静止。“全部 →”独立进入完整列表。后续页按需读取并在本次访问内缓存；失败保留当前预览并给出提示。无 JavaScript 时仍可看初始三条及使用全部链接，翻页控件隐藏。
+开启 Fragments 且当前语言有内容时，首页导航下方显示像素头像入口，首次展示最新六条。窗口独立按每页六条翻页，可点左右尖括号，也可输入页码后按回车或点击回车箭头图标跳转。数字后的闪烁块状光标提示可编辑，输入时使用原生光标；减少动态偏好下装饰光标静止。“全部 →”独立进入完整列表。后续页按需读取并在本次访问内缓存；失败保留当前预览并给出提示。无 JavaScript 时仍可看初始六条及使用全部链接，翻页控件隐藏。
 
 预览展示有长度限制的文字、第一张可用图片和第一段代码的摘要，不是完整正文；点击条目进入单条页面。空列表不显示首页入口，无需增加首页开关，文章的 `homeLatestCount` 不控制碎片预览数量。
 
-完整列表使用 `theme.fragments.pageSize`，与首页每页三条独立，例如 `/zh/fragments/`、`/zh/fragments/2/`。完整分页外观和跳转共用 `theme.pagination`，文章 `blogPageSize` 仍独立。列表切换语言回到目标语言第一页，因为译文数量可能不同。
+完整列表使用 `theme.fragments.pageSize`，与首页每页六条独立，例如 `/zh/fragments/`、`/zh/fragments/2/`。完整分页外观和跳转共用 `theme.pagination`，文章 `blogPageSize` 仍独立。列表切换语言回到目标语言第一页，因为译文数量可能不同。
 
 ## 6. 分享一条碎片
 
@@ -207,3 +207,5 @@ doctor 包含本地图片准备、检查和构建，成功后不必立即重复�
 [上一篇：给文章和碎片添加图片](/zh/blog/starter-guide-images/) · [下一篇：把页面和功能调整成自己喜欢的样子](/zh/blog/starter-guide-3-comments-about-and-theme-toggles/) · [八篇教程总入口](/zh/blog/starter-guide-1-configure-your-site/#tutorial-order)。
 
 本篇相关字段：[碎片开关、分页和内容字段](/zh/blog/config-fragments/)、[碎片评论](/zh/blog/config-comments/)。完整路径、默认值和限制见[配置字典总入口](/zh/blog/config-reference/)。
+
+首页预览每页最多六条，窗口同时最多显示三条，在当前批次内滚动；分页栏独立固定在底部，只有一页时也保留。它独立于 `theme.fragments.pageSize` 和 `theme.blogPageSize`。

@@ -102,6 +102,8 @@
     inset 0 0 20px #60ff801a;
 }
 .fragment-signal-window {
+  --fragment-entry-height: clamp(144px, 23dvh, 184px);
+  --fragment-entry-gap: 0.7rem;
   position: absolute;
   top: 0;
   right: 0;
@@ -177,6 +179,12 @@
 }
 .fragment-signal-scroll {
   min-height: 0;
+  /* Three full entries and two separators, without a fourth-entry preview.
+     The window's viewport cap can shrink this area further on short screens. */
+  max-height: calc(
+    3 * var(--fragment-entry-height) + 4 * var(--fragment-entry-gap) + 2px + 3.25rem
+  );
+  box-sizing: border-box;
   padding: 2.25rem 1rem 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -196,8 +204,8 @@
   content: none;
 }
 .fragment-signal-entries li + li {
-  margin-top: 0.7rem;
-  padding-top: 0.7rem;
+  margin-top: var(--fragment-entry-gap);
+  padding-top: var(--fragment-entry-gap);
   border-top: 1px dashed #60ff802a;
 }
 .fragment-signal .fragment-signal-entry {
@@ -205,7 +213,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: clamp(144px, 23dvh, 184px);
+  height: var(--fragment-entry-height);
   box-sizing: border-box;
   overflow: hidden;
   color: inherit;

@@ -45,7 +45,7 @@ With `theme.fragments.enabled: false`, dev, build and prepare-covers/doctor skip
 
 - **Type / default:** number / `20`.
 - **Status / purpose:** active; determines list pagination and ID-to-page indexing.
-- **Limits:** a **safe integer from 1–100**. Fractions, zero, negatives and out-of-range values fail rather than clamp. It is validated even with Fragments off. Homepage previews remain the latest three, unaffected by this or `theme.homeLatestCount`.
+- **Limits:** a **safe integer from 1–100**. Fractions, zero, negatives and out-of-range values fail rather than clamp. It is validated even with Fragments off. Homepage previews remain the latest six, unaffected by this or `theme.homeLatestCount`.
 - **Example:** `theme: { fragments: { pageSize: 10 } }`.
 
 Each language sorts by descending pubDate, then ID `localeCompare` on ties. Filenames do not sort content; future dates are not filtered. Page-size changes move entries between pages, so share stable links below.
@@ -164,7 +164,7 @@ Write the content here. Add images and code directly in the Markdown body.
 
 No additional public fields configure the following:
 
-- **Homepage count:** The homepage initially renders up to three entries from the current language. Its footer shows current/total preview pages, previous/next and page-jump controls, plus a separate archive link. Later pages load on demand in groups of three; other languages never fill missing entries.
+- **Homepage count:** The homepage initially renders up to six entries from the current language. Its footer shows current/total preview pages, previous/next and page-jump controls, plus a separate archive link. Later pages load on demand in groups of six; other languages never fill missing entries.
 - **Excerpt:** extracts text, first usable HTTP(S) image and first code block from rendered HTML. Text is limited to 180 Unicode code points; code to eight lines/800 code points, with ellipses on truncation. Cards crop height overflow while full content remains in the list. Titles are separate. This is not full Markdown rendering; no previewCount/previewHeight setting exists.
 - **Images:** supported local files receive dimensions/srcset from the manifest. Remote/unsupported images are not guaranteed optimization. Each list page's first image uses eager/high; others lazy, all asynchronous decoding. See [images](/en/blog/starter-guide-images/) for originals, variants and validation; no fragment heroImage is needed.
 - **Stable links:** Dates, copy and share use the detail URL `/<locale>/fragments/<ID>/`. Old `/<locale>/fragments/#<ID>` links still use the positioning index. Ordinary detail links work without JavaScript; copy/share and automatic cross-page hash lookup require JavaScript. Keep IDs unchanged to preserve links and discussions.
@@ -172,3 +172,5 @@ No additional public fields configure the following:
 - **Public output:** combined Markdown is `/<locale>/fragments/index.md`. This does not enable article search/RSS. Never publish sensitive data there.
 
 Avatar assets, hover animation, window borders and code-preview height are not site.config fields. Return to the [reference index](/en/blog/config-reference/) for supported settings.
+
+Each homepage page contains up to six previews; the window shows at most three at once and scrolls within that batch. Its pagination stays in a separate fixed footer, including single-page collections. This is independent of `theme.fragments.pageSize` and `theme.blogPageSize`.

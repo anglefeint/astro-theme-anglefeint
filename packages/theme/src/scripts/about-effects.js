@@ -5,6 +5,7 @@ import { initAboutModals } from './about/modals.js';
 import { initAboutDecorations } from './about/decorations.js';
 import { initAboutReadingUi } from './about/reading-ui.js';
 import { isReducedMotion, readAboutRuntimeConfig } from './about/runtime.js';
+import { initAboutSpotlight } from './about/spotlight.js';
 import { initOracle } from './about/oracle.js';
 import { createDecoderClock } from './decoder/clock.js';
 import { initAboutWindow } from './about/window.js';
@@ -36,6 +37,7 @@ export function initAboutEffects() {
   mount('initAboutReadingUi', () => initAboutReadingUi(runtimeConfig, reduced));
   mount('initAboutModals', () => initAboutModals(runtimeConfig, reduced, decoderClock));
   mount('initAboutInteractions', () => initAboutInteractions(reduced));
+  mount('initAboutSpotlight', initAboutSpotlight);
   mount('initOracle', () => initOracle());
   mount('initAboutDecorations', initAboutDecorations);
   window.addEventListener('pagehide', dispose, { signal: listeners.signal });

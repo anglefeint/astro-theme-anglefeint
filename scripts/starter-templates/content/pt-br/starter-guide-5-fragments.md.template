@@ -119,7 +119,7 @@ Dev, build e doctor, inclusive em CI, preparam as imagens locais compatíveis, r
 
 ## 5. Prévia inicial e paginação da lista
 
-Com Fragments ativo e conteúdo no idioma atual, o avatar da página inicial mostra primeiro as três entradas mais recentes. A prévia tem páginas de três: use as setas ou informe a página e pressione Enter ou o ícone de retorno. O cursor em bloco piscante indica edição; durante a digitação usa o cursor nativo e, com movimento reduzido, a decoração fica estática. Tudo → abre a lista completa. As demais páginas carregam sob demanda e ficam em cache durante a visita; falhas preservam o conteúdo atual. Sem JavaScript, a primeira prévia e o link geral funcionam, com os controles ocultos.
+Com Fragments ativo e conteúdo no idioma atual, o avatar da página inicial mostra primeiro as seis entradas mais recentes. A prévia tem páginas de seis: use as setas ou informe a página e pressione Enter ou o ícone de retorno. O cursor em bloco piscante indica edição; durante a digitação usa o cursor nativo e, com movimento reduzido, a decoração fica estática. Tudo → abre a lista completa. As demais páginas carregam sob demanda e ficam em cache durante a visita; falhas preservam o conteúdo atual. Sem JavaScript, a primeira prévia e o link geral funcionam, com os controles ocultos.
 
 A prévia limita texto, primeira imagem e primeiro trecho de código; cada entrada abre seu detalhe. Listas vazias não têm entrada na página inicial. O `homeLatestCount` dos artigos não afeta a prévia. A lista completa usa separadamente `theme.fragments.pageSize` e `theme.pagination`, como `/pt-br/fragments/2/`; `blogPageSize` é dos artigos. A troca de idioma da lista abre a primeira página de destino.
 
@@ -199,3 +199,5 @@ Para atualizar o tema, veja as [instruções do primeiro guia](/pt-br/blog/start
 [Anterior: adicionar imagens a artigos e Fragments](/pt-br/blog/starter-guide-images/) · [Próximo: ajustar páginas e recursos](/pt-br/blog/starter-guide-3-comments-about-and-theme-toggles/) · [Índice dos oito guias](/pt-br/blog/starter-guide-1-configure-your-site/#tutorial-order).
 
 Campos relacionados: [opções, paginação e conteúdo de Fragments](/pt-br/blog/config-fragments/) e [comentários de Fragments](/pt-br/blog/config-comments/). Consulte caminhos completos, valores padrão e limites no [índice da referência](/pt-br/blog/config-reference/).
+
+A prévia inicial contém até seis entradas por página e mostra no máximo três de cada vez. A rolagem ocorre dentro desse grupo; os controles ficam em um rodapé fixo separado, mesmo com uma única página. Isso independe de `theme.fragments.pageSize` e `theme.blogPageSize`.

@@ -45,7 +45,7 @@ Bei `theme.fragments.enabled: false` überspringen dev, build und prepare-covers
 
 - **Typ / Standard:** number / `20`.
 - **Status / Wirkung:** wirksam für Seiteneinteilung und ID-zu-Seite-Index.
-- **Grenzen:** **Sichere Ganzzahl von 1 bis 100**. Brüche, 0, negative und zu große Werte sind Fehler, keine automatische Begrenzung. Auch deaktivierte Fragments validieren gesetztes pageSize. Startseitenvorschauen bleiben höchstens drei, unabhängig hiervon und von `theme.homeLatestCount`.
+- **Grenzen:** **Sichere Ganzzahl von 1 bis 100**. Brüche, 0, negative und zu große Werte sind Fehler, keine automatische Begrenzung. Auch deaktivierte Fragments validieren gesetztes pageSize. Startseitenvorschauen bleiben höchstens sechs, unabhängig hiervon und von `theme.homeLatestCount`.
 - **Beispiel:** `theme: { fragments: { pageSize: 10 } }`.
 
 Innerhalb einer Sprache sortiert pubDate absteigend, bei Gleichstand ID per `localeCompare`. Dateinamen sortieren nicht, zukünftige Daten werden nicht ausgefiltert. Seitengrößenänderungen verschieben Einträge; teile stabile Links unten.
@@ -164,7 +164,7 @@ Schreibe hier den Text. Bilder und Code gehören direkt in den Markdown-Inhalt.
 
 Diese Regeln kommen aus der Implementierung, ohne weitere öffentliche Felder:
 
-- **Startseitenanzahl:** Die Startseite zeigt zunächst bis zu drei Einträge der aktuellen Sprache. Unten stehen aktuelle/Gesamtseiten, Vor/Zurück, Seitensprung und ein separater Archivlink. Weitere Seiten laden bei Bedarf je drei Einträge, ohne andere Sprachen beizumischen.
+- **Startseitenanzahl:** Die Startseite zeigt zunächst bis zu sechs Einträge der aktuellen Sprache. Unten stehen aktuelle/Gesamtseiten, Vor/Zurück, Seitensprung und ein separater Archivlink. Weitere Seiten laden bei Bedarf je sechs Einträge, ohne andere Sprachen beizumischen.
 - **Zusammenfassung:** Aus gerendertem Inhalt: Text, erstes geeignetes HTTP(S)-Bild, erster Codeblock. Höchstens 180 Unicode-Codepunkte Text, acht Zeilen und 800 Codepunkte Code, danach Auslassungszeichen. Vorschaukarten schneiden Überhang ab; vollständige Inhalte bleiben in der Liste. Titel erscheint separat. Kein vollständiges Markdown und keine previewCount-/previewHeight-Felder.
 - **Bilder:** Unterstützte lokale Dateien erhalten Maße und srcset aus dem Manifest. Externe oder nicht unterstützte Bilder sind nicht garantiert optimiert. Erstes Bild jeder vollständigen Listenseite eager/high, weitere lazy, alle asynchron dekodiert. Originale und Vorbereitung erklärt das [Bildertutorial](/de/blog/starter-guide-images/). Ein Fragment-heroImage ist nicht nötig.
 - **Stabile Links:** Datum, Kopieren und Teilen verwenden `/<locale>/fragments/<ID>/`. Alte Links `/<locale>/fragments/#<ID>` nutzen weiter den Positionsindex. Normale Detail-Links funktionieren ohne JavaScript; Kopieren, Teilen und seitenübergreifende Hash-Suche benötigen es. IDs für Links und Diskussionen beibehalten.
@@ -172,3 +172,5 @@ Diese Regeln kommen aus der Implementierung, ohne weitere öffentliche Felder:
 - **Öffentliche Inhalte:** Markdown-Sammelausgabe unter `/<Sprachcode>/fragments/index.md`. Kein Schalter für Suche oder Artikel-RSS. Keine sensiblen Informationen veröffentlichen.
 
 Avatar, Hover-Animationen, Fensterrahmen und Code-Vorschauhöhe sind derzeit keine site.config-Felder. Dieses Verzeichnis bietet keine erfundenen Optionen. Weitere Module im [Gesamtverzeichnis](/de/blog/config-reference/).
+
+Die Startseitenvorschau enthält bis zu sechs Einträge pro Seite; höchstens drei sind gleichzeitig sichtbar. Innerhalb dieser Gruppe wird gescrollt, während die Seitensteuerung in einer separaten festen Fußleiste bleibt, auch bei nur einer Seite. Dies ist unabhängig von `theme.fragments.pageSize` und `theme.blogPageSize`.

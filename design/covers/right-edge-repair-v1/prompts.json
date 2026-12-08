@@ -1,0 +1,17 @@
+{
+  "tool": "built-in image_gen",
+  "transparentBackground": false,
+  "useCase": "precise-object-edit",
+  "prompts": [
+    {
+      "asset": "ai-01",
+      "input": "src/assets/blog/default-covers/ai-01.webp",
+      "prompt": "Edit the attached existing blog cover, do not redesign it. Output a single seamless landscape image, aspect ratio exactly 2:1, preferably 2048x1024. The existing image is a dark navy/cyan cinematic futuristic interface with translucent holographic panels, circular interface elements, thin light-blue lines, and soft teal particle bokeh. Preserve the existing overall composition, restrained colors, contrast, detail density, photographic softness and visual style very closely. PROBLEM: approximately the rightmost 8.5 percent is an unrelated vertical strip showing another image with a particle/network wave, with an obvious sharp vertical join around x=1833 in the 2000-pixel-wide input. Remove ONLY this unrelated strip and naturally complete that right-side region as a continuation of the main holographic interface image on the left. Preserve as much of the original left 90 percent as possible. No hard vertical boundary or patch, no split screen, no collage, no contact sheet, no border, no watermark, no added readable text. The result should feel like the same original artwork, repaired at the right edge, rather than new artwork."
+    },
+    {
+      "asset": "ai-03",
+      "input": "src/assets/blog/default-covers/ai-03.webp",
+      "prompt": "Edit the attached existing blog cover, do not redesign it. Output one seamless landscape image with aspect ratio exactly 2:1, preferably 2048x1024. The original artwork is a dark navy and cyan abstract flowing wave made of many glowing teal points and fine connected network lines, with large soft turquoise bokeh particles in the foreground and a bright flowing central crest. Preserve its composition, restrained blue/cyan palette, contrast, depth of field and cinematic soft style very closely. PROBLEM: the rightmost approximately 8.5 percent is an unrelated vertical strip showing a darker computer console/interface panel, with an obvious sharp vertical join around x=1833 in the 2000-pixel-wide source. Remove ONLY the unrelated right-side strip and seamlessly extend the existing point-and-line wave and blurred particles into that area. Keep the rest of the original image as unchanged as possible. No vertical seam, no hard rectangular patch, no interface panels, no split screen, no collage, no contact sheet, no border, no watermark, no text. It should look like the same artwork with its broken right edge repaired."
+    }
+  ]
+}

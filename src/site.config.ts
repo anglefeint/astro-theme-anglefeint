@@ -34,6 +34,7 @@ export { normalizeI18nConfig } from './site.config.runtime.ts';
 export const THEME_CONFIG = defineThemeConfig({
   theme: {
     homeLatestCount: 8,
+    blogPageSize: 12,
     // Native-share fallback menu: select and order x, telegram, email.
     sharing: { platforms: ['x', 'telegram', 'email'] },
     fragments: { enabled: true, comments: { enabled: true } },

@@ -1,0 +1,9 @@
+/* Static street-terminal framing. Archive content and view logic stay in BlogCards. */
+body.cyber-page .blog-browser[data-view='cards'] .blog-entry {
+  background:
+    linear-gradient(135deg, rgba(76, 180, 213, 0.08), transparent 36%),
+    linear-gradient(180deg, rgba(7, 14, 23, 0.25), rgba(7, 14, 23, 0.72));
+}
+body.cyber-page .blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-within) {
+  background-color: rgba(17, 41, 53, 0.55);
+}

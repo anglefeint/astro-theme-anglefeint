@@ -117,7 +117,7 @@ const progress = {
 
 ## 5. 首頁預覽和列表分頁
 
-啟用 Fragments 且目前語言有內容時，首頁顯示像素頭像入口，初始預覽最新三則。視窗每頁三則，可點左右箭頭，或輸入頁碼後按 Enter／點回車箭頭圖示跳轉。閃爍方塊游標提示可編輯，輸入時切換原生游標；減少動態偏好下裝飾游標靜止。「全部 →」獨立開啟完整列表。其餘頁面按需載入並暫存，失敗保留現有內容。無 JavaScript 時初始預覽及全部連結仍可用，隱藏翻頁控件。
+啟用 Fragments 且目前語言有內容時，首頁顯示像素頭像入口，初始預覽最新六則。視窗每頁六則，可點左右箭頭，或輸入頁碼後按 Enter／點回車箭頭圖示跳轉。閃爍方塊游標提示可編輯，輸入時切換原生游標；減少動態偏好下裝飾游標靜止。「全部 →」獨立開啟完整列表。其餘頁面按需載入並暫存，失敗保留現有內容。無 JavaScript 時初始預覽及全部連結仍可用，隱藏翻頁控件。
 
 預覽包含有限文字、第一張可用圖片和第一段程式碼摘要，點擊進入單條頁。空列表沒有入口，文章 `homeLatestCount` 不影響預覽數量。完整列表使用獨立的 `theme.fragments.pageSize`，如 `/zh-hant/fragments/2/`，並共用 `theme.pagination` 樣式；文章 `blogPageSize` 獨立。切換列表語言會回到目標語言第一頁。
 
@@ -197,3 +197,5 @@ doctor 包含本機圖片準備、檢查和建置，成功後不必立即重複�
 [上一篇：給文章和碎片添加圖片](/zh-hant/blog/starter-guide-images/) · [下一篇：把頁面和功能調整成自己喜歡的樣子](/zh-hant/blog/starter-guide-3-comments-about-and-theme-toggles/) · [八篇教學總入口](/zh-hant/blog/starter-guide-1-configure-your-site/#tutorial-order)。
 
 本篇相關欄位：[碎片開關、分頁和內容欄位](/zh-hant/blog/config-fragments/)、[碎片評論](/zh-hant/blog/config-comments/)。完整路徑、預設值和限制見[設定字典總入口](/zh-hant/blog/config-reference/)。
+
+首頁預覽每頁最多六則，視窗同時最多顯示三則，在目前批次內捲動；分頁列獨立固定於底部，只有一頁時也保留。它獨立於 `theme.fragments.pageSize` 和 `theme.blogPageSize`。

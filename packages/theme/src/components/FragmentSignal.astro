@@ -5,6 +5,7 @@ import {
   AVATAR_REACTION_PLACEHOLDER,
 } from '../scripts/avatar-reaction-media.js';
 import type { FragmentPreview } from '../utils/fragment-preview';
+import { FRAGMENT_PREVIEW_PAGE_SIZE } from '../utils/fragment-preview-pagination.js';
 
 interface Props {
   entries: { href: string; date: Date; title?: string; preview: FragmentPreview }[];
@@ -132,7 +133,7 @@ const { entries, totalCount, avatar, archiveHref, labels } = Astro.props;
             <span class="fragment-signal-page-caret" aria-hidden="true"></span>
           </label>
           <span aria-hidden="true">/</span><span data-signal-page-total
-            >{Math.ceil(totalCount / 3)}</span
+            >{Math.ceil(totalCount / FRAGMENT_PREVIEW_PAGE_SIZE)}</span
           >
           <span class="fragment-signal-page-bracket" aria-hidden="true">]</span>
         </div>

@@ -207,7 +207,7 @@ theme: {
 },
 ```
 
-`homeLatestCount` ist standardmäßig 3 für neueste Startseitenartikel. `blogPageSize` ist 10 für Blog- und Taglisten. Verwende sinnvolle positive Ganzzahlen. Beide steuern weder die höchstens drei Fragment-Vorschauen noch die Fragment-Seitengröße `theme.fragments.pageSize`.
+`homeLatestCount` ist standardmäßig 3 für neueste Startseitenartikel. `blogPageSize` ist 10 für Blog- und Taglisten. Verwende sinnvolle positive Ganzzahlen. Beide steuern weder die Fragment-Vorschau mit sechs Einträgen pro Seite und höchstens drei gleichzeitig sichtbaren Einträgen noch die Fragment-Seitengröße `theme.fragments.pageSize`.
 
 `windowSize` ist standardmäßig 7 und begrenzt das sichtbare Seitenfenster beim Rendern auf 5–21, nicht Artikel pro Seite. Der Sprungeinstieg braucht `jump.enabled` und mehr Seiten als `showJumpThreshold`. Standardmäßig erscheint er oberhalb 12 Seiten. `enterToGo` erlaubt oder verhindert Enter zum Springen.
 

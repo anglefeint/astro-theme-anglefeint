@@ -45,8 +45,28 @@ test(
         path.join(fixture.root, 'src/assets/blog/covers/manifest.json')
       );
       await fixture.build({ enabled: false, comments: false });
+      const about = parse(await fixture.read('en/about/index.html'));
+      const toggle = about.querySelector('[data-about-spotlight-toggle]');
+      assert.equal(toggle.getAttribute('aria-pressed'), 'false');
+      assert.ok(toggle.hasAttribute('hidden'), 'no-JS action stays hidden');
+      const template = about.querySelector('template[data-about-spotlight-template]');
+      const spotlight = parse(template.innerHTML).querySelector('[data-cyber-spotlight]');
+      assert.equal(spotlight.getAttribute('data-rendering'), 'image');
+      const urls = [...spotlight.getAttribute('style').matchAll(/url\("([^"]+)"\)/g)];
+      assert.equal(urls.length, 4);
+      for (const [, url] of urls) {
+        assert.match(url, /^\/notes\/_astro\//);
+        assert.ok(
+          (await readFile(path.join(fixture.root, 'dist', url.replace(/^\/notes\//, '')))).length >
+            0
+        );
+      }
       for (const file of ['en/blog/index.html', 'en/tags/cover-test/index.html']) {
         const html = parse(await fixture.read(file));
+        assert.equal(html.querySelector('[data-cyber-spotlight]'), null);
+        assert.ok(html.querySelector('.frontier-dropdown a[href="/en/tags/"]'));
+        assert.ok(html.querySelector('.mobile-menu-links a[href="/en/tags/"]'));
+        assert.equal(html.querySelector('.blog-controls .tag-shortcut'), null);
         const images = html.querySelectorAll(
           '.blog-cards template[data-blog-cover] img:not(.blog-cover-hover)'
         );
@@ -69,6 +89,13 @@ test(
           assert.deepEqual(image.attributes, fallbacks[index].attributes)
         );
         assert.equal(images.length, 3);
+        assert.equal(
+          new Set(images.map((image) => image.getAttribute('sizes'))).size,
+          1,
+          'all cards use the same responsive image layout'
+        );
+        assert.match(images[0].getAttribute('sizes'), /400px$/);
+        assert.doesNotMatch(images[0].getAttribute('sizes'), /1248px/);
         assert.equal(images.filter((image) => image.getAttribute('loading') === 'eager').length, 2);
         assert.equal(
           images.filter((image) => image.getAttribute('fetchpriority') === 'high').length,
@@ -89,6 +116,10 @@ test(
           assert.ok(!image.getAttribute('srcset').includes('/_astro/'));
         }
       }
+      assert.equal(
+        parse(await fixture.read('en/tags/index.html')).querySelector('[data-cyber-spotlight]'),
+        null
+      );
       for (const file of coverFiles(prepared))
         assert.deepEqual(
           await readFile(path.join(fixture.root, 'dist/_blog-covers', file.file)),

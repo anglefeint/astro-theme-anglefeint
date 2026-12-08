@@ -1,15 +1,39 @@
 ---
 import { spotlightBeamStyle } from './beam-geometry.js';
 import './spotlight.css';
+import left1x from '../../assets/theme/spotlight/beam-left-2048.png?url';
+import left2x from '../../assets/theme/spotlight/beam-left-4096.png?url';
+import right1x from '../../assets/theme/spotlight/beam-right-2048.png?url';
+import right2x from '../../assets/theme/spotlight/beam-right-4096.png?url';
 interface Props {
   sizing?: 'container' | 'viewport';
+  rendering?: 'gradient' | 'image';
 }
-const { sizing = 'container' } = Astro.props;
+const { sizing = 'container', rendering = 'gradient' } = Astro.props;
+const imageStyles =
+  rendering === 'image'
+    ? `--spotlight-left-image:image-set(url("${left1x}") 1x,url("${left2x}") 2x);--spotlight-right-image:image-set(url("${right1x}") 1x,url("${right2x}") 2x)`
+    : undefined;
 ---
 
-<div class="cyber-spotlight" data-cyber-spotlight data-sizing={sizing} aria-hidden="true">
+<div
+  class="cyber-spotlight"
+  data-cyber-spotlight
+  data-sizing={sizing}
+  data-rendering={rendering}
+  style={imageStyles}
+  aria-hidden="true"
+>
   <div class="cyber-spotlight-surface">
-    <div class="cyber-spotlight-tr" style={spotlightBeamStyle('right')}></div>
-    <div class="cyber-spotlight-tl" style={spotlightBeamStyle('left')}></div>
+    <div
+      class="cyber-spotlight-tr"
+      style={spotlightBeamStyle('right', { clip: rendering === 'gradient' })}
+    >
+    </div>
+    <div
+      class="cyber-spotlight-tl"
+      style={spotlightBeamStyle('left', { clip: rendering === 'gradient' })}
+    >
+    </div>
   </div>
 </div>

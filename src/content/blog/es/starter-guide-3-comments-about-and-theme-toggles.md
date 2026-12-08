@@ -207,7 +207,7 @@ theme: {
 },
 ```
 
-`homeLatestCount` usa 3 entradas de inicio por defecto; `blogPageSize`, 10 por página de blog/etiqueta. Usa enteros positivos razonables. Ninguno cambia el máximo fijo de tres vistas de fragments; sus listas usan `theme.fragments.pageSize`.
+`homeLatestCount` usa 3 entradas de inicio por defecto; `blogPageSize`, 10 por página de blog/etiqueta. Usa enteros positivos razonables. Ninguno cambia las páginas de seis fragments con un máximo de tres visibles a la vez; sus listas usan `theme.fragments.pageSize`.
 
 `windowSize` usa 7 y controla la ventana de números, no elementos por página; el renderizado limita a 5–21. El salto requiere `jump.enabled` true y más páginas que `showJumpThreshold`, por defecto más de 12. `enterToGo` permite saltar con Enter.
 

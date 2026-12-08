@@ -22,7 +22,7 @@ export function spotlightBeamGeometry(side) {
   return { angle, width, height, top, pivot: -top / height, points };
 }
 
-export function spotlightBeamStyle(side) {
+export function spotlightBeamStyle(side, { clip = true } = {}) {
   const { angle, width, height, top, pivot, points } = spotlightBeamGeometry(side);
   const number = (value) => Number(value.toFixed(12));
   const polygon = points
@@ -34,6 +34,6 @@ export function spotlightBeamStyle(side) {
     `--beam-height:${number(height)}`,
     `--beam-top:${number(top)}`,
     `--beam-pivot:${number(pivot * 100)}%`,
-    `clip-path:polygon(${polygon})`,
+    ...(clip ? [`clip-path:polygon(${polygon})`] : []),
   ].join(';');
 }

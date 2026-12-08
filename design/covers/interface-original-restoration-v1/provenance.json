@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-08",
+  "method": "Sharp deterministic crop and horizontal stretch; no generative editing",
+  "reason": "Return to original dense soft holographic artwork requested by user, remove only foreign right-edge strip.",
+  "source": "design/covers/right-edge-repair-v1/ai-01-original.webp",
+  "extract": {
+    "left": 0,
+    "top": 0,
+    "width": 1830,
+    "height": 1000
+  },
+  "resize": {
+    "width": 2000,
+    "height": 1000,
+    "fit": "fill"
+  },
+  "encoding": {
+    "format": "webp",
+    "quality": 90,
+    "effort": 6
+  },
+  "output": "src/assets/blog/default-covers/ai-01.webp",
+  "sha256": "3f83302b718963d12b815d4be655d3c4aaf37dae7c1c9a0f1c768fbae1f2eeb3",
+  "bytes": 130094
+}

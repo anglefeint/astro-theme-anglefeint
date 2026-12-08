@@ -29,7 +29,9 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.41.5](./0.41.5.md), leaner Cyber light bounds, static background tint and simplified card/shortcut feedback. Source preparation does not establish publication; see the ledger and GitHub Release for actual delivery identities.
+Current release source: [0.42.0](./0.42.0.md), default-off About searchlights, uniform rain-city archives, six-entry homepage preview paging and repaired cover assets. Source preparation is not publication; see its ledger and GitHub Release for actual delivery identities.
+
+Previous release source: [0.41.5](./0.41.5.md), leaner Cyber light bounds, static background tint and simplified card/shortcut feedback. Source preparation does not establish publication; see the ledger and GitHub Release for actual delivery identities.
 
 Previous release source: [0.41.4](./0.41.4.md), prepared article network colors, static About/Decoder accents and cumulative unpublished 0.41.3 treatments. Source preparation does not establish publication; see the ledger and GitHub Release for actual delivery identities.
 

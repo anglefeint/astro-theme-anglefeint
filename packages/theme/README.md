@@ -4,7 +4,7 @@ Core package for the Anglefeint theme, built for **Astro 7**.
 
 ## Fragment details and terminal preview paging
 
-Each Fragment now has a static `/<locale>/fragments/ID/` page with its own metadata, unchanged comments and optional title inside the original card. Dates/copy/share use that page; old feed hashes remain supported. The homepage window initially renders three bounded previews, then loads static JSON on demand for arrow/page-number navigation. Its one-row Matrix footer has an editable page number with a block-cursor cue, a return-arrow jump button usable on mobile, and a short All → archive link. No new setting, dependency or server runtime is required. Fragment full-feed paging and article homepage counts remain independent.
+Each Fragment now has a static `/<locale>/fragments/ID/` page with its own metadata, unchanged comments and optional title inside the original card. Dates/copy/share use that page; old feed hashes remain supported. In the current working source, the homepage window renders six bounded previews per page, shows at most three at a time in an internal scroll area, then loads static JSON on demand for arrow/page-number navigation. Its one-row Matrix footer has an editable page number with a block-cursor cue, a return-arrow jump button usable on mobile, and a short All → archive link. No new setting, dependency or server runtime is required. Fragment full-feed paging and article homepage counts remain independent.
 
 ## 0.38.0 links, sharing and mobile layout
 
@@ -313,7 +313,7 @@ new-fragment generates an eight-character Nano ID from case-sensitive letters an
 
 ## Homepage Fragment previews (0.35.0+)
 
-In the current source, enabling `theme.fragments.enabled` also adds a pixel-avatar entrance below the homepage header when the current language has fragments. Open it to preview the latest three; each card opens its original fragment, and the bottom count/arrow opens the full feed. The count means previews / total fragments in this language. Images and code have bounded previews; overflow is clipped. Empty or disabled feeds omit the entrance. No new configuration is needed. Requires theme 0.35.0 or later.
+In the current source, enabling `theme.fragments.enabled` also adds a pixel-avatar entrance below the homepage header when the current language has fragments. Open it to browse the latest six previews per page, with at most three visible at once. Scroll within the current batch; its separate footer retains page-number/arrow navigation and the All link to the full feed. The editable number means current preview page / total preview pages. Each card opens its Fragment detail page. Images and code have bounded previews; overflow is clipped. Empty or disabled feeds omit the entrance. No new configuration is needed. Requires theme 0.35.0 or later.
 
 Article OUTPUT keeps words, tokens and the optional model label. Reading time, latency and confidence are no longer displayed, even when supplied in frontmatter; old fields remain accepted. The article text and its panel appear immediately and remain stationary; the background network and title light band remain.
 

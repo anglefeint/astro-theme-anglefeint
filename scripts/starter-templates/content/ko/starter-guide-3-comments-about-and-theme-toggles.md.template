@@ -207,7 +207,7 @@ theme: {
 },
 ```
 
-`homeLatestCount`는 기본 3이며 홈 최신 글 수를, `blogPageSize`는 기본 10이며 블로그·태그 목록의 페이지당 글 수를 제어합니다. 적절한 양의 정수를 쓰세요. 홈 최대 세 개의 Fragment 미리보기는 제어하지 않으며 Fragment 목록의 개수는 `theme.fragments.pageSize`로 정합니다.
+`homeLatestCount`는 기본 3이며 홈 최신 글 수를, `blogPageSize`는 기본 10이며 블로그·태그 목록의 페이지당 글 수를 제어합니다. 적절한 양의 정수를 쓰세요. 홈 페이지당 6개·동시 표시 최대 3개의 Fragment 미리보기는 제어하지 않으며 Fragment 목록의 개수는 `theme.fragments.pageSize`로 정합니다.
 
 `windowSize`는 기본 7이며 페이지 번호 표시 창을 제어합니다. 렌더링 시 5–21로 제한하고 페이지당 글 수와는 다릅니다. 이동 입구는 `jump.enabled`가 true이고 전체 페이지가 `showJumpThreshold`보다 많아야 나타납니다. 기본은 12페이지 초과이며 `enterToGo`는 Enter 이동 허용 여부입니다.
 

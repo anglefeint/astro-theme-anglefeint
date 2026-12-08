@@ -15,6 +15,7 @@ test('card tones retain alpha/source pixels, dark black and distinct hover color
     normal = cardTonePixels(input, 'normal'),
     hover = cardTonePixels(input, 'hover');
   assert.deepEqual(input, before);
+  assert.deepEqual(normal, input, 'default card colors preserve the source');
   assert.deepEqual([...normal.subarray(0, 4)], [0, 0, 0, 255]);
   assert.deepEqual([normal[7], normal[11]], [128, 0]);
   assert.deepEqual([hover[7], hover[11]], [128, 0]);
@@ -73,6 +74,11 @@ test('prepared card pair reuses/repairs bytes, preserves article sources, respon
     undefined
   );
   const base = state.manifest.sources[Object.values(state.posts)[0]].variants[0];
+  assert.deepEqual(
+    bytes,
+    await readFile(path.join(state.generated, base.file)),
+    'default card reuses the prepared original without lossy recoloring'
+  );
   const pixels = await sharp(path.join(state.generated, base.file)).ensureAlpha().raw().toBuffer();
   const decoded = await sharp(bytes).ensureAlpha().raw().toBuffer();
   const expected = cardTonePixels(pixels, 'normal');

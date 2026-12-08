@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-08",
+  "tool": "built-in image_gen",
+  "purpose": "Full scene regeneration from original mood references after user rejected previous repairs. No CSS/layout changes. City image untouched.",
+  "records": [
+    {
+      "name": "hacker-01",
+      "project": "src/assets/blog/default-covers/hacker-01.webp",
+      "bundled": "packages/theme/src/assets/blog/default-covers/hacker-01.webp",
+      "master": "design/covers/workstation-interface-regeneration-v1/hacker-01-regenerated.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 149624,
+      "previousSha256": "7ff2d3ead262d5e3ff00848aba1c18aeeba9012479e333770dfb982e45500c10",
+      "regeneratedSha256": "e5c90f5d8ef2c2afa8da9c191628fc18657449d93212d11db1461734cdcd216e"
+    },
+    {
+      "name": "ai-01",
+      "project": "src/assets/blog/default-covers/ai-01.webp",
+      "bundled": "packages/theme/src/assets/blog/default-covers/ai-01.webp",
+      "master": "design/covers/workstation-interface-regeneration-v1/ai-01-regenerated.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 129444,
+      "previousSha256": "d05483d93767f6653f3975d5fa5e16e8c039d0d0bfbee0ece8d01bad61aa9ac8",
+      "regeneratedSha256": "214899a434f79c8b62bf681e8689cd3098a4cb1412562d1f509e60fd80ceeef0"
+    }
+  ]
+}

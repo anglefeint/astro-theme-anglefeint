@@ -1,6 +1,7 @@
 @import './blog-card-base.css';
 
 @import './blog-list-rows.css';
+@import './blog-city.css';
 
 /* Archive views share their preference across blog, tag and locale routes. */
 body.cyber-page main:has(.blog-browser) {
@@ -113,21 +114,10 @@ body.cyber-page .blog-cards > li {
   width: auto;
   min-width: 0;
 }
-body.cyber-page .blog-cards > li:first-child {
-  grid-column: 1 / -1;
-}
-body.cyber-page .blog-cards > li:first-child .img-wrapper {
-  aspect-ratio: 4 / 1;
-}
 body.cyber-page .blog-cards .title {
   font-size: 1.125rem;
   line-height: 1.2;
   min-height: 0;
-}
-body.cyber-page .blog-cards > li:first-child .title {
-  font-size: clamp(1.375rem, 2vw, 1.75rem);
-  min-height: 0;
-  margin-bottom: 0;
 }
 body.cyber-page .blog-cards .date {
   font-size: 0.875rem;
@@ -146,7 +136,7 @@ body.cyber-page .blog-cards > li > .blog-entry {
 .archive-arrow {
   display: none;
 }
-/* Blog cards use opposing cyan/magenta cut-corner frames. */
+/* Blog cards use opposing cyan/electric-yellow cut-corner frames. */
 body.cyber-page .blog-browser[data-view='cards'] .blog-entry {
   --card-corner-width: 44px;
   --card-cut: 10px;
@@ -163,10 +153,6 @@ body.cyber-page .blog-browser[data-view='cards'] .blog-entry {
   border-radius: 1px;
   box-shadow: 0 0 12px rgba(88, 164, 240, 0.05);
   animation: none;
-}
-body.cyber-page .blog-browser[data-view='cards'] li:first-child .blog-entry {
-  --card-corner-width: 64px;
-  --card-cut: 14px;
 }
 body.cyber-page .blog-browser[data-view='cards'] .blog-entry::before,
 body.cyber-page .blog-browser[data-view='cards'] .blog-entry::after {
@@ -197,7 +183,7 @@ body.cyber-page .blog-browser[data-view='cards'] .blog-entry::before {
 body.cyber-page .blog-browser[data-view='cards'] .blog-entry::after {
   bottom: -1px;
   right: -1px;
-  color: #ec8bce;
+  color: var(--cyber-corner-accent);
   background:
     linear-gradient(
         135deg,
@@ -272,9 +258,6 @@ body.cyber-page .blog-browser[data-view='cards'] .blog-entry:is(:hover, :focus-w
   }
 }
 @media (max-width: 720px) {
-  body.cyber-page .blog-cards > li:first-child .img-wrapper {
-    aspect-ratio: 2.4 / 1;
-  }
   body.cyber-page .blog-cards {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
@@ -335,33 +318,47 @@ body.cyber-page .pagination .pg-item {
   --item-glow: var(--neon-glow, var(--pg-glow));
   border-color: var(--item-border);
 }
+/* One continuous inset frame: rectangular borders plus outward corner strokes
+   were clipped by the button polygon, leaving the upper edge discontinuous. */
 body.cyber-page .pagination .pg-item::before {
   content: '';
   position: absolute;
-  inset: -1px;
+  inset: 0;
+  --frame-cut: calc(var(--pg-cut) - 1px);
+  --frame-inner-cut: calc(var(--frame-cut) + 0.41421356px);
   pointer-events: none;
-  background:
-    linear-gradient(
-        135deg,
-        transparent calc(50% - 1px),
-        var(--cut-border, var(--item-border)) 50%,
-        transparent calc(50% + 1px)
-      )
-      top left / var(--pg-cut) var(--pg-cut) no-repeat,
-    linear-gradient(
-        135deg,
-        transparent calc(50% - 1px),
-        var(--cut-border, var(--item-border)) 50%,
-        transparent calc(50% + 1px)
-      )
-      bottom right / var(--pg-cut) var(--pg-cut) no-repeat;
+  background: var(--cut-border, var(--item-border));
+  clip-path: polygon(
+    evenodd,
+    var(--frame-cut) 0,
+    100% 0,
+    100% calc(100% - var(--frame-cut)),
+    calc(100% - var(--frame-cut)) 100%,
+    0 100%,
+    0 var(--frame-cut),
+    var(--frame-cut) 0,
+    var(--frame-inner-cut) 1px,
+    1px var(--frame-inner-cut),
+    1px calc(100% - 1px),
+    calc(100% - var(--frame-inner-cut)) calc(100% - 1px),
+    calc(100% - 1px) calc(100% - var(--frame-inner-cut)),
+    calc(100% - 1px) 1px,
+    var(--frame-inner-cut) 1px,
+    var(--frame-cut) 0
+  );
+}
+body.cyber-page .pagination .pg-item:not(.pg-ellipsis) {
+  border-color: transparent;
+}
+body.cyber-page .pagination .pg-item.pg-ellipsis::before {
+  content: none;
 }
 
 body.cyber-page .pagination .pg-item:hover,
 body.cyber-page .pagination .pg-item:focus-visible {
   --cut-border: var(--item-accent);
   transform: translateY(-1px);
-  border-color: var(--item-accent);
+  border-color: transparent;
   box-shadow: inset 0 0 12px var(--item-glow);
   outline: none;
 }
@@ -369,7 +366,7 @@ body.cyber-page .pagination .pg-item:focus-visible {
 body.cyber-page .pagination .pg-item.current {
   --cut-border: var(--item-accent);
   background: var(--item-bg);
-  border-color: var(--item-accent);
+  border-color: transparent;
   color: rgb(246, 229, 252);
   box-shadow: inset 0 0 14px var(--item-glow);
 }

@@ -3,7 +3,6 @@ import type { Locale } from '@anglefeint/site-i18n/config';
 import ThemeFrame from '../../components/shared/ThemeFrame.astro';
 import themeCyberCssUrl from '../../styles/theme-cyber.css?url';
 import blogListCssUrl from '../../styles/blog-list.css?url';
-import CyberSpotlight from '../../effects/cyber-spotlight/CyberSpotlight.astro';
 import CyberEnvironment from '../../effects/cyber-environment/CyberEnvironment.astro';
 
 interface Props {
@@ -45,7 +44,6 @@ const {
   <link slot="head" rel="stylesheet" href={blogListCssUrl} />
   <Fragment slot="body-start">
     <CyberEnvironment sizing="viewport" />
-    <CyberSpotlight sizing="viewport" />
     <slot name="body-start" />
   </Fragment>
   <slot name="head" slot="head" />

@@ -7,25 +7,25 @@ import {
   validateSignalPage,
 } from '../packages/theme/src/scripts/fragment-signal-pages.js';
 
-const payload = (page) => ({
+const payload = (page, totalCount = 13) => ({
   version: 1,
   page,
-  totalCount: 7,
-  totalPages: 3,
-  entries: Array.from({ length: page === 3 ? 1 : 3 }, (_, i) => ({
-    href: `/en/fragments/Test00${page}${i}/`,
+  totalCount,
+  totalPages: Math.ceil(totalCount / 6),
+  entries: Array.from({ length: Math.min(6, totalCount - (page - 1) * 6) }, (_, i) => ({
+    href: `/en/fragments/Test${String((page - 1) * 6 + i).padStart(4, '0')}/`,
     date: '2026-11-13T00:00:00Z',
     preview: { text: '<b>literal excerpt</b>', code: '<script>literal code</script>' },
   })),
 });
 const options = (page) => ({
   page,
-  totalCount: 7,
+  totalCount: 13,
   archiveURL: new URL('https://example.com/en/fragments/'),
 });
 
 test('preview pages reject mismatched deployments, external destinations and unsafe media', () => {
-  assert.equal(validateSignalPage(payload(2), options(2)).length, 3);
+  assert.equal(validateSignalPage(payload(2), options(2)).length, 6);
   for (const mutate of [
     (data) => data.totalCount++,
     (data) => data.entries.pop(),
@@ -67,7 +67,7 @@ class Node extends globalThis.EventTarget {
   }
 }
 const flush = () => new Promise((resolve) => setImmediate(resolve));
-function setup(fetch) {
+function setup(fetch, totalCount = 13) {
   const old = ['window', 'document', 'fetch'].map((key) => [
     key,
     Object.getOwnPropertyDescriptor(globalThis, key),
@@ -80,7 +80,7 @@ function setup(fetch) {
   const root = new Node();
   root.dataset = {
     previewRoot: '/en/fragments/preview/',
-    previewTotal: '7',
+    previewTotal: String(totalCount),
     previewError: 'Retry or open all.',
   };
   const nodes = Object.fromEntries(
@@ -134,6 +134,9 @@ test('pager loads on demand, preserves content on failure, retries, clamps jumps
     assert.equal(input.value, '2');
     assert.equal(requests, 1);
     const rendered = n['.fragment-signal-entries'].children;
+    assert.equal(rendered.length, 6);
+    assert.equal(rendered[0].children[0].children[0].children[0].textContent, '07');
+    assert.equal(n['.fragment-signal-scroll'].scrollTop, 0);
     assert.equal(rendered[0].children[0].children[1].textContent, '<b>literal excerpt</b>');
     fail = true;
     input.value = '999';
@@ -193,5 +196,36 @@ test('obsolete preview response cannot replace a later page selection', async ()
     assert.equal(input.value, '2');
   } finally {
     f.restore();
+  }
+});
+
+test('pager stays visible for one page and supports direct jumps across 300 fragments', async () => {
+  for (const total of [1, 300]) {
+    const f = setup(
+      async (url) => ({
+        ok: true,
+        json: async () => payload(Number(url.pathname.match(/(\d+)\.json$/)[1]), total),
+      }),
+      total
+    );
+    try {
+      const n = f.nodes;
+      assert.equal(n['[data-signal-pager]'].hidden, false);
+      assert.equal(n['[data-signal-next]'].disabled, total === 1);
+      if (total === 300) {
+        n['[data-signal-page]'].value = '50';
+        n['[data-signal-pager]'].dispatchEvent(
+          new globalThis.Event('submit', { cancelable: true })
+        );
+        await flush();
+        assert.equal(n['[data-signal-page]'].value, '50');
+        assert.equal(n['[data-signal-next]'].disabled, true);
+        const entries = n['.fragment-signal-entries'].children;
+        assert.equal(entries.length, 6);
+        assert.equal(entries[0].children[0].children[0].children[0].textContent, '295');
+      }
+    } finally {
+      f.restore();
+    }
   }
 });

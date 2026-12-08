@@ -1,15 +1,17 @@
 import { createEffectScope } from './effects/lifecycle.js';
+import { FRAGMENT_PREVIEW_PAGE_SIZE } from '../utils/fragment-preview-pagination.js';
 
 /** Only same-origin detail links and bounded, text-only preview data reach the DOM. */
 export function validateSignalPage(data, { page, totalCount, archiveURL }) {
-  const totalPages = Math.ceil(totalCount / 3);
+  const totalPages = Math.ceil(totalCount / FRAGMENT_PREVIEW_PAGE_SIZE);
   if (
     data?.version !== 1 ||
     data.page !== page ||
     data.totalCount !== totalCount ||
     data.totalPages !== totalPages ||
     !Array.isArray(data.entries) ||
-    data.entries.length !== Math.min(3, totalCount - (page - 1) * 3)
+    data.entries.length !==
+      Math.min(FRAGMENT_PREVIEW_PAGE_SIZE, totalCount - (page - 1) * FRAGMENT_PREVIEW_PAGE_SIZE)
   )
     throw new Error('Invalid preview page.');
   const httpURL = (value) => {
@@ -56,7 +58,7 @@ export function initFragmentSignalPages(root) {
   const scroll = root.querySelector('.fragment-signal-scroll');
   const status = root.querySelector('[data-signal-page-status]');
   const totalCount = Number(root.dataset.previewTotal);
-  const totalPages = Math.ceil(totalCount / 3);
+  const totalPages = Math.ceil(totalCount / FRAGMENT_PREVIEW_PAGE_SIZE);
   if (
     !input ||
     !previous ||
@@ -105,7 +107,7 @@ export function initFragmentSignalPages(root) {
       const number = element(
         'span',
         'fragment-signal-index',
-        String((page - 1) * 3 + index + 1).padStart(2, '0')
+        String((page - 1) * FRAGMENT_PREVIEW_PAGE_SIZE + index + 1).padStart(2, '0')
       );
       number.setAttribute('aria-hidden', 'true');
       const date = element('time', '', entry.date.slice(0, 10).replaceAll('-', '.'));
@@ -198,7 +200,7 @@ export function initFragmentSignalPages(root) {
     pending?.abort();
     cache.clear();
   });
-  form.hidden = totalPages < 2;
+  form.hidden = false;
   update();
   return scope.dispose;
 }

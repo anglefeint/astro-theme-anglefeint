@@ -207,7 +207,7 @@ theme: {
 },
 ```
 
-`homeLatestCount` defaults to 3 homepage posts; `blogPageSize` defaults to 10 posts per blog/tag page. Use reasonable positive integers. Neither controls the homepage's fixed maximum of three fragment previews. Full fragment lists use `theme.fragments.pageSize`.
+`homeLatestCount` defaults to 3 homepage posts; `blogPageSize` defaults to 10 posts per blog/tag page. Use reasonable positive integers. Neither controls the homepage’s six-entry Fragment pages (at most three visible at once). Full fragment lists use `theme.fragments.pageSize`.
 
 `windowSize` defaults to 7 and controls the page-number window, not items per page; rendering limits it to 5–21. Jump controls require `jump.enabled` true and total pages greater than `showJumpThreshold`, defaulting to more than 12. `enterToGo` permits Enter navigation.
 

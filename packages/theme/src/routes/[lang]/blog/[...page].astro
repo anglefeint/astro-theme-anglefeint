@@ -2,8 +2,6 @@
 import type { GetStaticPaths } from 'astro';
 import CyberAtmosphere from '@anglefeint/astro-theme/components/CyberAtmosphere.astro';
 import BlogCards from '@anglefeint/astro-theme/components/BlogCards.astro';
-import TagLinks from '@anglefeint/astro-theme/components/TagLinks.astro';
-import { groupTags } from '@anglefeint/astro-theme/utils/tags';
 import { getCollection } from 'astro:content';
 import CyberShell from '@anglefeint/astro-theme/layouts/shells/CyberShell.astro';
 import CyberPagination from '@anglefeint/astro-theme/components/pagination/CyberPagination.astro';
@@ -104,15 +102,7 @@ const pageDescription =
       locale={resolvedLocale}
       startIndex={(page.currentPage - 1) * BLOG_PAGE_SIZE}
       totalPosts={page.total}
-    >
-      <Fragment slot="controls">
-        {
-          THEME.TAGS.ENABLED && groupTags(postsForLocale(allPosts, resolvedLocale)).length > 0 && (
-            <TagLinks locale={resolvedLocale} active="posts" />
-          )
-        }
-      </Fragment>
-    </BlogCards>
+    />
   </section>
   {
     page.lastPage > 1 && (

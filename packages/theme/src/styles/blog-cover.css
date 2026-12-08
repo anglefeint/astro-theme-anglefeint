@@ -1,3 +1,43 @@
+/* Uniform archive cover geometry and edge reflection belong to BlogCover,
+   not article heroes. */
+body.cyber-page .blog-cards > li [data-blog-cover-wrapper] {
+  aspect-ratio: 2 / 1;
+}
+body.cyber-page .blog-cards > li [data-blog-cover-wrapper] img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Keep the whole source visible; non-proportional scaling is intentional. */
+  object-fit: fill;
+}
+/* A bounded strip keeps the neon reflection against the lower edge. */
+body.cyber-page .blog-cards [data-blog-cover-wrapper]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  box-sizing: border-box;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 45% 100% at 12% 100%, rgba(38, 202, 255, 0.3), transparent 75%),
+    radial-gradient(
+      ellipse 35% 100% at 88% 100%,
+      rgba(var(--cyber-secondary-rgb), 0.24),
+      transparent 75%
+    );
+  border-bottom: 2px solid rgba(140, 215, 255, 0.48);
+  box-shadow: inset 0 -1px 4px rgba(108, 190, 255, 0.12);
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity 0.4s ease;
+}
+body.cyber-page .blog-cards .blog-entry:is(:hover, :focus-within) [data-blog-cover-wrapper]::after {
+  opacity: 1;
+}
+
 /* Prepared endpoint images replace full-image filters, with no animation clock. */
 body.cyber-page ul li .img-wrapper .blog-cover-hover {
   position: absolute;
@@ -12,6 +52,9 @@ body.cyber-page ul li > .blog-entry:hover .blog-cover-hover {
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
+  body.cyber-page .blog-cards [data-blog-cover-wrapper]::after {
+    transition: none;
+  }
   body.cyber-page ul li .img-wrapper .blog-cover-hover {
     transition: none;
   }

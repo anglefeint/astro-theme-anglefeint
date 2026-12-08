@@ -207,7 +207,7 @@ theme: {
 },
 ```
 
-`homeLatestCount` 預設 3，控制首頁最新文章數；`blogPageSize` 預設 10，控制部落格及標籤列表每頁文章數。使用合理的正整數。它們不控制首頁最多三條的碎片預覽，碎片列表每頁數量另由 `theme.fragments.pageSize` 設定。
+`homeLatestCount` 預設 3，控制首頁最新文章數；`blogPageSize` 預設 10，控制部落格及標籤列表每頁文章數。使用合理的正整數。它們不控制首頁每頁六則、同時最多顯示三則的碎片預覽，碎片列表每頁數量另由 `theme.fragments.pageSize` 設定。
 
 `windowSize` 預設 7，控制頁碼顯示視窗，呈現時限制在 5–21，不是每頁文章數。跳頁入口需要 `jump.enabled` 為 true 且總頁數大於 `showJumpThreshold`；預設超過 12 頁出現，`enterToGo` 決定是否允許Enter跳頁。
 

@@ -119,7 +119,7 @@ Normale Aufrufe von dev, build und doctor, auch in CI, verwenden korrekte Bildva
 
 ## 5. Startseitenvorschau und Seiteneinteilung
 
-Bei aktivierten Fragmenten mit Inhalten der aktuellen Sprache zeigt der Startseiten-Avatar zunächst die neuesten drei Einträge. Die Vorschau blättert in Dreierseiten: Pfeile verwenden oder eine Seitenzahl eingeben und Enter beziehungsweise das Rückpfeil-Symbol anklicken. Ein blinkender Blockcursor zeigt die Bearbeitbarkeit; bei Eingabe wird der native Cursor verwendet, bei reduzierter Bewegung bleibt die Dekoration statisch. Alle → öffnet die vollständige Liste. Weitere Seiten werden bei Bedarf geladen und für den Besuch zwischengespeichert; Fehler lassen vorhandene Inhalte stehen. Ohne JavaScript bleiben erste Vorschau und Listenlink nutzbar, die Seitensteuerung ist verborgen.
+Bei aktivierten Fragmenten mit Inhalten der aktuellen Sprache zeigt der Startseiten-Avatar zunächst die neuesten sechs Einträge. Die Vorschau blättert in Sechserseiten: Pfeile verwenden oder eine Seitenzahl eingeben und Enter beziehungsweise das Rückpfeil-Symbol anklicken. Ein blinkender Blockcursor zeigt die Bearbeitbarkeit; bei Eingabe wird der native Cursor verwendet, bei reduzierter Bewegung bleibt die Dekoration statisch. Alle → öffnet die vollständige Liste. Weitere Seiten werden bei Bedarf geladen und für den Besuch zwischengespeichert; Fehler lassen vorhandene Inhalte stehen. Ohne JavaScript bleiben erste Vorschau und Listenlink nutzbar, die Seitensteuerung ist verborgen.
 
 Die Vorschau begrenzt Text, erstes Bild und ersten Codeauszug; Einträge öffnen ihre Detailseite. Leere Listen haben keinen Eingang. Artikel-`homeLatestCount` beeinflusst sie nicht. Die vollständige Liste nutzt getrennt `theme.fragments.pageSize` und die Darstellung von `theme.pagination`, etwa `/de/fragments/2/`; Artikel-`blogPageSize` bleibt unabhängig. Sprachwechsel öffnen die erste Zielseite.
 
@@ -199,3 +199,5 @@ Upgrades erklärt der [erste Teil](/de/blog/starter-guide-1-configure-your-site/
 [Zurück: Bilder hinzufügen](/de/blog/starter-guide-images/) · [Weiter: Seiten und Funktionen anpassen](/de/blog/starter-guide-3-comments-about-and-theme-toggles/) · [Alle acht Tutorials](/de/blog/starter-guide-1-configure-your-site/#tutorial-order).
 
 Passende Felder: [Fragment-Schalter, Seiteneinteilung und Inhalte](/de/blog/config-fragments/), [Fragment-Kommentare](/de/blog/config-comments/). Vollständige Pfade, Vorgaben und Grenzen stehen im [Konfigurationsverzeichnis](/de/blog/config-reference/).
+
+Die Startseitenvorschau enthält bis zu sechs Einträge pro Seite; höchstens drei sind gleichzeitig sichtbar. Innerhalb dieser Gruppe wird gescrollt, während die Seitensteuerung in einer separaten festen Fußleiste bleibt, auch bei nur einer Seite. Dies ist unabhängig von `theme.fragments.pageSize` und `theme.blogPageSize`.

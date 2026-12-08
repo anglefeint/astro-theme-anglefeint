@@ -8,8 +8,11 @@ body.cyber-page {
   --chrome-bg: rgba(7, 13, 24, 0.72);
   --chrome-border: rgba(112, 196, 255, 0.2);
   --chrome-link: rgba(196, 226, 255, 0.92);
-  --chrome-link-hover: rgba(232, 206, 245, 0.98);
-  --chrome-active: rgba(228, 158, 224, 0.9);
+  --chrome-link-hover: rgba(212, 241, 255, 0.98);
+  --cyber-secondary-rgb: 108, 210, 238;
+  --cyber-corner-accent: #f3e65a;
+  --cyber-secondary: rgb(var(--cyber-secondary-rgb));
+  --chrome-active: rgba(var(--cyber-secondary-rgb), 0.9);
   --chrome-text-muted: rgba(156, 188, 224, 0.76);
 }
 body.cyber-page .cyber-rain {
@@ -41,7 +44,7 @@ body.cyber-page main {
 body.cyber-page footer {
   box-shadow:
     0 -4px 42px rgba(104, 182, 255, 0.14),
-    0 -4px 36px rgba(224, 146, 210, 0.16);
+    0 -4px 36px rgba(var(--cyber-secondary-rgb), 0.16);
 }
 
 @media (max-width: 720px) {
@@ -51,3 +54,11 @@ body.cyber-page footer {
 }
 
 /* This follows an explicit user motion preference, never a screen-size gate. */
+
+/* Replace warm pink variants only inside Cyber archives; shared palettes stay intact. */
+body.cyber-page :is(.neon-v1, .neon-v3, .neon-v8) {
+  --neon-accent: var(--cyber-secondary);
+  --neon-border: rgba(var(--cyber-secondary-rgb), 0.5);
+  --neon-bg: rgba(var(--cyber-secondary-rgb), 0.14);
+  --neon-glow: rgba(var(--cyber-secondary-rgb), 0.4);
+}

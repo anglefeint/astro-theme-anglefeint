@@ -45,7 +45,7 @@ Con `theme.fragments.enabled: false`, dev, build y prepare-covers/doctor omiten 
 
 - **Tipo / predeterminado:** number / `20`.
 - **Estado / función:** activo; decide paginación e índice ID/página.
-- **Límites:** **entero seguro de 1–100**. Fracciones, cero, negativos y fuera de rango fallan, sin ajuste automático. Se valida aun con Fragments apagado. Inicio sigue mostrando hasta tres, independientemente de esto o `theme.homeLatestCount`.
+- **Límites:** **entero seguro de 1–100**. Fracciones, cero, negativos y fuera de rango fallan, sin ajuste automático. Se valida aun con Fragments apagado. Inicio carga hasta seis entradas por página, independientemente de esto o `theme.homeLatestCount`.
 - **Ejemplo:** `theme: { fragments: { pageSize: 10 } }`.
 
 Cada idioma ordena pubDate descendente y, en empate, ID por `localeCompare`. No ordena por archivo ni filtra fechas futuras. Cambiar tamaño mueve tarjetas: comparte enlaces estables.
@@ -164,7 +164,7 @@ Escribe aquí el contenido. Añade imágenes y código directamente en el cuerpo
 
 No hay campos públicos adicionales para:
 
-- **Cantidad en inicio:** El inicio muestra inicialmente hasta tres entradas del idioma actual. El pie incluye página actual/total, anterior/siguiente, salto de página y un enlace al archivo independiente. Las páginas posteriores cargan tres entradas bajo demanda, sin completar con otros idiomas.
+- **Cantidad en inicio:** El inicio muestra inicialmente hasta seis entradas del idioma actual. El pie incluye página actual/total, anterior/siguiente, salto de página y un enlace al archivo independiente. Las páginas posteriores cargan seis entradas bajo demanda, sin completar con otros idiomas.
 - **Extracto:** obtiene texto, primera imagen HTTP(S) utilizable y primer bloque de código del HTML renderizado. Texto hasta 180 puntos Unicode; código hasta ocho líneas/800 puntos, con puntos suspensivos al recortar. Las tarjetas recortan exceso de altura; la lista conserva el contenido. Títulos separados. No es Markdown completo; no hay previewCount/previewHeight.
 - **Imágenes:** archivos locales admitidos reciben dimensiones/srcset del manifiesto. No garantiza optimizar remotos/no admitidos. Primera imagen de cada página eager/high; resto lazy, todas decoding asíncrono. Consulta [imágenes](/es/blog/starter-guide-images/) para originales, variantes y validación; no necesita heroImage.
 - **Enlaces estables:** Fecha, copia y compartir usan `/<locale>/fragments/<ID>/`. Los enlaces antiguos `/<locale>/fragments/#<ID>` conservan el índice de ubicación. Los enlaces normales al detalle funcionan sin JavaScript; copiar, compartir y localizar hashes entre páginas lo requieren. Conserva los ID para mantener enlaces y discusiones.
@@ -172,3 +172,5 @@ No hay campos públicos adicionales para:
 - **Salida pública:** Markdown combinado `/<locale>/fragments/index.md`. No activa búsqueda/RSS de artículos. No publiques datos sensibles.
 
 Recursos de avatar, hover, bordes y altura de código no son campos site.config. Vuelve al [índice](/es/blog/config-reference/) para opciones compatibles.
+
+La vista previa de inicio contiene hasta seis entradas por página y muestra como máximo tres a la vez. Se desplaza dentro de ese grupo; los controles permanecen en un pie fijo independiente, incluso con una sola página. Es independiente de `theme.fragments.pageSize` y `theme.blogPageSize`.

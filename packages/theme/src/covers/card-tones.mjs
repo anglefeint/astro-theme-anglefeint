@@ -7,8 +7,8 @@ import { coverFiles } from './prepare.mjs';
 // CSS filter order and sRGB matrices, applied once to prepared raster covers.
 // Keep separate from the ungraded article/Fragment assets and their edge maps.
 export const CARD_TONES = Object.freeze({
-  normal: [0.75, 1.05, 0.88, 0.15, -2],
-  hover: [0.88, 1.11, 0.94, 0.08, -6],
+  normal: [1, 1, 1, 0, 0],
+  hover: [1.05, 1.02, 1.03, 0, 0],
 });
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const clamp = (value) => Math.max(0, Math.min(255, value));
@@ -99,16 +99,20 @@ export async function prepareCardTones(state) {
           valid = false;
         }
       if (!valid) {
-        if (!pixels) {
-          pixels = await sharp(bytes)
-            .toColourspace('srgb')
-            .ensureAlpha()
-            .raw()
-            .toBuffer({ resolveWithObject: true });
+        // Default cards retain prepared original bytes without another encode or grade.
+        let output = bytes;
+        if (tone !== 'normal') {
+          if (!pixels) {
+            pixels = await sharp(bytes)
+              .toColourspace('srgb')
+              .ensureAlpha()
+              .raw()
+              .toBuffer({ resolveWithObject: true });
+          }
+          output = await sharp(cardTonePixels(pixels.data, tone), { raw: pixels.info })
+            .webp(encoding)
+            .toBuffer();
         }
-        const output = await sharp(cardTonePixels(pixels.data, tone), { raw: pixels.info })
-          .webp(encoding)
-          .toBuffer();
         await write(file, output);
         record = {
           file,

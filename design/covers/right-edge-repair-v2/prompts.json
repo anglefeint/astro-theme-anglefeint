@@ -1,0 +1,17 @@
+{
+  "tool": "built-in image_gen",
+  "useCase": "precise-object-edit",
+  "asset": "ai-01",
+  "stages": [
+    {
+      "input": "ai-01-previous.webp",
+      "output": "ai-01-dense-draft.png",
+      "prompt": "Edit this existing 2:1 landscape holographic-interface cover. Keep the overall blue/cyan cinematic style, dark navy background, translucent window materials, glowing fine lines, layered perspective, small data-like marks and soft particle bokeh. Preserve the left and middle roughly 70 percent of the composition as closely as possible. FIX THE RIGHT THIRD: it is too empty, with only blurry particles; this creates an obvious visual density cliff where the detailed windows stop near x=1370 of the 1774px-wide input. Continue the interface environment naturally ALL THE WAY to the right edge. Add several overlapping transparent cyan holographic windows across the upper-right, middle-right, and lower-right, with different sizes, fine outlines, small charts, rows of tiny data marks, discreet circular indicators and connecting fine lines, matching the neighboring existing windows in perspective, brightness, layering and density. Some panels should continue beyond the right boundary as an edge crop, so the scene does not stop before that boundary. Blend these additions into the existing right-center panels without a vertical seam, rectangular patch or empty vertical strip. The rightmost region must have comparable structural window detail and visual weight to the rest, not just more bokeh. Retain some depth-of-field softness, but do not blur all the new windows away. Avoid a bright spotlight or a single giant panel dominating the right. No collage, split screen, foreign image strip, people, watermark, or added readable text. Exactly 2:1 aspect ratio. This is a continuity/density repair, not a redesign."
+    },
+    {
+      "input": "ai-01-dense-draft.png",
+      "output": "ai-01-repaired.png",
+      "prompt": "Refine this existing image rather than redesigning it. It is a 2:1 dark navy/cyan holographic-interface blog cover. The right third now correctly has many windows, but its new small panels and lines are too crisp, flat and diagram-like compared with the translucent, softly glowing, layered 3D windows in the left two thirds. KEEP the populated right side: do not remove the right windows, do not replace them with empty dark space or only bokeh. Adjust ONLY the newly added windows in the rightmost roughly 25 percent so their panel scale, subtle oblique perspective, line softness, luminous translucent material, bokeh integration and depth of field match the adjacent existing central panels. Use fewer overly tiny razor-sharp marks and more naturally layered medium-sized transparent panels, while keeping similar visual density and weight to the rest. All parts should share one camera, one physical environment and the same cinematic rendering quality. Panels must extend naturally beyond the right edge. Preserve the original left and central composition, colors and lighting as closely as possible. Avoid a visible vertical join or a separate right-side column/grid. Do not add text, watermarks, borders, people or a new focal flare. Keep aspect ratio exactly 2:1."
+    }
+  ]
+}

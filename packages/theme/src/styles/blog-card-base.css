@@ -21,24 +21,6 @@ body.cyber-page ul li {
 body.cyber-page ul li * {
   text-decoration: none;
 }
-body.cyber-page ul li:first-child {
-  width: 100%;
-  margin-bottom: 0;
-  text-align: left;
-}
-body.cyber-page ul li:first-child .img-wrapper {
-  aspect-ratio: 3 / 1;
-}
-body.cyber-page ul li:first-child img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-body.cyber-page ul li:first-child .title {
-  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
-  min-height: 0;
-  margin-bottom: 0.35rem;
-}
 body.cyber-page ul li > .blog-entry {
   display: block;
   position: relative;
@@ -53,7 +35,7 @@ body.cyber-page ul li > .blog-entry:hover .date {
   color: rgba(196, 226, 255, 0.95);
   text-shadow:
     0 0 10px rgba(120, 194, 255, 0.45),
-    0 0 20px rgba(218, 148, 210, 0.26);
+    0 0 20px rgba(var(--cyber-secondary-rgb), 0.26);
 }
 body.cyber-page .img-wrapper {
   position: relative;
@@ -89,26 +71,6 @@ body.cyber-page .img-wrapper:not([data-blog-cover-wrapper])::before {
 body.cyber-page ul li > .blog-entry:hover .img-wrapper:not([data-blog-cover-wrapper])::before {
   top: 100%;
 }
-body.cyber-page .img-wrapper::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background:
-    radial-gradient(ellipse 55% 28% at 12% 100%, rgba(38, 202, 255, 0.38), transparent 75%),
-    radial-gradient(ellipse 50% 24% at 88% 100%, rgba(255, 72, 148, 0.32), transparent 75%);
-  border-bottom: 2px solid rgba(140, 215, 255, 0.48);
-  box-shadow:
-    inset 0 0 25px rgba(108, 190, 255, 0.16),
-    inset 0 0 50px rgba(224, 148, 212, 0.1);
-  pointer-events: none;
-  opacity: 0.65;
-  transition: opacity 0.4s ease;
-}
-body.cyber-page ul li > .blog-entry:hover .img-wrapper::after,
-body.cyber-page ul li > .blog-entry:focus-within .img-wrapper::after {
-  opacity: 1;
-}
 body.cyber-page ul li img {
   display: block;
   width: 100%;
@@ -116,11 +78,11 @@ body.cyber-page ul li img {
 }
 /* Animated/SVG covers keep their original CSS fallback rather than losing motion. */
 body.cyber-page ul li .img-wrapper:not([data-blog-cover-toned]) img {
-  filter: saturate(0.75) contrast(1.05) brightness(0.88) sepia(0.15) hue-rotate(-2deg);
+  filter: none;
   transition: filter 0.3s;
 }
 body.cyber-page ul li > .blog-entry:hover .img-wrapper:not([data-blog-cover-toned]) img {
-  filter: saturate(0.88) contrast(1.11) brightness(0.94) sepia(0.08) hue-rotate(-6deg);
+  filter: saturate(1.05) contrast(1.02) brightness(1.03);
 }
 body.cyber-page .title {
   margin: 0;
@@ -153,15 +115,6 @@ body.cyber-page .date {
     width: 100%;
     text-align: center;
   }
-  body.cyber-page ul li:first-child {
-    margin-bottom: 0;
-  }
-  body.cyber-page ul li:first-child .img-wrapper {
-    aspect-ratio: 2 / 1;
-  }
-  body.cyber-page ul li:first-child .title {
-    font-size: 1.563em;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   body.cyber-page .img-wrapper::before {
@@ -170,7 +123,6 @@ body.cyber-page .date {
   }
   body.cyber-page ul li img,
   body.cyber-page ul li .img-wrapper:not([data-blog-cover-toned]) img,
-  body.cyber-page .img-wrapper::after,
   body.cyber-page .title,
   body.cyber-page .date {
     transition: none;

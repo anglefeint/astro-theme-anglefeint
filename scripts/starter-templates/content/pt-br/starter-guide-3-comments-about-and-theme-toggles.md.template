@@ -207,7 +207,7 @@ theme: {
 },
 ```
 
-`homeLatestCount` vale 3 por padrão e controla os artigos recentes iniciais. `blogPageSize` vale 10 e controla artigos por página do blog e das tags. Use inteiros positivos razoáveis. Eles não alteram a prévia de até três Fragments; a lista completa usa `theme.fragments.pageSize`.
+`homeLatestCount` vale 3 por padrão e controla os artigos recentes iniciais. `blogPageSize` vale 10 e controla artigos por página do blog e das tags. Use inteiros positivos razoáveis. Eles não alteram a prévia de seis Fragments por página, com até três visíveis de cada vez; a lista completa usa `theme.fragments.pageSize`.
 
 `windowSize` vale 7, limita a janela de números a 5–21 ao renderizar e não define itens por página. O salto exige `jump.enabled` true e total de páginas maior que `showJumpThreshold`. Por padrão aparece acima de 12 páginas. `enterToGo` permite ou não saltar com Enter.
 

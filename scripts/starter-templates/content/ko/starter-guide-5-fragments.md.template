@@ -117,7 +117,7 @@ const progress = {
 
 ## 5. 홈 미리보기와 목록 페이지 나누기
 
-Fragments가 활성화되고 현재 언어에 콘텐츠가 있으면 홈페이지 픽셀 아바타에서 최신 3개를 먼저 보여 줍니다. 화살표 또는 페이지 번호 입력 후 Enter／줄바꿈 화살표 아이콘으로 이동합니다. 깜박이는 블록 커서는 편집 가능함을 알리고 입력 중에는 기본 커서로 바뀝니다. 동작 줄이기 설정에서는 장식 커서가 멈춥니다. 전체 → 링크는 목록을 엽니다. 나머지 페이지는 필요할 때 읽어 방문 중 캐시하며 실패해도 현재 내용을 유지합니다. JavaScript 없이도 첫 미리보기와 전체 링크는 사용하고 페이지 컨트롤은 숨깁니다.
+Fragments가 활성화되고 현재 언어에 콘텐츠가 있으면 홈페이지 픽셀 아바타에서 최신 6개를 먼저 보여 줍니다. 화살표 또는 페이지 번호 입력 후 Enter／줄바꿈 화살표 아이콘으로 이동합니다. 깜박이는 블록 커서는 편집 가능함을 알리고 입력 중에는 기본 커서로 바뀝니다. 동작 줄이기 설정에서는 장식 커서가 멈춥니다. 전체 → 링크는 목록을 엽니다. 나머지 페이지는 필요할 때 읽어 방문 중 캐시하며 실패해도 현재 내용을 유지합니다. JavaScript 없이도 첫 미리보기와 전체 링크는 사용하고 페이지 컨트롤은 숨깁니다.
 
 미리보기는 제한된 텍스트, 첫 이미지와 코드 발췌를 보여 주며 누르면 개별 페이지로 이동합니다. 빈 목록에는 입구가 없고 기사 `homeLatestCount`는 영향을 주지 않습니다. 전체 목록은 별도의 `theme.fragments.pageSize`와 `theme.pagination`을 사용하며 `/ko/fragments/2/` 같은 주소입니다. 기사 `blogPageSize`는 별개이고 언어 변경 시 해당 목록 첫 페이지로 이동합니다.
 
@@ -197,3 +197,5 @@ Fragments는 글 전문 검색이나 글 RSS에 들어가지 않습니다. 빌�
 [이전 글: 글과 Fragments에 이미지 넣기](/ko/blog/starter-guide-images/) · [다음 글: 페이지와 기능을 취향에 맞게 조정하기](/ko/blog/starter-guide-3-comments-about-and-theme-toggles/) · [여덟 편의 가이드 시작 페이지](/ko/blog/starter-guide-1-configure-your-site/#tutorial-order).
 
 관련 필드: [Fragment 스위치, 페이지 나누기, 콘텐츠 필드](/ko/blog/config-fragments/), [Fragment 댓글](/ko/blog/config-comments/). 전체 경로, 기본값, 제한은 [설정 사전 시작 페이지](/ko/blog/config-reference/)를 참고하세요.
+
+홈 미리보기는 페이지당 최대 6개이며 한 번에 최대 3개가 보입니다. 현재 묶음 안에서 스크롤하고 페이지 컨트롤은 별도의 고정 하단에 남습니다. 한 페이지일 때도 표시하며 `theme.fragments.pageSize`, `theme.blogPageSize`와 독립적입니다.

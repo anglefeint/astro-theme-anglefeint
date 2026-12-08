@@ -47,6 +47,17 @@
   animation: cyber-spotlight-sweep-tr var(--spotlight-right-duration, 24s) ease-in-out infinite;
   animation-delay: -1.5s;
 }
+[data-cyber-spotlight][data-rendering='image'] .cyber-spotlight-tl,
+[data-cyber-spotlight][data-rendering='image'] .cyber-spotlight-tr {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+[data-cyber-spotlight][data-rendering='image'] .cyber-spotlight-tl {
+  background-image: var(--spotlight-left-image);
+}
+[data-cyber-spotlight][data-rendering='image'] .cyber-spotlight-tr {
+  background-image: var(--spotlight-right-image);
+}
 @keyframes cyber-spotlight-sweep-tl {
   0%,
   100% {

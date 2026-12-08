@@ -13,6 +13,14 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.42.0] - 2026-12-08
+
+- Move sweeping Cyber lights out of Blog/Tags into About’s default-off Searchlights action. Activation creates the effect; closing cancels animations and removes its live root and visibility listener. Reusable gradient/image beams and original sweep motion remain available.
+- Use equal 2:1 archive covers with complete-image stretching, original normal colors and restrained hover/edge reflections. Restore compact continuous List rows, adopt cyan/yellow archive accents, repair pagination cut-corner frames and put Tags in shared navigation.
+- Load six homepage Fragment previews per page with at most three visible at once; scroll within the batch while retaining page/jump/archive controls. Refresh Matrix counter colors. The demo explicitly uses the existing 12-post blog/tag page-size setting; package default remains 10.
+- Repair six bundled default cover artworks and synchronize project/package inputs, responsive derivatives and provenance. Existing source filenames stay stable, but the displayed artwork changes.
+- Synchronize architecture and nine-language Fragment documentation with starter templates. No dependency, public configuration field or project-schema migration is introduced. See the [release record](docs/releases/0.42.0.md) for compatibility and validation scope.
+
 ## [0.41.5] - 2026-12-08
 
 - Tighten Cyber spotlight backing rectangles at build time while retaining finite reach, pivots and sweep timing. Prepare Tags beam colors instead of filtering the complete light host; retain group opacity and separate scene ownership. Raster edges can differ from the old rendering.

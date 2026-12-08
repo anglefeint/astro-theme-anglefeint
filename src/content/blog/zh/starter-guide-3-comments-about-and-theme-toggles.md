@@ -207,7 +207,7 @@ theme: {
 },
 ```
 
-`homeLatestCount` 默认 3，控制首页最新文章数；`blogPageSize` 默认 10，控制博客及标签列表每页文章数。使用合理的正整数。它们不控制首页最多三条的碎片预览，碎片列表每页数量另由 `theme.fragments.pageSize` 设置。
+`homeLatestCount` 默认 3，控制首页最新文章数；`blogPageSize` 默认 10，控制博客及标签列表每页文章数。使用合理的正整数。它们不控制首页每页六条、同时最多显示三条的碎片预览，碎片列表每页数量另由 `theme.fragments.pageSize` 设置。
 
 `windowSize` 默认 7，控制页码展示窗口，渲染时限制在 5–21，不是每页文章数。跳页入口需要 `jump.enabled` 为 true 且总页数大于 `showJumpThreshold`；默认超过 12 页出现，`enterToGo` 决定是否允许回车跳页。
 

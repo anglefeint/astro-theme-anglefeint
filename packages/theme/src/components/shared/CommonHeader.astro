@@ -65,6 +65,14 @@ const contactLabel = getMessages(locale).about.contact;
 const showAbout = THEME.ABOUT_PAGE_ENABLED;
 const showDecoder = THEME.DECODER_PAGE_ENABLED ?? true;
 const frontierItems = [
+  ...(THEME.TAGS.ENABLED
+    ? [
+        {
+          label: getMessages(locale).blog.tags,
+          href: alternatePathForLocale(locale, '/tags/'),
+        },
+      ]
+    : []),
   ...(showDecoder
     ? [
         {

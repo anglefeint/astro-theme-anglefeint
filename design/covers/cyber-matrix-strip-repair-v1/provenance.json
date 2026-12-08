@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-08",
+  "method": "Sharp deterministic crop and horizontal stretch; no generative editing",
+  "reason": "Remove foreign right-side strip while retaining original scenery and style; same method accepted for ai-01. No CSS or layout changes.",
+  "encoding": {
+    "format": "webp",
+    "quality": 90,
+    "effort": 6
+  },
+  "records": [
+    {
+      "source": "src/assets/blog/default-covers/cyber-01.webp",
+      "bundled": "packages/theme/src/assets/blog/default-covers/cyber-01.webp",
+      "backup": "design/covers/cyber-matrix-strip-repair-v1/cyber-01-original.webp",
+      "extract": {
+        "left": 0,
+        "top": 0,
+        "width": 1830,
+        "height": 1000
+      },
+      "resize": {
+        "width": 2000,
+        "height": 1000,
+        "fit": "fill"
+      },
+      "originalSha256": "2a592fbb12785783f82315322f7a6ecce1bd404fd62427488eb74d0368beb923",
+      "repairedSha256": "d88d1c5da43bda1a270537186e30a285e56b748c3f1f586bffe1060a7f83b0a5",
+      "bytes": 215726
+    },
+    {
+      "source": "src/assets/blog/default-covers/matrix-03.webp",
+      "bundled": "packages/theme/src/assets/blog/default-covers/matrix-03.webp",
+      "backup": "design/covers/cyber-matrix-strip-repair-v1/matrix-03-original.webp",
+      "extract": {
+        "left": 0,
+        "top": 0,
+        "width": 1830,
+        "height": 1000
+      },
+      "resize": {
+        "width": 2000,
+        "height": 1000,
+        "fit": "fill"
+      },
+      "originalSha256": "002e0dc4c7f240b595dcd9d25ccbf2572516bd8d15ffc7eaf158fdf17c3ab48f",
+      "repairedSha256": "609b40b1891a8f12377b20b667acf0de6d383af272a3066b52ab50c94e566b82",
+      "bytes": 189666
+    }
+  ]
+}

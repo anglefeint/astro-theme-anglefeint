@@ -1,0 +1,55 @@
+---
+import CyberSpotlight from '../../effects/cyber-spotlight/CyberSpotlight.astro';
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const names: Record<string, string> = {
+  en: 'Searchlights',
+  zh: '探照灯',
+  'zh-hant': '探照燈',
+  ja: 'サーチライト',
+  ko: '탐조등',
+  de: 'Suchlichter',
+  es: 'Reflectores',
+  'pt-br': 'Holofotes',
+  ru: 'Прожекторы',
+};
+const label = names[locale] ?? names.en;
+---
+
+<button
+  type="button"
+  class="hacker-folder about-spotlight-toggle"
+  data-about-spotlight-toggle
+  hidden
+  aria-pressed="false"
+>
+  <svg
+    class="hacker-folder-icon"
+    viewBox="0 0 24 20"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    aria-hidden="true"
+  >
+    <path d="m4 15 4-4 4 4-4 4zM10 9l9-7 3 12-12-3M6 17l-3 2"></path>
+  </svg>
+  <span>{label}</span>
+</button>
+<template data-about-spotlight-template>
+  <CyberSpotlight sizing="viewport" rendering="image" />
+</template>
+<style is:global>
+  /* Template content is inert; only the mounted root animates. */
+  body.about-page > [data-cyber-spotlight] {
+    --spotlight-layer: 5;
+  }
+  .about-spotlight-toggle[aria-pressed='true'],
+  .about-spotlight-toggle[aria-pressed='true'] .hacker-folder-icon {
+    color: #efbd66;
+  }
+  .about-spotlight-toggle[hidden] {
+    display: none;
+  }
+</style>

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-08",
+  "mode": "built-in image_gen edit",
+  "useCase": "precise-object-edit",
+  "firstImport": "627ac5b77915a1dc72cfa296e7389a901f3cf77e",
+  "historicalCause": "Unknown; image-generation and splitting records were not committed. Both originals already contain the right-side foreign image strips.",
+  "changes": "Generate same-style repairs of unrelated right-side image strips, then encode WebP without cropping. Replace project and packaged default cover inputs; retain original backups and generated PNG masters. No CSS/renderer changes in this asset repair.",
+  "records": [
+    {
+      "name": "ai-01",
+      "source": "src/assets/blog/default-covers/ai-01.webp",
+      "bundled": "packages/theme/src/assets/blog/default-covers/ai-01.webp",
+      "backup": "design/covers/right-edge-repair-v1/ai-01-original.webp",
+      "master": "design/covers/right-edge-repair-v1/ai-01-repaired.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 153314,
+      "originalSha256": "019777fd07dbb07094d0dcbfceea8d37d05f1841423291a439b64f28453e26f8",
+      "repairedSha256": "ab56bd04fbba59fe01fc44d7ec765de8752654d30ed2be7b77c9e8495ecc567e"
+    },
+    {
+      "name": "ai-03",
+      "source": "src/assets/blog/default-covers/ai-03.webp",
+      "bundled": "packages/theme/src/assets/blog/default-covers/ai-03.webp",
+      "backup": "design/covers/right-edge-repair-v1/ai-03-original.webp",
+      "master": "design/covers/right-edge-repair-v1/ai-03-repaired.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 203520,
+      "originalSha256": "9d1ccb9678eb38d53995df6fa7573d84a5f5528a6e8b4fe3808b3a5ed231f4ac",
+      "repairedSha256": "fcc90c6f97f3a988d7ed91fb4e7e2848bf1c138460980cbb0455c92e65465af3"
+    }
+  ]
+}
