@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mountDecoderReadings } from '../packages/theme/src/scripts/decoder/readings.js';
 import { mountAnimationVisibility } from '../packages/theme/src/scripts/effects/animation-visibility.js';
 import { initArticleDecorations } from '../packages/theme/src/scripts/blogpost/decorations.js';
 import { initHomeBorderSignal } from '../packages/theme/src/scripts/home-border-signal.js';
@@ -235,55 +234,29 @@ test('reduced motion fills progress once without timers', (t) => {
   assert.ok(bar.children.every((n) => n.filled));
 });
 
-test('About decorations observe stable containers and retain local pause state across document changes', (t) => {
+test('About observes only the remaining directory animation and cleans up pause state', (t) => {
   const f = fixture(t);
-  const toc = new Node(),
-    title = new Node();
+  const toc = new Node();
   f.document.querySelectorAll = (selector) => {
-    assert.equal(selector, '.about-toc, .hacker-title-bar');
-    return [toc, title];
+    assert.equal(selector, '.about-toc');
+    return [toc];
   };
   const dispose = initAboutDecorations();
   f.cleanups.push(dispose);
-  assert.deepEqual(f.observers[0].targets, [toc, title]);
+  assert.deepEqual(f.observers[0].targets, [toc]);
   f.observers[0].fn([{ target: toc, isIntersecting: false }]);
   assert.ok(toc.hasAttribute('data-motion-paused'));
-  assert.ok(!title.hasAttribute('data-motion-paused'));
   f.document.hidden = true;
   event(f.document, 'visibilitychange');
-  assert.ok(title.hasAttribute('data-motion-paused'));
   f.document.hidden = false;
   event(f.document, 'visibilitychange');
   assert.ok(toc.hasAttribute('data-motion-paused'));
-  assert.ok(!title.hasAttribute('data-motion-paused'));
+  f.observers[0].fn([{ target: toc, isIntersecting: true }]);
+  assert.ok(!toc.hasAttribute('data-motion-paused'));
   f.motion.matches = true;
   event(f.motion, 'change');
+  assert.ok(toc.hasAttribute('data-motion-paused'));
   dispose();
   assert.ok(f.observers[0].disconnected);
-  f.observers[0].fn([{ target: title, isIntersecting: false }]);
-  assert.ok(!title.hasAttribute('data-motion-paused'));
-});
-
-test('Decoder Lab reading cards pause offscreen/hidden and detach independently', (t) => {
-  const f = fixture(t);
-  const card = new Node();
-  const root = {
-    querySelectorAll(selector) {
-      assert.equal(selector, '.decoder-reading');
-      return [card];
-    },
-  };
-  const dispose = mountDecoderReadings(root);
-  f.cleanups.push(dispose);
-  const observer = f.observers[0];
-  observer.fn([{ target: card, isIntersecting: false }]);
-  assert.equal(card.hasAttribute('data-motion-paused'), true);
-  observer.fn([{ target: card, isIntersecting: true }]);
-  assert.equal(card.hasAttribute('data-motion-paused'), false);
-  f.document.hidden = true;
-  event(f.document, 'visibilitychange');
-  assert.equal(card.hasAttribute('data-motion-paused'), true);
-  dispose();
-  assert.equal(observer.disconnected, true);
-  assert.equal(card.hasAttribute('data-motion-paused'), false);
+  assert.ok(!toc.hasAttribute('data-motion-paused'));
 });

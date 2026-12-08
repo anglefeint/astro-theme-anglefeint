@@ -164,7 +164,6 @@
   height: 116%;
   opacity: 1;
   pointer-events: none;
-  filter: brightness(1.28) saturate(1.08);
   animation: ai-drift 25s ease-in-out infinite;
 }
 @keyframes ai-drift {

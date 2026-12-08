@@ -296,14 +296,8 @@ const imageSizes = `(max-width: 720px) 100vw, (max-width: 1100px) ${Math.ceil(10
           class="decoder-readings-grid"
           style={`--reading-columns: ${Math.min(readings.length, 8)}; --reading-medium-columns: ${Math.min(readings.length, 4)}; --reading-small-columns: ${Math.min(readings.length, 2)}`}
         >
-          {readings.map(({ title, author, year, href, bundledCover, customCover }, index) => (
-            <a
-              class="decoder-reading"
-              style={`--reading-pulse-delay: -${(index % 16) * 0.53}s`}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+          {readings.map(({ title, author, year, href, bundledCover, customCover }) => (
+            <a class="decoder-reading" href={href} target="_blank" rel="noopener noreferrer">
               {(bundledCover || customCover) && (
                 <div class="decoder-reading-cover">
                   {bundledCover ? (
@@ -426,32 +420,8 @@ const imageSizes = `(max-width: 720px) 100vw, (max-width: 1100px) ${Math.ceil(10
         no-repeat;
     filter: drop-shadow(0 0 4px #8ee8c3);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .decoder-reading::before {
-      animation: decoder-corner-pulse 8s ease-in-out infinite;
-      animation-delay: var(--reading-pulse-delay, 0s);
-    }
-  }
-  .decoder-reading[data-motion-paused]::before {
-    animation-play-state: paused;
-  }
   .decoder-reading:is(:hover, :focus-visible)::before {
-    animation: none;
     opacity: 1;
-  }
-  @keyframes decoder-corner-pulse {
-    0%,
-    5%,
-    28%,
-    100% {
-      opacity: 0.1;
-    }
-    13% {
-      opacity: 0.95;
-    }
-    19% {
-      opacity: 0.45;
-    }
   }
   .decoder-reading-cover {
     aspect-ratio: 16 / 9;

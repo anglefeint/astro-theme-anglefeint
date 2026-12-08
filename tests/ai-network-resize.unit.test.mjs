@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { URL } from 'node:url';
 import vm from 'node:vm';
 import { createEffectScope } from '../packages/theme/src/scripts/effects/lifecycle.js';
+import { AI_NETWORK_PALETTE as palette } from '../packages/theme/src/effects/ai-background/ai-network-palette.js';
 
 async function fixture(t, { reduced = false, observeResize = true } = {}) {
   const saved = Object.getOwnPropertyDescriptor(globalThis, 'window');
@@ -83,6 +84,7 @@ async function fixture(t, { reduced = false, observeResize = true } = {}) {
       '\nmountAiNetwork;',
     {
       createEffectScope,
+      palette,
       HTMLCanvasElement: Canvas,
       window: viewport,
       document,

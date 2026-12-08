@@ -1,9 +1,7 @@
 import { mountAnimationVisibility } from '../effects/animation-visibility.js';
 
-// Observe stable containers, not the moving sweep/runner, so pausing cannot strand it.
+// The directory runner still moves; the title rule is now entirely static.
 export function initAboutDecorations() {
-  const visibility = mountAnimationVisibility(
-    document.querySelectorAll('.about-toc, .hacker-title-bar')
-  );
+  const visibility = mountAnimationVisibility(document.querySelectorAll('.about-toc'));
   return () => visibility.dispose();
 }

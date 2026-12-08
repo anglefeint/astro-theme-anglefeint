@@ -1,4 +1,5 @@
 import { createEffectScope } from '../../scripts/effects/lifecycle.js';
+import { AI_NETWORK_PALETTE as palette } from './ai-network-palette.js';
 const instances = new WeakMap();
 function mount(canvas, prefersReducedMotion, scope, observeResize) {
   if (!(canvas instanceof HTMLCanvasElement)) return;
@@ -92,7 +93,7 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
       var p1 = points[e[0]];
       var p2 = points[e[1]];
       var alpha = (1 - e[2]) * (prefersReducedMotion ? 0.2 : 0.18 + 0.06 * Math.sin(t * 0.9 + i));
-      ctx.strokeStyle = 'rgba(190, 236, 255,' + Math.max(0.06, alpha).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(' + palette.edge + ',' + Math.max(0.06, alpha).toFixed(3) + ')';
       ctx.lineWidth = 0.6;
       ctx.beginPath();
       ctx.moveTo(p1.x, p1.y);
@@ -103,7 +104,7 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
     for (var j = 0; j < points.length; j++) {
       var p = points[j];
       var pulse = prefersReducedMotion ? 1 : 1 + 0.18 * Math.sin(t * 1.5 + p.p);
-      ctx.fillStyle = 'rgba(228, 251, 255,' + (0.58 * p.a).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(' + palette.point + ',' + (0.58 * p.a).toFixed(3) + ')';
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * pulse, 0, Math.PI * 2);
       ctx.fill();
@@ -122,13 +123,13 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
         if (progress < 0.8) {
           var travel = progress / 0.8;
           var tail = Math.max(0, travel - 0.18);
-          ctx.strokeStyle = 'rgba(98, 220, 255, 0.8)';
+          ctx.strokeStyle = 'rgba(' + palette.signal + ',0.8)';
           ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.moveTo(from.x + (to.x - from.x) * tail, from.y + (to.y - from.y) * tail);
           ctx.lineTo(from.x + (to.x - from.x) * travel, from.y + (to.y - from.y) * travel);
           ctx.stroke();
-          ctx.fillStyle = '#d9fbff';
+          ctx.fillStyle = palette.head;
           ctx.beginPath();
           ctx.arc(
             from.x + (to.x - from.x) * travel,
@@ -140,7 +141,7 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
           ctx.fill();
         } else {
           var arrival = (progress - 0.8) / 0.2;
-          ctx.strokeStyle = 'rgba(98, 220, 255,' + (0.8 * (1 - arrival)).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(' + palette.signal + ',' + (0.8 * (1 - arrival)).toFixed(3) + ')';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.arc(to.x, to.y, 3 + arrival * 11, 0, Math.PI * 2);

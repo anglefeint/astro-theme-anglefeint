@@ -275,9 +275,9 @@ Shared decorative clocks are composed by ThemeFrame's `scripts/shared-decoration
 
 ThemeFrame 适配器组合共享装饰时钟，不导入音频；首页明确拥有边框的文档生命周期，可见性外部模式不重复订阅页面和媒体事件。单帧工具负责合并调度，CSS 测量工具负责传入源的测量与还原，文章／Blog／Fragments 适配器保留选择器和页面挂载。终端控制器排帧，原生渲染器不再维护像素缓存；标签入口按链接独立拥有控制器并显式清理。不增加站点配置或 Decoder 网络依赖。
 
-About directory markup remains in `AboutContents.astro`; `ContactCommand.astro` owns only the localized label's decorative terminal presentation and reuses BlinkCursor. `about/decorations.js` selects stable pause targets and returns cleanup to About's existing composition. Shared visibility and cursor controllers retain their own lifecycle responsibilities; no duplicate Contact cursor binding or decoder import is added. CRT opacity and title-beam transform changes stay in their owning stylesheets.
+About directory markup remains in `AboutContents.astro`; `ContactCommand.astro` owns only the localized label's decorative terminal presentation and reuses BlinkCursor. `about/decorations.js` selects stable pause targets and returns cleanup to About's existing composition. Shared visibility and cursor controllers retain their own lifecycle responsibilities; no duplicate Contact cursor binding or decoder import is added. Static CRT texture and title-divider material stay in their owning stylesheets; the former flicker and moving-title layers are removed.
 
-About 目录结构仍由原组件负责，Contact 独立组件仅负责终端式装饰并复用光标；About 装饰适配器选择稳定暂停目标并把清理交回原页面组合，不重复绑定 Contact 光标、不导入解码器。CRT 透明度及标题平移修改保留在各自样式文件。
+About 目录结构仍由原组件负责，Contact 独立组件仅负责终端式装饰并复用光标；About 装饰适配器选择稳定暂停目标并把清理交回原页面组合，不重复绑定 Contact 光标、不导入解码器。静态 CRT 纹理与标题分隔线材质保留在各自样式文件，旧闪烁层与标题移动层已删除。
 
 ### Native renderer boundaries
 
@@ -287,10 +287,14 @@ Red Queen source/playlist and placement APIs remain; the built-in source pair is
 
 ### Shared Decoder optimization boundary
 
-About loads the same Decoder controller/text codecs/numeric reveal as the Lab through a lazy adapter; each host owns its clock and lifetime. `effects/numeric-glyph-atlas.js` prepares twenty colored glyph tiles per reveal and releases its backing alongside the display Canvas. `decoder/history.js` owns lazy native-details content/listeners, while pipeline records and navigation remain in the controller. `decoder/readings.js` uses the existing animation-visibility binding for Lab-only corner pulses; page teardown handles both pagehide and Astro swaps. The network background remains component-owned and unchanged.
+About loads the same Decoder controller/text codecs/numeric reveal as the Lab through a lazy adapter; each host owns its clock and lifetime. `effects/numeric-glyph-atlas.js` prepares twenty colored glyph tiles per reveal and releases its backing alongside the display Canvas. `decoder/history.js` owns lazy native-details content/listeners, while pipeline records and navigation remain in the controller. Reading-card corners now use static glow with stronger hover/focus feedback; the pulse-only readings adapter and its observers were removed. Page teardown still handles the decoder controller/clock on pagehide and Astro swaps. The network background remains component-owned and unchanged.
 
-About 经惰性适配器与 Lab 共用解码控制器、文本算法及数字动画，各宿主分别管理时钟和生命周期。字形图集每次播放预绘制两色共 20 个数字并随显示画布释放；历史模块仅负责原生详情按需创建与监听清理，记录和返回流程仍在控制器。阅读卡片适配器复用动画可见性工具，只影响 Lab 边角脉冲；页面隐藏退出及 Astro 换页均清理。网络背景仍独立归组件所有，本轮不改。
+About 经惰性适配器与 Lab 共用解码控制器、文本算法及数字动画，各宿主分别管理时钟和生命周期。字形图集每次播放预绘制两色共 20 个数字并随显示画布释放；历史模块仅负责原生详情按需创建与监听清理，记录和返回流程仍在控制器。阅读卡片改为静态边角亮光，悬停／聚焦时加强亮度，已删除仅负责脉动暂停的适配器及观察器；页面退出及 Astro 换页仍清理解码控制器和时钟。网络背景仍独立归组件所有，本轮不改。
 
 `covers/card-tones.mjs` owns disposable normal/hover color derivatives in `.astro/anglefeint-card-tones`. The integration prepares, serves and exports them through the existing hashed `_blog-covers` path. `blogCardCover` selects these only for BlogCards; `blogCover`, persistent manifests, article edge maps and Fragment images remain independent. `styles/blog-cover.css` owns the opacity transition; List activation remains in `blog-cover-loading.js`. `tests/card-tones.unit.test.mjs` and the isolated `tests/blog-covers-render.test.mjs` cover cache repair/boundaries, source preservation, paired responsive export and ungraded article selection.
 
 卡片调色由独立构建模块负责，缓存位于可丢弃的 .astro 目录，经原图片集成输出；只由 BlogCards 选择，不修改持久封面清单、文章原色封面、边缘映射或片段图片。透明度过渡由卡片图片样式维护，列表惰性激活仍独立；测试覆盖缓存修复、越界、原图保护、响应式双态导出与文章隔离。
+
+Article network color ownership stays inside `effects/ai-background`: `ai-network-palette.js` computes a fixed palette once and `ai-network.js` draws the unchanged graph/signal alpha with it, replacing the Canvas element's CSS color filter. Article sizing/startup/disposal remain in their existing adapter and effect scope. About's 3px title divider is a static background gradient; its former moving pseudo-element/keyframes and title visibility observation are removed, leaving `about/decorations.js` responsible only for the animated directory. Existing network resize/lifecycle unit tests retain their renderer boundary; local color/performance comparisons are separate evidence, not a universal pixel/FPS guarantee.
+
+文章网络配色仍由独立效果目录管理：加载时准备固定 RGB，原绘制器继续负责图形与信号透明度，移除元素级 CSS 调色；尺寸、延迟启动、销毁仍归原适配器与 scope。About 标题线改为静态背景渐变，删除移动伪元素、关键帧和标题观察器，装饰适配器仅管理目录动画。测试保留原尺寸／生命周期边界；本地颜色和性能对照不代表所有浏览器逐像素或帧率保证。

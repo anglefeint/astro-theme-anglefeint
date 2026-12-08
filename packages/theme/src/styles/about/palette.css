@@ -43,11 +43,8 @@ body.about-page {
   border-color: rgba(205, 205, 214, 0.16);
 }
 .about-page .hacker-title-bar {
-  background: #333338;
+  background: linear-gradient(90deg, #333338 30%, #efbd66 49%, #c9c6bc 56%, #333338 70%);
   box-shadow: none;
-}
-.about-page .hacker-title-bar::after {
-  background: linear-gradient(90deg, transparent, #efbd66, #c9c6bc, transparent);
 }
 .about-page .hacker-cursor {
   background: #efbd66;

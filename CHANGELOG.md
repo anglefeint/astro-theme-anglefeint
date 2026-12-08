@@ -13,6 +13,13 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.41.4] - 2026-12-08
+
+- Replace the article network Canvas color filter with a module-owned, once-prepared drawing palette; retain geometry, alpha, signals, drawing cadence and lifecycle. Overlapping colors closely approximate the former filter without claiming pixel identity.
+- Keep About's 3px title divider statically illuminated and remove its moving layer, keyframes and visibility observation. Keep Decoder Lab reading-card corners statically glowing with stronger hover/focus feedback; remove the pulse-only adapter. The independent Decoder network remains unchanged.
+- Include the previously source-prepared 0.41.3 changes: static music LEDs, removal of About micro-flicker and article prose backdrop blur, and build-prepared Blog/Tag card colors. npm 0.41.3 was not published; this release delivers the cumulative changes after 0.41.2.
+- No configuration, dependency or project-schema migration is required. Local Firefox first-screen GPU-time comparisons are environment-specific; they do not guarantee a hardware-utilization or scrolling improvement on every device.
+
 ## [0.41.3] - 2026-12-08
 
 - Keep music LEDs statically lit and remove their breathing keyframes/visibility observations. Remove About's full-screen micro-flicker layer while retaining terminal interaction, static scanlines, vignette and glow.

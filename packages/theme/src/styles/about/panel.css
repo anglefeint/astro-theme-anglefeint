@@ -131,32 +131,6 @@
   );
   box-shadow: 0 0 14px rgba(255, 255, 255, 0.1);
 }
-.hacker-title-bar::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -35%;
-  width: 35%;
-  transform: translateX(0);
-  background: linear-gradient(
-    90deg,
-    rgba(11, 15, 20, 0.4),
-    rgba(255, 0, 51, 0.7),
-    rgba(156, 163, 175, 0.6),
-    rgba(11, 15, 20, 0.4)
-  );
-  animation: hacker-bar-sweep 3.8s linear infinite;
-}
-@keyframes hacker-bar-sweep {
-  to {
-    /* A 35%-wide beam travels 135% of the track, matching the original left sweep. */
-    transform: translateX(calc(100% * 135 / 35));
-  }
-}
-.hacker-title-bar[data-motion-paused]::after {
-  animation-play-state: paused;
-}
 /* Reading window shares the tool window surface and title bar. */
 .hacker-response {
   border: 1px solid rgba(157, 181, 166, 0.14);
