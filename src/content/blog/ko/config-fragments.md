@@ -172,3 +172,5 @@ title: '오늘의 작은 발견'
 - **공개 콘텐츠:** Markdown 합계 출력은 `/<locale>/fragments/index.md`입니다. 사이트 검색·글 RSS 활성 스위치가 아니며 공개 콘텐츠에 민감 정보를 넣지 마세요.
 
 아바타, hover 애니메이션, 창 테두리, 코드 높이는 현재 site.config 항목이 아닙니다. 존재하지 않는 설정은 제공하지 않습니다. [설정 시작 페이지](/ko/blog/config-reference/)에서 다른 모듈을 보세요.
+
+홈 미리보기는 페이지당 최대 6개이며 한 번에 최대 3개가 보입니다. 현재 묶음 안에서 스크롤하고 페이지 컨트롤은 별도의 고정 하단에 남습니다. 한 페이지일 때도 표시하며 `theme.fragments.pageSize`, `theme.blogPageSize`와 독립적입니다.

@@ -119,7 +119,7 @@ dev, build y doctor (incluido CI) preparan selectivamente los derivados compatib
 
 ## 5. Vista de inicio y paginación
 
-Si Fragments está activo y el idioma actual tiene contenido, el avatar de inicio muestra primero las tres entradas más recientes. La vista previa pagina de tres en tres: usa las flechas o escribe un número y pulsa Enter o el icono de retorno. Un cursor de bloque parpadeante indica que se puede editar; durante la edición aparece el cursor nativo y con movimiento reducido la decoración es estática. Todo → abre la lista completa. Las páginas adicionales se cargan bajo demanda y se guardan durante la visita; un error conserva el contenido actual. Sin JavaScript siguen disponibles la primera vista y el enlace general, con controles ocultos.
+Si Fragments está activo y el idioma actual tiene contenido, el avatar de inicio muestra primero las seis entradas más recientes. La vista previa pagina de seis en seis: usa las flechas o escribe un número y pulsa Enter o el icono de retorno. Un cursor de bloque parpadeante indica que se puede editar; durante la edición aparece el cursor nativo y con movimiento reducido la decoración es estática. Todo → abre la lista completa. Las páginas adicionales se cargan bajo demanda y se guardan durante la visita; un error conserva el contenido actual. Sin JavaScript siguen disponibles la primera vista y el enlace general, con controles ocultos.
 
 La vista limita texto, primera imagen y primer bloque de código; cada entrada abre su detalle. Las listas vacías no tienen entrada en inicio. `homeLatestCount` de artículos no afecta a esta vista. La lista completa usa por separado `theme.fragments.pageSize` y `theme.pagination`, por ejemplo `/es/fragments/2/`; `blogPageSize` pertenece a artículos. Cambiar el idioma de la lista abre su primera página.
 
@@ -199,3 +199,5 @@ Para actualizar, consulta el [primer tutorial](/es/blog/starter-guide-1-configur
 [Anterior: añadir imágenes a entradas y fragments](/es/blog/starter-guide-images/) · [Siguiente: ajustar páginas y funciones](/es/blog/starter-guide-3-comments-about-and-theme-toggles/) · [Los ocho tutoriales](/es/blog/starter-guide-1-configure-your-site/#tutorial-order).
 
 Campos relacionados: [controles, paginación y contenido de fragments](/es/blog/config-fragments/), [comentarios de fragments](/es/blog/config-comments/). El [índice](/es/blog/config-reference/) contiene rutas, valores y límites.
+
+La vista previa de inicio contiene hasta seis entradas por página y muestra como máximo tres a la vez. Se desplaza dentro de ese grupo; los controles permanecen en un pie fijo independiente, incluso con una sola página. Es independiente de `theme.fragments.pageSize` y `theme.blogPageSize`.

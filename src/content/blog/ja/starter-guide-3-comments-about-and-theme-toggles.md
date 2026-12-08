@@ -207,7 +207,7 @@ theme: {
 },
 ```
 
-`homeLatestCount` は既定3でホームの記事数、`blogPageSize` は既定10でブログ・タグ一覧の1ページの記事数です。適切な正整数を使います。ホームの最大3件の Fragment には影響せず、その一覧件数は `theme.fragments.pageSize` で指定します。
+`homeLatestCount` は既定3でホームの記事数、`blogPageSize` は既定10でブログ・タグ一覧の1ページの記事数です。適切な正整数を使います。ホームの1ページ6件・同時表示最大3件の Fragment には影響せず、その一覧件数は `theme.fragments.pageSize` で指定します。
 
 `windowSize` は既定7、描画時5–21のページ番号表示幅で、記事数ではありません。ページジャンプは `jump.enabled` が true で総ページ数が `showJumpThreshold` を超えたときに表示し、既定は12ページ超です。`enterToGo` は Enter での移動を制御します。
 
