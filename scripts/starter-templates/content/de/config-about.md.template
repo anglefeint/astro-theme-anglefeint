@@ -87,8 +87,8 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 
 | Feld                                      | Typ      | Standard zh/en                                          | Status, Wirkung und Grenzen                                                                    | Beispiel                                    |
 | ----------------------------------------- | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                      | Bedingt: Datenanimationsdialog-Titel                                                           | `"Datenübertragung"`                        |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                       | Bedingt: Untertitel, nur Animation statt Dateidownload                                         | `"Demodaten"`                               |
+| `modals.dlData.title`                     | string   | `"Downloading..."`                                      | Nur zur Kompatibilität; auf der eigenständigen Seite ungenutzt.                                | `"Datenübertragung"`                        |
+| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                       | Nur zur Kompatibilität; auf der eigenständigen Seite ungenutzt.                                | `"Demodaten"`                               |
 | `modals.ai.title`                         | string   | `"AI"`                                                  | Bedingt: KI-Textpanel-Titel                                                                    | `"Werkzeuge und Arbeitsabläufe"`            |
 | `modals.ai.lines`                         | string[] | modals.ai.lines unter [Array-Vorgaben](#array-defaults) | Bedingt: statischer Klartext zeilenweise, keine KI. [] ergibt leeres pre, Panel bleibt öffnbar | `["~ $ tools --list","Astro / TypeScript"]` |
 | `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                    | Bedingt: aktueller Decoder-Dialogtitel, weiterhin verwendet                                    | `"Lokaler Decoder"`                         |
@@ -118,7 +118,7 @@ Text wird als Klartext gerendert, nicht Markdown/HTML. Stile erhalten Zeilenumbr
 
 `scriptsPath` sollte ein kurzer absoluter virtueller Pfad wie /home/me/notes sein, ohne Zeilenumbrüche, Nullzeichen und Dateikonflikte. Das Terminal normalisiert ., .. und wiederholte Schrägstriche. Über 1024 Zeichen oder ungültige Steuerzeichen können die virtuelle Dateisysteminitialisierung scheitern lassen. Es führt keine Shell aus und liest keine beliebigen Serverordner. Dateien stammen aus generierten Sprachartikeln und `about.md`. All Scripts ist keine frei ausführbare Skriptliste.
 
-DL Data ist eine Fortschrittsanimation, kein Download. model/latency im KI-Panel sind statisch, keine Echtzeitdaten. Ersetze sie durch tatsächliche Angaben oder kennzeichne sie als Demo.
+Der DL-Data-Knopf auf About ist derzeit ein inaktiver Platzhalter. Das experimentelle Terminal ist direkt unter `/<locale>/data/` erreichbar und noch nicht auf npm veröffentlicht. Quellen liegen in `src/content/dl-data/*.md`. Die alten Animationstitel werden nicht mehr verwendet. model/latency im KI-Panel bleiben statisch. Ersetze sie durch tatsächliche Angaben oder kennzeichne sie als Demo.
 
 Die drei Help-Statistiktexte werden per Skript in Panel-HTML eingesetzt. Verwende nur vertrauenswürdigen kurzen Klartext, keine externen Eingaben. Leer fällt bei diesen dreien auf Englisch zurück statt Labels zu leeren. Andere About- und KI-Zeilen werden anders gerendert; nicht alle Konfiguration ist HTML.
 

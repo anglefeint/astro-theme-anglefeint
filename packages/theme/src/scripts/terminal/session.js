@@ -6,6 +6,9 @@ export function createTerminalSession({ filesystem, cwd = '/', readFile, labels 
   const home = current;
   const message = (key, value = '') => (labels[key] || key).replace('{value}', value);
   return {
+    get cwd() {
+      return current;
+    },
     get prompt() {
       return `${current} $ `;
     },

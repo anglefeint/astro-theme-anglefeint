@@ -8,9 +8,9 @@
     right: 1rem;
   }
   .hacker-sidebar
-    > :not([data-oracle]):not([data-modal='decryptor']):not([data-about-open]):not(
-      [data-about-spotlight-toggle]
-    ):not(template) {
+    > :not([data-oracle]):not([data-dl-data]):not([data-modal='decryptor']):not(
+      [data-about-open]
+    ):not([data-about-spotlight-toggle]):not(template) {
     display: none;
   }
 }

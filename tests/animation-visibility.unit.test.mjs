@@ -4,7 +4,6 @@ import { mountAnimationVisibility } from '../packages/theme/src/scripts/effects/
 import { initArticleDecorations } from '../packages/theme/src/scripts/blogpost/decorations.js';
 import { initHomeBorderSignal } from '../packages/theme/src/scripts/home-border-signal.js';
 import { initAboutDecorations } from '../packages/theme/src/scripts/about/decorations.js';
-import { renderProgressModal } from '../packages/theme/src/scripts/about/modal-progress.js';
 
 class Node extends globalThis.EventTarget {
   attributes = new Map();
@@ -185,53 +184,6 @@ test('home border shares visibility control without adding a canvas or raster re
   f.observers[0].fn([{ target: main, isIntersecting: false }]);
   control.resume();
   assert.ok(main.hasAttribute('data-motion-paused'));
-});
-
-test('progress modal retains remaining delay across collapse/visibility and stops at completion or disposal', (t) => {
-  const f = fixture(t),
-    root = new Node(),
-    bar = new Node();
-  root.querySelector = () => bar;
-  const dispose = renderProgressModal(root);
-  f.cleanups.push(dispose);
-  assert.equal(bar.children.length, 48);
-  assert.equal(bar.children.filter((n) => n.filled).length, 1);
-  const delay = [...f.timers.values()][0].delay;
-  f.advance(30);
-  root.hidden = true;
-  f.mutations[0].fn();
-  assert.equal(f.timers.size, 0);
-  root.hidden = false;
-  f.mutations[0].fn();
-  assert.equal([...f.timers.values()][0].delay, delay - 30);
-  f.document.hidden = true;
-  event(f.document, 'visibilitychange');
-  assert.equal(f.timers.size, 0);
-  f.document.hidden = false;
-  event(f.document, 'visibilitychange');
-  while (f.timers.size) f.tick();
-  assert.equal(bar.children.filter((n) => n.filled).length, 48);
-  dispose();
-  assert.ok(f.mutations[0].disconnected);
-  const next = renderProgressModal(root);
-  f.cleanups.push(next);
-  const pending = [...f.timers.values()][0].fn;
-  next();
-  pending();
-  assert.equal(bar.children.filter((n) => n.filled).length, 1);
-  assert.equal(f.timers.size, 0);
-});
-
-test('reduced motion fills progress once without timers', (t) => {
-  const f = fixture(t),
-    root = new Node(),
-    bar = new Node();
-  root.querySelector = () => bar;
-  f.motion.matches = true;
-  const dispose = renderProgressModal(root);
-  f.cleanups.push(dispose);
-  assert.equal(f.timers.size, 0);
-  assert.ok(bar.children.every((n) => n.filled));
 });
 
 test('About observes only the remaining directory animation and cleans up pause state', (t) => {

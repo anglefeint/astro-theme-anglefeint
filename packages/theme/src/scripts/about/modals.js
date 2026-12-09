@@ -2,7 +2,6 @@ import { createTitleReveal } from '../effects/title-reveal.js';
 import { createWindowController } from '../window-controller.js';
 import { mountHelpKeyboard } from './modal-keyboard.js';
 import { mountScriptFolders } from './modal-scripts.js';
-import { renderProgressModal } from './modal-progress.js';
 let cleanupAboutModals;
 let decoderModule;
 const loadDecoder = () =>
@@ -28,7 +27,7 @@ export function initAboutModals(
   const modalTitle = overlay.querySelector('.hacker-modal-title');
   const modalEl = overlay.querySelector('.hacker-modal');
   const decoderEntry = overlay.querySelector('[data-decoder-entry]');
-  let cleanupKeyboard, cleanupProgress, cleanupScripts;
+  let cleanupKeyboard, cleanupScripts;
   const titleReveal = createTitleReveal(modalTitle, prefersReducedMotion);
   let decryptor;
   let revision = 0;
@@ -41,8 +40,6 @@ export function initAboutModals(
     decryptor?.stop();
     cleanupScripts?.();
     cleanupScripts = undefined;
-    cleanupProgress?.();
-    cleanupProgress = undefined;
     cleanupKeyboard?.();
     cleanupKeyboard = undefined;
     modalEl.classList.remove('hacker-modal-wide', 'hacker-modal-decoder');
@@ -56,7 +53,6 @@ export function initAboutModals(
     modalBody.innerHTML = data.body;
     modalBody.className =
       'hacker-modal-body' +
-      (data.type === 'progress' ? ' hacker-modal-download' : '') +
       (data.type === 'keyboard' ? ' hacker-modal-keyboard' : '') +
       (data.type === 'scripts' ? ' hacker-modal-scripts-wrap' : '');
     if (data.type === 'decryptor') {
@@ -92,8 +88,7 @@ export function initAboutModals(
       if (template) modalBody.replaceChildren(template.content.cloneNode(true));
       modalEl.classList.add('hacker-modal-wide');
       cleanupScripts = mountScriptFolders(modalBody, runtimeConfig.scriptFolderLabels || {});
-    } else if (data.type === 'progress')
-      cleanupProgress = renderProgressModal(modalBody, prefersReducedMotion);
+    }
     shell.open();
   }
   const listeners = new AbortController();

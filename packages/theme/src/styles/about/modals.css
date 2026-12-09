@@ -18,26 +18,7 @@
   pointer-events: none;
 }
 /* DL Data: Downloading 进度条 (Anonymous 风格) */
-.hacker-modal-body.hacker-modal-download .modal-subtitle {
-  font-size: 0.9em;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 1rem;
-}
-.hacker-modal-progress {
-  display: flex;
-  gap: 2px;
-  flex-wrap: wrap;
-  margin-top: 0.5rem;
-}
-.hacker-modal-progress span {
-  width: 10px;
-  height: 12px;
-  background: rgba(255, 255, 255, 0.2);
-  transition: background 0.12s ease;
-}
-.hacker-modal-progress span.filled {
-  background: rgba(255, 255, 255, 0.6);
-}
+
 /* All Scripts: 文件夹网格 */
 .hacker-modal-scripts {
   padding: 0.5rem 0;

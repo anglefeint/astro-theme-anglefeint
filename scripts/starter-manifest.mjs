@@ -56,6 +56,9 @@ export function starterCoverFiles(manifest) {
   ];
 }
 
+// DL Data routes, schema, UI and commands also ship in the package.
+// src/content/dl-data/ is personal curator content; never copy the demo archive
+// or manage/overwrite a consumer archive during starter upgrades.
 // Reusable visuals under packages/theme/src/effects are package-owned (package.json
 // files/exports), not copied into STARTER_MANAGED_FILES or personal projects.
 

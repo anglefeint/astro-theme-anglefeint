@@ -92,4 +92,38 @@ const fragments = defineCollection({
   }),
 });
 
-export const collections = { blog, fragments };
+// Curator-owned records: no remote fetching, copying or account dependency.
+const dlData = defineCollection({
+  loader: glob({ base: './src/content/dl-data', pattern: '**/*.md' }),
+  schema: z.object({
+    recordId: z.string().regex(/^AF-\d{6}$/),
+    title: z.string().min(1),
+    category: z.string().regex(/^[a-z][a-z0-9-]*$/),
+    type: z
+      .enum(['PAPER', 'BOOK', 'DOCUMENT', 'DATASET', 'WEBSITE', 'SOFTWARE', 'PROTOCOL', 'MEDIA'])
+      .default('WEBSITE'),
+    author: z.string().default(''),
+    published: z
+      .string()
+      .regex(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/)
+      .optional(),
+    indexed: z.iso.date().optional(),
+    language: z.string().default('en'),
+    source: z.string().default(''),
+    sourceUrl: z.url({ protocol: /^https$/ }),
+    downloadUrl: z
+      .union([z.url({ protocol: /^https$/ }), z.string().regex(/^\/(?!\/)/)])
+      .optional(),
+    previewUrl: z.url({ protocol: /^https$/ }).optional(),
+    openMode: z.enum(['iframe', 'external']).default('iframe'),
+    summary: z.string().default(''),
+    note: z.string().optional(),
+    translations: z
+      .record(z.string(), z.object({ summary: z.string(), note: z.string().optional() }))
+      .optional(),
+    tags: z.array(z.string()).default([]),
+    related: z.array(z.string().regex(/^AF-\d{6}$/)).default([]),
+  }),
+});
+
+export const collections = { blog, fragments, dlData };

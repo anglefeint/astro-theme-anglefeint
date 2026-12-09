@@ -1,0 +1,120 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
+import { initialState } from '../packages/theme/src/scripts/data-terminal/model.js';
+const records = [
+  {
+    recordId: 'AF-000001',
+    title: 'Original paper',
+    category: 'ai',
+    sourceUrl: 'https://source.test/paper',
+    tags: [],
+    related: [],
+  },
+  {
+    recordId: 'AF-000002',
+    title: 'Old network',
+    category: 'networks',
+    sourceUrl: 'https://source.test/network',
+    previewUrl: 'https://source.test/read',
+    tags: [],
+    related: [],
+  },
+];
+const labels = Object.fromEntries(
+  [
+    'help',
+    'syntax',
+    'usage',
+    'notFound',
+    'notDirectory',
+    'isDirectory',
+    'failed',
+    'unknown',
+    'empty',
+  ].map((key) => [key, `${key}: {value}`])
+);
+function sessionFixture() {
+  let state = initialState(records);
+  const windowCalls = [];
+  const session = createDataTerminalSession({
+    records,
+    labels,
+    getState: () => state,
+    onState: (next) => {
+      state = next;
+    },
+    windowCommands: {
+      command: async (command) => {
+        windowCalls.push(command);
+        return { lines: [command] };
+      },
+      reveal: () => windowCalls.push('reveal'),
+    },
+  });
+  return { session, state: () => state, windowCalls };
+}
+test('the About filesystem/session handles paths, ls flags, cd, pwd, and completion for real link entries', async () => {
+  const f = sessionFixture(),
+    s = f.session;
+  assert.deepEqual((await s.execute('pwd')).lines, ['/archives/ai']);
+  assert.deepEqual((await s.execute('ls -la')).lines, ['- AF-000001.url']);
+  assert.equal(s.complete('vi AF-00000'), 'vi AF-000001.url');
+  await s.execute('cd ..');
+  assert.equal(f.state().category, '');
+  assert.equal(f.state().cwd, '/archives');
+  assert.deepEqual((await s.execute('ls -l /archives')).lines, ['d ai/', 'd networks/']);
+  assert.equal(s.complete('cd net'), 'cd networks/');
+  await s.execute('cd "networks"');
+  assert.equal(f.state().category, 'networks');
+  assert.equal(s.prompt, '/archives/networks $ ');
+  const before = f.state();
+  assert.match((await s.execute('cd missing')).lines[0], /notFound/);
+  assert.equal(f.state(), before);
+  await s.execute('cd /');
+  assert.equal(f.state().cwd, '/');
+  assert.deepEqual((await s.execute('ls')).lines, ['archives/']);
+  await s.execute('cd');
+  assert.equal(s.prompt, '/archives/ai $ ');
+});
+test('cat and vi/vim/view read the actual URL descriptor without fetching or inventing document content', async () => {
+  const s = sessionFixture().session;
+  const text = '[InternetShortcut]\nURL=https://source.test/read\n';
+  assert.deepEqual((await s.execute('cat AF-000002')).lines, text.split('\n'));
+  for (const command of ['vi', 'vim', 'view']) {
+    const result = await s.execute(`${command} /archives/networks/AF-000002.url`);
+    assert.equal(result.reader.content, text);
+    assert.equal(result.reader.title, 'Old network');
+  }
+  assert.match((await s.execute('cat /archives')).lines[0], /isDirectory/);
+  assert.match((await s.execute('vi "unfinished')).lines[0], /syntax/);
+  assert.match((await s.execute('cat AF-000001 | sh')).lines[0], /usage/);
+  assert.equal((await s.execute('clear')).clear, true);
+});
+test('archive selection, back restoration, window operations and help stay connected to the shell', async () => {
+  const f = sessionFixture(),
+    s = f.session;
+  await s.execute('open AF-000002');
+  assert.equal(f.state().currentId, records[1].recordId);
+  assert.equal(s.prompt, '/archives/networks $ ');
+  await s.sync({ ...f.state(), category: 'ai', cwd: '/archives/ai' });
+  assert.equal(s.prompt, '/archives/ai $ ');
+  for (const cmd of ['open', 'close', 'minimize', 'maximize', 'restore']) await s.execute(cmd);
+  assert.deepEqual(f.windowCalls, ['reveal', 'open', 'close', 'minimize', 'maximize', 'restore']);
+  const help = (await s.execute('help')).lines.join('\n');
+  for (const command of [
+    'pwd',
+    'cat',
+    'vi',
+    'vim',
+    'view',
+    'open',
+    'close',
+    'minimize',
+    'maximize',
+    'restore',
+    'search',
+    'random',
+  ])
+    assert.ok(help.includes(command));
+});

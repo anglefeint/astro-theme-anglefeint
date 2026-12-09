@@ -91,6 +91,7 @@ const EXCLUDE_PREFIXES = [
   'acceptance-results/',
   'src/content/blog/',
   'src/content/fragments/',
+  'src/content/dl-data/',
   'public/images/',
   '.cursor/workflows/',
   '.cursor/skills/',

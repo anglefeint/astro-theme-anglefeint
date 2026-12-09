@@ -87,8 +87,8 @@ About 不從某篇 Markdown 文章讀取內文。內容寫在 `src/site.config.t
 
 | 欄位                                      | 型別     | zh（簡體中文） / en（英文） 預設值                  | 狀態、作用與限制                                                            | 範例值                                      |
 | ----------------------------------------- | -------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                  | 條件生效；資料動畫彈窗標題                                                  | `"資料傳輸"`                                |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                   | 條件生效；資料動畫彈窗內副標題；只顯示動畫，不下載檔案                      | `"演示資料"`                                |
+| `modals.dlData.title`                     | string   | `"Downloading..."`                                  | 相容保留，目前不使用；DL Data 已改為獨立頁面。                              | `"資料傳輸"`                                |
+| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                   | 相容保留，目前不使用；DL Data 已改為獨立頁面。                              | `"演示資料"`                                |
 | `modals.ai.title`                         | string   | `"AI"`                                              | 條件生效；AI 文字面板標題                                                   | `"工具與工作流"`                            |
 | `modals.ai.lines`                         | string[] | 見[陣列預設值](#array-defaults)中的 modals.ai.lines | 條件生效；按換行拼接的靜態純文字，不呼叫 AI；空陣列產生空 pre，仍可打開面板 | `["~ $ tools --list","Astro / TypeScript"]` |
 | `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                | 條件生效；目前解碼器彈窗標題，仍在使用                                      | `"本地解碼工具"`                            |
@@ -118,7 +118,7 @@ About 不從某篇 Markdown 文章讀取內文。內容寫在 `src/site.config.t
 
 `scriptsPath` 建議使用以 / 開頭的簡短絕對虛擬目錄，例如 /home/me/notes，避免換行、空字元及與檔案衝突的路徑。終端機路徑會規範化 .、.. 和重複斜線；超過 1024 字元或含非法控制字元的路徑可能使虛擬檔案系統初始化失敗。它既不執行系統 shell，也不讀取伺服器任意目錄。檔案來自主題生成的目前語言文章和 `about.md`；All Scripts 不是一個可以自訂腳本執行列表的設定。
 
-DL Data 只是進度動畫，不代表真實下載。AI 面板中的 model、latency 等預設文字也是靜態顯示，不是實時模型狀態；請替換為真實的個人資訊，或明確說明為示範。
+About 的 DL Data 按鈕暫不執行操作。實驗中的獨立資料終端可直接透過 `/<語言>/data/` 存取，作者在 `src/content/dl-data/*.md` 維護檔案，尚未發佈到 npm。舊動畫標題／副標題欄位不再生效。 AI 面板的 model、latency 等文字仍為靜態顯示，請改為真實資訊或標明示範。
 
 Help 的三段統計文字由腳本拼入面板 HTML，建議只填可信的短純文字，不把外部輸入拼入設定；這三個欄位的空字串會回退到英文，而不是清空標籤。其他 About 內文和 AI 行文字的呈現方式不同，不能一概認為所有設定都支援 HTML。
 

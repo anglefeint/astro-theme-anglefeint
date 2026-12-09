@@ -87,8 +87,8 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 | 項目                                      | 型       | zh / en 既定値                                    | 状態・役割・制約                                                         | 例                                          |
 | ----------------------------------------- | -------- | ------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                | 条件付き。データ演出のタイトル。                                         | `"データ転送"`                              |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                 | 条件付き。演出内副題でファイルは取得しない。                             | `"デモデータ"`                              |
+| `modals.dlData.title`                     | string   | `"Downloading..."`                                | 互換性のため保持。独立ページでは使用しません。                           | `"データ転送"`                              |
+| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                 | 互換性のため保持。独立ページでは使用しません。                           | `"デモデータ"`                              |
 | `modals.ai.title`                         | string   | `"AI"`                                            | 条件付き。AI テキストパネルのタイトル。                                  | `"ツールとワークフロー"`                    |
 | `modals.ai.lines`                         | string[] | [配列の既定値](#array-defaults)： modals.ai.lines | 条件付き。改行接続の静的テキストで AI 要求なし。[] でも空 pre を開ける。 | `["~ $ tools --list","Astro / TypeScript"]` |
 | `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                              | 条件付き。現在のデコーダーのタイトルとして使用。                         | `"ローカルデコードツール"`                  |
@@ -118,7 +118,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 scriptsPath は /home/me/notes のような / 始まりの短い絶対仮想パスを推奨し、改行・null・ファイル競合を避けます。.・..・連続 / を正規化します。1024文字超や不正制御文字は初期化失敗の原因です。shell 実行や任意サーバー参照はしません。現在言語の生成記事と about.md を読み、All Scripts は任意スクリプト実行リストではありません。
 
-DL Data は進捗アニメーションで実ダウンロードではありません。AI の model・latency も静的でリアルタイムではないため、実際の個人情報に変えるかデモと明示してください。
+About の DL Data ボタンは現在操作しないプレースホルダーです。開発中の端末は `/<locale>/data/` から直接利用でき、npm には未公開です。資料は `src/content/dl-data/*.md` で管理します。旧アニメーションのタイトル設定は使いません。 AI の model・latency は静的表示です。実際の情報に変えるかデモと明示してください。
 
 Help の3統計文は script が HTML に組み込むため、信頼する短い純テキストを指定し、外部入力を入れないでください。空は英語へ戻りラベル消去ではありません。本文・AI 行とは異なり、全設定が HTML 対応とは限りません。
 

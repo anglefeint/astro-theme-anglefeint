@@ -120,6 +120,8 @@ test('reserved routes also reject concrete locales, Markdown, index aliases and 
     for (const relative of [
       'index.md',
       'en/decoder/index.mdx',
+      'en/data/index.md',
+      'zh/data/AF-000001.astro',
       '[language]/about.md',
       'en/blog/custom.astro',
       'en/terminal/private.json.ts',
@@ -129,7 +131,7 @@ test('reserved routes also reject concrete locales, Markdown, index aliases and 
       await mkdir(path.dirname(file), { recursive: true });
       await writeFile(file, 'User-owned content');
       await assert.rejects(
-        assertNoReservedRoutes(srcDir, ['en']),
+        assertNoReservedRoutes(srcDir, ['en', 'zh']),
         /Reserved standard route exists/
       );
       assert.equal(await readFile(file, 'utf8'), 'User-owned content');

@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getDataLabels } from '../../scripts/data-terminal/labels.js';
+interface Props {
+  record?: CollectionEntry<'dlData'>['data'];
+  locale: string;
+}
+const { record, locale } = Astro.props;
+const labels = getDataLabels(locale);
+const url = record?.previewUrl || record?.sourceUrl || '#';
+---
+
+<template data-source-window-template>
+  <dialog class="dt-viewer" data-source-window hidden>
+    <div
+      class="dt-viewer-bar"
+      data-source-drag
+      role="group"
+      tabindex="0"
+      aria-label={labels.moveWindow}
+      title={labels.moveWindow}
+    >
+      <h2 id="dt-source-title" data-record-title>{record?.title || 'DL Data'}</h2>
+      <a
+        data-reader-source
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={labels.openExternal}
+        aria-label={labels.openExternal}>↗</a
+      >
+      <button
+        type="button"
+        data-source-action="minimize"
+        aria-label={locale === 'zh' ? '最小化' : 'Minimize'}
+        title="minimize">−</button
+      >
+      <button
+        type="button"
+        data-source-action="maximize"
+        aria-label={locale === 'zh' ? '最大化' : 'Maximize'}
+        title="maximize">□</button
+      >
+      <button
+        type="button"
+        data-source-action="restore"
+        aria-label={locale === 'zh' ? '还原' : 'Restore'}
+        title="restore">↙</button
+      >
+      <button
+        type="button"
+        data-source-action="close"
+        aria-label={locale === 'zh' ? '关闭资料窗口' : 'Close source window'}
+        title="close">×</button
+      >
+    </div>
+    <div class="dt-source-frames" data-source-frames>
+      <iframe
+        data-source-frame
+        title={record?.title || 'DL Data'}
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+        referrerpolicy="no-referrer"></iframe>
+    </div>
+    <div class="dt-source-fallback">
+      <a data-reader-fallback href={url} target="_blank" rel="noopener noreferrer"
+        >{labels.openExternal} ↗</a
+      >
+    </div>
+  </dialog>
+</template>
+
+<noscript
+  ><a href={url} target="_blank" rel="noopener noreferrer">{record?.title || 'DL Data'} ↗</a
+  ></noscript
+>

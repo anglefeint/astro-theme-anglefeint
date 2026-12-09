@@ -43,7 +43,9 @@ async function main() {
     process.exit(1);
   }
   if (
-    ['index', 'about', 'blog', 'tags', 'decoder', 'terminal', 'rss'].includes(slug.split('/')[0])
+    ['index', 'about', 'blog', 'tags', 'decoder', 'data', 'terminal', 'rss'].includes(
+      slug.split('/')[0]
+    )
   ) {
     throw new Error(
       'This path is reserved for a package-owned standard page. Choose a custom page path.'

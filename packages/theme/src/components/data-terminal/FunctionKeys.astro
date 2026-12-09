@@ -1,0 +1,30 @@
+---
+import { getDataLabels } from '../../scripts/data-terminal/labels.js';
+interface Props {
+  locale: string;
+}
+const labels = getDataLabels(Astro.props.locale);
+const keys = [
+  ['F1', 'help', labels.helpButton],
+  ['F2', 'files', labels.fileBrowser],
+  ['F3', 'search', labels.search],
+  ['F4', 'random', labels.random],
+  ['F5', 'graph', labels.relationMap],
+];
+---
+
+<footer class="dt-function-bar" data-function-keys data-enhanced hidden>
+  <nav aria-label={labels.commands}>
+    {
+      keys.map(([key, action, label]) => (
+        <button type="button" data-console-action={action} aria-keyshortcuts={key}>
+          <>
+            <kbd>{key}</kbd>
+            <span>{label}</span>
+          </>
+        </button>
+      ))
+    }
+  </nav>
+  <span class="dt-footer-path" data-footer-path>/archives</span>
+</footer>

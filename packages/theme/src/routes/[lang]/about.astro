@@ -86,11 +86,6 @@ const aboutRuntimeConfig = {
   decoderLabels: decoder,
   scriptFolderLabels: messages.scriptFolders,
   modalContent: {
-    'dl-data': {
-      title: ABOUT_CONFIG.modals.dlData.title,
-      body: `<div class="hacker-modal-download"><div class="modal-subtitle">${escapeHtml(ABOUT_CONFIG.modals.dlData.subtitle)}</div><div class="hacker-modal-progress" id="dl-progress"></div></div>`,
-      type: 'progress',
-    },
     ai: {
       title: ABOUT_CONFIG.modals.ai.title,
       body: aiBody,
@@ -149,7 +144,8 @@ const aboutRuntimeConfig = {
       <button
         type="button"
         class="hacker-folder"
-        data-modal="dl-data"
+        data-dl-data
+        aria-disabled="true"
         aria-label={ABOUT_CONFIG.sidebar.dlData}
       >
         <svg
@@ -458,7 +454,7 @@ const aboutRuntimeConfig = {
       const hasRequiredModalKeys =
         modalContent &&
         typeof modalContent === 'object' &&
-        ['dl-data', 'ai', 'decryptor', 'help', 'all-scripts'].every((key) => modalContent[key]);
+        ['ai', 'decryptor', 'help', 'all-scripts'].every((key) => modalContent[key]);
       if (
         !decoderLabels ||
         typeof decoderLabels.decode !== 'string' ||

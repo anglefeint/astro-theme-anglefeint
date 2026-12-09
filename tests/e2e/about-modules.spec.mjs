@@ -49,11 +49,8 @@ test('About disposes on pagehide and restores its independent modules on bfcache
     );
     await expect.poll(() => canvas.evaluate((node) => node.width)).toBeGreaterThan(0);
   }
-  await page.locator('[data-modal="dl-data"]').click();
-  await page.keyboard.press('Escape');
-  const progress = await page.locator('#dl-progress .filled').count();
-  await page.waitForTimeout(250);
-  expect(await page.locator('#dl-progress .filled').count()).toBe(progress);
+  await expect(page.locator('[data-dl-data]')).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('[data-dl-data]')).not.toHaveAttribute('href');
   await page.locator('[data-modal="decryptor"]').click();
   await expect(page.locator('.hacker-decoder-form')).toBeVisible();
   await page.keyboard.press('Escape');

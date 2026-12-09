@@ -43,6 +43,7 @@ export interface AboutConfig {
     contactEmailLabel: string;
   };
   modals: {
+    /** @deprecated Accepted for compatibility; DL Data now uses an independent page. */
     dlData: {
       title: string;
       subtitle: string;

@@ -59,7 +59,7 @@ for (const filePath of aboutPages) {
     errors.push(`${filePath}: virtual terminal path emitted as a URL: ${value}`);
 
   const modalContent = runtimeConfig?.modalContent;
-  const requiredModalKeys = ['dl-data', 'ai', 'decryptor', 'help', 'all-scripts'];
+  const requiredModalKeys = ['ai', 'decryptor', 'help', 'all-scripts'];
   const missingKeys = requiredModalKeys.filter((key) => !modalContent || !modalContent[key]);
   if (missingKeys.length > 0) {
     errors.push(`${filePath}: runtime config missing modal keys: ${missingKeys.join(', ')}.`);

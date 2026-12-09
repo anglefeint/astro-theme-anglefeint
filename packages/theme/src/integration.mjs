@@ -16,6 +16,7 @@ export const STANDARD_ROUTES = [
   ['/robots.txt', 'robots.txt.ts'],
   ['/[lang]/', '[lang]/index.astro'],
   ['/[lang]/about', '[lang]/about.astro'],
+  ['/[lang]/data/[...record]', '[lang]/data/[...record].astro'],
   ['/[lang]/decoder', '[lang]/decoder.astro'],
   ['/[lang]/blog/[...page]', '[lang]/blog/[...page].astro'],
   ['/[lang]/blog/[...slug]', '[lang]/blog/[...slug].astro'],

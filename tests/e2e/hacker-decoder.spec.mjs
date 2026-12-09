@@ -295,7 +295,7 @@ test('shared About window controls collapse, expand, restore and close every too
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/en/about/');
-  for (const id of ['decryptor', 'ai', 'help', 'dl-data', 'all-scripts']) {
+  for (const id of ['decryptor', 'ai', 'help', 'all-scripts']) {
     const trigger = page.locator(`[data-modal="${id}"]`);
     await expect(trigger).toHaveCount(1);
     await trigger.click();

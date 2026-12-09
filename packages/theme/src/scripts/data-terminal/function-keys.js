@@ -1,0 +1,45 @@
+const KEYS = { F1: 'help', F2: 'files', F3: 'search', F4: 'random', F5: 'graph' };
+// Function-strip input only; command execution remains in the existing shell.
+export function mountFunctionKeys({ root, terminal, signal }) {
+  const bar = root.querySelector('[data-function-keys]');
+  if (!bar) return;
+  bar.hidden = false;
+  const invoke = (action) => {
+    if (root.hasAttribute('data-terminal-reading')) return;
+    if (action === 'search') {
+      terminal.setInput('search ');
+      return;
+    }
+    const command = { help: 'help', files: 'files', random: 'random', graph: 'graph' }[action];
+    if (!command) return;
+    terminal.setFocused(true);
+    void terminal.run(command);
+  };
+  bar.addEventListener(
+    'click',
+    (event) => {
+      const button = event.target.closest('[data-console-action]');
+      if (button) invoke(button.dataset.consoleAction);
+    },
+    { signal }
+  );
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      if (
+        !KEYS[event.key] ||
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.isComposing ||
+        event.repeat ||
+        root.hasAttribute('data-terminal-reading')
+      )
+        return;
+      event.preventDefault();
+      invoke(KEYS[event.key]);
+    },
+    { signal }
+  );
+}

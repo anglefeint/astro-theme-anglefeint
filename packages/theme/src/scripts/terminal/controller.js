@@ -45,7 +45,17 @@ export function createTerminal({
   if (!renderer || signal?.aborted) {
     if (inputElement) inputElement.disabled = true;
     renderer?.dispose();
-    return { dispose() {}, setFocused() {}, resize() {}, scheduleResize() {}, async run() {} };
+    return {
+      dispose() {},
+      setFocused() {},
+      resize() {},
+      scheduleResize() {},
+      setPrompt() {},
+      setInput() {
+        return false;
+      },
+      async run() {},
+    };
   }
   if (inputElement) inputElement.disabled = !interactive;
   const listeners = new AbortController();
@@ -345,5 +355,28 @@ export function createTerminal({
   signal?.addEventListener('abort', dispose, { signal: ownSignal, once: true });
   resize();
   draw();
-  return { dispose, setFocused, resize, scheduleResize, run };
+  return {
+    dispose,
+    setFocused,
+    resize,
+    scheduleResize,
+    run,
+    setInput(value) {
+      if (disposed || busy || reader) return false;
+      input = String(value)
+        .replace(/[\r\n]+/gu, ' ')
+        .slice(0, maxInputLength);
+      if (inputElement) inputElement.value = input;
+      scroll = 0;
+      cursorVisible = true;
+      setFocused(true);
+      draw();
+      return true;
+    },
+    setPrompt(value) {
+      if (disposed) return;
+      currentPrompt = String(value);
+      draw();
+    },
+  };
 }
