@@ -15,7 +15,23 @@ export function validateArchive(records) {
   }
   return records;
 }
-export const categories = (records) => [...new Set(records.map((r) => r.category))].sort();
+export const inDirectory = (record, category) =>
+  record.directories
+    ? record.directories.includes(category)
+    : record.category === category || record.topics?.includes(category);
+export const primaryCategory = (record) =>
+  record?.directories
+    ? record.directories.includes(record.category)
+      ? record.category
+      : record.directories[0] || ''
+    : record?.category || '';
+export const categories = (records) =>
+  [...new Set(records.flatMap((record) => record.directories || [record.category]))].sort();
+// Withdrawn public works retain identities/URLs but leave ordinary discovery.
+export const activeRecords = (records, currentId) =>
+  records.filter(
+    (record) => !record.directories || record.directories.length || record.recordId === currentId
+  );
 export function searchRecords(records, query) {
   const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return records.filter((record) => {
@@ -28,6 +44,9 @@ export function searchRecords(records, query) {
       record.type,
       record.summary,
       record.note || '',
+      record.published || '',
+      record.edition || '',
+      ...(record.knowledgeTerms || []),
       ...record.tags,
       ...Object.values(record.translations || {}).flatMap((t) => [t.summary, t.note || '']),
     ]
@@ -36,9 +55,33 @@ export function searchRecords(records, query) {
     return terms.every((term) => text.includes(term));
   });
 }
+/**
+ * @template T
+ * @param {T[]} records
+ * @returns {T[]}
+ */
 export function visibleRecords(records, state) {
-  if (state.mode === 'search') return searchRecords(records, state.query);
-  return records.filter((r) => !state.category || r.category === state.category);
+  const available = activeRecords(records, state.currentId);
+  let matches =
+    state.mode === 'search'
+      ? searchRecords(available, state.query)
+      : available.filter(
+          (r) =>
+            !state.category ||
+            (state.category === 'user-' && r.personal) ||
+            inDirectory(r, state.category)
+        );
+  if (state.mode !== 'search' && !state.category && state.cwd === '/archives')
+    matches = matches.filter((record) => !record.personal);
+  if (state.mode !== 'search' && state.category)
+    matches.sort(
+      (a, b) =>
+        (a.directoryOrder?.[state.category] ?? Number.MAX_SAFE_INTEGER) -
+        (b.directoryOrder?.[state.category] ?? Number.MAX_SAFE_INTEGER)
+    );
+  if (state.recordFilter)
+    matches = matches.filter((record) => state.recordFilter.includes(record.recordId));
+  return matches;
 }
 export function relatedRecords(records, current, limit = 4) {
   const explicit = current.related
@@ -59,7 +102,7 @@ export function initialState(records, id) {
   return {
     currentId: current?.recordId || '',
     mode: 'browse',
-    category: current?.category || '',
+    category: primaryCategory(current),
     query: '',
   };
 }
@@ -81,10 +124,13 @@ export function runCommand(records, state, input, random = Math.random) {
     case 'whoami':
       return result(state, 'guest / public / local session');
     case 'browse':
-      return result({ ...state, mode: 'browse', category: '', query: '' }, '/archives');
+      return result(
+        { ...state, mode: 'browse', category: '', query: '', nodeId: '', recordFilter: undefined },
+        '/archives'
+      );
     case 'search': {
       if (!arg) return fail('usage');
-      const next = { ...state, mode: 'search', query: arg };
+      const next = { ...state, mode: 'search', query: arg, nodeId: '', recordFilter: undefined };
       return result(next, `${visibleRecords(records, next).length}`, { count: true });
     }
     case 'open': {
@@ -95,23 +141,31 @@ export function runCommand(records, state, input, random = Math.random) {
         {
           ...state,
           currentId: current.recordId,
-          category: state.mode === 'browse' ? current.category : state.category,
+          nodeId: '',
+          recordFilter: undefined,
+          category:
+            state.mode === 'browse' && !inDirectory(current, state.category)
+              ? primaryCategory(current)
+              : state.category,
         },
         current.recordId
       );
     }
     case 'random': {
-      const pool = records.filter((r) => r.recordId !== state.currentId);
+      const available = activeRecords(records);
+      const pool = available.filter((r) => r.recordId !== state.currentId);
       const current =
         pool[Math.min(pool.length - 1, Math.max(0, Math.floor(random() * pool.length)))] ||
-        records[0];
+        available[0];
       if (!current) return fail('empty');
       return result(
         {
           ...state,
           currentId: current.recordId,
+          nodeId: '',
+          recordFilter: undefined,
           mode: 'browse',
-          category: current.category,
+          category: primaryCategory(current),
           query: '',
         },
         current.recordId

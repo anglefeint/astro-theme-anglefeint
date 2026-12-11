@@ -48,6 +48,7 @@ export function createTerminal({
     return {
       dispose() {},
       setFocused() {},
+      write() {},
       resize() {},
       scheduleResize() {},
       setPrompt() {},
@@ -358,6 +359,12 @@ export function createTerminal({
   return {
     dispose,
     setFocused,
+    write(lines) {
+      if (disposed) return;
+      append(Array.isArray(lines) ? lines : [lines]);
+      scroll = 0;
+      draw();
+    },
     resize,
     scheduleResize,
     run,

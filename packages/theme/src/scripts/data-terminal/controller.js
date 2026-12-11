@@ -1,9 +1,14 @@
-import { initialState, visibleRecords } from './model.js';
+import { navigationParams, navigationUrl } from './navigation.js';
+import { initialState, visibleRecords, inDirectory, primaryCategory } from './model.js';
 import { getDataLabels } from './labels.js';
-import { createDataTerminalSession } from './session.js';
+import { decorateRecords, recordsForNode } from './atlas/knowledge.js';
+import { readPreferences, writePreferences } from './personal/preferences.js';
+import { createPersonalWorkspace } from './personal/workspace.js';
+import { createDataTerminalSession, directoryPath } from './session.js';
 import { createSourceTabs } from './tabs.js';
 import { opensExternally, sourceUrl, launchSource } from './opening.js';
 import { createNativeExplorer } from './explorer.js';
+import { createExternalConfirmation } from './confirm.js';
 import { mountFunctionKeys } from './function-keys.js';
 import { createTerminal } from '../terminal/controller.js';
 let disposeTerminal;
@@ -13,7 +18,29 @@ export function initDataTerminal() {
   const root = document.querySelector('[data-terminal]');
   const payload = document.getElementById('dl-data-payload');
   if (!root || !payload) return;
-  const { records, locale, base, initialId, terminalLabels } = JSON.parse(payload.textContent);
+  const {
+    records: publicRecords,
+    topics: publicTopics = [],
+    knowledge: publicKnowledge = { entities: [], relations: [] },
+    locale,
+    base,
+    initialId,
+    terminalLabels,
+  } = JSON.parse(payload.textContent);
+  const publicData = structuredClone({
+    records: publicRecords,
+    topics: publicTopics,
+    entities: publicKnowledge.entities,
+    relations: publicKnowledge.relations,
+  });
+  const records = [...publicRecords],
+    topics = [...publicTopics];
+  const knowledge = {
+    entities: [...publicKnowledge.entities],
+    relations: [...publicKnowledge.relations],
+  };
+  let personal;
+  const preferences = readPreferences();
   const labels = getDataLabels(locale);
   const events = new AbortController();
   const $ = (selector) => root.querySelector(selector);
@@ -25,30 +52,42 @@ export function initDataTerminal() {
   let opening = false;
   const readState = () => {
     const url = new URL(location.href);
-    const id = decodeURIComponent(url.pathname.slice(base.length).replace(/\/$/, ''));
+    const params = navigationParams(url);
+    const id =
+      params.get('local') ||
+      params.get('record') ||
+      decodeURIComponent(url.pathname.slice(base.length).replace(/\/$/, ''));
     const next = initialState(records, id || initialId);
-    if (!id) next.category = '';
-    if (url.searchParams.get('cwd') === '/') {
+    if (!id) next.category = topics[0]?.category || '';
+    if (params.get('cwd') === '/') {
       next.cwd = '/';
       next.category = '';
     }
-    const query = url.searchParams.get('q');
+    next.atlasView = params.get('view') || '';
+    next.nodeId = params.get('node') || '';
+    if (next.nodeId) next.recordFilter = recordsForNode(records, knowledge, next.nodeId);
+    const query = params.get('q');
     if (query) return { ...next, mode: 'search', query };
-    const directory = url.searchParams.get('dir');
-    if (directory === '' || records.some((r) => r.category === directory))
+    const directory = params.get('dir');
+    if (
+      directory === '' ||
+      directory === 'user-' ||
+      topics.some((topic) => topic.category === directory) ||
+      records.some((r) => r.category === directory)
+    )
       next.category = directory;
     if (next.cwd === '/') next.category = '';
-    if (next.cwd !== '/') next.cwd = `/archives${next.category ? `/${next.category}` : ''}`;
+    if (next.cwd !== '/') next.cwd = directoryPath(next.category);
     return next;
   };
   let state = readState();
+  const initialMatches = visibleRecords(records, state);
+  if (!initialMatches.some((record) => record.recordId === state.currentId))
+    state.currentId = initialMatches[0]?.recordId || '';
   function renderFooter() {
     const reading = root.hasAttribute('data-terminal-reading');
     const path = $('[data-footer-path]');
-    if (path)
-      path.textContent = reading
-        ? ':q / Esc'
-        : state.cwd || `/archives${state.category ? `/${state.category}` : ''}`;
+    if (path) path.textContent = reading ? ':q / Esc' : state.cwd || directoryPath(state.category);
     root.querySelectorAll('[data-console-action]').forEach((button) => {
       button.disabled = reading;
     });
@@ -58,17 +97,25 @@ export function initDataTerminal() {
     if (record && opening) {
       opening = false;
       sourceTabs.open(record);
-      document.title = `${record.title} | DL Data`;
-      document
-        .querySelector('meta[name="description"]')
-        ?.setAttribute(
-          'content',
-          record.translations?.[locale]?.summary || record.summary || record.title
-        );
     }
+    document.title = record && location.pathname !== base ? `${record.title} | DL Data` : 'DL Data';
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        'content',
+        record?.translations?.[locale]?.summary ||
+          record?.summary ||
+          record?.title ||
+          labels.description
+      );
     sourceTabs?.refresh();
     docked.forEach((view) => view.render());
     renderFooter();
+    root.querySelectorAll('[data-personal-category]').forEach((button) => {
+      if (button.dataset.personalCategory === state.category)
+        button.setAttribute('aria-current', 'location');
+      else button.removeAttribute('aria-current');
+    });
     const browsing = state.mode === 'browse';
     $('[data-tree]').hidden = !browsing;
     $('[data-results-section]').hidden = browsing;
@@ -122,15 +169,14 @@ export function initDataTerminal() {
   function applyState(next) {
     if (events.signal.aborted) return;
     const previous = state;
-    state = next;
+    if (next.category !== previous.category)
+      next = { ...next, nodeId: '', recordFilter: undefined, atlasView: '' };
+    const matches = visibleRecords(records, next);
+    state = matches.some((record) => record.recordId === next.currentId)
+      ? next
+      : { ...next, currentId: matches[0]?.recordId || '' };
     if (JSON.stringify(previous) !== JSON.stringify(state)) {
-      const url = new URL(location.href);
-      if (state.currentId !== previous.currentId) url.pathname = `${base}${state.currentId}/`;
-      url.search = '';
-      url.hash = '';
-      if (state.mode === 'search') url.searchParams.set('q', state.query);
-      else url.searchParams.set('dir', state.category);
-      if (state.cwd === '/') url.searchParams.set('cwd', '/');
+      const url = navigationUrl(state, records, base, location.href);
       window.history.pushState(null, '', url);
     }
     render();
@@ -138,6 +184,7 @@ export function initDataTerminal() {
     if (session) terminal?.setPrompt(session.prompt);
     announcement.textContent = records.find((r) => r.recordId === state.currentId)?.title || '';
   }
+  const externalConfirmation = createExternalConfirmation({ root, labels, signal: events.signal });
   const sourceWindow = {
     reveal(record) {
       opening = false;
@@ -146,6 +193,7 @@ export function initDataTerminal() {
         return;
       }
       launchSource(record, {
+        external: (url) => externalConfirmation.request(url),
         embed: () => {
           opening = true;
         },
@@ -173,6 +221,47 @@ export function initDataTerminal() {
   const explorer = createNativeExplorer({
     signal: events.signal,
     records,
+    topics,
+    knowledge,
+    onSelect: (id) => {
+      if (!id || id === state.nodeId) {
+        applyState({ ...state, nodeId: '', recordFilter: undefined });
+        return;
+      }
+      const record = records.find((entry) => entry.recordId === id);
+      if (!record) {
+        if (knowledge.entities.some((entity) => entity.id === id))
+          applyState({
+            ...state,
+            nodeId: id,
+            recordFilter: recordsForNode(records, knowledge, id),
+          });
+        return;
+      }
+      const matches = visibleRecords(records, state);
+      if (matches.includes(record)) applyState({ ...state, currentId: id });
+      else if (inDirectory(record, state.category))
+        applyState({ ...state, currentId: id, nodeId: '', recordFilter: undefined });
+      else {
+        applyState({
+          ...state,
+          currentId: id,
+          mode: 'browse',
+          query: '',
+          nodeId: '',
+          recordFilter: undefined,
+          category: primaryCategory(record),
+          cwd: directoryPath(primaryCategory(record)),
+        });
+        void session?.sync(state).then(() => terminal?.setPrompt(session.prompt));
+      }
+      root.querySelectorAll('[data-file-id]').forEach((row) => {
+        if (row.dataset.fileId === id) row.scrollIntoView?.({ block: 'nearest' });
+      });
+    },
+    onView: (atlasView) => {
+      applyState({ ...state, atlasView });
+    },
     locale,
     labels,
     base,
@@ -183,6 +272,7 @@ export function initDataTerminal() {
       if (view) {
         view.render();
         $(`[data-docked-${kind}]`)?.focus({ preventScroll: true });
+        $(`[data-docked-${kind}]`)?.scrollIntoView?.({ block: 'nearest' });
       } else
         sourceTabs.open({
           recordId: `tool-${kind}`,
@@ -197,6 +287,7 @@ export function initDataTerminal() {
   }
   sourceTabs = createSourceTabs({
     mountNative: explorer.mount,
+    locale,
     bar: $('[data-source-tabs]'),
     root,
     template: $('[data-source-window-template]'),
@@ -215,14 +306,18 @@ export function initDataTerminal() {
       document.title = 'DL Data';
     },
   });
-  session = createDataTerminalSession({
-    records,
-    labels: { ...labels, ...terminalLabels },
-    getState: () => state,
-    onState: applyState,
-    windowCommands: sourceWindow,
-    tools: explorer,
-  });
+  const makeSession = () =>
+    createDataTerminalSession({
+      records,
+      topics,
+      personal,
+      labels: { ...labels, ...terminalLabels },
+      getState: () => state,
+      onState: applyState,
+      windowCommands: sourceWindow,
+      tools: explorer,
+    });
+  session = makeSession();
   const on = (target, name, handler) =>
     target?.addEventListener(name, handler, { signal: events.signal });
   const commandSection = $('.dt-command');
@@ -245,7 +340,14 @@ export function initDataTerminal() {
     acceptsWheel: (event) => commandSection.contains(event.target),
     labels: terminalLabels,
     onCommand: (input) => session.execute(input),
-    onComplete: (input) => session.complete(input),
+    onComplete: (input) => {
+      const result = session.completion(input);
+      if (result.candidates.length > 1)
+        terminal.write(
+          result.candidates.slice(0, 20).join('  ') + (result.candidates.length > 20 ? ' …' : '')
+        );
+      return result.input;
+    },
     onModeChange: (mode) => {
       root.toggleAttribute('data-terminal-reading', mode === 'reader');
       if (mode === 'reader') sourceWindow.hide();
@@ -254,7 +356,34 @@ export function initDataTerminal() {
     signal: events.signal,
   });
   mountFunctionKeys({ root, terminal, signal: events.signal });
-  on(commandSection, 'click', () => terminal.setFocused(true));
+  const toggle = $('[data-console-toggle]');
+  function expandConsole(expanded) {
+    root.toggleAttribute('data-console-expanded', expanded);
+    preferences.expanded = expanded;
+    writePreferences(preferences);
+    toggle?.setAttribute('aria-expanded', String(expanded));
+    if (toggle) toggle.textContent = expanded ? labels.collapseTerminal : labels.expandTerminal;
+    if (expanded) commandSection.scrollIntoView?.({ block: 'nearest' });
+  }
+  expandConsole(preferences.expanded);
+  on(commandSection, 'focusin', () => expandConsole(true));
+  on(commandSection, 'focusout', (event) => {
+    if (!commandSection.contains(event.relatedTarget)) expandConsole(false);
+  });
+  on(commandSection, 'click', (event) => {
+    if (event.target.closest('[data-console-toggle]')) return;
+    expandConsole(true);
+    terminal.setFocused(true);
+  });
+  on(toggle, 'click', () => {
+    const expanded = !root.hasAttribute('data-console-expanded');
+    expandConsole(expanded);
+    if (expanded) terminal.setFocused(true);
+    else terminal.setFocused(false);
+  });
+  on(root, 'pointerdown', (event) => {
+    if (!commandSection.contains(event.target)) expandConsole(false);
+  });
   on(root, 'click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
@@ -266,8 +395,6 @@ export function initDataTerminal() {
     }
     const link = event.target.closest('[data-open]');
     if (link) {
-      const record = records.find((r) => r.recordId === link.dataset.open);
-      if (opensExternally(record)) return; // Preserve native new-tab navigation and modifier keys.
       event.preventDefault();
       void session.execute(`open ${link.dataset.open}`);
     }
@@ -276,12 +403,28 @@ export function initDataTerminal() {
   on($('[data-tree]'), 'click', (event) => {
     const summary = event.target.closest('summary');
     if (!summary) return;
-    event.preventDefault();
+    const section = summary.parentElement.dataset.topicSection;
+    if (section) {
+      event.preventDefault();
+      const closing = state.nodeId === section;
+      applyState({
+        ...state,
+        nodeId: closing ? '' : section,
+        recordFilter: closing ? undefined : recordsForNode(records, knowledge, section),
+      });
+      summary.parentElement.open = !closing;
+      return;
+    }
     const category = summary.parentElement.dataset.category;
+    if (category === undefined) return;
+    event.preventDefault();
     void session.execute(`cd /archives${state.category === category ? '' : `/${category}`}`);
   });
   on(window, 'popstate', async () => {
     state = readState();
+    const matches = visibleRecords(records, state);
+    if (!matches.some((record) => record.recordId === state.currentId))
+      state.currentId = matches[0]?.recordId || '';
     await session.sync(state);
     if (events.signal.aborted) return;
     terminal.setPrompt(session.prompt);
@@ -291,9 +434,77 @@ export function initDataTerminal() {
     updateHead();
     announcement.textContent = records.find((r) => r.recordId === state.currentId)?.title || '';
   });
+  function renderPersonal(personalData) {
+    if (events.signal.aborted) return;
+    const allTopics = [
+      ...publicData.topics,
+      ...personalData.topics.map((topic) => ({
+        ...topic,
+        recordIds: personalData.records
+          .filter((record) => record.category === topic.category)
+          .map((record) => record.recordId),
+        entityIds: personalData.entities.map((entity) => entity.id),
+      })),
+    ];
+    knowledge.entities.splice(
+      0,
+      knowledge.entities.length,
+      ...publicData.entities,
+      ...personalData.entities.map((entity) => ({ ...entity, personal: true }))
+    );
+    knowledge.relations.splice(
+      0,
+      knowledge.relations.length,
+      ...publicData.relations,
+      ...personalData.relations.map((edge) => ({ ...edge, personal: true }))
+    );
+    topics.splice(0, topics.length, ...allTopics);
+    records.splice(
+      0,
+      records.length,
+      ...decorateRecords([...publicData.records, ...personalData.records], topics, knowledge)
+    );
+    const tree = $('[data-personal-tree]');
+    if (tree) {
+      tree.replaceChildren();
+      if (personalData.topics.length) {
+        const title = document.createElement('h2');
+        title.textContent = '/home/user';
+        tree.append(title);
+        for (const topic of personalData.topics) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.personalCategory = topic.category;
+          button.textContent = `${topic.title} (${personalData.records.filter((record) => record.category === topic.category).length})`;
+          tree.append(button);
+        }
+      }
+    }
+    state = readState();
+    if (state.nodeId && !knowledge.entities.some((entity) => entity.id === state.nodeId))
+      state = { ...state, nodeId: '', recordFilter: undefined };
+    session = makeSession();
+    applyState({ ...state });
+  }
+  personal = createPersonalWorkspace({
+    publicData,
+    onChange: renderPersonal,
+    signal: events.signal,
+    report: (message) => {
+      announcement.textContent = message;
+      terminal?.write(message);
+    },
+  });
+  session = makeSession();
+  on(root, 'click', (event) => {
+    const directory = event.target.closest('[data-personal-category]');
+    if (directory) void session.execute(`cd ${directoryPath(directory.dataset.personalCategory)}`);
+  });
   render();
   // Show a real directory listing, without a simulated connection or startup delay.
-  void terminal.run('ls -l');
+  void personal.ready.then(() => {
+    if (!events.signal.aborted) void terminal.run('ls -l');
+  });
   const dispose = () => {
     events.abort();
     terminal.dispose();

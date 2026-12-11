@@ -59,7 +59,7 @@ body.data-terminal-page {
   pointer-events: none;
   border-radius: 20px;
   background:
-    repeating-linear-gradient(180deg, transparent 0 2px, #72efbe09 2px 3px),
+    repeating-linear-gradient(180deg, transparent 0 2px, #72efbe04 2px 3px),
     radial-gradient(ellipse at center, transparent 58%, #0005 100%);
   box-shadow:
     inset 0 0 22px 5px #000c,
@@ -701,7 +701,7 @@ body.data-terminal-page {
   grid-template-rows: auto minmax(0, 1fr) auto;
   min-height: 0;
   overflow: hidden;
-  background: repeating-linear-gradient(180deg, transparent 0 2px, #72efbe06 2px 3px), #03120e;
+  background: repeating-linear-gradient(180deg, transparent 0 2px, #72efbe03 2px 3px), #03120e;
 }
 .dt-explorer-path {
   padding: 9px 14px;
@@ -913,7 +913,7 @@ body.data-terminal-page {
 /* The desktop is a set of simultaneously visible terminal panels. Only sources float. */
 .dt-workspace {
   grid-template-columns: minmax(190px, 230px) minmax(0, 1.2fr) minmax(300px, 1fr);
-  grid-template-rows: minmax(0, 1fr) minmax(180px, 0.42fr);
+  grid-template-rows: minmax(0, 1fr) var(--dt-console-height, 132px);
   gap: 10px;
 }
 .dt-directory {
@@ -978,7 +978,7 @@ body.data-terminal-page {
 @media (max-width: 1100px) {
   .dt-workspace {
     grid-template-columns: 190px minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) minmax(0, 0.8fr) minmax(170px, 0.7fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 0.8fr) var(--dt-console-height, 132px);
   }
   .dt-docked-graph {
     grid-column: 2;
@@ -1006,7 +1006,10 @@ body.data-terminal-page {
   .dt-workspace {
     overflow: auto;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(260px, 45dvh) minmax(230px, 38dvh) minmax(210px, 35dvh);
+    grid-template-rows: auto minmax(260px, 45dvh) minmax(230px, 38dvh) var(
+        --dt-console-height,
+        132px
+      );
     align-content: start;
   }
   .dt-directory {
@@ -1035,8 +1038,642 @@ body.data-terminal-page {
   color: var(--dt-green);
   font-size: 11px;
 }
+.dt-source-fallback span {
+  margin-inline-end: 16px;
+  color: var(--dt-text);
+}
 .dt-source-fallback a {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
+}
+
+/* The Atlas swaps views; it is not a fixed record-centred star diagram. */
+.dt-atlas {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+.dt-atlas-views {
+  display: flex;
+  gap: 8px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--dt-line-soft);
+}
+.dt-atlas-views select {
+  max-width: 100%;
+  min-height: 36px;
+  padding: 4px 24px 4px 0;
+  border: 0;
+  background: var(--dt-surface);
+  color: var(--dt-muted);
+  font: inherit;
+  font-size: 11px;
+}
+.dt-atlas-views select:focus-visible {
+  outline: 1px solid var(--dt-green);
+  outline-offset: 2px;
+}
+.dt-atlas-graph-viewport {
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+.dt-atlas-graph-viewport .dt-atlas-network {
+  display: block;
+  width: 960px;
+  min-height: 600px;
+  padding: 0;
+}
+.dt-atlas-graph-viewport .dt-atlas-network svg {
+  display: block;
+}
+.dt-atlas-graph-viewport .dt-atlas-network .dt-relation-node {
+  position: absolute;
+  width: 166px;
+  min-height: 60px;
+  transform: translate(-50%, -50%);
+}
+.dt-atlas-network .dt-relation-node[aria-pressed='true'] {
+  border-color: #a0ffd0;
+  background: #15472e;
+  box-shadow: 0 0 18px #70d69c21;
+}
+.dt-atlas-network .dt-relation-node strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dt-atlas-timeline {
+  list-style: none;
+  overflow: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 14px 18px;
+  scrollbar-width: thin;
+}
+.dt-atlas-timeline li {
+  position: relative;
+  padding: 0 0 10px 18px;
+  border-left: 1px solid #4e9e78;
+}
+.dt-atlas-timeline li::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 15px;
+  width: 7px;
+  height: 7px;
+  background: var(--dt-green);
+}
+.dt-atlas-timeline button {
+  display: block;
+  width: 100%;
+  min-height: 66px;
+  padding: 8px 10px;
+  text-align: left;
+  border: 1px solid transparent;
+}
+.dt-atlas-timeline :is(time, strong, small) {
+  display: block;
+}
+.dt-atlas-timeline time {
+  font-size: 12px;
+  color: var(--dt-green);
+}
+.dt-atlas-timeline strong {
+  font-size: 12px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.dt-atlas-timeline small {
+  font-size: 10px;
+  color: var(--dt-muted);
+}
+.dt-atlas-timeline [aria-pressed='true'] {
+  background: #75e3a61c;
+  border-color: #4e9e78;
+}
+.dt-system[data-console-expanded] {
+  --dt-console-height: clamp(230px, 32dvh, 360px);
+}
+.dt-console-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  min-height: 40px;
+  background: var(--dt-surface);
+  border-bottom: 1px solid var(--dt-line-soft);
+}
+.dt-console-title .dt-panel-title {
+  border: 0;
+}
+.dt-console-title button {
+  pointer-events: auto;
+  min-height: 40px;
+  padding: 4px 14px;
+  color: var(--dt-green);
+  font-size: 11px;
+}
+.dt-system[data-terminal-reading] .dt-console-title button {
+  display: none;
+}
+
+.dt-atlas-tree {
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 14px;
+  font-size: 12px;
+  scrollbar-width: thin;
+}
+.dt-atlas-tree ul {
+  margin: 0;
+  padding-left: 16px;
+  list-style: none;
+  border-left: 1px solid var(--dt-line-soft);
+}
+.dt-atlas-tree > ul {
+  padding-left: 0;
+  border: 0;
+}
+.dt-atlas-tree summary {
+  color: var(--dt-green);
+}
+.dt-atlas-tree button {
+  min-height: 40px;
+  padding: 5px 8px;
+  text-align: left;
+  font-size: 12px;
+}
+.dt-atlas-tree [aria-pressed='true'] {
+  background: #75e3a61c;
+  color: var(--dt-green);
+}
+.dt-atlas-evidence {
+  flex-basis: 100%;
+  min-width: 0;
+}
+.dt-atlas-evidence p {
+  overflow-wrap: anywhere;
+  margin: 4px 0;
+  font-size: 10px;
+}
+.dt-atlas-evidence small {
+  display: block;
+}
+.dt-atlas-evidence[open] {
+  max-height: 160px;
+  overflow: auto;
+}
+[data-personal-tree] h2 {
+  margin: 8px 12px;
+  color: var(--dt-green);
+  font: inherit;
+}
+[data-personal-tree] button {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 14px;
+  text-align: left;
+  font-size: 12px;
+}
+[data-personal-tree] button[aria-current='location'] {
+  color: var(--dt-green);
+  background: #75e3a61c;
+  border-left: 2px solid var(--dt-green);
+}
+.dt-atlas .dt-explorer-footer {
+  max-height: 140px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .dt-workspace {
+    grid-template-columns: minmax(140px, 175px) minmax(0, 1.2fr) minmax(220px, 1fr);
+    grid-template-rows: minmax(0, 1fr) var(--dt-console-height, 132px);
+  }
+  .dt-docked-graph {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .dt-command {
+    grid-row: 2;
+  }
+}
+
+/* Atlas panning is local to its scroll surface; dragging does not select a node. */
+:is(.dt-atlas-graph-viewport, .dt-atlas-tree, .dt-atlas-timeline) {
+  cursor: grab;
+  touch-action: none;
+}
+:is(.dt-atlas-graph-viewport, .dt-atlas-tree, .dt-atlas-timeline)[data-panning] {
+  cursor: grabbing;
+  user-select: none;
+}
+.dt-external-confirm {
+  position: fixed;
+  inset: 0;
+  width: min(540px, calc(100vw - 36px));
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--dt-green);
+  border-radius: 7px;
+  background: #071a12;
+  color: var(--dt-text, #c5dccf);
+  font:
+    13px/1.6 Consolas,
+    monospace;
+  box-shadow:
+    0 0 0 3px #06130b,
+    0 18px 70px #000b;
+}
+.dt-external-confirm::backdrop {
+  background: #010905bc;
+}
+.dt-external-confirm h2 {
+  margin: 0;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--dt-line);
+  color: var(--dt-green);
+  font-size: 15px;
+  font-weight: 400;
+}
+.dt-external-confirm p {
+  margin: 16px 18px;
+}
+.dt-external-confirm .dt-confirm-url {
+  padding: 10px 12px;
+  border-left: 2px solid var(--dt-green);
+  background: #0d2a1d;
+  overflow-wrap: anywhere;
+  color: var(--dt-green);
+}
+.dt-external-confirm > div {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--dt-line);
+}
+.dt-external-confirm button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--dt-line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.dt-external-confirm [data-confirm-external] {
+  background: var(--dt-green);
+  color: #042619;
+}
+.dt-external-confirm button:focus-visible {
+  outline: 2px solid var(--dt-green);
+  outline-offset: 3px;
+}
+.dt-atlas-views {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.dt-atlas-views select {
+  margin-right: auto;
+}
+.dt-atlas-views button {
+  min-width: 34px;
+  min-height: 36px;
+  padding: 4px 6px;
+  border: 1px solid var(--dt-line-soft);
+  background: transparent;
+  color: var(--dt-green);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.dt-atlas-views button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.dt-atlas-zoom-space {
+  position: relative;
+  overflow: hidden;
+}
+.dt-atlas-zoom-space > .dt-atlas-network {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+}
+.dt-atlas-stage {
+  position: absolute;
+  width: 280px;
+  transform: translateX(-50%);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--dt-line);
+  color: var(--dt-green);
+  font-size: 12px;
+  pointer-events: none;
+}
+.dt-atlas-graph-viewport .dt-atlas-network .dt-relation-node {
+  width: 260px;
+}
+.dt-docked-graph .dt-atlas-network .dt-relation-node small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--dt-muted);
+}
+/* Give directory text the panel width instead of losing it to nested indentation. */
+@media (min-width: 1101px) {
+  .dt-workspace {
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1.2fr) minmax(340px, 1fr);
+  }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .dt-workspace {
+    grid-template-columns: minmax(210px, 240px) minmax(0, 1.2fr) minmax(240px, 1fr);
+  }
+}
+.dt-directory [data-category] {
+  margin-inline: 4px;
+}
+.dt-directory [data-category] > summary > span:not(.dt-count) {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: break-word;
+}
+.dt-directory [data-category] > ul {
+  padding: 4px 0 12px 5px;
+}
+.dt-directory li a {
+  padding: 11px 9px 11px 13px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.dt-directory li a[aria-current='page'] {
+  padding-left: 12px;
+}
+.dt-atlas-graph-viewport .dt-atlas-lineage .dt-relation-node {
+  width: 270px;
+  min-height: 80px;
+  padding: 9px 11px;
+}
+.dt-docked-graph .dt-atlas-lineage .dt-relation-node strong {
+  font-size: 13px;
+  -webkit-line-clamp: 3;
+}
+.dt-atlas-lineage .dt-lineage-stage {
+  left: 5%;
+  width: 90%;
+  transform: none;
+  font-size: 13px;
+  padding: 5px 0;
+}
+
+/* Instrument-like chrome: engraved labels, square controls, a quiet reading field. */
+.dt-system {
+  background: linear-gradient(135deg, #10231a55, transparent 42%), var(--dt-bg);
+}
+.dt-docked-panel,
+.dt-directory,
+.dt-command {
+  border-radius: 3px;
+  border-color: #457961;
+}
+.dt-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  background: linear-gradient(180deg, #14291f, #091811);
+  border-bottom: 1px solid #47745e;
+  color: #b2e6c9;
+  letter-spacing: 0.035em;
+}
+.dt-docked-files > .dt-panel-title::before {
+  content: '01';
+}
+.dt-docked-graph > .dt-panel-title::before {
+  content: '02';
+}
+.dt-docked-panel > .dt-panel-title::before {
+  color: #c5b78c;
+  font-size: 10px;
+  padding-right: 10px;
+  border-right: 1px solid #47745e;
+}
+.dt-explorer-path {
+  background: #06110c;
+  color: #97bca9;
+  padding-block: 11px;
+  font-size: 11px;
+}
+.dt-file-columns {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 65px;
+  gap: 10px;
+  padding: 7px 12px;
+  background: #10251b;
+  color: #b6b89c;
+  border-bottom: 1px solid #365d49;
+  letter-spacing: 0.07em;
+}
+.dt-file-list .dt-file-row {
+  min-height: 50px;
+  padding-block: 12px;
+}
+.dt-file-row .dt-file-name {
+  color: #d5e2d8;
+  line-height: 1.65;
+}
+.dt-file-list [aria-pressed='true'] .dt-file-name {
+  color: #082b1c;
+}
+.dt-atlas-views {
+  padding: 7px 10px;
+  background: #08150f;
+}
+.dt-atlas-view-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-right: auto;
+}
+.dt-atlas-view-buttons button {
+  border-color: transparent;
+  color: #91b09d;
+  padding-inline: 7px;
+}
+.dt-atlas-view-buttons button::before {
+  content: '[ ';
+}
+.dt-atlas-view-buttons button::after {
+  content: ' ]';
+}
+.dt-atlas-view-buttons [aria-pressed='true'] {
+  border-color: #6c9f80;
+  background: #163325;
+  color: #d5e8d2;
+  box-shadow: inset 0 -2px #b1c19a;
+}
+.dt-atlas-views button:focus-visible {
+  outline: 2px solid #c4e8b2;
+  outline-offset: 1px;
+}
+.dt-atlas-stage {
+  color: #c1c2a0;
+  border-bottom-color: #56795d;
+  letter-spacing: 0.025em;
+}
+.dt-viewer {
+  border-radius: 4px;
+}
+.dt-viewer iframe {
+  background: #07100e;
+  color-scheme: normal;
+}
+.dt-viewer-bar {
+  background: linear-gradient(180deg, #1a3828, #0b1e14);
+}
+.dt-source-fallback {
+  background: #09160f;
+  border-top-color: #385c46;
+}
+@media (max-width: 600px) {
+  .dt-file-columns {
+    grid-template-columns: 65px minmax(0, 1fr) 50px;
+  }
+}
+
+/* TUI windows over one console surface, rather than raised archive cards. */
+.dt-docked-panel,
+.dt-directory,
+.dt-command {
+  border-radius: 1px;
+  box-shadow: none;
+}
+.dt-panel-title,
+.dt-console-title,
+.dt-viewer-bar {
+  background: #0a1b12;
+}
+.dt-docked-files > .dt-panel-title::before {
+  content: 'ls';
+}
+.dt-docked-graph > .dt-panel-title::before {
+  content: 'graph';
+}
+.dt-docked-panel > .dt-panel-title::before {
+  color: var(--dt-green);
+  font-size: 11px;
+}
+.dt-explorer-path {
+  color: #a0d3b6;
+  border-bottom: 1px dashed #345e46;
+}
+.dt-file-list .dt-file-row {
+  border-bottom-style: dotted;
+}
+.dt-command:focus-within {
+  border-color: #9ce5b5;
+  box-shadow: inset 3px 0 #75bc92;
+}
+.dt-console-title .dt-panel-title {
+  color: #b9f6cc;
+}
+.dt-source-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: clamp(20px, 8%, 64px);
+  background: #07100e;
+  color: #a6cbb6;
+  font-size: 12px;
+}
+.dt-source-loading progress {
+  width: 100%;
+  max-width: 420px;
+  height: 10px;
+  accent-color: #83efb5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-source-loading progress:not([value]) {
+    appearance: none;
+    background: #31513e;
+  }
+  .dt-source-loading progress:not([value])::-webkit-progress-bar {
+    background: #31513e;
+  }
+}
+
+/* A source-led collection directory, with real chapters rather than a command HUD. */
+.dt-collection-banner {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-bottom-style: solid;
+}
+.dt-collection-code {
+  color: #aaa58a;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+}
+.dt-collection-banner strong {
+  font-size: 19px;
+  font-weight: 500;
+  color: #cef1d5;
+  letter-spacing: 0.07em;
+}
+.dt-collection-banner small {
+  color: var(--dt-muted);
+  font-size: 11px;
+}
+.dt-directory-chapter {
+  margin: 0 7px 4px;
+  border-left: 1px solid var(--dt-line-soft);
+}
+.dt-directory .dt-directory-chapter > summary {
+  min-height: 42px;
+  font-size: 11px;
+  color: #b9c5a5;
+  padding: 8px 7px;
+}
+.dt-directory .dt-directory-chapter > summary > span:first-of-type {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dt-directory .dt-directory-chapter[open] {
+  border-left-color: #b1bf94;
+}
+.dt-file-section {
+  padding: 10px 12px 8px;
+  border-top: 1px solid #48644d;
+  border-bottom: 1px solid #294b39;
+  background: #101d14;
+  color: #c1c39f;
+  font-size: 11px;
+  letter-spacing: 0.015em;
+}
+.dt-file-section small {
+  display: block;
+  margin-top: 3px;
+  color: #849f8b;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.dt-collection-description {
+  color: #8da38f;
+  font-size: 10px;
+  margin: 4px 0 10px 14px;
+  line-height: 1.7;
 }

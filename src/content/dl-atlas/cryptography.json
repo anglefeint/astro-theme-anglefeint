@@ -1,0 +1,38 @@
+{
+  "id": "cryptography-privacy-freedom",
+  "category": "cryptography",
+  "title": "Cryptography, Privacy & Freedom",
+  "rootId": "concept-cryptography",
+  "recordIds": ["AF-000036", "AF-000037", "AF-000040", "AF-000041", "AF-000005", "AF-000045"],
+  "entityIds": [
+    "concept-cryptography",
+    "concept-foundations",
+    "concept-public-key",
+    "concept-cypherpunk",
+    "concept-digital-money",
+    "person-claude-shannon",
+    "person-whitfield-diffie",
+    "person-martin-hellman",
+    "person-david-chaum",
+    "person-timothy-may",
+    "person-eric-hughes",
+    "person-satoshi-nakamoto"
+  ],
+  "views": [
+    {
+      "id": "chronology",
+      "type": "timeline",
+      "title": "From secrecy to privacy"
+    },
+    {
+      "id": "connections",
+      "type": "graph",
+      "title": "Connections"
+    },
+    {
+      "id": "structure",
+      "type": "tree",
+      "title": "Ideas"
+    }
+  ]
+}

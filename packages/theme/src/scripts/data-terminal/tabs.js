@@ -1,4 +1,4 @@
-import { opensExternally } from './opening.js';
+import { opensExternally, usesPdfViewer, usesLocalReader } from './opening.js';
 import { createSourceWindow } from './window.js';
 
 // Header tasks index independent dialogs: focusing one never hides its neighbours.
@@ -9,6 +9,7 @@ export function createSourceTabs({
   onActivate,
   onEmpty,
   labels,
+  locale = 'en',
   signal,
   mountNative,
   createViewer = () => template.content.firstElementChild.cloneNode(true),
@@ -48,16 +49,33 @@ export function createSourceTabs({
         viewer.dataset.nativeWindow = record.native;
         const host = viewer.querySelector('[data-source-frames]');
         frame.remove();
+        viewer.querySelector('[data-source-loading]')?.remove();
         frame = undefined;
         viewer.querySelector('[data-reader-source]').remove();
         viewer.querySelector('.dt-source-fallback')?.remove();
         native = mountNative(record.native, host);
       } else {
         frame.title = record.title;
-        frame.src = record.previewUrl || record.sourceUrl;
-        viewer.querySelector('[data-reader-source]').href = frame.src;
+        const loading = viewer.querySelector('[data-source-loading]');
+        frame.addEventListener(
+          'load',
+          () => {
+            if (loading) loading.hidden = true;
+          },
+          { once: true }
+        );
+        // HTML sandboxing disables native PDF viewers. This exception is limited
+        // to curator-verified PDF entries; ordinary pages retain their sandbox.
+        if (usesPdfViewer(record)) frame.removeAttribute('sandbox');
+        if (!usesLocalReader(record)) frame.src = record.previewUrl || record.sourceUrl;
+        viewer.querySelector('[data-reader-source]').href = record.sourceUrl;
         const fallback = viewer.querySelector('[data-reader-fallback]');
-        if (fallback) fallback.href = frame.src;
+        if (fallback) fallback.href = record.sourceUrl;
+        if (record.readingNote) {
+          const note = doc.createElement('span');
+          note.textContent = record.readingNote;
+          viewer.querySelector('.dt-source-fallback')?.prepend(note);
+        }
       }
       const tab = doc.createElement('div');
       tab.className = 'dt-source-tab';
@@ -79,6 +97,14 @@ export function createSourceTabs({
       const events = new AbortController();
       signal.addEventListener('abort', () => events.abort(), { once: true, signal: events.signal });
       entry = { viewer, frame, tab, button, events, native };
+      if (usesLocalReader(record)) {
+        void import('./reader.js')
+          .then(({ mountReader }) => {
+            if (!events.signal.aborted)
+              mountReader({ frame, record, signal: events.signal, locale });
+          })
+          .catch((error) => console.warn('[DL Data reader]', error));
+      }
       entries.set(id, entry);
       entry.window = createSourceWindow({
         root: viewer,

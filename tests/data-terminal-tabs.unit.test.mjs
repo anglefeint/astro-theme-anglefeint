@@ -173,3 +173,48 @@ test('cascade resets after the last window closes, while partial closes and exis
   tabs.open(records[0]);
   assert.equal(x('A'), '244px');
 });
+
+test('PDF windows use native viewing and keep the original source link', (t) => {
+  const f = nativeEnvironment(t),
+    root = f.node('main'),
+    abort = new globalThis.AbortController();
+  const template = sourceWindowTemplate(f);
+  const createViewer = () => {
+    const viewer = template.content.firstElementChild.cloneNode(true);
+    viewer.querySelector('[data-source-frame]').setAttribute('sandbox', 'allow-scripts');
+    return viewer;
+  };
+  const tabs = createSourceTabs({
+    root,
+    template,
+    createViewer,
+    signal: abort.signal,
+    labels: { closeTab: 'Close' },
+    onActivate() {},
+  });
+  f.cleanup.push(() => {
+    tabs.dispose();
+    abort.abort();
+  });
+  const record = {
+    recordId: 'AF-000001',
+    title: 'Paper',
+    sourceUrl: 'https://publisher.test/work',
+    previewUrl: 'https://university.test/work.pdf',
+    previewFormat: 'pdf',
+    openMode: 'iframe',
+  };
+  const pdf = tabs.open(record);
+  assert.equal(pdf.hasAttribute('sandbox'), false);
+  assert.equal(pdf.src, record.previewUrl);
+  assert.equal(
+    tabs.getWindow(record.recordId).querySelector('[data-reader-source]').href,
+    record.sourceUrl
+  );
+  const html = tabs.open({
+    recordId: 'AF-000002',
+    title: 'HTML',
+    sourceUrl: 'https://library.test/read',
+  });
+  assert.equal(html.getAttribute('sandbox'), 'allow-scripts');
+});

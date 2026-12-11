@@ -1,4 +1,5 @@
 ---
+import DataDirectoryEntries from '../../../components/data-terminal/DataDirectoryEntries.astro';
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import BaseHead from '../../../components/BaseHead.astro';
@@ -14,8 +15,18 @@ import {
 } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import { getDataLabels, categoryLabel } from '../../../scripts/data-terminal/labels.js';
-import { opensExternally, sourceUrl } from '../../../scripts/data-terminal/opening.js';
-import { categories, validateArchive } from '../../../scripts/data-terminal/model.js';
+import {
+  validateKnowledge,
+  decorateRecords,
+} from '../../../scripts/data-terminal/atlas/knowledge.js';
+import { validateAtlas } from '../../../scripts/data-terminal/atlas/model.js';
+import {
+  categories,
+  activeRecords,
+  validateArchive,
+  visibleRecords,
+  primaryCategory,
+} from '../../../scripts/data-terminal/model.js';
 
 export const getStaticPaths = (async () => {
   const records = (await getCollection('dlData')).map((entry) => entry.data);
@@ -26,10 +37,20 @@ export const getStaticPaths = (async () => {
   ]);
 }) satisfies GetStaticPaths;
 const locale = Astro.params.lang || DEFAULT_LOCALE;
-const records = (await getCollection('dlData'))
+const rawRecords = (await getCollection('dlData'))
   .map((entry) => entry.data)
   .sort((a, b) => a.recordId.localeCompare(b.recordId));
-validateArchive(records);
+validateArchive(rawRecords);
+const topics = (await getCollection('dlAtlas')).map((entry) => entry.data);
+const pieces = (await getCollection('dlKnowledge')).map((entry) => entry.data);
+const knowledge = validateKnowledge(
+  rawRecords,
+  pieces.flatMap((piece) => piece.entities),
+  pieces.flatMap((piece) => piece.relations),
+  topics
+);
+const records = decorateRecords(rawRecords, topics, knowledge);
+validateAtlas(topics, records);
 const current = records.find((r) => r.recordId === Astro.params.record) || records[0];
 const base = localePath(locale, '/data/');
 const labels = getDataLabels(locale);
@@ -40,6 +61,8 @@ const localeHrefs = Object.fromEntries(
 const title = Astro.params.record && current ? `${current.title} | DL Data` : 'DL Data';
 const payload = JSON.stringify({
   records,
+  topics,
+  knowledge,
   locale,
   base,
   terminalLabels: getMessages(locale).terminal,
@@ -54,6 +77,7 @@ const payload = JSON.stringify({
       title={title}
       description={current?.translations?.[locale]?.summary ||
         current?.summary ||
+        current?.title ||
         labels.description}
       localeHrefs={localeHrefs}
       seoLocaleHrefs={localeHrefs}
@@ -74,14 +98,15 @@ const payload = JSON.stringify({
         <nav class="dt-directory" id="dt-directory" aria-label={labels.directory}>
           <details class="dt-directory-panel" open>
             <summary class="dt-directory-heading"
-              ><span>/archives</span><span>{records.length}</span></summary
+              ><span>/archives</span><span data-archive-count>{activeRecords(records).length}</span
+              ></summary
             >
             <div data-tree>
               {
                 groups.map((group) => (
                   <details
                     data-category={group}
-                    open={Boolean(Astro.params.record) && group === current?.category}
+                    open={Boolean(Astro.params.record) && group === primaryCategory(current)}
                   >
                     <summary>
                       <>
@@ -96,45 +121,50 @@ const payload = JSON.stringify({
                           >
                             <path d="M2 5h8l2 2h10v11H2zM2 5V2h8l2 3" />
                           </svg>
-                          <span>{categoryLabel(group, locale)}</span>
+                          <span>
+                            {topics.find((topic) => topic.category === group)?.title ||
+                              categoryLabel(group, locale)}
+                          </span>
                         </>
                         <span class="dt-count">
-                          {records.filter((r) => r.category === group).length}
+                          {visibleRecords(records, { category: group }).length}
                         </span>
                       </>
                     </summary>
-                    <ul>
-                      {records
-                        .filter((r) => r.category === group)
-                        .map((r) => (
-                          <li>
-                            <a
-                              href={opensExternally(r) ? sourceUrl(r) : `${base}${r.recordId}/`}
-                              target={opensExternally(r) ? '_blank' : undefined}
-                              rel={opensExternally(r) ? 'noopener noreferrer' : undefined}
-                              aria-label={
-                                opensExternally(r)
-                                  ? `${r.title} · ${labels.openExternal}`
-                                  : undefined
-                              }
-                              data-open={r.recordId}
-                              aria-current={r.recordId === current?.recordId ? 'page' : undefined}
-                            >
-                              {r.title}
-                              {opensExternally(r) && (
-                                <span class="dt-external-mark" aria-hidden="true">
-                                  {' '}
-                                  ↗
-                                </span>
-                              )}
-                            </a>
-                          </li>
-                        ))}
-                    </ul>
+                    {topics.find((topic) => topic.category === group)?.sections ? (
+                      topics
+                        .find((topic) => topic.category === group)!
+                        .sections!.map((section) => (
+                          <details class="dt-directory-chapter" data-topic-section={section.nodeId}>
+                            <summary>
+                              <span>
+                                {section.number} / {section.title}
+                              </span>
+                              <span class="dt-count">{section.recordIds.length}</span>
+                            </summary>
+                            <DataDirectoryEntries
+                              records={section.recordIds
+                                .map((id) => records.find((record) => record.recordId === id)!)
+                                .filter(Boolean)}
+                              base={base}
+                              currentId={current?.recordId}
+                              locale={locale}
+                            />
+                          </details>
+                        ))
+                    ) : (
+                      <DataDirectoryEntries
+                        records={visibleRecords(records, { category: group })}
+                        base={base}
+                        currentId={current?.recordId}
+                        locale={locale}
+                      />
+                    )}
                   </details>
                 ))
               }
             </div>
+            <section data-personal-tree></section>
             <section data-results-section hidden>
               <h2 data-results-title></h2><ul data-results></ul><p data-no-results hidden>
                 {labels.empty}
@@ -153,10 +183,10 @@ const payload = JSON.stringify({
         </section>
         <section
           class="dt-docked-panel dt-docked-graph"
-          aria-label={labels.relationMap}
+          aria-label={labels.knowledgeAtlas}
           data-enhanced
         >
-          <h2 class="dt-panel-title">⌘ {labels.relationMap}</h2>
+          <h2 class="dt-panel-title">⌘ {labels.knowledgeAtlas}</h2>
           <div data-docked-graph tabindex="-1"></div>
         </section>
         <section
@@ -166,7 +196,14 @@ const payload = JSON.stringify({
           data-enhanced
           hidden
         >
-          <h2 class="dt-panel-title dt-console-title">&gt;_ Terminal</h2>
+          <div class="dt-console-title">
+            <h2 class="dt-panel-title">&gt;_ Terminal</h2><button
+              type="button"
+              data-console-toggle
+              aria-controls="dt-console"
+              aria-expanded="false">{labels.expandTerminal}</button
+            >
+          </div>
           <div data-command-surface aria-hidden="true"></div>
           <textarea
             class="dt-native-input"

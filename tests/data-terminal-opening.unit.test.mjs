@@ -4,6 +4,8 @@ import {
   launchSource,
   opensExternally,
   sourceUrl,
+  usesPdfViewer,
+  usesLocalReader,
 } from '../packages/theme/src/scripts/data-terminal/opening.js';
 import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
 import { initialState } from '../packages/theme/src/scripts/data-terminal/model.js';
@@ -95,4 +97,38 @@ test('sandbox-incompatible PDF links always open externally, including query str
   }
   assert.equal(opensExternally({ sourceUrl: 'https://source.test/a.pdf' }), true);
   assert.equal(opensExternally({ sourceUrl: 'https://source.test/?q=a.pdf.other' }), false);
+});
+
+test('verified public PDF readers embed, while external and personal policies remain enforced', () => {
+  const record = {
+    sourceUrl: 'https://source.test/original',
+    previewUrl: 'https://university.test/paper.pdf',
+    previewFormat: 'pdf',
+    openMode: 'iframe',
+  };
+  assert.equal(usesPdfViewer(record), true);
+  assert.equal(opensExternally(record), false);
+  let embedded;
+  assert.equal(launchSource(record, { embed: (value) => (embedded = value) }), 'iframe');
+  assert.equal(embedded, record);
+  assert.equal(opensExternally({ ...record, openMode: 'external' }), true);
+  assert.equal(usesPdfViewer({ ...record, personal: true }), false);
+  assert.equal(opensExternally({ ...record, personal: true }), true);
+});
+
+test('controlled readers retain iframe opening without opting into a native PDF plugin', () => {
+  for (const reader of ['pdf', 'scan', 'text']) {
+    const record = {
+      sourceUrl: 'https://source.test/paper.pdf',
+      previewFormat: 'pdf',
+      openMode: 'iframe',
+      reader,
+    };
+    assert.equal(usesLocalReader(record), true);
+    assert.equal(usesPdfViewer(record), false);
+    assert.equal(opensExternally(record), false);
+    assert.equal(usesLocalReader({ ...record, personal: true }), false);
+    assert.equal(opensExternally({ ...record, personal: true }), true);
+    assert.equal(opensExternally({ ...record, openMode: 'external' }), true);
+  }
 });

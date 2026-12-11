@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { opensExternally, sourceUrl } from '../../scripts/data-terminal/opening.js';
+import { getDataLabels } from '../../scripts/data-terminal/labels.js';
+interface Props {
+  records: CollectionEntry<'dlData'>['data'][];
+  base: string;
+  currentId?: string;
+  locale: string;
+}
+const { records, base, currentId, locale } = Astro.props;
+const labels = getDataLabels(locale);
+---
+
+<ul>
+  {
+    records.map((record) => (
+      <li>
+        <a
+          href={opensExternally(record) ? sourceUrl(record) : `${base}${record.recordId}/`}
+          target={opensExternally(record) ? '_blank' : undefined}
+          rel={opensExternally(record) ? 'noopener noreferrer' : undefined}
+          aria-label={
+            opensExternally(record) ? `${record.title} · ${labels.openExternal}` : undefined
+          }
+          data-open={record.recordId}
+          aria-current={record.recordId === currentId ? 'page' : undefined}
+        >
+          {record.title}
+          {opensExternally(record) && (
+            <span class="dt-external-mark" aria-hidden="true">
+              {' '}
+              ↗
+            </span>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>

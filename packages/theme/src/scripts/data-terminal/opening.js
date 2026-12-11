@@ -1,8 +1,19 @@
 // Curator-owned opening policy; cross-origin iframe load events cannot prove success.
-// Chrome's PDF viewer does not run inside our sandboxed source windows.
+// Explicit public readers are separate from arbitrary imported URLs.
+export const usesLocalReader = (record) =>
+  !record?.personal &&
+  record?.openMode === 'iframe' &&
+  ['pdf', 'scan', 'text'].includes(record?.reader);
+export const usesPdfViewer = (record) =>
+  !usesLocalReader(record) &&
+  !record?.personal &&
+  record?.previewFormat === 'pdf' &&
+  record?.openMode === 'iframe';
 export const opensExternally = (record) =>
   record?.openMode === 'external' ||
-  /\.pdf(?:[?#]|$)/i.test(record?.previewUrl || record?.sourceUrl || '');
+  (!usesLocalReader(record) &&
+    !usesPdfViewer(record) &&
+    /\.pdf(?:[?#]|$)/i.test(record?.previewUrl || record?.sourceUrl || ''));
 export const sourceUrl = (record) => record.previewUrl || record.sourceUrl;
 export function launchSource(
   record,

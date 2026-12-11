@@ -1,0 +1,1946 @@
+{
+  "id": "core",
+  "entities": [
+    {
+      "id": "concept-intelligence",
+      "kind": "concept",
+      "label": "The Evolution of Intelligence"
+    },
+    {
+      "id": "concept-cryptography",
+      "kind": "concept",
+      "label": "Cryptography, Privacy & Freedom"
+    },
+    {
+      "id": "concept-rationalism",
+      "kind": "concept",
+      "label": "Rationalism"
+    },
+    {
+      "id": "concept-empiricism",
+      "kind": "concept",
+      "label": "Empiricism & Association"
+    },
+    {
+      "id": "concept-evolution",
+      "kind": "concept",
+      "label": "Evolution & Adaptation"
+    },
+    {
+      "id": "concept-logic",
+      "kind": "concept",
+      "label": "Logic & Formal Reasoning"
+    },
+    {
+      "id": "concept-computation",
+      "kind": "concept",
+      "label": "Computability"
+    },
+    {
+      "id": "concept-cybernetics",
+      "kind": "concept",
+      "label": "Information, Feedback & Cybernetics"
+    },
+    {
+      "id": "concept-information-theory",
+      "kind": "concept",
+      "label": "Information Theory"
+    },
+    {
+      "id": "concept-symbolic-ai",
+      "kind": "concept",
+      "label": "Symbolic AI"
+    },
+    {
+      "id": "concept-connectionism",
+      "kind": "concept",
+      "label": "Connectionism"
+    },
+    {
+      "id": "concept-modern-ai",
+      "kind": "concept",
+      "label": "Statistical Learning & Language Models"
+    },
+    {
+      "id": "concept-foundations",
+      "kind": "concept",
+      "label": "Cryptographic Foundations"
+    },
+    {
+      "id": "concept-public-key",
+      "kind": "concept",
+      "label": "Public-Key Cryptography"
+    },
+    {
+      "id": "concept-cypherpunk",
+      "kind": "concept",
+      "label": "Cypherpunk Philosophy"
+    },
+    {
+      "id": "concept-digital-money",
+      "kind": "concept",
+      "label": "Digital Money & Decentralization"
+    },
+    {
+      "id": "concept-privacy-infrastructure",
+      "kind": "concept",
+      "label": "Privacy Infrastructure"
+    },
+    {
+      "id": "concept-post-quantum",
+      "kind": "concept",
+      "label": "Quantum Computing & Cryptographic Evolution"
+    },
+    {
+      "id": "person-rene-descartes",
+      "kind": "person",
+      "label": "Ren\u00e9 Descartes",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/59"
+    },
+    {
+      "id": "person-thomas-hobbes",
+      "kind": "person",
+      "label": "Thomas Hobbes",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/3207"
+    },
+    {
+      "id": "person-john-locke",
+      "kind": "person",
+      "label": "John Locke",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/10615"
+    },
+    {
+      "id": "person-david-hume",
+      "kind": "person",
+      "label": "David Hume",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/4705"
+    },
+    {
+      "id": "person-john-stuart-mill",
+      "kind": "person",
+      "label": "John Stuart Mill",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/27942"
+    },
+    {
+      "id": "person-charles-darwin",
+      "kind": "person",
+      "label": "Charles Darwin",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1228"
+    },
+    {
+      "id": "person-george-boole",
+      "kind": "person",
+      "label": "George Boole",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/15114"
+    },
+    {
+      "id": "person-alan-turing",
+      "kind": "person",
+      "label": "Alan Turing",
+      "sourceUrl": "https://cs.stanford.edu/people/trevisan/cs172-07/turing36.pdf"
+    },
+    {
+      "id": "person-warren-mcculloch",
+      "kind": "person",
+      "label": "Warren McCulloch",
+      "sourceUrl": "https://doi.org/10.1007/BF02478259"
+    },
+    {
+      "id": "person-walter-pitts",
+      "kind": "person",
+      "label": "Walter Pitts",
+      "sourceUrl": "https://doi.org/10.1007/BF02478259"
+    },
+    {
+      "id": "person-norbert-wiener",
+      "kind": "person",
+      "label": "Norbert Wiener",
+      "sourceUrl": "https://mitpress.mit.edu/9780262730099/cybernetics/"
+    },
+    {
+      "id": "person-w-ross-ashby",
+      "kind": "person",
+      "label": "W. Ross Ashby",
+      "sourceUrl": "https://ashby.info/"
+    },
+    {
+      "id": "person-frank-rosenblatt",
+      "kind": "person",
+      "label": "Frank Rosenblatt",
+      "sourceUrl": "https://www.cs.cmu.edu/~epxing/Class/10715/reading/Rosenblatt.perceptron.pdf"
+    },
+    {
+      "id": "person-john-mccarthy",
+      "kind": "person",
+      "label": "John McCarthy",
+      "sourceUrl": "https://www-formal.stanford.edu/jmc/recursive/"
+    },
+    {
+      "id": "person-john-searle",
+      "kind": "person",
+      "label": "John Searle",
+      "sourceUrl": "https://doi.org/10.1017/S0140525X00005756"
+    },
+    {
+      "id": "person-david-rumelhart",
+      "kind": "person",
+      "label": "David Rumelhart",
+      "sourceUrl": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf"
+    },
+    {
+      "id": "person-geoffrey-hinton",
+      "kind": "person",
+      "label": "Geoffrey Hinton",
+      "sourceUrl": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf"
+    },
+    {
+      "id": "person-ronald-williams",
+      "kind": "person",
+      "label": "Ronald Williams",
+      "sourceUrl": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf"
+    },
+    {
+      "id": "person-sepp-hochreiter",
+      "kind": "person",
+      "label": "Sepp Hochreiter",
+      "sourceUrl": "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf"
+    },
+    {
+      "id": "person-jurgen-schmidhuber",
+      "kind": "person",
+      "label": "J\u00fcrgen Schmidhuber",
+      "sourceUrl": "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf"
+    },
+    {
+      "id": "person-claude-shannon",
+      "kind": "person",
+      "label": "Claude Shannon",
+      "sourceUrl": "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+    },
+    {
+      "id": "person-whitfield-diffie",
+      "kind": "person",
+      "label": "Whitfield Diffie",
+      "sourceUrl": "https://nakamotoinstitute.org/library/new-directions-in-cryptography/"
+    },
+    {
+      "id": "person-martin-hellman",
+      "kind": "person",
+      "label": "Martin Hellman",
+      "sourceUrl": "https://nakamotoinstitute.org/library/new-directions-in-cryptography/"
+    },
+    {
+      "id": "person-ronald-rivest",
+      "kind": "person",
+      "label": "Ronald Rivest",
+      "sourceUrl": "https://people.csail.mit.edu/rivest/pubs/RSA78.pdf"
+    },
+    {
+      "id": "person-adi-shamir",
+      "kind": "person",
+      "label": "Adi Shamir",
+      "sourceUrl": "https://people.csail.mit.edu/rivest/pubs/RSA78.pdf"
+    },
+    {
+      "id": "person-leonard-adleman",
+      "kind": "person",
+      "label": "Leonard Adleman",
+      "sourceUrl": "https://people.csail.mit.edu/rivest/pubs/RSA78.pdf"
+    },
+    {
+      "id": "person-david-chaum",
+      "kind": "person",
+      "label": "David Chaum",
+      "sourceUrl": "https://doi.org/10.1007/978-1-4757-0602-4_18"
+    },
+    {
+      "id": "person-timothy-may",
+      "kind": "person",
+      "label": "Timothy May",
+      "sourceUrl": "https://nakamotoinstitute.org/library/crypto-anarchist-manifesto/"
+    },
+    {
+      "id": "person-adam-back",
+      "kind": "person",
+      "label": "Adam Back",
+      "sourceUrl": "https://hashcash.org/papers/hashcash.pdf"
+    },
+    {
+      "id": "person-wei-dai",
+      "kind": "person",
+      "label": "Wei Dai",
+      "sourceUrl": "https://nakamotoinstitute.org/library/b-money/"
+    },
+    {
+      "id": "person-satoshi-nakamoto",
+      "kind": "person",
+      "label": "Satoshi Nakamoto",
+      "sourceUrl": "https://bitcoin.org/bitcoin.pdf"
+    },
+    {
+      "id": "person-roger-dingledine",
+      "kind": "person",
+      "label": "Roger Dingledine",
+      "sourceUrl": "https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router"
+    },
+    {
+      "id": "person-nick-mathewson",
+      "kind": "person",
+      "label": "Nick Mathewson",
+      "sourceUrl": "https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router"
+    },
+    {
+      "id": "person-paul-syverson",
+      "kind": "person",
+      "label": "Paul Syverson",
+      "sourceUrl": "https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router"
+    },
+    {
+      "id": "person-moxie-marlinspike",
+      "kind": "person",
+      "label": "Moxie Marlinspike",
+      "sourceUrl": "https://signal.org/docs/specifications/x3dh/"
+    },
+    {
+      "id": "person-trevor-perrin",
+      "kind": "person",
+      "label": "Trevor Perrin",
+      "sourceUrl": "https://signal.org/docs/specifications/x3dh/"
+    },
+    {
+      "id": "person-peter-shor",
+      "kind": "person",
+      "label": "Peter Shor",
+      "sourceUrl": "https://math.mit.edu/~shor/papers/algsfqc-dlf.pdf"
+    },
+    {
+      "id": "person-oded-regev",
+      "kind": "person",
+      "label": "Oded Regev",
+      "sourceUrl": "https://doi.org/10.1145/1060590.1060603"
+    },
+    {
+      "id": "person-nist",
+      "kind": "organization",
+      "label": "NIST",
+      "sourceUrl": "https://csrc.nist.gov/pubs/fips/203/final"
+    },
+    {
+      "id": "person-eric-hughes",
+      "kind": "person",
+      "label": "Eric Hughes",
+      "sourceUrl": "https://www.activism.net/cypherpunk/manifesto.html"
+    },
+    {
+      "id": "person-john-perry-barlow",
+      "kind": "person",
+      "label": "John Perry Barlow",
+      "sourceUrl": "https://www.eff.org/cyberspace-independence"
+    },
+    {
+      "id": "person-auguste-kerckhoffs",
+      "kind": "person",
+      "label": "Auguste Kerckhoffs",
+      "sourceUrl": "https://www.petitcolas.net/kerckhoffs/"
+    },
+    {
+      "id": "person-gilbert-vernam",
+      "kind": "person",
+      "label": "Gilbert Vernam",
+      "sourceUrl": "https://patents.google.com/patent/US1310719A/en"
+    },
+    {
+      "id": "person-ralph-hartley",
+      "kind": "person",
+      "label": "Ralph Hartley",
+      "sourceUrl": "https://doi.org/10.1002/j.1538-7305.1928.tb01236.x"
+    },
+    {
+      "id": "person-kurt-godel",
+      "kind": "person",
+      "label": "Kurt G\u00f6del",
+      "sourceUrl": "https://doi.org/10.1007/BF01700692"
+    },
+    {
+      "id": "person-alonzo-church",
+      "kind": "person",
+      "label": "Alonzo Church",
+      "sourceUrl": "https://doi.org/10.2307/2371045"
+    },
+    {
+      "id": "person-yoshua-bengio",
+      "kind": "person",
+      "label": "Yoshua Bengio",
+      "sourceUrl": "https://jmlr.csail.mit.edu/papers/v3/bengio03a.html"
+    },
+    {
+      "id": "person-rejean-ducharme",
+      "kind": "person",
+      "label": "R\u00e9jean Ducharme",
+      "sourceUrl": "https://jmlr.csail.mit.edu/papers/v3/bengio03a.html"
+    },
+    {
+      "id": "person-pascal-vincent",
+      "kind": "person",
+      "label": "Pascal Vincent",
+      "sourceUrl": "https://jmlr.csail.mit.edu/papers/v3/bengio03a.html"
+    },
+    {
+      "id": "person-christian-jauvin",
+      "kind": "person",
+      "label": "Christian Jauvin",
+      "sourceUrl": "https://jmlr.csail.mit.edu/papers/v3/bengio03a.html"
+    },
+    {
+      "id": "person-alex-krizhevsky",
+      "kind": "person",
+      "label": "Alex Krizhevsky",
+      "sourceUrl": "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+    },
+    {
+      "id": "person-ilya-sutskever",
+      "kind": "person",
+      "label": "Ilya Sutskever",
+      "sourceUrl": "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+    },
+    {
+      "id": "person-donald-hebb",
+      "kind": "person",
+      "label": "Donald Hebb",
+      "sourceUrl": "https://www.routledge.com/The-Organization-of-Behavior-A-Neuropsychological-Theory-1st-Edition/Hebb/p/book/9780415654531"
+    },
+    {
+      "id": "person-marvin-minsky",
+      "kind": "person",
+      "label": "Marvin Minsky",
+      "sourceUrl": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+    },
+    {
+      "id": "person-nathaniel-rochester",
+      "kind": "person",
+      "label": "Nathaniel Rochester",
+      "sourceUrl": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+    },
+    {
+      "id": "concept-statistical-learning",
+      "kind": "concept",
+      "label": "Probability & Statistical Learning"
+    },
+    {
+      "id": "person-thomas-bayes",
+      "kind": "person",
+      "label": "Thomas Bayes",
+      "sourceUrl": "https://doi.org/10.1098/rstl.1763.0053"
+    },
+    {
+      "id": "person-corinna-cortes",
+      "kind": "person",
+      "label": "Corinna Cortes",
+      "sourceUrl": "https://doi.org/10.1007/BF00994018"
+    },
+    {
+      "id": "person-vladimir-vapnik",
+      "kind": "person",
+      "label": "Vladimir Vapnik",
+      "sourceUrl": "https://doi.org/10.1007/BF00994018"
+    },
+    {
+      "id": "person-richard-sutton",
+      "kind": "person",
+      "label": "Richard Sutton",
+      "sourceUrl": "https://mitpress.mit.edu/9780262193986/reinforcement-learning/"
+    },
+    {
+      "id": "person-andrew-barto",
+      "kind": "person",
+      "label": "Andrew Barto",
+      "sourceUrl": "https://mitpress.mit.edu/9780262193986/reinforcement-learning/"
+    },
+    {
+      "id": "person-allen-newell",
+      "kind": "person",
+      "label": "Allen Newell",
+      "sourceUrl": "https://www.rand.org/pubs/papers/P868.html"
+    },
+    {
+      "id": "person-herbert-simon",
+      "kind": "person",
+      "label": "Herbert Simon",
+      "sourceUrl": "https://www.rand.org/pubs/papers/P868.html"
+    },
+    {
+      "id": "person-j-c-r-licklider",
+      "kind": "person",
+      "label": "J. C. R. Licklider",
+      "sourceUrl": "https://groups.csail.mit.edu/medg/people/psz/Licklider.html"
+    },
+    {
+      "id": "person-john-von-neumann",
+      "kind": "person",
+      "label": "John von Neumann",
+      "sourceUrl": "https://yalebooks.yale.edu/book/9780300181111/the-computer-and-the-brain/"
+    },
+    {
+      "id": "person-david-hartley",
+      "kind": "person",
+      "label": "David Hartley"
+    },
+    {
+      "id": "person-friedrich-hayek",
+      "kind": "person",
+      "label": "F. A. Hayek"
+    },
+    {
+      "id": "person-james-mcclelland",
+      "kind": "person",
+      "label": "James L. McClelland"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation-0001",
+      "from": "AF-000017",
+      "to": "concept-rationalism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.gutenberg.org/ebooks/59"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0002",
+      "from": "AF-000017",
+      "to": "person-rene-descartes",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.gutenberg.org/ebooks/59"]
+    },
+    {
+      "id": "relation-0003",
+      "from": "AF-000018",
+      "to": "concept-logic",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.gutenberg.org/ebooks/3207"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0004",
+      "from": "AF-000018",
+      "to": "person-thomas-hobbes",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.gutenberg.org/ebooks/3207"]
+    },
+    {
+      "id": "relation-0005",
+      "from": "AF-000019",
+      "to": "concept-empiricism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.gutenberg.org/ebooks/10615"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0006",
+      "from": "AF-000019",
+      "to": "person-john-locke",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.gutenberg.org/ebooks/10615"]
+    },
+    {
+      "id": "relation-0007",
+      "from": "AF-000020",
+      "to": "concept-empiricism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.gutenberg.org/ebooks/4705"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0008",
+      "from": "AF-000020",
+      "to": "person-david-hume",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.gutenberg.org/ebooks/4705"]
+    },
+    {
+      "id": "relation-0009",
+      "from": "AF-000021",
+      "to": "concept-logic",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.gutenberg.org/ebooks/27942"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0010",
+      "from": "AF-000021",
+      "to": "person-john-stuart-mill",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.gutenberg.org/ebooks/27942"]
+    },
+    {
+      "id": "relation-0011",
+      "from": "AF-000022",
+      "to": "concept-evolution",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.gutenberg.org/ebooks/1228"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0012",
+      "from": "AF-000022",
+      "to": "person-charles-darwin",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.gutenberg.org/ebooks/1228"]
+    },
+    {
+      "id": "relation-0013",
+      "from": "AF-000023",
+      "to": "concept-logic",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.gutenberg.org/ebooks/15114"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0014",
+      "from": "AF-000023",
+      "to": "person-george-boole",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.gutenberg.org/ebooks/15114"]
+    },
+    {
+      "id": "relation-0015",
+      "from": "AF-000024",
+      "to": "concept-computation",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://cs.stanford.edu/people/trevisan/cs172-07/turing36.pdf"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0016",
+      "from": "AF-000024",
+      "to": "person-alan-turing",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://cs.stanford.edu/people/trevisan/cs172-07/turing36.pdf"]
+    },
+    {
+      "id": "relation-0017",
+      "from": "AF-000025",
+      "to": "concept-connectionism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1007/BF02478259"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0018",
+      "from": "AF-000025",
+      "to": "person-warren-mcculloch",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1007/BF02478259"]
+    },
+    {
+      "id": "relation-0019",
+      "from": "AF-000025",
+      "to": "person-walter-pitts",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1007/BF02478259"]
+    },
+    {
+      "id": "relation-0020",
+      "from": "AF-000026",
+      "to": "concept-cybernetics",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://mitpress.mit.edu/9780262730099/cybernetics/"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0021",
+      "from": "AF-000026",
+      "to": "person-norbert-wiener",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://mitpress.mit.edu/9780262730099/cybernetics/"]
+    },
+    {
+      "id": "relation-0022",
+      "from": "AF-000027",
+      "to": "concept-cybernetics",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://ashby.info/"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0023",
+      "from": "AF-000027",
+      "to": "person-w-ross-ashby",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://ashby.info/"]
+    },
+    {
+      "id": "relation-0024",
+      "from": "AF-000028",
+      "to": "concept-connectionism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.cs.cmu.edu/~epxing/Class/10715/reading/Rosenblatt.perceptron.pdf"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0025",
+      "from": "AF-000028",
+      "to": "person-frank-rosenblatt",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1037/h0042519"]
+    },
+    {
+      "id": "relation-0026",
+      "from": "AF-000029",
+      "to": "concept-symbolic-ai",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/recursive/"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0027",
+      "from": "AF-000029",
+      "to": "person-john-mccarthy",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1145/367177.367199"]
+    },
+    {
+      "id": "relation-0028",
+      "from": "AF-000030",
+      "to": "concept-symbolic-ai",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1017/S0140525X00005756"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0029",
+      "from": "AF-000030",
+      "to": "person-john-searle",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1017/S0140525X00005756"]
+    },
+    {
+      "id": "relation-0030",
+      "from": "AF-000031",
+      "to": "concept-connectionism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0031",
+      "from": "AF-000031",
+      "to": "person-david-rumelhart",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf"]
+    },
+    {
+      "id": "relation-0032",
+      "from": "AF-000031",
+      "to": "person-geoffrey-hinton",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf"]
+    },
+    {
+      "id": "relation-0033",
+      "from": "AF-000031",
+      "to": "person-ronald-williams",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf"]
+    },
+    {
+      "id": "relation-0034",
+      "from": "AF-000032",
+      "to": "concept-connectionism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://people.idsia.ch/~juergen/lstm1997-2024head.pdf"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0035",
+      "from": "AF-000032",
+      "to": "person-sepp-hochreiter",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.bioinf.jku.at/publications/older/2604.pdf"]
+    },
+    {
+      "id": "relation-0036",
+      "from": "AF-000032",
+      "to": "person-jurgen-schmidhuber",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.bioinf.jku.at/publications/older/2604.pdf"]
+    },
+    {
+      "id": "relation-0037",
+      "from": "AF-000033",
+      "to": "concept-modern-ai",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://arxiv.org/abs/2005.14165"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0038",
+      "from": "AF-000034",
+      "to": "concept-modern-ai",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://arxiv.org/abs/2203.02155"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0039",
+      "from": "AF-000035",
+      "to": "concept-modern-ai",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://arxiv.org/abs/2210.03629"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0040",
+      "from": "AF-000036",
+      "to": "concept-information-theory",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0041",
+      "from": "AF-000036",
+      "to": "person-claude-shannon",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"]
+    },
+    {
+      "id": "relation-0042",
+      "from": "AF-000037",
+      "to": "concept-public-key",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://nakamotoinstitute.org/library/new-directions-in-cryptography/"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0043",
+      "from": "AF-000037",
+      "to": "person-whitfield-diffie",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://nakamotoinstitute.org/library/new-directions-in-cryptography/"]
+    },
+    {
+      "id": "relation-0044",
+      "from": "AF-000037",
+      "to": "person-martin-hellman",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://nakamotoinstitute.org/library/new-directions-in-cryptography/"]
+    },
+    {
+      "id": "relation-0045",
+      "from": "AF-000038",
+      "to": "concept-public-key",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://people.csail.mit.edu/rivest/pubs/RSA78.pdf"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0046",
+      "from": "AF-000038",
+      "to": "person-ronald-rivest",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1145/359340.359342"]
+    },
+    {
+      "id": "relation-0047",
+      "from": "AF-000038",
+      "to": "person-adi-shamir",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1145/359340.359342"]
+    },
+    {
+      "id": "relation-0048",
+      "from": "AF-000038",
+      "to": "person-leonard-adleman",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1145/359340.359342"]
+    },
+    {
+      "id": "relation-0049",
+      "from": "AF-000039",
+      "to": "concept-foundations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://dspace.mit.edu/entities/publication/91c51bfc-5678-409c-80c5-44ce8fcdbadf"
+      ],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0050",
+      "from": "AF-000039",
+      "to": "person-adi-shamir",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1145/359168.359176"]
+    },
+    {
+      "id": "relation-0051",
+      "from": "AF-000040",
+      "to": "concept-digital-money",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1007/978-1-4757-0602-4_18"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0052",
+      "from": "AF-000040",
+      "to": "person-david-chaum",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1007/978-1-4757-0602-4_18"]
+    },
+    {
+      "id": "relation-0053",
+      "from": "AF-000041",
+      "to": "concept-cypherpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://nakamotoinstitute.org/library/crypto-anarchist-manifesto/"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0054",
+      "from": "AF-000041",
+      "to": "person-timothy-may",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://nakamotoinstitute.org/library/crypto-anarchist-manifesto/"]
+    },
+    {
+      "id": "relation-0055",
+      "from": "AF-000042",
+      "to": "concept-cypherpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://nakamotoinstitute.org/library/cyphernomicon/"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0056",
+      "from": "AF-000042",
+      "to": "person-timothy-may",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://nakamotoinstitute.org/library/cyphernomicon/"]
+    },
+    {
+      "id": "relation-0057",
+      "from": "AF-000043",
+      "to": "concept-digital-money",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://hashcash.org/papers/hashcash.pdf"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0058",
+      "from": "AF-000043",
+      "to": "person-adam-back",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.hashcash.org/papers/hashcash.pdf"]
+    },
+    {
+      "id": "relation-0059",
+      "from": "AF-000044",
+      "to": "concept-digital-money",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://nakamotoinstitute.org/library/b-money/"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0060",
+      "from": "AF-000044",
+      "to": "person-wei-dai",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://nakamotoinstitute.org/library/b-money/"]
+    },
+    {
+      "id": "relation-0061",
+      "from": "AF-000045",
+      "to": "concept-digital-money",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://bitcoin.org/bitcoin.pdf"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0062",
+      "from": "AF-000045",
+      "to": "person-satoshi-nakamoto",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://bitcoin.org/bitcoin.pdf"]
+    },
+    {
+      "id": "relation-0063",
+      "from": "AF-000046",
+      "to": "concept-privacy-infrastructure",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router"
+      ],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0064",
+      "from": "AF-000046",
+      "to": "person-roger-dingledine",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": [
+        "https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router"
+      ]
+    },
+    {
+      "id": "relation-0065",
+      "from": "AF-000046",
+      "to": "person-nick-mathewson",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": [
+        "https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router"
+      ]
+    },
+    {
+      "id": "relation-0066",
+      "from": "AF-000046",
+      "to": "person-paul-syverson",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": [
+        "https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router"
+      ]
+    },
+    {
+      "id": "relation-0067",
+      "from": "AF-000047",
+      "to": "concept-privacy-infrastructure",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://signal.org/docs/specifications/x3dh/"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0068",
+      "from": "AF-000047",
+      "to": "person-moxie-marlinspike",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://signal.org/docs/specifications/x3dh/"]
+    },
+    {
+      "id": "relation-0069",
+      "from": "AF-000047",
+      "to": "person-trevor-perrin",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://signal.org/docs/specifications/x3dh/"]
+    },
+    {
+      "id": "relation-0070",
+      "from": "AF-000048",
+      "to": "concept-privacy-infrastructure",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.gnupg.org/"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0071",
+      "from": "AF-000049",
+      "to": "concept-post-quantum",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://math.mit.edu/~shor/papers/algsfqc-dlf.pdf"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0072",
+      "from": "AF-000049",
+      "to": "person-peter-shor",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1109/SFCS.1994.365700"]
+    },
+    {
+      "id": "relation-0073",
+      "from": "AF-000050",
+      "to": "concept-post-quantum",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1145/1060590.1060603"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0074",
+      "from": "AF-000050",
+      "to": "person-oded-regev",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1145/1060590.1060603"]
+    },
+    {
+      "id": "relation-0075",
+      "from": "AF-000051",
+      "to": "concept-post-quantum",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://csrc.nist.gov/pubs/fips/203/final"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0076",
+      "from": "AF-000051",
+      "to": "person-nist",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://csrc.nist.gov/pubs/fips/203/final"]
+    },
+    {
+      "id": "relation-0077",
+      "from": "AF-000052",
+      "to": "concept-post-quantum",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://csrc.nist.gov/pubs/fips/204/final"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0078",
+      "from": "AF-000052",
+      "to": "person-nist",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://csrc.nist.gov/pubs/fips/204/final"]
+    },
+    {
+      "id": "relation-0079",
+      "from": "AF-000053",
+      "to": "concept-post-quantum",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://csrc.nist.gov/pubs/fips/205/final"],
+      "note": "Curatorial classification; not a claim of historical influence."
+    },
+    {
+      "id": "relation-0080",
+      "from": "AF-000053",
+      "to": "person-nist",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://csrc.nist.gov/pubs/fips/205/final"]
+    },
+    {
+      "id": "relation-0081",
+      "from": "AF-000001",
+      "to": "concept-computation",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1093/mind/LIX.236.433"],
+      "note": "Curatorial grouping, not an influence claim."
+    },
+    {
+      "id": "relation-0082",
+      "from": "AF-000001",
+      "to": "person-alan-turing",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1093/mind/LIX.236.433"]
+    },
+    {
+      "id": "relation-0083",
+      "from": "AF-000002",
+      "to": "concept-symbolic-ai",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Curatorial grouping, not an influence claim."
+    },
+    {
+      "id": "relation-0084",
+      "from": "AF-000003",
+      "to": "concept-modern-ai",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://arxiv.org/abs/1706.03762"],
+      "note": "Curatorial grouping, not an influence claim."
+    },
+    {
+      "id": "relation-0085",
+      "from": "AF-000004",
+      "to": "concept-information-theory",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://web.mit.edu/6.441/spring05/reading/shannon1948.pdf"],
+      "note": "Curatorial grouping, not an influence claim."
+    },
+    {
+      "id": "relation-0086",
+      "from": "AF-000004",
+      "to": "person-claude-shannon",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://web.mit.edu/6.441/spring05/reading/shannon1948.pdf"]
+    },
+    {
+      "id": "relation-0087",
+      "from": "AF-000005",
+      "to": "concept-cypherpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.activism.net/cypherpunk/manifesto.html"],
+      "note": "Curatorial grouping, not an influence claim."
+    },
+    {
+      "id": "relation-0088",
+      "from": "AF-000005",
+      "to": "person-eric-hughes",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.activism.net/cypherpunk/manifesto.html"]
+    },
+    {
+      "id": "relation-0089",
+      "from": "AF-000006",
+      "to": "concept-cypherpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.eff.org/cyberspace-independence"],
+      "note": "Curatorial grouping, not an influence claim."
+    },
+    {
+      "id": "relation-0090",
+      "from": "AF-000006",
+      "to": "person-john-perry-barlow",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.eff.org/cyberspace-independence"]
+    },
+    {
+      "id": "relation-0091",
+      "from": "AF-000010",
+      "to": "concept-computation",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.computerhistory.org/revolution/real-time-computing/6/123"],
+      "note": "Curatorial grouping, not an influence claim."
+    },
+    {
+      "id": "relation-0092",
+      "from": "AF-000011",
+      "to": "concept-computation",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.computerhistory.org/timeline/1961/"],
+      "note": "Curatorial grouping, not an influence claim."
+    },
+    {
+      "id": "relation-0093",
+      "from": "concept-rationalism",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0094",
+      "from": "concept-empiricism",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0095",
+      "from": "concept-evolution",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0096",
+      "from": "concept-logic",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0097",
+      "from": "concept-computation",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0098",
+      "from": "concept-cybernetics",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0099",
+      "from": "concept-information-theory",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0100",
+      "from": "concept-symbolic-ai",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0101",
+      "from": "concept-connectionism",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0102",
+      "from": "concept-modern-ai",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0103",
+      "from": "concept-foundations",
+      "to": "concept-cryptography",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.activism.net/cypherpunk/manifesto.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0104",
+      "from": "concept-public-key",
+      "to": "concept-cryptography",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.activism.net/cypherpunk/manifesto.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0105",
+      "from": "concept-cypherpunk",
+      "to": "concept-cryptography",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.activism.net/cypherpunk/manifesto.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0106",
+      "from": "concept-digital-money",
+      "to": "concept-cryptography",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.activism.net/cypherpunk/manifesto.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0107",
+      "from": "concept-privacy-infrastructure",
+      "to": "concept-cryptography",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.activism.net/cypherpunk/manifesto.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0108",
+      "from": "concept-post-quantum",
+      "to": "concept-cryptography",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.activism.net/cypherpunk/manifesto.html"],
+      "note": "Editorial navigation category, not a historical derivation."
+    },
+    {
+      "id": "relation-0109",
+      "from": "concept-information-theory",
+      "to": "concept-cryptography",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"],
+      "note": "Shared bridge between the two editorial themes."
+    },
+    {
+      "id": "relation-0110",
+      "from": "concept-cybernetics",
+      "to": "concept-cryptography",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://mitpress.mit.edu/9780262730099/cybernetics/"],
+      "note": "Comparison context; not a claim that cybernetics caused cryptography."
+    },
+    {
+      "id": "relation-0112",
+      "from": "AF-000045",
+      "to": "AF-000044",
+      "type": "cites",
+      "basis": "source",
+      "evidence": ["https://bitcoin.org/bitcoin.pdf"],
+      "note": "Bitcoin white paper, reference [1]."
+    },
+    {
+      "id": "relation-0113",
+      "from": "AF-000045",
+      "to": "AF-000043",
+      "type": "cites",
+      "basis": "source",
+      "evidence": ["https://bitcoin.org/bitcoin.pdf"],
+      "note": "Bitcoin white paper, reference [6]."
+    },
+    {
+      "id": "relation-0114",
+      "from": "AF-000047",
+      "to": "concept-public-key",
+      "type": "implements",
+      "basis": "source",
+      "evidence": ["https://signal.org/docs/specifications/x3dh/"],
+      "note": "X3DH specifies Diffie\u2013Hellman key agreement."
+    },
+    {
+      "id": "relation-0115",
+      "from": "AF-000030",
+      "to": "concept-symbolic-ai",
+      "type": "challenges",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1017/S0140525X00005756"],
+      "note": "Critiques the strong-AI interpretation of formal symbol manipulation; not all uses of symbolic methods."
+    },
+    {
+      "id": "relation-0116",
+      "from": "AF-000054",
+      "to": "concept-foundations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.petitcolas.net/kerckhoffs/"],
+      "note": "Curatorial navigation classification, not historical influence."
+    },
+    {
+      "id": "relation-0117",
+      "from": "AF-000054",
+      "to": "person-auguste-kerckhoffs",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.petitcolas.net/kerckhoffs/"]
+    },
+    {
+      "id": "relation-0118",
+      "from": "AF-000055",
+      "to": "concept-foundations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://patents.google.com/patent/US1310719A/en"],
+      "note": "Curatorial navigation classification, not historical influence."
+    },
+    {
+      "id": "relation-0119",
+      "from": "AF-000055",
+      "to": "person-gilbert-vernam",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://patents.google.com/patent/US1310719A/en"]
+    },
+    {
+      "id": "relation-0120",
+      "from": "AF-000056",
+      "to": "concept-information-theory",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1002/j.1538-7305.1928.tb01236.x"],
+      "note": "Curatorial navigation classification, not historical influence."
+    },
+    {
+      "id": "relation-0121",
+      "from": "AF-000056",
+      "to": "person-ralph-hartley",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1002/j.1538-7305.1928.tb01236.x"]
+    },
+    {
+      "id": "relation-0122",
+      "from": "AF-000057",
+      "to": "concept-logic",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1007/BF01700692"],
+      "note": "Curatorial navigation classification, not historical influence."
+    },
+    {
+      "id": "relation-0123",
+      "from": "AF-000057",
+      "to": "person-kurt-godel",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1007/BF01700692"]
+    },
+    {
+      "id": "relation-0124",
+      "from": "AF-000058",
+      "to": "concept-computation",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.2307/2371045"],
+      "note": "Curatorial navigation classification, not historical influence."
+    },
+    {
+      "id": "relation-0125",
+      "from": "AF-000058",
+      "to": "person-alonzo-church",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.2307/2371045"]
+    },
+    {
+      "id": "relation-0126",
+      "from": "AF-000059",
+      "to": "concept-modern-ai",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://jmlr.csail.mit.edu/papers/v3/bengio03a.html"],
+      "note": "Curatorial navigation classification, not historical influence."
+    },
+    {
+      "id": "relation-0127",
+      "from": "AF-000059",
+      "to": "person-yoshua-bengio",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://jmlr.csail.mit.edu/papers/v3/bengio03a.html"]
+    },
+    {
+      "id": "relation-0128",
+      "from": "AF-000059",
+      "to": "person-rejean-ducharme",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://jmlr.csail.mit.edu/papers/v3/bengio03a.html"]
+    },
+    {
+      "id": "relation-0129",
+      "from": "AF-000059",
+      "to": "person-pascal-vincent",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://jmlr.csail.mit.edu/papers/v3/bengio03a.html"]
+    },
+    {
+      "id": "relation-0130",
+      "from": "AF-000059",
+      "to": "person-christian-jauvin",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://jmlr.csail.mit.edu/papers/v3/bengio03a.html"]
+    },
+    {
+      "id": "relation-0131",
+      "from": "AF-000060",
+      "to": "concept-modern-ai",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      ],
+      "note": "Curatorial navigation classification, not historical influence."
+    },
+    {
+      "id": "relation-0132",
+      "from": "AF-000060",
+      "to": "person-alex-krizhevsky",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": [
+        "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      ]
+    },
+    {
+      "id": "relation-0133",
+      "from": "AF-000060",
+      "to": "person-ilya-sutskever",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": [
+        "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      ]
+    },
+    {
+      "id": "relation-0134",
+      "from": "AF-000060",
+      "to": "person-geoffrey-hinton",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": [
+        "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      ]
+    },
+    {
+      "id": "relation-0135",
+      "from": "AF-000061",
+      "to": "person-donald-hebb",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": [
+        "https://www.routledge.com/The-Organization-of-Behavior-A-Neuropsychological-Theory-1st-Edition/Hebb/p/book/9780415654531"
+      ]
+    },
+    {
+      "id": "relation-0136",
+      "from": "AF-000061",
+      "to": "concept-connectionism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://www.routledge.com/The-Organization-of-Behavior-A-Neuropsychological-Theory-1st-Edition/Hebb/p/book/9780415654531"
+      ],
+      "note": "Curatorial classification, not a claim of a single causal line."
+    },
+    {
+      "id": "relation-0137",
+      "from": "concept-computation",
+      "to": "concept-cryptography",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"],
+      "note": "Shared mathematical context; not an attribution of cryptographic research to every work in this branch."
+    },
+    {
+      "id": "relation-0138",
+      "from": "AF-000002",
+      "to": "person-john-mccarthy",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"]
+    },
+    {
+      "id": "relation-0139",
+      "from": "AF-000002",
+      "to": "person-marvin-minsky",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"]
+    },
+    {
+      "id": "relation-0140",
+      "from": "AF-000002",
+      "to": "person-nathaniel-rochester",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"]
+    },
+    {
+      "id": "relation-0141",
+      "from": "AF-000002",
+      "to": "person-claude-shannon",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"]
+    },
+    {
+      "id": "relation-0142",
+      "from": "concept-statistical-learning",
+      "to": "concept-intelligence",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://mitpress.mit.edu/9780262193986/reinforcement-learning/"],
+      "note": "Curatorial classification, not a single historical line."
+    },
+    {
+      "id": "relation-0143",
+      "from": "AF-000062",
+      "to": "concept-statistical-learning",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1098/rstl.1763.0053"],
+      "note": "Editorial classification, not historical causation."
+    },
+    {
+      "id": "relation-0144",
+      "from": "AF-000062",
+      "to": "person-thomas-bayes",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1098/rstl.1763.0053"]
+    },
+    {
+      "id": "relation-0145",
+      "from": "AF-000063",
+      "to": "concept-statistical-learning",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.1007/BF00994018"],
+      "note": "Editorial classification, not historical causation."
+    },
+    {
+      "id": "relation-0146",
+      "from": "AF-000063",
+      "to": "person-corinna-cortes",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1007/BF00994018"]
+    },
+    {
+      "id": "relation-0147",
+      "from": "AF-000063",
+      "to": "person-vladimir-vapnik",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.1007/BF00994018"]
+    },
+    {
+      "id": "relation-0148",
+      "from": "AF-000064",
+      "to": "concept-statistical-learning",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://mitpress.mit.edu/9780262193986/reinforcement-learning/"],
+      "note": "Editorial classification, not historical causation."
+    },
+    {
+      "id": "relation-0149",
+      "from": "AF-000064",
+      "to": "person-richard-sutton",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://mitpress.mit.edu/9780262193986/reinforcement-learning/"]
+    },
+    {
+      "id": "relation-0150",
+      "from": "AF-000064",
+      "to": "person-andrew-barto",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://mitpress.mit.edu/9780262193986/reinforcement-learning/"]
+    },
+    {
+      "id": "relation-0151",
+      "from": "AF-000065",
+      "to": "concept-symbolic-ai",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.rand.org/pubs/papers/P868.html"],
+      "note": "Editorial classification, not historical causation."
+    },
+    {
+      "id": "relation-0152",
+      "from": "AF-000065",
+      "to": "person-allen-newell",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.rand.org/pubs/papers/P868.html"]
+    },
+    {
+      "id": "relation-0153",
+      "from": "AF-000065",
+      "to": "person-herbert-simon",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://www.rand.org/pubs/papers/P868.html"]
+    },
+    {
+      "id": "relation-0154",
+      "from": "AF-000066",
+      "to": "concept-cybernetics",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://groups.csail.mit.edu/medg/people/psz/Licklider.html"],
+      "note": "Editorial classification, not historical causation."
+    },
+    {
+      "id": "relation-0155",
+      "from": "AF-000066",
+      "to": "person-j-c-r-licklider",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://groups.csail.mit.edu/medg/people/psz/Licklider.html"]
+    },
+    {
+      "id": "relation-0156",
+      "from": "AF-000067",
+      "to": "concept-cybernetics",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://yalebooks.yale.edu/book/9780300181111/the-computer-and-the-brain/"],
+      "note": "Editorial classification, not historical causation."
+    },
+    {
+      "id": "relation-0157",
+      "from": "AF-000067",
+      "to": "person-john-von-neumann",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://yalebooks.yale.edu/book/9780300181111/the-computer-and-the-brain/"]
+    },
+    {
+      "id": "relation-0158",
+      "from": "AF-000068",
+      "to": "concept-empiricism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://archive.org/details/b30529049_0001"],
+      "note": "Curatorial reading group; not a direct historical influence claim."
+    },
+    {
+      "id": "relation-0159",
+      "from": "AF-000068",
+      "to": "person-david-hartley",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://archive.org/details/b30529049_0001"]
+    },
+    {
+      "id": "relation-0160",
+      "from": "AF-000069",
+      "to": "concept-connectionism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://press.uchicago.edu/ucp/books/book/chicago/S/bo8930377.html"],
+      "note": "Curatorial reading group; not a direct historical influence claim."
+    },
+    {
+      "id": "relation-0161",
+      "from": "AF-000069",
+      "to": "person-friedrich-hayek",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://press.uchicago.edu/ucp/books/book/chicago/S/bo8930377.html"]
+    },
+    {
+      "id": "relation-0162",
+      "from": "AF-000070",
+      "to": "concept-connectionism",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://doi.org/10.7551/mitpress/5236.001.0001"],
+      "note": "Curatorial reading group; not a direct historical influence claim."
+    },
+    {
+      "id": "relation-0163",
+      "from": "AF-000070",
+      "to": "person-james-mcclelland",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.7551/mitpress/5236.001.0001"]
+    },
+    {
+      "id": "relation-0164",
+      "from": "AF-000070",
+      "to": "person-david-rumelhart",
+      "type": "authored_by",
+      "basis": "source",
+      "evidence": ["https://doi.org/10.7551/mitpress/5236.001.0001"]
+    },
+    {
+      "id": "relation-0165",
+      "from": "AF-000061",
+      "to": "AF-000028",
+      "type": "influenced",
+      "basis": "source",
+      "evidence": [
+        "https://www.cs.cmu.edu/~epxing/Class/10715-14f/reading/Rosenblatt.perceptron.pdf"
+      ],
+      "note": "Rosenblatt (1958), pp. 388 and references: explicitly identifies Hebb and Hayek as sources for his theoretical position."
+    },
+    {
+      "id": "relation-0166",
+      "from": "AF-000069",
+      "to": "AF-000028",
+      "type": "influenced",
+      "basis": "source",
+      "evidence": [
+        "https://www.cs.cmu.edu/~epxing/Class/10715-14f/reading/Rosenblatt.perceptron.pdf"
+      ],
+      "note": "Rosenblatt (1958), pp. 388 and references: explicitly identifies Hebb and Hayek as sources for his theoretical position."
+    },
+    {
+      "id": "relation-0167",
+      "from": "AF-000028",
+      "to": "AF-000025",
+      "type": "cites",
+      "basis": "source",
+      "evidence": [
+        "https://www.cs.cmu.edu/~epxing/Class/10715-14f/reading/Rosenblatt.perceptron.pdf"
+      ],
+      "note": "Rosenblatt (1958), reference 11, explicitly lists McCulloch and Pitts (1943)."
+    }
+  ]
+}

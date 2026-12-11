@@ -1,4 +1,9 @@
-import { categories, relatedRecords, visibleRecords } from './model.js';
+import { directoryPath } from './session.js';
+import { atlasContext } from './atlas/model.js';
+import { atlasRenderers } from './atlas/views.js';
+import { mountAtlasPan } from './atlas/pan.js';
+import { mountAtlasZoom } from './atlas/zoom.js';
+import { categories, visibleRecords, activeRecords } from './model.js';
 import { categoryLabel } from './labels.js';
 import { opensExternally, sourceUrl } from './opening.js';
 
@@ -12,16 +17,24 @@ export function createNativeExplorer({
   execute,
   openWindow,
   signal,
+  topics = [],
+  knowledge = { entities: [], relations: [] },
+  onSelect,
+  onView,
 }) {
-  let graphId;
   const find = (id) => records.find((record) => record.recordId === id);
   const open = (kind, id) => {
-    if (kind === 'graph') graphId = id || getState().currentId;
+    if (kind === 'graph' && id) onSelect?.(id);
     openWindow(kind);
   };
   function mount(kind, host) {
     host.className = 'dt-explorer';
     let selectedId = getState().currentId;
+    let fileSignature;
+    let atlasSignature;
+    let panEvents;
+    signal.addEventListener('abort', () => panEvents?.abort(), { once: true });
+    if (kind !== 'files') host.className += ' dt-atlas';
     const element = (tag, text, className) => {
       const node = document.createElement(tag);
       if (text !== undefined) node.textContent = text;
@@ -61,20 +74,44 @@ export function createNativeExplorer({
     function files() {
       const state = getState();
       const matches = visibleRecords(records, state);
+      if (matches.some((record) => record.recordId === state.currentId))
+        selectedId = state.currentId;
+      const signature = JSON.stringify([
+        state.mode,
+        state.category,
+        state.query,
+        matches.map((record) => record.recordId),
+      ]);
+      if (signature === fileSignature) {
+        select(selectedId);
+        return;
+      }
+      fileSignature = signature;
       if (!matches.some((record) => record.recordId === selectedId))
         selectedId = matches[0]?.recordId;
       const path = element(
         'div',
-        state.mode === 'search' ? `? ${state.query}` : state.cwd || '/archives',
+        state.mode === 'search'
+          ? `$ search ${state.query}`
+          : `${state.cwd || '/archives'} $ ls${state.nodeId ? ` // ${knowledge.entities.find((entity) => entity.id === state.nodeId)?.label || state.nodeId}` : ''}`,
         'dt-explorer-path'
       );
+      const topic = topics.find((topic) => topic.category === state.category);
+      if (topic?.collection) {
+        path.classList.add('dt-collection-banner');
+        path.replaceChildren(
+          element('span', `COLLECTION ${topic.collection} // PUBLIC SOURCES`, 'dt-collection-code'),
+          element('strong', topic.title.toUpperCase()),
+          element('small', topic.subtitle || '')
+        );
+      }
       const panes = element('div', undefined, 'dt-file-panes');
       const dirs = element('nav', undefined, 'dt-file-dirs');
       dirs.setAttribute('aria-label', labels.directory);
       dirs.append(button('/archives', 'directory', ''));
       for (const category of categories(records)) {
         const entry = button(
-          `▸ ${categoryLabel(category, locale)}  ${records.filter((record) => record.category === category).length}`,
+          `▸ ${topics.find((topic) => topic.category === category)?.title || categoryLabel(category, locale)}  ${visibleRecords(records, { category }).length}`,
           'directory',
           category
         );
@@ -85,16 +122,30 @@ export function createNativeExplorer({
       const list = element('div', undefined, 'dt-file-list');
       list.setAttribute('role', 'group');
       list.setAttribute('aria-label', labels.fileBrowser);
-      list.append(
-        element('div', 'ID / NAME                                     TYPE', 'dt-file-columns')
-      );
+      const columns = element('div', undefined, 'dt-file-columns');
+      columns.append(element('span', 'ID'), element('span', 'DOCUMENT'), element('span', 'TYPE'));
+      list.append(columns);
+      let previousSection;
       for (const record of matches) {
+        const section = topic?.sections?.find((section) =>
+          section.recordIds.includes(record.recordId)
+        );
+        if (section && section.id !== previousSection) {
+          const heading = element(
+            'div',
+            `${section.number} / ${section.title}${section.period ? ' // ' + section.period : ''}`,
+            'dt-file-section'
+          );
+          heading.append(element('small', section.description || ''));
+          list.append(heading);
+          previousSection = section.id;
+        }
         const row = button('', 'select', record.recordId);
         row.dataset.fileId = record.recordId;
         row.className = 'dt-file-row';
         row.append(
           element('span', record.recordId, 'dt-file-id'),
-          element('span', record.title, 'dt-file-name'),
+          element('span', record.title + (record.personal ? ' [local]' : ''), 'dt-file-name'),
           element('span', record.type, 'dt-file-type')
         );
         list.append(row);
@@ -105,90 +156,132 @@ export function createNativeExplorer({
       const actions = element('div');
       actions.dataset.fileActions = '';
       footer.append(
-        element('span', `${matches.length} / ${records.length} · ${labels.fileKeys}`),
+        element(
+          'span',
+          `${matches.length} / ${activeRecords(records).length} · ${labels.fileKeys}`
+        ),
         actions
       );
       host.replaceChildren(path, panes, footer);
       select(selectedId);
     }
     function graph() {
-      const current = find(graphId) || find(getState().currentId) || records[0];
-      if (!current) {
-        host.replaceChildren(element('p', labels.emptyArchive));
+      const state = getState();
+      const context = atlasContext(records, topics, state, knowledge);
+      const path = element(
+        'div',
+        state.mode === 'search'
+          ? `? ${state.query}`
+          : `/atlas${state.category ? `/${state.category}` : ''}`,
+        'dt-explorer-path'
+      );
+      const signature = JSON.stringify([
+        state.category,
+        state.mode,
+        state.query,
+        context.view.id,
+        context.nodes,
+        context.edges,
+        context.timeline,
+        context.groups,
+      ]);
+      const highlight = () => {
+        host.querySelectorAll('[data-explorer-action]').forEach((node) => {
+          if (node.dataset.explorerAction === 'atlas-select')
+            node.setAttribute(
+              'aria-pressed',
+              String(
+                node.dataset.value === context.focusId ||
+                  node.dataset.value === context.current?.recordId
+              )
+            );
+        });
+      };
+      // Keep the map, scroll position and manually expanded branches on selection.
+      if (signature === atlasSignature) {
+        highlight();
         return;
       }
-      graphId = current.recordId;
-      const related = relatedRecords(records, current, 6);
-      const path = element('div', `/relations/${current.recordId}`, 'dt-explorer-path');
-      const canvas = element('div', undefined, 'dt-relation-canvas');
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('viewBox', '0 0 1000 600');
-      svg.setAttribute('preserveAspectRatio', 'none');
-      svg.setAttribute('aria-hidden', 'true');
-      canvas.append(svg);
-      const node = (record, x, y, center = false) => {
-        const entry = button('', 'pivot', record.recordId);
-        entry.className = `dt-relation-node${center ? ' dt-relation-center' : ''}`;
-        entry.style.setProperty('--node-x', `${x / 10}%`);
-        entry.style.setProperty('--node-y', `${y / 6}%`);
-        entry.append(element('span', record.recordId), element('strong', record.title));
-        if (!center) {
-          const curated = current.related.includes(record.recordId);
-          entry.append(
-            element(
-              'small',
-              curated
-                ? labels.explicitRelation
-                : `${labels.sharedTags}: ${record.tags.filter((tag) => current.tags.includes(tag)).join(', ')}`
-            )
-          );
-        }
-        canvas.append(entry);
-      };
-      related.forEach((record, index) => {
-        const x = index % 2 ? 810 : 190;
-        const y = 105 + Math.floor(index / 2) * 195;
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        for (const [key, value] of Object.entries({ x1: 500, y1: 300, x2: x, y2: y }))
-          line.setAttribute(key, String(value));
-        svg.append(line);
-        node(record, x, y);
-      });
-      node(current, 500, 300, true);
+      atlasSignature = signature;
+      const controls = element('div', undefined, 'dt-atlas-views');
+      const chooser = element('div', undefined, 'dt-atlas-view-buttons');
+      chooser.setAttribute('role', 'group');
+      chooser.setAttribute('aria-label', labels.knowledgeAtlas);
+      for (const view of context.views) {
+        const control = button(
+          view.layout === 'lineage'
+            ? labels.atlasLineage
+            : view.type === 'timeline'
+              ? labels.atlasTimeline
+              : view.type === 'tree'
+                ? labels.atlasTree
+                : labels.atlasGraph,
+          'atlas-view',
+          view.id
+        );
+        control.setAttribute('aria-pressed', String(view.id === context.view.id));
+        chooser.append(control);
+      }
+      controls.append(chooser);
+      const content = atlasRenderers[context.view.type](context, { element, button, labels });
+      panEvents?.abort();
+      panEvents = new AbortController();
+      mountAtlasPan(content, { signal: panEvents.signal, label: labels.panAtlas });
       const footer = element('div', undefined, 'dt-explorer-footer');
       footer.append(
         element(
           'span',
-          related.length
-            ? `${current.recordId} · ${related.length} ${labels.related}`
-            : labels.noRelations
-        ),
-        sourceLink(current)
+          context.view.layout === 'lineage'
+            ? labels.lineageLegend
+            : context.view.type === 'graph'
+              ? context.edges.some((edge) => edge.type)
+                ? labels.semanticLegend
+                : labels.atlasLegend
+              : context.view.type === 'tree'
+                ? labels.classificationLegend
+                : labels.published
+        )
       );
-      host.replaceChildren(path, canvas, footer);
+      footer.append(
+        element(
+          'span',
+          `${context.nodes.length} ${labels.recordNodes} · ${context.nodes.length} ${labels.nodeCount}`
+        )
+      );
+      host.replaceChildren(path, controls, content, footer);
+      if (context.view.type === 'graph')
+        mountAtlasZoom(content, { controls, labels, signal: panEvents.signal });
+      highlight();
     }
-    let previousCurrent = getState().currentId;
-    const render = () => {
-      if (getState().currentId !== previousCurrent) {
-        previousCurrent = getState().currentId;
-        selectedId = previousCurrent;
-        graphId = previousCurrent;
-      }
-      return kind === 'files' ? files() : graph();
-    };
+    const render = () => (kind === 'files' ? files() : graph());
+    function navigate(id) {
+      select(id);
+      onSelect?.(id);
+    }
     host.addEventListener(
       'click',
       (event) => {
         const target = event.target.closest('[data-explorer-action]');
         if (!target) return;
         const { explorerAction: action, value } = target.dataset;
-        if (action === 'directory') void execute(`cd /archives${value ? `/${value}` : ''}`);
-        if (action === 'select') select(value);
+        if (action === 'directory') void execute(`cd ${directoryPath(value)}`);
+        if (action === 'select') navigate(value);
         if (action === 'graph') open('graph', value);
-        if (action === 'pivot') {
-          graphId = value;
-          graph();
-          host.querySelector('.dt-relation-center')?.focus();
+        if (action === 'atlas-select') {
+          if (event.target.closest('summary')) event.preventDefault();
+          onSelect?.(value);
+          host.querySelectorAll('[data-explorer-action]').forEach((node) => {
+            if (node.dataset.explorerAction === 'atlas-select' && node.dataset.value === value)
+              node.focus();
+          });
+        }
+        if (action === 'atlas-reset') onSelect?.('');
+        if (action === 'atlas-view') {
+          onView?.(value);
+          host.querySelectorAll('[data-explorer-action]').forEach((node) => {
+            if (node.dataset.explorerAction === 'atlas-view' && node.dataset.value === value)
+              node.focus();
+          });
         }
       },
       { signal }
@@ -214,7 +307,7 @@ export function createNativeExplorer({
                     0,
                     Math.min(rows.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1))
                   );
-          select(rows[next].dataset.fileId);
+          navigate(rows[next].dataset.fileId);
           rows[next].focus();
         }
       },

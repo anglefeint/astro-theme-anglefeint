@@ -1,0 +1,74 @@
+{
+  "id": "evolution-of-cyberpunk",
+  "category": "cyberpunk",
+  "title": "Evolution of Cyberpunk",
+  "rootId": "concept-cyberpunk",
+  "recordIds": [
+    "AF-000071",
+    "AF-000072",
+    "AF-000073",
+    "AF-000026",
+    "AF-000066",
+    "AF-000074",
+    "AF-000075",
+    "AF-000076",
+    "AF-000077",
+    "AF-000078"
+  ],
+  "entityIds": ["concept-cyberpunk"],
+  "views": [
+    {
+      "id": "connections",
+      "type": "graph",
+      "title": "From Mechanical Life to Digital Civilization",
+      "layout": "lineage",
+      "stages": [
+        {
+          "title": "Mechanical life",
+          "recordIds": ["AF-000071"]
+        },
+        {
+          "title": "Machine evolution",
+          "recordIds": ["AF-000072"]
+        },
+        {
+          "title": "Technical society",
+          "recordIds": ["AF-000073"]
+        },
+        {
+          "title": "Life, communication & control",
+          "recordIds": ["AF-000026"]
+        },
+        {
+          "title": "Human-computer partnership",
+          "recordIds": ["AF-000066"]
+        },
+        {
+          "title": "Simulated worlds",
+          "recordIds": ["AF-000074"]
+        },
+        {
+          "title": "Network resistance",
+          "recordIds": ["AF-000075"]
+        },
+        {
+          "title": "Pseudonymous selves",
+          "recordIds": ["AF-000076"]
+        },
+        {
+          "title": "Cyberpunk convergence",
+          "recordIds": ["AF-000077"]
+        },
+        {
+          "title": "Virtual society",
+          "recordIds": ["AF-000078"]
+        }
+      ]
+    },
+    {
+      "id": "chronology",
+      "type": "timeline",
+      "title": "Timeline"
+    }
+  ]
+}

@@ -123,6 +123,7 @@
     "nanoid": "^5.1.16",
     "node-html-parser": "^9.0.6",
     "pagefind": "^1.5.2",
+    "pdfjs-dist": "5.4.624",
     "satori": "0.33.5",
     "satteri": "^0.10.5",
     "semver": "^7.7.3",

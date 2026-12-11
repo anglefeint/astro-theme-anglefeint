@@ -755,3 +755,43 @@ DL Data fills the viewport with a minimal title/return header, a directory, nati
 ### DL Data CRT control skin
 
 The user-supplied terminal reference is applied to the existing desktop rather than copied as a three-column article view. A rounded full-viewport CRT bezel, static fine scanlines/vignette, mint phosphor rules/text, grey-white content, folder glyphs, bracketed task controls and a filled active task unify the header, directory, console and independent window bars. Source iframes remain unfiltered. The route-owned function strip invokes help/files/search/random/graph operations; its current-directory field and reader-exit hint reflect actual state. It opens no external window by default and adds no timeline, simulated metrics, startup wait, animation loop or font. File and relation panels are visible together on entry; the related graph uses real archive links/tags. Forced colors removes CRT texture and glow; reduced-motion behavior remains with the existing cursor. See [DL Data](DL_DATA.md) for control ownership.
+
+### DL Data Knowledge Atlas — 2026-12-10
+
+The right panel is a native Knowledge Atlas with declared timeline/network views, actual pairwise curated/tag links and shared file selection. The console starts compact (132px) and expands through focus or its control. Scanline alpha is approximately halved while the CRT bezel, mint rules, native cursor and window material remain. There are no new animation loops, font dependencies or default external windows. See [DL Data](DL_DATA.md#knowledge-atlas--2026-12-10) for data/renderer boundaries and the distinction between indexed relationships and historical influence.
+
+Knowledge Atlas now defaults to the two curated themes' classification trees and also offers contextual timeline/semantic graph views. Person/concept selection filters the central index; typed edges have direction and expandable evidence, and edition notes disclose linked versions. Personal references are marked `[local]` and appear under `/home/user/`; editing/import/export use the existing command surface, with no additional global toolbar. The four-region layout, compact console, subdued scanlines and inactive About entry are retained. Browser appearance remains separately user-reviewed.
+
+### DL Data topic-adaptive Atlas — 2026-12-11
+
+AI defaults to vertical intellectual reading stages on a width-fitted, pannable/zoomable diagram, while cryptography defaults to collapsible thematic branches. Only indexed works are points. The directory gains width, shallower indentation and roomier wrapped titles; the centre is retained for later design. See [DL Data](DL_DATA.md#topic-adaptive-presentation-and-frame-audit--2026-12-11) for projection, source-opening verification and scope.
+
+### DL Data reading work surface — 2026-12-11
+
+The Atlas uses bracketed, pressed-state buttons instead of an OS-native select popup. Docked panels use square instrument-like borders, numbered headings, aligned document columns and small warm labels within the phosphor-green system. The local reader iframe keeps a dark work surface and compact page/zoom controls around unchanged paper/scan content. Hartley, Hayek and backpropagation use the controlled reader described in [DL Data](DL_DATA.md#controlled-readers-and-terminal-controls--2026-12-11); this does not change the four-region layout or add global operations. No animation was removed or added.
+
+Atlas 用带选中状态的方括号按钮替代操作系统原生下拉菜单。固定面板采用较方正的仪器边框、分区编号、对齐的文献列和少量暖色标识，保留磷光绿体系。本地阅读 iframe 用暗色工作台与紧凑的翻页／缩放控件包围未经染色的纸页与扫描件。哈特利、哈耶克、反向传播使用上述受控阅读器；四区布局和全局操作不变，不增删动画。
+
+### DL Data console emphasis and waiting states — 2026-12-11
+
+The TUI skin flattens the panel/window title strips, uses command labels in place of engraved numbers, adds current-directory command notation and highlights the focused console without enlarging it. Layout, green phosphor, static CRT effects and all navigation remain unchanged. Source startup uses a dark waiting surface; the controlled reader shows actual byte progress when measurable and an indeterminate rendering stage. The original paper/scan remains unfiltered. See [loading feedback](DL_DATA.md#loading-feedback-and-console-emphasis--2026-12-11).
+
+本轮收平面板／阅读窗口标题栏，以命令标记替代刻字编号，增加当前目录的命令表达，并强调命令区焦点但不扩高。保留布局、绿色磷光、静态 CRT 效果与导航。资料启动使用暗色等待层，受控阅读器在可测量时显示真实字节进度，绘制阶段显示不确定进度；原始纸页与扫描件不加滤镜。
+
+### DL Data two-theme scope — 2026-12-11
+
+The public sidebar is narrowed to the eleven-work intelligence theme and six-work cryptography theme. Cryptography opens as a chronological reading path rather than an algorithm taxonomy; AI retains its intellectual-stage diagram. The shell, panel material and layout remain unchanged. Public directory and discovery counts reflect 17 active works. See [scope](DL_DATA.md#two-public-themes-only-cryptography-narrowed--2026-12-11).
+
+公共侧栏只保留智能演进 11 份与密码学 6 份。密码学默认以时间轴呈现阅读路线，不再以算法分类展开；AI 保留思想阶段图。终端、面板材质与布局不变，公共目录与探索计数对应 17 份活动资料。
+
+### DL Data cyberpunk reading route — 2026-12-11
+
+The third public topic, Evolution of Cyberpunk, uses the existing width-fitted lineage view with ten conceptual headings and exactly ten indexed-work nodes, plus an optional timeline. Earlier mechanical-life philosophy is presented as retrospective context; no speculative influence arrows, new controls or visual effects are added. AI and cryptography retain their existing views.
+
+第三个公共主题 Evolution of Cyberpunk 复用现有适宽阶段图，以十个思想阶段标题组织十份真实著作，也可切换时间轴。早期机械生命哲学属于回顾性语境，不增加推测性的影响箭头、控件或视觉特效；AI 与密码学展示不变。
+
+### The Secret Spy collection directory — 2026-12-11
+
+COLLECTION 004 uses the established terminal shell with six collapsible chapter labels, a compact public-source header, restrained warm chapter rules and grouped file rows. The right panel is an ordered source tree rather than a technology-evolution graph; it keeps 18 records visible in its model when the central index is chapter-filtered. No operational/agency impersonation, classification/clearance simulation, decorative metrics, new effects or global controls are introduced.
+
+第四个收藏沿用终端外壳，增加六个可展开章节、紧凑的公共来源标题、克制的暖色分隔和分组文件行。右侧使用有序来源树，中央筛选章节时仍保留十八份资料的完整范围。不模拟机构行动、密级／权限，不增加假指标、特效或全局控件。

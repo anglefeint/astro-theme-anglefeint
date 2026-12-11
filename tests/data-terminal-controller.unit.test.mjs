@@ -20,6 +20,7 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
       recordId: `AF-00000${n}`,
       title: `Source ${n}`,
       category: 'computing',
+      published: n === 1 ? '1950' : '1955',
       sourceUrl: `https://source.test/${n}`,
       tags: [],
       related: [],
@@ -43,6 +44,19 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
       locale: 'en',
       base: '/en/data/',
       initialId: records[0].recordId,
+      knowledge: {
+        entities: [{ id: 'concept-test-chapter', kind: 'concept', label: 'Chapter' }],
+        relations: [
+          {
+            id: 'chapter-work',
+            from: 'AF-000002',
+            to: 'concept-test-chapter',
+            type: 'belongs_to',
+            basis: 'curation',
+            evidence: ['https://source.test/2'],
+          },
+        ],
+      },
       openOnLoad: true, // A legacy cached payload must not auto-open either.
     });
     const selectors = new Map(
@@ -60,6 +74,7 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
         ['[data-command-surface]', 'div'],
         ['[data-command-input]', 'textarea'],
         ['[data-command-output]', 'pre'],
+        ['[data-console-toggle]', 'button'],
       ].map(([selector, tag]) => [selector, f.node(tag)])
     );
     selectors.set('[data-source-window-template]', sourceWindowTemplate(f));
@@ -84,26 +99,99 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     initDataTerminal();
     f.cleanup.push(() => f.event(f.window, 'pagehide'));
     const tick = async () => {
-      for (let i = 0; i < 6; i++) await Promise.resolve();
+      for (let i = 0; i < 20; i++) await Promise.resolve();
     };
-    const viewers = () => root.children.filter((n) => n.tagName === 'DIALOG');
+    const viewers = () =>
+      root.children.filter((n) => n.tagName === 'DIALOG' && !('externalConfirm' in n.dataset));
     const output = selectors.get('[data-command-output]');
     assert.equal(viewers().length, 0);
     assert.match(selectors.get('[data-docked-files]').textContent, /Source 1/);
     assert.match(selectors.get('[data-docked-graph]').textContent, /Source 1/);
     assert.equal(externalTabs.length, 0);
+    const chapter = f.node('details'),
+      chapterSummary = f.node('summary');
+    chapter.dataset.topicSection = 'concept-test-chapter';
+    chapterSummary.parentElement = chapter;
+    chapterSummary.closest = (selector) => (selector === 'summary' ? chapterSummary : null);
+    const chooseChapter = () => {
+      const event = new globalThis.Event('click', { cancelable: true });
+      Object.defineProperty(event, 'target', { value: chapterSummary });
+      selectors.get('[data-tree]').dispatchEvent(event);
+    };
+    chooseChapter();
+    assert.equal(chapter.open, true);
+    assert.equal(globalThis.location.searchParams.get('node'), 'concept-test-chapter');
+    assert.doesNotMatch(selectors.get('[data-docked-files]').textContent, /Source 1/);
+    assert.match(selectors.get('[data-docked-files]').textContent, /Source 2/);
+    assert.match(selectors.get('[data-docked-graph]').textContent, /Source 1/);
+    chooseChapter();
+    assert.equal(chapter.open, false);
+    assert.match(selectors.get('[data-docked-files]').textContent, /Source 1/);
+    const toggle = selectors.get('[data-console-toggle]');
+    f.event(toggle, 'click');
+    assert.ok(root.hasAttribute('data-console-expanded'));
+    assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+    f.event(toggle, 'click');
+    assert.ok(!root.hasAttribute('data-console-expanded'));
+    const filesHost = selectors.get('[data-docked-files]');
+    const row = filesHost
+      .querySelectorAll('button')
+      .find((button) => button.dataset.fileId === 'AF-000002');
+    row.closest = (selector) => (selector === '[data-explorer-action]' ? row : null);
+    const select = new globalThis.Event('click');
+    Object.defineProperty(select, 'target', { value: row });
+    filesHost.dispatchEvent(select);
+    await tick();
+    assert.match(globalThis.location.pathname, /AF-000002/);
+    assert.ok(selectors.get('[data-docked-graph]').textContent.includes('Source 2'));
+    assert.equal(viewers().length, 0); // Single-click only selects.
+    const atlasHost = selectors.get('[data-docked-graph]');
+    function chooseView(value) {
+      const control = atlasHost
+        .querySelectorAll('button')
+        .find(
+          (node) => node.dataset.explorerAction === 'atlas-view' && node.dataset.value === value
+        );
+      control.closest = (selector) => (selector === '[data-explorer-action]' ? control : null);
+      const event = new globalThis.Event('click');
+      Object.defineProperty(event, 'target', { value: control });
+      atlasHost.dispatchEvent(event);
+    }
+    chooseView('chronology');
+    assert.equal(globalThis.location.searchParams.get('view'), 'chronology');
+    assert.ok(atlasHost.querySelector('.dt-atlas-timeline'));
+    const timelineUrl = new URL(globalThis.location);
+    chooseView('connections');
+    globalThis.location = timelineUrl;
+    f.event(f.window, 'popstate');
+    await tick();
+    assert.ok(atlasHost.querySelector('.dt-atlas-timeline'));
+    assert.equal(viewers().length, 0);
     const nativeLink = new globalThis.Event('click', { cancelable: true });
     Object.defineProperties(nativeLink, { target: { value: links[2] }, button: { value: 0 } });
     root.dispatchEvent(nativeLink);
-    assert.equal(nativeLink.defaultPrevented, false);
+    assert.equal(nativeLink.defaultPrevented, true);
     assert.equal(viewers().length, 0);
-    assert.equal(externalTabs.length, 0); // Native link navigation, without a duplicate JS popup.
+    assert.equal(externalTabs.length, 0); // External URLs wait for confirmation.
+    const confirmation = root.children.find((node) => 'externalConfirm' in node.dataset);
+    assert.ok(confirmation.textContent.includes(records[2].sourceUrl));
+    confirmation.querySelectorAll('button')[0].dispatchEvent(new globalThis.Event('click'));
+    assert.equal(externalTabs.length, 0); // Cancelling opens nothing.
     await tick();
     const startup = output.textContent;
     assert.match(startup, /ls -l/);
+    const openingRow = filesHost
+      .querySelectorAll('button')
+      .find((button) => button.dataset.fileId === 'AF-000002');
+    openingRow.closest = (selector) =>
+      ['[data-explorer-action]', '[data-file-id]'].includes(selector) ? openingRow : null;
     const click = new globalThis.Event('click', { cancelable: true });
-    Object.defineProperties(click, { target: { value: links[1] }, button: { value: 0 } });
-    root.dispatchEvent(click);
+    Object.defineProperties(click, { target: { value: openingRow }, button: { value: 0 } });
+    filesHost.dispatchEvent(click);
+    assert.equal(viewers().length, 0);
+    const doubleClick = new globalThis.Event('dblclick');
+    Object.defineProperty(doubleClick, 'target', { value: openingRow });
+    filesHost.dispatchEvent(doubleClick);
     await tick();
     const firstWindow = viewers()[0],
       firstFrame = firstWindow.querySelector('[data-source-frame]');
@@ -111,6 +199,17 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     assert.equal(output.textContent, startup);
     f.event(selectors.get('.dt-command'), 'click');
     const input = selectors.get('[data-command-input]');
+    input.value = 'rand';
+    f.event(input, 'input');
+    f.event(f.document, 'keydown', { key: 'Tab' });
+    assert.equal(input.value, 'random');
+    input.value = 'open AF-';
+    f.event(input, 'input');
+    f.event(f.document, 'keydown', { key: 'Tab' });
+    assert.match(output.textContent, /open AF-000001/);
+    assert.match(output.textContent, /open AF-000003/);
+    assert.equal(externalTabs.length, 0); // Tab lists candidates, never opens a URL.
+
     const command = async (text) => {
       input.value = text;
       f.event(input, 'input');
@@ -125,6 +224,8 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
       secondFrame = secondWindow.querySelector('[data-source-frame]');
     assert.equal(secondFrame.src, records[0].sourceUrl);
     await command('open AF-000003');
+    assert.equal(externalTabs.length, 0);
+    confirmation.querySelectorAll('button')[1].dispatchEvent(new globalThis.Event('click'));
     assert.deepEqual(externalTabs, [[records[2].sourceUrl, '_blank', 'noopener,noreferrer']]);
     assert.equal(viewers().length, 2);
     await command('vi AF-000001');

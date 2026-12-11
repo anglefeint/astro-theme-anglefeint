@@ -1,11 +1,17 @@
 import { createFilesystem } from '../terminal/filesystem.js';
 import { createTerminalSession } from '../terminal/session.js';
 import { parseCommand, COMMAND_HELP } from '../terminal/commands.js';
-import { runCommand } from './model.js';
+import { runCommand, primaryCategory, activeRecords } from './model.js';
+import { completeInput } from './completion.js';
 
 const FILE_COMMANDS = new Set(['ls', 'cd', 'pwd', 'cat', 'vi', 'vim', 'view', 'clear']);
 export const WINDOW_COMMANDS = ['open', 'close', 'minimize', 'maximize', 'restore'];
-export const archivePath = (record) => `/archives/${record.category}/${record.recordId}.url`;
+export const directoryPath = (category = '') =>
+  category.startsWith('user-')
+    ? `/home/user/${category.slice(5)}`
+    : `/archives${category ? `/${category}` : ''}`;
+export const archivePath = (record) =>
+  `${directoryPath(primaryCategory(record))}/${record.recordId}.url`;
 
 // The actual About shell engine, supplied with DL Data's own read-only link files.
 export function createDataTerminalSession({
@@ -15,21 +21,39 @@ export function createDataTerminalSession({
   onState,
   windowCommands,
   tools,
+  personal,
+  topics = [],
 }) {
   const state = getState();
-  const filesystem = createFilesystem([
-    { path: '/archives', type: 'directory' },
-    ...records.map((record) => ({
-      path: archivePath(record),
+  const descriptors = activeRecords(records, state.currentId).flatMap((record) => {
+    const paths = new Set([
+      archivePath(record),
+      ...(record.directories || record.topics || []).map(
+        (category) => `${directoryPath(category)}/${record.recordId}.url`
+      ),
+    ]);
+    return [...paths].map((path) => ({
+      path,
       type: 'file',
       title: record.title,
       content: `[InternetShortcut]\nURL=${record.previewUrl || record.sourceUrl}\n`,
-    })),
-  ]);
+    }));
+  });
+  const filesystem = createFilesystem(
+    [
+      { path: '/archives', type: 'directory' },
+      { path: '/home/user', type: 'directory' },
+      ...topics
+        .filter((topic) => topic.personal)
+        .map((topic) => ({ path: directoryPath(topic.category), type: 'directory' })),
+      ...descriptors,
+    ],
+    { maxEntries: 30000 }
+  );
   const shell = createTerminalSession({
     filesystem,
     labels,
-    cwd: state.cwd || `/archives${state.category ? `/${state.category}` : ''}`,
+    cwd: state.cwd || directoryPath(state.category),
     readFile: async (file) => file.content,
   });
   function fileAlias(input, tokens) {
@@ -43,9 +67,7 @@ export function createDataTerminalSession({
       return shell.prompt;
     },
     async sync(state) {
-      await shell.execute(
-        `cd ${state.cwd || `/archives${state.category ? `/${state.category}` : ''}`}`
-      );
+      await shell.execute(`cd ${state.cwd || directoryPath(state.category)}`);
     },
     async execute(input) {
       let tokens;
@@ -64,6 +86,13 @@ export function createDataTerminalSession({
         tools.open(command, record?.recordId);
         return { lines: [command], prompt: shell.prompt };
       }
+      if (
+        personal &&
+        ['topic', 'add', 'node', 'link', 'edit', 'remove', 'export', 'import', 'local'].includes(
+          command
+        )
+      )
+        return personal.execute(command, args);
       if (command === 'help')
         return {
           lines: [
@@ -71,7 +100,7 @@ export function createDataTerminalSession({
             COMMAND_HELP,
             'vim <file> · view <file> · open [AF-id] · close · minimize · maximize · restore',
             'search <text> · random · download [AF-id] · whoami',
-            'files · graph [AF-id]',
+            'files · graph [AF-id] · local (personal knowledge commands)',
           ],
         };
       if (WINDOW_COMMANDS.includes(command) && !args.length) {
@@ -81,10 +110,20 @@ export function createDataTerminalSession({
       if (FILE_COMMANDS.has(command)) {
         const result = await shell.execute(fileAlias(input, tokens));
         if (command === 'cd' && !result.lines?.length) {
-          const category = shell.cwd.startsWith('/archives/')
-            ? shell.cwd.slice('/archives/'.length)
-            : '';
-          onState({ ...getState(), mode: 'browse', query: '', category, cwd: shell.cwd });
+          const category = shell.cwd.startsWith('/home')
+            ? `user-${shell.cwd.startsWith('/home/user/') ? shell.cwd.slice('/home/user/'.length) : ''}`
+            : shell.cwd.startsWith('/archives/')
+              ? shell.cwd.slice('/archives/'.length)
+              : '';
+          onState({
+            ...getState(),
+            mode: 'browse',
+            query: '',
+            category,
+            nodeId: '',
+            recordFilter: undefined,
+            cwd: shell.cwd,
+          });
         }
         return { ...result, prompt: shell.prompt };
       }
@@ -95,9 +134,7 @@ export function createDataTerminalSession({
             records.find((record) => record.recordId === result.state.currentId)
           );
         if (result.state.category !== getState().category || command === 'browse')
-          await shell.execute(
-            `cd /archives${result.state.category ? `/${result.state.category}` : ''}`
-          );
+          await shell.execute(`cd ${directoryPath(result.state.category)}`);
         onState({ ...result.state, cwd: shell.cwd });
       }
       const text = result.count
@@ -109,25 +146,37 @@ export function createDataTerminalSession({
         prompt: shell.prompt,
       };
     },
-    complete(input) {
-      if (!input.includes(' ')) {
-        const matches = [
+    completion(input) {
+      return completeInput(input, {
+        commands: [
           ...new Set([
             ...FILE_COMMANDS,
             ...WINDOW_COMMANDS,
             'files',
             'graph',
             'help',
-            'clear',
             'search',
             'random',
             'download',
             'whoami',
+            'local',
+            'topic',
+            'add',
+            'node',
+            'link',
+            'edit',
+            'remove',
+            'import',
+            'export',
           ]),
-        ].filter((c) => c.startsWith(input));
-        return matches.length === 1 ? matches[0] : input;
-      }
-      return shell.complete(input);
+        ],
+        records: activeRecords(records, getState().currentId),
+        filesystem,
+        cwd: shell.cwd,
+      });
+    },
+    complete(input) {
+      return this.completion(input).input;
     },
   };
 }

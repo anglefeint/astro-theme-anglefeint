@@ -1,0 +1,83 @@
+{
+  "id": "evolution-of-intelligence",
+  "category": "ai-and-computing",
+  "title": "The Evolution of Intelligence",
+  "rootId": "concept-intelligence",
+  "recordIds": [
+    "AF-000001",
+    "AF-000019",
+    "AF-000020",
+    "AF-000068",
+    "AF-000025",
+    "AF-000061",
+    "AF-000069",
+    "AF-000028",
+    "AF-000070",
+    "AF-000031",
+    "AF-000003"
+  ],
+  "entityIds": [
+    "concept-intelligence",
+    "concept-empiricism",
+    "concept-connectionism",
+    "concept-computation",
+    "concept-modern-ai",
+    "person-alan-turing",
+    "person-john-locke",
+    "person-david-hume",
+    "person-warren-mcculloch",
+    "person-walter-pitts",
+    "person-donald-hebb",
+    "person-frank-rosenblatt",
+    "person-david-rumelhart",
+    "person-geoffrey-hinton",
+    "person-ronald-williams",
+    "person-david-hartley",
+    "person-friedrich-hayek",
+    "person-james-mcclelland"
+  ],
+  "views": [
+    {
+      "id": "connections",
+      "type": "graph",
+      "title": "Intellectual lineage",
+      "layout": "lineage",
+      "stages": [
+        {
+          "title": "Machine intelligence \u00b7 introduction",
+          "recordIds": ["AF-000001"]
+        },
+        {
+          "title": "Experience & association",
+          "recordIds": ["AF-000019", "AF-000020", "AF-000068"]
+        },
+        {
+          "title": "Neural computation & learning",
+          "recordIds": ["AF-000025", "AF-000061", "AF-000069"]
+        },
+        {
+          "title": "The perceptron",
+          "recordIds": ["AF-000028"]
+        },
+        {
+          "title": "Distributed representation",
+          "recordIds": ["AF-000070", "AF-000031"]
+        },
+        {
+          "title": "Attention & Transformer",
+          "recordIds": ["AF-000003"]
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "type": "tree",
+      "title": "Knowledge structure"
+    },
+    {
+      "id": "chronology",
+      "type": "timeline",
+      "title": "Timeline"
+    }
+  ]
+}

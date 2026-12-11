@@ -75,6 +75,14 @@ test('native file and relation tools share window lifecycle without creating liv
     labels: getDataLabels('en'),
     base: '/en/data/',
     getState: () => state,
+    onSelect: (id) => {
+      state = { ...state, currentId: id };
+      tabs?.refresh();
+    },
+    onView: (atlasView) => {
+      state = { ...state, atlasView };
+      tabs?.refresh();
+    },
     execute: (command) => {
       commands.push(command);
     },
@@ -105,6 +113,10 @@ test('native file and relation tools share window lifecycle without creating liv
   assert.equal(rows[1].getAttribute('aria-pressed'), 'true');
   dispatch(host, rows[1], 'keydown', { key: 'Enter' });
   assert.deepEqual(commands, ['open AF-000002']);
+  dispatch(host, rows[1], 'click');
+  assert.deepEqual(commands, ['open AF-000002']);
+  dispatch(host, rows[1], 'dblclick');
+  assert.equal(commands.length, 2); // Double-click opens; a single click only selects.
   const link = host.querySelectorAll('a')[0];
   assert.equal(link.href, records[1].sourceUrl);
   assert.equal(link.target, '_blank');
@@ -118,16 +130,19 @@ test('native file and relation tools share window lifecycle without creating liv
   const graphHost = graph.querySelector('[data-source-frames]');
   assert.equal(graphHost.querySelectorAll('iframe').length, 0);
   const nodes = graphHost.querySelectorAll('.dt-relation-node');
-  assert.equal(nodes.length, 2);
-  assert.ok(!graphHost.textContent.includes('Unrelated'));
-  assert.ok(graphHost.textContent.includes('Shared tags'));
+  assert.equal(nodes.length, 3);
+  assert.ok(graphHost.textContent.includes('Unrelated'));
+  assert.ok(graphHost.textContent.includes('Indexed relationships between works'));
+  assert.equal(graphHost.querySelectorAll('line').length, 1);
   dispatch(
     graphHost,
     nodes.find((node) => node.dataset.value === 'AF-000001'),
     'click'
   );
+  assert.equal(state.currentId, 'AF-000001');
   assert.ok(graphHost.textContent.includes('Curated relation'));
-  assert.equal(commands.length, 1); // Pivoting explores the index without opening a source.
+  assert.equal(host.querySelectorAll('[data-file-id]')[0].getAttribute('aria-pressed'), 'true');
+  assert.equal(commands.length, 2); // Pivoting explores the index without opening a source.
   await tabs.command('minimize', 'tool-graph');
   tabs.focus('tool-files');
   assert.ok(graph.hasAttribute('data-source-minimized'));
@@ -177,4 +192,158 @@ test('files and graph commands validate IDs, use the shared session and support 
   ]);
   assert.equal(session.complete('gra'), 'graph');
   assert.equal(session.complete('fil'), 'files');
+});
+
+test('topic maps retain the full structure, scroll and collapsed branches when selecting a leaf or filtering the index', (t) => {
+  const f = environment(t),
+    host = f.node('div');
+  const abort = new globalThis.AbortController();
+  t.after(() => abort.abort());
+  const topicRecords = records.map((record) => ({
+    ...record,
+    category: 'networks',
+    published: '1950',
+  }));
+  const topics = [
+    {
+      id: 'network',
+      category: 'networks',
+      rootId: 'root',
+      recordIds: topicRecords.map((r) => r.recordId),
+      entityIds: ['root', 'branch'],
+      views: [
+        { id: 'structure', type: 'tree' },
+        { id: 'chronology', type: 'timeline' },
+        { id: 'connections', type: 'graph' },
+      ],
+    },
+  ];
+  const knowledge = {
+    entities: [
+      { id: 'root', kind: 'concept', label: 'Whole topic' },
+      { id: 'branch', kind: 'concept', label: 'Branch' },
+    ],
+    relations: [
+      { from: 'branch', to: 'root', type: 'belongs_to' },
+      ...topicRecords.map((record) => ({
+        from: record.recordId,
+        to: 'branch',
+        type: 'belongs_to',
+      })),
+    ],
+  };
+  let state = { category: 'networks', mode: 'browse', currentId: 'AF-000001' };
+  const panel = createNativeExplorer({
+    records: topicRecords,
+    topics,
+    knowledge,
+    locale: 'en',
+    labels: getDataLabels('en'),
+    base: '/en/data/',
+    signal: abort.signal,
+    getState: () => state,
+    execute() {},
+    openWindow() {},
+    onSelect(id) {
+      state = { ...state, nodeId: id, recordFilter: ['AF-000003'], currentId: 'AF-000003' };
+      panel.render();
+    },
+  }).mount('graph', host);
+  panel.render();
+  const tree = host.querySelector('.dt-atlas-tree');
+  const branch = tree.querySelectorAll('details')[0];
+  branch.open = false;
+  tree.scrollTop = 132;
+  const leaf = tree.querySelectorAll('button').find((node) => node.dataset.value === 'AF-000003');
+  dispatch(host, leaf, 'click');
+  assert.equal(host.querySelector('.dt-atlas-tree'), tree);
+  assert.equal(branch.open, false);
+  assert.equal(tree.scrollTop, 132);
+  assert.equal(leaf.getAttribute('aria-pressed'), 'true');
+  assert.equal(tree.querySelectorAll('button').length, 3);
+  assert.equal(host.querySelector('select'), null);
+  assert.equal(
+    host.querySelectorAll('button').filter((node) => node.dataset.explorerAction === 'atlas-view')
+      .length,
+    3
+  );
+  state = { ...state, atlasView: 'chronology' };
+  panel.render();
+  const timeline = host.querySelector('.dt-atlas-timeline');
+  assert.equal(timeline.querySelectorAll('button').length, 3);
+  state = { ...state, currentId: 'AF-000001', nodeId: '', recordFilter: undefined };
+  panel.render();
+  assert.equal(host.querySelector('.dt-atlas-timeline'), timeline);
+  state = { ...state, atlasView: 'connections' };
+  panel.render();
+  const network = host.querySelector('.dt-atlas-network');
+  assert.equal(network.querySelectorAll('button').length, 3);
+  state = { ...state, currentId: 'AF-000003', nodeId: 'branch', recordFilter: ['AF-000003'] };
+  panel.render();
+  assert.equal(host.querySelector('.dt-atlas-network'), network);
+  assert.equal(network.querySelectorAll('button').length, 3);
+});
+
+test('a declared lineage renders only its works in vertical stages with an independent introduction', (t) => {
+  const f = environment(t),
+    host = f.node('div'),
+    abort = new globalThis.AbortController();
+  t.after(() => abort.abort());
+  const works = records.map((record) => ({ ...record, category: 'ai' }));
+  const topics = [
+    {
+      id: 'ai',
+      category: 'ai',
+      recordIds: works.map((record) => record.recordId),
+      views: [
+        {
+          id: 'connections',
+          type: 'graph',
+          layout: 'lineage',
+          stages: [
+            { title: 'Introduction', recordIds: ['AF-000001'] },
+            { title: 'Learning', recordIds: ['AF-000002', 'AF-000003'] },
+          ],
+        },
+      ],
+    },
+  ];
+  let state = { category: 'ai', currentId: 'AF-000001' };
+  const panel = createNativeExplorer({
+    records: works,
+    topics,
+    locale: 'en',
+    labels: getDataLabels('en'),
+    base: '/en/data/',
+    signal: abort.signal,
+    getState: () => state,
+    onSelect() {},
+    onView() {},
+    execute() {},
+    openWindow() {},
+  }).mount('graph', host);
+  panel.render();
+  const canvas = host.querySelector('.dt-atlas-lineage');
+  assert.equal(canvas.dataset.mapWidth, '640');
+  assert.equal(canvas.dataset.fitWidth, 'true');
+  assert.equal(canvas.querySelectorAll('.dt-relation-node').length, 3);
+  assert.deepEqual(
+    canvas.querySelectorAll('.dt-atlas-stage').map((node) => node.textContent),
+    ['Introduction', 'Learning']
+  );
+  assert.equal(
+    canvas.querySelectorAll('.dt-relation-node')[0].style.getPropertyValue('--node-x'),
+    '50%'
+  );
+  assert.equal(
+    host.querySelector('.dt-atlas-view-buttons').children[0].textContent,
+    'Intellectual lineage'
+  );
+  state = { ...state, currentId: 'AF-000003' };
+  panel.render();
+  assert.equal(host.querySelector('.dt-atlas-lineage'), canvas);
+  assert.equal(
+    canvas.querySelectorAll('.dt-relation-node')[2].getAttribute('aria-pressed'),
+    'true'
+  );
 });

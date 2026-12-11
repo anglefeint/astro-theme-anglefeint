@@ -135,7 +135,11 @@ test('curated seed records have unique permanent IDs, real source links and cons
     assert.match(record.recordId, /^AF-\d{6}$/);
     assert.equal(new URL(record.sourceUrl).protocol, 'https:');
     assert.match(record.indexed, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(record.summary.length);
+    assert.ok(record.title.length);
+    if (record.verified) {
+      assert.ok(record.edition);
+      assert.ok(record.verificationSources.length);
+    }
     if (record.translations?.zh) assert.ok(record.translations.zh.summary.length);
   }
 });

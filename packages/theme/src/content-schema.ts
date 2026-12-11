@@ -115,9 +115,23 @@ const dlData = defineCollection({
       .union([z.url({ protocol: /^https$/ }), z.string().regex(/^\/(?!\/)/)])
       .optional(),
     previewUrl: z.url({ protocol: /^https$/ }).optional(),
+    previewFormat: z.enum(['html', 'pdf']).default('html'),
+    readingNote: z.string().optional(),
+    reader: z.enum(['pdf', 'scan', 'text']).optional(),
+    scan: z
+      .object({
+        imageUrl: z.url({ protocol: /^https$/ }),
+        fallbackImageUrl: z.url({ protocol: /^https$/ }).optional(),
+        leaves: z.array(z.number().int().nonnegative()).min(1),
+        startPage: z.number().int().positive().optional(),
+      })
+      .optional(),
     openMode: z.enum(['iframe', 'external']).default('iframe'),
     summary: z.string().default(''),
     note: z.string().optional(),
+    edition: z.string().optional(),
+    verified: z.iso.date().optional(),
+    verificationSources: z.array(z.url({ protocol: /^https$/ })).optional(),
     translations: z
       .record(z.string(), z.object({ summary: z.string(), note: z.string().optional() }))
       .optional(),
@@ -126,4 +140,80 @@ const dlData = defineCollection({
   }),
 });
 
-export const collections = { blog, fragments, dlData };
+// Optional curator-owned atlas declarations use the same static content pipeline.
+const dlAtlas = defineCollection({
+  loader: glob({ base: './src/content/dl-atlas', pattern: '**/*.json' }),
+  schema: z.object({
+    id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+    category: z.string().regex(/^[a-z][a-z0-9-]*$/),
+    title: z.string().optional(),
+    recordIds: z.array(z.string()).default([]),
+    entityIds: z.array(z.string()).default([]),
+    rootId: z.string().optional(),
+    collection: z.string().optional(),
+    subtitle: z.string().optional(),
+    sections: z
+      .array(
+        z.object({
+          id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+          nodeId: z.string(),
+          number: z.string(),
+          title: z.string(),
+          period: z.string().optional(),
+          description: z.string().optional(),
+          recordIds: z.array(z.string()).min(1),
+        })
+      )
+      .optional(),
+    views: z
+      .array(
+        z.object({
+          id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+          type: z.enum(['graph', 'timeline', 'tree']),
+          title: z.string().optional(),
+          layout: z.enum(['network', 'lineage']).optional(),
+          stages: z
+            .array(z.object({ title: z.string(), recordIds: z.array(z.string()) }))
+            .optional(),
+        })
+      )
+      .min(1),
+  }),
+});
+const dlKnowledge = defineCollection({
+  loader: glob({ base: './src/content/dl-knowledge', pattern: '**/*.json' }),
+  schema: z.object({
+    id: z.string(),
+    entities: z.array(
+      z.object({
+        id: z.string(),
+        kind: z.enum(['person', 'concept', 'organization']),
+        label: z.string().min(1),
+        sourceUrl: z.url({ protocol: /^https$/ }).optional(),
+      })
+    ),
+    relations: z.array(
+      z.object({
+        id: z.string(),
+        from: z.string(),
+        to: z.string(),
+        type: z.enum([
+          'influenced',
+          'builds_on',
+          'extends',
+          'challenges',
+          'implements',
+          'authored_by',
+          'belongs_to',
+          'precedes',
+          'related_to',
+          'cites',
+        ]),
+        basis: z.enum(['source', 'curation']),
+        evidence: z.array(z.url({ protocol: /^https$/ })).min(1),
+        note: z.string().optional(),
+      })
+    ),
+  }),
+});
+export const collections = { blog, fragments, dlData, dlAtlas, dlKnowledge };

@@ -1,0 +1,325 @@
+import { test } from 'node:test';
+import { URL } from 'node:url';
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import yaml from 'js-yaml';
+import {
+  validateKnowledge,
+  recordsForNode,
+  decorateRecords,
+} from '../packages/theme/src/scripts/data-terminal/atlas/knowledge.js';
+import {
+  atlasContext,
+  validateAtlas,
+} from '../packages/theme/src/scripts/data-terminal/atlas/model.js';
+import {
+  visibleRecords,
+  initialState,
+  categories,
+  activeRecords,
+  runCommand,
+} from '../packages/theme/src/scripts/data-terminal/model.js';
+import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
+test('the four public collections expose scoped, canonical works and evidenced navigation', async () => {
+  const entries = await readdir(new URL('../src/content/dl-data/', import.meta.url));
+  const raw = await Promise.all(
+    entries.map(async (file) =>
+      yaml.load(
+        (await readFile(new URL('../src/content/dl-data/' + file, import.meta.url), 'utf8')).split(
+          '---'
+        )[1]
+      )
+    )
+  );
+  const pieces = await Promise.all(
+    (await readdir(new URL('../src/content/dl-knowledge/', import.meta.url))).map(async (file) =>
+      JSON.parse(
+        await readFile(new URL('../src/content/dl-knowledge/' + file, import.meta.url), 'utf8')
+      )
+    )
+  );
+  const knowledge = {
+    entities: pieces.flatMap((piece) => piece.entities),
+    relations: pieces.flatMap((piece) => piece.relations),
+  };
+  const topics = await Promise.all(
+    (await readdir(new URL('../src/content/dl-atlas/', import.meta.url))).map(async (file) =>
+      JSON.parse(
+        await readFile(new URL('../src/content/dl-atlas/' + file, import.meta.url), 'utf8')
+      )
+    )
+  );
+  validateKnowledge(raw, knowledge.entities, knowledge.relations, topics);
+  const records = decorateRecords(raw, topics, knowledge);
+  const approved = [
+    'AF-000001',
+    'AF-000019',
+    'AF-000020',
+    'AF-000068',
+    'AF-000025',
+    'AF-000061',
+    'AF-000069',
+    'AF-000028',
+    'AF-000070',
+    'AF-000031',
+    'AF-000003',
+  ];
+  const iframeIds = records
+    .filter((record) => approved.includes(record.recordId) && record.openMode === 'iframe')
+    .map((record) => record.recordId)
+    .sort();
+  assert.deepEqual(iframeIds, [...approved].sort());
+  const actual = visibleRecords(records, { category: 'ai-and-computing' }).map(
+    (record) => record.recordId
+  );
+  assert.deepEqual(actual, approved);
+  assert.deepEqual(categories(records), [
+    'ai-and-computing',
+    'cryptography',
+    'cyberpunk',
+    'secret-war',
+  ]);
+  assert.equal(activeRecords(records).length, 45);
+  const cryptoIds = ['AF-000036', 'AF-000037', 'AF-000040', 'AF-000041', 'AF-000005', 'AF-000045'];
+  assert.deepEqual(
+    visibleRecords(records, { category: 'cryptography' }).map((record) => record.recordId),
+    cryptoIds
+  );
+  assert.equal(visibleRecords(records, { category: '' }).length, 45);
+  assert.equal(visibleRecords(records, { mode: 'search', query: 'Gopher' }).length, 0);
+  assert.ok(
+    visibleRecords(records, { category: '', currentId: 'AF-000007' }).some(
+      (record) => record.recordId === 'AF-000007'
+    )
+  );
+  for (const atlasView of ['connections', 'structure', 'chronology']) {
+    const projection = atlasContext(
+      records,
+      topics,
+      { category: 'cryptography', atlasView },
+      knowledge
+    );
+    assert.deepEqual(
+      projection.nodes.map((record) => record.recordId),
+      cryptoIds
+    );
+  }
+  const shell = createDataTerminalSession({
+    records,
+    topics,
+    labels: {},
+    getState: () => ({ category: 'ai-and-computing' }),
+    onState() {},
+  });
+  assert.deepEqual(
+    (await shell.execute('ls')).lines.map((line) => line.replace(/\.url$/, '')).sort(),
+    [...approved].sort()
+  );
+  assert.notEqual(initialState(records, 'AF-000033').category, 'ai-and-computing');
+  for (const view of ['connections', 'structure', 'chronology']) {
+    const projected = atlasContext(
+      records,
+      topics,
+      { category: 'ai-and-computing', atlasView: view },
+      knowledge
+    );
+    assert.deepEqual(
+      projected.nodes.map((record) => record.recordId),
+      approved
+    );
+  }
+
+  const secret = topics.find((topic) => topic.category === 'secret-war');
+  assert.equal(secret.sections.length, 6);
+  assert.equal(secret.title, 'The Secret Spy');
+  assert.deepEqual(secret.sections.find((section) => section.id === 'tradecraft').recordIds, [
+    'AF-000084',
+    'AF-000087',
+    'AF-000088',
+    'AF-000089',
+    'AF-000090',
+  ]);
+  for (const section of secret.sections)
+    assert.deepEqual(recordsForNode(records, knowledge, section.nodeId), section.recordIds);
+  assert.equal(secret.recordIds.length, 18);
+  assert.deepEqual(secret.sections.find((section) => section.id === 'war-never-ended').recordIds, [
+    'AF-000083',
+    'AF-000092',
+    'AF-000093',
+    'AF-000094',
+  ]);
+  assert.ok(
+    secret.sections.find((section) => section.id === 'cold-war').recordIds.includes('AF-000091')
+  );
+  assert.deepEqual(
+    secret.sections.flatMap((section) => section.recordIds),
+    secret.recordIds
+  );
+  const secretMap = atlasContext(records, topics, { category: 'secret-war' }, knowledge);
+  assert.equal(secretMap.view.type, 'tree');
+  assert.deepEqual(
+    secretMap.groups.map((group) => group.title),
+    secret.sections.map((section) => `${section.number} / ${section.title}`)
+  );
+  assert.equal(secretMap.nodes.length, 18);
+  const cold = secret.sections.find((section) => section.id === 'cold-war');
+  assert.deepEqual(cold.recordIds, [
+    'AF-000081',
+    'AF-000082',
+    'AF-000091',
+    'AF-000095',
+    'AF-000096',
+  ]);
+  const chapterIds = recordsForNode(records, knowledge, cold.nodeId);
+  const filteredSecret = atlasContext(
+    records,
+    topics,
+    { category: 'secret-war', nodeId: cold.nodeId, recordFilter: chapterIds },
+    knowledge
+  );
+  assert.equal(
+    visibleRecords(records, { category: 'secret-war', recordFilter: chapterIds }).length,
+    5
+  );
+  assert.equal(filteredSecret.nodes.length, 18);
+  assert.deepEqual(filteredSecret.groups, secretMap.groups);
+  assert.equal(records.find((record) => record.recordId === 'AF-000080').published, '1996-08');
+  const cyberpunk = topics.find((topic) => topic.category === 'cyberpunk');
+  const cyberIds = [
+    'AF-000071',
+    'AF-000072',
+    'AF-000073',
+    'AF-000026',
+    'AF-000066',
+    'AF-000074',
+    'AF-000075',
+    'AF-000076',
+    'AF-000077',
+    'AF-000078',
+  ];
+  assert.deepEqual(cyberpunk.recordIds, cyberIds);
+  assert.deepEqual(
+    visibleRecords(records, { category: 'cyberpunk' }).map((record) => record.recordId),
+    cyberIds
+  );
+  assert.equal(records.filter((record) => record.recordId === 'AF-000026').length, 1);
+  assert.equal(records.filter((record) => record.recordId === 'AF-000066').length, 1);
+  assert.ok(
+    knowledge.relations
+      .filter((edge) => cyberIds.includes(edge.from) && cyberIds.includes(edge.to))
+      .every((edge) => edge.type !== 'influenced')
+  );
+  for (let i = 0; i <= 10; i++) {
+    const picked = runCommand(records, { currentId: 'AF-000001' }, 'random', () => i / 10);
+    assert.ok(activeRecords(records).some((record) => record.recordId === picked.state.currentId));
+  }
+  await shell.execute('cd /archives');
+  assert.equal(shell.completion('open ').candidates.length, 45);
+  const rootListing = (await shell.execute('ls')).lines.join(' ');
+  assert.match(rootListing, /ai-and-computing/);
+  assert.match(rootListing, /cryptography/);
+  assert.match(rootListing, /cyberpunk/);
+  assert.match(rootListing, /secret-war/);
+  assert.doesNotMatch(
+    rootListing,
+    /datasets|internet-archaeology|science-and-mathematics|history-and-geopolitics/
+  );
+  validateAtlas(topics, records);
+  assert.equal(topics.find((topic) => topic.category === 'cryptography').views[0].type, 'timeline');
+  assert.ok(records.length >= 60);
+  assert.deepEqual(records.find((record) => record.recordId === 'AF-000004').topics, []);
+  assert.ok(recordsForNode(records, knowledge, 'person-alan-turing').includes('AF-000001'));
+  const ids = recordsForNode(records, knowledge, 'concept-connectionism');
+  assert.ok(ids.includes('AF-000025') && ids.includes('AF-000061'));
+  const filtered = visibleRecords(records, { category: 'ai-and-computing', recordFilter: ids });
+  assert.ok(filtered.every((record) => ids.includes(record.recordId)));
+  const bitcoin = atlasContext(
+    records,
+    topics,
+    { category: 'cryptography', currentId: 'AF-000045', atlasView: 'connections' },
+    knowledge
+  );
+  assert.equal(
+    bitcoin.edges.some((edge) => edge.to === 'AF-000044'),
+    false
+  );
+  const citation = knowledge.relations.find(
+    (edge) => edge.from === 'AF-000045' && edge.to === 'AF-000044'
+  );
+  assert.equal(citation.type, 'cites');
+  assert.equal(citation.basis, 'source');
+  assert.equal(citation.evidence[0], 'https://bitcoin.org/bitcoin.pdf');
+  const context = atlasContext(
+    records,
+    topics,
+    { category: 'ai-and-computing', currentId: 'AF-000061', nodeId: 'concept-connectionism' },
+    knowledge
+  );
+  assert.equal(context.view.type, 'graph');
+  assert.equal(context.view.layout, 'lineage');
+  for (const category of ['ai-and-computing', 'cryptography', 'cyberpunk', 'secret-war']) {
+    const context = atlasContext(records, topics, { category, currentId: 'AF-000001' }, knowledge);
+    const listed = visibleRecords(records, { category });
+    assert.deepEqual(
+      context.nodes.map((node) => node.recordId).sort(),
+      listed.map((record) => record.recordId).sort()
+    );
+    assert.equal(new Set(context.nodes.map((node) => node.recordId)).size, listed.length);
+    assert.ok(context.nodes.every((node) => node.recordId.startsWith('AF-')));
+    assert.deepEqual(
+      context.groups.flatMap((group) => group.records.map((record) => record.recordId)).sort(),
+      listed.map((record) => record.recordId).sort()
+    );
+    assert.equal(context.timeline.length, listed.length); // Undated works also have a node.
+    const leaf = atlasContext(
+      records,
+      topics,
+      { category, currentId: listed[0].recordId, recordFilter: [listed[0].recordId] },
+      knowledge
+    );
+    assert.deepEqual(leaf.nodes, context.nodes);
+    assert.ok(
+      context.edges.every(
+        (edge) =>
+          listed.some((record) => record.recordId === edge.from) &&
+          listed.some((record) => record.recordId === edge.to)
+      )
+    );
+  }
+  assert.ok(!context.nodes.some((node) => node.recordId === 'AF-000049'));
+  assert.ok(!bitcoin.nodes.some((node) => node.recordId === 'AF-000049'));
+  assert.ok(!context.nodes.some((node) => node.recordId === 'AF-000004'));
+  assert.ok(!bitcoin.nodes.some((node) => node.recordId === 'AF-000004'));
+  for (const record of raw.filter((record) => record.verified)) {
+    assert.ok(record.edition);
+    assert.ok(record.verificationSources.length);
+  }
+});
+test('semantic validation rejects missing evidence, false curation claims, dangling identities and classification cycles', () => {
+  const entities = [
+    { id: 'a', kind: 'concept' },
+    { id: 'b', kind: 'concept' },
+  ];
+  const edge = {
+    id: 'r',
+    from: 'a',
+    to: 'b',
+    type: 'influenced',
+    basis: 'source',
+    evidence: ['https://example.org/source'],
+  };
+  assert.throws(() => validateKnowledge([], entities, [{ ...edge, evidence: [] }]), /evidence/);
+  assert.throws(
+    () => validateKnowledge([], entities, [{ ...edge, basis: 'curation' }]),
+    /source evidence/
+  );
+  assert.throws(() => validateKnowledge([], entities, [{ ...edge, to: 'missing' }]), /Invalid/);
+  assert.throws(
+    () =>
+      validateKnowledge([], entities, [
+        { ...edge, type: 'belongs_to' },
+        { ...edge, id: 's', from: 'b', to: 'a', type: 'belongs_to' },
+      ]),
+    /Cyclic/
+  );
+});

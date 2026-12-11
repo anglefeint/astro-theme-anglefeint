@@ -1,0 +1,110 @@
+{
+  "id": "cyberpunk",
+  "entities": [
+    {
+      "id": "concept-cyberpunk",
+      "kind": "concept",
+      "label": "Evolution of Cyberpunk"
+    }
+  ],
+  "relations": [
+    {
+      "id": "cyberpunk-reading-af-000071",
+      "from": "AF-000071",
+      "to": "concept-cyberpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.gutenberg.org/ebooks/52090"],
+      "note": "Editorial membership in a retrospective reading route, not a direct historical influence claim."
+    },
+    {
+      "id": "cyberpunk-reading-af-000072",
+      "from": "AF-000072",
+      "to": "concept-cyberpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://paperspast.natlib.govt.nz/newspapers/CHP19001215.2.111"],
+      "note": "Editorial membership in a retrospective reading route, not a direct historical influence claim."
+    },
+    {
+      "id": "cyberpunk-reading-af-000073",
+      "from": "AF-000073",
+      "to": "concept-cyberpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://web.cs.ucdavis.edu/~koehl/Teaching/ECS089/PDF_files/Machine_stops.pdf"],
+      "note": "Editorial membership in a retrospective reading route, not a direct historical influence claim."
+    },
+    {
+      "id": "cyberpunk-reading-af-000026",
+      "from": "AF-000026",
+      "to": "concept-cyberpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://mitpress.mit.edu/9780262730099/cybernetics/"],
+      "note": "Editorial membership in a retrospective reading route, not a direct historical influence claim."
+    },
+    {
+      "id": "cyberpunk-reading-af-000066",
+      "from": "AF-000066",
+      "to": "concept-cyberpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://groups.csail.mit.edu/medg/people/psz/Licklider.html"],
+      "note": "Editorial membership in a retrospective reading route, not a direct historical influence claim."
+    },
+    {
+      "id": "cyberpunk-reading-af-000074",
+      "from": "AF-000074",
+      "to": "concept-cyberpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://openlibrary.org/books/OL17621675M/Simulacron-3"],
+      "note": "Editorial membership in a retrospective reading route, not a direct historical influence claim."
+    },
+    {
+      "id": "cyberpunk-reading-af-000075",
+      "from": "AF-000075",
+      "to": "concept-cyberpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://www.penguinrandomhouse.com/books/20239/the-shockwave-rider-by-john-brunner/"
+      ],
+      "note": "Editorial membership in a retrospective reading route, not a direct historical influence claim."
+    },
+    {
+      "id": "cyberpunk-reading-af-000076",
+      "from": "AF-000076",
+      "to": "concept-cyberpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://us.macmillan.com/books/9781466893191/truenamesandtheopeningofthecyberspacefrontier/"
+      ],
+      "note": "Editorial membership in a retrospective reading route, not a direct historical influence claim."
+    },
+    {
+      "id": "cyberpunk-reading-af-000077",
+      "from": "AF-000077",
+      "to": "concept-cyberpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://www.penguinrandomhouse.com/books/293994/neuromancer-by-william-gibson/"
+      ],
+      "note": "Editorial membership in a retrospective reading route, not a direct historical influence claim."
+    },
+    {
+      "id": "cyberpunk-reading-af-000078",
+      "from": "AF-000078",
+      "to": "concept-cyberpunk",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://www.penguinrandomhouse.com/books/172832/snow-crash-by-neal-stephenson/"
+      ],
+      "note": "Editorial membership in a retrospective reading route, not a direct historical influence claim."
+    }
+  ]
+}

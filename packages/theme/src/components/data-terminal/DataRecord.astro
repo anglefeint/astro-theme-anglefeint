@@ -55,6 +55,10 @@ const url = record?.previewUrl || record?.sourceUrl || '#';
       >
     </div>
     <div class="dt-source-frames" data-source-frames>
+      <div class="dt-source-loading" data-source-loading role="status">
+        <span>{locale === 'zh' ? '正在等待阅读器响应…' : 'Waiting for the reader…'}</span>
+        <progress aria-label={locale === 'zh' ? '资料加载中' : 'Loading source'}></progress>
+      </div>
       <iframe
         data-source-frame
         title={record?.title || 'DL Data'}
@@ -70,6 +74,11 @@ const url = record?.previewUrl || record?.sourceUrl || '#';
 </template>
 
 <noscript
-  ><a href={url} target="_blank" rel="noopener noreferrer">{record?.title || 'DL Data'} ↗</a
-  ></noscript
+  >{
+    record && (
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        {record.title} ↗
+      </a>
+    )
+  }</noscript
 >

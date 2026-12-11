@@ -73,7 +73,7 @@ test('the About filesystem/session handles paths, ls flags, cd, pwd, and complet
   assert.equal(f.state(), before);
   await s.execute('cd /');
   assert.equal(f.state().cwd, '/');
-  assert.deepEqual((await s.execute('ls')).lines, ['archives/']);
+  assert.deepEqual((await s.execute('ls')).lines, ['archives/', 'home/']);
   await s.execute('cd');
   assert.equal(s.prompt, '/archives/ai $ ');
 });
@@ -117,4 +117,44 @@ test('archive selection, back restoration, window operations and help stay conne
     'random',
   ])
     assert.ok(help.includes(command));
+});
+
+test('shared topic files are aliases of one canonical record, while personal files live under /home/user', async () => {
+  const records = [
+    {
+      recordId: 'AF-000004',
+      title: 'Shannon',
+      category: 'science',
+      topics: ['ai', 'cryptography'],
+      sourceUrl: 'https://example.org/shannon',
+      tags: [],
+      related: [],
+    },
+    {
+      recordId: 'U-PAPER',
+      title: 'Personal',
+      personal: true,
+      category: 'user-research',
+      topics: ['ai'],
+      sourceUrl: 'https://example.org/private',
+      tags: [],
+      related: [],
+    },
+  ];
+  let state = { currentId: 'AF-000004', category: 'ai', cwd: '/archives/ai' };
+  const shell = createDataTerminalSession({
+    records,
+    labels: {},
+    getState: () => state,
+    onState: (next) => {
+      state = next;
+    },
+  });
+  assert.deepEqual((await shell.execute('ls')).lines, ['AF-000004.url', 'U-PAPER.url']);
+  const alias = await shell.execute('cat AF-000004.url');
+  await shell.execute('cd /archives/cryptography');
+  assert.deepEqual((await shell.execute('cat AF-000004.url')).lines, alias.lines);
+  await shell.execute('cd /home/user/research');
+  assert.equal(state.category, 'user-research');
+  assert.deepEqual((await shell.execute('ls')).lines, ['U-PAPER.url']);
 });
