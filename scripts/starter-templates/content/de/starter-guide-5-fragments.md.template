@@ -73,13 +73,14 @@ pubDate: '2026-11-13T09:00:00+08:00'
 Heute habe ich ein Problem gelöst, das mich lange beschäftigt hat. Ein kleiner Fortschritt, den ich festhalten möchte.
 ```
 
-Fragments unterstützen derzeit drei frontmatter-Felder:
+Fragments unterstützen derzeit vier frontmatter-Felder:
 
 | Feld      | Eingabe                                                                                                                                                 |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `id`      | Pflicht, genau 8 englische Buchstaben und Ziffern, Großschreibung relevant. Der Befehl erzeugt die ID und prüft vorhandene IDs; du musst keine erfinden |
 | `pubDate` | Pflicht, parsebares Veröffentlichungsdatum. Behalte vorzugsweise den erzeugten ISO-Zeitstempel oder verwende Zeit und Zeitzone                          |
 | `title`   | Optionaler String als Kartenüberschrift; auch ohne Titel lässt sich veröffentlichen                                                                     |
+| `ogImage` | Optional · Eigenes Vorschaubild für die Detailseite. Standardmäßig erscheinen Titel und Textauszug, ohne Titel nur der Auszug.                          |
 
 Ergänze für einen Titel etwa `title: 'Ein kleiner Fortschritt'` im selben frontmatter. Ein Fragment braucht kein `description` und hat kein Artikel-`heroImage`. Bilder gehören in den Text.
 

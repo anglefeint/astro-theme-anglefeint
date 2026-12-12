@@ -134,15 +134,16 @@ Consulta [Giscus](/es/blog/config-comments/) para conexión/presentación. El ma
 
 <a id="content-fields"></a>
 
-## Tres campos frontmatter por fragment
+## Cuatro campos frontmatter por fragment
 
-Pertenecen al Markdown de `src/content/fragments/<locale>/`, **no a site.config**. El schema público tiene estos tres, sin compatibilidad adicional.
+Pertenecen al Markdown de `src/content/fragments/<locale>/`, **no a site.config**. El schema público tiene estos cuatro, sin compatibilidad adicional.
 
-| Campo     | Tipo / predeterminado                          | Función, estado y límites                                                                                                     | Ejemplo                               |
-| --------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `id`      | string obligatoria / ninguno                   | Activo. Ocho letras/dígitos ASCII exactos, único en el idioma. Enlaces y comentarios dependen de él; consérvalo tras publicar | `id: 'aB3dE6gH'`                      |
-| `pubDate` | Valor convertible a Date obligatorio / ninguno | Activo. Fecha interpretable; ordena y se muestra en UTC. Prefiere ISO con zona para evitar ambigüedad                         | `pubDate: '2026-11-13T08:00:00.000Z'` |
-| `title`   | string opcional / sin definir                  | Condicional. Título opcional de tarjeta/inicio. Puede omitirse; no se genera desde el nombre de archivo                       | `title: 'Un pequeño hallazgo de hoy'` |
+| Campo     | Tipo / predeterminado                          | Función, estado y límites                                                                                                       | Ejemplo                               |
+| --------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `id`      | string obligatoria / ninguno                   | Activo. Ocho letras/dígitos ASCII exactos, único en el idioma. Enlaces y comentarios dependen de él; consérvalo tras publicar   | `id: 'aB3dE6gH'`                      |
+| `pubDate` | Valor convertible a Date obligatorio / ninguno | Activo. Fecha interpretable; ordena y se muestra en UTC. Prefiere ISO con zona para evitar ambigüedad                           | `pubDate: '2026-11-13T08:00:00.000Z'` |
+| `title`   | string opcional / sin definir                  | Condicional. Título opcional de tarjeta/inicio. Puede omitirse; no se genera desde el nombre de archivo                         | `title: 'Un pequeño hallazgo de hoy'` |
+| `ogImage` | Opcional                                       | Imagen para compartir la página de detalle. Por defecto se usan el título y un extracto, o solo el extracto si falta el título. | `ogImage: /images/share.jpg`          |
 
 ```md
 ---

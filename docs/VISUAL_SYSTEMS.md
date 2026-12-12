@@ -271,6 +271,10 @@ Tag result pages keep separate `TagResults.astro` page composition and `tag-resu
 
 `packages/theme/src/social/render.mjs` produces a static 1200×630 card with bundled code rain, terminal planes and a cyan/pink network core over a dark blue grid. Site name, title and author are generated from user content. A localized reading-area gradient protects wrapped titles while keeping the artwork vivid below; its extent estimates glyph width, including CJK. The bottom-right `Theme by Anglefeint` label follows `theme.footer.showCredits` (default true), and is omitted when false. The artwork itself contains no editorial text or brand signature. It is independent of the page hero and does not add navigation or client effects. Titles scale with length; beyond 120 grapheme clusters they are shortened only on the image. Site/author labels are also bounded. Bundled Noto CJK covers the default Latin/CJK languages; arbitrary emoji and other scripts are not guaranteed.
 
+## Fragment share image template
+
+Fragment detail cards use the 1200×630 `fragment-space-v12.webp` valley artwork. The left gradient supports up to four lines of untitled text or two lines of title and three of excerpt. The site name, localized Fragment label, author and UTC date frame the text. The credit follows `theme.footer.showCredits`. This build-time JPEG does not change the page background.
+
 ## Shared footer
 
 The shared footer uses understated inherited-color Anglefeint and Astro links, separated by middle dots after the build year and site title. Text wraps naturally on narrow screens and links retain visible keyboard focus. `theme.footer.showCredits: false` removes both credits without hiding copyright or custom tagline text. There is no mandatory attribution banner or added animation.

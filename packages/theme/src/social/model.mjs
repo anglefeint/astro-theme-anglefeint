@@ -5,15 +5,18 @@ export const HEIGHT = 630;
 // Bump when the template, bundled font or encoding changes to invalidate generated URLs.
 const TEMPLATE_VERSION = 3;
 
-export function socialKey({ title, author, site, locale, showCredits = true }) {
+export function socialKey(data) {
+  const { title, author, site, locale, showCredits = true } = data;
+  const version =
+    data.kind === 'fragment' ? ['fragment-v1', data.text, data.date, data.label] : TEMPLATE_VERSION;
   return createHash('sha256')
-    .update(JSON.stringify([TEMPLATE_VERSION, title, author, site, locale, showCredits]))
+    .update(JSON.stringify([version, title, author, site, locale, showCredits]))
     .digest('hex')
     .slice(0, 24);
 }
 
 export function socialPath(data, base = '/') {
-  return `${base.replace(/\/$/, '')}/_social/${socialKey(data)}.png`;
+  return `${base.replace(/\/$/, '')}/_social/${socialKey(data)}.${data.kind === 'fragment' ? 'jpg' : 'png'}`;
 }
 
 export function imageData(title, author, site, locale, showCredits = true) {

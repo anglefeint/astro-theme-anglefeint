@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { normalizeDataTerminal } from './project/dl-data.mjs';
@@ -29,6 +29,21 @@ const sourceLinkSchema = z
     message: 'sourceLinks entries must be valid HTTP(S) URLs or bare domains.',
   });
 
+function ogImageSchema(image: SchemaContext['image']) {
+  return z
+    .union([
+      z
+        .string()
+        .trim()
+        .regex(
+          /^(?:\/(?!\/)|https:\/\/)/,
+          'ogImage must be a local image, a /public-path, or an HTTPS URL.'
+        ),
+      image(),
+    ])
+    .optional();
+}
+
 const blog = defineCollection({
   // Load Markdown and MDX files in the `src/content/blog/` directory.
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
@@ -42,18 +57,7 @@ const blog = defineCollection({
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       heroImage: image().optional(),
-      ogImage: z
-        .union([
-          z
-            .string()
-            .trim()
-            .regex(
-              /^(?:\/(?!\/)|https:\/\/)/,
-              'ogImage must be a local image, a /public-path, or an HTTPS URL.'
-            ),
-          image(),
-        ])
-        .optional(),
+      ogImage: ogImageSchema(image),
       context: z.string().optional(),
       readMinutes: z.number().int().positive().optional(),
       aiModel: z.string().optional(),
@@ -84,13 +88,15 @@ const fragments = defineCollection({
       await fragmentFiles.load(context);
     },
   },
-  schema: z.object({
-    id: z
-      .string()
-      .regex(/^[A-Za-z0-9]{8}$/, 'Fragment id must contain exactly 8 ASCII letters or digits.'),
-    pubDate: z.coerce.date(),
-    title: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      ogImage: ogImageSchema(image),
+      id: z
+        .string()
+        .regex(/^[A-Za-z0-9]{8}$/, 'Fragment id must contain exactly 8 ASCII letters or digits.'),
+      pubDate: z.coerce.date(),
+      title: z.string().optional(),
+    }),
 });
 
 const dataTerminal = normalizeDataTerminal(THEME_CONFIG.theme.dlData);

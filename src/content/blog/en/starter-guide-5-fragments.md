@@ -73,13 +73,14 @@ pubDate: '2026-11-13T09:00:00+08:00'
 Today I solved a problem that had bothered me for a while. A small step worth recording.
 ```
 
-Fragments currently support three frontmatter fields:
+Fragments currently support four frontmatter fields:
 
-| Field     | How to fill it                                                                                                    |
-| --------- | ----------------------------------------------------------------------------------------------------------------- |
-| `id`      | Required, exactly eight case-sensitive ASCII letters or digits. The command generates it and checks existing IDs. |
-| `pubDate` | Required, parseable publication date. Prefer the generated ISO timestamp, or specify a time and timezone.         |
-| `title`   | Optional string displayed as the list card title; omission is valid.                                              |
+| Field     | How to fill it                                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`      | Required, exactly eight case-sensitive ASCII letters or digits. The command generates it and checks existing IDs.                     |
+| `pubDate` | Required, parseable publication date. Prefer the generated ISO timestamp, or specify a time and timezone.                             |
+| `title`   | Optional string displayed as the list card title; omission is valid.                                                                  |
+| `ogImage` | Optional · Overrides the detail page share image. By default it uses the title and an excerpt, or just an excerpt for untitled notes. |
 
 To add a title, put `title: 'A small milestone'` in the same frontmatter. Fragments do not require the article `description` or provide article-cover `heroImage`; add images to the body.
 

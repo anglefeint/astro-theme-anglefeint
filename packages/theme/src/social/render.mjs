@@ -7,6 +7,7 @@ import { WIDTH, HEIGHT } from './model.mjs';
 const require = createRequire(import.meta.url);
 let font;
 let background;
+let fragmentBackground;
 const div = (children, style) => ({
   type: 'div',
   props: { children, style: { display: 'flex', ...style } },
@@ -110,16 +111,76 @@ export async function renderSocialImage(data) {
   font ??= readFile(
     require.resolve('@anglefeint/astro-theme/assets/theme/social/NotoSansCJKsc-Regular.otf')
   );
-  background ??= readFile(
-    require.resolve('@anglefeint/astro-theme/assets/theme/social/network-core.webp')
-  );
-  const svg = await satori(socialTemplate(data), {
+  const fragment = data.kind === 'fragment';
+  if (fragment)
+    fragmentBackground ??= readFile(
+      require.resolve('@anglefeint/astro-theme/assets/theme/social/fragment-space-v12.webp')
+    );
+  else
+    background ??= readFile(
+      require.resolve('@anglefeint/astro-theme/assets/theme/social/network-core.webp')
+    );
+  const svg = await satori(fragment ? fragmentTemplate(data) : socialTemplate(data), {
     width: WIDTH,
     height: HEIGHT,
     fonts: [{ name: 'Noto', data: await font, weight: 400, style: 'normal' }],
   });
-  return sharp(await background)
-    .composite([{ input: Buffer.from(svg) }])
-    .png({ compressionLevel: 7, adaptiveFiltering: true })
-    .toBuffer();
+  const result = sharp(await (fragment ? fragmentBackground : background)).composite([
+    { input: Buffer.from(svg) },
+  ]);
+  if (fragment) return result.jpeg({ quality: 88, chromaSubsampling: '4:4:4' }).toBuffer();
+  return result.png({ compressionLevel: 7, adaptiveFiltering: true }).toBuffer();
+}
+
+// Keep the right-hand temple clear. Satori clamps the final line using the bundled font.
+export function fragmentTemplate({ title, text, author, site, label, date, showCredits = true }) {
+  const main = title || text;
+  const length = Array.from(main).length;
+  const size = length <= 14 ? 68 : length <= 34 ? 56 : 48;
+  const excerpt = title ? text : '';
+  const lines = (value, fontSize, count, color) =>
+    div(value, {
+      display: 'block',
+      width: 640,
+      fontSize,
+      color,
+      lineHeight: 1.35,
+      lineClamp: count,
+      wordBreak: 'break-word',
+      whiteSpace: 'pre-wrap',
+    });
+  return div(
+    [
+      div(shorten(site, 22) + '   /   ' + shorten(label, 10), { fontSize: 24, color: '#91e5ff' }),
+      div(
+        [
+          lines(main, size, excerpt ? 2 : 4, '#f5f8ff'),
+          ...(excerpt ? [div('', { height: 16 }), lines(excerpt, 36, 3, '#d0ddfc')] : []),
+        ],
+        { flexDirection: 'column', height: 390, justifyContent: 'center' }
+      ),
+      div(shorten(author, 28) + '   ·   ' + date, { fontSize: 23, color: '#c3d4ef' }),
+      ...(showCredits
+        ? [
+            div('Theme by Anglefeint', {
+              position: 'absolute',
+              bottom: 54,
+              right: 64,
+              fontSize: 18,
+              color: '#bdc9ea',
+            }),
+          ]
+        : []),
+    ],
+    {
+      width: WIDTH,
+      height: HEIGHT,
+      padding: '54px 64px',
+      position: 'relative',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+      fontFamily: 'Noto',
+      backgroundImage: 'linear-gradient(90deg, #04091c99 0%, #04091c88 52%, #04091c00 73%)',
+    }
+  );
 }

@@ -164,6 +164,8 @@ Files appear in `src/content/fragments/<locale>/`, with names such as `2026-11-1
 
 Lists use `/<locale>/fragments/`, such as `/en/fragments/` and `/zh/fragments/`. A language's homepage shows the avatar preview when it has fragments. Stable sharing uses `/<locale>/fragments/ID/`, not page numbers as identity. Changing IDs affects links and discussion matching. Fragment comments default off.
 
+Fragment detail pages automatically generate a share image from the optional title and body excerpt. Set `ogImage` in the fragment frontmatter to use a local image, a public path such as `/images/share.jpg`, or an HTTPS URL. Setting `theme.socialImage.enabled` to `false` disables automatic images for posts and fragments while keeping explicit overrides.
+
 Tutorial: [Publish a fragment](https://demo.anglefeint.com/en/blog/starter-guide-5-fragments/). Reference: [Fragments](https://demo.anglefeint.com/en/blog/config-fragments/).
 
 ## 5. Create a custom page

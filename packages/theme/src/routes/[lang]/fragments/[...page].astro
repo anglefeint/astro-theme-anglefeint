@@ -17,6 +17,9 @@ import { fragmentTerm } from '../../../utils/fragments';
 import { buildFragmentIndex } from '../../../utils/fragment-index';
 import { buildPaginationModel } from '../../../utils/pagination';
 import { THEME } from '@anglefeint/site-config/theme';
+import { publicDir } from 'virtual:anglefeint-social';
+import { fragmentCard } from '../../../social/fragment';
+import { resolveSocialImage } from '../../../social/resolve.mjs';
 import { SITE_TITLE } from '@anglefeint/site-config/site';
 import { ENABLED_LOCALES, localePath, getLocaleHreflang } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
@@ -107,6 +110,19 @@ const metadata = detail
   ? cards[0].metadata
   : { title: labels.title, description: labels.description };
 const detailEntry = detail ? entries[0] : undefined;
+const shareImage = detailEntry
+  ? await resolveSocialImage({
+      override: detailEntry.data.ogImage,
+      enabled: THEME.SOCIAL_IMAGE.ENABLED,
+      data:
+        detailEntry.data.ogImage || !THEME.SOCIAL_IMAGE.ENABLED
+          ? { title: metadata.title }
+          : fragmentCard(detailEntry, locale),
+      fallback: undefined,
+      publicDir,
+      base: import.meta.env.BASE_URL,
+    })
+  : undefined;
 const DateElement = detail ? 'span' : 'a';
 const FragmentTitle = detail ? 'h1' : 'h2';
 const backHref = detailEntry ? `${feedHref}#${detailEntry.data.id}` : feedHref;
@@ -133,6 +149,7 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
   locale={locale}
   title={`${metadata.title} | ${SITE_TITLE}`}
   description={metadata.description}
+  image={shareImage}
   pageType={detail ? 'article' : 'website'}
   publishedTime={detailEntry?.data.pubDate}
   seoLocaleHrefs={detail ? translations : undefined}

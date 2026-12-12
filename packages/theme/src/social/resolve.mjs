@@ -36,6 +36,11 @@ export async function resolveSocialImage({
     const encoded = relative.split(/[\\/]/).map(encodeURIComponent).join('/');
     return { src: `${base.replace(/\/$/, '')}/${encoded}?v=${revision}` };
   }
-  if (!enabled) return fallback;
-  return { src: socialPath(data, base), width: WIDTH, height: HEIGHT, format: 'png' };
+  if (!enabled || !data) return fallback;
+  return {
+    src: socialPath(data, base),
+    width: WIDTH,
+    height: HEIGHT,
+    format: data.kind === 'fragment' ? 'jpeg' : 'png',
+  };
 }

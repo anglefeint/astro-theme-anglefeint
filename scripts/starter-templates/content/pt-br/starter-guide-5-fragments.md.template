@@ -73,13 +73,14 @@ pubDate: '2026-11-13T09:00:00+08:00'
 Hoje resolvi um problema antigo; registro este pequeno avanço.
 ```
 
-Há três campos de frontmatter suportados:
+Há quatro campos de frontmatter suportados:
 
 | Campo     | Como preencher                                                                                                                                     |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `id`      | Obrigatório, exatamente 8 letras inglesas ou números, com distinção de maiúsculas. A CLI gera e verifica IDs existentes; não é preciso inventá-lo. |
 | `pubDate` | Obrigatório, data de publicação interpretável; prefira o ISO gerado ou informe horário com fuso.                                                   |
 | `title`   | String opcional mostrada como título do card; publicar sem ela também funciona.                                                                    |
+| `ogImage` | Opcional · Imagem de compartilhamento da página de detalhes. Por padrão usa o título e um trecho, ou só o trecho se não houver título.             |
 
 Para adicionar um título, acrescente `title: 'Um pequeno avanço'` ao mesmo frontmatter. Fragments não exige `description` de artigo nem tem o campo de capa `heroImage`; imagens ficam no corpo.
 

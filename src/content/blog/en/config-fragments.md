@@ -134,15 +134,16 @@ See the [Giscus reference](/en/blog/config-comments/) for all common connection/
 
 <a id="content-fields"></a>
 
-## Three per-fragment frontmatter fields
+## Four per-fragment frontmatter fields
 
-These belong to Markdown in `src/content/fragments/<locale>/`, **not site.config**. The public schema has these three fields, without additional compatibility fields.
+These belong to Markdown in `src/content/fragments/<locale>/`, **not site.config**. The public schema has these four fields, without additional compatibility fields.
 
 | Field     | Type / default                          | Purpose, status and limits                                                                                                          | Example                               |
 | --------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | `id`      | string / none, required                 | Active. Exactly eight ASCII letters/digits, unique within a language. Links and comments depend on it; retain it after publication. | `id: 'aB3dE6gH'`                      |
 | `pubDate` | Date-convertible value / none, required | Active. Must parse as a date; determines ordering and displays in UTC. Prefer timezone-qualified ISO strings to avoid ambiguity.    | `pubDate: '2026-11-13T08:00:00.000Z'` |
 | `title`   | optional string / unset                 | Conditional. Optional card/homepage title. Omission is valid, with no automatic filename-based title.                               | `title: 'A small discovery today'`    |
+| `ogImage` | Optional                                | Overrides the detail page share image. By default it uses the title and an excerpt, or just an excerpt for untitled notes.          | `ogImage: /images/share.jpg`          |
 
 ```md
 ---

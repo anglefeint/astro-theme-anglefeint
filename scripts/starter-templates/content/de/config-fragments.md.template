@@ -134,15 +134,16 @@ Alle gemeinsamen `theme.comments`-Parameter stehen im [Giscus-Verzeichnis](/de/b
 
 <a id="content-fields"></a>
 
-## Drei frontmatter-Felder pro Fragment
+## Vier frontmatter-Felder pro Fragment
 
-Sie gehören in Markdown unter `src/content/fragments/<Sprachcode>/`, **nicht in site.config**. Das öffentliche Schema umfasst genau diese drei, keine zusätzlichen Kompatibilitätsfelder.
+Sie gehören in Markdown unter `src/content/fragments/<Sprachcode>/`, **nicht in site.config**. Das öffentliche Schema umfasst genau diese vier, keine zusätzlichen Kompatibilitätsfelder.
 
 | Feld      | Typ / Standard                                       | Wirkung, Status und Grenzen                                                                                                           | Beispiel                              |
 | --------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | `id`      | string / keiner, Pflicht                             | Wirksam. Genau acht ASCII-Buchstaben/Ziffern, pro Sprache einmalig. Links und Kommentare hängen daran; nach Veröffentlichung erhalten | `id: 'aB3dE6gH'`                      |
 | `pubDate` | Zu Date konvertierbarer Datumswert / keiner, Pflicht | Wirksam. Parsebares Datum für Sortierung, UTC-Anzeige. ISO mit Zeitzone vermeidet Mehrdeutigkeit                                      | `pubDate: '2026-11-13T08:00:00.000Z'` |
 | `title`   | string, optional / nicht gesetzt                     | Bedingt. Karten- und Vorschautitel; auch ohne veröffentlichbar. Kein automatischer Dateiname als Titel                                | `title: 'Eine kleine Entdeckung'`     |
+| `ogImage` | Optional                                             | Eigenes Vorschaubild für die Detailseite. Standardmäßig erscheinen Titel und Textauszug, ohne Titel nur der Auszug.                   | `ogImage: /images/share.jpg`          |
 
 ```md
 ---

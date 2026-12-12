@@ -8,6 +8,7 @@ interface Props {
   locale?: Locale;
   title: string;
   description: string;
+  image?: { src: string; width?: number; height?: number };
   pageType?: 'website' | 'article';
   publishedTime?: Date;
   seoLocaleHrefs?: Partial<Record<Locale, string>>;
@@ -19,6 +20,7 @@ const {
   locale,
   title,
   description,
+  image,
   pageType,
   publishedTime,
   seoLocaleHrefs,
@@ -32,6 +34,7 @@ const {
   locale={locale}
   title={title}
   description={description}
+  image={image}
   pageType={pageType}
   publishedTime={publishedTime}
   seoLocaleHrefs={seoLocaleHrefs}

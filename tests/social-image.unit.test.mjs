@@ -98,3 +98,39 @@ test('offline rendering produces distinct 1200x630 PNGs for all starter language
   }
   assert.equal(signatures.size, titles.length);
 });
+
+test('fragment cards use visible prose, then image descriptions or code', async () => {
+  const { fragmentText, boundedExcerpt } =
+    await import('../packages/theme/src/social/fragment-text.mjs');
+  assert.equal(
+    fragmentText(
+      '<p>Hi <b>there</b> &amp; hello</p><pre>code</pre><img alt="pic"><span aria-hidden="true">hidden</span>'
+    ),
+    'Hi there & hello'
+  );
+  assert.equal(fragmentText('<img alt="Only image">'), 'Only image');
+  assert.equal(fragmentText('<pre><code>x &lt; y</code></pre>'), 'x < y');
+  assert.equal(fragmentText('<img alt="">'), '');
+  assert.equal(boundedExcerpt('👩🏽‍💻'.repeat(200)), '👩🏽‍💻'.repeat(159) + '…');
+});
+
+test('fragment JPEGs have independent URLs and bounded text layouts', async () => {
+  const { fragmentTemplate } = await import('../packages/theme/src/social/render.mjs');
+  const note = {
+    ...data,
+    kind: 'fragment',
+    date: '2026-12-13',
+    label: 'Fragments',
+    text: '正文'.repeat(65),
+  };
+  assert.notEqual(socialKey(note), socialKey(data));
+  for (const key of ['text', 'date', 'label'])
+    assert.notEqual(socialKey(note), socialKey({ ...note, [key]: 'changed' }));
+  assert.match(socialPath(note, '/sub/'), /^\/sub\/_social\/[a-f0-9]{24}\.jpg$/);
+  const untitled = { ...note, title: '', showCredits: false };
+  const template = JSON.stringify(fragmentTemplate(untitled));
+  assert.doesNotMatch(template, /Theme by Anglefeint/);
+  assert.match(template, /"display":"block"[^}]*"lineClamp":4/);
+  const meta = await sharp(await renderSocialImage(untitled)).metadata();
+  assert.deepEqual([meta.format, meta.width, meta.height], ['jpeg', 1200, 630]);
+});

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 /** Prerendered image endpoints; no production image server is required. */
 export default function socialImage() {
   const endpoint = fileURLToPath(new URL('./social/endpoint.ts', import.meta.url));
+  const fragmentEndpoint = fileURLToPath(new URL('./social/fragment-endpoint.ts', import.meta.url));
   const renderer = new URL('./social/render.mjs', import.meta.url).href;
   return {
     name: 'anglefeint-social-image',
@@ -11,6 +12,11 @@ export default function socialImage() {
         injectRoute({
           pattern: '/_social/[key].png',
           entrypoint: endpoint,
+          prerender: true,
+        });
+        injectRoute({
+          pattern: '/_social/[key].jpg',
+          entrypoint: fragmentEndpoint,
           prerender: true,
         });
         updateConfig({
@@ -25,7 +31,10 @@ export default function socialImage() {
                   // under pnpm and lose __dirname/native module context.
                   if (
                     id === './render.mjs' &&
-                    importer?.split('?')[0].replaceAll('\\', '/') === endpoint.replaceAll('\\', '/')
+                    [endpoint, fragmentEndpoint].some(
+                      (file) =>
+                        importer?.split('?')[0].replaceAll('\\', '/') === file.replaceAll('\\', '/')
+                    )
                   )
                     return { id: renderer, external: true };
                   if (id === 'virtual:anglefeint-social') return '\0' + id;
