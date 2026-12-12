@@ -9,6 +9,7 @@ import { createSourceTabs } from './tabs.js';
 import { opensExternally, sourceUrl, launchSource } from './opening.js';
 import { createNativeExplorer } from './explorer.js';
 import { createExternalConfirmation } from './confirm.js';
+import { mountPanes } from './panes.js';
 import { mountFunctionKeys } from './function-keys.js';
 import { createTerminal } from '../terminal/controller.js';
 let disposeTerminal;
@@ -50,6 +51,7 @@ export function initDataTerminal() {
   let session;
   let sourceTabs;
   const docked = new Map();
+  const panes = mountPanes(root, events.signal);
   let opening = false;
   const readState = () => {
     const url = new URL(location.href);
@@ -84,13 +86,13 @@ export function initDataTerminal() {
   let revealedTreeSelection;
   let searchResultsKey;
   let state = readState();
+  let beforeSearch = window.history.state?.dlBeforeSearch;
+
   const initialMatches = visibleRecords(records, state);
   if (!initialMatches.some((record) => record.recordId === state.currentId))
     state.currentId = initialMatches[0]?.recordId || '';
   function renderFooter() {
     const reading = root.hasAttribute('data-terminal-reading');
-    const path = $('[data-footer-path]');
-    if (path) path.textContent = reading ? ':q / Esc' : state.cwd || directoryPath(state.category);
     root.querySelectorAll('[data-console-action]').forEach((button) => {
       button.disabled = reading;
     });
@@ -120,6 +122,8 @@ export function initDataTerminal() {
       else button.removeAttribute('aria-current');
     });
     const browsing = state.mode === 'browse';
+    const back = $('[data-reset]');
+    if (back) back.hidden = browsing;
     $('[data-tree]').hidden = !browsing;
     $('[data-results-section]').hidden = browsing;
     if (!browsing) {
@@ -184,19 +188,27 @@ export function initDataTerminal() {
   function applyState(next, { preserveSection = false } = {}) {
     if (events.signal.aborted) return;
     const previous = state;
+    if (next.mode === 'search' && previous.mode !== 'search') beforeSearch = previous;
+    if (next.mode !== 'search') beforeSearch = undefined;
     if (next.category !== previous.category)
       next = {
         ...next,
         ...(!preserveSection ? { nodeId: '', recordFilter: undefined } : {}),
-        atlasView: '',
+        atlasView: preserveSection ? next.atlasView : '',
       };
     const matches = visibleRecords(records, next);
+    if (
+      next.mode === 'search' &&
+      root.dataset.pane &&
+      (previous.query !== next.query || previous.mode !== next.mode)
+    )
+      panes.show('files');
     state = matches.some((record) => record.recordId === next.currentId)
       ? next
       : { ...next, currentId: matches[0]?.recordId || '' };
     if (JSON.stringify(previous) !== JSON.stringify(state)) {
       const url = navigationUrl(state, records, base, location.href);
-      window.history.pushState(null, '', url);
+      window.history.pushState(beforeSearch ? { dlBeforeSearch: beforeSearch } : null, '', url);
     }
     render();
     updateHead();
@@ -290,6 +302,7 @@ export function initDataTerminal() {
     openWindow: (kind) => {
       const view = docked.get(kind);
       if (view) {
+        panes.show(kind);
         view.render();
         $(`[data-docked-${kind}]`)?.focus({ preventScroll: true });
         $(`[data-docked-${kind}]`)?.scrollIntoView?.({ block: 'nearest' });
@@ -350,11 +363,12 @@ export function initDataTerminal() {
     prompt: session.prompt,
     padding: { x: 22, y: 48 },
     colors: {
-      text: '#c1d8cb',
-      command: '#87efbe',
-      cursor: '#a3ffd1',
+      text: 'var(--dt-text)',
+      command: 'var(--dt-green)',
+      cursor: 'var(--dt-green)',
+      message: 'var(--dt-muted)',
       background: 'transparent',
-      listing: '#92d9b4',
+      listing: 'var(--dt-text)',
     },
     reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
     acceptsWheel: (event) => commandSection.contains(event.target),
@@ -375,7 +389,9 @@ export function initDataTerminal() {
     },
     signal: events.signal,
   });
-  mountFunctionKeys({ root, terminal, signal: events.signal });
+  mountFunctionKeys({ root, terminal, signal: events.signal, switchPane: panes.invoke });
+  on($('[data-touch-search]'), 'click', () => terminal.setInput('search '));
+  on($('.dt-skip'), 'click', () => panes.mobileShow('terminal'));
   const toggle = $('[data-console-toggle]');
   function expandConsole(expanded) {
     root.toggleAttribute('data-console-expanded', expanded);
@@ -416,22 +432,51 @@ export function initDataTerminal() {
     const link = event.target.closest('[data-open]');
     if (link) {
       event.preventDefault();
+      if (link.closest('[data-file-actions]')) {
+        void session.execute(`open ${link.dataset.open}`);
+        return;
+      }
+      panes.mobileShow('files');
       selectRecord(link.dataset.open);
     }
-    if (event.target.closest('[data-reset]')) void session.execute('browse');
+    if (event.target.closest('[data-restore-pane]')) panes.reset();
+    if (event.target.closest('[data-reset]')) exitSearch();
+  });
+  function exitSearch() {
+    if (state.mode !== 'search') return;
+    const target = beforeSearch ?? { ...state, mode: 'browse', query: '', atlasView: '' };
+    panes.reset();
+    applyState(target, { preserveSection: true });
+    void session.sync(state).then(() => terminal.setPrompt(session.prompt));
+    $('[data-docked-files]')?.focus({ preventScroll: true });
+    $('[data-file-id][aria-pressed="true"]')?.scrollIntoView?.({ block: 'nearest' });
+  }
+  on(document, 'keydown', (event) => {
+    if (
+      event.key !== 'Escape' ||
+      event.defaultPrevented ||
+      root.hasAttribute('data-terminal-reading') ||
+      document.querySelector('dialog[open]:not([data-source-minimized])') ||
+      event.isComposing ||
+      (event.target.closest?.('input,textarea,select') &&
+        (event.target !== $('[data-command-input]') || event.target.value))
+    )
+      return;
+    if (state.mode === 'search') exitSearch();
+    else if (root.dataset.pane) panes.reset();
   });
   on(root, 'dblclick', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
     const link = event.target.closest('[data-open]');
-    if (!link) return;
+    if (!link || link.closest('[data-file-actions]')) return;
     event.preventDefault();
     void session.execute(`open ${link.dataset.open}`);
   });
   on(root, 'keydown', (event) => {
     if (event.key !== 'Enter') return;
     const link = event.target.closest('[data-open]');
-    if (!link) return;
+    if (!link || link.closest('[data-file-actions]')) return;
     event.preventDefault();
     void session.execute(`open ${link.dataset.open}`);
   });
@@ -464,6 +509,8 @@ export function initDataTerminal() {
     summary.parentElement.open = !summary.parentElement.open;
   });
   on(window, 'popstate', async () => {
+    beforeSearch = window.history.state?.dlBeforeSearch;
+    panes.reset();
     state = readState();
     const matches = visibleRecords(records, state);
     if (!matches.some((record) => record.recordId === state.currentId))

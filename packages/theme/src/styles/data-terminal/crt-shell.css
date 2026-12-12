@@ -1,0 +1,117 @@
+/* Page-wide enclosure: shared header, workstation and footer occupy one screen.
+   Keep transforms/filters off ancestors: source dialogs use viewport-fixed bounds. */
+html body.data-terminal-page {
+  background: #000;
+}
+.data-terminal-page .dt-crt-machine {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: clamp(16px, 1.7vw, 30px);
+  padding-bottom: clamp(28px, 2.4vw, 42px);
+  border: 1px solid #414b45;
+  border-radius: 12px 12px 0 0;
+  background:
+    linear-gradient(115deg, #ffffff0a, transparent 24% 76%, #0005),
+    linear-gradient(180deg, #343c37 0%, #1c231f 8%, #121814 76%, #252d27 98%, #101611);
+  box-shadow:
+    inset 0 2px 1px #ffffff30,
+    inset 2px 0 2px #ffffff0b,
+    inset -3px -5px 6px #0009,
+    0 12px 28px #0009;
+}
+/* Recessed lower ventilation grooves, purely decorative. */
+.dt-crt-machine::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 9px;
+  height: 5px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #050a07 0 2px, #ffffff05 2px 4px);
+  box-shadow: 0 1px #ffffff0b;
+  pointer-events: none;
+}
+.data-terminal-page .dt-crt-glass {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 36px / 26px;
+  background: radial-gradient(ellipse at 50% 42%, #0d351b66, transparent 80%), var(--dt-bg);
+  box-shadow: 0 0 24px #000b;
+}
+.data-terminal-page .dt-crt-glass > .dt-system {
+  border: 0;
+  border-radius: 0;
+  padding: 0 6px 6px;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 0 4px #53ff921a;
+}
+/* Convex specular highlight and the dark curved perimeter sit above the UI.
+   Nothing bends the actual text, iframe pixels or pointer hit areas. */
+.dt-crt-glass::before,
+.dt-crt-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.dt-crt-glass::before {
+  background:
+    radial-gradient(ellipse 82% 140px at 50% -45px, #c7ffe522, transparent 100%),
+    radial-gradient(ellipse 94% 54% at 50% 48%, transparent 76%, #0004 100%),
+    linear-gradient(115deg, #d5ffe908, transparent 29% 75%, #a6ffd504);
+  box-shadow:
+    inset 0 -10px 20px -8px #0009,
+    inset 26px 0 30px -23px #000a,
+    inset -26px 0 30px -23px #000a;
+}
+.dt-crt-glass::after {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2px, #00000008 2px 3px),
+    repeating-linear-gradient(90deg, #ff453502 0 1px, #53ff9204 1px 2px, #538aff02 2px 3px);
+}
+/* One glass surface spans the whole page, including the shared site chrome. */
+.data-terminal-page::after {
+  display: none;
+}
+@media (max-width: 720px) {
+  .data-terminal-page .dt-crt-machine {
+    padding: 10px 8px 24px;
+    border-radius: 9px 9px 0 0;
+  }
+  .data-terminal-page .dt-crt-glass {
+    border-radius: 20px / 16px;
+    padding: 4px 0;
+  }
+  .data-terminal-page .dt-crt-glass > .dt-system {
+    padding: 0 4px 4px;
+  }
+  .dt-crt-machine::after {
+    bottom: 8px;
+    height: 4px;
+  }
+}
+@media (forced-colors: active) {
+  .data-terminal-page .dt-crt-machine,
+  .data-terminal-page .dt-crt-glass,
+  .data-terminal-page .dt-crt-glass > .dt-system {
+    background: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .dt-crt-machine::after,
+  .dt-crt-glass::before,
+  .dt-crt-glass::after {
+    display: none;
+  }
+  .data-terminal-page .dt-crt-glass > .dt-system {
+    text-shadow: none;
+  }
+}

@@ -164,6 +164,8 @@ npm run new-fragment -- --locales en,zh
 
 Список `/<locale>/fragments/`, например `/en/fragments/`/`/zh/fragments/`. При заметках языка главная показывает аватар-превью. Стабильная ссылка `/<locale>/fragments/ID/`, не номер страницы. Смена ID меняет ссылки/комментарии. Комментарии стандартно выключены.
 
+Изображение для ссылки на заметку содержит заголовок и отрывок текста или только отрывок, если заголовка нет. В поле `ogImage` во frontmatter можно указать локальное изображение, публичный путь или HTTPS-адрес. Параметр `theme.socialImage.enabled: false` отключает автоматическую генерацию для статей и заметок, сохраняя заданные изображения.
+
 Шаги: [заметка](https://demo.anglefeint.com/ru/blog/starter-guide-5-fragments/). Поля: [Fragments](https://demo.anglefeint.com/ru/blog/config-fragments/).
 
 ## 5. Собственная страница

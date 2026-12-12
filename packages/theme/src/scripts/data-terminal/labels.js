@@ -396,6 +396,17 @@ export function getDataLabels(locale) {
   locale = String(locale || 'en').toLowerCase();
   return {
     ...en,
+    exitSearch:
+      {
+        zh: '退出搜索',
+        'zh-hant': '退出搜尋',
+        ja: '検索を終了',
+        ko: '검색 종료',
+        es: 'Salir de la búsqueda',
+        'pt-br': 'Sair da busca',
+        de: 'Suche beenden',
+        ru: 'Закрыть поиск',
+      }[locale] || 'Exit search',
     ...(locale === 'zh' ? zh : {}),
     ...Object.fromEntries((core[locale] || []).map((value, i) => [coreKeys[i], value])),
     ...(interfaceLocales[locale] || {}),

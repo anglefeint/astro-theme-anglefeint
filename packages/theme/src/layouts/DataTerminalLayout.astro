@@ -4,8 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import { getLocaleHreflang, type Locale } from '@anglefeint/site-i18n/config';
-import '../styles/data-terminal-chrome.css';
-import '../styles/data-terminal-vt.css';
+import '../styles/data-terminal.css';
 interface Props {
   locale: Locale;
   title: string;
@@ -17,7 +16,7 @@ const messages = getMessages(locale);
 ---
 
 <!doctype html>
-<html lang={getLocaleHreflang(locale)}>
+<html lang={getLocaleHreflang(locale)} class="data-terminal-document">
   <head>
     <BaseHead
       title={title}
@@ -27,15 +26,19 @@ const messages = getMessages(locale);
     />
   </head>
   <body class="data-terminal-page">
-    <div class="dt-site-header" data-terminal-chrome>
-      <Header
-        locale={locale}
-        localeHrefs={localeHrefs}
-        labels={{ ...messages.nav, language: messages.langLabel }}
-      />
+    <div class="dt-crt-machine">
+      <div class="dt-crt-glass">
+        <div class="dt-site-header" data-terminal-chrome>
+          <Header
+            locale={locale}
+            localeHrefs={localeHrefs}
+            labels={{ ...messages.nav, language: messages.langLabel }}
+          />
+        </div>
+        <slot />
+        <div class="dt-site-footer"><Footer labels={messages.footer} /></div>
+      </div>
     </div>
-    <slot />
-    <div class="dt-site-footer"><Footer labels={messages.footer} /></div>
     <script>
       import { mountDataChrome } from '../scripts/data-terminal/page-chrome.js';
       const mount = () =>

@@ -164,6 +164,8 @@ npm run new-fragment -- --locales en,zh
 
 목록은 `/<locale>/fragments/`이며 예시는 `/en/fragments/`, `/zh/fragments/`입니다. 해당 언어 홈에 콘텐츠가 있으면 아바타 입구를 표시합니다. 안정적 공유는 `/<locale>/fragments/ID/`이며 페이지 번호를 정체성으로 쓰지 마세요. ID 변경은 링크·댓글을 바꿉니다. 댓글 기본은 꺼짐입니다.
 
+Fragment 상세 페이지는 제목과 본문 발췌문으로 공유 이미지를 만듭니다. 제목이 없으면 발췌문만 사용합니다. frontmatter의 `ogImage`에 로컬 이미지, 공개 경로 또는 HTTPS URL을 지정할 수 있습니다. `theme.socialImage.enabled: false`로 글과 Fragment의 자동 생성을 꺼도 직접 지정한 이미지는 유지됩니다.
+
 가이드: [Fragment 게시하기](https://demo.anglefeint.com/ko/blog/starter-guide-5-fragments/). 참조: [Fragments](https://demo.anglefeint.com/ko/blog/config-fragments/).
 
 ## 5. 사용자 페이지 만들기

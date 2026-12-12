@@ -150,7 +150,7 @@ function timeline(context, { element, button, labels }) {
     link.append(
       element('time', record.published || labels.unknownDate),
       element('strong', record.title),
-      element('small', record.recordId)
+      element('small', record.author || record.recordId)
     );
     row.append(link);
     list.append(row);

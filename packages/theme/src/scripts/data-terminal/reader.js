@@ -1,3 +1,4 @@
+import readerStyles from '../../styles/data-terminal/reader.css?inline';
 import { getDataLabels } from './labels.js';
 import { createReaderProgress } from './reader-progress.js';
 import { mountReaderFrame } from './reader-frame.js';
@@ -53,10 +54,7 @@ export function mountReader({
       doc.documentElement.lang = locale || 'en';
       doc.title = record.title;
       const style = doc.createElement('style');
-      style.textContent = `
-      *{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}body{display:grid;grid-template-rows:auto minmax(0,1fr);background:#07100e;color:#c8ddd3;font:12px/1.5 ui-monospace,Consolas,monospace;color-scheme:dark}
-      header{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:8px 10px;border-bottom:1px solid #31584a;background:#0b1c16}button,input{font:inherit;color:inherit;background:#08140f;border:1px solid #365f4d;border-radius:0;min-height:32px}button{cursor:pointer;padding:4px 9px}button:hover{background:#18382a}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #8df2be;outline-offset:1px}input{width:54px;text-align:center}header>span:first-child{margin-right:auto;color:#8db6a4;font-size:10px}main{overflow:auto;padding:20px 12px;scrollbar-width:thin}#sheet{margin:auto;width:fit-content}canvas,img{display:block;height:auto;background:#eee9da;box-shadow:0 6px 26px #0008}#status{padding:20px;max-width:560px;margin:30px auto;border-left:2px solid #85dab0;color:#b3d2c2;overflow-wrap:anywhere}#transfer-progress{display:block;width:100%;height:10px;margin:16px 0 8px;accent-color:#83efb5;color:#83efb5;background:#14271d}#transfer-progress::-webkit-progress-bar{background:#14271d}#transfer-progress::-webkit-progress-value{background:#83efb5}#transfer-progress::-moz-progress-bar{background:#83efb5}#transfer-detail{color:#8eb39f;font-size:11px;min-height:17px}#retry{margin-top:12px}details{max-width:800px;margin:20px auto;white-space:pre-wrap}summary{color:#8fe0b6;cursor:pointer}#copy{line-height:1.8}#prose{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;background:#e8e6d9;color:#1a241e;padding:24px;line-height:1.8}#position{color:#8db6a4;min-width:36px}button[aria-pressed=true]{color:#06130d;background:#8bdeb3} #loading-activity{display:block;width:14px;height:14px;margin-bottom:12px;border:2px solid #31584a;border-top-color:#a6cbb6;border-radius:50%;animation:reader-working 1s linear infinite}@keyframes reader-working{to{transform:rotate(360deg)}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}#loading-activity{animation:none}}
-    `;
+      style.textContent = readerStyles;
       doc.head.append(style);
       const el = (tag, text) => {
         const n = doc.createElement(tag);

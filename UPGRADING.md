@@ -10,6 +10,18 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.43.0 — Fragment images, DL Data and settings
+
+**Existing npm projects:** Merge `"css-what": "8.1.0"` into the root `package.json` overrides alongside `"fflate": "0.7.5"`. Keep any other overrides. Run `npm install` and `npm audit`, then rebuild after upgrading. The new starter supplies both overrides. Installing the theme alone does not update root overrides. The theme also raises the minimum `node-html-parser` version to 9.0.20.
+
+已有 npm 项目请在根目录 `package.json` 的 `overrides` 中合并 `"css-what": "8.1.0"`，保留 `"fflate": "0.7.5"` 和其他已有项。运行 `npm install` 和 `npm audit`，升级后重新构建。新模板自带这两项，主题升级不会自动改写根项目的覆盖设置。
+
+Before upgrading, check for custom routes under `/<locale>/data/`. The new archive owns this path by default. Move conflicting pages or set `theme.dlData.enabled` to `false` when adopting this version. The new-page CLI reserves `data` even when disabled. The starter includes no demo archive. The former About download simulation is gone.
+
+For npm schema-1 sites, save your work, run `npx @anglefeint/astro-theme@0.43.0 upgrade --to 0.43.0`, then build, preview and redeploy. Inline configuration still works. To migrate separately, review [the dry run and backup procedure](docs/CONFIGURATION.md#optional-migration-from-a-single-file-config). Fragment detail links now get generated JPEGs when automatic social images are enabled. A per-note `ogImage` takes priority over generated and site images.
+
+升级前检查自定义 `/<locale>/data/` 路由。资料终端默认开启，冲突时请迁移原页面或在升级时设置 `theme.dlData.enabled: false`。新建页面命令仍保留 `data` 路径。新模板不含演示资料。原有单文件配置继续生效，可另行[预览配置拆分](translations/docs/CONFIGURATION.zh-CN.md)。碎片详情页默认自动生成分享图，可用单条 `ogImage` 覆盖。升级后重新构建、预览并部署。
+
 ## 0.41.2: bounded rain caching and rendering refinements
 
 Existing npm schema-1 projects use `npx @anglefeint/astro-theme@latest upgrade` (or `--to 0.41.2`), rebuild and redeploy. No new setting, runtime dependency or schema migration is required; personal files remain preserved. Matrix fractional-DPR preparation, homepage preview presentation, article-intro sample reuse and terminal listener/DOM refinements arrive through the package. Rain density/speed/glow, mirror behavior, compact cover fill and native terminal commands/reader remain unchanged. Unsupported or over-budget glyph caches retain native drawing. Local Firefox observations do not guarantee the same performance on every device.

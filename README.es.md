@@ -164,6 +164,8 @@ Archivos en `src/content/fragments/<locale>/`, nombres como `2026-11-13-aB3dE6gH
 
 Lista en `/<locale>/fragments/`, por ejemplo `/en/fragments/` o `/zh/fragments/`. Si hay contenido actual aparece avatar de vista previa en inicio. Enlace estable `/<locale>/fragments/ID/`: no uses página como identidad. Cambiar ID afecta enlaces/comentarios; estos apagados por defecto.
 
+La imagen para compartir un fragmento usa el título y un extracto, o solo el extracto si falta el título. Con `ogImage` en el frontmatter puedes indicar una imagen local, una ruta pública o una URL HTTPS. `theme.socialImage.enabled: false` desactiva la generación automática para artículos y fragmentos y conserva las imágenes explícitas.
+
 Tutorial: [publicar un fragment](https://demo.anglefeint.com/es/blog/starter-guide-5-fragments/). Referencia: [Fragments](https://demo.anglefeint.com/es/blog/config-fragments/).
 
 ## 5. Crear páginas personalizadas

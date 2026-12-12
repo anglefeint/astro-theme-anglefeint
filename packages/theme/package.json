@@ -1,6 +1,6 @@
 {
   "name": "@anglefeint/astro-theme",
-  "version": "0.42.0",
+  "version": "0.43.0",
   "type": "module",
   "description": "Anglefeint core theme package for Astro",
   "keywords": [
@@ -121,7 +121,7 @@
     "katex": "^0.19.0",
     "mdast-util-from-markdown": "^2.1.0",
     "nanoid": "^5.1.16",
-    "node-html-parser": "^9.0.6",
+    "node-html-parser": "^9.0.20",
     "pagefind": "^1.5.2",
     "pdfjs-dist": "5.4.624",
     "satori": "0.33.5",

@@ -164,6 +164,8 @@ npm run new-fragment -- --locales en,zh
 
 一覧は `/<locale>/fragments/`、例は `/en/fragments/`、`/zh/fragments/` です。その言語に内容があればホームにアバター入口が出ます。安定リンクは `/<locale>/fragments/ID/` でページ番号を識別子にしません。ID 変更はリンク・コメントに影響し、コメントは既定無効です。
 
+Fragment の詳細ページではタイトルと本文の抜粋から共有画像を生成します。タイトルがなければ抜粋だけを使います。frontmatter の `ogImage` にローカル画像、公開パス、HTTPS URL を指定できます。`theme.socialImage.enabled: false` で記事と Fragment の自動生成を停止しても、指定した画像は有効です。
+
 手順：[Fragment 投稿](https://demo.anglefeint.com/ja/blog/starter-guide-5-fragments/)。項目：[Fragments](https://demo.anglefeint.com/ja/blog/config-fragments/)。
 
 ## 5. 独自ページを作成する

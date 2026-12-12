@@ -152,11 +152,13 @@ test('native file and relation tools share window lifecycle without creating liv
   tabs.refresh();
   rows = host.querySelectorAll('[data-file-id]');
   assert.equal(rows.length, 2);
-  const directory = host
+  const directories = host
     .querySelectorAll('button')
-    .find((node) => node.dataset.explorerAction === 'directory');
-  dispatch(host, directory, 'click');
-  assert.equal(commands.at(-1), 'cd /archives');
+    .filter((node) => node.dataset.explorerAction === 'directory');
+  assert.deepEqual(directories.map((node) => node.dataset.value).sort(), ['computing', 'networks']);
+  assert.ok(!host.textContent.includes('/archives'));
+  dispatch(host, directories[0], 'click');
+  assert.equal(commands.at(-1), `cd /archives/${directories[0].dataset.value}`);
   tabs.close('tool-graph');
   assert.ok(files.open);
   tabs.close('tool-files');

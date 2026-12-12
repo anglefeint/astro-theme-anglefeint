@@ -52,7 +52,7 @@ starter 分发中性的设置文件，不复制 demo 的评论配置、歌单、
 
 ## 从单文件配置选择性迁移
 
-源码已包含 `config split`；以下 npm 命令在包含此 CLI 的版本发布后可用。在已经安装依赖（含 TypeScript）的现有工程内执行：
+从 0.43.0 起，主题 CLI 支持 `config split`。在已经安装依赖（含 TypeScript）的现有工程内执行：
 
 ```bash
 npx @anglefeint/astro-theme@latest config split --dry-run

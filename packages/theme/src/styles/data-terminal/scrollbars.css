@@ -1,0 +1,50 @@
+/* Same native scrollbar treatment for the document, panels and local reader.
+   External iframe documents own their styles and cannot inherit this sheet. */
+:is(html.data-terminal-document, body.data-terminal-page, html[data-dl-reader]),
+:is(body.data-terminal-page, html[data-dl-reader]) * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dt-scroll-thumb) var(--dt-scroll-track);
+}
+:is(html.data-terminal-document, body.data-terminal-page, html[data-dl-reader])::-webkit-scrollbar,
+:is(body.data-terminal-page, html[data-dl-reader]) *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+:is(
+  html.data-terminal-document,
+  body.data-terminal-page,
+  html[data-dl-reader]
+)::-webkit-scrollbar-track,
+:is(body.data-terminal-page, html[data-dl-reader]) *::-webkit-scrollbar-track,
+:is(
+  html.data-terminal-document,
+  body.data-terminal-page,
+  html[data-dl-reader]
+)::-webkit-scrollbar-corner,
+:is(body.data-terminal-page, html[data-dl-reader]) *::-webkit-scrollbar-corner {
+  background: var(--dt-scroll-track);
+}
+:is(
+  html.data-terminal-document,
+  body.data-terminal-page,
+  html[data-dl-reader]
+)::-webkit-scrollbar-thumb,
+:is(body.data-terminal-page, html[data-dl-reader]) *::-webkit-scrollbar-thumb {
+  background: var(--dt-scroll-thumb);
+  border: 2px solid var(--dt-scroll-track);
+  border-radius: 4px;
+}
+:is(
+    html.data-terminal-document,
+    body.data-terminal-page,
+    html[data-dl-reader]
+  )::-webkit-scrollbar-thumb:hover,
+:is(body.data-terminal-page, html[data-dl-reader]) *::-webkit-scrollbar-thumb:hover {
+  background: var(--dt-scroll-hover);
+}
+@media (forced-colors: active) {
+  :is(html.data-terminal-document, body.data-terminal-page, html[data-dl-reader]),
+  :is(body.data-terminal-page, html[data-dl-reader]) * {
+    scrollbar-color: auto;
+  }
+}

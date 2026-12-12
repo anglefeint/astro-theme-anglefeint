@@ -13,6 +13,13 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.43.0] - 2026-12-13
+
+- Update `node-html-parser` and add a root `css-what` 8.1.0 override in main and the generated starter. Existing projects need the [root override](UPGRADING.md).
+- Generate localized Fragment detail share cards with a dedicated valley background and optional per-entry `ogImage`. Untitled notes use a bounded excerpt.
+- Add the experimental DL Data archive, topic views, local reading workspace and CRT layout. The default-on route reserves `data` for the theme. PDF previews add `pdfjs-dist`.
+- Organize new starter settings by purpose and provide an optional `config split` migration for supported inline configurations. See the [upgrade notes](UPGRADING.md) and [release record](docs/releases/0.43.0.md).
+
 ## [0.42.0] - 2026-12-08
 
 - Move sweeping Cyber lights out of Blog/Tags into About’s default-off Searchlights action. Activation creates the effect; closing cancels animations and removes its live root and visibility listener. Reusable gradient/image beams and original sweep motion remain available.

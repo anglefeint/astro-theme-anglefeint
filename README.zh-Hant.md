@@ -164,6 +164,8 @@ npm run new-fragment -- --locales en,zh
 
 列表地址為 `/<語言>/fragments/`，例如英文 `/en/fragments/`、中文 `/zh/fragments/`；對應語言首頁有碎片時顯示頭像預覽入口。穩定分享地址使用 `/<語言>/fragments/ID/`，不要把頁碼當成內容身分；改 ID 會影響連結和評論關聯。碎片評論預設關閉。
 
+碎片詳情頁預設依標題和內文摘錄產生分享圖，無標題時只用摘錄。可在單條碎片的 frontmatter 中用 `ogImage` 指定本機圖片、公開路徑或 HTTPS 網址。關閉 `theme.socialImage.enabled` 會停用文章和碎片的自動產生功能，手動設定的圖片仍有效。
+
 操作教學：[發佈一條碎片](https://demo.anglefeint.com/zh-hant/blog/starter-guide-5-fragments/)。欄位參考：[Fragments](https://demo.anglefeint.com/zh-hant/blog/config-fragments/)。
 
 ## 5. 建立自訂頁面

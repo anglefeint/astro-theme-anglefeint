@@ -37,7 +37,7 @@ sync_targets: [translations/docs/DL_DATA.zh-CN.md]
 
 # DL Data
 
-DL Data opens at `/<locale>/data/`; each source retains a permanent `/<locale>/data/AF-000001/` address. The About DL Data button is temporarily an inert `aria-disabled` placeholder with no link or modal action. The experimental page is directly addressable; this source push does not publish an npm version. BaseHead and the generic filesystem/session, native input/renderer and read-only reader used by About are reused. DL Data supplies its own entries and source-window adapter; About's modal, window state, stored preferences and backdrop are not mounted.
+DL Data opens at `/<locale>/data/`; each source retains a permanent `/<locale>/data/AF-000001/` address. The About DL Data button is temporarily an inert `aria-disabled` placeholder with no link or modal action. The shared header links to the experimental page when `theme.dlData.enabled` is true (the default). BaseHead and the generic filesystem/session, native input/renderer and read-only reader used by About are reused. DL Data supplies its own entries and source-window adapter; About's modal, window state, stored preferences and backdrop are not mounted.
 
 ## Site configuration and recursive menus — 2026-12-12
 
@@ -171,7 +171,7 @@ Native windows contain no iframe and make no external requests. Source windows, 
 
 ## Multi-panel correction and close controls — 2026-12-09
 
-The reference contains simultaneously visible information panels. Hiding the native tools behind F2/F5 left the main screen sparse, so files and relations now mount directly in the workspace beside the directory, above a bounded console. F2/F5 focus those panels rather than create duplicates. Mobile stacks the panels in one scrollable workspace; the command surface keeps its own bounded height. Explicit vi/view temporarily takes over the workspace.
+The reference contains simultaneously visible information panels. Hiding the native tools behind F2/F5 left the main screen sparse, so files and relations now mount directly in the workspace beside the directory, above a bounded console. F2 and F5 now toggle an enlarged file or Atlas panel above the console. Up to 720px, the footer switches between directory, files, Atlas and terminal with a separate random action. Terminal search brings results back to Files. The selected file opens with the Open link. Explicit vi/view temporarily takes over the workspace.
 
 Window activation raises/restores the existing dialog and updates selection without executing another asynchronous `open`. This prevents a close gesture from racing with an activation-triggered open that could recreate the closed dialog. Long titles are ellipsized within a zero-minimum-width grid/flex title bar; close controls retain fixed width inside the window edge. Focused native-DOM tests cover initial panel rendering, no default source request, activation/close and focusing tools without duplicate dialogs. Browser appearance remains user-owned validation.
 
@@ -381,7 +381,7 @@ Fictional sources identify Resident Evil Wiki and Project Umbrella as fan refere
 
 ### Shared site chrome and localized interface — 2026-12-12
 
-`DataTerminalLayout.astro` owns the standalone document, BaseHead and shared Header/Footer composition. The data route continues to own the workstation and source payload. `data-terminal-chrome.css` supplies route-scoped green terminal material and compact shared chrome without modifying CommonHeader/CommonFooter or borrowing About’s scene effects. The live workstation flexes into the remaining viewport; short landscape screens allow document scrolling, and the footer remains bounded on mobile. The duplicate return link is removed because global navigation now provides the site entry points.
+`DataTerminalLayout.astro` owns the standalone document, BaseHead and shared Header/Footer composition. The data route continues to own the workstation and source payload. `styles/data-terminal/site-chrome.css` supplies route-scoped layout and existing shared chrome color variables without modifying CommonHeader/CommonFooter or borrowing About’s scene effects. The live workstation flexes into the remaining viewport; short landscape screens allow document scrolling, and the footer remains bounded on mobile. The duplicate return link is removed because global navigation now provides the site entry points.
 
 The existing nine locales now have complete main-interface vocabulary, localized source-window controls and reader progress/navigation strings. Core translations remain in labels.js; interface and reader/control dictionaries live in `data-terminal/i18n/`. Localized chapter headings are projections over stable section IDs and unchanged record membership. Original document titles, collection identities, canon labels, shell commands and paths retain their source identity. Advanced personal-workspace diagnostic exceptions remain developer-oriented English strings. `page-chrome.js` adapts the shared language selector to the live source URL, directory/search/view query and private fragment; personal navigation stays in the fragment. The reader document uses the selected locale rather than forcing every non-Chinese locale to English.
 
@@ -389,7 +389,7 @@ Focused non-browser tests cover nine-locale key coverage, reader controls, immut
 
 ### VT-inspired display skin — 2026-12-12
 
-`data-terminal-vt.css` is the current visual skin imported by DataTerminalLayout, isolated from workstation layout, shared chrome integration and interaction controllers. Its historical reference is the [DEC VT100](https://www.cc.columbia.edu/cu/computinghistory/vt100.html), especially character-cell order and display attributes; ruled panels and the retained F-key bar draw on later DOS file-manager conventions. This is not an exact VT100 simulation: its F keys, green brand palette, web typography, source windows and knowledge views are modern/adapted choices.
+The earlier `data-terminal-vt.css` skin (superseded below) was imported by DataTerminalLayout, isolated from workstation layout, shared chrome integration and interaction controllers. Its historical reference is the [DEC VT100](https://www.cc.columbia.edu/cu/computinghistory/vt100.html), especially character-cell order and display attributes; ruled panels and the retained F-key bar draw on later DOS file-manager conventions. This is not an exact VT100 simulation: its F keys, green brand palette, web typography, source windows and knowledge views are modern/adapted choices.
 
 The skin introduces a narrow dark casing rim, black-green screen, reverse-video panel headings, double-line panel borders, stable ivory keycaps, restrained phosphor title glow and matching shared header/footer rails. Existing monochrome scan texture remains unchanged; there are no added animation loops, fake system metrics, image downloads or display-font dependencies. Responsive structure, navigation, locale data, knowledge content and terminal commands remain owned by their existing modules. Visual review is user-owned; selected technical evidence is formatting, document validation and a production build.
 
@@ -476,3 +476,37 @@ Clicking a top-level sidebar topic summary now only expands/collapses its detail
 ## Local browser check — 2026-12-12
 
 A focused local-browser check covered topic expansion, record selection, Atlas synchronization/zoom, an embedded HTML source, external-opening confirmation and terminal Tab completion. It found a cross-topic chapter bug: clicking a chapter in a different topic applied its record filter to the previous directory. Chapter selection now atomically switches to the owning topic and preserves that chapter filter; top-level topic expansion still does not navigate the centre. Focused controller tests cover the cross-directory transition. Local Astro content caches were regenerated so chapter translations match current schema/data. Online/demo acceptance remains user-owned.
+
+### Green-phosphor material and CSS ownership — 2026-12-12
+
+The current skin follows green-phosphor references, including [cool-retro-term](https://github.com/Swordfish90/cool-retro-term), rather than the preceding olive/ivory treatment. Near-black glass, bright green accents, dark selected rows, localized title glow and a fine static raster replace pale filled headings and cream keycaps. Source documents retain their own appearance; no filter is applied to iframe content.
+
+DataTerminalLayout imports the compatibility entry `styles/data-terminal.css` once. It delegates to `data-terminal/index.css`: `tokens.css` owns the palette, `layout.css` owns geometry/responsiveness, `controls.css` owns component appearance, `phosphor.css` owns replaceable screen material and `site-chrome.css` owns route placement plus existing shared chrome color variables. The native terminal renderer consumes these tokens. Shared Header/Footer retain their component geometry and typography. No new fonts, images or animation loops are introduced; reduced-motion and forced-color support remain.
+
+The local reader's formerly embedded JavaScript CSS is now `data-terminal/reader.css`, loaded through Vite's public `?inline` interface into its isolated iframe. It imports the same palette tokens; native paper surfaces use white instead of cream, without recoloring scanned pixels. Reader loading, paging and zoom logic is unchanged.
+
+### CRT enclosure experiment — 2026-12-12
+
+DataTerminalLayout wraps the shared Header, workstation slot and shared Footer together in `dt-crt-machine` / `dt-crt-glass`: the entire page occupies one screen inside the enclosure. The isolated `crt-shell.css` adds a graphite enclosure, beveled recess, lower ventilation texture, elliptical glass corners, a curved specular highlight and edge shading. One continuous glass/raster layer covers the page screen, including the shared Header/Footer; the workstation has no separate monitor border. This is a CSS depth illusion, not geometric barrel distortion: no ancestor transform/filter is introduced, preserving viewport-fixed source-window positioning and readable text. Mobile reduces the enclosure thickness; forced colors removes decorative surfaces. No new scripts, images or motion are added. The fuller enclosure uses some viewport width and extends page height; the footer remains below the workstation.
+
+### Edge-to-edge enclosure, scrollbars and footer spacing — 2026-12-12
+
+The outer enclosure now has zero margin against the browser viewport, with small 12px top outer corners over a black page background and retained elliptical glass corners. The casing uses an intermediate 16–30px desktop thickness (10px/8px on mobile). Glass depth comes from border-radius, a shallow curved top reflection, edge shading, low-opacity scanlines/RGB phosphor texture and inset/outer box shadows, not transformed content. All textures are static. `scrollbars.css` is shared by the page and local reader: the document root, internal panels and reader use the same dark track and green thumb, with native scrolling and forced-color fallback. Cross-origin source iframe scrollbars remain controlled by their source documents.
+
+CommonFooter exposes inherited CSS variables `--footer-padding-block-start` and `--footer-padding-block-end`, defaulting to its existing 2em/3em spacing. DL Data sets only its footer wrapper to 0.75rem/0.85rem. This deliberately extends the earlier color-only chrome boundary with opt-in vertical spacing; shared footer content and other pages' default layout remain unchanged. No site-config schema or fixed footer height is added.
+
+### Maximized source boundary — 2026-12-12
+
+Maximized source dialogs now fill the visible inner CRT glass, covering shared Header/Footer and terminal bars rather than reserving workstation chrome space. page-chrome.js projects the glass rectangle into viewport insets, updated on scroll, viewport resize and observed chrome/glass resizing. The fixed dialog remains inside the casing, including when the page is scrolled to its footer. Normal source placement, dragging and restore state are unchanged. Focused tests cover top-of-page, footer-scroll and small-screen bounds.
+
+### Continuous terminal surface inside the CRT — 2026-12-12
+
+The new `screen-layout.css` owns the interior adaptation separately from the physical casing: directory, file index, Atlas, console and function bar lose their enclosing rectangles and gaps, retaining only shared column/row separators. At narrower breakpoints the separators follow the stacked layout. Floating source-window outlines and interactive control boundaries remain. Shared Header/Footer keep their implementations but use transparent existing chrome background/border variables so they no longer form inset plates. Glass padding is 6px vertically/0 horizontally, with a single 6px workstation inset (4px on mobile) instead of stacked glass/workstation padding. The outer casing, reflection, source maximize bounds and footer spacing are retained.
+
+The glass has no border, spread-shadow rings or green perimeter highlights; only blurred depth shading and broad surface reflections remain. The physical casing remains separate.
+
+Following feedback on the heavy CRT experiment, the current material keeps scanlines and RGB stripes near the threshold of perception (08 black scanline alpha, 02/04 RGB alpha), removes text color fringing and uses only soft text bloom. Broad reflection and gentle edge shading supply depth without an obvious raster pattern. Shared-header logo text stays bright with reduced glow. The material remains static, pointer-transparent and borderless; source documents are not blurred or recolored, and forced colors removes the glow.
+
+### Returning from search and reading from the Atlas — 2026-12-13
+
+Exit search stays above the panels, including for empty results. Search history entries retain the previous browsing selection, chapter and view. A direct search URL falls back to browsing the current directory. Enlarged desktop panes offer Restore. Search results use a chronology in the Atlas. Selecting a work updates the title and Open link below the map.

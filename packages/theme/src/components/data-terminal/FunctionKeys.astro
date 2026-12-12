@@ -26,5 +26,12 @@ const keys = [
       ))
     }
   </nav>
-  <span class="dt-footer-path" data-footer-path>/archives</span>
+  <nav class="dt-touch-nav" aria-label={labels.commands}>
+    <button type="button" data-pane="directory">{labels.directory}</button>
+    <button type="button" data-pane="files">{labels.fileBrowser}</button>
+    <button type="button" data-pane="graph">{labels.relationMap}</button>
+    <button type="button" data-console-action="random">{labels.random}</button>
+    <button type="button" data-pane="terminal">{labels.terminal}</button>
+  </nav>
+  <span class="dt-footer-path">:q / Esc</span>
 </footer>

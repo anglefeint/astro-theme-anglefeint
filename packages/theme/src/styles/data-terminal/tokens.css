@@ -1,0 +1,44 @@
+/* Shared green-phosphor palette for the workstation and its isolated local reader. */
+html.data-terminal-document,
+body.data-terminal-page,
+html[data-dl-reader] {
+  --dt-bg: #010805;
+  --dt-surface: #020d08;
+  --dt-raised: #051a10;
+  --dt-selected: #0b3920;
+  --dt-line: #205b39;
+  --dt-line-soft: #123820;
+  --dt-line-strong: #42bd75;
+  --dt-text: #99dfb4;
+  --dt-muted: #75b18e;
+  --dt-bright: #c0ffda;
+  --dt-green: #53ff92;
+  --dt-ink: #021109;
+  --dt-glow: #40ff8829;
+  --dt-scroll-track: #020d08;
+  --dt-scroll-thumb: #287d4b;
+  --dt-scroll-hover: #53c480;
+  --dt-font: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --chrome-bg: #020b07;
+  --chrome-border: #205b39;
+  --chrome-link: #a3e9bd;
+  --chrome-active: #53ff92;
+  --chrome-text-muted: #75b18e;
+}
+@media (forced-colors: active) {
+  body.data-terminal-page,
+  html[data-dl-reader] {
+    --dt-bg: Canvas;
+    --dt-surface: Canvas;
+    --dt-raised: Canvas;
+    --dt-selected: Canvas;
+    --dt-line: CanvasText;
+    --dt-line-soft: CanvasText;
+    --dt-line-strong: Highlight;
+    --dt-text: CanvasText;
+    --dt-muted: CanvasText;
+    --dt-bright: CanvasText;
+    --dt-green: Highlight;
+    --dt-ink: Canvas;
+  }
+}

@@ -57,7 +57,7 @@ The 2026-12-12 split preserved the demo's fully resolved configuration field for
 
 ## Optional migration from a single-file config
 
-The source includes `config split`; the npm commands below become available when a package containing this CLI is published. Run them in an existing project with its dependencies (including TypeScript) installed:
+The `config split` command is available from version 0.43.0. Run them in an existing project with its dependencies (including TypeScript) installed:
 
 ```bash
 npx @anglefeint/astro-theme@latest config split --dry-run

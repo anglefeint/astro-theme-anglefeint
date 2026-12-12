@@ -62,7 +62,7 @@ test('starter generation fixes legacy commands, is idempotent and excludes maint
   assert.equal(generated.workspaces, undefined);
   assert.equal(generated.devDependencies.husky, undefined);
   assert.equal(generated.devDependencies.satori, undefined);
-  assert.deepEqual(generated.overrides, { fflate: '0.7.5' });
+  assert.deepEqual(generated.overrides, { fflate: '0.7.5', 'css-what': '8.1.0' });
   assert.deepEqual(buildStarterPackage(source, generated, '^0.2.11'), generated);
   assert.deepEqual(starterPackageDrift(source, generated, '^0.2.11'), []);
   for (const field of ['scripts', 'dependencies', 'devDependencies', 'engines', 'overrides']) {

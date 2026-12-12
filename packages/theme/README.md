@@ -2,6 +2,14 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
+## 0.43.0 highlights
+
+Fragment detail links get a localized JPEG from the title and excerpt, or the excerpt alone. Set `ogImage` on a note to override it. The global `theme.socialImage.enabled` switch controls automatic generation for articles and fragments.
+
+**Existing npm projects:** Merge `"css-what": "8.1.0"` into the root `package.json` overrides alongside `"fflate": "0.7.5"`. Keep any other overrides. Run `npm install` and `npm audit`, then rebuild after upgrading. The new starter supplies both overrides. Installing the theme alone does not update root overrides. The theme also raises the minimum `node-html-parser` version to 9.0.20.
+
+The experimental DL Data archive uses `/<locale>/data/` by default. Disable it with `theme.dlData.enabled: false` if this conflicts with a custom route. New starters organize personal configuration under `src/settings/`. Inline configuration remains supported. Review `npx @anglefeint/astro-theme@latest config split --dry-run` before opting into migration. See the [upgrade guide](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md).
+
 ## Fragment details and terminal preview paging
 
 Each Fragment now has a static `/<locale>/fragments/ID/` page with its own metadata, unchanged comments and optional title inside the original card. Dates/copy/share use that page; old feed hashes remain supported. In the current working source, the homepage window renders six bounded previews per page, shows at most three at a time in an internal scroll area, then loads static JSON on demand for arrow/page-number navigation. Its one-row Matrix footer has an editable page number with a block-cursor cue, a return-arrow jump button usable on mobile, and a short All → archive link. No new setting, dependency or server runtime is required. Fragment full-feed paging and article homepage counts remain independent.

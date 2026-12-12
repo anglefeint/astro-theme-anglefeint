@@ -55,10 +55,13 @@ export function atlasContext(records, topics, state, knowledge = { entities: [],
   // The index may be filtered by a concept; the atlas remains the whole topic.
   const atlasScope = visibleRecords(records, { ...state, recordFilter: undefined, nodeId: '' });
   const dates = atlasScope.filter((record) => record.published);
-  const views = topic?.views || [
-    { id: 'connections', type: 'graph' },
-    ...(dates.length > 1 ? [{ id: 'chronology', type: 'timeline' }] : []),
-  ];
+  const views =
+    state.mode === 'search'
+      ? [{ id: 'chronology', type: 'timeline' }]
+      : topic?.views || [
+          { id: 'connections', type: 'graph' },
+          ...(dates.length > 1 ? [{ id: 'chronology', type: 'timeline' }] : []),
+        ];
   const view = views.find((entry) => entry.id === state.atlasView) || views[0];
   // A visible point is always a real indexed work. Entities only supply headings.
   const nodes = atlasScope;

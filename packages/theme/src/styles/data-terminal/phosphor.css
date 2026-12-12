@@ -1,0 +1,313 @@
+/* Green-phosphor screen material, informed by cool-retro-term's Default Green.
+   No amber/ivory controls, animated noise, whole-page filter or document recoloring. */
+html body.data-terminal-page {
+  color: var(--dt-text);
+  background: var(--dt-bg);
+  color-scheme: dark;
+}
+
+/* Static glass: a dim green screen field, fine raster lines and a soft black rim. */
+.data-terminal-page::after {
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2px, #53ff9205 2px 3px),
+    radial-gradient(ellipse at 50% 45%, transparent 64%, #0006 100%);
+  box-shadow:
+    inset 0 0 38px 8px #000b,
+    inset 0 0 2px #43b36c40;
+}
+.data-terminal-page .dt-system {
+  border: 1px solid var(--dt-line-soft);
+  border-radius: 3px;
+  background: radial-gradient(ellipse at 48% 35%, #092d171c, transparent 75%), var(--dt-bg);
+  box-shadow:
+    inset 0 0 54px #0009,
+    inset 0 0 1px #43b36c2b;
+  font-family: var(--dt-font);
+  letter-spacing: 0.015em;
+  text-shadow: 0 0 5px #4cff8b16;
+}
+.data-terminal-page .dt-header {
+  border-bottom: 1px solid var(--dt-line);
+}
+.data-terminal-page :is(.dt-docked-panel, .dt-directory, .dt-command) {
+  border: 1px solid var(--dt-line);
+  border-radius: 2px;
+  background: #020c07;
+  box-shadow: inset 0 0 26px #0005;
+}
+.data-terminal-page .dt-panel-title,
+.data-terminal-page .dt-directory-heading {
+  border: 0;
+  border-bottom: 1px solid var(--dt-line);
+  border-radius: 0;
+  background: linear-gradient(90deg, #06231380, #020c07 75%);
+  color: var(--dt-green);
+  font-family: var(--dt-font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  text-shadow:
+    0 0 4px #53ff922e,
+    0 0 12px #3aff7a14;
+}
+.data-terminal-page .dt-docked-panel > .dt-panel-title::before {
+  color: var(--dt-muted);
+  border-right: 1px solid var(--dt-line);
+  font-weight: 400;
+  text-shadow: none;
+}
+.data-terminal-page .dt-console-title {
+  border-bottom: 1px solid var(--dt-line);
+  background: #020d08;
+}
+.data-terminal-page .dt-console-title .dt-panel-title {
+  background: transparent;
+  border: 0;
+  color: var(--dt-green);
+}
+.data-terminal-page .dt-console-title button {
+  color: var(--dt-text);
+  border: 1px solid var(--dt-line);
+  border-radius: 2px;
+}
+.data-terminal-page .dt-command [data-command-surface] {
+  text-shadow:
+    0 0 4px #43ff8c25,
+    0 0 10px #43ff8c0d;
+}
+.data-terminal-page .dt-command:focus-within {
+  border-color: var(--dt-line-strong);
+  box-shadow: inset 2px 0 #53ff9280;
+}
+.data-terminal-page .terminal-output__cursor {
+  box-shadow: 0 0 8px #53ff925c;
+}
+.data-terminal-page .dt-directory summary {
+  color: var(--dt-text);
+}
+.data-terminal-page .dt-directory [data-category] > summary {
+  background: transparent;
+  border-bottom: 1px solid var(--dt-line-soft);
+}
+.data-terminal-page .dt-directory [data-category][open] > summary {
+  background: #062513;
+  color: var(--dt-green);
+  border-color: var(--dt-line);
+}
+.data-terminal-page .dt-directory li a {
+  border-left: 1px solid var(--dt-line-soft);
+  color: var(--dt-text);
+  text-shadow: 0 0 4px #4cff8b14;
+}
+.data-terminal-page .dt-directory li a[aria-current='page'] {
+  border-color: var(--dt-green);
+  background: var(--dt-selected);
+  color: var(--dt-bright);
+  box-shadow: inset 2px 0 var(--dt-green);
+}
+.data-terminal-page .dt-directory-chapter > summary {
+  color: var(--dt-text);
+  border-bottom-color: var(--dt-line-soft);
+}
+.data-terminal-page .dt-explorer-path {
+  color: #70d69b;
+  border-bottom: 1px solid var(--dt-line-soft);
+  background: transparent;
+}
+.data-terminal-page .dt-collection-banner {
+  border-left: 2px solid var(--dt-line-strong);
+  background: #04160d;
+}
+.data-terminal-page .dt-collection-banner strong {
+  color: var(--dt-bright);
+  letter-spacing: 0.05em;
+  font-size: 15px;
+  text-shadow: 0 0 7px #53ff9224;
+}
+.data-terminal-page
+  :is(
+    .dt-collection-code,
+    .dt-collection-banner small,
+    .dt-file-id,
+    .dt-file-type,
+    .dt-count,
+    .dt-continuity
+  ) {
+  color: var(--dt-muted);
+  text-shadow: none;
+}
+.data-terminal-page .dt-file-columns {
+  background: #04170c;
+  color: var(--dt-muted);
+  border-block: 1px solid var(--dt-line-soft);
+}
+.data-terminal-page .dt-file-list .dt-file-row {
+  border-bottom: 1px dotted var(--dt-line-soft);
+}
+.data-terminal-page .dt-file-row .dt-file-name {
+  color: var(--dt-bright);
+  font-weight: 400;
+}
+.data-terminal-page .dt-file-row:hover {
+  background: #082b17;
+}
+.data-terminal-page .dt-file-list [aria-pressed='true'] {
+  background: var(--dt-selected);
+  color: var(--dt-bright);
+  box-shadow: inset 3px 0 var(--dt-green);
+}
+.data-terminal-page
+  .dt-file-list
+  [aria-pressed='true']
+  :is(.dt-file-name, .dt-file-id, .dt-file-type, .dt-continuity) {
+  color: var(--dt-bright);
+}
+.data-terminal-page .dt-file-section {
+  color: #8beeb0;
+  border-top: 1px solid var(--dt-line);
+  background: #04120a;
+}
+.data-terminal-page :is(.dt-atlas-views, .dt-atlas-tree) {
+  background: transparent;
+}
+.data-terminal-page .dt-atlas-view-buttons [aria-pressed='true'] {
+  background: #082a16;
+  color: var(--dt-green);
+  border-color: var(--dt-line-strong);
+  box-shadow: inset 0 -1px var(--dt-green);
+}
+.data-terminal-page .dt-atlas-tree > details {
+  border-color: var(--dt-line-soft);
+  border-radius: 0;
+}
+.data-terminal-page .dt-atlas-tree summary {
+  color: var(--dt-bright);
+  border-bottom: 1px solid var(--dt-line-soft);
+}
+.data-terminal-page .dt-atlas-tree button {
+  color: var(--dt-text);
+  border-radius: 0;
+}
+.data-terminal-page .dt-atlas-tree button[aria-pressed='true'] {
+  color: var(--dt-bright);
+  background: var(--dt-selected);
+  border-left: 2px solid var(--dt-green);
+}
+.data-terminal-page .dt-relation-node {
+  border-color: #288952;
+  border-radius: 2px;
+  background: #03170c;
+  box-shadow: inset 0 0 14px #0b422111;
+}
+.data-terminal-page .dt-relation-node[aria-pressed='true'] {
+  border-color: var(--dt-green);
+  background: #0b3520;
+  box-shadow: 0 0 12px #53ff921d;
+}
+.data-terminal-page .dt-atlas-stage {
+  color: #7ae7a6;
+  border-color: var(--dt-line-strong);
+}
+.data-terminal-page .dt-function-bar {
+  border: 1px solid var(--dt-line);
+  border-radius: 2px;
+  background: #031209;
+}
+.data-terminal-page .dt-function-bar button {
+  color: var(--dt-text);
+}
+.data-terminal-page .dt-function-bar kbd {
+  border: 1px solid #34995b;
+  border-bottom: 2px solid #123c23;
+  border-radius: 2px;
+  background: #062416;
+  color: var(--dt-green);
+  box-shadow: 0 0 5px #53ff9212;
+  text-shadow: 0 0 5px #53ff9222;
+  font-weight: 600;
+}
+.data-terminal-page .dt-function-bar button:hover {
+  border-color: var(--dt-line-strong);
+  background: #082b17;
+}
+.data-terminal-page .dt-source-tab,
+.data-terminal-page .dt-viewer,
+.data-terminal-page .dt-viewer-bar {
+  border-radius: 3px;
+}
+.data-terminal-page .dt-source-tab {
+  border: 1px solid var(--dt-line);
+  background: var(--dt-surface);
+}
+.data-terminal-page .dt-source-tab:has([aria-pressed='true']) {
+  border-color: var(--dt-line-strong);
+  background: #082b17;
+  box-shadow: inset 0 -1px var(--dt-green);
+}
+.data-terminal-page .dt-source-tab [aria-pressed='true'],
+.data-terminal-page .dt-source-tab:has([aria-pressed='true']) [data-close-tab],
+.data-terminal-page .dt-source-tab [aria-pressed='true']::before,
+.data-terminal-page .dt-source-tab [aria-pressed='true']::after {
+  color: var(--dt-green);
+}
+.data-terminal-page .dt-viewer {
+  border: 1px solid var(--dt-line-strong);
+}
+.data-terminal-page .dt-viewer-bar {
+  background: linear-gradient(90deg, #082b17, #020c07 80%);
+  border-bottom: 1px solid var(--dt-line);
+}
+.data-terminal-page .dt-viewer-bar h2 {
+  color: var(--dt-bright);
+}
+.data-terminal-page .dt-viewer-bar button {
+  border-left: 1px solid var(--dt-line-soft);
+}
+.data-terminal-page :is(.dt-source-fallback, .dt-source-loading) {
+  background: var(--dt-surface);
+  border-color: var(--dt-line-soft);
+  color: var(--dt-text);
+}
+.data-terminal-page .dt-system :is(a, button, summary, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--dt-green);
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .data-terminal-page * {
+    scroll-behavior: auto;
+  }
+}
+@media (forced-colors: active) {
+  .data-terminal-page::after {
+    display: none;
+  }
+  .data-terminal-page .dt-system,
+  .data-terminal-page
+    :is(
+      .dt-docked-panel,
+      .dt-directory,
+      .dt-command,
+      .dt-panel-title,
+      .dt-console-title,
+      .dt-file-columns,
+      .dt-file-section,
+      .dt-function-bar,
+      .dt-viewer-bar,
+      .dt-source-tab,
+      .dt-relation-node
+    ) {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  .data-terminal-page
+    .dt-system
+    :is(a, button, kbd, summary, span, strong, [data-command-surface]) {
+    color: CanvasText;
+    text-shadow: none;
+    box-shadow: none;
+  }
+}

@@ -8,7 +8,6 @@ import DataTerminalLayout from '../../../layouts/DataTerminalLayout.astro';
 import FunctionKeys from '../../../components/data-terminal/FunctionKeys.astro';
 import DataRecord from '../../../components/data-terminal/DataRecord.astro';
 import '../../../styles/terminal.css';
-import '../../../styles/data-terminal.css';
 import { ENABLED_LOCALES, DEFAULT_LOCALE, localePath } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import { localizeRecords, localizeKnowledge } from '../../../scripts/data-terminal/i18n/content.js';
@@ -87,6 +86,8 @@ const payload = JSON.stringify({
   <main class="dt-system" data-terminal>
     <h1 class="dt-sr">DL Data</h1>
     <header class="dt-header">
+      <button type="button" data-reset hidden>← {labels.exitSearch}</button>
+      <button type="button" data-restore-pane>↙ {labels.restore}</button>
       <div class="dt-source-tabs" data-source-tabs role="toolbar" aria-label={labels.tabs} hidden>
       </div>
     </header>
@@ -107,7 +108,6 @@ const payload = JSON.stringify({
             <h2 data-results-title></h2><ul data-results></ul><p data-no-results hidden>
               {labels.empty}
             </p>
-            <button type="button" data-reset>/archives ↵</button>
           </section>
         </div>
       </nav>
@@ -135,11 +135,10 @@ const payload = JSON.stringify({
         hidden
       >
         <div class="dt-console-title">
-          <h2 class="dt-panel-title">&gt;_ {labels.terminal}</h2><button
-            type="button"
-            data-console-toggle
-            aria-controls="dt-console"
-            aria-expanded="false">{labels.expandTerminal}</button
+          <h2 class="dt-panel-title">&gt;_ {labels.terminal}</h2>
+          <button type="button" data-touch-search>{labels.search}</button>
+          <button type="button" data-console-toggle aria-controls="dt-console" aria-expanded="false"
+            >{labels.expandTerminal}</button
           >
         </div>
         <div data-command-surface aria-hidden="true"></div>

@@ -275,6 +275,8 @@ Tag result pages keep separate `TagResults.astro` page composition and `tag-resu
 
 Fragment detail cards use the 1200×630 `fragment-space-v12.webp` valley artwork. The left gradient supports up to four lines of untitled text or two lines of title and three of excerpt. The site name, localized Fragment label, author and UTC date frame the text. The credit follows `theme.footer.showCredits`. This build-time JPEG does not change the page background.
 
+碎片详情页分享图使用第十二版峡谷底图。无标题时正文最多四行，有标题时最多两行标题和三行摘录。构建时输出 JPEG，标注站点、当前语言的碎片名称、作者和 UTC 日期，主题署名遵循 `theme.footer.showCredits`。页面背景保持不变。
+
 ## Shared footer
 
 The shared footer uses understated inherited-color Anglefeint and Astro links, separated by middle dots after the build year and site title. Text wraps naturally on narrow screens and links retain visible keyboard focus. `theme.footer.showCredits: false` removes both credits without hiding copyright or custom tagline text. There is no mandatory attribution banner or added animation.
@@ -814,12 +816,52 @@ DL Data 通过独立页面样式给共享 Header／Footer 换上近黑绿色终�
 
 ### DL Data VT-inspired display skin — 2026-12-12
 
-The current terminal material lives in `data-terminal-vt.css`, imported after the structural/chrome styles by DataTerminalLayout. DEC VT100 character-cell order and reverse-video attributes inform the screen; later DOS file-manager furniture informs the double rules and ivory F-key caps. The green palette belongs to Anglefeint, not a claim to reproduce an original VT100 phosphor option. The original static scan texture is preserved. The skin adds a narrow casing rim, black-green field, inverse headings, sharper selected rows and square source-window rails without changing state, adding effects or importing historical artwork. CJK text retains readable system monospace fallbacks; the responsive rules and reduced-motion behavior remain active.
+The earlier terminal material (superseded by the green-phosphor section below) lived in `data-terminal-vt.css`, imported after the structural/chrome styles by DataTerminalLayout. DEC VT100 character-cell order and reverse-video attributes inform the screen; later DOS file-manager furniture informs the double rules and ivory F-key caps. The green palette belongs to Anglefeint, not a claim to reproduce an original VT100 phosphor option. The original static scan texture is preserved. The skin adds a narrow casing rim, black-green field, inverse headings, sharper selected rows and square source-window rails without changing state, adding effects or importing historical artwork. CJK text retains readable system monospace fallbacks; the responsive rules and reduced-motion behavior remain active.
 
-当前终端材质由独立 data-terminal-vt.css 管理，在结构与全局导航适配样式之后引入。参考 VT100 字符秩序与反白属性，并结合 DOS 文件管理器的框线、奶油色 F 键帽；绿色是品牌延续，不宣称复刻 VT100 原机荧光粉。保留原有静态扫描纹理，增加窄机壳、黑绿底、反白标题和方形窗口栏，不改状态、不增加特效或历史图片。中日韩文本保留系统等宽字体回退，沿用响应式与 reduced-motion 支持。
+此前的终端材质（已由下述绿磷光方案取代）由独立 data-terminal-vt.css 管理，在结构与全局导航适配样式之后引入。参考 VT100 字符秩序与反白属性，并结合 DOS 文件管理器的框线、奶油色 F 键帽；绿色是品牌延续，不宣称复刻 VT100 原机荧光粉。保留原有静态扫描纹理，增加窄机壳、黑绿底、反白标题和方形窗口栏，不改状态、不增加特效或历史图片。中日韩文本保留系统等宽字体回退，沿用响应式与 reduced-motion 支持。
 
 ### DL Data chrome: color-only reuse correction — 2026-12-12
 
 The global Header/Footer keep their standard component geometry and typography on DL Data. Route CSS supplies existing chrome/language color variables only; no logo pseudo-content, custom navigation keycaps, reduced header height, reshaped menus, horizontal footer rewrite or footer clipping remains. The VT display treatment is scoped to the workstation, with its font isolated from global site chrome. The components' public props remain unchanged. This corrects the preceding DL Data chrome/VT notes where they described bespoke shared-site rails.
 
 DL Data 的全局 Header／Footer 保持组件原有结构、排版与字体，只通过现成 CSS 配色变量跟随页面。不再添加 Logo 伪元素、键帽导航、压缩页头、重塑菜单、横排重写页脚或裁剪页脚。VT 处理限定在工作区，终端字体不影响站点页头页脚；公共 Props 不变。此前相关视觉记录中的定制硬件栏描述据此修正。
+
+### DL Data green-phosphor skin and stylesheet boundaries — 2026-12-12
+
+The current screen follows green CRT references and [cool-retro-term](https://github.com/Swordfish90/cool-retro-term): near-black glass, luminous green accents, dark selected rows and local text glow replace olive/ivory panels. The public data-terminal.css entry delegates to data-terminal/index.css, composing tokens, layout, controls, phosphor and site-chrome styles. Layout has no color literals. Shared Header/Footer use their existing color variables, preserving their typography and geometry. Reader CSS is separately injected into the local reader iframe through Vite ?inline and shares palette tokens; paper is white, scanned images and remote documents are unchanged. Static raster and glass edges add no animation loop, image asset or display-font dependency. Existing responsive, reduced-motion and forced-color behavior remains.
+
+当前屏幕参考绿色 CRT 和 cool-retro-term：近黑玻璃底、亮绿强调、暗绿选中行与局部文字微光，取代偏黄绿和奶油色面板。公开 data-terminal.css 入口委托 data-terminal/index.css，组合 tokens、layout、controls、phosphor、site-chrome 样式；布局层不含颜色字面量。共享 Header／Footer 仅消费既有配色变量，保持字体与结构。阅读器样式通过 Vite ?inline 独立注入本地 iframe，共用配色变量；纸面为白色，扫描件和外部资料保持原样。静态扫描纹理与玻璃暗边不增加动画循环、图片资源或显示字体依赖，保留响应式、reduced-motion 和强制颜色支持。
+
+### DL Data CRT enclosure — 2026-12-12
+
+An isolated `data-terminal/crt-shell.css` styles two layout wrappers around the entire page: a graphite beveled case and apparently convex glass, using static gradients, elliptical corners and inset/outer shadows. The existing shared Header/Footer and workstation share one glass screen inside the outer case; shared component geometry is retained. Scan texture is confined to the glass, with pointer-transparent highlights above the interface. Text and source pixels are not warped or filtered; fixed source dialogs retain viewport positioning. Mobile uses thinner casing and forced colors removes decorative layers. This trades a little workspace width for a more physical terminal presence without new effects scripts or animation.
+
+独立 data-terminal/crt-shell.css 为整个页面的两层包装提供石墨色倒角机壳与视觉凸面玻璃，通过静态渐变、椭圆边角和内外阴影实现。全局 Header／Footer 与工作区一起放在外层机壳内，共用一块玻璃屏幕，保持原组件结构。扫描纹理限定于玻璃，高光覆盖层不拦截操作。文字、资料像素不做畸变或滤镜处理，固定资料窗口继续按视口定位。移动端缩薄边框，强制颜色模式关闭装饰层。以少量工作区横向空间换取实体终端感，不增加特效脚本或动画。
+
+### DL Data enclosure fit and chrome spacing — 2026-12-12
+
+The enclosure is edge-to-edge with zero outer margin, small rounded top corners exposing black and an intermediate 16–30px desktop bezel; the elliptical inner glass uses a shallow curved reflection, shaded edges and static low-opacity scanline/RGB texture. A shared scrollbars.css styles native document/panel/local-reader scrollbars consistently; it does not cross external iframe boundaries. CommonFooter now offers --footer-padding-block-start/end, keeping the original 2em/3em defaults; DL Data opts into 0.75rem/0.85rem through its wrapper. This is an intentional spacing extension to the earlier color-only reuse contract, preserving other pages and shared footer content.
+
+机壳保持零外边距，顶部外角小圆角露出少量黑底，桌面边框厚度调整为中间值 16–30px；内层椭圆玻璃增加浅弧反光、边缘暗部和静态低透明度扫描线／RGB 纹理。共用 scrollbars.css 统一文档、面板和本地阅读器的原生滚动条，不跨越外部 iframe 边界。CommonFooter 新增 --footer-padding-block-start/end，默认仍为原来的 2em／3em；DL Data 通过包装变量设为 0.75rem／0.85rem。这是在此前仅颜色复用约定上明确增加间距覆盖，其他页面和共享页脚内容保持原样。
+
+### DL Data continuous screen interior — 2026-12-12
+
+`data-terminal/screen-layout.css` removes inset panel furniture inside the CRT, using shared dividers instead of independent directory/index/Atlas/console outlines. The shared Header/Footer blend into glass through transparent existing chrome background/border tokens; source-window outlines remain functional. Zero horizontal glass padding plus one 6px workstation inset (4px mobile) replaces stacked gutters; casing thickness and static glass material stay intact. No new layout script or shared-component implementation is introduced.
+
+独立 data-terminal/screen-layout.css 将 CRT 内的目录、索引、图集和命令区外框改为共用分隔线。共享 Header／Footer 通过既有 chrome 背景／边线变量透明化融入玻璃；资料浮窗保留功能边框。玻璃左右留白为零、工作区仅一层 6px 内距（移动端 4px），消除叠加边距，保留机壳厚度与静态玻璃材质。不增加布局脚本或共享组件实现。
+
+The inner glass border, spread-shadow rings and green perimeter highlights are removed; soft shading and broad reflections retain depth without a second frame.
+
+移除玻璃内框、实线阴影圈和绿色内沿描边，以柔和阴影及大范围反光保留纵深，避免第二层边框。
+
+After the heavy CRT experiment, the current skin uses barely perceptible scanline/RGB texture, soft reflections and edge shading, without text color fringing; the shared-header logo stays bright with restrained bloom. All material remains static and borderless, with forced-color fallback; remote/source document pixels are unchanged.
+
+重 CRT 实验后，当前改为近乎不可察觉的扫描线／RGB 纹理、柔和反光与边缘暗部，移除文字色散，页头 Logo 保持明亮并收敛光晕；保持静态、无内框及强制颜色回退，不改变资料像素。
+
+On DL Data, F2 and F5 toggle a larger file or Atlas panel. At 720px and below, a touch bar switches between mounted panels and offers random discovery.
+
+DL Data 的 F2、F5 可切换文件或图集的放大状态。720px 及以下使用触控栏切换现有面板，保留随机发现。
+
+The Atlas header pairs a topic with its record count. A single view needs no selector. The selected title and Open link remain under the visualization.
+
+图集顶部显示主题和资料数，只有一个视图时隐藏选择器。图下方显示选中作品和打开入口。

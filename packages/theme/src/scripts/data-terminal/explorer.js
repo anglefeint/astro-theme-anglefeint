@@ -89,14 +89,17 @@ export function createNativeExplorer({
       fileSignature = signature;
       if (!matches.some((record) => record.recordId === selectedId))
         selectedId = matches[0]?.recordId;
+      const topic =
+        state.mode !== 'search' && topics.find((topic) => topic.category === state.category);
+      const title = topic?.title || categoryLabel(state.category, locale);
+      const node = state.nodeId && knowledge.entities.find((entity) => entity.id === state.nodeId);
       const path = element(
         'div',
         state.mode === 'search'
           ? `$ search ${state.query}`
-          : `${state.cwd || '/archives'} $ ls${state.nodeId ? ` // ${knowledge.entities.find((entity) => entity.id === state.nodeId)?.label || state.nodeId}` : ''}`,
+          : [title, node?.label || state.nodeId].filter(Boolean).join(' / ') || '$ ls',
         'dt-explorer-path'
       );
-      const topic = topics.find((topic) => topic.category === state.category);
       if (topic?.collection) {
         path.classList.add('dt-collection-banner');
         path.replaceChildren(
@@ -112,7 +115,6 @@ export function createNativeExplorer({
       const panes = element('div', undefined, 'dt-file-panes');
       const dirs = element('nav', undefined, 'dt-file-dirs');
       dirs.setAttribute('aria-label', labels.directory);
-      dirs.append(button('/archives', 'directory', ''));
       for (const category of categories(records)) {
         const entry = button(
           `▸ ${topics.find((topic) => topic.category === category)?.title || categoryLabel(category, locale)}  ${visibleRecords(records, { category }).length}`,
@@ -178,13 +180,9 @@ export function createNativeExplorer({
       const footer = element('div', undefined, 'dt-explorer-footer');
       const actions = element('div');
       actions.dataset.fileActions = '';
-      footer.append(
-        element(
-          'span',
-          `${matches.length} / ${activeRecords(records).length} · ${labels.fileKeys}`
-        ),
-        actions
-      );
+      const count = element('span', `${matches.length} / ${activeRecords(records).length}`);
+      count.append(element('span', ` · ${labels.fileKeys}`, 'dt-keyboard-hint'));
+      footer.append(count, actions);
       host.replaceChildren(path, panes, footer);
       select(selectedId);
     }
@@ -195,9 +193,10 @@ export function createNativeExplorer({
         'div',
         state.mode === 'search'
           ? `? ${state.query}`
-          : `/atlas${state.category ? `/${state.category}` : ''}`,
+          : context.topic?.title || categoryLabel(state.category, locale) || labels.directory,
         'dt-explorer-path'
       );
+      path.append(element('span', `${context.nodes.length} ${labels.recordNodes}`));
       const signature = JSON.stringify([
         state.category,
         state.mode,
@@ -209,6 +208,12 @@ export function createNativeExplorer({
         context.groups,
       ]);
       const highlight = () => {
+        const actions = host.querySelector('[data-atlas-actions]');
+        if (actions && context.current) {
+          const link = sourceLink(context.current);
+          link.title = context.current.title;
+          actions.replaceChildren(element('strong', context.current.title), link);
+        }
         host.querySelectorAll('[data-explorer-action]').forEach((node) => {
           if (node.dataset.explorerAction === 'atlas-select')
             node.setAttribute(
@@ -265,13 +270,12 @@ export function createNativeExplorer({
                 : labels.published
         )
       );
-      footer.append(
-        element(
-          'span',
-          `${context.nodes.length} ${labels.recordNodes} · ${context.nodes.length} ${labels.nodeCount}`
-        )
-      );
+      const actions = element('div');
+      actions.dataset.fileActions = '';
+      actions.dataset.atlasActions = '';
+      footer.append(actions);
       host.replaceChildren(path, controls, content, footer);
+      if (!context.nodes.length) content.replaceChildren(element('p', labels.empty));
       if (context.view.type === 'graph')
         mountAtlasZoom(content, { controls, labels, signal: panEvents.signal });
       highlight();

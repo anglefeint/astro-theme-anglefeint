@@ -21,9 +21,11 @@ export function buildStarterPackage(source, previous, themeRange) {
   result.anglefeint = { projectSchema: 1 };
   result.scripts = { ...STARTER_SCRIPTS };
   result.dependencies = { astro: source.dependencies.astro, '@anglefeint/astro-theme': themeRange };
-  // Distribute the rendering dependency patch, not maintainer-only ESLint overrides.
-  const renderingOverride = source.overrides?.fflate;
-  if (renderingOverride) result.overrides = { fflate: renderingOverride };
+  // Only distribute runtime fixes. ESLint overrides belong to the maintainer root.
+  const runtimeOverrides = Object.fromEntries(
+    Object.entries(source.overrides ?? {}).filter(([key]) => ['fflate', 'css-what'].includes(key))
+  );
+  if (Object.keys(runtimeOverrides).length) result.overrides = runtimeOverrides;
   else delete result.overrides;
   result.devDependencies = Object.fromEntries(
     ['@astrojs/check', 'typescript'].map((name) => [name, source.devDependencies[name]])

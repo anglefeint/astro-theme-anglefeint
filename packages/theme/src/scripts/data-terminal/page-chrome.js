@@ -14,6 +14,16 @@ export function dataLocaleHref(targetHref, currentHref) {
   target.hash = current.hash;
   return target.href;
 }
+// The visible glass is the maximized window's boundary, including shared chrome.
+export function screenInsets(rect, width, height) {
+  const clamp = (value, maximum) => Math.max(0, Math.min(value, maximum));
+  return {
+    top: Math.ceil(clamp(rect.top + 2, height)),
+    right: Math.ceil(clamp(width - rect.right + 2, width)),
+    bottom: Math.ceil(clamp(height - rect.bottom + 2, height)),
+    left: Math.ceil(clamp(rect.left + 2, width)),
+  };
+}
 export function mountDataChrome(root, location) {
   if (!root || root.dataset.languageReady) return;
   root.dataset.languageReady = 'true';
@@ -26,11 +36,22 @@ export function mountDataChrome(root, location) {
   root.addEventListener('pointerdown', sync);
   root.addEventListener('change', sync, true);
   const doc = root.ownerDocument;
+  const viewport = doc.defaultView;
+  const glass = viewport ? root.closest('.dt-crt-glass') : undefined;
   const system = doc.querySelector('[data-terminal]');
   const titleBar = system?.querySelector('.dt-header');
   const functionBar = system?.querySelector('.dt-function-bar');
   const size = () => {
     if (!system || !titleBar) return;
+    if (glass) {
+      const insets = screenInsets(
+        glass.getBoundingClientRect(),
+        viewport.innerWidth,
+        viewport.innerHeight
+      );
+      for (const [edge, value] of Object.entries(insets))
+        system.style.setProperty(`--dt-screen-${edge}`, `${value}px`);
+    }
     system.style.setProperty(
       '--dt-site-header-height',
       `${Math.ceil(root.getBoundingClientRect().height)}px`
@@ -46,11 +67,16 @@ export function mountDataChrome(root, location) {
   };
   size();
   const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(size);
-  for (const element of [root, titleBar, functionBar]) if (element) observer?.observe(element);
+  for (const element of [root, titleBar, functionBar, glass])
+    if (element) observer?.observe(element);
+  viewport?.addEventListener('scroll', size, { passive: true });
+  viewport?.addEventListener('resize', size);
   doc.addEventListener(
     'astro:before-swap',
     () => {
       observer?.disconnect();
+      viewport?.removeEventListener('scroll', size);
+      viewport?.removeEventListener('resize', size);
       root.removeEventListener('focusin', sync);
       root.removeEventListener('pointerdown', sync);
       root.removeEventListener('change', sync, true);

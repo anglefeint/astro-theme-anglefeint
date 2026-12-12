@@ -1,0 +1,64 @@
+/* Existing global Header/Footer, adapted only through route-scoped CSS tokens. */
+html body.data-terminal-page {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.data-terminal-page .dt-system {
+  flex: 0 0 auto;
+  height: max(720px, calc(100dvh - var(--dt-site-header-height, 70px)));
+  min-height: 0;
+}
+.dt-site-header,
+.dt-site-footer {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 45;
+  --bg: var(--chrome-bg);
+  color: var(--chrome-link);
+}
+.dt-site-header .social-links {
+  --lang-label-color: var(--dt-muted);
+  --lang-select-bg: var(--dt-surface);
+  --lang-select-arrow: var(--dt-green);
+  --lang-select-text: var(--dt-text);
+  --lang-select-border: var(--dt-line);
+  --lang-select-focus-border: var(--dt-green);
+  --lang-select-focus-ring: var(--dt-glow);
+  --lang-select-option-bg: var(--dt-surface);
+  --lang-select-option-text: var(--dt-text);
+}
+.data-terminal-page .dt-site-header h2 a {
+  color: var(--dt-bright);
+  text-shadow:
+    0 0 2px #aaffcc40,
+    0 0 8px #53ff9226;
+}
+@media (forced-colors: active) {
+  .data-terminal-page .dt-site-header h2 a {
+    color: LinkText;
+    text-shadow: none;
+  }
+}
+.data-terminal-page .dt-site-footer {
+  --footer-padding-block-start: 0.75rem;
+  --footer-padding-block-end: 0.85rem;
+}
+@media (max-width: 720px) {
+  .data-terminal-page .dt-system {
+    height: max(600px, calc(100dvh - var(--dt-site-header-height, 56px)));
+  }
+}
+.data-terminal-page .dt-viewer {
+  max-height: calc(100dvh - var(--dt-safe-top) - var(--dt-safe-bottom, 56px));
+}
+.data-terminal-page .dt-viewer[data-source-maximized] {
+  inset: var(--dt-screen-top, 16px) var(--dt-screen-right, 16px) var(--dt-screen-bottom, 16px)
+    var(--dt-screen-left, 16px);
+  width: auto;
+  height: auto;
+  max-height: none;
+}

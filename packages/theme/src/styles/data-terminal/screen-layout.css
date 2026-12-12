@@ -1,0 +1,187 @@
+/* Inside the physical glass: one continuous terminal surface, separated by rules.
+   Floating source windows keep their own borders and controls. */
+.data-terminal-page :is(.dt-site-header, .dt-site-footer) {
+  --chrome-bg: transparent;
+  --chrome-border: transparent;
+}
+.data-terminal-page .dt-system,
+.data-terminal-page .dt-workspace {
+  gap: 0;
+}
+.data-terminal-page .dt-header {
+  border: 0;
+}
+.data-terminal-page :is(.dt-directory, .dt-docked-panel, .dt-command, .dt-function-bar) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.data-terminal-page :is(.dt-directory, .dt-docked-files) {
+  border-inline-end: 1px solid var(--dt-line);
+}
+.data-terminal-page :is(.dt-command, .dt-function-bar) {
+  border-top: 1px solid var(--dt-line);
+}
+.data-terminal-page .dt-panel-title {
+  margin: 0;
+  background: transparent;
+}
+.data-terminal-page .dt-directory [data-category] {
+  margin-inline: 2px;
+}
+.data-terminal-page .dt-directory-chapter {
+  margin-inline: 2px;
+}
+@media (max-width: 1100px) {
+  .data-terminal-page .dt-docked-files {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--dt-line);
+  }
+}
+@media (max-width: 720px) {
+  .data-terminal-page .dt-directory {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--dt-line);
+  }
+}
+
+/* Desktop function keys enlarge a mounted panel. Narrow screens show one pane. */
+.dt-function-bar nav.dt-touch-nav,
+.dt-console-title [data-touch-search] {
+  display: none;
+}
+.data-terminal-page .dt-function-bar button[aria-pressed='true'] {
+  background: var(--dt-selected);
+  color: var(--dt-bright);
+  box-shadow: inset 0 -2px var(--dt-green);
+}
+.dt-system[data-pane]:not([data-terminal-reading]) .dt-workspace {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--dt-console-height, 132px);
+  overflow: hidden;
+}
+.dt-system[data-pane] .dt-workspace > :is(.dt-directory, .dt-docked-panel, .dt-command) {
+  grid-column: 1;
+  grid-row: auto;
+  border-inline-end: 0;
+  border-bottom: 0;
+}
+.dt-system[data-pane]:not([data-terminal-reading])
+  .dt-workspace
+  > :is(.dt-directory, .dt-docked-panel) {
+  display: none;
+}
+.dt-system[data-pane='files']:not([data-terminal-reading]) .dt-workspace > .dt-docked-files,
+.dt-system[data-pane='graph']:not([data-terminal-reading]) .dt-workspace > .dt-docked-graph {
+  display: grid;
+}
+@media (max-width: 720px) {
+  .data-terminal-page .dt-crt-glass > .dt-system[data-pane] {
+    height: max(360px, calc(100dvh - var(--dt-site-header-height, 56px) - 16px));
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dt-system[data-pane]:not([data-terminal-reading]) .dt-workspace {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .dt-system[data-pane='directory']:not([data-terminal-reading]) .dt-workspace > .dt-directory {
+    display: block;
+    max-height: none;
+  }
+  .dt-system[data-pane]:not([data-pane='terminal'], [data-terminal-reading]) .dt-command,
+  .dt-system[data-pane] .dt-function-bar nav:not(.dt-touch-nav),
+  .dt-system[data-pane] .dt-keyboard-hint,
+  .dt-system[data-pane] .dt-file-columns,
+  .dt-system[data-pane] [data-console-toggle] {
+    display: none;
+  }
+  .dt-system[data-pane]:not([data-terminal-reading]) .dt-console-title [data-touch-search] {
+    display: block;
+    min-height: 44px;
+  }
+  .dt-system[data-pane]:not([data-terminal-reading]) nav.dt-touch-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .data-terminal-page .dt-touch-nav button {
+    justify-content: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    line-height: 1.2;
+    padding: 4px 2px;
+  }
+  .dt-system[data-pane] .dt-explorer-footer :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Keep the way back above long result lists and enlarged panels. */
+.dt-header [data-restore-pane] {
+  display: none;
+}
+@media (min-width: 721px) {
+  .dt-system[data-pane] [data-reset][hidden] + [data-restore-pane] {
+    display: inline-flex;
+  }
+}
+.data-terminal-page .dt-header :is([data-reset], [data-restore-pane]) {
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  color: var(--dt-green);
+  background: transparent;
+}
+.data-terminal-page .dt-header :is([data-reset], [data-restore-pane]):hover {
+  background: var(--dt-selected);
+}
+.dt-atlas > .dt-explorer-path,
+.dt-atlas [data-atlas-actions] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dt-atlas > .dt-explorer-path span,
+.dt-atlas [data-atlas-actions] a {
+  flex: none;
+  color: var(--dt-muted);
+}
+.dt-atlas [data-atlas-actions] {
+  width: 100%;
+  min-width: 0;
+}
+.dt-atlas [data-atlas-actions] strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dt-bright);
+}
+.dt-atlas [data-atlas-actions]:empty {
+  display: none;
+}
+.dt-atlas .dt-atlas-zoom-space {
+  margin-inline: auto;
+}
+.data-terminal-page .dt-atlas .dt-atlas-view-buttons button {
+  border: 0;
+  background: transparent;
+  padding-inline: 8px;
+}
+.dt-atlas .dt-atlas-view-buttons button::before,
+.dt-atlas .dt-atlas-view-buttons button::after {
+  content: none;
+}
+.dt-atlas .dt-atlas-view-buttons button:only-child {
+  display: none;
+}
+.dt-atlas .dt-atlas-views:not(:has(button + button)) {
+  display: none;
+}
+.dt-atlas:not(:has(.dt-atlas-views button + button)) {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}

@@ -135,7 +135,8 @@ const footerLinks = [...(THEME.FOOTER?.LINKS ?? []), ...extraLinks];
     outline-offset: 3px;
   }
   footer {
-    padding: 2em 1em 3em 1em;
+    padding-block: var(--footer-padding-block-start, 2em) var(--footer-padding-block-end, 3em);
+    padding-inline: 1em;
     background: var(--chrome-bg, var(--bg));
     border-top: 1px solid var(--chrome-border, rgb(var(--border)));
     color: var(--chrome-text-muted, rgb(var(--text-muted)));

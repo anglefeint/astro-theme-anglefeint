@@ -334,6 +334,20 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     await command('files');
     await command('graph');
     assert.equal(viewers().length, 1); // Tools focus the mounted panels, not duplicate dialogs.
+    const priorRecord = globalThis.location.pathname;
+    const priorView = globalThis.location.searchParams.get('view');
+    await command('search Other');
+    await command('search Missing');
+    const reset = f.node('button');
+    reset.closest = (selector) => (selector === '[data-reset]' ? reset : null);
+    const leave = new globalThis.Event('click');
+    Object.defineProperties(leave, { target: { value: reset }, button: { value: 0 } });
+    root.dispatchEvent(leave);
+    await tick();
+    assert.equal(globalThis.location.searchParams.has('q'), false);
+    assert.equal(globalThis.location.pathname, priorRecord);
+    assert.equal(globalThis.location.searchParams.get('view'), priorView);
+    assert.equal(selectors.get('[data-tree]').hidden, false);
     await command('search Source');
     const resultList = selectors.get('[data-results]');
     const stableResult = resultList.children[0];

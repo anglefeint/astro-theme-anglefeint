@@ -164,6 +164,8 @@ Dateien liegen in `src/content/fragments/<locale>/`, etwa `2026-11-13-aB3dE6gH.m
 
 Listen liegen unter `/<locale>/fragments/`, etwa `/en/fragments/` oder `/zh/fragments/`. Startseiten mit Fragmenten zeigen den Avatar. Teile stabil `/<locale>/fragments/ID/` statt Seitenzahlen als Identität. ID-Änderungen betreffen Links und Kommentare. Kommentare bleiben standardmäßig aus.
 
+Die Vorschau eines Fragments zeigt Titel und Textauszug, bei fehlendem Titel nur den Auszug. Mit `ogImage` im Frontmatter wählst du ein lokales Bild, einen öffentlichen Pfad oder eine HTTPS-URL. `theme.socialImage.enabled: false` deaktiviert die automatische Erstellung für Artikel und Fragmente. Eigene Bilder bleiben aktiv.
+
 Anleitung: [Ein Fragment veröffentlichen](https://demo.anglefeint.com/de/blog/starter-guide-5-fragments/). Referenz: [Fragments](https://demo.anglefeint.com/de/blog/config-fragments/).
 
 ## 5. Eigene Seiten erstellen
