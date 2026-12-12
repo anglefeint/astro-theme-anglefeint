@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { normalizeDataTerminal } from './project/dl-data.mjs';
 import { THEME_CONFIG } from '@anglefeint/user-config';
 
 const ABSOLUTE_URL_SCHEME_REGEX = /^[a-z][a-z\d+.-]*:/i;
@@ -92,12 +93,29 @@ const fragments = defineCollection({
   }),
 });
 
+const dataTerminal = normalizeDataTerminal(THEME_CONFIG.theme.dlData);
+function dataFiles(base: string, pattern: string, name: string) {
+  const files = glob({ base, pattern });
+  return {
+    name,
+    async load(context: Parameters<typeof files.load>[0]) {
+      if (!dataTerminal.enabled) {
+        context.store.clear();
+        return;
+      }
+      await files.load(context);
+    },
+  };
+}
+
 // Curator-owned records: no remote fetching, copying or account dependency.
 const dlData = defineCollection({
-  loader: glob({ base: './src/content/dl-data', pattern: '**/*.md' }),
+  loader: dataFiles(dataTerminal.content.records, '**/*.md', 'anglefeint-data-records'),
   schema: z.object({
     recordId: z.string().regex(/^AF-\d{6}$/),
     title: z.string().min(1),
+    shortTitle: z.string().min(1).optional(),
+    titleDisplay: z.enum(['translated', 'original-first']).optional(),
     category: z.string().regex(/^[a-z][a-z0-9-]*$/),
     type: z
       .enum(['PAPER', 'BOOK', 'DOCUMENT', 'DATASET', 'WEBSITE', 'SOFTWARE', 'PROTOCOL', 'MEDIA'])
@@ -127,13 +145,24 @@ const dlData = defineCollection({
       })
       .optional(),
     openMode: z.enum(['iframe', 'external']).default('iframe'),
+    continuity: z
+      .array(z.enum(['Film Canon', 'Game Canon', 'Real World']))
+      .min(1)
+      .optional(),
     summary: z.string().default(''),
     note: z.string().optional(),
     edition: z.string().optional(),
     verified: z.iso.date().optional(),
     verificationSources: z.array(z.url({ protocol: /^https$/ })).optional(),
     translations: z
-      .record(z.string(), z.object({ summary: z.string(), note: z.string().optional() }))
+      .record(
+        z.string(),
+        z.object({
+          title: z.string().optional(),
+          summary: z.string().optional(),
+          note: z.string().optional(),
+        })
+      )
       .optional(),
     tags: z.array(z.string()).default([]),
     related: z.array(z.string().regex(/^AF-\d{6}$/)).default([]),
@@ -142,7 +171,7 @@ const dlData = defineCollection({
 
 // Optional curator-owned atlas declarations use the same static content pipeline.
 const dlAtlas = defineCollection({
-  loader: glob({ base: './src/content/dl-atlas', pattern: '**/*.json' }),
+  loader: dataFiles(dataTerminal.content.atlas, '**/*.json', 'anglefeint-data-atlas'),
   schema: z.object({
     id: z.string().regex(/^[a-z][a-z0-9-]*$/),
     category: z.string().regex(/^[a-z][a-z0-9-]*$/),
@@ -151,7 +180,21 @@ const dlAtlas = defineCollection({
     entityIds: z.array(z.string()).default([]),
     rootId: z.string().optional(),
     collection: z.string().optional(),
+    kind: z.enum(['archive', 'universe']).optional(),
     subtitle: z.string().optional(),
+    translations: z
+      .record(
+        z.string(),
+        z.object({
+          title: z.string().optional(),
+          subtitle: z.string().optional(),
+          stageTitles: z.record(z.string(), z.string()).optional(),
+          sectionTitles: z.record(z.string(), z.string()).optional(),
+          sectionDescriptions: z.record(z.string(), z.string()).optional(),
+          viewTitles: z.record(z.string(), z.string()).optional(),
+        })
+      )
+      .optional(),
     sections: z
       .array(
         z.object({
@@ -181,7 +224,7 @@ const dlAtlas = defineCollection({
   }),
 });
 const dlKnowledge = defineCollection({
-  loader: glob({ base: './src/content/dl-knowledge', pattern: '**/*.json' }),
+  loader: dataFiles(dataTerminal.content.knowledge, '**/*.json', 'anglefeint-data-knowledge'),
   schema: z.object({
     id: z.string(),
     entities: z.array(
@@ -189,6 +232,7 @@ const dlKnowledge = defineCollection({
         id: z.string(),
         kind: z.enum(['person', 'concept', 'organization']),
         label: z.string().min(1),
+        translations: z.record(z.string(), z.object({ label: z.string() })).optional(),
         sourceUrl: z.url({ protocol: /^https$/ }).optional(),
       })
     ),

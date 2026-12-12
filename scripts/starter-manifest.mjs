@@ -1,6 +1,20 @@
+// Seed these user-owned modules in new starters; consumer upgrades never rewrite them.
+export const STARTER_SETTINGS_FILES = [
+  ...['site', 'theme', 'social', 'music', 'dl-data'].map((name) => `src/settings/${name}.ts`),
+  ...['index', 'en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru'].map(
+    (name) => `src/settings/locales/${name}.ts`
+  ),
+];
+
 // Distribution destinations may use a neutral source instead of demo configuration.
 export const STARTER_SOURCE_OVERRIDES = {
   'src/site.config.ts': 'scripts/starter-templates/site.config.ts.template',
+  ...Object.fromEntries(
+    STARTER_SETTINGS_FILES.map((file) => [
+      file,
+      file.replace('src/settings/', 'scripts/starter-templates/settings/') + '.template',
+    ])
+  ),
   'AGENTS.md': 'scripts/starter-templates/AGENTS.md.template',
   'CLAUDE.md': 'scripts/starter-templates/CLAUDE.md.template',
   '.cursor/rules/00-repo.mdc': 'scripts/starter-templates/cursor-repo.mdc.template',
@@ -59,6 +73,8 @@ export function starterCoverFiles(manifest) {
 // DL Data routes, schema, UI and commands also ship in the package.
 // src/content/dl-data/, dl-atlas/ and dl-knowledge/ are personal curator content; never copy the demo archive
 // or manage/overwrite a consumer archive during starter upgrades.
+// Imported menu JSON (e.g. src/data/menu.json) and configured DL Data directories are
+// also personal files; defaults/types/loaders/recursive renderers remain package-owned.
 // Reusable visuals under packages/theme/src/effects are package-owned (package.json
 // files/exports), not copied into STARTER_MANAGED_FILES or personal projects.
 
@@ -239,6 +255,7 @@ export const STARTER_STATIC_MANAGED_FILES = [
   'public/images/theme-previews/preview-home.jpg',
   'public/images/theme-previews/preview-fragments.jpg',
   'src/site.config.ts',
+  ...STARTER_SETTINGS_FILES,
 ];
 
 export const REQUIRED_STARTER_MANAGED_FILES = [

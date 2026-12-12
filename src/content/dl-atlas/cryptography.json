@@ -34,5 +34,31 @@
       "type": "tree",
       "title": "Ideas"
     }
-  ]
+  ],
+  "translations": {
+    "zh": {
+      "title": "密码学、隐私与自由"
+    },
+    "zh-hant": {
+      "title": "密碼學、隱私與自由"
+    },
+    "ja": {
+      "title": "暗号・プライバシー・自由"
+    },
+    "ko": {
+      "title": "암호학, 사생활과 자유"
+    },
+    "de": {
+      "title": "Kryptografie, Privatsphäre und Freiheit"
+    },
+    "es": {
+      "title": "Criptografía, privacidad y libertad"
+    },
+    "pt-br": {
+      "title": "Criptografia, privacidade e liberdade"
+    },
+    "ru": {
+      "title": "Криптография, приватность и свобода"
+    }
+  }
 }

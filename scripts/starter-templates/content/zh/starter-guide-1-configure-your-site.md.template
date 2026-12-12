@@ -60,19 +60,21 @@ npm run dev
 
 ## 2. 换成自己的站点信息和首页文案
 
-安装后的项目已经有 `src/site.config.ts`，直接打开这个文件编辑，不需要新建配置文件或重新声明配置对象。starter 默认省略 `site` 并使用主题默认值；在现有的 `defineThemeConfig({ ... })` 内加入下面的字段即可。如果文件已经有 `site`，直接修改其中字段，保留其他个人配置，不要重复添加同名对象。文件原有的 import、export 和其他内容保持不动。
+新版 starter 保留 `src/site.config.ts` 作为统一入口，将可编辑配置放在 `src/settings/`。**首次使用先打开 `src/settings/site.ts`，修改网站名称、作者、域名和介绍。**
+
+按下例修改文件中已经导出的 `site` 对象，保留原有 import 和类型标注。功能开关在 `src/settings/theme.ts`，社交链接在 `social.ts`，音乐在 `music.ts`，语言、首页和 About 文案在 `locales/<locale>.ts`。旧版单文件项目仍可修改 `src/site.config.ts` 中原有的 `site` 配置，无需迁移。
 
 ```ts
-site: {
+export const site = {
   title: '小林的博客',
   description: '记录开发、阅读和生活。',
   url: 'https://example.com',
   author: '小林',
   tagline: '保持好奇，持续记录。',
-},
+};
 ```
 
-这段只展示现有对象内部的成员，不是一个新的完整配置文件。把姓名、文案和域名替换成自己的；它不会改变默认语言或启用语言列表。`site.url` 填最终上线的域名地址，例如 `https://your-domain.example`，不要填本地预览网址或某篇文章的网址。暂时没有域名可以先保留示例，在正式部署前换掉。当前主题按域名根目录部署使用，不能仅设置 Astro `base` 就认为子目录部署已适配。
+这里展示现有的 site 导出对象，请保留模块的 import 与类型标注。把姓名、文案和域名替换成自己的；它不会改变默认语言或启用语言列表。`site.url` 填最终上线的域名地址，例如 `https://your-domain.example`，不要填本地预览网址或某篇文章的网址。暂时没有域名可以先保留示例，在正式部署前换掉。当前主题按域名根目录部署使用，不能仅设置 Astro `base` 就认为子目录部署已适配。
 
 这些字段分别控制：
 

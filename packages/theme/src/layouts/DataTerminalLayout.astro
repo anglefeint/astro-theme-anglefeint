@@ -1,0 +1,47 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getMessages } from '@anglefeint/site-i18n/messages';
+import { getLocaleHreflang, type Locale } from '@anglefeint/site-i18n/config';
+import '../styles/data-terminal-chrome.css';
+import '../styles/data-terminal-vt.css';
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  localeHrefs: Partial<Record<Locale, string>>;
+}
+const { locale, title, description, localeHrefs } = Astro.props;
+const messages = getMessages(locale);
+---
+
+<!doctype html>
+<html lang={getLocaleHreflang(locale)}>
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      localeHrefs={localeHrefs}
+      seoLocaleHrefs={localeHrefs}
+    />
+  </head>
+  <body class="data-terminal-page">
+    <div class="dt-site-header" data-terminal-chrome>
+      <Header
+        locale={locale}
+        localeHrefs={localeHrefs}
+        labels={{ ...messages.nav, language: messages.langLabel }}
+      />
+    </div>
+    <slot />
+    <div class="dt-site-footer"><Footer labels={messages.footer} /></div>
+    <script>
+      import { mountDataChrome } from '../scripts/data-terminal/page-chrome.js';
+      const mount = () =>
+        mountDataChrome(document.querySelector('[data-terminal-chrome]'), window.location);
+      mount();
+      document.addEventListener('astro:page-load', mount);
+    </script>
+  </body>
+</html>

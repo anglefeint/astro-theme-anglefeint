@@ -1,3 +1,4 @@
+import { normalizeDataTerminal } from '../dl-data.mjs';
 import { fragmentSettings } from '@anglefeint/astro-theme/utils/fragments';
 // Package-owned project configuration.
 
@@ -15,6 +16,7 @@ const normalizedCommentNumber = commentsConfig.number.trim();
  * Theme behavior config.
  */
 export const THEME = {
+  DL_DATA: normalizeDataTerminal(THEME_CONFIG.theme.dlData),
   CONTACT_ICON: THEME_CONFIG.theme.contactIcon ?? '',
   FRAGMENTS: fragmentSettings(THEME_CONFIG.theme.fragments),
   HOME: {

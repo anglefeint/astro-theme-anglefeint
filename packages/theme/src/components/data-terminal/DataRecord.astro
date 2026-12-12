@@ -32,32 +32,32 @@ const url = record?.previewUrl || record?.sourceUrl || '#';
       <button
         type="button"
         data-source-action="minimize"
-        aria-label={locale === 'zh' ? '最小化' : 'Minimize'}
-        title="minimize">−</button
+        aria-label={labels.minimize}
+        title={labels.minimize}>−</button
       >
       <button
         type="button"
         data-source-action="maximize"
-        aria-label={locale === 'zh' ? '最大化' : 'Maximize'}
-        title="maximize">□</button
+        aria-label={labels.maximize}
+        title={labels.maximize}>□</button
       >
       <button
         type="button"
         data-source-action="restore"
-        aria-label={locale === 'zh' ? '还原' : 'Restore'}
-        title="restore">↙</button
+        aria-label={labels.restore}
+        title={labels.restore}>↙</button
       >
       <button
         type="button"
         data-source-action="close"
-        aria-label={locale === 'zh' ? '关闭资料窗口' : 'Close source window'}
-        title="close">×</button
+        aria-label={labels.closeWindow}
+        title={labels.closeWindow}>×</button
       >
     </div>
     <div class="dt-source-frames" data-source-frames>
       <div class="dt-source-loading" data-source-loading role="status">
-        <span>{locale === 'zh' ? '正在等待阅读器响应…' : 'Waiting for the reader…'}</span>
-        <progress aria-label={locale === 'zh' ? '资料加载中' : 'Loading source'}></progress>
+        <span>{labels.waiting}</span>
+        <progress max="100" value="0" aria-label={labels.loadingProgress}></progress>
       </div>
       <iframe
         data-source-frame

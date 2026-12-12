@@ -25,6 +25,7 @@ export function initDataTerminal() {
     locale,
     base,
     initialId,
+    defaultCategory,
     terminalLabels,
   } = JSON.parse(payload.textContent);
   const publicData = structuredClone({
@@ -58,7 +59,7 @@ export function initDataTerminal() {
       params.get('record') ||
       decodeURIComponent(url.pathname.slice(base.length).replace(/\/$/, ''));
     const next = initialState(records, id || initialId);
-    if (!id) next.category = topics[0]?.category || '';
+    if (!id) next.category = defaultCategory ?? topics[0]?.category ?? '';
     if (params.get('cwd') === '/') {
       next.cwd = '/';
       next.category = '';
@@ -80,6 +81,8 @@ export function initDataTerminal() {
     if (next.cwd !== '/') next.cwd = directoryPath(next.category);
     return next;
   };
+  let revealedTreeSelection;
+  let searchResultsKey;
   let state = readState();
   const initialMatches = visibleRecords(records, state);
   if (!initialMatches.some((record) => record.recordId === state.currentId))
@@ -123,27 +126,39 @@ export function initDataTerminal() {
       const matches = visibleRecords(records, state);
       $('[data-results-title]').textContent =
         `${matches.length} ${labels.results} / ${state.query}`;
-      $('[data-results]').replaceChildren(
-        ...matches.map((r) => {
-          const a = document.createElement('a');
-          a.href = opensExternally(r) ? sourceUrl(r) : `${base}${r.recordId}/`;
-          if (opensExternally(r)) {
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            a.setAttribute('aria-label', `${r.title} · ${labels.openExternal}`);
-          }
-          a.dataset.open = r.recordId;
-          a.textContent = r.title + (opensExternally(r) ? ' ↗' : '');
-          const li = document.createElement('li');
-          li.append(a);
-          return li;
-        })
+      const resultsKey = JSON.stringify(
+        matches.map((r) => [r.recordId, r.title, sourceUrl(r), opensExternally(r)])
       );
+      if (searchResultsKey !== resultsKey) {
+        searchResultsKey = resultsKey;
+        $('[data-results]').replaceChildren(
+          ...matches.map((r) => {
+            const a = document.createElement('a');
+            a.href = opensExternally(r) ? sourceUrl(r) : `${base}${r.recordId}/`;
+            if (opensExternally(r)) {
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.setAttribute('aria-label', `${r.title} · ${labels.openExternal}`);
+            }
+            a.dataset.open = r.recordId;
+            a.textContent = r.title + (opensExternally(r) ? ' ↗' : '');
+            const li = document.createElement('li');
+            li.append(a);
+            return li;
+          })
+        );
+      }
       $('[data-no-results]').hidden = !!matches.length;
     }
-    root.querySelectorAll('[data-category]').forEach((details) => {
-      details.open = details.dataset.category === state.category;
-    });
+    // Reveal the selected work's ancestors only when navigation changes selection.
+    // Rendering unrelated state must not reset folders opened by the user.
+    const treeSelection = `${state.category}/${state.currentId}`;
+    if (treeSelection !== revealedTreeSelection) {
+      root.querySelectorAll('[data-menu-folder]').forEach((details) => {
+        if (JSON.parse(details.dataset.menuRecords).includes(state.currentId)) details.open = true;
+      });
+      revealedTreeSelection = treeSelection;
+    }
     root.querySelectorAll('[data-open]').forEach((a) => {
       if (a.dataset.open === state.currentId) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
@@ -166,11 +181,15 @@ export function initDataTerminal() {
     });
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
   }
-  function applyState(next) {
+  function applyState(next, { preserveSection = false } = {}) {
     if (events.signal.aborted) return;
     const previous = state;
     if (next.category !== previous.category)
-      next = { ...next, nodeId: '', recordFilter: undefined, atlasView: '' };
+      next = {
+        ...next,
+        ...(!preserveSection ? { nodeId: '', recordFilter: undefined } : {}),
+        atlasView: '',
+      };
     const matches = visibleRecords(records, next);
     state = matches.some((record) => record.recordId === next.currentId)
       ? next
@@ -218,47 +237,48 @@ export function initDataTerminal() {
       return (await sourceTabs.command(command)) || { lines: [] };
     },
   };
+  function selectRecord(id) {
+    if (!id || id === state.nodeId) {
+      applyState({ ...state, nodeId: '', recordFilter: undefined });
+      return;
+    }
+    const record = records.find((entry) => entry.recordId === id);
+    if (!record) {
+      if (knowledge.entities.some((entity) => entity.id === id))
+        applyState({
+          ...state,
+          nodeId: id,
+          recordFilter: recordsForNode(records, knowledge, id),
+        });
+      return;
+    }
+    const matches = visibleRecords(records, state);
+    if (matches.includes(record)) applyState({ ...state, currentId: id });
+    else if (inDirectory(record, state.category))
+      applyState({ ...state, currentId: id, nodeId: '', recordFilter: undefined });
+    else {
+      applyState({
+        ...state,
+        currentId: id,
+        mode: 'browse',
+        query: '',
+        nodeId: '',
+        recordFilter: undefined,
+        category: primaryCategory(record),
+        cwd: directoryPath(primaryCategory(record)),
+      });
+      void session?.sync(state).then(() => terminal?.setPrompt(session.prompt));
+    }
+    root.querySelectorAll('[data-file-id]').forEach((row) => {
+      if (row.dataset.fileId === id) row.scrollIntoView?.({ block: 'nearest' });
+    });
+  }
   const explorer = createNativeExplorer({
     signal: events.signal,
     records,
     topics,
     knowledge,
-    onSelect: (id) => {
-      if (!id || id === state.nodeId) {
-        applyState({ ...state, nodeId: '', recordFilter: undefined });
-        return;
-      }
-      const record = records.find((entry) => entry.recordId === id);
-      if (!record) {
-        if (knowledge.entities.some((entity) => entity.id === id))
-          applyState({
-            ...state,
-            nodeId: id,
-            recordFilter: recordsForNode(records, knowledge, id),
-          });
-        return;
-      }
-      const matches = visibleRecords(records, state);
-      if (matches.includes(record)) applyState({ ...state, currentId: id });
-      else if (inDirectory(record, state.category))
-        applyState({ ...state, currentId: id, nodeId: '', recordFilter: undefined });
-      else {
-        applyState({
-          ...state,
-          currentId: id,
-          mode: 'browse',
-          query: '',
-          nodeId: '',
-          recordFilter: undefined,
-          category: primaryCategory(record),
-          cwd: directoryPath(primaryCategory(record)),
-        });
-        void session?.sync(state).then(() => terminal?.setPrompt(session.prompt));
-      }
-      root.querySelectorAll('[data-file-id]').forEach((row) => {
-        if (row.dataset.fileId === id) row.scrollIntoView?.({ block: 'nearest' });
-      });
-    },
+    onSelect: selectRecord,
     onView: (atlasView) => {
       applyState({ ...state, atlasView });
     },
@@ -396,9 +416,24 @@ export function initDataTerminal() {
     const link = event.target.closest('[data-open]');
     if (link) {
       event.preventDefault();
-      void session.execute(`open ${link.dataset.open}`);
+      selectRecord(link.dataset.open);
     }
     if (event.target.closest('[data-reset]')) void session.execute('browse');
+  });
+  on(root, 'dblclick', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    const link = event.target.closest('[data-open]');
+    if (!link) return;
+    event.preventDefault();
+    void session.execute(`open ${link.dataset.open}`);
+  });
+  on(root, 'keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    const link = event.target.closest('[data-open]');
+    if (!link) return;
+    event.preventDefault();
+    void session.execute(`open ${link.dataset.open}`);
   });
   on($('[data-tree]'), 'click', (event) => {
     const summary = event.target.closest('summary');
@@ -406,19 +441,27 @@ export function initDataTerminal() {
     const section = summary.parentElement.dataset.topicSection;
     if (section) {
       event.preventDefault();
-      const closing = state.nodeId === section;
-      applyState({
-        ...state,
-        nodeId: closing ? '' : section,
-        recordFilter: closing ? undefined : recordsForNode(records, knowledge, section),
-      });
+      const category =
+        summary.parentElement.closest('[data-category]')?.dataset.category || state.category;
+      const closing = state.category === category && state.nodeId === section;
+      applyState(
+        {
+          ...state,
+          category,
+          cwd: directoryPath(category),
+          nodeId: closing ? '' : section,
+          recordFilter: closing ? undefined : recordsForNode(records, knowledge, section),
+        },
+        { preserveSection: true }
+      );
       summary.parentElement.open = !closing;
       return;
     }
     const category = summary.parentElement.dataset.category;
     if (category === undefined) return;
     event.preventDefault();
-    void session.execute(`cd /archives${state.category === category ? '' : `/${category}`}`);
+    // Expanding a topic is a tree-only action; selecting a file owns archive navigation.
+    summary.parentElement.open = !summary.parentElement.open;
   });
   on(window, 'popstate', async () => {
     state = readState();

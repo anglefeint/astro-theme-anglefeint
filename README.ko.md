@@ -62,17 +62,17 @@ npm run dev
 
 ## 2. 첫 설정: 내 정보로 바꾸기
 
-프로젝트에는 이미 `src/site.config.ts`가 있습니다. **이 파일을 바로 수정하면 되며 새 설정 파일이나 설정 객체를 선언할 필요는 없습니다.**
+새 starter는 `src/site.config.ts`를 통합 진입점으로 유지하고 편집할 설정을 `src/settings/`로 나눕니다. **먼저 `src/settings/site.ts`에서 사이트 이름, 작성자, 도메인과 설명을 바꾸세요.**
 
-기존 `defineThemeConfig({ ... })` 안에 아래 `site`를 넣고 이름, 작성자, 소개, 도메인을 내 것으로 바꾸세요. starter는 `site`를 생략하고 기본값을 사용합니다. 이미 있다면 필드만 바꾸고 다른 설정을 유지하세요. 같은 객체를 중복 추가하지 말고 기존 import, export와 설정도 유지하세요.
+아래 예시에 따라 기존 `site` 객체를 수정하고 import와 타입 표기는 유지하세요. 기능은 `src/settings/theme.ts`, 소셜 링크는 `social.ts`, 음악은 `music.ts`, 언어·홈·About 문구는 `locales/<locale>.ts`에서 설정합니다. 기존 단일 파일 프로젝트는 `src/site.config.ts`의 `site`를 계속 수정할 수 있으며 이전할 필요가 없습니다.
 
 ```ts
-site: {
+export const site = {
   title: '내 블로그',
   author: '작성자 이름',
   description: '프로젝트, 독서와 일상을 기록합니다.',
   url: 'https://your-domain.example',
-},
+};
 ```
 
 전역 정보만 수정하며 언어는 바꾸지 않습니다. 언어별 `homeTitle`이 없으면 홈 대제목은 전역 `title`입니다. 홈 소개, About, 소셜 링크도 내 것으로 바꿀 수 있으며 아래 가이드·사전에 필드가 있습니다.
@@ -132,7 +132,7 @@ npm run new-post -- my-first-post --locales en,zh
 
 ## 4. Fragment 게시하기
 
-짧은 문구, 이미지, 코드에 적합합니다. **테마·새 starter는 기본 꺼짐이고 demo에서 별도로 켰습니다.** 내 블로그에서 사용하려면 `src/site.config.ts`의 기존 `theme`에 `fragments.enabled: true`를 설정하세요. 아래는 병합한 구조이며 theme를 중복 생성하지 마세요.
+짧은 문구, 이미지, 코드에 적합합니다. **테마·새 starter는 기본 꺼짐이고 demo에서 별도로 켰습니다.** 내 블로그에서 사용하려면 `src/settings/theme.ts`의 기존 `theme`에 `fragments.enabled: true`를 설정하세요. 아래는 병합한 구조이며 theme를 중복 생성하지 마세요.
 
 ```ts
 theme: {

@@ -68,9 +68,9 @@ Pagefind search used the public writeFiles API before 0.27.2 and uses the public
 
 ## Priority
 
-**默认不执行浏览器回归（含局部）、截图／视觉测量、Cloudflare 账号／部署检查、demo 全文遍历／教程比对、真实 Giscus 在线验收。demo 回归由用户负责。需要例外时，先说明具体操作、原因、范围和预计耗时，等待用户明确确认。常规“测试／安全发布”不构成这些检查的授权。维护检查使用独立工具按改动选择；全量 check／单元套件／14 项矩阵也不默认执行。详见 [Validation policy](docs/VALIDATION_POLICY.md)。**
+**修改页面后，应在本地开发服务中打开浏览器，针对本次改动检查基本功能与交互，无需再次确认；线上／demo 回归由用户负责，不主动访问线上验收。默认不执行全量或专项浏览器测试套件、截图／视觉测量、Cloudflare 账号／部署检查、demo 全文遍历／教程比对、真实 Giscus 在线验收。需要例外时，先说明具体操作、原因、范围和预计耗时，等待用户明确确认。常规“测试／安全发布”不构成这些检查的授权。维护检查使用独立工具按改动选择；全量 check／单元套件／14 项矩阵也不默认执行。详见 [Validation policy](docs/VALIDATION_POLICY.md)。**
 
-For local visual iteration, make the requested code changes directly and let the user inspect the running page. Before doing your own optional screenshot/render-and-inspect or visual-measurement step, ask whether the user wants that step; do not automatically run scripts such as `article-first-preview.mjs` after every edit. Browser and visual consent follow docs/VALIDATION_POLICY.md; ordinary server management, code edits and selected non-browser technical checks remain within task authorization. Follow [local visual feedback](docs/AI_WORKFLOW.md#local-visual-feedback-and-consent). Technical validation is selected under the current validation policy; older full-suite/live gates are not default requirements.
+For local iteration, make the requested edits, manage the local server and open the local page in a browser to check the affected functionality. This focused usability check is authorized without another permission question; it is distinct from a browser test suite or online/demo acceptance. The user owns online regression. Optional screenshots, visual measurements, full/targeted automated browser suites and live checks follow docs/VALIDATION_POLICY.md. Relevant technical checks remain selectable; older full-suite/live gates are not default requirements. See [local visual feedback](docs/AI_WORKFLOW.md#local-visual-feedback-and-consent).
 
 Implemented behavior is defined by code. Documentation records it; when they disagree, inspect the implementation and correct the documentation without changing runtime merely to match prose. Use `docs/DOC_SYNC_WORKFLOW.md` to trace code, configuration and tests to their responsible documents, including already committed changes.
 
@@ -86,7 +86,7 @@ Implemented behavior is defined by code. Documentation records it; when they dis
 3. `docs/DOC_METADATA_SPEC.md` (canonical markdown metadata contract)
 4. `docs/ARCHITECTURE.md` (system overview)
 5. `docs/VISUAL_SYSTEMS.md` (route-specific style behavior)
-6. `src/site.config.ts` (single customization entry)
+6. `src/site.config.ts` (single composition entry) and the task-relevant `src/settings/` module
 
 ## Document Map
 
@@ -139,10 +139,10 @@ Repository text uses UTF-8/LF, enforced by `.gitattributes`, `.editorconfig` and
 
 ## Safe Edit Areas
 
-- Theme behavior: `src/site.config.ts` -> `theme`
-- About content/modals: `src/site.config.ts` -> `i18n.locales.<code>.about`
-- Social links: `src/site.config.ts` -> `social.links`
-- Site identity: `src/site.config.ts` -> `site`
+- Theme behavior: `src/settings/theme.ts` (assembled at `src/site.config.ts` -> `theme`)
+- About content/modals: `src/settings/locales/<code>.ts` -> `about`
+- Social links: `src/settings/social.ts` -> `social.links`
+- Site identity: `src/settings/site.ts` -> `site`; playlist and archive settings: `music.ts`, `dl-data.ts`
 - Content: `src/content/blog/<locale>/`; optional fragments: `src/content/fragments/<locale>/` (preserve stable IDs)
 
 ## High-Risk Areas

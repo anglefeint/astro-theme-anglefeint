@@ -3,7 +3,10 @@ import type { CollectionEntry } from 'astro:content';
 import { opensExternally, sourceUrl } from '../../scripts/data-terminal/opening.js';
 import { getDataLabels } from '../../scripts/data-terminal/labels.js';
 interface Props {
-  records: CollectionEntry<'dlData'>['data'][];
+  records: (CollectionEntry<'dlData'>['data'] & {
+    originalTitle?: string;
+    continuityLabels?: string[];
+  })[];
   base: string;
   currentId?: string;
   locale: string;
@@ -23,10 +26,16 @@ const labels = getDataLabels(locale);
           aria-label={
             opensExternally(record) ? `${record.title} · ${labels.openExternal}` : undefined
           }
+          title={record.originalTitle || record.title}
           data-open={record.recordId}
           aria-current={record.recordId === currentId ? 'page' : undefined}
         >
           {record.title}
+          {record.continuity?.length && (
+            <small class="dt-continuity">
+              {(record.continuityLabels || record.continuity).join(' · ')}
+            </small>
+          )}
           {opensExternally(record) && (
             <span class="dt-external-mark" aria-hidden="true">
               {' '}

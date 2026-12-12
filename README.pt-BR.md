@@ -62,17 +62,17 @@ Passo a passo: [Instale o blog e coloque suas informações](https://demo.anglef
 
 ## 2. Primeira configuração: suas informações
 
-O projeto instalado já inclui `src/site.config.ts`. **Abra e edite esse arquivo; não crie outro arquivo nem declare um novo objeto de configuração.**
+Os novos starters mantêm `src/site.config.ts` como entrada única e separam os valores editáveis em `src/settings/`. **Comece por `src/settings/site.ts` para alterar nome, autor, domínio e descrição.**
 
-Acrescente o trecho `site` dentro do `defineThemeConfig({ ... })` existente e troque nome, autor, descrição e domínio. O starter omite site para usar os padrões do tema. Se já existir, edite os campos internos e preserve o resto, sem duplicar o objeto. Mantenha import, export e as outras configurações.
+Edite o objeto `site` já exportado conforme o exemplo; preserve os imports e a anotação de tipo. Os recursos ficam em `src/settings/theme.ts`, redes sociais em `social.ts`, música em `music.ts` e textos de idioma, início e About em `locales/<locale>.ts`. Projetos anteriores podem continuar editando `site` em `src/site.config.ts`, sem migração.
 
 ```ts
-site: {
+export const site = {
   title: 'Meu blog',
   author: 'Seu nome',
   description: 'Projetos, leituras e vida cotidiana.',
   url: 'https://your-domain.example',
-},
+};
 ```
 
 Isso altera apenas as informações globais, sem mudar idiomas. Sem `homeTitle` localizado, o título grande inicial usa `title` global. Apresentação inicial, conteúdo About e links sociais também podem ser seus; consulte o tutorial e os dicionários ao fim desta seção.
@@ -132,7 +132,7 @@ Tutoriais: [Primeira publicação](https://demo.anglefeint.com/pt-br/blog/starte
 
 ## 4. Publique um fragment
 
-Fragments servem para texto curto, imagens ou código. **O tema e um starter novo vêm com fragments desativados; o demo os ativa por conta própria.** Para ativar, configure `fragments.enabled: true` dentro do objeto `theme` existente em `src/site.config.ts`. Abaixo está a estrutura mesclada; não duplique theme:
+Fragments servem para texto curto, imagens ou código. **O tema e um starter novo vêm com fragments desativados; o demo os ativa por conta própria.** Para ativar, configure `fragments.enabled: true` dentro do objeto `theme` existente em `src/settings/theme.ts`. Abaixo está a estrutura mesclada; não duplique theme:
 
 ```ts
 theme: {

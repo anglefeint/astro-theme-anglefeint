@@ -60,16 +60,18 @@ Este tutorial utiliza npm. Los proyectos nuevos con pnpm pueden usar `pnpm insta
 
 ## 2. Cambiar la información del sitio y los textos de inicio
 
-El proyecto instalado ya incluye `src/site.config.ts`. Edita ese archivo; no crees otro archivo de configuración ni declares un objeto nuevo. El starter omite `site` y usa los valores del tema. Añade estos campos dentro del `defineThemeConfig({ ... })` existente. Si ya existe `site`, modifica sus campos y conserva el resto de tus ajustes en vez de duplicarlo. Mantén los imports, exports y demás contenido del archivo.
+Los nuevos starters mantienen `src/site.config.ts` como entrada única y separan los valores editables en `src/settings/`. **Empieza por `src/settings/site.ts` para cambiar nombre, autor, dominio y descripción.**
+
+Edita el objeto `site` ya exportado siguiendo el ejemplo; conserva los imports y la anotación de tipo. Las funciones están en `src/settings/theme.ts`, las redes en `social.ts`, la música en `music.ts` y los textos de idioma, inicio y About en `locales/<locale>.ts`. Los proyectos anteriores pueden seguir editando su sección `site` en `src/site.config.ts`, sin migración.
 
 ```ts
-site: {
+export const site = {
   title: 'El blog de Lin',
   description: 'Apuntes de desarrollo, lecturas y vida cotidiana.',
   url: 'https://example.com',
   author: 'Lin',
   tagline: 'Mantén la curiosidad y sigue escribiendo.',
-},
+};
 ```
 
 Es un fragmento del objeto existente, no un archivo completo nuevo. Sustituye el nombre, los textos y el dominio. No cambia los idiomas predeterminados ni los activos. Pon en `site.url` el dominio público definitivo, por ejemplo `https://your-domain.example`, no la dirección local ni la URL de una entrada. Puedes mantener temporalmente el ejemplo si aún no tienes dominio, pero cámbialo antes del despliegue. El tema espera actualmente publicarse en la raíz de un dominio; establecer solo `base` de Astro no garantiza compatibilidad completa con subdirectorios.

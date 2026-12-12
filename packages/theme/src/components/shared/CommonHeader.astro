@@ -91,6 +91,9 @@ const frontierItems = [
         },
       ]
     : []),
+  ...(THEME.DL_DATA.enabled
+    ? [{ label: 'DL Data', href: alternatePathForLocale(locale, '/data/') }]
+    : []),
   ...(showAbout
     ? [
         {

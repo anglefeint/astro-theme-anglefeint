@@ -795,3 +795,27 @@ The third public topic, Evolution of Cyberpunk, uses the existing width-fitted l
 COLLECTION 004 uses the established terminal shell with six collapsible chapter labels, a compact public-source header, restrained warm chapter rules and grouped file rows. The right panel is an ordered source tree rather than a technology-evolution graph; it keeps 18 records visible in its model when the central index is chapter-filtered. No operational/agency impersonation, classification/clearance simulation, decorative metrics, new effects or global controls are introduced.
 
 第四个收藏沿用终端外壳，增加六个可展开章节、紧凑的公共来源标题、克制的暖色分隔和分组文件行。右侧使用有序来源树，中央筛选章节时仍保留十八份资料的完整范围。不模拟机构行动、密级／权限，不增加假指标、特效或全局控件。
+
+### Resident Evil universe labels — 2026-12-12
+
+COLLECTION 005 keeps the shared terminal shell and four grouped directory sections rather than a timeline or a separate simulated operating system. Its banner explicitly says UNIVERSE COLLECTION. Small, wrapping continuity labels distinguish Film Canon, Game Canon and Real World in sidebar links, index rows and tree nodes; selected-row labels retain dark readable text on the active green fill. Existing collections have no extra badge spacing when continuity is absent. No new effect loop, licensed artwork, signature-effect reduction or global menu was introduced.
+
+第五收藏沿用共享终端与四组目录，使用 UNIVERSE COLLECTION 横条而非演化时间线。左侧、中央和右侧节点中的小型换行标签区分电影、游戏与现实；中央选中行的标签保持深色对比。未标注 continuity 的旧收藏没有额外标签间距；不新增动效循环、版权美术、全局菜单，也不削弱既有标志性效果。
+
+### DL Data shared terminal chrome — 2026-12-12
+
+The shared site Header and Footer now frame the DL Data workstation. A dedicated route stylesheet uses near-black green material, thin rules, square language/menu controls, a small terminal prompt at the site title and compact footer typography. No scene animations or existing signature effects are removed. The workstation keeps the remaining viewport space and its own terminal task bar; short landscape views can scroll rather than clipping controls. Shared navigation logic, mobile menus, site configuration, social links and credits remain owned by CommonHeader/CommonFooter.
+
+DL Data 通过独立页面样式给共享 Header／Footer 换上近黑绿色终端材质、细线边框、方形语言／菜单控件和紧凑页脚；站点标题前显示小型终端提示符。工作站保留剩余视口与自身功能键栏，低高度横屏允许滚动。不移除既有场景特效，共享导航、移动菜单、配置、社交链接与署名仍由公共组件维护。
+
+### DL Data VT-inspired display skin — 2026-12-12
+
+The current terminal material lives in `data-terminal-vt.css`, imported after the structural/chrome styles by DataTerminalLayout. DEC VT100 character-cell order and reverse-video attributes inform the screen; later DOS file-manager furniture informs the double rules and ivory F-key caps. The green palette belongs to Anglefeint, not a claim to reproduce an original VT100 phosphor option. The original static scan texture is preserved. The skin adds a narrow casing rim, black-green field, inverse headings, sharper selected rows and square source-window rails without changing state, adding effects or importing historical artwork. CJK text retains readable system monospace fallbacks; the responsive rules and reduced-motion behavior remain active.
+
+当前终端材质由独立 data-terminal-vt.css 管理，在结构与全局导航适配样式之后引入。参考 VT100 字符秩序与反白属性，并结合 DOS 文件管理器的框线、奶油色 F 键帽；绿色是品牌延续，不宣称复刻 VT100 原机荧光粉。保留原有静态扫描纹理，增加窄机壳、黑绿底、反白标题和方形窗口栏，不改状态、不增加特效或历史图片。中日韩文本保留系统等宽字体回退，沿用响应式与 reduced-motion 支持。
+
+### DL Data chrome: color-only reuse correction — 2026-12-12
+
+The global Header/Footer keep their standard component geometry and typography on DL Data. Route CSS supplies existing chrome/language color variables only; no logo pseudo-content, custom navigation keycaps, reduced header height, reshaped menus, horizontal footer rewrite or footer clipping remains. The VT display treatment is scoped to the workstation, with its font isolated from global site chrome. The components' public props remain unchanged. This corrects the preceding DL Data chrome/VT notes where they described bespoke shared-site rails.
+
+DL Data 的全局 Header／Footer 保持组件原有结构、排版与字体，只通过现成 CSS 配色变量跟随页面。不再添加 Logo 伪元素、键帽导航、压缩页头、重塑菜单、横排重写页脚或裁剪页脚。VT 处理限定在工作区，终端字体不影响站点页头页脚；公共 Props 不变。此前相关视觉记录中的定制硬件栏描述据此修正。

@@ -39,9 +39,58 @@ sync_targets: [translations/docs/DL_DATA.zh-CN.md]
 
 DL Data opens at `/<locale>/data/`; each source retains a permanent `/<locale>/data/AF-000001/` address. The About DL Data button is temporarily an inert `aria-disabled` placeholder with no link or modal action. The experimental page is directly addressable; this source push does not publish an npm version. BaseHead and the generic filesystem/session, native input/renderer and read-only reader used by About are reused. DL Data supplies its own entries and source-window adapter; About's modal, window state, stored preferences and backdrop are not mounted.
 
+## Site configuration and recursive menus — 2026-12-12
+
+`src/site.config.ts` is the composition entry. Its `src/settings/theme.ts` imports the archive settings from `src/settings/dl-data.ts`, which references the personal `src/data/menu.json`:
+
+```ts
+import dataMenu from '../data/menu.json';
+// The existing dlData export in src/settings/dl-data.ts:
+export const dlData = {
+  enabled: true,
+  defaultTopic: 'evolution-of-intelligence',
+  content: {
+    records: './src/content/dl-data',
+    atlas: './src/content/dl-atlas',
+    knowledge: './src/content/dl-knowledge',
+  },
+  menu: dataMenu,
+};
+```
+
+`enabled: false` hides the shared header destination, clears the three archive collections and generates no DL Data pages. Defaults preserve existing directories and enable the page; an empty `defaultTopic` uses the first Atlas declaration. The default is only initial navigation: record permalinks and URL directory/search state take precedence. Content paths are project-relative directories, not remote URLs or glob expressions. Restart the dev server after changing collection paths. The package owns defaults, schema, loaders, recursive renderer and view registry; the site owns its config and imported JSON/Markdown. Starter generation/upgrades do not copy the demo archive/menu or overwrite personal paths.
+
+Menu nodes have unique `id` values. A folder accepts `title`, `translations: { zh: '标题' }` and recursive `children`. `topicId` references an Atlas **ID**, automatically supplies its localized title and (when `children` is omitted) its chapters/works. Within a topic, `sectionId` references a declared chapter and supplies its localized name and works. A leaf contains only identity/navigation fields: `{ "id": "my-work", "recordId": "AF-000001" }`. It uses the canonical work's title and opening behavior. Empty `menu: []` derives the whole tree from Atlas topics/sections, preserving existing sites.
+
+For example, a hypothetical topic `my-research` containing exactly AF-000001 and AF-000002 can use this recursive menu:
+
+```json
+[
+  {
+    "id": "research",
+    "topicId": "my-research",
+    "children": [
+      {
+        "id": "foundations",
+        "title": "Foundations",
+        "translations": { "zh": "基础" },
+        "children": [{ "id": "first-work", "recordId": "AF-000001" }]
+      },
+      { "id": "second-work", "recordId": "AF-000002" }
+    ]
+  }
+]
+```
+
+Every declared Atlas topic must appear once; its menu subtree must contain exactly its works, once each. Missing/unknown references, duplicate IDs/works, invalid chapters, empty folders and nesting beyond 32 levels fail clearly at build time. Shared works may appear in distinct topics while retaining one canonical record. Reordering/grouping references never adds graph nodes. Expanding a top-level or custom folder does not navigate the centre; section filters retain their existing behavior. Selecting a work reveals its ancestors; unrelated rendering preserves user expansion. Single-click selects a work; double-click/Enter opens it.
+
+The right pane remains declarative: the configured Atlas directory owns `views` (`graph`, `timeline`, `tree`), `layout: 'lineage'`, stage partitions and chapter membership; the configured knowledge directory owns typed, evidenced relations. Renderer code is a separate closed registry. View order selects the initial view; URL view state overrides it. A visible graph point always references a real work, never a synthesized concept/person node. Adding editorial content does not require changing components.
+
+Topic `translations.<locale>` supports `title`, `subtitle`, `stageTitles` (keyed by base stage title), `sectionTitles` / `sectionDescriptions` (keyed by section ID) and `viewTitles` (keyed by view ID). Unspecified fields fall back to the declaration; an empty translated section description hides it. All existing nine-language chapter labels now live in topic JSON, with no category-specific lookup in the localization module.
+
 ## Current surface
 
-The page fills the viewport with the terminal as the main workspace. A small DL Data header and return link sit above a multi-panel workspace: directory, native file list, Knowledge Atlas and compact command console are visible together. Startup runs a real `ls -l` in the archive filesystem, without a fake connection delay. The reference-inspired CRT material is shared by the screen bezel, directory, header tasks and floating-window bars: mint-green phosphor, grey-white text, fine luminous rules, bracketed controls, filled selection strips, static scanlines and a rounded dark vignette. The existing block cursor remains; no flicker, animated scan sweep, distortion filter or extra font is added. External iframe content keeps its native colors rather than being filtered. There is no article introduction, metadata column or embedded white webpage on entry. Native panels are mounted on entry; external sources remain closed.
+The page fills the viewport with the terminal as the main workspace. The shared global Header/Footer surround the page; DL Data appears in the global dropdown, while an initially empty task strip sits above the multi-panel workspace: directory, native file list, Knowledge Atlas and compact command console are visible together. Startup runs a real `ls -l` in the archive filesystem, without a fake connection delay. The reference-inspired CRT material is shared by the screen bezel, directory, header tasks and floating-window bars: mint-green phosphor, grey-white text, fine luminous rules, bracketed controls, filled selection strips, static scanlines and a rounded dark vignette. The existing block cursor remains; no flicker, animated scan sweep, distortion filter or extra font is added. External iframe content keeps its native colors rather than being filtered. There is no article introduction, metadata column or embedded white webpage on entry. Native panels are mounted on entry; external sources remain closed.
 
 Selecting a source or running `open <AF-id>` opens its own bounded, non-modal source window. Multiple dialogs remain visible together. The first window in a batch uses the CSS-centred position; additional new windows cascade in bounded 44px steps. Closing the last window resets the cascade, so the next batch starts centred. Activating, minimizing or restoring an existing window preserves its position and does not advance/reset the cascade; partial closes do not reset it. It has a title, original-tab arrow, minimize/restore and close buttons. The console remains behind the window and can still accept commands. The header contains a compact source tab strip. Each opened source owns its dialog, iframe, position and minimized state; the header is a window task toolbar. Activating a task raises/restores its window without hiding the others or reloading any document. Reopening the same record selects its existing tab. Closing a tab releases that frame, closing the active tab selects an adjacent one, and closing the last tab dismisses the window. Minimize hides only that window into the header task toolbar; its task restores it at its previous position. Root entry, direct record permalinks, refresh and cached-page restoration all start with no source windows. A permalink selects the archive context only; clicking a source or issuing an explicit open/restore command creates its window.
 
@@ -321,3 +370,109 @@ Record metadata distinguishes retrospective party history, scholarly interpretat
 ### Two bounded Cold War technology sources — 2026-12-12
 
 AF-000095 (CIA Museum’s Berlin Tunnel / Operation GOLD account, supported by the declassified operational history) and AF-000096 (the 1995 CORONA document-and-imagery collection) join The Cold War chapter. They complement existing VENONA and Farewell sources with cable interception/counterintelligence and film-return satellite reconnaissance. The collection now has 18 source nodes, five in The Cold War; the active four-topic set has 45 records and the canonical corpus 96. The right-hand map retains all 18 when a chapter filters the index. No additional theme, menu, renderer or inferred causal edges were introduced. The exhibit’s unknown publication date remains absent; CORONA’s 1995 collection date is distinguished from its 1960–1972 successful reconnaissance operations. Links retain external access without a new embedded-reader claim.
+
+### Resident Evil: Universe Collection 005 — 2026-12-12
+
+The fifth public topic, `resident-evil`, is a nonchronological universe directory with exactly 17 records (AF-000097–AF-000113). Its four declared sections contain 4 Organizations & Facilities, 4 Artificial Intelligence & Computing, 5 Biotechnology and 4 Related Records. It uses only the existing tree renderer; chapter selection filters the index while the Atlas retains all 17 source nodes. The active corpus is 62 records across five topics; 113 canonical records are retained.
+
+Optional `dlAtlas.kind: universe` changes the compact collection banner to UNIVERSE COLLECTION; archive banners remain unchanged. Optional `dlData.continuity` contains Film Canon, Game Canon and/or Real World labels. Badges appear in static sidebar entries, native file rows and tree nodes, and labels participate in search. Umbrella Corporation, Raccoon City and T-Virus carry both fictional continuity labels without duplicating records or merging their histories. The Red Queen and White Queen entries explicitly select the Anderson-film versions; U.M.F.-013 and T-A.L.O.S. select game continuity. Film Canon here means the Anderson film series, not every Resident Evil screen adaptation. Human Cloning describes fictional film capabilities. No lore chronology or causal edges connect these sources.
+
+Fictional sources identify Resident Evil Wiki and Project Umbrella as fan references, with Sony film material where available. Undated reference pages have no fabricated publication year. Real World entries use Apache documentation, Concrete Problems in AI Safety as an alignment research entry point, Berkeley’s A-Lab announcement as an autonomous-laboratory example, and Policy Horizons Canada’s biodigital foresight report. These are curatorial associations, not claims of technical identity, franchise inspiration or realized fictional capabilities. Apache Hive’s name is not evidence of a connection to The Hive. Original source access stays external; no unsupported iframe or licensed full-text claim is introduced.
+
+### Shared site chrome and localized interface — 2026-12-12
+
+`DataTerminalLayout.astro` owns the standalone document, BaseHead and shared Header/Footer composition. The data route continues to own the workstation and source payload. `data-terminal-chrome.css` supplies route-scoped green terminal material and compact shared chrome without modifying CommonHeader/CommonFooter or borrowing About’s scene effects. The live workstation flexes into the remaining viewport; short landscape screens allow document scrolling, and the footer remains bounded on mobile. The duplicate return link is removed because global navigation now provides the site entry points.
+
+The existing nine locales now have complete main-interface vocabulary, localized source-window controls and reader progress/navigation strings. Core translations remain in labels.js; interface and reader/control dictionaries live in `data-terminal/i18n/`. Localized chapter headings are projections over stable section IDs and unchanged record membership. Original document titles, collection identities, canon labels, shell commands and paths retain their source identity. Advanced personal-workspace diagnostic exceptions remain developer-oriented English strings. `page-chrome.js` adapts the shared language selector to the live source URL, directory/search/view query and private fragment; personal navigation stays in the fragment. The reader document uses the selected locale rather than forcing every non-Chinese locale to English.
+
+Focused non-browser tests cover nine-locale key coverage, reader controls, immutable chapter projections, source/fragment-preserving language changes and existing explorer/session behavior. Production output is checked for shared header/footer and localized payloads; browser and visual acceptance remain user-owned under the validation policy.
+
+### VT-inspired display skin — 2026-12-12
+
+`data-terminal-vt.css` is the current visual skin imported by DataTerminalLayout, isolated from workstation layout, shared chrome integration and interaction controllers. Its historical reference is the [DEC VT100](https://www.cc.columbia.edu/cu/computinghistory/vt100.html), especially character-cell order and display attributes; ruled panels and the retained F-key bar draw on later DOS file-manager conventions. This is not an exact VT100 simulation: its F keys, green brand palette, web typography, source windows and knowledge views are modern/adapted choices.
+
+The skin introduces a narrow dark casing rim, black-green screen, reverse-video panel headings, double-line panel borders, stable ivory keycaps, restrained phosphor title glow and matching shared header/footer rails. Existing monochrome scan texture remains unchanged; there are no added animation loops, fake system metrics, image downloads or display-font dependencies. Responsive structure, navigation, locale data, knowledge content and terminal commands remain owned by their existing modules. Visual review is user-owned; selected technical evidence is formatting, document validation and a production build.
+
+### Header/Footer reuse boundary correction — 2026-12-12
+
+DL Data directly composes the existing Header.astro and Footer.astro wrappers, which delegate to CommonHeader/CommonFooter. Their existing CSS variables (`--chrome-bg`, `--chrome-border`, `--chrome-link`, `--chrome-active`, `--chrome-text-muted` and language-control colors) provide the page palette. No new header/footer implementation or appearance prop is introduced. Locale and link props continue to supply their existing content contract.
+
+The earlier route-specific logo plate/prompt, header spacing and menu geometry overrides, compact horizontal footer, small footer type and clipped footer are removed. Shared components retain their ordinary layout, typography, spacing, shapes and mobile behavior. Terminal typography and VT styling now belong to the workstation; the VT stylesheet contains no site-header/footer selectors or chrome palette declarations. The full shared footer remains in page flow, with document scrolling for mobile/short viewports. Layout wrappers own placement only; page-chrome.js continues to preserve locale navigation and source-window bounds. Earlier descriptions of bespoke site-chrome rails are superseded by this boundary.
+
+### Workstation-first page height — 2026-12-12
+
+The workstation now fills at least the viewport below the shared header (desktop minimum 720px; mobile minimum 600px), instead of sharing a fixed viewport with the full footer. The shared footer follows naturally below the first screen. The existing chrome ResizeObserver supplies the actual header height; source-window bounds reserve the terminal function bar, not the offscreen site footer. The page can scroll without shrinking the file and Atlas panels to expose footer content.
+
+### Localized collection content — 2026-12-12
+
+The active 62 sources now carry eight display-title translations in their own Markdown frontmatter, alongside canonical English titles. Combined with English this covers the nine supported locales. The five collection JSON files carry translated collection titles/subtitles and all AI/cyberpunk reading-stage headings; concept entities carry translated classification labels. These are editorial display translations, not claims about official translated editions. Withdrawn canonical records retain their existing fallback behavior.
+
+`i18n/content.js` projects records and knowledge immutably for the route payload; `i18n/topics.js` projects the content-owned topic translations. Original IDs, paths, source URLs, dates, relations and canon classifications are unchanged. The original title is retained as `originalTitle`, appears in file/graph hover text and remains searchable alongside every authored translation. Files, sidebar links, Atlas nodes, window titles and terminal descriptors share the projected records rather than maintaining separate translated indexes. Record types and canon badges receive localized display labels while retaining machine values. Existing translated summaries/notes are selected when present; untranslated provenance remains source text. External pages and PDFs are not rewritten or represented as translated documents.
+
+The schema accepts optional translated titles/summaries/notes, topic display strings and entity labels. Focused tests verify all 62 source titles and every declared reading stage in all nine locales, source identity/URL preservation, original-title search, nonmutation and unchanged Atlas node counts. Production and live payload checks verify that locale content survives the content pipeline.
+
+### Recognizable names and bilingual title policy — 2026-12-12
+
+Title presentation is curated rather than inferred from a fabricated popularity score. The optional record-level `titleDisplay: original-first` formats a recognizable English title followed by a parenthesized locale title; Chinese/Japanese use full-width parentheses. Established localized classics retain their translated-primary names. `shortTitle` allows a concise English main title for a long research-work subtitle while `originalTitle` and source metadata preserve the full canonical title. Missing translations and English pages retain the canonical title; identical English/translated labels are not duplicated. One formatter in i18n/content.js serves all record views.
+
+The active collection selects original-first presentation for 21 technical/research or less familiar source names. Examples include Attention Is All You Need, The Perceptron and Parallel Distributed Processing; familiar localized names such as 人性论、控制论、神经漫游者 remain translated-primary. Apache Hive and U.M.F.-013 translations avoid repeating their English name/code inside the parentheses. Revisions correct Simulacron-3’s Chinese display to 十三层空间, The Machine Stops to 机器停转 and the incomplete Attention title translation. The [Simulacron-3 edition listing](https://search.megbook.com.hk/mall/detail.jsp?proID=3007125), [publisher usage of 神经漫游者](https://www.jswenyi.com/wenhuaguancha/173.html), and [academic usage of 并行分布式处理](https://oa.ee.tsinghua.edu.cn/ouzhijian/pgm/pgm-pdf/deep_learning_ch.pdf) informed this audit. These are editorial naming choices, not a ranking or a guarantee that every display translation is an official edition title.
+
+### Reader progress phase/reset correction — 2026-12-12
+
+The source-window waiting template and each reader meter now explicitly start at value 0/max 100. `reader-progress.js` owns receiving, processing, rendering, ready and failed presentation independently for each reader. Known partial transfers show measured byte percentages; unknown totals show bytes/activity only. Download completion transitions to a localized document-preparation activity indicator, not a full bar implying the page is ready. Rendering uses activity rather than native indeterminate progress, and ready/failure clear the meter and transfer detail. Reduced-motion disables the small reader activity animation.
+
+A full reload/retry clears page/scale, rendered content, extracted text, reader-ready markers and previous transfer state. PDF resolution commits only after the generation/disposal guard, preventing a superseded task from writing its result into the live reader. Existing timeout and cancellation policy remains. Local-reader windows keep their outer waiting screen until mountReader reports its own document UI is mounted, ignoring the iframe’s earlier blank-document load. `reader-frame.js` marks the intended srcdoc document and mounts exactly once after that document loads, ignoring blank or superseded documents. Readiness callbacks are scoped to the window abort signal; module-load failures show failure instead of waiting forever. The byte-calculation helper stays separate from these UI phases.
+
+Non-browser regression tests cover old 100% state resetting, download-to-processing/render transitions, unknown totals, late progress, retry, parallel windows, blank iframe loads and close/reopen readiness races. No browser or remote PDF regression was run for this correction.
+
+### Reader completion transition — 2026-12-12
+
+At the maintainer’s request, the reader now presents a minimum one-second loading transition for fast/cached sources. reader-progress.js animates measured download progress within the first 90% of the presentation bar; byte totals remain actual transfer values. Only successful rendering starts the completion sweep. It uses the remaining minimum duration or a short 180 ms finish for slow sources, holds 100% for 80 ms, then reveals the prepared sheet. Unknown transfer totals retain bytes/activity without invented transfer percentages. Rendering no longer clears the visible bar. Reduced-motion avoids interpolated movement. Retry, new rendering, failure and disposal cancel pending completion promises and animation frames; generation guards prevent stale reveals. Focused tests use an injected clock/frame scheduler to verify fast and slow loads, completion visibility, unknown totals, independent windows and cancellation. Browser acceptance remains user-owned.
+
+### Waiting-phase progress and Firefox verification — 2026-12-12
+
+Firefox testing was explicitly requested for this correction. Refreshing and opening all eleven Intelligence records exposed two gaps: scans/text can wait without byte callbacks, and native PDF iframes bypassed the local reader meter. Source windows now create one progress controller immediately on opening, before lazy imports, response headers or image loads. The local reader shares this controller and its outer overlay through rendering; mounting its UI no longer hides the overlay or restarts progress. Native PDF/HTML frames use the same presentation until their nonblank load event. Cross-origin iframe loads cannot prove successful page/PDF rendering or expose byte totals, so this remains a browser signal rather than a document-content guarantee.
+
+During waiting, processing and scan rendering, a gradually slowing activity curve advances the presentation bar below completion. Known transfer values can advance it further without moving backward; actual received/total byte values remain separate. This bar represents loading activity, not measured network percentage or ETA. Only a readiness signal starts the final sweep; the one-second minimum counts from opening, including all prior waiting. Retry/page rendering resets completed state, and abort/failure cancel frames and pending reveals. At the user’s request, Firefox was refreshed and the eleven records reopened individually; the slow Perceptron iframe visibly advanced from about 12 to 48 during waiting and later displayed its 23-page PDF. Automated clock tests also cover the pre-response wait and image-processing interval without any progress callbacks.
+
+### Remaining-collection loading audit — 2026-12-12
+
+At the user’s request, Firefox checks covered the other 51 active records: Cryptography 6, Cyberpunk 10, Resident Evil 17 and The Secret Spy 18. The current content policy sends 50 directly to the external-confirmation flow; each confirmation/cancel path was exercised individually. Only AF-000005 uses an internal remote-HTML iframe. It was refreshed, opened, closed and reopened: activity advanced during waiting, the manifesto body appeared, the overlay disappeared and reopening did not inherit a completed meter. This does not claim that all 50 third-party pages were rendered in the browser.
+
+An independent HTTP response audit of all 51 sources returned 33 HTTP 200, one HTTP 202, sixteen HTTP 403 and one connection failure for Apache Hive. The Hive introduction was separately readable through web retrieval, so the connection failure was not treated as a dead URL. Access-denied responses were not silently rewritten as successful loads or used to replace otherwise valid sources. External-site access remains dependent on their own network/access policy.
+
+Code review exposed a remaining remote-frame lifecycle gap: no terminal state existed if a native PDF/HTML frame never emitted load. frame-loading.js now watches nonblank load, error, timeout (25 seconds) and abort independently from progress animation. A source settles once, cancels its timer, and on timeout/error stops activity and shows the existing localized source notice; the original-source link stays available. A late load cannot overwrite failure, and closing a window cancels its timer. The local PDF/text/scan reader retains its own existing timeout policy. Focused non-browser tests cover blank loads, successful completion, errors, timeouts, late events and close/reopen isolation. Firefox verified the normal remote-HTML path after this change.
+
+### Repeat-open animation duration — 2026-12-12
+
+Source windows remember successfully presented source identities within the current workstation instance. First opens keep the default 1,000 ms transition; reopening a completed source uses 500 ms. Both retain the existing 80 ms full-bar hold and readiness gate, so a slow repeat load still waits for its content/browser load signal. Closing during loading, failure and cancelled completion do not mark a source as loaded. Identity includes record ID, source/preview URL, reader mode and scan configuration; a changed source starts with the original duration. The in-memory set survives window closure, without adding persistent storage or changing external opening. Page refresh starts a fresh session. Focused tests verify timing, slow repeated loads, successful reopen, changed URLs and close-before-ready callbacks.
+
+### Verified embed alternatives and consistent file activation — 2026-12-12
+
+Sidebar/search file entries now single-click to select and double-click to open, matching the central file index; Enter remains keyboard activation. Folder/section expansion remains single-click. Selection reuses the existing Atlas/index state transition without invoking source opening or external confirmation. Search result elements are retained when their record content is unchanged, so selecting a result does not destroy the DOM target between the two pointer clicks. Source controls and explicit open actions retain their existing behavior. Controller regressions cover selection, internal/external double-click, keyboard activation, folder behavior and search-element stability.
+
+The source audit checked response redirects, actual titles, frame restrictions and content correspondence rather than treating HTTP 200 alone as embeddability. It enabled 29 additional public previews: Cryptography 4, Cyberpunk 5, Resident Evil 15, The Secret Spy 5. Combined with the existing 12, 41 of 62 active entries now use internal readers; 21 retain external confirmation. Topic membership, identifiers, dates of original publication and node counts are unchanged. Reader/progress/frame policy remains in the existing modules; source decisions stay in Markdown.
+
+Resident Evil uses Project Umbrella’s short game-file transcriptions and explicitly labelled film-universe analysis instead of blocked Fandom references. Film history previews are contextual references, not dedicated profiles or official technical documents; game and film continuities remain separate. Earlier source locators are retained in verificationSources. Two initially selected long virus essays exposed slow embedded-video completion during Firefox verification; the final T-virus and G-virus previews instead use the BSAA Remote Desktop text files, both rechecked to completion. The [game transcript archive](https://www.projectumbrella.net/umf-013.html), [film history analysis](https://www.projectumbrella.net/anderson-movie-analysis-1.html) and [Alice section](https://www.projectumbrella.net/anderson-movie-analysis-3.html#Alice) are distinct source types.
+
+Cyberpunk previews include [Gutenberg’s Man a Machine](https://www.gutenberg.org/cache/epub/52090/pg52090-images.html), Butler’s essay in the [1914 Canterbury Pieces transcription](https://www.gutenberg.org/cache/epub/3279/pg3279-images.html#page179), the university-hosted Machine Stops PDF, the MIT Press Cybernetics catalogue page and MIT’s Man-Computer Symbiosis full text. Catalogue/collected-edition previews are not labelled as unrestricted original editions. The previously cited Darwin Online page describes the search for another Butler dialogue rather than reproducing this essay, and was removed from this record’s locators. Publisher pages with SAMEORIGIN/frame-ancestors restrictions and human-verification pages stay external; no proxy, copied third-party text or security-policy bypass was introduced. The Korean-news preview was not promoted because browser verification remained inconclusive.
+
+The task’s existing explicit Firefox testing authorization was used to verify sidebar selection/double-click and the new internal source types. Real iframe documents and completion were checked, including screenshot fallback where the accessibility tree omitted a cross-origin document. Preliminary waiting states were not counted as completed content; a batch timeout during browser automation was followed by inspection of the resulting windows. Selected technical checks cover opening policy, controller/index behavior, localized content identity and unchanged knowledge structure.
+
+### Global navigation entry — 2026-12-12
+
+The existing CommonHeader frontierItems list now includes the fixed product name DL Data and a locale-aware /data/ link. Desktop Frontier and the mobile Menu reuse that same list and existing HeaderLink active-section styling. No separate header/menu implementation, additional configuration or About-sidebar activation was introduced. The workstation keeps a visually hidden page heading; its visible product entry lives in the global dropdown.
+
+### Flatter navigation and collection names — 2026-12-12
+
+The visible repeated DL Data workstation heading and the outer expandable /archives directory have been removed. The page retains an sr-only h1; its task strip contains source tabs only and collapses to zero height when no source is open. The zero-height strip stays in layout as the existing window-boundary/resize anchor, so opening, maximizing and dragging sources continue to use the shared chrome bounds without a new layout controller. Existing header/footer components remain unchanged. The five topic folders are now direct sidebar entries; meaningful per-topic chapters remain. /archives still exists as the virtual filesystem path for terminal commands, not a sidebar wrapper.
+
+The curated topic display names are now The Evolution of Artificial Intelligence and Communist Espionage, including all nine locale titles, root-entity labels and category fallbacks. Chinese uses 人工智能的演进 and 共产主义间谍. Stable topic/category/entity IDs, record URLs, record membership, primary sources and relationship evidence remain unchanged. Existing content/i18n/controller tests verify the underlying structure, while built-output checks verify the hidden heading, flat directory markup, tab strip and localized names. Browser visual acceptance remains user-owned for this change.
+
+### Topic expansion without navigation — 2026-12-12
+
+Clicking a top-level sidebar topic summary now only expands/collapses its details element. It no longer executes cd or changes the central file list, selected record, Atlas, command directory or URL. Clicking a document still selects/navigates and double-click/Enter still opens it. Explicit terminal navigation and chapter filtering retain their existing behavior. Focused controller regressions verify that both expansion and collapse leave the URL and mounted index/Atlas nodes unchanged.
+
+## Local browser check — 2026-12-12
+
+A focused local-browser check covered topic expansion, record selection, Atlas synchronization/zoom, an embedded HTML source, external-opening confirmation and terminal Tab completion. It found a cross-topic chapter bug: clicking a chapter in a different topic applied its record filter to the previous directory. Chapter selection now atomically switches to the owning topic and preserves that chapter filter; top-level topic expansion still does not navigate the centre. Focused controller tests cover the cross-directory transition. Local Astro content caches were regenerated so chapter translations match current schema/data. Online/demo acceptance remains user-owned.

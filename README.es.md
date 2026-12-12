@@ -62,17 +62,17 @@ Pasos detallados: [instalar el blog y poner tus datos](https://demo.anglefeint.c
 
 ## 2. Primera configuración: tus datos
 
-El proyecto ya incluye `src/site.config.ts`. **Abre y edita ese archivo; no crees otro archivo ni declares otro objeto de configuración.**
+Los nuevos starters mantienen `src/site.config.ts` como entrada única y separan los valores editables en `src/settings/`. **Empieza por `src/settings/site.ts` para cambiar nombre, autor, dominio y descripción.**
 
-Añade este `site` dentro del `defineThemeConfig({ ... })` existente y sustituye nombre, autor, presentación y dominio. El starter omite `site` y usa defaults del tema. Si ya existe, modifica sus campos conservando ajustes, sin duplicar objeto. Mantén import, export y demás configuración.
+Edita el objeto `site` ya exportado siguiendo el ejemplo; conserva los imports y la anotación de tipo. Las funciones están en `src/settings/theme.ts`, las redes en `social.ts`, la música en `music.ts` y los textos de idioma, inicio y About en `locales/<locale>.ts`. Los proyectos anteriores pueden seguir editando su sección `site` en `src/site.config.ts`, sin migración.
 
 ```ts
-site: {
+export const site = {
   title: 'Mi blog',
   author: 'Tu nombre',
   description: 'Proyectos, lecturas y vida cotidiana.',
   url: 'https://your-domain.example',
-},
+};
 ```
 
 Solo cambia información global, no idiomas. Sin `homeTitle` localizado independiente, el título visible de inicio usa `title` global. Puedes cambiar presentación, About y redes; campos en los enlaces al final de sección.
@@ -132,7 +132,7 @@ Tutoriales: [primera entrada](https://demo.anglefeint.com/es/blog/starter-guide-
 
 ## 4. Publicar un fragment
 
-Fragments admite texto breve, imágenes o código. **El tema y starter nuevo lo desactivan por defecto; el demo lo activa por separado.** Para activarlo, establece `fragments.enabled: true` dentro del `theme` existente en `src/site.config.ts`. Es estructura combinada; no dupliques theme:
+Fragments admite texto breve, imágenes o código. **El tema y starter nuevo lo desactivan por defecto; el demo lo activa por separado.** Para activarlo, establece `fragments.enabled: true` dentro del `theme` existente en `src/settings/theme.ts`. Es estructura combinada; no dupliques theme:
 
 ```ts
 theme: {

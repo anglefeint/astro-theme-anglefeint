@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { nativeEnvironment } from './fixtures/native-dom.mjs';
 import { sourceWindowTemplate } from './fixtures/data-source-window.mjs';
 import { createSourceTabs } from '../packages/theme/src/scripts/data-terminal/tabs.js';
+import { createReaderProgress } from '../packages/theme/src/scripts/data-terminal/reader-progress.js';
 
 test('each source keeps a visible independent window, frame, position and minimize state', async (t) => {
   const f = nativeEnvironment(t),
@@ -217,4 +218,89 @@ test('PDF windows use native viewing and keep the original source link', (t) => 
     sourceUrl: 'https://library.test/read',
   });
   assert.equal(html.getAttribute('sandbox'), 'allow-scripts');
+});
+
+test('local readers keep the zeroed waiting screen through blank iframe loads and ignore stale ready callbacks', async (t) => {
+  const f = nativeEnvironment(t),
+    root = f.node('main'),
+    bar = f.node('div'),
+    abort = new globalThis.AbortController();
+  const template = sourceWindowTemplate(f),
+    waiting = [],
+    mounts = [],
+    durations = [];
+  let resolveModule;
+  const moduleReady = new Promise((resolve) => {
+    resolveModule = resolve;
+  });
+  const tabs = createSourceTabs({
+    root,
+    bar,
+    template,
+    signal: abort.signal,
+    labels: { closeTab: 'Close' },
+    onActivate() {},
+    loadReader: () => moduleReady,
+    createProgress(options) {
+      durations.push(options.minimumDuration);
+      return createReaderProgress(options);
+    },
+    createViewer() {
+      const viewer = template.content.firstElementChild.cloneNode(true);
+      const loading = f.node('div');
+      loading.hidden = false;
+      const meter = f.node('progress');
+      meter.max = 100;
+      meter.value = 0;
+      loading.append(meter);
+      const original = viewer.querySelector.bind(viewer);
+      viewer.querySelector = (selector) =>
+        selector === '[data-source-loading]' ? loading : original(selector);
+      viewer.append(loading);
+      waiting.push(loading);
+      return viewer;
+    },
+  });
+  t.after(() => {
+    tabs.dispose();
+    abort.abort();
+  });
+  const record = {
+    recordId: 'AF-000001',
+    title: 'PDF',
+    reader: 'pdf',
+    openMode: 'iframe',
+    sourceUrl: 'https://example.test/document.pdf',
+  };
+  const frame = tabs.open(record);
+  assert.deepEqual(durations, [1000]);
+  frame.dispatchEvent(new globalThis.Event('load'));
+  assert.equal(waiting[0].hidden, false);
+  assert.equal(waiting[0].children[0].value, 0);
+  resolveModule({ mountReader: (options) => mounts.push(options) });
+  await moduleReady;
+  await Promise.resolve();
+  assert.equal(mounts.length, 1);
+  mounts[0].onReady();
+  assert.equal(waiting[0].hidden, true);
+  tabs.close(record.recordId);
+  tabs.open(record);
+  await Promise.resolve();
+  assert.equal(mounts[0].signal.aborted, true);
+  mounts[0].onReady();
+  assert.equal(waiting[1].hidden, false);
+  assert.equal(waiting[1].children[0].value, 0);
+  mounts[1].onReady();
+  assert.equal(waiting[1].hidden, true);
+  assert.deepEqual(durations, [1000, 500]);
+  tabs.close(record.recordId);
+  const changed = { ...record, previewUrl: 'https://example.test/new-edition.pdf' };
+  tabs.open(changed);
+  await Promise.resolve();
+  assert.equal(durations.at(-1), 1000);
+  tabs.close(record.recordId);
+  mounts.at(-1).onReady(); // Closed before loading: this source is still unseen.
+  tabs.open(changed);
+  await Promise.resolve();
+  assert.equal(durations.at(-1), 1000);
 });

@@ -1,5 +1,6 @@
-import { deepMerge, type DeepPartial } from '../utils/merge.ts';
-import type { ThemeConfig, AboutConfig } from './schema.ts';
+import { normalizeDataTerminal } from './dl-data.mjs';
+import { deepMerge } from '../utils/merge.ts';
+import type { ThemeConfig, ThemeConfigInput, AboutConfig } from './schema.ts';
 import { DEFAULT_SHARE_PLATFORMS, normalizeSharePlatforms } from '../utils/share-platforms.ts';
 import { validateBlogPageSize } from '../utils/blog-pagination.ts';
 
@@ -120,6 +121,7 @@ const defaultThemeConfig: ThemeConfig = {
     contactIcon: '',
     enableAboutPage: true,
     enableDecoderPage: true,
+    dlData: normalizeDataTerminal(),
     fragments: { enabled: false, pageSize: 20, comments: { enabled: false } },
     tags: { enabled: true },
     math: { enabled: true },
@@ -660,12 +662,13 @@ const defaultThemeConfig: ThemeConfig = {
   },
 };
 
-export function defineThemeConfig(config: DeepPartial<ThemeConfig>): ThemeConfig {
+export function defineThemeConfig(config: ThemeConfigInput): ThemeConfig {
   const merged = deepMerge(defaultThemeConfig, config);
   validateBlogPageSize(merged.theme.blogPageSize);
   merged.theme = {
     ...merged.theme,
     sharing: { platforms: normalizeSharePlatforms(merged.theme.sharing?.platforms) },
+    dlData: normalizeDataTerminal(merged.theme.dlData),
   };
   return merged;
 }

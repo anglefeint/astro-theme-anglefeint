@@ -60,19 +60,21 @@ This tutorial uses npm. New pnpm projects can use `pnpm install` and `pnpm dev` 
 
 ## 2. Replace the site information and homepage text
 
-The installed project already includes `src/site.config.ts`. Edit that file; do not create another configuration file or declare a new configuration object. The starter omits `site` and uses the theme defaults. Add the following fields inside the existing `defineThemeConfig({ ... })`. If `site` already exists, edit its fields and preserve your other settings instead of adding a duplicate object. Keep the file's existing imports, exports and other content.
+New starters keep `src/site.config.ts` as the unified entry and organize editable values under `src/settings/`. **Start with `src/settings/site.ts` to change your website name, author, domain and description.**
+
+Edit the existing exported `site` object using the example below; keep its imports and type annotation. Feature switches live in `src/settings/theme.ts`, social links in `social.ts`, music in `music.ts`, and language/homepage/About overrides in `locales/<locale>.ts`. Older single-file projects can continue editing the existing `site` section in `src/site.config.ts`; no migration is required.
 
 ```ts
-site: {
+export const site = {
   title: 'Alex’s blog',
   description: 'Development, reading and everyday life.',
   url: 'https://example.com',
   author: 'Alex',
   tagline: 'Stay curious and keep writing.',
-},
+};
 ```
 
-This is a fragment of the existing object, not a new complete configuration file. Replace the name, text and domain with your own values. It does not change the default or enabled languages. Set `site.url` to your final public domain, such as `https://your-domain.example`, not the local preview address or a post URL. You can keep the example temporarily if you have no domain yet, but replace it before deployment. The theme currently expects deployment at a domain root; setting Astro `base` alone does not make subdirectory deployment fully supported.
+This shows the existing site export; keep the module’s imports and type annotation. Replace the name, text and domain with your own values. It does not change the default or enabled languages. Set `site.url` to your final public domain, such as `https://your-domain.example`, not the local preview address or a post URL. You can keep the example temporarily if you have no domain yet, but replace it before deployment. The theme currently expects deployment at a domain root; setting Astro `base` alone does not make subdirectory deployment fully supported.
 
 The fields have these roles:
 

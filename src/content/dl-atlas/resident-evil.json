@@ -1,0 +1,220 @@
+{
+  "id": "resident-evil-universe",
+  "category": "resident-evil",
+  "title": "Resident Evil",
+  "collection": "005",
+  "kind": "universe",
+  "subtitle": "Universe Collection · Film Canon / Game Canon / Real World",
+  "rootId": "concept-resident-evil",
+  "recordIds": [
+    "AF-000097",
+    "AF-000098",
+    "AF-000099",
+    "AF-000100",
+    "AF-000101",
+    "AF-000102",
+    "AF-000103",
+    "AF-000104",
+    "AF-000105",
+    "AF-000106",
+    "AF-000107",
+    "AF-000108",
+    "AF-000109",
+    "AF-000110",
+    "AF-000111",
+    "AF-000112",
+    "AF-000113"
+  ],
+  "entityIds": [
+    "concept-resident-evil",
+    "concept-resident-evil-organizations",
+    "concept-resident-evil-computing",
+    "concept-resident-evil-biotechnology",
+    "concept-resident-evil-related"
+  ],
+  "sections": [
+    {
+      "id": "organizations",
+      "nodeId": "concept-resident-evil-organizations",
+      "number": "01",
+      "title": "Organizations & Facilities",
+      "description": "组织与设施",
+      "recordIds": ["AF-000097", "AF-000098", "AF-000099", "AF-000100"]
+    },
+    {
+      "id": "computing",
+      "nodeId": "concept-resident-evil-computing",
+      "number": "02",
+      "title": "Artificial Intelligence & Computing",
+      "description": "人工智能与计算",
+      "recordIds": ["AF-000101", "AF-000102", "AF-000103", "AF-000104"]
+    },
+    {
+      "id": "biotechnology",
+      "nodeId": "concept-resident-evil-biotechnology",
+      "number": "03",
+      "title": "Biotechnology",
+      "description": "虚构生物技术",
+      "recordIds": ["AF-000105", "AF-000106", "AF-000107", "AF-000108", "AF-000109"]
+    },
+    {
+      "id": "related",
+      "nodeId": "concept-resident-evil-related",
+      "number": "04",
+      "title": "Related Records",
+      "description": "现实技术关联 · Real World",
+      "recordIds": ["AF-000110", "AF-000111", "AF-000112", "AF-000113"]
+    }
+  ],
+  "views": [
+    {
+      "id": "structure",
+      "type": "tree",
+      "title": "Universe directory"
+    }
+  ],
+  "translations": {
+    "zh": {
+      "title": "生化危机",
+      "subtitle": "虚构世界档案集 · 电影设定／游戏设定／现实世界",
+      "sectionTitles": {
+        "organizations": "组织与设施",
+        "computing": "人工智能与计算",
+        "biotechnology": "生物技术",
+        "related": "现实关联资料"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      }
+    },
+    "zh-hant": {
+      "title": "惡靈古堡",
+      "subtitle": "虛構世界檔案集 · 電影設定／遊戲設定／現實世界",
+      "sectionTitles": {
+        "organizations": "組織與設施",
+        "computing": "人工智慧與計算",
+        "biotechnology": "生物技術",
+        "related": "現實關聯資料"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      }
+    },
+    "ja": {
+      "title": "バイオハザード",
+      "subtitle": "架空世界コレクション · 映画／ゲーム／現実",
+      "sectionTitles": {
+        "organizations": "組織と施設",
+        "computing": "人工知能と計算",
+        "biotechnology": "バイオテクノロジー",
+        "related": "現実の関連資料"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      }
+    },
+    "ko": {
+      "title": "바이오하자드",
+      "subtitle": "가상 세계 컬렉션 · 영화／게임／현실",
+      "sectionTitles": {
+        "organizations": "조직과 시설",
+        "computing": "인공지능과 컴퓨팅",
+        "biotechnology": "생명공학",
+        "related": "현실 관련 자료"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      }
+    },
+    "de": {
+      "title": "Resident Evil",
+      "subtitle": "Fiktives Universum · Film / Spiel / reale Welt",
+      "sectionTitles": {
+        "organizations": "Organisationen und Einrichtungen",
+        "computing": "KI und Informatik",
+        "biotechnology": "Biotechnologie",
+        "related": "Verwandte reale Quellen"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      }
+    },
+    "es": {
+      "title": "Resident Evil",
+      "subtitle": "Universo ficticio · Cine / Juego / Mundo real",
+      "sectionTitles": {
+        "organizations": "Organizaciones e instalaciones",
+        "computing": "IA y computación",
+        "biotechnology": "Biotecnología",
+        "related": "Referencias del mundo real"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      }
+    },
+    "pt-br": {
+      "title": "Resident Evil",
+      "subtitle": "Universo fictício · Cinema / Jogo / Mundo real",
+      "sectionTitles": {
+        "organizations": "Organizações e instalações",
+        "computing": "IA e computação",
+        "biotechnology": "Biotecnologia",
+        "related": "Referências do mundo real"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      }
+    },
+    "ru": {
+      "title": "Обитель зла",
+      "subtitle": "Вымышленная вселенная · Фильм / Игра / Реальный мир",
+      "sectionTitles": {
+        "organizations": "Организации и объекты",
+        "computing": "ИИ и вычисления",
+        "biotechnology": "Биотехнологии",
+        "related": "Реальные связанные материалы"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      }
+    },
+    "en": {
+      "sectionTitles": {
+        "organizations": "Organizations & Facilities",
+        "computing": "Artificial Intelligence & Computing",
+        "biotechnology": "Biotechnology",
+        "related": "Related Records"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      }
+    }
+  }
+}

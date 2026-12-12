@@ -4,97 +4,565 @@
     {
       "id": "concept-intelligence",
       "kind": "concept",
-      "label": "The Evolution of Intelligence"
+      "label": "The Evolution of Artificial Intelligence",
+      "translations": {
+        "zh": {
+          "label": "人工智能的演进"
+        },
+        "zh-hant": {
+          "label": "人工智慧的演進"
+        },
+        "ja": {
+          "label": "人工知能の進化"
+        },
+        "ko": {
+          "label": "인공지능의 진화"
+        },
+        "de": {
+          "label": "Die Entwicklung der künstlichen Intelligenz"
+        },
+        "es": {
+          "label": "La evolución de la inteligencia artificial"
+        },
+        "pt-br": {
+          "label": "A evolução da inteligência artificial"
+        },
+        "ru": {
+          "label": "Эволюция искусственного интеллекта"
+        }
+      }
     },
     {
       "id": "concept-cryptography",
       "kind": "concept",
-      "label": "Cryptography, Privacy & Freedom"
+      "label": "Cryptography, Privacy & Freedom",
+      "translations": {
+        "zh": {
+          "label": "密码学、隐私与自由"
+        },
+        "zh-hant": {
+          "label": "密碼學、隱私與自由"
+        },
+        "ja": {
+          "label": "暗号・プライバシー・自由"
+        },
+        "ko": {
+          "label": "암호학, 사생활과 자유"
+        },
+        "de": {
+          "label": "Kryptografie, Privatsphäre und Freiheit"
+        },
+        "es": {
+          "label": "Criptografía, privacidad y libertad"
+        },
+        "pt-br": {
+          "label": "Criptografia, privacidade e liberdade"
+        },
+        "ru": {
+          "label": "Криптография, приватность и свобода"
+        }
+      }
     },
     {
       "id": "concept-rationalism",
       "kind": "concept",
-      "label": "Rationalism"
+      "label": "Rationalism",
+      "translations": {
+        "zh": {
+          "label": "理性主义"
+        },
+        "zh-hant": {
+          "label": "理性主義"
+        },
+        "ja": {
+          "label": "合理主義"
+        },
+        "ko": {
+          "label": "합리주의"
+        },
+        "de": {
+          "label": "Rationalismus"
+        },
+        "es": {
+          "label": "Racionalismo"
+        },
+        "pt-br": {
+          "label": "Racionalismo"
+        },
+        "ru": {
+          "label": "Рационализм"
+        }
+      }
     },
     {
       "id": "concept-empiricism",
       "kind": "concept",
-      "label": "Empiricism & Association"
+      "label": "Empiricism & Association",
+      "translations": {
+        "zh": {
+          "label": "经验主义与联想"
+        },
+        "zh-hant": {
+          "label": "經驗主義與聯想"
+        },
+        "ja": {
+          "label": "経験論と連合"
+        },
+        "ko": {
+          "label": "경험론과 연합"
+        },
+        "de": {
+          "label": "Empirismus und Assoziation"
+        },
+        "es": {
+          "label": "Empirismo y asociación"
+        },
+        "pt-br": {
+          "label": "Empirismo e associação"
+        },
+        "ru": {
+          "label": "Эмпиризм и ассоциации"
+        }
+      }
     },
     {
       "id": "concept-evolution",
       "kind": "concept",
-      "label": "Evolution & Adaptation"
+      "label": "Evolution & Adaptation",
+      "translations": {
+        "zh": {
+          "label": "演化与适应"
+        },
+        "zh-hant": {
+          "label": "演化與適應"
+        },
+        "ja": {
+          "label": "進化と適応"
+        },
+        "ko": {
+          "label": "진화와 적응"
+        },
+        "de": {
+          "label": "Evolution und Anpassung"
+        },
+        "es": {
+          "label": "Evolución y adaptación"
+        },
+        "pt-br": {
+          "label": "Evolução e adaptação"
+        },
+        "ru": {
+          "label": "Эволюция и адаптация"
+        }
+      }
     },
     {
       "id": "concept-logic",
       "kind": "concept",
-      "label": "Logic & Formal Reasoning"
+      "label": "Logic & Formal Reasoning",
+      "translations": {
+        "zh": {
+          "label": "逻辑与形式推理"
+        },
+        "zh-hant": {
+          "label": "邏輯與形式推理"
+        },
+        "ja": {
+          "label": "論理と形式推論"
+        },
+        "ko": {
+          "label": "논리와 형식 추론"
+        },
+        "de": {
+          "label": "Logik und formales Schließen"
+        },
+        "es": {
+          "label": "Lógica y razonamiento formal"
+        },
+        "pt-br": {
+          "label": "Lógica e raciocínio formal"
+        },
+        "ru": {
+          "label": "Логика и формальные рассуждения"
+        }
+      }
     },
     {
       "id": "concept-computation",
       "kind": "concept",
-      "label": "Computability"
+      "label": "Computability",
+      "translations": {
+        "zh": {
+          "label": "可计算性"
+        },
+        "zh-hant": {
+          "label": "可計算性"
+        },
+        "ja": {
+          "label": "計算可能性"
+        },
+        "ko": {
+          "label": "계산 가능성"
+        },
+        "de": {
+          "label": "Berechenbarkeit"
+        },
+        "es": {
+          "label": "Computabilidad"
+        },
+        "pt-br": {
+          "label": "Computabilidade"
+        },
+        "ru": {
+          "label": "Вычислимость"
+        }
+      }
     },
     {
       "id": "concept-cybernetics",
       "kind": "concept",
-      "label": "Information, Feedback & Cybernetics"
+      "label": "Information, Feedback & Cybernetics",
+      "translations": {
+        "zh": {
+          "label": "信息、反馈与控制论"
+        },
+        "zh-hant": {
+          "label": "資訊、回饋與控制論"
+        },
+        "ja": {
+          "label": "情報・フィードバック・制御論"
+        },
+        "ko": {
+          "label": "정보, 피드백과 사이버네틱스"
+        },
+        "de": {
+          "label": "Information, Rückkopplung und Kybernetik"
+        },
+        "es": {
+          "label": "Información, retroalimentación y cibernética"
+        },
+        "pt-br": {
+          "label": "Informação, retroalimentação e cibernética"
+        },
+        "ru": {
+          "label": "Информация, обратная связь и кибернетика"
+        }
+      }
     },
     {
       "id": "concept-information-theory",
       "kind": "concept",
-      "label": "Information Theory"
+      "label": "Information Theory",
+      "translations": {
+        "zh": {
+          "label": "信息论"
+        },
+        "zh-hant": {
+          "label": "資訊理論"
+        },
+        "ja": {
+          "label": "情報理論"
+        },
+        "ko": {
+          "label": "정보 이론"
+        },
+        "de": {
+          "label": "Informationstheorie"
+        },
+        "es": {
+          "label": "Teoría de la información"
+        },
+        "pt-br": {
+          "label": "Teoria da informação"
+        },
+        "ru": {
+          "label": "Теория информации"
+        }
+      }
     },
     {
       "id": "concept-symbolic-ai",
       "kind": "concept",
-      "label": "Symbolic AI"
+      "label": "Symbolic AI",
+      "translations": {
+        "zh": {
+          "label": "符号主义人工智能"
+        },
+        "zh-hant": {
+          "label": "符號主義人工智慧"
+        },
+        "ja": {
+          "label": "記号的AI"
+        },
+        "ko": {
+          "label": "기호적 AI"
+        },
+        "de": {
+          "label": "Symbolische KI"
+        },
+        "es": {
+          "label": "IA simbólica"
+        },
+        "pt-br": {
+          "label": "IA simbólica"
+        },
+        "ru": {
+          "label": "Символьный ИИ"
+        }
+      }
     },
     {
       "id": "concept-connectionism",
       "kind": "concept",
-      "label": "Connectionism"
+      "label": "Connectionism",
+      "translations": {
+        "zh": {
+          "label": "连接主义"
+        },
+        "zh-hant": {
+          "label": "連結主義"
+        },
+        "ja": {
+          "label": "コネクショニズム"
+        },
+        "ko": {
+          "label": "연결주의"
+        },
+        "de": {
+          "label": "Konnektionismus"
+        },
+        "es": {
+          "label": "Conexionismo"
+        },
+        "pt-br": {
+          "label": "Conexionismo"
+        },
+        "ru": {
+          "label": "Коннекционизм"
+        }
+      }
     },
     {
       "id": "concept-modern-ai",
       "kind": "concept",
-      "label": "Statistical Learning & Language Models"
+      "label": "Statistical Learning & Language Models",
+      "translations": {
+        "zh": {
+          "label": "统计学习与语言模型"
+        },
+        "zh-hant": {
+          "label": "統計學習與語言模型"
+        },
+        "ja": {
+          "label": "統計的学習と言語モデル"
+        },
+        "ko": {
+          "label": "통계 학습과 언어 모델"
+        },
+        "de": {
+          "label": "Statistisches Lernen und Sprachmodelle"
+        },
+        "es": {
+          "label": "Aprendizaje estadístico y modelos de lenguaje"
+        },
+        "pt-br": {
+          "label": "Aprendizado estatístico e modelos de linguagem"
+        },
+        "ru": {
+          "label": "Статистическое обучение и языковые модели"
+        }
+      }
     },
     {
       "id": "concept-foundations",
       "kind": "concept",
-      "label": "Cryptographic Foundations"
+      "label": "Cryptographic Foundations",
+      "translations": {
+        "zh": {
+          "label": "密码学基础"
+        },
+        "zh-hant": {
+          "label": "密碼學基礎"
+        },
+        "ja": {
+          "label": "暗号の基礎"
+        },
+        "ko": {
+          "label": "암호학 기초"
+        },
+        "de": {
+          "label": "Grundlagen der Kryptografie"
+        },
+        "es": {
+          "label": "Fundamentos de criptografía"
+        },
+        "pt-br": {
+          "label": "Fundamentos da criptografia"
+        },
+        "ru": {
+          "label": "Основы криптографии"
+        }
+      }
     },
     {
       "id": "concept-public-key",
       "kind": "concept",
-      "label": "Public-Key Cryptography"
+      "label": "Public-Key Cryptography",
+      "translations": {
+        "zh": {
+          "label": "公钥密码学"
+        },
+        "zh-hant": {
+          "label": "公開金鑰密碼學"
+        },
+        "ja": {
+          "label": "公開鍵暗号"
+        },
+        "ko": {
+          "label": "공개 키 암호학"
+        },
+        "de": {
+          "label": "Public-Key-Kryptografie"
+        },
+        "es": {
+          "label": "Criptografía de clave pública"
+        },
+        "pt-br": {
+          "label": "Criptografia de chave pública"
+        },
+        "ru": {
+          "label": "Криптография с открытым ключом"
+        }
+      }
     },
     {
       "id": "concept-cypherpunk",
       "kind": "concept",
-      "label": "Cypherpunk Philosophy"
+      "label": "Cypherpunk Philosophy",
+      "translations": {
+        "zh": {
+          "label": "密码朋克思想"
+        },
+        "zh-hant": {
+          "label": "密碼龐克思想"
+        },
+        "ja": {
+          "label": "サイファーパンク思想"
+        },
+        "ko": {
+          "label": "사이퍼펑크 사상"
+        },
+        "de": {
+          "label": "Cypherpunk-Philosophie"
+        },
+        "es": {
+          "label": "Filosofía cypherpunk"
+        },
+        "pt-br": {
+          "label": "Filosofia cypherpunk"
+        },
+        "ru": {
+          "label": "Философия шифропанка"
+        }
+      }
     },
     {
       "id": "concept-digital-money",
       "kind": "concept",
-      "label": "Digital Money & Decentralization"
+      "label": "Digital Money & Decentralization",
+      "translations": {
+        "zh": {
+          "label": "数字货币与去中心化"
+        },
+        "zh-hant": {
+          "label": "數位貨幣與去中心化"
+        },
+        "ja": {
+          "label": "デジタル通貨と分散化"
+        },
+        "ko": {
+          "label": "디지털 화폐와 탈중앙화"
+        },
+        "de": {
+          "label": "Digitales Geld und Dezentralisierung"
+        },
+        "es": {
+          "label": "Dinero digital y descentralización"
+        },
+        "pt-br": {
+          "label": "Dinheiro digital e descentralização"
+        },
+        "ru": {
+          "label": "Цифровые деньги и децентрализация"
+        }
+      }
     },
     {
       "id": "concept-privacy-infrastructure",
       "kind": "concept",
-      "label": "Privacy Infrastructure"
+      "label": "Privacy Infrastructure",
+      "translations": {
+        "zh": {
+          "label": "隐私基础设施"
+        },
+        "zh-hant": {
+          "label": "隱私基礎設施"
+        },
+        "ja": {
+          "label": "プライバシー基盤"
+        },
+        "ko": {
+          "label": "프라이버시 기반 시설"
+        },
+        "de": {
+          "label": "Datenschutz-Infrastruktur"
+        },
+        "es": {
+          "label": "Infraestructura de privacidad"
+        },
+        "pt-br": {
+          "label": "Infraestrutura de privacidade"
+        },
+        "ru": {
+          "label": "Инфраструктура приватности"
+        }
+      }
     },
     {
       "id": "concept-post-quantum",
       "kind": "concept",
-      "label": "Quantum Computing & Cryptographic Evolution"
+      "label": "Quantum Computing & Cryptographic Evolution",
+      "translations": {
+        "zh": {
+          "label": "量子计算与密码学演进"
+        },
+        "zh-hant": {
+          "label": "量子計算與密碼學演進"
+        },
+        "ja": {
+          "label": "量子計算と暗号の進化"
+        },
+        "ko": {
+          "label": "양자 컴퓨팅과 암호학의 진화"
+        },
+        "de": {
+          "label": "Quantencomputing und kryptografische Entwicklung"
+        },
+        "es": {
+          "label": "Computación cuántica y evolución criptográfica"
+        },
+        "pt-br": {
+          "label": "Computação quântica e evolução criptográfica"
+        },
+        "ru": {
+          "label": "Квантовые вычисления и эволюция криптографии"
+        }
+      }
     },
     {
       "id": "person-rene-descartes",
       "kind": "person",
-      "label": "Ren\u00e9 Descartes",
+      "label": "René Descartes",
       "sourceUrl": "https://www.gutenberg.org/ebooks/59"
     },
     {
@@ -208,7 +676,7 @@
     {
       "id": "person-jurgen-schmidhuber",
       "kind": "person",
-      "label": "J\u00fcrgen Schmidhuber",
+      "label": "Jürgen Schmidhuber",
       "sourceUrl": "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf"
     },
     {
@@ -358,7 +826,7 @@
     {
       "id": "person-kurt-godel",
       "kind": "person",
-      "label": "Kurt G\u00f6del",
+      "label": "Kurt Gödel",
       "sourceUrl": "https://doi.org/10.1007/BF01700692"
     },
     {
@@ -376,7 +844,7 @@
     {
       "id": "person-rejean-ducharme",
       "kind": "person",
-      "label": "R\u00e9jean Ducharme",
+      "label": "Réjean Ducharme",
       "sourceUrl": "https://jmlr.csail.mit.edu/papers/v3/bengio03a.html"
     },
     {
@@ -424,7 +892,33 @@
     {
       "id": "concept-statistical-learning",
       "kind": "concept",
-      "label": "Probability & Statistical Learning"
+      "label": "Probability & Statistical Learning",
+      "translations": {
+        "zh": {
+          "label": "概率与统计学习"
+        },
+        "zh-hant": {
+          "label": "機率與統計學習"
+        },
+        "ja": {
+          "label": "確率と統計的学習"
+        },
+        "ko": {
+          "label": "확률과 통계 학습"
+        },
+        "de": {
+          "label": "Wahrscheinlichkeit und statistisches Lernen"
+        },
+        "es": {
+          "label": "Probabilidad y aprendizaje estadístico"
+        },
+        "pt-br": {
+          "label": "Probabilidade e aprendizado estatístico"
+        },
+        "ru": {
+          "label": "Вероятность и статистическое обучение"
+        }
+      }
     },
     {
       "id": "person-thomas-bayes",
@@ -1475,7 +1969,7 @@
       "type": "implements",
       "basis": "source",
       "evidence": ["https://signal.org/docs/specifications/x3dh/"],
-      "note": "X3DH specifies Diffie\u2013Hellman key agreement."
+      "note": "X3DH specifies Diffie–Hellman key agreement."
     },
     {
       "id": "relation-0115",

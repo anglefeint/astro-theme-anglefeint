@@ -70,5 +70,127 @@
       "type": "timeline",
       "title": "Timeline"
     }
-  ]
+  ],
+  "translations": {
+    "zh": {
+      "title": "赛博朋克的演进",
+      "stageTitles": {
+        "Mechanical life": "机械生命",
+        "Machine evolution": "机器演化",
+        "Technical society": "技术社会",
+        "Life, communication & control": "生命、通信与控制",
+        "Human-computer partnership": "人机协作",
+        "Simulated worlds": "模拟世界",
+        "Network resistance": "网络反抗",
+        "Pseudonymous selves": "化名身份",
+        "Cyberpunk convergence": "赛博朋克的汇聚",
+        "Virtual society": "虚拟社会"
+      }
+    },
+    "zh-hant": {
+      "title": "賽博龐克的演進",
+      "stageTitles": {
+        "Mechanical life": "機械生命",
+        "Machine evolution": "機器演化",
+        "Technical society": "技術社會",
+        "Life, communication & control": "生命、通訊與控制",
+        "Human-computer partnership": "人機協作",
+        "Simulated worlds": "模擬世界",
+        "Network resistance": "網路反抗",
+        "Pseudonymous selves": "化名身分",
+        "Cyberpunk convergence": "賽博龐克的匯聚",
+        "Virtual society": "虛擬社會"
+      }
+    },
+    "ja": {
+      "title": "サイバーパンクの進化",
+      "stageTitles": {
+        "Mechanical life": "機械生命",
+        "Machine evolution": "機械の進化",
+        "Technical society": "技術社会",
+        "Life, communication & control": "生命・通信・制御",
+        "Human-computer partnership": "人間と計算機の協働",
+        "Simulated worlds": "シミュレーション世界",
+        "Network resistance": "ネットワークの抵抗",
+        "Pseudonymous selves": "仮名の自己",
+        "Cyberpunk convergence": "サイバーパンクの融合",
+        "Virtual society": "仮想社会"
+      }
+    },
+    "ko": {
+      "title": "사이버펑크의 진화",
+      "stageTitles": {
+        "Mechanical life": "기계 생명",
+        "Machine evolution": "기계의 진화",
+        "Technical society": "기술 사회",
+        "Life, communication & control": "생명, 통신과 제어",
+        "Human-computer partnership": "인간과 컴퓨터의 협력",
+        "Simulated worlds": "시뮬레이션 세계",
+        "Network resistance": "네트워크 저항",
+        "Pseudonymous selves": "가명 정체성",
+        "Cyberpunk convergence": "사이버펑크의 융합",
+        "Virtual society": "가상 사회"
+      }
+    },
+    "de": {
+      "title": "Die Entwicklung des Cyberpunk",
+      "stageTitles": {
+        "Mechanical life": "Mechanisches Leben",
+        "Machine evolution": "Evolution der Maschinen",
+        "Technical society": "Technische Gesellschaft",
+        "Life, communication & control": "Leben, Kommunikation und Regelung",
+        "Human-computer partnership": "Zusammenarbeit von Mensch und Computer",
+        "Simulated worlds": "Simulierte Welten",
+        "Network resistance": "Widerstand im Netz",
+        "Pseudonymous selves": "Pseudonyme Identitäten",
+        "Cyberpunk convergence": "Cyberpunk-Konvergenz",
+        "Virtual society": "Virtuelle Gesellschaft"
+      }
+    },
+    "es": {
+      "title": "La evolución del cyberpunk",
+      "stageTitles": {
+        "Mechanical life": "Vida mecánica",
+        "Machine evolution": "Evolución de las máquinas",
+        "Technical society": "Sociedad tecnológica",
+        "Life, communication & control": "Vida, comunicación y control",
+        "Human-computer partnership": "Colaboración entre humanos y ordenadores",
+        "Simulated worlds": "Mundos simulados",
+        "Network resistance": "Resistencia en la red",
+        "Pseudonymous selves": "Identidades seudónimas",
+        "Cyberpunk convergence": "Convergencia cyberpunk",
+        "Virtual society": "Sociedad virtual"
+      }
+    },
+    "pt-br": {
+      "title": "A evolução do cyberpunk",
+      "stageTitles": {
+        "Mechanical life": "Vida mecânica",
+        "Machine evolution": "Evolução das máquinas",
+        "Technical society": "Sociedade tecnológica",
+        "Life, communication & control": "Vida, comunicação e controle",
+        "Human-computer partnership": "Colaboração entre humanos e computadores",
+        "Simulated worlds": "Mundos simulados",
+        "Network resistance": "Resistência na rede",
+        "Pseudonymous selves": "Identidades pseudônimas",
+        "Cyberpunk convergence": "Convergência cyberpunk",
+        "Virtual society": "Sociedade virtual"
+      }
+    },
+    "ru": {
+      "title": "Эволюция киберпанка",
+      "stageTitles": {
+        "Mechanical life": "Механическая жизнь",
+        "Machine evolution": "Эволюция машин",
+        "Technical society": "Технологическое общество",
+        "Life, communication & control": "Жизнь, связь и управление",
+        "Human-computer partnership": "Сотрудничество человека и компьютера",
+        "Simulated worlds": "Симулированные миры",
+        "Network resistance": "Сопротивление в сети",
+        "Pseudonymous selves": "Псевдонимные идентичности",
+        "Cyberpunk convergence": "Становление киберпанка",
+        "Virtual society": "Виртуальное общество"
+      }
+    }
+  }
 }

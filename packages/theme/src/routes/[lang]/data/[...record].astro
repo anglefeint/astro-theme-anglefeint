@@ -1,34 +1,28 @@
 ---
-import DataDirectoryEntries from '../../../components/data-terminal/DataDirectoryEntries.astro';
+import DataDirectoryTree from '../../../components/data-terminal/DataDirectoryTree.astro';
+import { THEME } from '@anglefeint/site-config/theme';
+import { resolveDataMenu } from '../../../scripts/data-terminal/menu.js';
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
-import BaseHead from '../../../components/BaseHead.astro';
+import DataTerminalLayout from '../../../layouts/DataTerminalLayout.astro';
 import FunctionKeys from '../../../components/data-terminal/FunctionKeys.astro';
 import DataRecord from '../../../components/data-terminal/DataRecord.astro';
 import '../../../styles/terminal.css';
 import '../../../styles/data-terminal.css';
-import {
-  ENABLED_LOCALES,
-  DEFAULT_LOCALE,
-  localePath,
-  getLocaleHreflang,
-} from '@anglefeint/site-i18n/config';
+import { ENABLED_LOCALES, DEFAULT_LOCALE, localePath } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
-import { getDataLabels, categoryLabel } from '../../../scripts/data-terminal/labels.js';
+import { localizeRecords, localizeKnowledge } from '../../../scripts/data-terminal/i18n/content.js';
+import { localizeTopics } from '../../../scripts/data-terminal/i18n/topics.js';
+import { getDataLabels } from '../../../scripts/data-terminal/labels.js';
 import {
   validateKnowledge,
   decorateRecords,
 } from '../../../scripts/data-terminal/atlas/knowledge.js';
 import { validateAtlas } from '../../../scripts/data-terminal/atlas/model.js';
-import {
-  categories,
-  activeRecords,
-  validateArchive,
-  visibleRecords,
-  primaryCategory,
-} from '../../../scripts/data-terminal/model.js';
+import { validateArchive } from '../../../scripts/data-terminal/model.js';
 
 export const getStaticPaths = (async () => {
+  if (!THEME.DL_DATA.enabled) return [];
   const records = (await getCollection('dlData')).map((entry) => entry.data);
   validateArchive(records);
   return ENABLED_LOCALES.flatMap((lang) => [
@@ -41,20 +35,32 @@ const rawRecords = (await getCollection('dlData'))
   .map((entry) => entry.data)
   .sort((a, b) => a.recordId.localeCompare(b.recordId));
 validateArchive(rawRecords);
-const topics = (await getCollection('dlAtlas')).map((entry) => entry.data);
+const topics = localizeTopics(
+  (await getCollection('dlAtlas')).map((entry) => entry.data),
+  locale
+);
 const pieces = (await getCollection('dlKnowledge')).map((entry) => entry.data);
-const knowledge = validateKnowledge(
+const canonicalKnowledge = validateKnowledge(
   rawRecords,
   pieces.flatMap((piece) => piece.entities),
   pieces.flatMap((piece) => piece.relations),
   topics
 );
-const records = decorateRecords(rawRecords, topics, knowledge);
+const knowledge = localizeKnowledge(canonicalKnowledge, topics, locale);
+const records = decorateRecords(localizeRecords(rawRecords, locale), topics, knowledge);
 validateAtlas(topics, records);
-const current = records.find((r) => r.recordId === Astro.params.record) || records[0];
+const defaultTopic = THEME.DL_DATA.defaultTopic
+  ? topics.find((topic) => topic.id === THEME.DL_DATA.defaultTopic)
+  : topics[0];
+if (THEME.DL_DATA.defaultTopic && !defaultTopic)
+  throw new Error(`Unknown theme.dlData.defaultTopic: ${THEME.DL_DATA.defaultTopic}`);
+const menu = resolveDataMenu(THEME.DL_DATA.menu, topics, records, locale);
+const current =
+  records.find((r) => r.recordId === Astro.params.record) ||
+  records.find((r) => r.recordId === defaultTopic?.recordIds[0]) ||
+  records[0];
 const base = localePath(locale, '/data/');
 const labels = getDataLabels(locale);
-const groups = categories(records);
 const localeHrefs = Object.fromEntries(
   ENABLED_LOCALES.map((lang) => [lang, localePath(lang, `/data/${Astro.params.record || ''}`)])
 );
@@ -62,6 +68,7 @@ const title = Astro.params.record && current ? `${current.title} | DL Data` : 'D
 const payload = JSON.stringify({
   records,
   topics,
+  defaultCategory: defaultTopic?.category || '',
   knowledge,
   locale,
   base,
@@ -70,167 +77,97 @@ const payload = JSON.stringify({
 }).replace(/</g, '\\u003c');
 ---
 
-<!doctype html>
-<html lang={getLocaleHreflang(locale)}>
-  <head>
-    <BaseHead
-      title={title}
-      description={current?.translations?.[locale]?.summary ||
-        current?.summary ||
-        current?.title ||
-        labels.description}
-      localeHrefs={localeHrefs}
-      seoLocaleHrefs={localeHrefs}
-    />
-  </head>
-  <body class="data-terminal-page">
-    <a class="dt-skip" href="#dt-console">{labels.skip}</a>
-    <main class="dt-system" data-terminal>
-      <header class="dt-header">
-        <h1>
-          <a href={base}><span class="dt-brand-prompt" aria-hidden="true">&gt;_</span>DL Data</a>
-        </h1>
-        <div class="dt-source-tabs" data-source-tabs role="toolbar" aria-label={labels.tabs} hidden>
-        </div>
-        <a class="dt-return" href={localePath(locale, '/')}>{labels.return} ↗</a>
-      </header>
-      <div class="dt-workspace">
-        <nav class="dt-directory" id="dt-directory" aria-label={labels.directory}>
-          <details class="dt-directory-panel" open>
-            <summary class="dt-directory-heading"
-              ><span>/archives</span><span data-archive-count>{activeRecords(records).length}</span
-              ></summary
-            >
-            <div data-tree>
-              {
-                groups.map((group) => (
-                  <details
-                    data-category={group}
-                    open={Boolean(Astro.params.record) && group === primaryCategory(current)}
-                  >
-                    <summary>
-                      <>
-                        <>
-                          <svg
-                            class="dt-folder-icon"
-                            viewBox="0 0 24 20"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                            aria-hidden="true"
-                          >
-                            <path d="M2 5h8l2 2h10v11H2zM2 5V2h8l2 3" />
-                          </svg>
-                          <span>
-                            {topics.find((topic) => topic.category === group)?.title ||
-                              categoryLabel(group, locale)}
-                          </span>
-                        </>
-                        <span class="dt-count">
-                          {visibleRecords(records, { category: group }).length}
-                        </span>
-                      </>
-                    </summary>
-                    {topics.find((topic) => topic.category === group)?.sections ? (
-                      topics
-                        .find((topic) => topic.category === group)!
-                        .sections!.map((section) => (
-                          <details class="dt-directory-chapter" data-topic-section={section.nodeId}>
-                            <summary>
-                              <span>
-                                {section.number} / {section.title}
-                              </span>
-                              <span class="dt-count">{section.recordIds.length}</span>
-                            </summary>
-                            <DataDirectoryEntries
-                              records={section.recordIds
-                                .map((id) => records.find((record) => record.recordId === id)!)
-                                .filter(Boolean)}
-                              base={base}
-                              currentId={current?.recordId}
-                              locale={locale}
-                            />
-                          </details>
-                        ))
-                    ) : (
-                      <DataDirectoryEntries
-                        records={visibleRecords(records, { category: group })}
-                        base={base}
-                        currentId={current?.recordId}
-                        locale={locale}
-                      />
-                    )}
-                  </details>
-                ))
-              }
-            </div>
-            <section data-personal-tree></section>
-            <section data-results-section hidden>
-              <h2 data-results-title></h2><ul data-results></ul><p data-no-results hidden>
-                {labels.empty}
-              </p>
-              <button type="button" data-reset>/archives ↵</button>
-            </section>
-          </details>
-        </nav>
-        <section
-          class="dt-docked-panel dt-docked-files"
-          aria-label={labels.fileBrowser}
-          data-enhanced
-        >
-          <h2 class="dt-panel-title">▤ {labels.fileBrowser}</h2>
-          <div data-docked-files tabindex="-1"></div>
-        </section>
-        <section
-          class="dt-docked-panel dt-docked-graph"
-          aria-label={labels.knowledgeAtlas}
-          data-enhanced
-        >
-          <h2 class="dt-panel-title">⌘ {labels.knowledgeAtlas}</h2>
-          <div data-docked-graph tabindex="-1"></div>
-        </section>
-        <section
-          class="dt-command"
-          id="dt-console"
-          aria-label={labels.commandHint}
-          data-enhanced
-          hidden
-        >
-          <div class="dt-console-title">
-            <h2 class="dt-panel-title">&gt;_ Terminal</h2><button
-              type="button"
-              data-console-toggle
-              aria-controls="dt-console"
-              aria-expanded="false">{labels.expandTerminal}</button
-            >
-          </div>
-          <div data-command-surface aria-hidden="true"></div>
-          <textarea
-            class="dt-native-input"
-            data-command-input
-            aria-label={labels.commandHint}
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            rows="1"
-            maxlength="512"></textarea>
-          <pre class="dt-sr" data-command-output role="log" aria-live="polite" aria-atomic="true">
-          </pre>
-        </section>
+<DataTerminalLayout
+  locale={locale}
+  title={title}
+  description={current?.translations?.[locale]?.summary || current?.summary || labels.description}
+  localeHrefs={localeHrefs}
+>
+  <a class="dt-skip" href="#dt-console">{labels.skip}</a>
+  <main class="dt-system" data-terminal>
+    <h1 class="dt-sr">DL Data</h1>
+    <header class="dt-header">
+      <div class="dt-source-tabs" data-source-tabs role="toolbar" aria-label={labels.tabs} hidden>
       </div>
-      <FunctionKeys locale={locale} />
-      <DataRecord record={current} locale={locale} />
-      {!current && <p class="dt-empty">{labels.emptyArchive}</p>}
-      <p class="dt-sr" data-announcement role="status" aria-live="polite" aria-atomic="true"></p>
-    </main>
-    <script id="dl-data-payload" type="application/json" set:html={payload} />
-    <script>
-      import { initDataTerminal } from '../../../scripts/data-terminal/controller.js';
-      initDataTerminal();
-      document.addEventListener('astro:page-load', initDataTerminal);
-      window.addEventListener('pageshow', (event) => {
-        if (event.persisted) initDataTerminal();
-      });
-    </script>
-  </body>
-</html>
+    </header>
+    <div class="dt-workspace">
+      <nav class="dt-directory" id="dt-directory" aria-label={labels.directory}>
+        <div class="dt-directory-panel">
+          <div data-tree>
+            <DataDirectoryTree
+              nodes={menu}
+              base={base}
+              currentId={current?.recordId}
+              locale={locale}
+              revealCurrent={Boolean(Astro.params.record)}
+            />
+          </div>
+          <section data-personal-tree></section>
+          <section data-results-section hidden>
+            <h2 data-results-title></h2><ul data-results></ul><p data-no-results hidden>
+              {labels.empty}
+            </p>
+            <button type="button" data-reset>/archives ↵</button>
+          </section>
+        </div>
+      </nav>
+      <section
+        class="dt-docked-panel dt-docked-files"
+        aria-label={labels.fileBrowser}
+        data-enhanced
+      >
+        <h2 class="dt-panel-title">▤ {labels.fileBrowser}</h2>
+        <div data-docked-files tabindex="-1"></div>
+      </section>
+      <section
+        class="dt-docked-panel dt-docked-graph"
+        aria-label={labels.knowledgeAtlas}
+        data-enhanced
+      >
+        <h2 class="dt-panel-title">⌘ {labels.knowledgeAtlas}</h2>
+        <div data-docked-graph tabindex="-1"></div>
+      </section>
+      <section
+        class="dt-command"
+        id="dt-console"
+        aria-label={labels.commandHint}
+        data-enhanced
+        hidden
+      >
+        <div class="dt-console-title">
+          <h2 class="dt-panel-title">&gt;_ {labels.terminal}</h2><button
+            type="button"
+            data-console-toggle
+            aria-controls="dt-console"
+            aria-expanded="false">{labels.expandTerminal}</button
+          >
+        </div>
+        <div data-command-surface aria-hidden="true"></div>
+        <textarea
+          class="dt-native-input"
+          data-command-input
+          aria-label={labels.commandHint}
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          rows="1"
+          maxlength="512"></textarea>
+        <pre class="dt-sr" data-command-output role="log" aria-live="polite" aria-atomic="true">
+        </pre>
+      </section>
+    </div>
+    <FunctionKeys locale={locale} />
+    <DataRecord record={current} locale={locale} />
+    {!current && <p class="dt-empty">{labels.emptyArchive}</p>}
+    <p class="dt-sr" data-announcement role="status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+  <script id="dl-data-payload" type="application/json" set:html={payload} />
+  <script>
+    import { initDataTerminal } from '../../../scripts/data-terminal/controller.js';
+    initDataTerminal();
+    document.addEventListener('astro:page-load', initDataTerminal);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) initDataTerminal();
+    });
+  </script>
+</DataTerminalLayout>

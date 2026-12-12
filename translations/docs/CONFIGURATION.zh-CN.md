@@ -1,0 +1,66 @@
+---
+doc_id: configuration_modules_zh_cn
+doc_role: user-guide
+doc_purpose: 说明个人配置模块以及兼容的单文件入口。
+doc_scope: [config, starter, routing]
+update_triggers: [config-change, architecture-change]
+source_of_truth: false
+depends_on: [docs/CONFIGURATION.md]
+---
+
+# 配置你的网站
+
+新版 starter 保留 `src/site.config.ts` 作为入口，按用途组织可编辑配置。原有单文件配置继续有效，无需迁移。
+
+| 文件                             | 修改内容                                         |
+| -------------------------------- | ------------------------------------------------ |
+| `src/settings/site.ts`           | 网站名称、作者、正式域名、介绍、分享图和统计     |
+| `src/settings/theme.ts`          | 功能开关、分页、评论、首页控制和公共 Footer      |
+| `src/settings/social.ts`         | 公共 Header/Footer 的社交链接                    |
+| `src/settings/music.ts`          | 音乐开关和播放列表                               |
+| `src/settings/dl-data.ts`        | 档案开关、初始主题、内容目录和导入的菜单         |
+| `src/settings/locales/index.ts`  | 默认语言、路由及明确的语言导入                   |
+| `src/settings/locales/<code>.ts` | 对应语言的元数据、首页、About 和可选界面文案覆盖 |
+| `src/site.config.ts`             | 组装模块，统一应用一次主题包默认值               |
+
+维护工程中还有 `src/config/*` 兼容适配器，它们用于内部诊断，不是个人设置，也不分发到新版 starter。
+
+例如，修改 `src/settings/site.ts` 已有的 `site` 导出：
+
+```ts
+import type { ThemeConfigInput } from '@anglefeint/astro-theme/config';
+
+export const site = {
+  title: '我的博客',
+  author: '你的名字',
+  url: 'https://your-domain.example',
+  description: '记录项目、阅读和生活。',
+} satisfies NonNullable<ThemeConfigInput['site']>;
+```
+
+保留文件内其他导出，例如 `analytics`。`satisfies` 检查字段与值，不应用默认值。`ThemeConfigInput` 描述局部站点覆盖，`LocaleConfigInput` 描述单个语言的局部覆盖。缺省字段继续使用主题默认值。数组整体替换，因此增加歌曲、社交链接或阅读卡片时，要保留已有条目。
+
+这些是普通模块：`.ts` 文件可以导入其他 `.ts`、`.js` 或 JSON 文件。建议使用明确的 import，方便追踪。不要从设置模块反向导入 `site.config.ts`：配置值从设置流向入口，再交给主题运行时。仅入口调用 `defineThemeConfig`。这是文件组织调整，没有引入新的配置引擎或 schema。
+
+主题包默认启用九种语言。省略一种语言或仅添加文件都不会改变该规则。增加语言时，在 `locales/index.ts` 中明确导入；关闭已有语言，在对应模块设置 `meta: { enabled: false }`。默认语言始终启用。首页／About 文案覆盖仍为可选，主题包提供缺省翻译。
+
+旧版内联示例仍描述相同的最终字段路径，例如 `theme.fragments.enabled` 或 `i18n.locales.zh.about`。模块化项目应修改对应的已有导出，不要在入口重复声明 `theme` 或 `site`。旧项目可以保持单文件，也可以在保留入口导出的前提下自行拆分；普通依赖升级不会自动迁移或改写个人文件；下方的显式迁移命令是可选操作。
+
+starter 分发中性的设置文件，不复制 demo 的评论配置、歌单、About 文案或档案内容。升级只调整依赖，保留入口、导入模块与个人 JSON。CLI 语言发现以及 new-post／new-page 命令仍然加载组装后的 `THEME_CONFIG`。
+
+2026-12-12 的拆分已逐字段确认 demo 合并后的配置不变。针对性检查覆盖中性 starter 默认值、TS／JS／JSON 导入、语言修改／关闭、旧单文件配置，以及依赖升级时保留个人设置。
+
+## 从单文件配置选择性迁移
+
+源码已包含 `config split`；以下 npm 命令在包含此 CLI 的版本发布后可用。在已经安装依赖（含 TypeScript）的现有工程内执行：
+
+```bash
+npx @anglefeint/astro-theme@latest config split --dry-run
+npx @anglefeint/astro-theme@latest config split
+```
+
+预览只分析源码并列出目标，不执行配置，不写文件或备份。执行时将原入口备份至 `.anglefeint/backups/config-split-<id>/`，把已声明的网站、主题、社交、音乐、档案与语言覆盖移入个人模块，调整相对 import 路径，并保留入口原有 import／export。不会把主题包合并后的默认值灌入个人文件，不更新依赖、不发布 npm、不运行构建。可选的 `aiReadableContent` 字段保留在入口。
+
+支持直接调用 `defineThemeConfig({ ... })`、明确的键及标准表达式／导入值。保留 `process.env.PUBLIC_SITE_URL` 等表达式，不把当前执行结果写成常量。自定义可执行声明、展开／计算键、调用／函数以及 `import.meta` 需要人工迁移，工具会在写入前停止。不会覆盖已有目标文件或沿设置目录的符号链接写入。已经模块化时成功返回，不重复修改。
+
+写入后重新加载真实配置，要求合并结果深度相等；失败时恢复入口，仅删除本次创建且未被另行修改的文件。备份保留供检查，并发编辑不会被覆盖。请检查变更并完成正常本地验证。合并结果校验针对当前环境，受支持的源码转换会继续保留后续运行所需的环境表达式。

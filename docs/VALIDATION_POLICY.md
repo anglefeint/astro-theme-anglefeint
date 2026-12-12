@@ -24,9 +24,10 @@ This is the current maintainer/agent execution policy. Historical release ledger
 
 ## Explicit stop rules
 
-**默认不执行浏览器回归（含局部用例）、截图／视觉测量、Cloudflare 登录与后台／部署状态检查、demo 文章遍历／教程比对、真实 Giscus 在线验收。demo 的页面、视觉和交互回归由用户负责。若 agent 认为确有必要，必须先说明具体命令或操作、原因、范围和预计耗时，等待用户明确确认后再执行。不能自行添加确认参数当作用户授权。**
+**修改页面后，默认在本地开发服务中打开浏览器，针对本次改动检查能否正常使用；这类本地基本功能与交互检查无需再次确认。线上／demo 回归由用户负责，不主动执行线上验收。全量或专项自动化浏览器测试套件、截图／视觉测量、Cloudflare 登录与后台／部署状态检查、demo 文章遍历／教程比对、真实 Giscus 在线验收仍不默认执行。若 agent 认为确有必要，必须先说明具体命令或操作、原因、范围和预计耗时，等待用户明确确认后再执行。不能自行添加确认参数当作用户授权。**
 
-- Do not run full or targeted browser suites, Playwright exploratory scripts, screenshots, layout measurements, live-demo inventories, live tutorial comparisons, real Giscus checks or Cloudflare account/build/deployment polling by default. This applies to local and remote browser acceptance and scripts that hide browser actions behind an installation/upgrade name.
+- Open the local development page after relevant UI changes and check the affected basic functions through browser interaction. Local browser tools may be used for that focused check; no additional confirmation is needed. Keep it on the local service, report its actual scope and leave online/demo regression to the user.
+- Do not run full or targeted automated browser suites, screenshots, layout measurements, live-demo inventories, live tutorial comparisons, real Giscus checks or Cloudflare account/build/deployment polling by default. Mixed installation/upgrade scripts containing browser suites remain subject to consent. A focused local usability check is not authorization for those suites or remote acceptance.
 - Do not run legacy full `check` / `doctor` maintenance aggregates, the entire unit suite or the fourteen-case installed matrix by default. Select independent checks. If a broad aggregate is genuinely needed, explain why narrower checks are insufficient, its scope and expected cost, then obtain explicit confirmation.
 - A generic request to test, perform necessary technical checks or release safely is not consent to those exceptional activities. A specific request to run an identified browser/full suite already supplies consent for that task; do not ask again. Previous releases' approvals do not authorize a new task.
 - Approval is limited to the stated operations and scope. `--confirmed` only acknowledges approval already received; the agent must not self-authorize. Direct commands have the same consent requirement as catalog tools.

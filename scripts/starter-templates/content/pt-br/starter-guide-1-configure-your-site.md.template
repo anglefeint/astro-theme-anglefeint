@@ -60,16 +60,18 @@ Este artigo usa npm. Um projeto novo com pnpm pode usar `pnpm install` e `pnpm d
 
 ## 2. Colocar suas informações e os textos da página inicial
 
-O projeto instalado já contém `src/site.config.ts`. Abra esse arquivo e edite-o; não crie outro arquivo de configuração nem declare outro objeto. O starter omite `site` por padrão, usando os valores do tema. Adicione os campos abaixo dentro do `defineThemeConfig({ ... })` existente. Se o arquivo já tiver `site`, altere seus campos, preserve as outras configurações e não adicione outro objeto com o mesmo nome. Mantenha os imports, exports e o restante do arquivo.
+Os novos starters mantêm `src/site.config.ts` como entrada única e separam os valores editáveis em `src/settings/`. **Comece por `src/settings/site.ts` para alterar nome, autor, domínio e descrição.**
+
+Edite o objeto `site` já exportado conforme o exemplo; preserve os imports e a anotação de tipo. Os recursos ficam em `src/settings/theme.ts`, redes sociais em `social.ts`, música em `music.ts` e textos de idioma, início e About em `locales/<locale>.ts`. Projetos anteriores podem continuar editando `site` em `src/site.config.ts`, sem migração.
 
 ```ts
-site: {
+export const site = {
   title: 'O blog de Lin',
   description: 'Anotações sobre desenvolvimento, leituras e vida cotidiana.',
   url: 'https://example.com',
   author: 'Lin',
   tagline: 'Mantenha a curiosidade e continue escrevendo.',
-},
+};
 ```
 
 Este trecho mostra membros do objeto existente, não um novo arquivo completo. Substitua o nome, os textos e o domínio pelos seus; ele não altera o idioma padrão nem a lista de idiomas habilitados. Em `site.url`, coloque o domínio definitivo, como `https://your-domain.example`, e não o endereço local ou a URL de um artigo. Se ainda não tiver domínio, mantenha o exemplo temporariamente e troque antes de publicar. O tema considera publicação na raiz do domínio; definir apenas o `base` do Astro não garante compatibilidade com subdiretórios.

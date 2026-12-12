@@ -1,0 +1,66 @@
+[
+  {
+    "id": "evolution-of-intelligence",
+    "topicId": "evolution-of-intelligence"
+  },
+  {
+    "id": "cryptography-privacy-freedom",
+    "topicId": "cryptography-privacy-freedom"
+  },
+  {
+    "id": "evolution-of-cyberpunk",
+    "topicId": "evolution-of-cyberpunk"
+  },
+  {
+    "id": "resident-evil-universe",
+    "topicId": "resident-evil-universe",
+    "children": [
+      {
+        "id": "resident-evil-universe-organizations",
+        "sectionId": "organizations"
+      },
+      {
+        "id": "resident-evil-universe-computing",
+        "sectionId": "computing"
+      },
+      {
+        "id": "resident-evil-universe-biotechnology",
+        "sectionId": "biotechnology"
+      },
+      {
+        "id": "resident-evil-universe-related",
+        "sectionId": "related"
+      }
+    ]
+  },
+  {
+    "id": "the-secret-war",
+    "topicId": "the-secret-war",
+    "children": [
+      {
+        "id": "the-secret-war-origins",
+        "sectionId": "origins"
+      },
+      {
+        "id": "the-secret-war-invisible-front",
+        "sectionId": "invisible-front"
+      },
+      {
+        "id": "the-secret-war-cold-war",
+        "sectionId": "cold-war"
+      },
+      {
+        "id": "the-secret-war-war-never-ended",
+        "sectionId": "war-never-ended"
+      },
+      {
+        "id": "the-secret-war-tradecraft",
+        "sectionId": "tradecraft"
+      },
+      {
+        "id": "the-secret-war-declassified",
+        "sectionId": "declassified"
+      }
+    ]
+  }
+]

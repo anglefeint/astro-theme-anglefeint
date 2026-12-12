@@ -94,9 +94,11 @@ For Pagefind, both index.writeFiles and index.getFiles are public APIs. Before 0
 
 #### Local visual feedback and consent
 
-Follow [Validation policy](VALIDATION_POLICY.md#explicit-stop-rules). Do not execute browser regression (full or targeted), screenshots/visual measurements, Cloudflare login/settings/build polling, demo article/tutorial inventories or real Giscus acceptance by default. The user performs demo regression. If the agent believes an exception is necessary, explain the exact command/operation, reason, scope and expected duration, then wait for explicit approval. Generic testing or release authorization does not approve those activities. Never self-authorize with --confirmed.
+Follow [Validation policy](VALIDATION_POLICY.md#explicit-stop-rules). After relevant page changes, open the local development service in a browser and check the affected functionality and interaction. This focused local usability check is already authorized; do not ask again. The user performs online/demo regression, so do not visit production for routine acceptance. Optional screenshots/visual measurements, full or targeted automated browser suites, Cloudflare checks, demo inventories and real Giscus acceptance still require the policy's specific approval. Never self-authorize with --confirmed.
 
-Make requested local edits and manage the server as needed for user feedback. Relevant non-browser technical checks remain selectable; do not ask routine permission for those. Respect specific consent already given for an identified check in the current task; do not treat previous releases as blanket approval.
+页面改动后，在本地开发服务中打开浏览器检查相关功能，无需再次确认；线上／demo 回归由用户负责。基本本地交互检查不等于授权运行自动化浏览器套件、截图／视觉测量或线上验收。
+
+Manage the local server as needed, including a restart when schema/config changes leave stale development state. Relevant non-browser technical checks remain selectable. Report only the local checks actually performed; do not imply full regression coverage.
 
 Serialize all release/push operations that share the checkout; wait for each command to finish before starting another. Follow [serial execution and reporting](MAINTAINER_WORKFLOW.md#serial-execution-and-reporting) for stage durations, ignored logs and lock recovery. Reporting does not replace or reduce any validation gate.
 
@@ -108,7 +110,7 @@ Select independent checks from [Release tools](RELEASE_TOOLS.md) according to ac
 - Package: packed contents/CLI and independent install/build at the appropriate level; choose one installation level.
 - Upgrader/project contracts: relevant compatibility and preservation evidence. check:upgrade currently contains a browser stage; get consent before that mixed tool or use focused non-browser units.
 
-Do not default to source-check, check/doctor aggregates, all unit tests, the fourteen-case matrix, full browser suites or remote template browser pipelines. Exceptional full aggregates and browser/demo operations require the confirmation procedure in the validation policy. Global changes do not automatically authorize browsers.
+Do not default to source-check, check/doctor aggregates, all unit tests, the fourteen-case matrix, full browser suites or remote template browser pipelines. Exceptional full aggregates and browser/demo operations require the confirmation procedure in the validation policy. Global changes do not automatically authorize browser suites or online checks; focused local usability checks follow the rule above.
 
 No pre-push full hook or historical-result cache remains. Avoid duplicate invocation by choosing independent tools once. For existing output assertions, establish that the output comes from the intended inputs; do not claim old fingerprints prove freshness.
 

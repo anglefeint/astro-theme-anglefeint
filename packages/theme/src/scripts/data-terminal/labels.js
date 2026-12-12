@@ -1,4 +1,18 @@
+import { interfaceLocales } from './i18n/interface.js';
+import { controlLocales, readerLocales } from './i18n/controls.js';
 const en = {
+  collection: 'COLLECTION',
+  publicSources: 'PUBLIC SOURCES',
+  universeCollection: 'UNIVERSE COLLECTION',
+  document: 'DOCUMENT',
+  terminal: 'Terminal',
+  minimize: 'Minimize',
+  maximize: 'Maximize',
+  restore: 'Restore',
+  closeWindow: 'Close source window',
+  waiting: 'Waiting for the reader…',
+  loadingProgress: 'Loading source',
+  localMark: 'local',
   description:
     'A curated archive of documents, papers, datasets, and signals from history, technology, and the networked world.',
   tagline: 'A terminal for the curious.',
@@ -97,8 +111,8 @@ const zh = {
   tagline: '为好奇心而设的终端。',
   helpButton: '帮助',
   fileBrowser: '文件',
-  relationMap: 'Atlas',
-  knowledgeAtlas: 'Knowledge Atlas',
+  relationMap: '图集',
+  knowledgeAtlas: '知识图集',
   externalTitle: '打开外部链接？',
   externalDescription: '此 URL 只能在外部浏览器窗口打开，是否继续？',
   confirmExternal: '[ 确认打开 ↗ ]',
@@ -379,18 +393,24 @@ const core = {
   ],
 };
 export function getDataLabels(locale) {
+  locale = String(locale || 'en').toLowerCase();
   return {
     ...en,
     ...(locale === 'zh' ? zh : {}),
     ...Object.fromEntries((core[locale] || []).map((value, i) => [coreKeys[i], value])),
+    ...(interfaceLocales[locale] || {}),
+    ...(controlLocales[locale] || controlLocales.en),
+    copied: locale === 'zh' ? '链接已复制' : interfaceLocales[locale]?.copied || en.copied,
+    reader: readerLocales[locale] || readerLocales.en,
   };
 }
 export function categoryLabel(category, locale) {
   const names = {
-    'ai-and-computing': ['AI & Computing', 'AI 与计算'],
+    'ai-and-computing': ['The Evolution of Artificial Intelligence', '人工智能的演进'],
     cryptography: ['Cryptography', '密码学与自由'],
     cyberpunk: ['Evolution of Cyberpunk', '赛博朋克的演进'],
-    'secret-war': ['The Secret Spy', 'The Secret Spy'],
+    'secret-war': ['Communist Espionage', '共产主义间谍'],
+    'resident-evil': ['Resident Evil', 'Resident Evil'],
     'history-and-geopolitics': ['Computing History', '计算技术史'],
     'science-and-mathematics': ['Science & Mathematics', '科学与数学'],
     'internet-archaeology': ['Internet Archaeology', '互联网考古'],

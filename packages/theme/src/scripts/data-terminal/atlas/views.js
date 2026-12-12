@@ -93,7 +93,7 @@ function graph(context, { element, button, labels }) {
     );
     node.style.setProperty('--node-x', `${x / 10}%`);
     node.style.setProperty('--node-y', `${(y / height) * 100}%`);
-    node.title = record.title;
+    node.title = record.originalTitle || record.title;
     node.append(
       element('span', `${record.published || labels.unknownDate} · ${record.recordId}`),
       element('strong', record.title),
@@ -176,8 +176,16 @@ function tree(context, { element, button, labels }) {
     for (const record of group.records) {
       const row = element('li');
       const control = button(record.title, 'atlas-select', record.recordId);
+      if (record.continuity?.length)
+        control.append(
+          element(
+            'small',
+            (record.continuityLabels || record.continuity).join(' · '),
+            'dt-continuity'
+          )
+        );
       control.setAttribute('aria-pressed', String(record.recordId === context.current?.recordId));
-      control.title = `${record.recordId} · ${record.author || ''}`;
+      control.title = `${record.originalTitle || record.title} · ${record.recordId} · ${record.author || ''}`;
       row.append(control);
       list.append(row);
     }

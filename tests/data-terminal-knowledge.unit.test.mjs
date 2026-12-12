@@ -20,7 +20,7 @@ import {
   runCommand,
 } from '../packages/theme/src/scripts/data-terminal/model.js';
 import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
-test('the four public collections expose scoped, canonical works and evidenced navigation', async () => {
+test('the five public collections expose scoped, canonical works and evidenced navigation', async () => {
   const entries = await readdir(new URL('../src/content/dl-data/', import.meta.url));
   const raw = await Promise.all(
     entries.map(async (file) =>
@@ -77,15 +77,16 @@ test('the four public collections expose scoped, canonical works and evidenced n
     'ai-and-computing',
     'cryptography',
     'cyberpunk',
+    'resident-evil',
     'secret-war',
   ]);
-  assert.equal(activeRecords(records).length, 45);
+  assert.equal(activeRecords(records).length, 62);
   const cryptoIds = ['AF-000036', 'AF-000037', 'AF-000040', 'AF-000041', 'AF-000005', 'AF-000045'];
   assert.deepEqual(
     visibleRecords(records, { category: 'cryptography' }).map((record) => record.recordId),
     cryptoIds
   );
-  assert.equal(visibleRecords(records, { category: '' }).length, 45);
+  assert.equal(visibleRecords(records, { category: '' }).length, 62);
   assert.equal(visibleRecords(records, { mode: 'search', query: 'Gopher' }).length, 0);
   assert.ok(
     visibleRecords(records, { category: '', currentId: 'AF-000007' }).some(
@@ -129,9 +130,71 @@ test('the four public collections expose scoped, canonical works and evidenced n
     );
   }
 
+  const universe = topics.find((topic) => topic.category === 'resident-evil');
+  assert.equal(universe.kind, 'universe');
+  assert.equal(universe.collection, '005');
+  assert.equal(universe.recordIds.length, 17);
+  assert.deepEqual(
+    universe.sections.map((section) => section.recordIds.length),
+    [4, 4, 5, 4]
+  );
+  assert.deepEqual(
+    universe.views.map((view) => view.type),
+    ['tree']
+  );
+  const universeRecords = visibleRecords(records, { category: 'resident-evil' });
+  assert.deepEqual(
+    universeRecords.map((record) => record.title),
+    [
+      'Umbrella Corporation',
+      'The Hive',
+      'Umbrella Prime',
+      'Raccoon City',
+      'Red Queen',
+      'White Queen',
+      'U.M.F.-013',
+      'T-A.L.O.S.',
+      'Progenitor Virus',
+      'T-Virus',
+      'G-Virus',
+      'Project Alice',
+      'Human Cloning',
+      'Apache Hive',
+      'AI Alignment',
+      'Autonomous Facilities',
+      'Bio-Digital Convergence',
+    ]
+  );
+  assert.equal(
+    universeRecords.filter((record) => record.continuity.includes('Real World')).length,
+    4
+  );
+  assert.deepEqual(
+    universeRecords
+      .filter((record) => record.continuity.length === 2)
+      .map((record) => record.title),
+    ['Umbrella Corporation', 'Raccoon City', 'T-Virus']
+  );
+  assert.ok(
+    universeRecords.slice(0, 13).every((record) => !record.continuity.includes('Real World'))
+  );
+  assert.ok(
+    universeRecords
+      .slice(13)
+      .every((record) => record.continuity.length === 1 && record.continuity[0] === 'Real World')
+  );
+  const realSearch = visibleRecords(records, {
+    category: 'resident-evil',
+    mode: 'search',
+    query: 'Real World',
+  });
+  assert.ok(realSearch.some((record) => record.title === 'Apache Hive'));
+  for (const section of universe.sections)
+    assert.deepEqual(recordsForNode(records, knowledge, section.nodeId), section.recordIds);
+
   const secret = topics.find((topic) => topic.category === 'secret-war');
   assert.equal(secret.sections.length, 6);
-  assert.equal(secret.title, 'The Secret Spy');
+  assert.equal(secret.title, 'Communist Espionage');
   assert.deepEqual(secret.sections.find((section) => section.id === 'tradecraft').recordIds, [
     'AF-000084',
     'AF-000087',
@@ -214,12 +277,13 @@ test('the four public collections expose scoped, canonical works and evidenced n
     assert.ok(activeRecords(records).some((record) => record.recordId === picked.state.currentId));
   }
   await shell.execute('cd /archives');
-  assert.equal(shell.completion('open ').candidates.length, 45);
+  assert.equal(shell.completion('open ').candidates.length, 62);
   const rootListing = (await shell.execute('ls')).lines.join(' ');
   assert.match(rootListing, /ai-and-computing/);
   assert.match(rootListing, /cryptography/);
   assert.match(rootListing, /cyberpunk/);
   assert.match(rootListing, /secret-war/);
+  assert.match(rootListing, /resident-evil/);
   assert.doesNotMatch(
     rootListing,
     /datasets|internet-archaeology|science-and-mathematics|history-and-geopolitics/
@@ -257,7 +321,13 @@ test('the four public collections expose scoped, canonical works and evidenced n
   );
   assert.equal(context.view.type, 'graph');
   assert.equal(context.view.layout, 'lineage');
-  for (const category of ['ai-and-computing', 'cryptography', 'cyberpunk', 'secret-war']) {
+  for (const category of [
+    'ai-and-computing',
+    'cryptography',
+    'cyberpunk',
+    'secret-war',
+    'resident-evil',
+  ]) {
     const context = atlasContext(records, topics, { category, currentId: 'AF-000001' }, knowledge);
     const listed = visibleRecords(records, { category });
     assert.deepEqual(

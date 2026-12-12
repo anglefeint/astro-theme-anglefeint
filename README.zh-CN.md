@@ -62,17 +62,17 @@ npm run dev
 
 ## 2. 首次配置：换成自己的信息
 
-安装后的项目已经带有 `src/site.config.ts`，**直接打开这个文件修改，不需要新建配置文件或声明新的配置对象**。
+新版 starter 保留 `src/site.config.ts` 作为统一入口，将可编辑配置放在 `src/settings/`。**首次使用先打开 `src/settings/site.ts`，修改网站名称、作者、域名和介绍。**
 
-在文件现有的 `defineThemeConfig({ ... })` 内加入下面的 `site` 配置，把名称、作者、介绍和域名换成自己的。starter 默认省略了 `site`，使用主题默认值；如果你的文件已经有 `site`，直接修改其中字段，保留其他设置，不要重复添加同名对象。文件原有的 import、export 和其他配置保持不动。
+按下例修改文件中已经导出的 `site` 对象，保留原有 import 和类型标注。功能开关在 `src/settings/theme.ts`，社交链接在 `social.ts`，音乐在 `music.ts`，语言、首页和 About 文案在 `locales/<locale>.ts`。旧版单文件项目仍可修改 `src/site.config.ts` 中原有的 `site` 配置，无需迁移。
 
 ```ts
-site: {
+export const site = {
   title: '我的博客',
   author: '你的名字',
   description: '记录项目、阅读和生活。',
   url: 'https://your-domain.example',
-},
+};
 ```
 
 这段配置只修改全站信息，不改变语言设置。没有单独设置本地化 `homeTitle` 时，首页大标题会使用全站 `title`。首页介绍、About 内容和社交链接也可以换成自己的，具体字段见本节末尾的教程和字典。
@@ -132,7 +132,7 @@ npm run new-post -- my-first-post --locales en,zh
 
 ## 4. 发布一条碎片
 
-Fragments 适合简短文字、图片或代码。**主题和新建 starter 默认关闭碎片功能，演示站单独开启了它。** 要在自己的博客启用，请在 `src/site.config.ts` 现有 `theme` 对象中设置 `fragments.enabled: true`。下面展示合并后的结构，不要重复创建 theme：
+Fragments 适合简短文字、图片或代码。**主题和新建 starter 默认关闭碎片功能，演示站单独开启了它。** 要在自己的博客启用，请在 `src/settings/theme.ts` 现有 `theme` 对象中设置 `fragments.enabled: true`。下面展示合并后的结构，不要重复创建 theme：
 
 ```ts
 theme: {

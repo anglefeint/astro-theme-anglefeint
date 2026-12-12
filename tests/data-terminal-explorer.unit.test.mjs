@@ -347,3 +347,51 @@ test('a declared lineage renders only its works in vertical stages with an indep
     'true'
   );
 });
+
+test('universe collections show continuity in the file index and grouped atlas without a timeline', (t) => {
+  const f = environment(t);
+  const abort = new globalThis.AbortController();
+  t.after(() => abort.abort());
+  const universeRecords = records.map((record, i) => ({
+    ...record,
+    category: 'universe',
+    continuity: i === 0 ? ['Film Canon', 'Game Canon'] : i === 1 ? ['Game Canon'] : ['Real World'],
+  }));
+  const topics = [
+    {
+      id: 'universe',
+      category: 'universe',
+      title: 'Universe',
+      kind: 'universe',
+      collection: '005',
+      recordIds: universeRecords.map((record) => record.recordId),
+      views: [{ id: 'structure', type: 'tree' }],
+    },
+  ];
+  const explorer = createNativeExplorer({
+    records: universeRecords,
+    topics,
+    locale: 'en',
+    labels: getDataLabels('en'),
+    base: '/en/data/',
+    signal: abort.signal,
+    getState: () => ({ category: 'universe', mode: 'browse', currentId: 'AF-000001' }),
+    execute() {},
+    openWindow() {},
+  });
+  const files = f.node('div');
+  explorer.mount('files', files).render();
+  assert.equal(
+    files.querySelector('.dt-collection-code').textContent,
+    'COLLECTION 005 // UNIVERSE COLLECTION'
+  );
+  assert.deepEqual(
+    files.querySelectorAll('.dt-continuity').map((node) => node.textContent),
+    ['Film Canon · Game Canon', 'Game Canon', 'Real World']
+  );
+  const atlas = f.node('div');
+  explorer.mount('graph', atlas).render();
+  assert.equal(atlas.querySelectorAll('.dt-continuity').length, 3);
+  assert.equal(atlas.querySelector('.dt-atlas-timeline'), null);
+  assert.equal(atlas.querySelector('.dt-atlas-tree').querySelectorAll('button').length, 3);
+});

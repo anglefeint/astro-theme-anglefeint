@@ -100,7 +100,11 @@ export function createNativeExplorer({
       if (topic?.collection) {
         path.classList.add('dt-collection-banner');
         path.replaceChildren(
-          element('span', `COLLECTION ${topic.collection} // PUBLIC SOURCES`, 'dt-collection-code'),
+          element(
+            'span',
+            `${labels.collection} ${topic.collection} // ${topic.kind === 'universe' ? labels.universeCollection : labels.publicSources}`,
+            'dt-collection-code'
+          ),
           element('strong', topic.title.toUpperCase()),
           element('small', topic.subtitle || '')
         );
@@ -123,7 +127,11 @@ export function createNativeExplorer({
       list.setAttribute('role', 'group');
       list.setAttribute('aria-label', labels.fileBrowser);
       const columns = element('div', undefined, 'dt-file-columns');
-      columns.append(element('span', 'ID'), element('span', 'DOCUMENT'), element('span', 'TYPE'));
+      columns.append(
+        element('span', 'ID'),
+        element('span', labels.document),
+        element('span', labels.type)
+      );
       list.append(columns);
       let previousSection;
       for (const record of matches) {
@@ -143,11 +151,26 @@ export function createNativeExplorer({
         const row = button('', 'select', record.recordId);
         row.dataset.fileId = record.recordId;
         row.className = 'dt-file-row';
+        row.title = record.originalTitle || record.title;
         row.append(
           element('span', record.recordId, 'dt-file-id'),
-          element('span', record.title + (record.personal ? ' [local]' : ''), 'dt-file-name'),
-          element('span', record.type, 'dt-file-type')
+          element(
+            'span',
+            record.title + (record.personal ? ` [${labels.localMark}]` : ''),
+            'dt-file-name'
+          ),
+          element('span', record.typeLabel || record.type, 'dt-file-type')
         );
+        if (record.continuity?.length)
+          row
+            .querySelector('.dt-file-name')
+            .append(
+              element(
+                'small',
+                (record.continuityLabels || record.continuity).join(' · '),
+                'dt-continuity'
+              )
+            );
         list.append(row);
       }
       if (!matches.length) list.append(element('p', labels.empty));

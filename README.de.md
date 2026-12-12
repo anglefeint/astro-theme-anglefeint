@@ -62,17 +62,17 @@ Details: [Blog installieren und eigene Angaben eintragen](https://demo.anglefein
 
 ## 2. Ersteinrichtung: eigene Angaben
 
-Das Projekt enthält bereits `src/site.config.ts`. **Öffne und bearbeite diese Datei. Erstelle keine neue Datei oder ein zweites Konfigurationsobjekt.**
+Neue Starter behalten `src/site.config.ts` als gemeinsamen Einstieg und gliedern bearbeitbare Werte unter `src/settings/`. **Beginne mit `src/settings/site.ts` für Name, Autor, Domain und Beschreibung.**
 
-Ergänze folgendes `site` innerhalb des bestehenden `defineThemeConfig({ ... })` und ersetze Name, Autor, Beschreibung und Domain. Der Starter lässt `site` weg und verwendet Theme-Vorgaben. Falls es bereits existiert, ändere dessen Felder und erhalte weitere Werte, ohne es doppelt anzulegen. Vorhandene Imports, Exports und andere Einstellungen bleiben erhalten.
+Bearbeite das vorhandene exportierte `site`-Objekt wie im Beispiel; Imports und Typangabe bleiben erhalten. Funktionen stehen in `src/settings/theme.ts`, soziale Links in `social.ts`, Musik in `music.ts` und Sprach-, Startseiten- sowie About-Texte in `locales/<locale>.ts`. Ältere Projekte dürfen ihre bisherige `site`-Konfiguration in `src/site.config.ts` weiter bearbeiten; eine Migration ist nicht nötig.
 
 ```ts
-site: {
+export const site = {
   title: 'Mein Blog',
   author: 'Dein Name',
   description: 'Projekte, Bücher und Alltag.',
   url: 'https://your-domain.example',
-},
+};
 ```
 
 Das ändert nur globale Angaben, keine Sprachen. Ohne eigenen lokalisierten `homeTitle` verwendet die große Startseitenüberschrift das globale `title`. Einführung, About und soziale Links kannst du ebenfalls ändern; Felder findest du in den unten verlinkten Anleitungen.
@@ -132,7 +132,7 @@ Anleitungen: [Den ersten Beitrag schreiben](https://demo.anglefeint.com/de/blog/
 
 ## 4. Ein Fragment veröffentlichen
 
-Fragments eignen sich für kurze Texte, Bilder und Code. **Theme und neuer Starter haben Fragments standardmäßig deaktiviert; die Demo aktiviert sie separat.** Setze in `src/site.config.ts` im bestehenden `theme` `fragments.enabled: true`. Gezeigt ist die vereinigte Struktur, kein zweites theme:
+Fragments eignen sich für kurze Texte, Bilder und Code. **Theme und neuer Starter haben Fragments standardmäßig deaktiviert; die Demo aktiviert sie separat.** Setze in `src/settings/theme.ts` im bestehenden `theme` `fragments.enabled: true`. Gezeigt ist die vereinigte Struktur, kein zweites theme:
 
 ```ts
 theme: {

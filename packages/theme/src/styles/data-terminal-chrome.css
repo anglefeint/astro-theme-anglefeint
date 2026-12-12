@@ -1,0 +1,51 @@
+/* Reuse the site Header/Footer unchanged. Only their color tokens follow this route. */
+html body.data-terminal-page {
+  --chrome-bg: #0b160c;
+  --chrome-border: #6a8457;
+  --chrome-link: #d3ddc1;
+  --chrome-active: #b3eb8f;
+  --chrome-text-muted: #aabc99;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.data-terminal-page .dt-system {
+  flex: 0 0 auto;
+  height: max(720px, calc(100dvh - var(--dt-site-header-height, 70px)));
+  min-height: 0;
+  border-radius: 0;
+}
+.dt-site-header,
+.dt-site-footer {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 45;
+  --bg: var(--chrome-bg);
+  color: var(--chrome-link);
+}
+.dt-site-header .social-links {
+  --lang-label-color: #b9c5a6;
+  --lang-select-bg: #0a140a;
+  --lang-select-arrow: #c2dfa7;
+  --lang-select-text: #d3ddc1;
+  --lang-select-border: #718564;
+  --lang-select-focus-border: #a2c18c;
+  --lang-select-focus-ring: #8fb17329;
+  --lang-select-option-bg: #0a140a;
+  --lang-select-option-text: #d3ddc1;
+}
+/* The workstation owns the first screen. The shared footer follows below it. */
+@media (max-width: 720px) {
+  .data-terminal-page .dt-system {
+    height: max(600px, calc(100dvh - var(--dt-site-header-height, 56px)));
+  }
+}
+.data-terminal-page .dt-viewer {
+  max-height: calc(100dvh - var(--dt-safe-top) - var(--dt-safe-bottom, 56px));
+}
+.data-terminal-page .dt-viewer[data-source-maximized] {
+  height: calc(100dvh - var(--dt-safe-top) - var(--dt-safe-bottom, 56px));
+}

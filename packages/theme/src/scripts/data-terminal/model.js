@@ -38,6 +38,7 @@ export function searchRecords(records, query) {
     const text = [
       record.recordId,
       record.title,
+      record.originalTitle || '',
       record.author,
       record.source,
       record.category,
@@ -47,8 +48,13 @@ export function searchRecords(records, query) {
       record.published || '',
       record.edition || '',
       ...(record.knowledgeTerms || []),
+      ...(record.continuity || []),
       ...record.tags,
-      ...Object.values(record.translations || {}).flatMap((t) => [t.summary, t.note || '']),
+      ...Object.values(record.translations || {}).flatMap((t) => [
+        t.title || '',
+        t.summary || '',
+        t.note || '',
+      ]),
     ]
       .join(' ')
       .toLocaleLowerCase();

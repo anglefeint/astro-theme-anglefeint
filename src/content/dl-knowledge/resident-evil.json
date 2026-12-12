@@ -1,0 +1,251 @@
+{
+  "id": "resident-evil",
+  "entities": [
+    {
+      "id": "concept-resident-evil",
+      "kind": "concept",
+      "label": "Resident Evil",
+      "translations": {
+        "zh": {
+          "label": "生化危机"
+        },
+        "zh-hant": {
+          "label": "惡靈古堡"
+        },
+        "ja": {
+          "label": "バイオハザード"
+        },
+        "ko": {
+          "label": "바이오하자드"
+        },
+        "de": {
+          "label": "Resident Evil"
+        },
+        "es": {
+          "label": "Resident Evil"
+        },
+        "pt-br": {
+          "label": "Resident Evil"
+        },
+        "ru": {
+          "label": "Обитель зла"
+        }
+      }
+    },
+    {
+      "id": "concept-resident-evil-organizations",
+      "kind": "concept",
+      "label": "Organizations & Facilities"
+    },
+    {
+      "id": "concept-resident-evil-computing",
+      "kind": "concept",
+      "label": "Artificial Intelligence & Computing"
+    },
+    {
+      "id": "concept-resident-evil-biotechnology",
+      "kind": "concept",
+      "label": "Biotechnology"
+    },
+    {
+      "id": "concept-resident-evil-related",
+      "kind": "concept",
+      "label": "Related Records"
+    }
+  ],
+  "relations": [
+    {
+      "id": "resident-evil-source-AF-000097",
+      "from": "AF-000097",
+      "to": "concept-resident-evil-organizations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Umbrella_Corporation"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000098",
+      "from": "AF-000098",
+      "to": "concept-resident-evil-organizations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/The_Hive_(Anderson)"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000099",
+      "from": "AF-000099",
+      "to": "concept-resident-evil-organizations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.sonypictures.com/movies/residentevilretribution"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000100",
+      "from": "AF-000100",
+      "to": "concept-resident-evil-organizations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Raccoon_City"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000101",
+      "from": "AF-000101",
+      "to": "concept-resident-evil-computing",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Red_Queen_(Anderson)"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000102",
+      "from": "AF-000102",
+      "to": "concept-resident-evil-computing",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/White_Queen_(Anderson)"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000103",
+      "from": "AF-000103",
+      "to": "concept-resident-evil-computing",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.projectumbrella.net/umf-013.html"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000104",
+      "from": "AF-000104",
+      "to": "concept-resident-evil-computing",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Tyrant-Armored_Lethal_Organic_System"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000105",
+      "from": "AF-000105",
+      "to": "concept-resident-evil-biotechnology",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Progenitor_Virus"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000106",
+      "from": "AF-000106",
+      "to": "concept-resident-evil-biotechnology",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Tyrant_Virus"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000107",
+      "from": "AF-000107",
+      "to": "concept-resident-evil-biotechnology",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Golgotha_Virus"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000108",
+      "from": "AF-000108",
+      "to": "concept-resident-evil-biotechnology",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Program:_Alice"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000109",
+      "from": "AF-000109",
+      "to": "concept-resident-evil-biotechnology",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Cloning"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000110",
+      "from": "AF-000110",
+      "to": "concept-resident-evil-related",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://hive.apache.org/docs/latest/introduction-to-apache-hive/"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000111",
+      "from": "AF-000111",
+      "to": "concept-resident-evil-related",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://arxiv.org/abs/1606.06565"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000112",
+      "from": "AF-000112",
+      "to": "concept-resident-evil-related",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://ceder.berkeley.edu/news/a-lab-paper-published-in-nature-featured-in-news-story/"
+      ],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000113",
+      "from": "AF-000113",
+      "to": "concept-resident-evil-related",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://horizons.service.canada.ca/en/2020/02/11/exploring-biodigital-convergence/"
+      ],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-section-organizations",
+      "from": "concept-resident-evil-organizations",
+      "to": "concept-resident-evil",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Umbrella_Corporation"],
+      "note": "Editorial section heading, not a source node or a historical evolution claim."
+    },
+    {
+      "id": "resident-evil-section-computing",
+      "from": "concept-resident-evil-computing",
+      "to": "concept-resident-evil",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Red_Queen_(Anderson)"],
+      "note": "Editorial section heading, not a source node or a historical evolution claim."
+    },
+    {
+      "id": "resident-evil-section-biotechnology",
+      "from": "concept-resident-evil-biotechnology",
+      "to": "concept-resident-evil",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Progenitor_Virus"],
+      "note": "Editorial section heading, not a source node or a historical evolution claim."
+    },
+    {
+      "id": "resident-evil-section-related",
+      "from": "concept-resident-evil-related",
+      "to": "concept-resident-evil",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://hive.apache.org/docs/latest/introduction-to-apache-hive/"],
+      "note": "Editorial section heading, not a source node or a historical evolution claim."
+    }
+  ]
+}

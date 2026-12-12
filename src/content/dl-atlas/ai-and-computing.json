@@ -1,7 +1,7 @@
 {
   "id": "evolution-of-intelligence",
   "category": "ai-and-computing",
-  "title": "The Evolution of Intelligence",
+  "title": "The Evolution of Artificial Intelligence",
   "rootId": "concept-intelligence",
   "recordIds": [
     "AF-000001",
@@ -44,7 +44,7 @@
       "layout": "lineage",
       "stages": [
         {
-          "title": "Machine intelligence \u00b7 introduction",
+          "title": "Machine intelligence · introduction",
           "recordIds": ["AF-000001"]
         },
         {
@@ -79,5 +79,95 @@
       "type": "timeline",
       "title": "Timeline"
     }
-  ]
+  ],
+  "translations": {
+    "zh": {
+      "title": "人工智能的演进",
+      "stageTitles": {
+        "Machine intelligence · introduction": "机器智能：导读",
+        "Experience & association": "经验与联想",
+        "Neural computation & learning": "神经计算与学习",
+        "The perceptron": "感知机",
+        "Distributed representation": "分布式表征",
+        "Attention & Transformer": "注意力与 Transformer"
+      }
+    },
+    "zh-hant": {
+      "title": "人工智慧的演進",
+      "stageTitles": {
+        "Machine intelligence · introduction": "機器智慧：導讀",
+        "Experience & association": "經驗與聯想",
+        "Neural computation & learning": "神經計算與學習",
+        "The perceptron": "感知器",
+        "Distributed representation": "分散式表徵",
+        "Attention & Transformer": "注意力與 Transformer"
+      }
+    },
+    "ja": {
+      "title": "人工知能の進化",
+      "stageTitles": {
+        "Machine intelligence · introduction": "機械知能：入門",
+        "Experience & association": "経験と連合",
+        "Neural computation & learning": "神経計算と学習",
+        "The perceptron": "パーセプトロン",
+        "Distributed representation": "分散表現",
+        "Attention & Transformer": "注意機構とTransformer"
+      }
+    },
+    "ko": {
+      "title": "인공지능의 진화",
+      "stageTitles": {
+        "Machine intelligence · introduction": "기계 지능: 입문",
+        "Experience & association": "경험과 연합",
+        "Neural computation & learning": "신경 계산과 학습",
+        "The perceptron": "퍼셉트론",
+        "Distributed representation": "분산 표현",
+        "Attention & Transformer": "어텐션과 Transformer"
+      }
+    },
+    "de": {
+      "title": "Die Entwicklung der künstlichen Intelligenz",
+      "stageTitles": {
+        "Machine intelligence · introduction": "Maschinenintelligenz: Einführung",
+        "Experience & association": "Erfahrung und Assoziation",
+        "Neural computation & learning": "Neuronale Berechnung und Lernen",
+        "The perceptron": "Das Perzeptron",
+        "Distributed representation": "Verteilte Repräsentation",
+        "Attention & Transformer": "Aufmerksamkeit und Transformer"
+      }
+    },
+    "es": {
+      "title": "La evolución de la inteligencia artificial",
+      "stageTitles": {
+        "Machine intelligence · introduction": "Inteligencia de máquinas: introducción",
+        "Experience & association": "Experiencia y asociación",
+        "Neural computation & learning": "Computación neuronal y aprendizaje",
+        "The perceptron": "El perceptrón",
+        "Distributed representation": "Representación distribuida",
+        "Attention & Transformer": "Atención y Transformer"
+      }
+    },
+    "pt-br": {
+      "title": "A evolução da inteligência artificial",
+      "stageTitles": {
+        "Machine intelligence · introduction": "Inteligência de máquinas: introdução",
+        "Experience & association": "Experiência e associação",
+        "Neural computation & learning": "Computação neural e aprendizado",
+        "The perceptron": "O perceptron",
+        "Distributed representation": "Representação distribuída",
+        "Attention & Transformer": "Atenção e Transformer"
+      }
+    },
+    "ru": {
+      "title": "Эволюция искусственного интеллекта",
+      "stageTitles": {
+        "Machine intelligence · introduction": "Машинный интеллект: введение",
+        "Experience & association": "Опыт и ассоциации",
+        "Neural computation & learning": "Нейронные вычисления и обучение",
+        "The perceptron": "Перцептрон",
+        "Distributed representation": "Распределённые представления",
+        "Attention & Transformer": "Внимание и Transformer"
+      }
+    }
+  }
 }

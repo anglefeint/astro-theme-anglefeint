@@ -5,6 +5,20 @@ import { npmCommand } from './scaffold/upgrade.mjs';
 
 async function main() {
   const [command, ...args] = process.argv.slice(2);
+  if (command === 'config') {
+    const { splitConfig, CONFIG_SPLIT_USAGE } = await import('./scaffold/config-split.mjs');
+    if (
+      (args.length === 1 && ['--help', '-h'].includes(args[0])) ||
+      (args[0] === 'split' && args.length === 2 && ['--help', '-h'].includes(args[1]))
+    ) {
+      console.log(CONFIG_SPLIT_USAGE);
+      return;
+    }
+    if (args[0] !== 'split' || args.slice(1).some((arg) => arg !== '--dry-run') || args.length > 2)
+      throw new Error(CONFIG_SPLIT_USAGE);
+    await splitConfig({ dryRun: args.includes('--dry-run') });
+    return;
+  }
   if (command === 'prepare-covers') {
     if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
       console.log('Usage: astro-theme prepare-covers [--check]');
@@ -26,7 +40,7 @@ async function main() {
   }
   if (!command || command === '--help' || command === 'help') {
     console.log(
-      'Usage: astro-theme upgrade [--to <version|tag>] [--check]\n       astro-theme doctor\n       astro-theme prepare-covers [--check]\n       astro-theme new-fragment [--locales en,zh]\nUpgrade entry: npx @anglefeint/astro-theme@latest upgrade'
+      'Usage: astro-theme upgrade [--to <version|tag>] [--check]\n       astro-theme config split [--dry-run]\n       astro-theme doctor\n       astro-theme prepare-covers [--check]\n       astro-theme new-fragment [--locales en,zh]\nUpgrade entry: npx @anglefeint/astro-theme@latest upgrade'
     );
     return;
   }

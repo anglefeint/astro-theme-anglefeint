@@ -80,6 +80,26 @@ export interface AboutConfig {
   };
 }
 
+/** Recursive navigation references canonical works; it never embeds record content. */
+export interface DataMenuNode {
+  id: string;
+  title?: string;
+  translations?: Record<string, string>;
+  topicId?: string;
+  sectionId?: string;
+  recordId?: string;
+  children?: DataMenuNode[];
+}
+
+export interface DataTerminalConfig {
+  enabled: boolean;
+  /** Atlas topic ID, not its translated title. Empty selects the first topic. */
+  defaultTopic: string;
+  content: { records: string; atlas: string; knowledge: string };
+  /** Empty uses Atlas topics/sections. Import a personal JSON file to customize. */
+  menu: DataMenuNode[];
+}
+
 export interface ThemeConfig {
   aiReadableContent?: MachineReadableSupplement;
   analytics: { googleAnalyticsId: string };
@@ -103,6 +123,7 @@ export interface ThemeConfig {
     contactIcon?: string | false;
     enableAboutPage: boolean;
     enableDecoderPage: boolean;
+    dlData: DataTerminalConfig;
     fragments?: { enabled?: boolean; pageSize?: number; comments?: { enabled?: boolean } };
     tags: { enabled: boolean };
     socialImage: { enabled: boolean };
@@ -157,6 +178,10 @@ export interface ThemeConfig {
     links: SocialLink[];
   };
 }
+
+/** User-owned overrides, before package defaults are applied. */
+export type ThemeConfigInput = DeepPartial<ThemeConfig>;
+export type LocaleConfigInput = DeepPartial<LocaleConfig>;
 
 export interface LocaleMetaConfig {
   label: string;

@@ -1,0 +1,66 @@
+---
+import DataDirectoryEntries from './DataDirectoryEntries.astro';
+import { resolveDataMenu } from '../../scripts/data-terminal/menu.js';
+interface Props {
+  nodes: ReturnType<typeof resolveDataMenu>;
+  base: string;
+  currentId?: string;
+  locale: string;
+  revealCurrent?: boolean;
+}
+const { nodes, base, currentId, locale, revealCurrent } = Astro.props;
+function recordRun(start: number) {
+  const records: NonNullable<Props['nodes'][number]['record']>[] = [];
+  for (let index = start; index < nodes.length && nodes[index].record; index++)
+    records.push(nodes[index].record!);
+  return records;
+}
+---
+
+{
+  nodes.map((node, index) =>
+    node.record ? (
+      index > 0 && nodes[index - 1].record ? null : (
+        <DataDirectoryEntries
+          records={recordRun(index)}
+          base={base}
+          currentId={currentId}
+          locale={locale}
+        />
+      )
+    ) : (
+      <details
+        data-menu-folder={node.id}
+        data-category={node.category}
+        data-topic-section={node.sectionNodeId}
+        data-menu-records={JSON.stringify(node.recordIds)}
+        class:list={{ 'dt-directory-chapter': !node.category }}
+        open={Boolean(revealCurrent && currentId && node.recordIds.includes(currentId))}
+      >
+        <summary>
+          {!node.sectionNodeId && (
+            <svg
+              class="dt-folder-icon"
+              viewBox="0 0 24 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M2 5h8l2 2h10v11H2zM2 5V2h8l2 3" />
+            </svg>
+          )}
+          <span>{node.title}</span>
+          <span class="dt-count">{node.recordIds.length}</span>
+        </summary>
+        <Astro.self
+          nodes={node.children || []}
+          base={base}
+          currentId={currentId}
+          locale={locale}
+          revealCurrent={revealCurrent}
+        />
+      </details>
+    )
+  )
+}

@@ -23,6 +23,8 @@ test('real config merge and adapters retain locale, comments and metadata semant
       await cp(path.resolve('src', file), path.join(root, 'src', file));
     }
     await cp(path.resolve('src/config'), path.join(root, 'src/config'), { recursive: true });
+    await cp(path.resolve('src/settings'), path.join(root, 'src/settings'), { recursive: true });
+    await cp(path.resolve('src/data'), path.join(root, 'src/data'), { recursive: true });
     await cp(path.resolve('src/i18n'), path.join(root, 'src/i18n'), { recursive: true });
     // Resolve the build-time Vite alias explicitly in this standalone Node fixture.
     const messageEntry = path.join(root, 'src/i18n/messages.ts');

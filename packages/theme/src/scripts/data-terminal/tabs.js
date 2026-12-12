@@ -1,5 +1,7 @@
 import { opensExternally, usesPdfViewer, usesLocalReader } from './opening.js';
 import { createSourceWindow } from './window.js';
+import { createReaderProgress } from './reader-progress.js';
+import { watchSourceFrame } from './frame-loading.js';
 
 // Header tasks index independent dialogs: focusing one never hides its neighbours.
 export function createSourceTabs({
@@ -12,9 +14,12 @@ export function createSourceTabs({
   locale = 'en',
   signal,
   mountNative,
+  loadReader = () => import('./reader.js'),
+  createProgress = createReaderProgress,
   createViewer = () => template.content.firstElementChild.cloneNode(true),
 }) {
   const entries = new Map();
+  const loadedSources = new Set();
   const doc = root.ownerDocument || document;
   let active,
     layer = 60,
@@ -34,6 +39,17 @@ export function createSourceTabs({
   function open(record) {
     if (opensExternally(record)) return;
     const id = record.recordId;
+    // A changed source/reader is a new load even when the curator keeps the same record ID.
+    const sourceKey = JSON.stringify([
+      id,
+      record.sourceUrl,
+      record.previewUrl,
+      record.reader,
+      record.scan,
+    ]);
+    const markLoaded = () => {
+      if (!entry?.events.signal.aborted) loadedSources.add(sourceKey);
+    };
     let entry = entries.get(id);
     if (!entry) {
       const viewer = createViewer();
@@ -44,6 +60,23 @@ export function createSourceTabs({
       title.textContent = record.title;
       viewer.setAttribute('aria-labelledby', title.id);
       let frame = viewer.querySelector('[data-source-frame]');
+      const loading = viewer.querySelector('[data-source-loading]');
+      const events = new AbortController();
+      signal.addEventListener('abort', () => events.abort(), { once: true, signal: events.signal });
+      let progress;
+      const meter = loading?.querySelector('progress');
+      if (!record.native && meter) {
+        const detail = doc.createElement('div');
+        loading.append(detail);
+        progress = createProgress({
+          meter,
+          detail,
+          activity: { hidden: false },
+          minimumDuration: loadedSources.has(sourceKey) ? 500 : 1000,
+        });
+        progress.reset();
+        events.signal.addEventListener('abort', () => progress.dispose(), { once: true });
+      }
       let native;
       if (record.native) {
         viewer.dataset.nativeWindow = record.native;
@@ -56,14 +89,23 @@ export function createSourceTabs({
         native = mountNative(record.native, host);
       } else {
         frame.title = record.title;
-        const loading = viewer.querySelector('[data-source-loading]');
-        frame.addEventListener(
-          'load',
-          () => {
-            if (loading) loading.hidden = true;
-          },
-          { once: true }
-        );
+        if (!usesLocalReader(record))
+          watchSourceFrame({
+            frame,
+            signal: events.signal,
+            async onReady() {
+              if (progress && !(await progress.ready())) return;
+              if (!events.signal.aborted) {
+                markLoaded();
+                if (loading) loading.hidden = true;
+              }
+            },
+            onFailure() {
+              progress?.failed();
+              const text = loading?.querySelector('span');
+              if (text) text.textContent = labels.previewNotice;
+            },
+          });
         // HTML sandboxing disables native PDF viewers. This exception is limited
         // to curator-verified PDF entries; ordinary pages retain their sandbox.
         if (usesPdfViewer(record)) frame.removeAttribute('sandbox');
@@ -94,16 +136,43 @@ export function createSourceTabs({
       tab.append(button, closeButton);
       bar?.append(tab);
       root.append(viewer);
-      const events = new AbortController();
-      signal.addEventListener('abort', () => events.abort(), { once: true, signal: events.signal });
       entry = { viewer, frame, tab, button, events, native };
       if (usesLocalReader(record)) {
-        void import('./reader.js')
+        void loadReader()
           .then(({ mountReader }) => {
             if (!events.signal.aborted)
-              mountReader({ frame, record, signal: events.signal, locale });
+              mountReader({
+                frame,
+                record,
+                signal: events.signal,
+                locale,
+                progress,
+                onStatus(text, failed) {
+                  if (events.signal.aborted || !loading) return;
+                  const label = loading.querySelector('span');
+                  if (label) label.textContent = text;
+                  loading.hidden = failed;
+                },
+                onReady() {
+                  if (!events.signal.aborted) {
+                    markLoaded();
+                    if (loading) loading.hidden = true;
+                  }
+                },
+              });
           })
-          .catch((error) => console.warn('[DL Data reader]', error));
+          .catch((error) => {
+            if (events.signal.aborted) return;
+            progress?.failed();
+            const text = loading?.querySelector('span');
+            const meter = loading?.querySelector('progress');
+            if (text) text.textContent = labels.reader?.failed || labels.previewNotice;
+            if (meter) {
+              meter.value = 0;
+              meter.hidden = true;
+            }
+            console.warn('[DL Data reader]', error);
+          });
       }
       entries.set(id, entry);
       entry.window = createSourceWindow({

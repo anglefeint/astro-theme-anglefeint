@@ -4,7 +4,33 @@
     {
       "id": "concept-cyberpunk",
       "kind": "concept",
-      "label": "Evolution of Cyberpunk"
+      "label": "Evolution of Cyberpunk",
+      "translations": {
+        "zh": {
+          "label": "赛博朋克的演进"
+        },
+        "zh-hant": {
+          "label": "賽博龐克的演進"
+        },
+        "ja": {
+          "label": "サイバーパンクの進化"
+        },
+        "ko": {
+          "label": "사이버펑크의 진화"
+        },
+        "de": {
+          "label": "Die Entwicklung des Cyberpunk"
+        },
+        "es": {
+          "label": "La evolución del cyberpunk"
+        },
+        "pt-br": {
+          "label": "A evolução do cyberpunk"
+        },
+        "ru": {
+          "label": "Эволюция киберпанка"
+        }
+      }
     }
   ],
   "relations": [

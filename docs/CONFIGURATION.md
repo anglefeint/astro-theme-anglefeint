@@ -1,0 +1,71 @@
+---
+doc_id: configuration_modules
+doc_role: user-guide
+doc_purpose: Explain the personal configuration modules and compatible single-file entry.
+doc_scope: [config, starter, routing]
+update_triggers: [config-change, architecture-change]
+source_of_truth: true
+depends_on:
+  - src/site.config.ts
+  - packages/theme/src/project/schema.ts
+  - packages/theme/src/project/defaults.ts
+  - scripts/starter-manifest.mjs
+sync_targets: [translations/docs/CONFIGURATION.zh-CN.md]
+---
+
+# Configuring your site
+
+New starters keep `src/site.config.ts` as the entry and organize editable values by purpose. Existing single-file configurations still work and do not require migration.
+
+| File                             | What to edit                                                                |
+| -------------------------------- | --------------------------------------------------------------------------- |
+| `src/settings/site.ts`           | Site name, author, production URL, description, sharing image and analytics |
+| `src/settings/theme.ts`          | Feature switches, pagination, comments, homepage controls and shared footer |
+| `src/settings/social.ts`         | Shared header/footer social links                                           |
+| `src/settings/music.ts`          | Music switch and playlist                                                   |
+| `src/settings/dl-data.ts`        | Archive switch, initial topic, content directories and imported menu        |
+| `src/settings/locales/index.ts`  | Default language, routing and explicit language imports                     |
+| `src/settings/locales/<code>.ts` | That language's metadata, homepage, About and optional message overrides    |
+| `src/site.config.ts`             | Assemble modules and apply package defaults once                            |
+
+The maintainer repository also has `src/config/*` compatibility adapters. They are internal diagnostics, not these personal settings, and do not ship in new starters.
+
+For example, edit the existing `site` export in `src/settings/site.ts`:
+
+```ts
+import type { ThemeConfigInput } from '@anglefeint/astro-theme/config';
+
+export const site = {
+  title: 'My Blog',
+  author: 'Your Name',
+  url: 'https://your-domain.example',
+  description: 'Projects, reading, and everyday life.',
+} satisfies NonNullable<ThemeConfigInput['site']>;
+```
+
+Retain the other exports in that file, such as `analytics`. `satisfies` checks field names and values without resolving defaults. `ThemeConfigInput` describes partial site overrides; `LocaleConfigInput` describes partial overrides for one language. Missing fields continue to use the theme's defaults. Arrays replace entire lists, so retain existing entries when adding tracks, social links or reading cards.
+
+Settings are ordinary modules. A `.ts` file can import another `.ts`, `.js` or JSON file. Prefer explicit imports so the configuration remains easy to trace. Do not import `site.config.ts` back into a settings module: configuration values flow from settings through the entry into the theme runtime. Only the entry calls `defineThemeConfig`. This is file organization, not a new configuration engine or schema.
+
+All nine package languages start enabled. Omitting a language or adding a file alone does not change this. Import a new language in `locales/index.ts`; disable an existing language using `meta: { enabled: false }` in its module. The default language is always enabled. Homepage/About overrides remain optional, and the package supplies missing translations.
+
+Older inline examples still describe the same final field paths, such as `theme.fragments.enabled` or `i18n.locales.zh.about`. In a modular project edit the corresponding existing export; do not duplicate `theme` or `site` in the entry. Keep an older inline project as it is, or move values into modules while preserving its exports. Ordinary dependency upgrades do not migrate or rewrite personal files. The explicit migration command below is optional.
+
+The starter distributes neutral settings files, not demo comments, playlists, About text or archive content. Upgrades change dependencies and preserve the entry, imported modules and personal JSON. CLI locale discovery and new-post/new-page commands still load the assembled `THEME_CONFIG` export.
+
+The 2026-12-12 split preserved the demo's fully resolved configuration field for field. Focused checks cover neutral starter defaults, TS/JS/JSON imports, language edits/disabling, legacy inline configuration and settings preservation during dependency upgrades.
+
+## Optional migration from a single-file config
+
+The source includes `config split`; the npm commands below become available when a package containing this CLI is published. Run them in an existing project with its dependencies (including TypeScript) installed:
+
+```bash
+npx @anglefeint/astro-theme@latest config split --dry-run
+npx @anglefeint/astro-theme@latest config split
+```
+
+The preview parses source and lists targets without executing configuration or writing files/backups. Execution backs up the original entry under `.anglefeint/backups/config-split-<id>/`, moves declared site/theme/social/music/archive/language overrides into personal modules, rebases relative imports and retains original entry imports/exports. It does not fill personal modules with resolved package defaults, update dependencies, publish npm or run a build. The optional `aiReadableContent` field remains inline.
+
+The migrator supports a direct `defineThemeConfig({ ... })` call with explicit keys and standard expressions/imported values. It retains expressions such as `process.env.PUBLIC_SITE_URL` rather than serializing their current result. Custom executable declarations, spreads/computed keys, calls/functions and `import.meta` need manual migration; the tool declines them before writes. Existing target files and symlinked settings directories are not overwritten. Already modular configuration is a successful no-op.
+
+After writing, it reloads the real configuration and requires deeply equal resolved values. Failure restores the original entry and removes only unchanged files created by this migration. Backups remain for inspection; concurrent edits are retained rather than overwritten. Review the changes and perform your normal local checks. Source-level equality checks cover the active environment; supported source transformations preserve environment expressions for subsequent runs.
