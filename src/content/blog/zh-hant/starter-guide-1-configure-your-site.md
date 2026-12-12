@@ -58,16 +58,18 @@ npm run dev
 
 ## 2. 換成自己的網站資訊和首頁文字
 
-安裝後的專案已經有 `src/site.config.ts`，直接打開這個檔案編輯，不需要新建設定檔案或重新宣告設定物件。starter 預設省略 `site` 並使用主題預設值；在現有的 `defineThemeConfig({ ... })` 內加入下面的欄位即可。如果檔案已經有 `site`，直接修改其中的欄位，保留其他個人設定，不要重複添加同名物件。檔案原有的 import、export 和其他內容保持不動。
+新版 starter 保留 `src/site.config.ts` 作為統一入口，將可編輯設定放在 `src/settings/`。**首次使用先開啟 `src/settings/site.ts`，修改網站名稱、作者、網域與介紹。**
+
+依下例修改既有匯出的 `site` 物件，保留 import 與型別標註。功能開關在 `src/settings/theme.ts`，社群連結在 `social.ts`，音樂在 `music.ts`，語言、首頁與 About 文案在 `locales/<locale>.ts`。舊版單檔案專案仍可修改 `src/site.config.ts` 內原有的 `site` 設定，不必遷移。
 
 ```ts
-site: {
+export const site = {
   title: '小林的部落格',
   description: '記錄開發、閱讀和生活。',
   url: 'https://example.com',
   author: '小林',
   tagline: '保持好奇，持續記錄。',
-},
+};
 ```
 
 這段只顯示現有物件內部的成員，不是一個新的完整設定檔案。把姓名、文字和網域替換成自己的；它不會改變預設語言或啟用語言列表。`site.url` 填最終上線的網域地址，例如 `https://your-domain.example`，不要填本機預覽網址或某篇文章的網址。暫時沒有網域可以先保留範例，在正式部署前換掉。目前主題按網域根目錄部署使用，不能僅設定 Astro `base` 就認為子目錄部署已調整。

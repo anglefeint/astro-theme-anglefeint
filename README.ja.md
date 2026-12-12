@@ -62,17 +62,17 @@ npm run dev
 
 ## 2. 初期設定：自分の情報に変える
 
-インストール済みプロジェクトには `src/site.config.ts` があります。**このファイルを直接編集し、設定ファイルや設定オブジェクトを新設する必要はありません**。
+新しい starter は `src/site.config.ts` を統一エントリーに保ち、編集用の設定を `src/settings/` に分けています。**まず `src/settings/site.ts` でサイト名、著者、ドメイン、説明を変更してください。**
 
-既存 `defineThemeConfig({ ... })` 内に次の `site` を追加し、名前、著者、説明、ドメインを自分のものに変えます。starter は site を省略して既定値を使います。すでに site があればその中を編集して他設定を残し、同名オブジェクトを重複させません。既存 import、export、他設定は維持します。
+次の例に沿って既存の `site` オブジェクトを編集し、import と型注釈は残します。機能は `src/settings/theme.ts`、SNS は `social.ts`、音楽は `music.ts`、言語・ホーム・About の文面は `locales/<locale>.ts` にあります。従来の単一ファイル構成は `src/site.config.ts` の既存 `site` をそのまま編集でき、移行は不要です。
 
 ```ts
-site: {
+export const site = {
   title: '私のブログ',
   author: 'あなたの名前',
   description: 'プロジェクト、読書、日々の記録。',
   url: 'https://your-domain.example',
-},
+};
 ```
 
 これはサイト情報だけを変え、言語設定は変えません。言語別 `homeTitle` 未指定ならホーム見出しは全体 `title` です。紹介文、About、ソーシャルリンクも変更でき、詳細はこの節のガイドと辞書を参照してください。
@@ -163,6 +163,8 @@ npm run new-fragment -- --locales en,zh
 保存先は `src/content/fragments/<locale>/`、名前の例は `2026-11-13-aB3dE6gH.md` で実際のパスをターミナルに出します。本文を編集し、生成した英数字8文字 ID は維持してください。同時生成は ID・公開日を共有します。同じ内容の追記に作成コマンドを再実行しません。
 
 一覧は `/<locale>/fragments/`、例は `/en/fragments/`、`/zh/fragments/` です。その言語に内容があればホームにアバター入口が出ます。安定リンクは `/<locale>/fragments/ID/` でページ番号を識別子にしません。ID 変更はリンク・コメントに影響し、コメントは既定無効です。
+
+Fragment の詳細ページではタイトルと本文の抜粋から共有画像を生成します。タイトルがなければ抜粋だけを使います。frontmatter の `ogImage` にローカル画像、公開パス、HTTPS URL を指定できます。`theme.socialImage.enabled: false` で記事と Fragment の自動生成を停止しても、指定した画像は有効です。
 
 手順：[Fragment 投稿](https://demo.anglefeint.com/ja/blog/starter-guide-5-fragments/)。項目：[Fragments](https://demo.anglefeint.com/ja/blog/config-fragments/)。
 

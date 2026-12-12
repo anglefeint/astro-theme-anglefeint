@@ -15,7 +15,7 @@ This is a personal blog built from the Anglefeint starter. Help its owner config
 
 ## Start here
 
-Read [README.md](README.md) or the owner's language version, then inspect `package.json` and the existing `src/site.config.ts`. Read only the tutorial needed for the task:
+Read [README.md](README.md) or the owner's language version, then inspect `package.json` and the existing `src/site.config.ts` and its imports from `src/settings/`. Read only the tutorial needed for the task:
 
 - [Setup and deployment](src/content/blog/en/starter-guide-1-configure-your-site.md)
 - [Writing and content](src/content/blog/en/starter-guide-2-languages-and-routing.md)
@@ -25,19 +25,25 @@ The same guides exist under `src/content/blog/<locale>/`. Actual local configura
 
 ## Where to work
 
-| Task | Location |
-| --- | --- |
-| Site name, domain, author, languages, About, social links, feature switches | `src/site.config.ts` |
-| Articles | `src/content/blog/<locale>/<slug>.md` or `.mdx` |
-| Article-relative images | Beside the article |
-| Public images, icons and audio | `public/`; URLs omit `public`, e.g. `/music/song.mp3` |
-| New custom pages | `npm run new-page -- projects --theme cyber`, then edit the generated page |
+| Task                                         | Location                                                                   |
+| -------------------------------------------- | -------------------------------------------------------------------------- |
+| Site name, domain, author, SEO and analytics | `src/settings/site.ts`                                                     |
+| Feature switches, footer and comments        | `src/settings/theme.ts`                                                    |
+| Social links, playlist and DL Data           | `src/settings/social.ts`, `music.ts`, `dl-data.ts`                         |
+| Languages, homepage and About copy           | `src/settings/locales/index.ts` and `<locale>.ts`                          |
+| Unified entry; older single-file setups      | `src/site.config.ts`                                                       |
+| Articles                                     | `src/content/blog/<locale>/<slug>.md` or `.mdx`                            |
+| Article-relative images                      | Beside the article                                                         |
+| Public images, icons and audio               | `public/`; URLs omit `public`, e.g. `/music/song.mp3`                      |
+| New custom pages                             | `npm run new-page -- projects --theme cyber`, then edit the generated page |
 
-Keep configuration imports/exports and merge into the existing `defineThemeConfig({...})` object. Arrays replace earlier arrays: preserve entries when adding tracks or links. Inspect `.env` and hosting overrides when site identity behaves differently from the file.
+Keep configuration imports/exports. Inspect the entry before editing: new starters assemble user-owned settings modules; older single-file configurations remain valid. Edit the existing object in the matching module instead of declaring duplicate keys in the entry. Resolve defaults only once through defineThemeConfig at the entry; never import that entry back into settings modules. Arrays replace earlier arrays: preserve entries when adding tracks or links. Inspect `.env` and hosting overrides when site identity behaves differently from the file.
 
 Builds generate llms indexes and article Markdown automatically. Do not add a conflicting public/llms.txt placeholder.
 
-The theme package owns standard routes, configuration defaults/types, i18n, effects and build integrations. Do not copy those implementations into this project or edit node_modules. Use src/site.config.ts, custom CSS and new custom pages for personal changes. Standard Home, Blog, Tags, About, Decoder, RSS and terminal paths are reserved; choose other paths for custom pages. Public configuration comes from @anglefeint/astro-theme/config.
+The theme package owns standard routes, configuration defaults/types, i18n, effects and build integrations. Do not copy those implementations into this project or edit node_modules. Use src/site.config.ts and its personal src/settings modules, custom CSS and new custom pages for personal changes. Standard Home, Blog, Tags, About, Decoder, RSS and terminal paths are reserved; choose other paths for custom pages. Public configuration comes from @anglefeint/astro-theme/config.
+
+An optional `config split --dry-run` / `config split` package CLI can migrate a supported inline config after that CLI version is published. It is separate from dependency upgrades; preview first, retain the backup and never overwrite existing settings.
 
 Upgrade this integration starter with `npm run upgrade` (npm projects). It invokes the latest package's upgrade command, checks Node/Astro compatibility and project schema, backs up dependency files, updates dependencies and runs doctor. User source/configuration/media are not rewritten. A failed validation restores dependency files and attempts to reinstall the previous dependencies. Preserve the owner's package manager: the automatic updater currently refuses pnpm/yarn/bun lockfiles. Pre-0.27 projects need the documented fresh-starter migration; do not run destructive in-place conversion.
 
@@ -62,7 +68,6 @@ Use the package manager already chosen by the owner; README gives npm and pnpm c
 For a custom page, available themes are `base`, `ai`, `cyber`, `hacker`, `matrix`; creation does not add a navigation item or translate its body. Preserve the four page atmospheres, accessibility, reduced motion and mobile usability when changing visuals.
 
 Report what changed, what was verified and any remaining limitations. Local preview does not publish the site. Follow the owner's deployment instructions; this blog does not need the upstream theme's npm publishing or starter synchronization workflow.
-
 
 ## Fragments
 

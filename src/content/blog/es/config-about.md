@@ -87,8 +87,8 @@ Sin validación universal de longitud/URL: usa textos cortos y emails/enlaces v�
 
 | Campo                                     | Tipo     | Predeterminado chino simplificado / inglés                          | Estado, función y límites                                                                 | Ejemplo                                     |
 | ----------------------------------------- | -------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                                  | Condicional: título de animación de datos                                                 | `"Transferencia de datos"`                  |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                                   | Condicional: subtítulo de animación, sin descarga real                                    | `"Datos de demostración"`                   |
+| `modals.dlData.title`                     | string   | `"Downloading..."`                                                  | Se conserva por compatibilidad; la página independiente no lo utiliza.                    | `"Transferencia de datos"`                  |
+| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                                   | Se conserva por compatibilidad; la página independiente no lo utiliza.                    | `"Datos de demostración"`                   |
 | `modals.ai.title`                         | string   | `"AI"`                                                              | Condicional: título de panel IA                                                           | `"Herramientas y flujos de trabajo"`        |
 | `modals.ai.lines`                         | string[] | Consulta [arrays predeterminados](#array-defaults): modals.ai.lines | Condicional: texto estático unido por saltos, sin pedir IA. [] deja pre vacío, panel abre | `["~ $ tools --list","Astro / TypeScript"]` |
 | `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                                | Condicional: título actual de diálogo decoder, aún consumido                              | `"Decodificador local"`                     |
@@ -118,7 +118,7 @@ El cuerpo es texto normal, no Markdown/HTML. Estilos conservan saltos; negrita, 
 
 Para `scriptsPath` usa directorio virtual absoluto corto con /, como /home/me/notes. Evita saltos, nulos y conflictos con archivos. Normaliza ., .. y barras repetidas. Más de 1024 caracteres o controles ilegales pueden impedir inicialización. No ejecuta shell ni lee servidor arbitrario. Archivos vienen de artículos actuales generados y `about.md`; All Scripts no es lista de scripts ejecutables configurables.
 
-DL Data es animación de progreso, no descarga. Modelo/latencia IA por defecto son estáticos, no estado real. Usa información veraz o indica demostración.
+El botón DL Data de About es por ahora un marcador inactivo. El terminal experimental está disponible directamente en `/<locale>/data/` y todavía no se ha publicado en npm. Los registros se mantienen en `src/content/dl-data/*.md`. Los títulos de la antigua animación ya no se utilizan. Modelo/latencia del panel IA siguen siendo estáticos. Usa información veraz o indica demostración.
 
 El script inserta las tres strings estadísticas de Help en HTML. Usa texto corto fiable, no entradas externas. Vacío usa inglés, no borra etiquetas. Cuerpo About y líneas IA tienen otro renderizado: no todos los campos admiten HTML.
 

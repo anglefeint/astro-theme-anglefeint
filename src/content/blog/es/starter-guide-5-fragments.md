@@ -73,13 +73,14 @@ pubDate: '2026-11-13T09:00:00+08:00'
 Hoy resolví un problema que llevaba tiempo pendiente; anoto este pequeño avance.
 ```
 
-Actualmente se admiten tres campos:
+Actualmente se admiten cuatro campos:
 
-| Campo     | Cómo rellenarlo                                                                                                                  |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `id`      | Obligatorio: exactamente ocho letras ASCII o dígitos, distinguiendo mayúsculas. El comando lo genera y comprueba IDs existentes. |
-| `pubDate` | Fecha interpretable obligatoria. Prefiere la marca ISO generada o indica hora y zona.                                            |
-| `title`   | String opcional mostrado como título de tarjeta; puede omitirse.                                                                 |
+| Campo     | Cómo rellenarlo                                                                                                                            |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`      | Obligatorio: exactamente ocho letras ASCII o dígitos, distinguiendo mayúsculas. El comando lo genera y comprueba IDs existentes.           |
+| `pubDate` | Fecha interpretable obligatoria. Prefiere la marca ISO generada o indica hora y zona.                                                      |
+| `title`   | String opcional mostrado como título de tarjeta; puede omitirse.                                                                           |
+| `ogImage` | Opcional · Imagen para compartir la página de detalle. Por defecto se usan el título y un extracto, o solo el extracto si falta el título. |
 
 Para añadir título, pon `title: 'Un pequeño avance'` en ese frontmatter. Fragments no exige `description` de artículos ni ofrece `heroImage` de portada; añade las imágenes al cuerpo.
 

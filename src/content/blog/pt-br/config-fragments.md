@@ -134,15 +134,16 @@ Veja todos os parâmetros compartilhados de `theme.comments` no [dicionário Gis
 
 <a id="content-fields"></a>
 
-## Os três campos de frontmatter de um fragment
+## Os quatro campos de frontmatter de um fragment
 
-São campos dos arquivos Markdown em `src/content/fragments/<locale>/`; **não os escreva em site.config**. O schema público atual tem só estes três campos, sem campos adicionais de compatibilidade.
+São campos dos arquivos Markdown em `src/content/fragments/<locale>/`; **não os escreva em site.config**. O schema público atual tem só estes quatro campos, sem campos adicionais de compatibilidade.
 
 | Campo     | Tipo / padrão                                           | Efeito, estado e limites                                                                                                                       | Exemplo                               |
 | --------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | `id`      | string / nenhum, obrigatório                            | Ativo. Exatamente 8 letras ASCII ou dígitos, sem repetição no mesmo idioma. Links e comentários dependem dele; não altere após publicar        | `id: 'aB3dE6gH'`                      |
 | `pubDate` | Valor de data convertível em Date / nenhum, obrigatório | Ativo. Precisa ser uma data válida; define ordenação e aparece em UTC. Prefira string ISO com fuso para evitar ambiguidade                     | `pubDate: '2026-11-13T08:00:00.000Z'` |
 | `title`   | string, opcional / não definido                         | Condicional. Título opcional do card, também usado na prévia inicial. Pode publicar sem ele; o nome do arquivo não vira título automaticamente | `title: 'Uma descoberta de hoje'`     |
+| `ogImage` | Opcional                                                | Imagem de compartilhamento da página de detalhes. Por padrão usa o título e um trecho, ou só o trecho se não houver título.                    | `ogImage: /images/share.jpg`          |
 
 ```md
 ---

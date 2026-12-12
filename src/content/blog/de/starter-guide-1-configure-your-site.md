@@ -60,16 +60,18 @@ Dieses Tutorial verwendet npm. Für neue pnpm-Projekte kannst du Installation un
 
 ## 2. Eigene Website-Angaben und Startseitentexte eintragen
 
-Das installierte Projekt enthält bereits `src/site.config.ts`. Bearbeite diese Datei; erstelle weder eine neue Konfigurationsdatei noch ein zweites Konfigurationsobjekt. Der Starter lässt `site` standardmäßig weg und verwendet die Theme-Vorgaben. Ergänze folgende Felder innerhalb des vorhandenen `defineThemeConfig({ ... })`. Wenn `site` schon existiert, ändere dessen Felder und erhalte andere persönliche Einstellungen. Lege das Objekt nicht doppelt an. Vorhandene Imports, Exports und übrige Inhalte bleiben erhalten.
+Neue Starter behalten `src/site.config.ts` als gemeinsamen Einstieg und gliedern bearbeitbare Werte unter `src/settings/`. **Beginne mit `src/settings/site.ts` für Name, Autor, Domain und Beschreibung.**
+
+Bearbeite das vorhandene exportierte `site`-Objekt wie im Beispiel; Imports und Typangabe bleiben erhalten. Funktionen stehen in `src/settings/theme.ts`, soziale Links in `social.ts`, Musik in `music.ts` und Sprach-, Startseiten- sowie About-Texte in `locales/<locale>.ts`. Ältere Projekte dürfen ihre bisherige `site`-Konfiguration in `src/site.config.ts` weiter bearbeiten; eine Migration ist nicht nötig.
 
 ```ts
-site: {
+export const site = {
   title: 'Alex’ Blog',
   description: 'Entwicklung, Lektüre und Alltag.',
   url: 'https://example.com',
   author: 'Alex',
   tagline: 'Bleib neugierig und schreibe weiter.',
-},
+};
 ```
 
 Der Ausschnitt zeigt nur Mitglieder innerhalb des bestehenden Objekts, keine vollständige neue Datei. Ersetze Name, Texte und Domain. Er ändert weder die Standardsprache noch die aktivierten Sprachen. `site.url` ist die spätere öffentliche Domain, etwa `https://your-domain.example`, nicht die lokale Vorschau oder eine einzelne Beitragsadresse. Ohne eigene Domain kannst du vorerst das Beispiel behalten; ersetze es vor der Veröffentlichung. Das Theme ist derzeit für die Bereitstellung im Domain-Stamm ausgelegt. Allein das Setzen von Astro `base` bedeutet nicht, dass Unterverzeichnisse unterstützt sind.

@@ -58,16 +58,18 @@ npm run dev
 
 ## 2. 사이트 정보와 홈 문구를 내 것으로 바꾸기
 
-설치한 프로젝트에는 이미 `src/site.config.ts`가 있으므로 이 파일을 바로 편집하면 됩니다. 설정 파일을 새로 만들거나 설정 객체를 다시 선언할 필요는 없습니다. starter는 기본적으로 `site`를 생략하고 테마 기본값을 사용합니다. 기존 `defineThemeConfig({ ... })` 안에 다음 필드를 넣으세요. 이미 `site`가 있다면 그 안의 필드만 수정하고 나머지 개인 설정을 유지하세요. 같은 이름의 객체를 중복 추가하지 말고 기존 import, export와 나머지 내용도 유지하세요.
+새 starter는 `src/site.config.ts`를 통합 진입점으로 유지하고 편집할 설정을 `src/settings/`로 나눕니다. **먼저 `src/settings/site.ts`에서 사이트 이름, 작성자, 도메인과 설명을 바꾸세요.**
+
+아래 예시에 따라 기존 `site` 객체를 수정하고 import와 타입 표기는 유지하세요. 기능은 `src/settings/theme.ts`, 소셜 링크는 `social.ts`, 음악은 `music.ts`, 언어·홈·About 문구는 `locales/<locale>.ts`에서 설정합니다. 기존 단일 파일 프로젝트는 `src/site.config.ts`의 `site`를 계속 수정할 수 있으며 이전할 필요가 없습니다.
 
 ```ts
-site: {
+export const site = {
   title: '민수의 블로그',
   description: '개발, 독서와 일상을 기록합니다.',
   url: 'https://example.com',
   author: '민수',
   tagline: '호기심을 품고 꾸준히 기록합니다.',
-},
+};
 ```
 
 위 예시는 기존 객체 내부의 멤버만 보여 주며 새로운 전체 설정 파일이 아닙니다. 이름, 문구, 도메인을 내 것으로 바꾸세요. 기본 언어나 활성 언어 목록은 바뀌지 않습니다. `site.url`에는 로컬 미리보기나 특정 글의 주소 대신 `https://your-domain.example`처럼 최종 공개 도메인을 넣으세요. 아직 도메인이 없다면 예시를 잠시 두어도 되지만 정식 배포 전에 바꾸세요. 현재 테마는 도메인 루트에 배포하는 방식이며 Astro `base`만 설정했다고 하위 디렉터리 배포가 지원되는 것은 아닙니다.

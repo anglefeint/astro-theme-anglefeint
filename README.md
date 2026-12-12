@@ -62,17 +62,17 @@ Detailed steps: [Install your blog and make it yours](https://demo.anglefeint.co
 
 ## 2. First setup: replace the site information
 
-Your installed project already includes `src/site.config.ts`. **Edit that file directly; do not create another config file or declare a new config object.**
+New starters keep `src/site.config.ts` as the unified entry and organize editable values under `src/settings/`. **Start with `src/settings/site.ts` to change your website name, author, domain and description.**
 
-Add the following `site` section inside the existing `defineThemeConfig({ ... })`, replacing name, author, description and domain with your own. The starter omits `site` and uses package defaults. If your file already has `site`, edit its fields while retaining other settings; do not duplicate the object. Keep the existing imports, exports and remaining configuration.
+Edit the existing exported `site` object using the example below; keep its imports and type annotation. Feature switches live in `src/settings/theme.ts`, social links in `social.ts`, music in `music.ts`, and language/homepage/About overrides in `locales/<locale>.ts`. Older single-file projects can continue editing the existing `site` section in `src/site.config.ts`; no migration is required.
 
 ```ts
-site: {
+export const site = {
   title: 'My Blog',
   author: 'Your Name',
   description: 'Projects, reading, and everyday life.',
   url: 'https://your-domain.example',
-},
+};
 ```
 
 This changes global information without changing language settings. Without a localized `homeTitle`, the homepage heading uses global `title`. You can also replace the homepage introduction, About content and socials; see the tutorials/references linked below.
@@ -132,7 +132,7 @@ Tutorials: [Write your first article](https://demo.anglefeint.com/en/blog/starte
 
 ## 4. Publish a fragment
 
-Fragments suit brief text, images or code. **Fragments are disabled by default in both the theme and new starter; the demo enables them separately.** To enable them, set `fragments.enabled: true` in the existing `theme` object in `src/site.config.ts`. The merged structure below should not create a duplicate theme:
+Fragments suit brief text, images or code. **Fragments are disabled by default in both the theme and new starter; the demo enables them separately.** To enable them, set `fragments.enabled: true` in the existing `theme` object in `src/settings/theme.ts`. The merged structure below should not create a duplicate theme:
 
 ```ts
 theme: {
@@ -163,6 +163,8 @@ Each invocation creates a new entry. These are alternatives, not a sequence to e
 Files appear in `src/content/fragments/<locale>/`, with names such as `2026-11-13-aB3dE6gH.md`; the terminal prints actual paths. Edit the body and retain the generated eight-character alphanumeric ID. Translations created together share ID and publication time. Do not rerun creation commands to edit an existing entry.
 
 Lists use `/<locale>/fragments/`, such as `/en/fragments/` and `/zh/fragments/`. A language's homepage shows the avatar preview when it has fragments. Stable sharing uses `/<locale>/fragments/ID/`, not page numbers as identity. Changing IDs affects links and discussion matching. Fragment comments default off.
+
+Fragment detail pages automatically generate a share image from the optional title and body excerpt. Set `ogImage` in the fragment frontmatter to use a local image, a public path such as `/images/share.jpg`, or an HTTPS URL. Setting `theme.socialImage.enabled` to `false` disables automatic images for posts and fragments while keeping explicit overrides.
 
 Tutorial: [Publish a fragment](https://demo.anglefeint.com/en/blog/starter-guide-5-fragments/). Reference: [Fragments](https://demo.anglefeint.com/en/blog/config-fragments/).
 
