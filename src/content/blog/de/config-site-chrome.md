@@ -4,7 +4,7 @@ title: 'Konfigurationsverzeichnis: Website, Navigation, soziale Links und Fußze
 subtitle: 'Globale Identität, Domain-Priorität, öffentliche Einstiege und Linkfelder.'
 description: 'Alle Website-, Social- und Fußzeilenfelder einschließlich Umgebung, Bildpfaden und ungenutztem siteTitle.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -39,7 +39,7 @@ site.description ist nicht die sichtbare Einführung. Diese verwendet `i18n.loca
 
 site.ogImage greift bei fehlendem Seitenbild im öffentlichen head. Artikel-ogImage, automatisches Bild und Titelbild können vorrangig sein, siehe [Artikelverzeichnis](/de/blog/config-article/#frontmatter). Es ersetzt keine automatischen Bilder bei aktiver Erzeugung.
 
-/images/share.webp entspricht public/images/share.webp und muss vorher existieren. Fehlende Datei, Überschreiten von publicDir oder ungültiger Pfad werfen bei Auflösung Fehler. Lokale Bilder erhalten base und Inhaltsversionsparameter. HTTPS bleibt extern ohne Downloadvalidierung. Leer/Leerraum verwendet das Theme-Bild statt Metadaten zu entfernen.
+/images/share.webp entspricht public/images/share.webp und muss vorher existieren. Fehlende Datei, Überschreiten von publicDir oder ungültiger Pfad werfen bei Auflösung Fehler. Der JPEG-Dateiname in `_social/custom/` enthält einen Hash des Inhalts. HTTPS bleibt extern ohne Downloadvalidierung. Leer/Leerraum verwendet das Theme-Bild statt Metadaten zu entfernen.
 
 site.ogImage ist ein String, kein Astro-image-import-Objekt. Artikel-frontmatter.ogImage hat andere Typen. Keine PUBLIC_SITE_OG_IMAGE-Überschreibung und keine Änderung von heroImage.
 

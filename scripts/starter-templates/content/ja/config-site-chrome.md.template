@@ -4,7 +4,7 @@ title: '設定リファレンス：サイト名、ドメイン、共通ナビゲ
 subtitle: 'サイト情報、環境変数の上書き、固定ナビゲーションと共通リンク。'
 description: 'site、social、footer、ナビゲーション文面の型、既定値、制約、環境変数、互換・未使用項目を実装に基づいて説明します。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -39,7 +39,7 @@ site.description はホームの可視紹介文とは異なり、可視文は `i
 
 共通 head にページ画像がないとき site.ogImage を使います。記事の ogImage、自動生成画像、カバーが優先し得ます。[記事辞書](/ja/blog/config-article/#frontmatter)を参照してください。自動生成が有効なら site.ogImage で全記事を上書きできません。
 
-/images/share.webp は public/images/share.webp で、先に実ファイルを用意します。不在、publicDir 外、不正パスは予備画像の解析時にエラーです。ローカルには公開 base と内容バージョンを付け、HTTPS はそのままで取得検証しません。空・空白は内蔵画像に戻り、共有メタ情報を消す設定ではありません。
+/images/share.webp は public/images/share.webp で、先に実ファイルを用意します。不在、publicDir 外、不正パスは予備画像の解析時にエラーです。`_social/custom/` の JPEG のファイル名には内容のハッシュが入ります。HTTPS はそのままで取得検証しません。空・空白は内蔵画像に戻り、共有メタ情報を消す設定ではありません。
 
 site.ogImage は文字列で、Astro image import オブジェクトは指定しません。記事 frontmatter.ogImage の型とは異なります。PUBLIC_SITE_OG_IMAGE の上書きはなく、heroImage も変えません。
 

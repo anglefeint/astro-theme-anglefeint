@@ -209,7 +209,9 @@ Die aktuelle Reihenfolge:
 3. `heroImage` nach Deaktivierung von `theme.socialImage.enabled`.
 4. `site.ogImage` bei Seiten ohne eigenes Bild, zuletzt das integrierte Standardbild.
 
-Bei aktivierter Automatik erhalten Beiträge und Fragmente auf ihren Detailseiten eigene Vorschaukarten. Bilder im Text ändern die Karte nicht. Setze oder ändere `ogImage` nur auf Wunsch. Links mit `#ID` zeigen die Vorschau der Liste. Empfohlen wird ein JPEG mit 1200×630 Pixeln unter 500 KB mit dem Hauptmotiv in der Mitte.
+Bei aktivierter Automatik erhalten Beiträge und Fragmente auf ihren Detailseiten eigene Vorschaukarten. Bilder im Text ändern die Karte nicht. Setze oder ändere `ogImage` nur auf Wunsch. Links mit `#ID` zeigen die Vorschau der Liste.
+
+Für lokale Dateien in `ogImage` und `site.ogImage` erzeugt das Theme ein separates JPEG mit 1200×630 Pixeln. Originale und HTTPS-Links bleiben unverändert. Das ganze Bild bleibt zentriert. Ein unscharfer Hintergrund füllt freie Ränder. Ziel sind höchstens 500 KB. Bei Animationen wird das erste Bild verwendet.
 
 Automatische Bilder liegen unter `dist/_social/`. Plattformen lesen die Metadaten der veröffentlichten Seite und können alte Bilder cachen. Eine neue lokale Vorschau bedeutet keine sofortige Aktualisierung dort.
 

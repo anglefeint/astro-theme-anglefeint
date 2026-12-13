@@ -4,7 +4,7 @@ title: 'Referencia de configuración: sitio, navegación, redes y pie'
 subtitle: 'Identidad global y componentes públicos compartidos'
 description: 'Tipos, valores, entorno y límites de site, social, navegación y footer.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -39,7 +39,7 @@ site.description tampoco es presentación visible: usa `i18n.locales.<locale>.si
 
 El head usa site.ogImage solo sin imagen de página. ogImage individual, automáticas o portada pueden primar; consulta [frontmatter](/es/blog/config-article/#frontmatter). Con generación automática global no esperes sustituir todas las imágenes con site.ogImage.
 
-/images/share.webp corresponde a public/images/share.webp y debe existir antes. Ausentes, fuera de publicDir o rutas inválidas fallan al resolver respaldo. Locales reciben base y parámetro de versión de contenido. HTTPS mantiene URL sin validar descarga. Vacío/espacios usa imagen integrada, no elimina metadatos.
+/images/share.webp corresponde a public/images/share.webp y debe existir antes. Ausentes, fuera de publicDir o rutas inválidas fallan al resolver respaldo. El nombre del JPEG en `_social/custom/` incluye un hash del contenido. HTTPS mantiene URL sin validar descarga. Vacío/espacios usa imagen integrada, no elimina metadatos.
 
 site.ogImage usa strings, no objetos de import Astro. frontmatter.ogImage admite otros tipos. Sin PUBLIC_SITE_OG_IMAGE. No cambia heroImage.
 

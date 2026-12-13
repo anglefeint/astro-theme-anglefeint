@@ -166,6 +166,8 @@ A lista fica em `/<locale>/fragments/`, como `/en/fragments/` e `/zh/fragments/`
 
 A imagem de compartilhamento usa o título e um trecho do fragmento, ou só o trecho quando não há título. Defina `ogImage` no frontmatter com uma imagem local, um caminho público ou uma URL HTTPS. `theme.socialImage.enabled: false` desativa a geração automática para artigos e fragmentos e mantém as imagens definidas manualmente.
 
+O tema cria um JPEG de 1200×630 separado para arquivos locais de `ogImage` e `site.ogImage`. Preserva o original e os links HTTPS.
+
 Tutorial: [Publique um fragment](https://demo.anglefeint.com/pt-br/blog/starter-guide-5-fragments/). Referência: [Fragments](https://demo.anglefeint.com/pt-br/blog/config-fragments/).
 
 ## 5. Crie páginas personalizadas

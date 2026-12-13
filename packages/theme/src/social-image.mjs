@@ -8,7 +8,7 @@ export default function socialImage() {
   return {
     name: 'anglefeint-social-image',
     hooks: {
-      'astro:config:setup': ({ config, injectRoute, updateConfig }) => {
+      'astro:config:setup': ({ config, command, injectRoute, updateConfig }) => {
         injectRoute({
           pattern: '/_social/[key].png',
           entrypoint: endpoint,
@@ -17,6 +17,11 @@ export default function socialImage() {
         injectRoute({
           pattern: '/_social/[key].jpg',
           entrypoint: fragmentEndpoint,
+          prerender: true,
+        });
+        injectRoute({
+          pattern: '/_social/custom/[key].jpg',
+          entrypoint: fileURLToPath(new URL('./social/custom-endpoint.ts', import.meta.url)),
           prerender: true,
         });
         updateConfig({
@@ -41,7 +46,13 @@ export default function socialImage() {
                 },
                 load(id) {
                   if (id === '\0virtual:anglefeint-social') {
-                    return `export const publicDir = ${JSON.stringify(fileURLToPath(config.publicDir))};`;
+                    const custom = {
+                      root: fileURLToPath(config.root),
+                      cacheDir: fileURLToPath(new URL('anglefeint-social/', config.cacheDir)),
+                    };
+                    return `export const publicDir = ${JSON.stringify(fileURLToPath(config.publicDir))};
+                      export const custom = ${JSON.stringify(custom)};
+                      ${command === 'build' ? 'custom.publicCards = new Map();' : ''}`;
                   }
                 },
               },

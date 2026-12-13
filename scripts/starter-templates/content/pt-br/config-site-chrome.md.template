@@ -4,7 +4,7 @@ title: 'Referência de configuração: identidade, navegação e rodapé'
 subtitle: 'Nome, domínio, redes sociais e elementos públicos'
 description: 'Campos de identidade do site, ambiente, navegação, links sociais, créditos e compatibilidade.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -39,7 +39,7 @@ site.description também não é a apresentação inicial visível. Ela usa `i18
 
 site.ogImage só é usado quando o head público não tem imagem da página. ogImage da publicação, imagem social automática ou capa podem ter prioridade; veja o [dicionário de publicações](/pt-br/blog/config-article/#frontmatter). Com geração automática global, site.ogImage não substitui todas as imagens individuais.
 
-/images/share.webp corresponde a public/images/share.webp; prepare o arquivo antes. Arquivo ausente, caminho fora de publicDir ou inválido gera erro ao resolver essa imagem de fallback. Imagens locais recebem base e parâmetro de versão de conteúdo. HTTPS mantém a URL remota, sem download de validação. Vazio ou só espaços usa a imagem do tema, sem remover metadados sociais.
+/images/share.webp corresponde a public/images/share.webp; prepare o arquivo antes. Arquivo ausente, caminho fora de publicDir ou inválido gera erro ao resolver essa imagem de fallback. O nome do JPEG em `_social/custom/` inclui o hash do conteúdo. HTTPS mantém a URL remota, sem download de validação. Vazio ou só espaços usa a imagem do tema, sem remover metadados sociais.
 
 site.ogImage é string, não um objeto de importação de imagem Astro; frontmatter.ogImage aceita tipos diferentes. Não há substituição por PUBLIC_SITE_OG_IMAGE e o campo não muda heroImage.
 

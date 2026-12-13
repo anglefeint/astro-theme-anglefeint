@@ -187,7 +187,7 @@ test(
       repaged = parse(await fixture.read('en/fragments/index.html'));
       assert.match(
         repaged.querySelector('meta[property="og:image"]').getAttribute('content'),
-        /\/site-share\.jpg\?v=[a-f0-9]{12}$/
+        /\/_social\/custom\/[a-f0-9]{24}\.jpg$/
       );
       assert.equal(repaged.querySelector('[data-pagination-component="starcraft"]'), null);
       assert.equal(

@@ -310,18 +310,13 @@ try {
         await rm(path.join(project, 'dist'), { recursive: true, force: true });
         await npm(['run', 'build']);
         if (smokeBuild) {
-          const original = await sharp(path.join(project, customCover)).metadata();
-          for (const [page, pattern, mime, dimensions] of [
-            ['blog/share-public', /\/share-test\.jpg\?v=/, 'image/jpeg', original],
-            ['blog/share-local', /\/_astro\/share-test\./, 'image/jpeg', original],
-            ['fragments/Share001', /\/share-test\.png\?v=/, 'image/png', original],
-            [
-              'fragments/Share002',
-              /\/_social\/.*\.jpg$/,
-              'image/jpeg',
-              { width: 1200, height: 630 },
-            ],
-            ['blog', /\/share-test\.png\?v=/, 'image/png', original],
+          const cards = new Map();
+          for (const page of [
+            'blog/share-public',
+            'blog/share-local',
+            'fragments/Share001',
+            'fragments/Share002',
+            'blog',
           ]) {
             const head = parse(await read('dist/en/' + page + '/index.html'));
             const meta = (key) => {
@@ -332,13 +327,28 @@ try {
               return tags[0].getAttribute('content');
             };
             const image = meta('og:image');
-            assert.match(image, pattern);
+            assert.match(
+              image,
+              page === 'fragments/Share002'
+                ? /\/_social\/[a-f0-9]{24}\.jpg$/
+                : /\/_social\/custom\/[a-f0-9]{24}\.jpg$/
+            );
+            cards.set(page, image);
+            const output = await readFile(path.join(project, 'dist', new URL(image).pathname));
+            const dimensions = await sharp(output).metadata();
+            assert.deepEqual(
+              [dimensions.format, dimensions.width, dimensions.height],
+              ['jpeg', 1200, 630]
+            );
+            assert.ok(output.length <= 500_000);
             assert.equal(meta('og:image:secure_url'), image);
             assert.equal(meta('twitter:image'), image);
-            assert.equal(meta('og:image:type'), mime);
+            assert.equal(meta('og:image:type'), 'image/jpeg');
             assert.equal(meta('og:image:width'), String(dimensions.width));
             assert.equal(meta('og:image:height'), String(dimensions.height));
           }
+          assert.equal(cards.get('blog/share-public'), cards.get('blog/share-local'));
+          assert.equal(cards.get('fragments/Share001'), cards.get('blog'));
         }
         const guest = parse(await read('dist/en/blog/guest-author/index.html'));
         const backTop = guest.querySelector('[data-back-to-top]');
@@ -378,10 +388,10 @@ try {
         }
         for (const lang of ['en', 'zh', 'ja', 'ko', 'es', 'pt-br', 'de', 'ru', 'zh-hant']) {
           const listHead = parse(await read(`dist/${lang}/blog/index.html`));
-          assert.equal(
+          assert.match(
             new URL(listHead.querySelector('meta[property="og:image"]').getAttribute('content'))
               .pathname,
-            '/share-test.png'
+            /^\/_social\/custom\/[a-f0-9]{24}\.jpg$/
           );
           const html = await read(`dist/${lang}/blog/installed-default/index.html`);
           const articleDoc = parse(html);
@@ -450,11 +460,11 @@ try {
         }
         assert.match(
           await read('dist/en/blog/share-public/index.html'),
-          /property="og:image" content="[^"]+\/share-test.jpg\?v=/
+          /property="og:image" content="[^"]+\/_social\/custom\/[a-f0-9]{24}\.jpg"/
         );
         assert.match(
           await read('dist/en/blog/share-local/index.html'),
-          /property="og:image" content="[^"]+\/_astro\/share-test\./
+          /property="og:image" content="[^"]+\/_social\/custom\/[a-f0-9]{24}\.jpg"/
         );
         const searchManifest = JSON.parse(await read('dist/pagefind/anglefeint.json'));
         assert.ok(
@@ -574,10 +584,10 @@ try {
         assert.doesNotMatch(mathHtml, /anglefeint-math|<mfrac>|href="[^"]*math[^"/]*\.css"/);
       }
       assert.doesNotMatch(await read('dist/en/blog/installed-default/index.html'), /\/_social\//);
-      await assert.rejects(readdir(path.join(project, 'dist/_social')), { code: 'ENOENT' });
+      assert.deepEqual(await readdir(path.join(project, 'dist/_social')), ['custom']);
       assert.match(
         await read('dist/en/blog/share-public/index.html'),
-        /property="og:image" content="[^"]+\/share-test.jpg\?v=/
+        /property="og:image" content="[^"]+\/_social\/custom\/[a-f0-9]{24}\.jpg"/
       );
       await assert.rejects(read('dist/en/tags/index.html'), { code: 'ENOENT' });
       await assert.rejects(read('dist/en/tags/anglefeint/index.html'), { code: 'ENOENT' });

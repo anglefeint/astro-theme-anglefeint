@@ -21,7 +21,7 @@ import RedQueen from '../effects/red-queen/RedQueen.astro';
 import blogPostCssUrl from '../styles/blog-post.css?url';
 import mathCssUrl from '../styles/math.css?url';
 import { SITE_AUTHOR, SITE_TITLE, SITE_URL } from '@anglefeint/site-config/site';
-import { publicDir } from 'virtual:anglefeint-social';
+import { custom, publicDir } from 'virtual:anglefeint-social';
 import { resolveSocialImage } from '../social/resolve.mjs';
 import { imageData } from '../social/model.mjs';
 import { resolveArticleAuthor } from '../utils/article-author';
@@ -99,6 +99,8 @@ const shareImage = await resolveSocialImage({
   ),
   fallback: heroImage,
   publicDir,
+  custom,
+  filePath,
   base: import.meta.env.BASE_URL,
 });
 

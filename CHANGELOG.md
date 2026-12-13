@@ -13,6 +13,11 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.44.3] - 2026-12-13
+
+- Generate a separate 1200×630 JPEG for local Post, Fragment and site sharing images. Preserve the full foreground and fill spare space with a blurred background. The encoder targets 500 KB.
+- Reuse identical artwork across pages and locales. Local sharing URLs now use content hashes in `_social/custom/`. External HTTPS URLs and original files stay unchanged. See [upgrade guidance](UPGRADING.md).
+
 ## [0.44.2] - 2026-12-13
 
 - Publish known image dimensions, MIME type and HTTPS image URLs consistently for posts, Fragments and site defaults. Warn about compatibility without rewriting artwork.

@@ -4,7 +4,7 @@ title: 'Configuration Reference: Site Identity, Navigation, Social Links and Foo
 subtitle: 'Site name and domain, shared navigation messages, social icons and footer attribution.'
 description: 'Actual site fields, environment precedence, social-link validation, footer controls and unused localized siteTitle compatibility settings.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -39,7 +39,7 @@ site.description is not the visible homepage introduction either. That uses `i18
 
 The shared head uses site.ogImage only without a page image. Article ogImage, generated share images or covers can take precedence; see [article frontmatter](/en/blog/config-article/#frontmatter). Global automatic share images mean site.ogImage cannot be expected to replace every article image.
 
-Local /images/share.webp corresponds to public/images/share.webp and must exist first. Missing files, paths outside publicDir or invalid paths cause errors when resolving the fallback. Local images receive deployment base and a content-version parameter. HTTPS images retain their remote URL without download validation. Empty/whitespace values use the theme image, rather than removing sharing metadata.
+Local /images/share.webp corresponds to public/images/share.webp and must exist first. Missing files, paths outside publicDir or invalid paths cause errors when resolving the fallback. The JPEG in `_social/custom/` uses a content hash in its filename. HTTPS images retain their remote URL without download validation. Empty/whitespace values use the theme image, rather than removing sharing metadata.
 
 site.ogImage takes strings, not Astro image-import objects. Article frontmatter.ogImage supports different types. No PUBLIC_SITE_OG_IMAGE override exists; this field does not change heroImage.
 

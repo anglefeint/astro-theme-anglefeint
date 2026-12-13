@@ -113,7 +113,7 @@ test(
         } else {
           assert.match(
             redirect.metas.get('og:image'),
-            /^https:\/\/redirect\.example\/share\.svg\?v=[a-f0-9]{12}$/
+            /^https:\/\/redirect\.example\/_social\/custom\/[a-f0-9]{24}\.jpg$/
           );
         }
       }

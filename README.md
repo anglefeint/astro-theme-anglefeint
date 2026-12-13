@@ -166,6 +166,8 @@ Lists use `/<locale>/fragments/`, such as `/en/fragments/` and `/zh/fragments/`.
 
 Fragment detail pages automatically generate a share image from the optional title and body excerpt. Set `ogImage` in the fragment frontmatter to use a local image, a public path such as `/images/share.jpg`, or an HTTPS URL. Setting `theme.socialImage.enabled` to `false` disables automatic images for posts and fragments while keeping explicit overrides.
 
+The theme creates a separate 1200×630 JPEG for local `ogImage` and `site.ogImage` files. It preserves the original and leaves HTTPS links unchanged.
+
 Tutorial: [Publish a fragment](https://demo.anglefeint.com/en/blog/starter-guide-5-fragments/). Reference: [Fragments](https://demo.anglefeint.com/en/blog/config-fragments/).
 
 ## 5. Create a custom page

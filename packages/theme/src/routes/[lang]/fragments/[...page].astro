@@ -17,7 +17,7 @@ import { fragmentTerm } from '../../../utils/fragments';
 import { buildFragmentIndex } from '../../../utils/fragment-index';
 import { buildPaginationModel } from '../../../utils/pagination';
 import { THEME } from '@anglefeint/site-config/theme';
-import { publicDir } from 'virtual:anglefeint-social';
+import { custom, publicDir } from 'virtual:anglefeint-social';
 import { fragmentCard } from '../../../social/fragment';
 import { resolveSocialImage } from '../../../social/resolve.mjs';
 import { SITE_TITLE } from '@anglefeint/site-config/site';
@@ -120,6 +120,8 @@ const shareImage = detailEntry
           : fragmentCard(detailEntry, locale),
       fallback: undefined,
       publicDir,
+      custom,
+      filePath: detailEntry.filePath,
       base: import.meta.env.BASE_URL,
     })
   : undefined;

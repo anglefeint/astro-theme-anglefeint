@@ -4,9 +4,13 @@ Core package for the Anglefeint theme, built for **Astro 7**.
 
 ## Post and Fragment sharing images
 
-When the owner asks for a body image, add it in Markdown and preserve any existing `ogImage`. Leave automatic sharing cards in place unless the owner requests a custom sharing image. Keep `heroImage` separate. For a custom card, prefer a 1200×630 JPEG under 500 KB with important details near the center. Set `ogImage` in the entry's frontmatter. Keep the original artwork intact.
+When the owner asks for a body image, add it in Markdown and preserve any existing `ogImage`. Leave automatic sharing cards in place unless the owner requests a custom sharing image. Keep `heroImage` separate. For a custom card, set `ogImage` in the entry's frontmatter. Use the local original without resizing it. The theme builds a separate 1200×630 JPEG, aiming for 500 KB or less, and fills any extra space with a blurred background. Keep important details near the center for platforms that crop previews.
 
 After building, check the detail page's `og:image`, `twitter:image`, dimensions and type. Use the Fragment detail URL, since a list URL with `#ID` shares the list card. Remote HTTPS images are not fetched during the build. Verify their availability separately.
+
+## 0.44.3 — Local sharing images
+
+Local `ogImage` and `site.ogImage` paths now produce a JPEG under `_social/custom/` even when automatic text cards are disabled. Animated sources use the first frame. Deploy the complete build output. External HTTPS links stay unchanged.
 
 ## 0.44.1 — Discover optional changes
 
@@ -85,7 +89,7 @@ Article and fragment embeds share `Giscus.astro` and a single configuration/loca
 
 ![Default Anglefeint sharing image](https://raw.githubusercontent.com/anglefeint/astro-theme-anglefeint/main/packages/theme/src/assets/theme/social/anglefeint-og.jpg)
 
-The built-in 1200×630 image is the default link preview for pages without their own image, including Fragments. Replace it with `site.ogImage`.
+The built-in 1200×630 image is the default link preview for pages without their own image, including Fragment lists. Replace it with `site.ogImage`.
 
 Articles generate their own 1200×630 PNG during `npm run build`, using the article title, author and site name. This is automatic generation at build time; opening a shared link uses the static image, with no image API or extra browser JavaScript. Rebuild and redeploy after changing these fields.
 
@@ -323,7 +327,7 @@ The unified integration automatically forwards machine-readable context and loca
 
 ## Default sharing image and short Fragment IDs (0.33.0+)
 
-Set site.ogImage in src/site.config.ts to a public-root image path (for example /images/share.jpg, stored at public/images/share.jpg) or an HTTPS URL. Merge the property into your existing site settings. Leave it blank to use the bundled 1200×630 Anglefeint artwork. Fragments and all of its #ID sharing links use this default. Article-specific and automatically generated article images retain priority; with automatic generation disabled, an article hero also takes priority over the site default. Rebuild and deploy after changing images; sharing platforms may cache previews.
+Set site.ogImage in src/site.config.ts to a public-root image path (for example /images/share.jpg, stored at public/images/share.jpg) or an HTTPS URL. Merge the property into your existing site settings. Leave it blank to use the bundled 1200×630 Anglefeint artwork. Fragment lists and their #ID links use this default. Detail pages have their own cards. Article-specific and automatically generated article images retain priority; with automatic generation disabled, an article hero also takes priority over the site default. Rebuild and deploy after changing images; sharing platforms may cache previews.
 
 Default-language Home redirect pages also include Open Graph and large-image Twitter Card tags using this site image or the bundled fallback. This applies both to `/` redirecting to the prefixed homepage and to the prefixed homepage redirecting to `/`. The existing HTML redirect, canonical destination and noindex behavior are retained. Tags make the image available to crawlers without following the HTML redirect; the sharing platform still controls the final preview.
 

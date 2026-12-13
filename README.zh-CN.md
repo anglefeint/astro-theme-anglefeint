@@ -166,6 +166,8 @@ npm run new-fragment -- --locales en,zh
 
 碎片详情页默认根据标题和正文摘录生成分享图，无标题时只用正文摘录。可在单条碎片的 frontmatter 中用 `ogImage` 指定本地图片、公共路径或 HTTPS 地址。关闭 `theme.socialImage.enabled` 会同时关闭文章和碎片的自动生成，手动指定的图片仍然生效。
 
+本地 `ogImage` 和 `site.ogImage` 会生成独立的 1200×630 JPEG 分享图。原图保持不变，HTTPS 外链继续使用原地址。
+
 操作教程：[发布一条碎片](https://demo.anglefeint.com/zh/blog/starter-guide-5-fragments/)。字段参考：[Fragments](https://demo.anglefeint.com/zh/blog/config-fragments/)。
 
 ## 5. 创建自定义页面

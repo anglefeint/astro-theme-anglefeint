@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, realpath, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { load } from 'js-yaml';
+import { frontmatter } from '../utils/frontmatter.mjs';
 import sharp from 'sharp';
 import { fragmentImageReferences, fragmentImagePath } from './fragment-sources.mjs';
 
@@ -39,15 +39,6 @@ async function filesIn(directory) {
     else if (entry.isFile()) result.push(file);
   }
   return result;
-}
-
-function frontmatter(text, file) {
-  const normalized = text.replace(/^\uFEFF/, '');
-  if (!/^---[ \t]*\r?\n/.test(normalized)) return {};
-  const rest = normalized.slice(normalized.indexOf('\n') + 1);
-  const closing = /^(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/m.exec(rest);
-  if (!closing) throw new Error(`[covers] Unclosed frontmatter: ${file}`);
-  return load(rest.slice(0, closing.index)) ?? {};
 }
 
 async function localSource(root, file) {

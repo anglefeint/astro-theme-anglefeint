@@ -4,7 +4,7 @@ title: '設定字典：網站名稱、網域、公共導覽、社交和頁尾'
 subtitle: '全站身分、環境覆寫、固定導覽與公共連結。'
 description: '以實際程式碼查閱 site、social、footer 和導覽文字，列出型別、預設值、限制、環境覆寫以及相容和未生效設定。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -39,7 +39,7 @@ site.description 也不等於首頁可見介紹；可見介紹使用 `i18n.local
 
 site.ogImage 在公共 head 缺少頁面圖片時才使用。文章自己的 ogImage、自動生成分享圖片或文章封面可以先于它生效，詳見[文章字典](/zh-hant/blog/config-article/#frontmatter)。開啟全域自動分享圖片時，不能指望 site.ogImage 覆寫每篇文章。
 
-本機範例 /images/share.webp 對應 public/images/share.webp；需要提前放好檔案。缺檔案、路徑越出 publicDir 或無效路徑會在解析該備用圖時報錯。本機圖片會加上發佈 base 和內容版本參數；HTTPS 圖片保持遠程地址，主題不下載驗證。空值或純空白繼續用主題圖，不是刪除分享中繼資訊。
+本機範例 /images/share.webp 對應 public/images/share.webp；需要提前放好檔案。缺檔案、路徑越出 publicDir 或無效路徑會在解析該備用圖時報錯。主題在 `_social/custom/` 產生 JPEG，檔名含內容雜湊值。HTTPS 圖片保持遠程地址，主題不下載驗證。空值或純空白繼續用主題圖，不是刪除分享中繼資訊。
 
 site.ogImage 是字串欄位，不直接填寫 Astro image import 物件；文章 frontmatter.ogImage 支援的型別不同。這個欄位沒有 PUBLIC_SITE_OG_IMAGE 環境覆寫，也不改變文章 heroImage。
 

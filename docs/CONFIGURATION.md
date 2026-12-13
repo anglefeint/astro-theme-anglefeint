@@ -62,7 +62,7 @@ The 2026-12-12 split preserved the demo's fully resolved configuration field for
 
 For posts and Fragment detail pages, leave `ogImage` unset for automatic cards. Body images do not set this field. To override a card, use a frontmatter path such as `ogImage: /images/share.jpg` for `public/images/share.jpg`, a relative image such as `./share.jpg`, or an HTTPS URL. Use `site.ogImage` for site fallback only. A list URL with a hash shares the list card.
 
-Local images use detected dimensions and MIME types where available. Public files also receive size warnings above 1 MB and a stronger warning at 5 MB. Image checks are advisory. Keep important details near the center of a 1200×630 JPEG, ideally under 500 KB. External URLs remain unchanged without network inspection.
+From 0.44.3, local overrides (including `site.ogImage`) produce a separate 1200×630 JPEG in `/_social/custom/`, even when automatic text cards are disabled. The full frame is centered over blurred padding when proportions differ. Animated sources use the first frame. JPEG quality starts at 85 and drops if needed to target 500 KB. Keep originals intact and deploy the complete build output. Identical bytes share a cached card. External HTTPS URLs remain unchanged without network inspection.
 
 ## Optional DL Data examples
 

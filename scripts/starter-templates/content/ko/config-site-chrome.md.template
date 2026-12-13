@@ -4,7 +4,7 @@ title: '설정 사전: 사이트 이름, 도메인, 공용 내비게이션, 소�
 subtitle: '사이트 정체성, 환경 덮어쓰기, 고정 내비게이션과 공용 링크입니다.'
 description: '실제 코드로 site, social, footer, 내비게이션 문구의 타입, 기본값, 제한, 환경 덮어쓰기, 호환·미적용 설정을 조회합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -39,7 +39,7 @@ site.description도 보이는 홈 소개가 아닙니다. 소개는 `i18n.locale
 
 site.ogImage는 공용 head에 페이지 이미지가 없을 때만 씁니다. 글 ogImage·자동 생성·표지가 우선할 수 있습니다. [글 사전](/ko/blog/config-article/#frontmatter)을 참고하세요. 자동 공유 이미지가 켜져 있으면 모든 글을 site.ogImage로 바꿀 수 없습니다.
 
-/images/share.webp는 public/images/share.webp이며 파일을 먼저 준비하세요. 없음·publicDir 밖·잘못된 경로는 대체 이미지 해석 시 오류입니다. 로컬에는 base·콘텐츠 버전 매개변수를 추가하며 HTTPS는 원격 주소를 유지하고 다운로드 검증하지 않습니다. 빈 값·공백은 내장 이미지이며 공유 메타 삭제가 아닙니다.
+/images/share.webp는 public/images/share.webp이며 파일을 먼저 준비하세요. 없음·publicDir 밖·잘못된 경로는 대체 이미지 해석 시 오류입니다. `_social/custom/`의 JPEG 파일 이름에 콘텐츠 해시가 포함됩니다. HTTPS는 원격 주소를 유지하고 다운로드 검증하지 않습니다. 빈 값·공백은 내장 이미지이며 공유 메타 삭제가 아닙니다.
 
 site.ogImage에는 문자열을 쓰고 Astro image import 객체를 바로 넣지 마세요. 글 frontmatter.ogImage와 타입이 다릅니다. PUBLIC_SITE_OG_IMAGE 덮어쓰기는 없고 heroImage도 바꾸지 않습니다.
 

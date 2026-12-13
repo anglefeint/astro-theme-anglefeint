@@ -10,6 +10,12 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.44.3 — Compressed sharing images
+
+Run `npm run upgrade` and redeploy the complete build, including `_social/custom/`. Keep your existing local `ogImage` and `site.ogImage` paths. The theme now creates separate 1200×630 JPEGs even when automatic text cards are off. Animated images use their first frame. External HTTPS URLs remain direct links. No migration or manual resizing is required.
+
+If your deployment filters assets or you copy image links elsewhere, use the new URL in the built page's `og:image`. Platforms may cache previous previews. See [sharing images](docs/CONFIGURATION.md#sharing-images) and [中文说明](translations/docs/CONFIGURATION.zh-CN.md#分享图).
+
 ## 0.44.2 — Sharing images
 
 Run `npm run upgrade` and redeploy the rebuilt site. No content migration is needed. The latest CLI prints guidance for AI assistants even when no optional migration applies. It preserves existing project instructions. See [sharing images](docs/CONFIGURATION.md#sharing-images).

@@ -212,7 +212,9 @@ A prioridade atual é:
 3. `heroImage` do artigo quando `theme.socialImage.enabled` está desabilitado.
 4. `site.ogImage` para páginas sem imagem específica e, por último, a imagem interna.
 
-Com a geração automática, cada artigo e fragmento tem seu próprio cartão na página de detalhes. Imagens no corpo não alteram o cartão. Defina ou altere `ogImage` apenas quando solicitado. Links com `#ID` usam o cartão da lista. Prefira um JPEG de 1200×630 com menos de 500 KB e o conteúdo principal no centro.
+Com a geração automática, cada artigo e fragmento tem seu próprio cartão na página de detalhes. Imagens no corpo não alteram o cartão. Defina ou altere `ogImage` apenas quando solicitado. Links com `#ID` usam o cartão da lista.
+
+O tema cria um JPEG de 1200×630 separado para arquivos locais de `ogImage` e `site.ogImage`. Preserva o original e os links HTTPS. A imagem inteira fica centralizada, com fundo desfocado nas margens. A meta é ficar em até 500 KB. Animações usam o primeiro quadro.
 
 As imagens automáticas ficam em `dist/_social/`. Plataformas leem os metadados do site publicado e podem manter imagens antigas em cache; uma imagem local nova não significa atualização imediata da prévia externa.
 

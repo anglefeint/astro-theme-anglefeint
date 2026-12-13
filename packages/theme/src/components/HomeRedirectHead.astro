@@ -3,7 +3,7 @@ import SocialImageMeta from './SocialImageMeta.astro';
 import FallbackImage from '../assets/theme/social/anglefeint-og.jpg';
 import SiteIcons from './SiteIcons.astro';
 import { resolveSocialImage } from '../social/resolve.mjs';
-import { publicDir } from 'virtual:anglefeint-social';
+import { custom, publicDir } from 'virtual:anglefeint-social';
 import { THEME_CONFIG } from '@anglefeint/user-config';
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@anglefeint/site-config/site';
 import { type Locale, getLocaleOgLocale } from '@anglefeint/site-i18n/config';
@@ -24,6 +24,7 @@ const image = await resolveSocialImage({
   fallback: FallbackImage,
   data: { title: SITE_TITLE },
   publicDir,
+  custom,
   base: import.meta.env.BASE_URL,
 });
 const imageURL = new URL(image.src, siteURL);
