@@ -44,7 +44,12 @@ Builds generate llms indexes and article Markdown automatically. Do not add a co
 
 The theme package owns standard routes, configuration defaults/types, i18n, effects and build integrations. Do not copy those implementations into this project or edit node_modules. Use src/site.config.ts and its personal src/settings modules, custom CSS and new custom pages for personal changes. Standard Home, Blog, Tags, About, Decoder, RSS and terminal paths are reserved; choose other paths for custom pages. Public configuration comes from @anglefeint/astro-theme/config.
 
-An optional `config split --dry-run` / `config split` package CLI can migrate a supported inline config after that CLI version is published. It is separate from dependency upgrades; preview first, retain the backup and never overwrite existing settings.
+When upgrading, read the optional actions in the CLI output and summarize relevant choices in the owner's language. From 0.44.1, consult `node_modules/@anglefeint/astro-theme/migrations.json` and the adjacent README if you missed the output. Use `npm run upgrade -- --check` for a read-only check. An upgrade request alone does not authorize optional changes.
+
+- `config split --dry-run` previews moving supported inline settings into `src/settings/`. Keeping a single file is supported.
+- `data init --dry-run` previews three editable DL Data topics. It does not require config split. Preserve personal archives and stop on legacy content conflicts.
+
+Review previews with the owner before applying either command without `--dry-run`. Retain backups.
 
 Upgrade this integration starter with `npm run upgrade` (npm projects). It invokes the latest package's upgrade command, checks Node/Astro compatibility and project schema, backs up dependency files, updates dependencies and runs doctor. User source/configuration/media are not rewritten. A failed validation restores dependency files and attempts to reinstall the previous dependencies. Preserve the owner's package manager: the automatic updater currently refuses pnpm/yarn/bun lockfiles. Pre-0.27 projects need the documented fresh-starter migration; do not run destructive in-place conversion.
 
