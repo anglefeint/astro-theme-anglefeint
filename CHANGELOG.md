@@ -13,6 +13,10 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.46.2] - 2026-12-14
+
+- Restore the About sidebar link to DL Data in the current language. Disabling `theme.dlData.enabled` hides it along with the header link. No configuration changes are required.
+
 ## [0.46.1] - 2026-12-14
 
 - Reduce the homepage Fragments idle avatar download by over half at both pixel densities. The original 65-frame timing, hover reaction and reduced-motion still are preserved.

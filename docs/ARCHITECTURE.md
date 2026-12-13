@@ -321,9 +321,9 @@ CyberShell 不再依赖光柱；About 通过独立模板／开关适配器按需
 
 ## DL Data terminal
 
-The default-on `theme.dlData.enabled` controls the header link, collections and static routes. See [DL Data](DL_DATA.md) for the content contract. Under `packages/theme/src/`, `styles/data-terminal.css` imports `styles/data-terminal/index.css` for the CRT shell, layout and phosphor palette. The iframe receives `reader.css` separately. `scripts/data-terminal/panes.js` switches existing panes and `page-chrome.js` bounds the maximized reader to the visible glass. See `tests/data-terminal-controller.unit.test.mjs`, `tests/data-terminal-explorer.unit.test.mjs` and `tests/data-terminal-screen-bounds.unit.test.mjs`.
+The default-on `theme.dlData.enabled` controls links in `components/shared/CommonHeader.astro` and `routes/[lang]/about.astro`, collections and static routes. Both links use `alternatePathForLocale(locale, '/data/')`. See [DL Data](DL_DATA.md) for the content contract. Under `packages/theme/src/`, `styles/data-terminal.css` imports `styles/data-terminal/index.css` for the CRT shell, layout and phosphor palette. The iframe receives `reader.css` separately. `scripts/data-terminal/panes.js` switches existing panes and `page-chrome.js` bounds the maximized reader to the visible glass. See `tests/data-terminal-controller.unit.test.mjs`, `tests/data-terminal-explorer.unit.test.mjs` and `tests/data-terminal-screen-bounds.unit.test.mjs`.
 
-资料入口、内容集合和静态路由由默认开启的 `theme.dlData.enabled` 控制。终端机壳、布局和配色通过独立样式入口加载，内嵌阅读器使用单独的样式。切换面板保留已有状态，最大化阅读器限于屏幕玻璃的可见区域。
+页头及 About 侧栏的本地化资料入口、内容集合和静态路由由默认开启的 `theme.dlData.enabled` 控制。终端机壳、布局和配色通过独立样式入口加载，内嵌阅读器使用单独的样式。切换面板保留已有状态，最大化阅读器限于屏幕玻璃的可见区域。
 
 For new starters, `src/settings/dl-data.ts` imports three editable JSON topics. The optional `theme.dlData.topics` array drives the menu and the three Astro collection loaders via `project/dl-topics.mjs`. Only the demo imports `src/data/unlisted.json` for retired addresses and cross-topic references. Omitting `topics` keeps the original file loaders.
 
