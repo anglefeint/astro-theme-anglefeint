@@ -10,11 +10,17 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.46.0 — Upgrade notes for your version range
+
+Run `npm run upgrade -- --check` before `npm run upgrade`. The CLI prints selected changes newer than the installed version through the resolved target, in version order. The same guide appears after success. For example, 0.44.4 → 0.45.0 shows only the 0.45.0 entry. Versions without a note are silent.
+
+The guide uses version numbers alone. Skip options you already use. After upgrading, review the printed preview commands and get the owner's approval before applying optional changes. The CLI pins example commands to the target version. The full table ships in `node_modules/@anglefeint/astro-theme/migrations.json`. Tools reading this file directly should use schema 2’s `releases` object keyed by version. The project schema remains 1. Older CLIs through 0.45.0 may repeat earlier tips.
+
 ## 0.45.0 — Optional WebMCP and ARD
 
 Run `npm run upgrade -- --check` first. For ordinary DL Data topics, remove any explicit topic `kind` before upgrading. Fictional worlds keep `"kind": "universe"`. The terminal directory is now `/dldata`. Public page URLs are unchanged.
 
-Run `npm run upgrade`. The check and successful upgrade both print AI guidance, also available in the installed package's `migrations.json` and README. You can keep both features off. New starters enable both. To opt in after upgrading, add either or both fields to the existing `site` object in `src/settings/site.ts` or inline in `src/site.config.ts`.
+Run `npm run upgrade`. See the installed package’s `migrations.json` and README for AI guidance. You can keep both features off. New starters enable both. To opt in after upgrading, add either or both fields to the existing `site` object in `src/settings/site.ts` or inline in `src/site.config.ts`.
 
 ```ts
 webMcp: { enabled: true },
@@ -35,13 +41,7 @@ If your deployment filters assets or you copy image links elsewhere, use the new
 
 ## 0.44.2 — Sharing images
 
-Run `npm run upgrade` and redeploy the rebuilt site. No content migration is needed. The latest CLI prints guidance for AI assistants even when no optional migration applies. It preserves existing project instructions. See [sharing images](docs/CONFIGURATION.md#sharing-images).
-
-## 0.44.1 — Discover optional changes
-
-Run `npm run upgrade -- --check` to preview the target version and optional actions. The latest upgrade CLI also prints them after a successful upgrade, even if your blog has older AI instructions. It skips recognized modular setups for configuration splitting and skips topic import when all three example files exist.
-
-Use the printed `--dry-run` commands after upgrading. They are independent. Review proposed changes and get the site owner's approval before removing `--dry-run`. Upgrades never apply these actions automatically. AI tools can also read `node_modules/@anglefeint/astro-theme/migrations.json` for the full list of optional commands and their minimum versions.
+Run `npm run upgrade` and redeploy the rebuilt site. No content migration is needed. The upgrade guide includes image advice for AI assistants. It preserves existing project instructions. See [sharing images](docs/CONFIGURATION.md#sharing-images).
 
 ## 0.44.0 — Optional DL Data examples
 

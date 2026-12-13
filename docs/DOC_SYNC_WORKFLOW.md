@@ -138,6 +138,8 @@ Run this workflow whenever repository changes may alter documentation truth:
 
 ## Execution Chain
 
+For package releases, decide whether existing users need a migration, an optional feature, a changed command or an important new default explained. Add only those notes under the first applicable version in `packages/theme/migrations.json` → `releases`. Use a title and a concise summary. Add ordered `details` lines for complete, copyable commands, configuration locations, previews and follow-up steps when needed. Use `@anglefeint/astro-theme@{version}` for the resolved target. Keep prerequisites separate from optional actions. Check the output in `tests/integration-upgrade.test.mjs`. A release may have no entry.
+
 1. Start with the repository helper (release preparation may collect this output once through `release:flow prepare` alongside scope and virtual starter checks):
    - `npm run suggest:docs`
    - optional explicit paths:

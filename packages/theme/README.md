@@ -2,6 +2,12 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
+## 0.46.0 — Upgrade notes for your version range
+
+Run `npm run upgrade -- --check` before `npm run upgrade`. The CLI prints selected changes newer than the installed version through the resolved target, in version order. The same guide appears after success. For example, 0.44.4 → 0.45.0 shows only the 0.45.0 entry. Versions without a note are silent.
+
+The guide uses version numbers alone. Skip options you already use. After upgrading, review the printed preview commands and get the owner's approval before applying optional changes. The CLI pins example commands to the target version. The full table ships in `node_modules/@anglefeint/astro-theme/migrations.json`. Tools reading this file directly should use schema 2’s `releases` object keyed by version. The project schema remains 1. Older CLIs through 0.45.0 may repeat earlier tips.
+
 ## 0.45.0 — WebMCP and ARD
 
 An upgrade keeps your settings. New starters enable both features. Omitted switches are off. Add only the options you want inside the existing `site` object in `src/settings/site.ts` or `src/site.config.ts`.
@@ -22,12 +28,6 @@ After building, check the detail page's `og:image`, `twitter:image`, dimensions 
 ## 0.44.3 — Local sharing images
 
 Local `ogImage` and `site.ogImage` paths now produce a JPEG under `_social/custom/` even when automatic text cards are disabled. Animated sources use the first frame. Deploy the complete build output. External HTTPS links stay unchanged.
-
-## 0.44.1 — Discover optional changes
-
-Run `npm run upgrade -- --check` to preview the target version and optional actions. The latest upgrade CLI also prints them after a successful upgrade, even if your blog has older AI instructions. It skips recognized modular setups for configuration splitting and skips topic import when all three example files exist.
-
-Use the printed `--dry-run` commands after upgrading. They are independent. Review proposed changes and get the site owner's approval before removing `--dry-run`. Upgrades never apply these actions automatically. AI tools can also read `node_modules/@anglefeint/astro-theme/migrations.json` for the full list of optional commands and their minimum versions.
 
 ## 0.44.0 — Optional DL Data examples
 

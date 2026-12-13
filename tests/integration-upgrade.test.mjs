@@ -241,14 +241,39 @@ test('dry run is read-only and unsupported target/schema/host requirements stop 
   }
 });
 
-test('upgrade and check surface independent previews for old sites without applying them', async () => {
+test('an incompatible Astro host sees the applicable prerequisite before any install', async () => {
+  const { root } = await fixture();
+  try {
+    const lines = [];
+    const run = async (args) => {
+      assert.equal(args[0], 'view');
+      return JSON.stringify({
+        ...metadata,
+        version: '0.37.0',
+        peerDependencies: { astro: '^7.4.7' },
+      });
+    };
+    await assert.rejects(
+      upgradeProject({ root, run, log: (line) => lines.push(line) }),
+      /requires Astro/
+    );
+    assert.match(lines.join('\n'), /npm install astro@\^7\.4\.12/);
+    await assert.rejects(readdir(path.join(root, '.anglefeint')), { code: 'ENOENT' });
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('upgrade guide uses only the open-closed version range and pins full commands to the target', async () => {
   const { root, files } = await fixture();
   try {
     const config = path.join(root, 'src/site.config.ts');
+    const installed = path.join(root, 'node_modules/@anglefeint/astro-theme/package.json');
     const inline = 'export default { theme: {} };';
     await writeFile(config, inline);
     await writeFile(path.join(root, 'AGENTS.md'), 'Personal rules');
-    const report = async (version, check = true) => {
+    const report = async (from, version, check = true) => {
+      await writeFile(installed, JSON.stringify({ version: from }));
       const lines = [];
       await upgradeProject({
         root,
@@ -257,69 +282,68 @@ test('upgrade and check surface independent previews for old sites without apply
         run: async (args) => {
           if (args[0] === 'view') return JSON.stringify({ ...metadata, version });
           assert.equal(check, false);
+          if (args[0] === 'install') await writeFile(installed, JSON.stringify({ version }));
           return '';
         },
       });
-      return lines.join('\n');
+      return lines.filter((line) => line.startsWith('[')).join('\n');
     };
-    assert.doesNotMatch(await report('0.42.0'), /--dry-run/);
-    const old = await report('0.43.0');
-    assert.match(old, /config split --dry-run/);
-    assert.doesNotMatch(old, /data init|migrations.json/);
-    await writeFile(
-      path.join(root, 'node_modules/@anglefeint/astro-theme/package.json'),
-      '{"version":"0.44.0"}'
-    );
-    const preview = await report('0.44.1');
-    assert.deepEqual(await readdir(root).then((names) => names.includes('.anglefeint')), false);
-    const upgraded = await report('0.44.1', false);
-    for (const text of [preview, upgraded]) {
-      assert.match(text, /@0\.44\.1 config split --dry-run/);
-      assert.match(text, /@0\.44\.1 data init --dry-run/);
-      assert.match(text, /migrations.json/);
+    const versions = (text) => [...text.matchAll(/^\[([\d.]+)\]/gm)].map((match) => match[1]);
+    const preview = await report('0.42.0', '0.45.0');
+    assert.deepEqual(versions(preview), ['0.43.0', '0.44.0', '0.44.2', '0.44.3', '0.45.0']);
+    assert.doesNotMatch(preview, /\{version\}|@latest/);
+    for (const command of ['config split', 'data init']) {
+      const apply = 'npx @anglefeint/astro-theme@0.45.0 ' + command;
+      assert.ok(preview.includes('\n' + apply + ' --dry-run\n'));
+      assert.ok(preview.includes('\n' + apply + '\n'));
     }
+    assert.ok(preview.includes('migrations.json'));
+    assert.ok(preview.includes("owner's language"));
     assert.equal(await readFile(config, 'utf8'), inline);
+    await assert.rejects(readdir(path.join(root, '.anglefeint')), { code: 'ENOENT' });
+
+    // A modular project with all seed files gets exactly the same report.
+    const dir = path.join(root, 'src/settings/dl-data');
+    await mkdir(dir);
+    const modular = "import { theme } from './settings/theme';";
+    await writeFile(config, modular);
+    for (const name of ['cyberpunk', 'cypherpunk', 'communist-espionage'])
+      await writeFile(path.join(dir, name + '.json'), '{}');
+    assert.equal(await report('0.42.0', '0.45.0'), preview);
+    assert.equal(await report('0.42.0', '0.45.0', false), preview);
+
+    for (const check of [true, false]) {
+      const single = await report('0.44.4', '0.45.0', check);
+      assert.deepEqual(versions(single), ['0.45.0']);
+      assert.doesNotMatch(single, /ogImage|config split|data init/);
+      assert.match(single, /WebMCP and ARD/);
+      assert.ok(single.includes('webMcp: { enabled: true }'));
+      assert.ok(single.includes('ard: { enabled: true }'));
+      assert.ok(single.includes('/.well-known/ard.json'));
+      assert.equal(await report('0.45.0', '0.45.0', check), '');
+      assert.equal(await report('0.44.3', '0.44.4', check), '');
+    }
+    const earlier = await report('0.42.0', '0.43.0');
+    assert.deepEqual(versions(earlier), ['0.43.0']);
+    assert.doesNotMatch(earlier, /migrations\.json/);
+    assert.match(earlier, /@0\.43\.0 config split --dry-run/);
+    assert.doesNotMatch(await report('0.44.1', '0.44.2'), /1200×630/);
+    assert.match(await report('0.44.2', '0.44.3'), /1200×630/);
+    assert.deepEqual(versions(await report('0.27.0', '0.42.0')), [
+      '0.28.0',
+      '0.29.0',
+      '0.31.0',
+      '0.34.0',
+      '0.36.2',
+      '0.37.0',
+      '0.40.0',
+    ]);
+    assert.equal(await readFile(config, 'utf8'), modular);
     assert.equal(await readFile(path.join(root, 'AGENTS.md'), 'utf8'), 'Personal rules');
     assert.equal(
       await readFile(path.join(root, 'package-lock.json'), 'utf8'),
       files['package-lock.json']
     );
-    const dir = path.join(root, 'src/settings/dl-data');
-    await mkdir(dir);
-    await writeFile(config, "import { theme } from './settings/theme';");
-    await writeFile(path.join(dir, 'cyberpunk.json'), '{}');
-    const partial = await report('0.44.1');
-    assert.doesNotMatch(partial, /config split/);
-    assert.match(partial, /data init --dry-run/);
-    for (const name of ['cypherpunk', 'communist-espionage'])
-      await writeFile(path.join(dir, name + '.json'), '{}');
-    const previous = await report('0.44.1');
-    assert.doesNotMatch(previous, /--dry-run|AI guidance/);
-    for (const check of [true, false]) {
-      const output = await report('0.44.2', check);
-      assert.match(output, /AI guidance.*Post and Fragment.*ogImage.*1200×630/);
-      assert.match(output, /migrations.json/);
-      assert.doesNotMatch(output, /--dry-run|Optional actions/);
-      assert.equal(await readFile(path.join(root, 'AGENTS.md'), 'utf8'), 'Personal rules');
-    }
-    assert.doesNotMatch(await report('0.44.4'), /WebMCP|ard.json/);
-    for (const source of [inline, "import { theme } from './settings/theme';"]) {
-      await writeFile(config, source);
-      for (const check of [true, false]) {
-        const output = await report('0.45.0', check);
-        assert.match(
-          output,
-          /AI guidance.*WebMCP and ARD.*src\/settings\/site.ts.*src\/site.config.ts/
-        );
-        assert.ok(output.includes('webMcp: { enabled: true }'));
-        assert.ok(output.includes('ard: { enabled: true }'));
-        assert.ok(output.includes('/.well-known/ard.json'));
-        assert.equal(await readFile(config, 'utf8'), source);
-        assert.equal(await readFile(path.join(root, 'AGENTS.md'), 'utf8'), 'Personal rules');
-      }
-    }
-    await writeFile(config, inline);
-    assert.doesNotMatch(await report('0.44.1'), /data init/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

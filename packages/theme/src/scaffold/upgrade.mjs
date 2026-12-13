@@ -63,53 +63,26 @@ async function requireNpmProject(root) {
 }
 
 // Advisory only. Never evaluate consumer config or run a migration during an upgrade.
-async function showOptions(root, version, log) {
-  const options = migrations.optional.filter((item) => semver.gte(version, item.since));
-  if (!options.length) return;
-  const config = await readFile(path.join(root, 'src/site.config.ts'), 'utf8').catch(() => '');
+function showUpgradeGuide(current, target, log) {
+  const versions = Object.keys(migrations.releases)
+    .filter((version) => semver.gt(version, current) && semver.lte(version, target))
+    .sort(semver.compare);
+  if (!versions.length) return;
+
   const lines = [];
-  for (const item of options) {
-    if (
-      item.command === 'config split' &&
-      (config.startsWith('// anglefeint: config-split v1') ||
-        /\bfrom\s*['"]\.\/settings\/theme(?:\.ts)?['"]/.test(config))
-    )
-      continue;
-    if (item.command === 'data init') {
-      const existing = await Promise.all(
-        item.topics.map((id) =>
-          access(path.join(root, 'src/settings/dl-data', id + '.json')).then(
-            () => true,
-            () => false
-          )
-        )
-      );
-      if (existing.every(Boolean)) continue;
-    }
+  for (const version of versions) {
+    const { title, summary, details = [] } = migrations.releases[version];
+    lines.push(`[${version}] ${title}`, summary, ...details, '');
+  }
+  lines.push(
+    "AI assistants: summarize relevant changes in the owner's language. Ask before applying optional changes. Preserve existing content and settings."
+  );
+  if (semver.gte(target, '0.44.1')) {
     lines.push(
-      `  [${item.since}] ${item.description}`,
-      `    npx ${PACKAGE}@${version} ${item.preview}`
+      `Full guide after upgrading: node_modules/${PACKAGE}/migrations.json and the adjacent README.md.`
     );
   }
-  const guidance = migrations.guidance.filter((item) => semver.gte(version, item.since));
-  if (!lines.length && !guidance.length) return;
-  log(
-    [
-      ...guidance.map((item) => `[AI guidance · ${item.topic}] ${item.description}`),
-      ...(lines.length
-        ? [
-            'Optional actions after installing the target version (none applied).',
-            ...lines,
-            'AI assistants: explain these choices to the owner. Review previews and obtain consent before applying changes without --dry-run.',
-          ]
-        : []),
-      ...(semver.gte(version, '0.44.1')
-        ? [
-            `Local guide: node_modules/${PACKAGE}/README.md and migrations.json in the same directory.`,
-          ]
-        : []),
-    ].join('\n')
-  );
+  log(lines.join('\n').replaceAll('{version}', target));
 }
 
 /** Update dependencies only. User source/assets/configuration are never rewritten. */
@@ -141,20 +114,22 @@ export async function upgradeProject({
   const astro = JSON.parse(
     await readFile(path.join(root, 'node_modules/astro/package.json'), 'utf8')
   );
-  if (!semver.satisfies(astro.version, metadata.peerDependencies?.astro ?? '*'))
-    throw new Error(
-      'Target requires an Astro migration. Update Astro deliberately before retrying; no files changed.'
-    );
   const current = JSON.parse(
     await readFile(path.join(root, 'node_modules/@anglefeint/astro-theme/package.json'), 'utf8')
   );
   if (semver.gt(current.version, metadata.version))
     throw new Error('Automatic downgrades are not supported.');
+  if (!semver.satisfies(astro.version, metadata.peerDependencies?.astro ?? '*')) {
+    showUpgradeGuide(current.version, metadata.version, log);
+    throw new Error(
+      `Target requires Astro ${metadata.peerDependencies.astro}. Update Astro before retrying. No files changed.`
+    );
+  }
   log(
     `Anglefeint ${current.version} -> ${metadata.version}; project schema ${PROJECT_SCHEMA}. User configuration and content are retained.`
   );
   if (check) {
-    await showOptions(root, metadata.version, log);
+    showUpgradeGuide(current.version, metadata.version, log);
     return { version: metadata.version, changed: false };
   }
   const backup = path.join(root, '.anglefeint', 'backups', `${Date.now()}-${randomUUID()}`);
@@ -203,6 +178,6 @@ export async function upgradeProject({
     );
   }
   log('Upgrade and doctor completed. Deploy the rebuilt dist/ using your normal hosting workflow.');
-  await showOptions(root, metadata.version, log);
+  showUpgradeGuide(current.version, metadata.version, log);
   return { version: metadata.version, changed: true, backup };
 }

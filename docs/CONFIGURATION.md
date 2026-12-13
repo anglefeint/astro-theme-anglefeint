@@ -11,6 +11,8 @@ depends_on:
   - packages/theme/src/project/defaults.ts
   - scripts/starter-manifest.mjs
   - packages/theme/src/scaffold/data-init.mjs
+  - packages/theme/migrations.json
+  - packages/theme/src/scaffold/upgrade.mjs
   - packages/theme/src/scaffold/config-transaction.mjs
 sync_targets: [translations/docs/CONFIGURATION.zh-CN.md]
 ---
@@ -18,6 +20,8 @@ sync_targets: [translations/docs/CONFIGURATION.zh-CN.md]
 # Configuring your site
 
 New starters keep `src/site.config.ts` as the entry and organize editable values by purpose. Existing single-file configurations still work and do not require migration.
+
+Starting with 0.46.0, the upgrade CLI lists selected changes between the installed and target versions during `npm run upgrade -- --check` and after `npm run upgrade`. Suggestions depend only on versions. Skip settings you already use and review each optional preview before applying it.
 
 | File                             | What to edit                                                                |
 | -------------------------------- | --------------------------------------------------------------------------- |

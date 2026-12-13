@@ -13,6 +13,12 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.46.0] - 2026-12-14
+
+- Show selected [upgrade notes](UPGRADING.md) only for versions newer than the installed theme through the target. Preflight and successful upgrades use the same range, independent of site settings.
+- Print complete commands pinned to the resolved target. Optional steps remain manual.
+- Store notes in the version-keyed `releases` object of `migrations.json` (schema 2). The starter project schema remains 1.
+
 ## [0.45.0] - 2026-12-13
 
 - Add independent WebMCP browser tools and ARD discovery for Blog, Fragments and DL Data. New starters enable both. Existing sites can opt in using the [upgrade guide](UPGRADING.md).

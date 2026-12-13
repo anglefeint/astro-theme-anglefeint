@@ -1,30 +1,90 @@
 {
-  "schemaVersion": 1,
-  "guidance": [
-    {
-      "since": "0.44.2",
-      "topic": "Post and Fragment images",
-      "description": "Keep body images in Markdown. Preserve automatic cards and existing ogImage values unless the owner explicitly requests a sharing image. Keep local originals intact. From 0.44.3, local overrides generate a 1200×630 JPEG in _social/custom/ (500 KB target). Deploy the full build. Verify built og:image and twitter:image."
+  "schemaVersion": 2,
+  "releases": {
+    "0.28.0": {
+      "title": "Shared article comments",
+      "summary": "To share Giscus discussions across translations, set theme.comments.shareAcrossLocales to true. Save your mapping first. Existing discussions are not merged."
     },
-    {
-      "since": "0.45.0",
-      "topic": "WebMCP and ARD",
-      "description": "Optional, off when omitted. Explain both choices before editing. In the existing site object in src/settings/site.ts or inline src/site.config.ts, set webMcp: { enabled: true } for public browser tools and/or ard: { enabled: true } for discovery guides. Preserve other fields and existing choices. Run npm run build then npm run preview. Verify WebMCP in a supported browser and ARD at /.well-known/ard.json. Deploy the full dist including _agents/ and .well-known/."
-    }
-  ],
-  "optional": [
-    {
-      "since": "0.43.0",
-      "command": "config split",
-      "preview": "config split --dry-run",
-      "description": "Split supported inline src/site.config.ts settings into src/settings/. The single-file layout remains supported."
+    "0.29.0": {
+      "title": "Fragments",
+      "summary": "For short posts, set theme.fragments.enabled to true after checking for a custom /<locale>/fragments/ page. Keep published IDs stable.",
+      "details": [
+        "Create a Fragment after upgrading:",
+        "npx @anglefeint/astro-theme@{version} new-fragment"
+      ]
     },
-    {
-      "since": "0.44.0",
-      "command": "data init",
-      "preview": "data init --dry-run",
-      "description": "Add editable DL Data topics (Cypherpunk, Evolution of Cyberpunk, Communist Espionage). Existing files are skipped. Migrate legacy DL Data files first.",
-      "topics": ["cypherpunk", "cyberpunk", "communist-espionage"]
+    "0.31.0": {
+      "title": "Fragment languages",
+      "summary": "New Fragments now get a file in every enabled language. You provide the translations.",
+      "details": [
+        "To create only a Chinese file:",
+        "npx @anglefeint/astro-theme@{version} new-fragment --locales zh"
+      ]
+    },
+    "0.34.0": {
+      "title": "Public Markdown exports",
+      "summary": "Public About and Fragments pages now appear in llms.txt and Markdown exports. Review the public text before deploying."
+    },
+    "0.36.2": {
+      "title": "Automatic image preparation",
+      "summary": "Keep the original images in your project. Normal builds now prepare missing or stale image variants automatically, including in CI."
+    },
+    "0.37.0": {
+      "title": "Astro compatibility",
+      "summary": "The theme now requires Astro ^7.4.7. For older Astro 7 installations, update Astro before upgrading the theme.",
+      "details": ["npm install astro@^7.4.12"]
+    },
+    "0.40.0": {
+      "title": "Fragment detail pages",
+      "summary": "Share the individual Fragment page for a permanent link. Existing links with #ID still work."
+    },
+    "0.43.0": {
+      "title": "DL Data and modular settings",
+      "summary": "DL Data uses /<locale>/data/. Before upgrading, move any conflicting page or set theme.dlData.enabled to false.",
+      "details": [
+        "Check root package.json overrides for \"css-what\": \"8.1.0\" and \"fflate\": \"0.7.5\". Preserve other overrides. After edits run:",
+        "npm install",
+        "npm audit",
+        "Optional: split src/site.config.ts into smaller files under src/settings/. Keeping one file is supported.",
+        "Preview after upgrading:",
+        "npx @anglefeint/astro-theme@{version} config split --dry-run",
+        "Apply only after reviewing the preview and confirming with the owner:",
+        "npx @anglefeint/astro-theme@{version} config split"
+      ]
+    },
+    "0.44.0": {
+      "title": "DL Data example collections",
+      "summary": "Each JSON topic can hold its own translations, views and relations. Optionally import Cypherpunk, Evolution of Cyberpunk and Communist Espionage.",
+      "details": [
+        "Existing files are skipped. Migrate legacy DL Data content first. Both inline and modular settings are supported.",
+        "Preview after upgrading:",
+        "npx @anglefeint/astro-theme@{version} data init --dry-run",
+        "Apply only after reviewing the preview and confirming with the owner:",
+        "npx @anglefeint/astro-theme@{version} data init",
+        "Restart the dev server after importing."
+      ]
+    },
+    "0.44.2": {
+      "title": "Post and Fragment sharing images",
+      "summary": "Keep body images in Markdown. Preserve automatic cards and existing ogImage settings unless the owner requests a custom sharing image. Set ogImage in frontmatter and verify og:image and twitter:image in the built page."
+    },
+    "0.44.3": {
+      "title": "Automatic sharing image compression",
+      "summary": "Keep local ogImage originals. Builds create 1200×630 JPEGs with a 500 KB target. Deploy _social/custom/ with the site. External HTTPS images stay unchanged."
+    },
+    "0.45.0": {
+      "title": "WebMCP and ARD",
+      "summary": "WebMCP lets supported browser agents use public site tools. ARD publishes discovery guides for Blog, Fragments and DL Data.",
+      "details": [
+        "DL Data compatibility: before upgrading, remove explicit kind from ordinary topics. Keep \"kind\": \"universe\" for fictional worlds.",
+        "Both features are optional and off when omitted. Add either or both lines inside the existing site object in src/settings/site.ts or src/site.config.ts:",
+        "webMcp: { enabled: true },",
+        "ard: { enabled: true },",
+        "After editing, rebuild and preview:",
+        "npm run build",
+        "npm run preview",
+        "Check WebMCP in a supported browser. For ARD, verify /.well-known/ard.json and its linked guides. Deploy all of dist/ including .well-known/ and _agents/."
+      ]
     }
-  ]
+  }
 }

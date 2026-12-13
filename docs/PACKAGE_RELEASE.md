@@ -29,6 +29,7 @@ Prepare release note state in the same release-prep change:
 - create `docs/releases/<version>.md` for new versions
 - if backfilling older release history, update the grouped files under `docs/releases/`
 - update `CHANGELOG.md` so the published version is represented in the summary layer
+- review whether the release needs an entry in `packages/theme/migrations.json` using the [documentation workflow](DOC_SYNC_WORKFLOW.md#execution-chain). Check adjacent and skipped versions, including the exact target-pinned commands. Leave routine fixes out.
 
 Stable patch example:
 
