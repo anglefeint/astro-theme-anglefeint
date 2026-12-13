@@ -4,7 +4,7 @@ title: '使用指南 3：给文章和碎片添加图片'
 subtitle: '放入原图，写对路径，准备响应式文件，再设置封面和分享预览。'
 description: '说明文章正文、封面、Fragments 和分享图的实际处理区别，以及图片准备、Git 提交和部署排错。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -21,7 +21,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 | 文章正文配图 | Markdown 图片，或 MDX 中的图片                    | 使用原有 Markdown／MDX 图片流程，不属于下面的持久封面准备范围 |
 | 文章封面     | 文章 frontmatter 的 `heroImage`                   | 本地准备响应式文件，列表和文章详情共用                        |
 | 碎片配图     | 碎片正文的 Markdown 图片、引用式图片或 HTML `img` | 支持的本地图片使用同一套持久响应式文件，列表和首页预览共用    |
-| 分享预览图   | 文章 `ogImage` 或站点 `site.ogImage`              | 独立的分享图逻辑，不等同于封面缩略图                          |
+| 分享预览图   | `ogImage` (Post / Fragment) · `site.ogImage`      | 独立的分享图逻辑，不等同于封面缩略图                          |
 
 ## 1. 先把原图放进项目
 
@@ -212,7 +212,7 @@ site: {
 3. 关闭 `theme.socialImage.enabled` 后的文章 `heroImage`。
 4. 页面没有专属图片时的 `site.ogImage`，最后是主题内置默认图。
 
-因此只改 `site.ogImage` 不会替换文章自动分享图。Fragments 页面和它的各条 `#ID` 链接共用站点默认分享图，不会为每条碎片单独生成卡片。
+开启自动生成后，文章和碎片详情页各有自己的分享卡片。正文插图不会替换卡片，只有在明确要求自定义分享图时才设置或修改 `ogImage`。带 `#ID` 的列表链接使用列表分享图。建议使用小于 500 KB 的 1200×630 JPEG，重要内容放在中央。
 
 自动分享图在 `dist/_social/` 中。分享平台抓取的是已部署页面的元信息，可能缓存旧图；本地看到新图不代表平台预览会立即刷新。
 

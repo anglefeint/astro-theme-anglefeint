@@ -4,7 +4,7 @@ title: 'Guia 3: adicionar imagens a artigos e Fragments'
 subtitle: 'Coloque os originais, use os caminhos corretos e prepare arquivos responsivos, capas e prévias de compartilhamento.'
 description: 'Diferenças reais entre imagens de artigos, capas, Fragments e compartilhamento, com preparação, commits e diagnóstico de publicação.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -19,7 +19,7 @@ Este guia considera os diretórios padrão `src/` e `public/` do starter. Primei
 | Imagem no corpo do artigo  | Imagem Markdown ou dentro de MDX                       | Usa o fluxo Markdown/MDX existente, fora da preparação persistente de capas descrita abaixo.  |
 | Capa de artigo             | `heroImage` no frontmatter                             | Arquivos responsivos preparados localmente, compartilhados pela lista e pelo artigo.          |
 | Imagem de Fragment         | Imagem Markdown, por referência ou HTML `img` no corpo | Imagens locais suportadas usam os mesmos arquivos persistentes, na lista e na prévia inicial. |
-| Imagem de compartilhamento | `ogImage` do artigo ou `site.ogImage`                  | Fluxo próprio, distinto das miniaturas de capa.                                               |
+| Imagem de compartilhamento | `ogImage` (Post / Fragment) · `site.ogImage`           | Fluxo próprio, distinto das miniaturas de capa.                                               |
 
 ## 1. Colocar o original no projeto
 
@@ -212,7 +212,7 @@ A prioridade atual é:
 3. `heroImage` do artigo quando `theme.socialImage.enabled` está desabilitado.
 4. `site.ogImage` para páginas sem imagem específica e, por último, a imagem interna.
 
-Assim, alterar apenas `site.ogImage` não substitui as imagens automáticas dos artigos. A página Fragments e todos os links `#ID` compartilham a imagem padrão do site, sem um cartão específico para cada item.
+Com a geração automática, cada artigo e fragmento tem seu próprio cartão na página de detalhes. Imagens no corpo não alteram o cartão. Defina ou altere `ogImage` apenas quando solicitado. Links com `#ID` usam o cartão da lista. Prefira um JPEG de 1200×630 com menos de 500 KB e o conteúdo principal no centro.
 
 As imagens automáticas ficam em `dist/_social/`. Plataformas leem os metadados do site publicado e podem manter imagens antigas em cache; uma imagem local nova não significa atualização imediata da prévia externa.
 

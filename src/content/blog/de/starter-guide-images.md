@@ -4,7 +4,7 @@ title: 'Anleitung 3: Bilder zu Beiträgen und Fragments hinzufügen'
 subtitle: 'Originale ablegen, Titelbilder setzen, responsive Varianten vorbereiten und Dateien bereitstellen.'
 description: 'Bildpfade, Titelbilder, Fragment-Bilder, persistente responsive Dateien, Freigabebilder und Fehlersuche.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -19,7 +19,7 @@ Dieser Artikel verwendet die Standardordner `src/` und `public/` des Starters. U
 | Bilder im Beitragstext | Markdown-Bilder oder Bilder in MDX                          | Bisherige Markdown-/MDX-Verarbeitung; nicht Teil der folgenden persistenten Titelbildvorbereitung              |
 | Artikel-Titelbild      | `heroImage` im frontmatter                                  | Responsive Dateien lokal vorbereiten; Liste und Detailseite verwenden dieselben Varianten                      |
 | Fragment-Bilder        | Markdown-Bilder, Referenzbilder oder HTML-`img` im Fragment | Unterstützte lokale Bilder nutzen dieselben persistenten responsiven Dateien für Liste und Startseitenvorschau |
-| Freigabe-Vorschaubild  | `ogImage` des Beitrags oder `site.ogImage`                  | Eigene Freigabebild-Logik, nicht gleich Titelbild-Thumbnails                                                   |
+| Freigabe-Vorschaubild  | `ogImage` (Post / Fragment) · `site.ogImage`                | Eigene Freigabebild-Logik, nicht gleich Titelbild-Thumbnails                                                   |
 
 ## 1. Originale im Projekt ablegen
 
@@ -209,7 +209,7 @@ Die aktuelle Reihenfolge:
 3. `heroImage` nach Deaktivierung von `theme.socialImage.enabled`.
 4. `site.ogImage` bei Seiten ohne eigenes Bild, zuletzt das integrierte Standardbild.
 
-Nur `site.ogImage` zu ändern ersetzt daher keine automatischen Artikelbilder. Fragments und ihre `#ID`-Links teilen das Website-Standardbild, ohne einzelne Karten pro Fragment.
+Bei aktivierter Automatik erhalten Beiträge und Fragmente auf ihren Detailseiten eigene Vorschaukarten. Bilder im Text ändern die Karte nicht. Setze oder ändere `ogImage` nur auf Wunsch. Links mit `#ID` zeigen die Vorschau der Liste. Empfohlen wird ein JPEG mit 1200×630 Pixeln unter 500 KB mit dem Hauptmotiv in der Mitte.
 
 Automatische Bilder liegen unter `dist/_social/`. Plattformen lesen die Metadaten der veröffentlichten Seite und können alte Bilder cachen. Eine neue lokale Vorschau bedeutet keine sofortige Aktualisierung dort.
 

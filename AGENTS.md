@@ -75,6 +75,12 @@ For a custom page, available themes are `base`, `ai`, `cyber`, `hacker`, `matrix
 
 Report what changed, what was verified and any remaining limitations. Local preview does not publish the site. Follow the owner's deployment instructions; this blog does not need the upstream theme's npm publishing or starter synchronization workflow.
 
+## Post and Fragment sharing images
+
+When the owner asks for a body image, add it in Markdown and preserve any existing `ogImage`. Leave automatic sharing cards in place unless the owner requests a custom sharing image. Keep `heroImage` separate. For a custom card, prefer a 1200×630 JPEG under 500 KB with important details near the center. Set `ogImage` in the entry's frontmatter. Keep the original artwork intact.
+
+After building, check the detail page's `og:image`, `twitter:image`, dimensions and type. Use the Fragment detail URL, since a list URL with `#ID` shares the list card. Remote HTTPS images are not fetched during the build. Verify their availability separately.
+
 ## Fragments
 
 Read `src/content/blog/en/starter-guide-5-fragments.md` (or its localized version). This optional feature and its popup comments default off. User Markdown belongs in `src/content/fragments/<locale>/`; preserve stable frontmatter IDs and all user files. Use `npx @anglefeint/astro-theme@latest new-fragment` to create skeletons for all enabled project languages by default; `--locales en,zh` selects specific languages. Files created together share one ID and timestamp; content is not translated automatically. New starters also offer `npm run new-fragment`. Enable through existing `theme.fragments`; do not copy standard routes into this project. Comment mapping is independent of article comments. Rebuild/redeploy after changes.
