@@ -13,6 +13,11 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.44.2] - 2026-12-13
+
+- Publish known image dimensions, MIME type and HTTPS image URLs consistently for posts, Fragments and site defaults. Warn about compatibility without rewriting artwork.
+- Surface image guidance in upgrade checks, successful upgrades and the new starter's AI instructions. Correct the image tutorial in nine languages.
+
 ## [0.44.1] - 2026-12-13
 
 - Show relevant optional configuration and DL Data previews during upgrade checks and after successful upgrades. Ship a machine-readable command catalog and update starter AI guidance. See the [upgrade guide](UPGRADING.md).

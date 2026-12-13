@@ -1,4 +1,5 @@
 ---
+import SocialImageMeta from './SocialImageMeta.astro';
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
@@ -132,18 +133,7 @@ const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, 
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={imageURL} />
-<meta property="og:image:alt" content={imageAlt} />
-{
-  typeof image?.width === 'number' && (
-    <meta property="og:image:width" content={String(image.width)} />
-  )
-}
-{
-  typeof image?.height === 'number' && (
-    <meta property="og:image:height" content={String(image.height)} />
-  )
-}
+<SocialImageMeta url={imageURL} image={image} alt={imageAlt} />
 {ogLocale && <meta property="og:locale" content={ogLocale} />}
 {
   includeAlternateLinks &&
@@ -166,8 +156,6 @@ const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, 
 <meta name="twitter:url" content={canonicalURL} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={imageURL} />
-<meta name="twitter:image:alt" content={imageAlt} />
 
 {
   jsonLdSchemas.map((schemaItem) => (

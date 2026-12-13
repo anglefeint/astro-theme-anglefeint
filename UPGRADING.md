@@ -10,6 +10,10 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.44.2 — Sharing images
+
+Run `npm run upgrade` and redeploy the rebuilt site. No content migration is needed. The latest CLI prints guidance for AI assistants even when no optional migration applies. It preserves existing project instructions. See [sharing images](docs/CONFIGURATION.md#sharing-images).
+
 ## 0.44.1 — Discover optional changes
 
 Run `npm run upgrade -- --check` to preview the target version and optional actions. The latest upgrade CLI also prints them after a successful upgrade, even if your blog has older AI instructions. It skips recognized modular setups for configuration splitting and skips topic import when all three example files exist.

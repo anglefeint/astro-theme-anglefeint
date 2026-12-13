@@ -230,6 +230,17 @@ try {
     await sharp(path.join(project, customCover))
       .png()
       .toFile(path.join(project, 'public/share-test.png'));
+    if (smokeBuild) {
+      for (const [id, override] of [
+        ['Share001', 'ogImage: /share-test.png'],
+        ['Share002', ''],
+      ]) {
+        await writeFile(
+          path.join(project, 'src/content/fragments/en', id + '.md'),
+          `---\nid: '${id}'\npubDate: 2026-01-01\ntitle: Share test\n${override}\n---\n![Body only](/share-test.jpg)\n\nBody text.\n`
+        );
+      }
+    }
     for (const locale of smokeBuild ? ['en'] : ['en', 'zh', 'pt-br', 'de', 'ru', 'zh-hant']) {
       const creditedImages = new Map();
       for (const mode of smokeBuild ? ['always'] : ['always', 'never']) {
@@ -292,11 +303,43 @@ try {
             footer: { showCredits: mode === 'always' },
             enableAboutPage: mode === 'always',
             blogPageSize: 2,
+            fragments: { enabled: smokeBuild },
           },
         });
         console.log(`Building installed starter: default=${locale}, prefix=${mode}`);
         await rm(path.join(project, 'dist'), { recursive: true, force: true });
         await npm(['run', 'build']);
+        if (smokeBuild) {
+          const original = await sharp(path.join(project, customCover)).metadata();
+          for (const [page, pattern, mime, dimensions] of [
+            ['blog/share-public', /\/share-test\.jpg\?v=/, 'image/jpeg', original],
+            ['blog/share-local', /\/_astro\/share-test\./, 'image/jpeg', original],
+            ['fragments/Share001', /\/share-test\.png\?v=/, 'image/png', original],
+            [
+              'fragments/Share002',
+              /\/_social\/.*\.jpg$/,
+              'image/jpeg',
+              { width: 1200, height: 630 },
+            ],
+            ['blog', /\/share-test\.png\?v=/, 'image/png', original],
+          ]) {
+            const head = parse(await read('dist/en/' + page + '/index.html'));
+            const meta = (key) => {
+              const tags = head.querySelectorAll(
+                `meta[${key.startsWith('og:') ? 'property' : 'name'}="${key}"]`
+              );
+              assert.equal(tags.length, 1, page + ' ' + key);
+              return tags[0].getAttribute('content');
+            };
+            const image = meta('og:image');
+            assert.match(image, pattern);
+            assert.equal(meta('og:image:secure_url'), image);
+            assert.equal(meta('twitter:image'), image);
+            assert.equal(meta('og:image:type'), mime);
+            assert.equal(meta('og:image:width'), String(dimensions.width));
+            assert.equal(meta('og:image:height'), String(dimensions.height));
+          }
+        }
         const guest = parse(await read('dist/en/blog/guest-author/index.html'));
         const backTop = guest.querySelector('[data-back-to-top]');
         assert(backTop, 'installed articles include the shared back-to-top control');

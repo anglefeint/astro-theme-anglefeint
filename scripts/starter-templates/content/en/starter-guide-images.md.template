@@ -4,7 +4,7 @@ title: 'User Guide 3: Add Images to Posts and Fragments'
 subtitle: 'Add originals, use the correct paths, prepare responsive files, and choose covers and sharing previews.'
 description: 'Understand the separate pipelines for article body images, covers, fragments and social images, including preparation, Git commits and deployment troubleshooting.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -19,7 +19,7 @@ This tutorial assumes the starter's default `src/` and `public/` directories. Fi
 | Article body    | Markdown or MDX image                                                    | Existing Markdown/MDX pipeline; outside the persistent cover-preparation scope below.           |
 | Article cover   | Article frontmatter `heroImage`                                          | Responsive files prepared locally and shared by lists and article detail.                       |
 | Fragment image  | Markdown image, reference-style image or HTML `img` in the fragment body | Supported local images use the same persistent responsive files in lists and homepage previews. |
-| Sharing preview | Article `ogImage` or site `site.ogImage`                                 | Separate sharing-image logic, not a cover thumbnail.                                            |
+| Sharing preview | `ogImage` (Post / Fragment) · `site.ogImage`                             | Separate sharing-image logic, not a cover thumbnail.                                            |
 
 ## 1. Add the original to the project
 
@@ -209,7 +209,7 @@ Current priority:
 3. Article `heroImage` when `theme.socialImage.enabled` is off.
 4. `site.ogImage` for a page without a specific image, then the built-in default.
 
-Changing only `site.ogImage` therefore does not replace automatic article sharing images. Fragment pages and their `#ID` links share the site fallback, without individual cards generated per fragment.
+Post and Fragment detail pages use automatic cards when enabled. Body images leave the card unchanged. Only set or change `ogImage` on request. A list link with `#ID` shares the list card. For a custom card, prefer a 1200×630 JPEG under 500 KB with key details near the center.
 
 Automatic sharing images live in `dist/_social/`. Platforms read deployed metadata and may cache old images; seeing a new image locally does not mean their previews refresh immediately.
 

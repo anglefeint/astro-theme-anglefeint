@@ -1,3 +1,5 @@
+import { checkShareImage, inspectPublicImage } from './inspect.mjs';
+export { imageType } from './inspect.mjs';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -11,7 +13,10 @@ export async function resolveSocialImage({
   publicDir,
   base = '/',
 }) {
-  if (override && typeof override !== 'string') return override;
+  if (override && typeof override !== 'string') {
+    checkShareImage(override);
+    return override;
+  }
   if (override) {
     if (override.startsWith('https://')) return { src: override };
     if (!override.startsWith('/') || override.startsWith('//'))
@@ -34,7 +39,7 @@ export async function resolveSocialImage({
     }
     const revision = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
     const encoded = relative.split(/[\\/]/).map(encodeURIComponent).join('/');
-    return { src: `${base.replace(/\/$/, '')}/${encoded}?v=${revision}` };
+    return inspectPublicImage(`${base.replace(/\/$/, '')}/${encoded}?v=${revision}`, bytes);
   }
   if (!enabled || !data) return fallback;
   return {

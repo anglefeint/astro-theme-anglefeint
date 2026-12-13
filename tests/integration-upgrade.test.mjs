@@ -293,7 +293,15 @@ test('upgrade and check surface independent previews for old sites without apply
     assert.match(partial, /data init --dry-run/);
     for (const name of ['cypherpunk', 'communist-espionage'])
       await writeFile(path.join(dir, name + '.json'), '{}');
-    assert.doesNotMatch(await report('0.44.1'), /--dry-run/);
+    const previous = await report('0.44.1');
+    assert.doesNotMatch(previous, /--dry-run|AI guidance/);
+    for (const check of [true, false]) {
+      const output = await report('0.44.2', check);
+      assert.match(output, /AI guidance.*Post and Fragment.*ogImage.*1200×630/);
+      assert.match(output, /migrations.json/);
+      assert.doesNotMatch(output, /--dry-run|Optional actions/);
+      assert.equal(await readFile(path.join(root, 'AGENTS.md'), 'utf8'), 'Personal rules');
+    }
     await writeFile(config, inline);
     assert.doesNotMatch(await report('0.44.1'), /data init/);
   } finally {

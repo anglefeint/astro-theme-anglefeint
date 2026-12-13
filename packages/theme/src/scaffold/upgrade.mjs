@@ -91,12 +91,18 @@ async function showOptions(root, version, log) {
       `    npx ${PACKAGE}@${version} ${item.preview}`
     );
   }
-  if (!lines.length) return;
+  const guidance = migrations.guidance.filter((item) => semver.gte(version, item.since));
+  if (!lines.length && !guidance.length) return;
   log(
     [
-      'Optional actions after installing the target version (none applied).',
-      ...lines,
-      'AI assistants: explain these choices to the owner. Review previews and obtain consent before applying changes without --dry-run.',
+      ...guidance.map((item) => `[AI guidance · ${item.topic}] ${item.description}`),
+      ...(lines.length
+        ? [
+            'Optional actions after installing the target version (none applied).',
+            ...lines,
+            'AI assistants: explain these choices to the owner. Review previews and obtain consent before applying changes without --dry-run.',
+          ]
+        : []),
       ...(semver.gte(version, '0.44.1')
         ? [
             `Local guide: node_modules/${PACKAGE}/README.md and migrations.json in the same directory.`,

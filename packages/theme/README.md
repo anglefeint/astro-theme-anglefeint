@@ -2,6 +2,12 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
+## Post and Fragment sharing images
+
+When the owner asks for a body image, add it in Markdown and preserve any existing `ogImage`. Leave automatic sharing cards in place unless the owner requests a custom sharing image. Keep `heroImage` separate. For a custom card, prefer a 1200×630 JPEG under 500 KB with important details near the center. Set `ogImage` in the entry's frontmatter. Keep the original artwork intact.
+
+After building, check the detail page's `og:image`, `twitter:image`, dimensions and type. Use the Fragment detail URL, since a list URL with `#ID` shares the list card. Remote HTTPS images are not fetched during the build. Verify their availability separately.
+
 ## 0.44.1 — Discover optional changes
 
 Run `npm run upgrade -- --check` to preview the target version and optional actions. The latest upgrade CLI also prints them after a successful upgrade, even if your blog has older AI instructions. It skips recognized modular setups for configuration splitting and skips topic import when all three example files exist.

@@ -1,5 +1,12 @@
 {
   "schemaVersion": 1,
+  "guidance": [
+    {
+      "since": "0.44.2",
+      "topic": "Post and Fragment images",
+      "description": "Keep body images in Markdown. Preserve automatic cards and existing ogImage values unless the owner explicitly requests a sharing image. For custom cards prefer a centered 1200×630 JPEG under 500 KB. Verify built og:image and twitter:image."
+    }
+  ],
   "optional": [
     {
       "since": "0.43.0",

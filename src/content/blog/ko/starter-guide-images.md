@@ -4,7 +4,7 @@ title: '사용 가이드 3: 글과 Fragments에 이미지 넣기'
 subtitle: '원본을 넣고 올바른 경로를 쓴 뒤 반응형 파일을 준비하고 표지와 공유 미리보기를 설정합니다.'
 description: '글 본문, 표지, Fragments, 공유 이미지의 실제 처리 차이와 이미지 준비, Git 커밋, 배포 문제 해결을 설명합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -21,7 +21,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 | 글 본문 이미지       | Markdown 이미지 또는 MDX 이미지                          | 기존 Markdown／MDX 이미지 흐름을 사용하며 아래의 영구 표지 준비 범위에 속하지 않습니다.    |
 | 글 표지              | 글 frontmatter의 `heroImage`                             | 로컬에서 반응형 파일을 준비하며 목록과 글 상세가 공유합니다.                               |
 | Fragment 이미지      | Fragment 본문의 Markdown 이미지, 참조 이미지, HTML `img` | 지원하는 로컬 이미지는 동일한 영구 반응형 파일을 사용하며 목록과 홈 미리보기가 공유합니다. |
-| 공유 미리보기 이미지 | 글의 `ogImage` 또는 사이트의 `site.ogImage`              | 독립적인 공유 이미지 처리이며 표지 썸네일과는 다릅니다.                                    |
+| 공유 미리보기 이미지 | `ogImage` (Post / Fragment) · `site.ogImage`             | 독립적인 공유 이미지 처리이며 표지 썸네일과는 다릅니다.                                    |
 
 ## 1. 원본을 프로젝트에 넣기
 
@@ -212,7 +212,7 @@ site: {
 3. `theme.socialImage.enabled`를 껐을 때의 글 `heroImage`.
 4. 페이지에 전용 이미지가 없을 때의 `site.ogImage`, 마지막으로 테마 내장 기본 이미지.
 
-따라서 `site.ogImage`만 바꿔도 글 자동 공유 이미지는 바뀌지 않습니다. Fragments 페이지와 각 `#ID` 링크는 사이트 기본 공유 이미지를 함께 사용하며 개별 Fragment 카드는 만들지 않습니다.
+자동 생성을 켜면 글과 프래그먼트 상세 페이지마다 공유 카드가 생깁니다. 본문 이미지는 카드를 바꾸지 않습니다. 별도 공유 이미지를 요청할 때만 `ogImage`를 설정하거나 변경하세요. `#ID`가 붙은 목록 링크에는 목록 카드가 표시됩니다. 중요한 내용을 중앙에 배치한 1200×630, 500 KB 미만의 JPEG를 권장합니다.
 
 자동 공유 이미지는 `dist/_social/`에 있습니다. 공유 플랫폼은 배포된 페이지의 메타 정보를 가져오며 이전 이미지를 캐시할 수 있습니다. 로컬에서 새 이미지가 보여도 플랫폼 미리보기가 즉시 갱신된다는 뜻은 아닙니다.
 

@@ -4,7 +4,7 @@ title: 'Guía 3: añadir imágenes a entradas y fragments'
 subtitle: 'Originales, portadas, archivos adaptativos e imágenes compartidas'
 description: 'Añade imágenes, prepara derivados persistentes localmente y publica todos los recursos necesarios.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -19,7 +19,7 @@ Este tutorial supone los directorios predeterminados `src/` y `public/` del star
 | Cuerpo de entrada         | Imagen Markdown o MDX                                  | Flujo Markdown/MDX existente; fuera de la preparación persistente de portadas descrita abajo.               |
 | Portada de entrada        | `heroImage` del frontmatter                            | Archivos adaptativos preparados localmente, compartidos por listas y detalle.                               |
 | Imagen de fragment        | Imagen Markdown, de referencia o HTML `img` del cuerpo | Las imágenes locales admitidas usan los mismos derivados persistentes en listas y vistas previas de inicio. |
-| Vista previa al compartir | `ogImage` individual o `site.ogImage`                  | Lógica independiente para compartir, no una miniatura de portada.                                           |
+| Vista previa al compartir | `ogImage` (Post / Fragment) · `site.ogImage`           | Lógica independiente para compartir, no una miniatura de portada.                                           |
 
 ## 1. Añadir el original al proyecto
 
@@ -212,7 +212,7 @@ Prioridad actual:
 3. `heroImage` cuando `theme.socialImage.enabled` está desactivado.
 4. `site.ogImage` para páginas sin imagen específica; después, el respaldo integrado.
 
-Cambiar solo `site.ogImage` no sustituye las automáticas de entrada. Las páginas de fragments y sus enlaces `#ID` comparten el respaldo global, sin tarjeta individual generada por fragment.
+Con la generación automática, cada entrada y fragmento tiene su propia tarjeta en la página de detalle. Las imágenes del cuerpo no la cambian. Modifica `ogImage` solo si se solicita una imagen específica. Los enlaces con `#ID` usan la tarjeta de la lista. Se recomienda un JPEG de 1200×630 de menos de 500 KB con lo esencial centrado.
 
 Las automáticas están en `dist/_social/`. Las plataformas leen metadatos publicados y pueden mantener cachés antiguas; ver la imagen nueva localmente no actualiza sus vistas inmediatamente.
 
