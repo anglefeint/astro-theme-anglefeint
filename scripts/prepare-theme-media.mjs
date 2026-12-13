@@ -131,12 +131,7 @@ try {
   console.log(
     `combined Red Queen: ${(await fs.stat(combinedOutput)).size} bytes; ${first.metadata.pages + second.metadata.pages} original frames; second shot starts ${secondStart}ms`
   );
-  const source = path.join(media, 'avatars/matrix-typist.gif');
-  const output = path.join(media, 'avatars/matrix-typist.webp');
-  await sharp(source, { animated: true }).webp({ lossless: true, effort: 6 }).toFile(output);
-  console.log(
-    `matrix-typist.gif: ${(await fs.stat(source)).size} -> ${(await fs.stat(output)).size} bytes (lossless encoding)`
-  );
+  await import('./prepare-home-avatar.mjs');
 } finally {
   await fs.rm(temporary, { recursive: true, force: true });
 }

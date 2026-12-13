@@ -1,10 +1,14 @@
 import { mkdir, readFile, readdir, rm, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import { prepareAgents } from './agents.mjs';
 import { siteSupplement, appendSupplement } from './supplements.mjs';
 import { extractPage, documentMarkdown } from './content.mjs';
 
 const line = (text = '') => text.replace(/[\r\n]+/g, ' ').trim();
 const label = (text) => line(text).replace(/[\\[\]]/g, '\\$&');
+const ownedScript = /<script type="module" data-anglefeint-machine="webmcp">[\s\S]*?<\/script>/gi;
+const ownedAgentFile =
+  /^(?:\.well-known\/ard\.json|_agents\/(?:webmcp-[a-f0-9]{16}\.js|[a-zA-Z0-9-]+-[a-f0-9]{16}\.json))$/;
 const ownedLinks = /<link\b(?=[^>]*\bdata-anglefeint-machine=)[^>]*>/gi;
 const escapeAttribute = (value) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -42,6 +46,7 @@ export async function generateMachineReadable({
   manifestPath,
   aiReadableContent = {},
   locales = {},
+  agents,
 }) {
   if (!site) throw new Error('Machine-readable exports require the existing Astro site URL.');
   const siteURL = new URL(site);
@@ -61,7 +66,9 @@ export async function generateMachineReadable({
   if (
     !Array.isArray(previous) ||
     previous.some(
-      (rel) => typeof rel !== 'string' || !/(?:\.md|(?:^|\/)llms(?:-full)?\.txt)$/.test(rel)
+      (rel) =>
+        typeof rel !== 'string' ||
+        (!ownedAgentFile.test(rel) && !/(?:\.md|(?:^|\/)llms(?:-full)?\.txt)$/.test(rel))
     )
   )
     throw new Error('Invalid machine-readable output manifest.');
@@ -72,7 +79,7 @@ export async function generateMachineReadable({
   for (const file of await htmlFiles(dir)) {
     const filename = outputPath(dir, file);
     const html = await readFile(filename, 'utf8');
-    const clean = html.replace(ownedLinks, '');
+    const clean = html.replace(ownedLinks, '').replace(ownedScript, '');
     const document = extractPage(clean, siteURL);
     if (document) {
       const markdownFile =
@@ -160,6 +167,14 @@ export async function generateMachineReadable({
       ? rootIndex + (globalSupplement.links ? `\n${globalSupplement.links}` : '')
       : `${intro}Canonical website: ${publicURL('')}\n\n${globalSupplement.notes}No public content is currently exported.\n${globalSupplement.links ? `\n${globalSupplement.links}` : ''}`
   );
+  const agentHead = await prepareAgents({
+    options: agents,
+    pages,
+    groups,
+    outputs,
+    publicURL,
+    title: siteTitle,
+  });
   // Refuse to overwrite user-authored files; only our prior manifest grants ownership.
   for (const relative of outputs.keys()) {
     const filename = outputPath(dir, relative);
@@ -188,7 +203,7 @@ export async function generateMachineReadable({
     const links = article
       ? `<link data-anglefeint-machine="markdown" rel="alternate" type="text/markdown" href="${escapeAttribute(article.markdownURL)}"><link data-anglefeint-machine="index" rel="describedby" href="${escapeAttribute(publicURL(`${article.language}/llms.txt`))}">`
       : '';
-    const html = page.clean.replace(/<\/head\s*>/i, `${links}</head>`);
+    const html = page.clean.replace(/<\/head\s*>/i, `${links}${agentHead(page)}</head>`);
     if (html !== page.html) await writeFile(page.filename, html, 'utf8');
   }
   if (manifestPath) {

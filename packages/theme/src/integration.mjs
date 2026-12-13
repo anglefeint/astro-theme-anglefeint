@@ -180,6 +180,18 @@ export default function anglefeint(themeConfig) {
         'astro:config:done': (context) => {
           machine = machineReadable({
             ...siteContext,
+            agents: {
+              webMcp: themeConfig.site.webMcp?.enabled === true,
+              ard: themeConfig.site.ard?.enabled === true,
+              dlData: themeConfig.theme.dlData?.enabled === true,
+              fragments: themeConfig.theme.fragments?.enabled === true,
+              search: themeConfig.theme.search.enabled,
+              defaultLocale,
+              locales: Object.keys(themeConfig.i18n.locales).filter(
+                (lang) =>
+                  lang === defaultLocale || themeConfig.i18n.locales[lang].meta.enabled !== false
+              ),
+            },
             aiReadableContent: themeConfig.aiReadableContent,
             locales: themeConfig.i18n.locales,
           });

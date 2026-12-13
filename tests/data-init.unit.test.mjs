@@ -86,7 +86,7 @@ test('modular site keeps existing topics, user edits and disabled status', async
   );
   assert.equal(await readFile(path.join(folder, 'dl-data/cyberpunk.json'), 'utf8'), personal);
 });
-test('existing legacy archives and conflicting identities stop before writing', async (t) => {
+test('legacy DL Data files and conflicting identities stop before writing', async (t) => {
   const { root } = await fixture(t, 'theme:{dlData:{enabled:true,menu:[]}}');
   const folder = path.join(root, 'src/content/dl-data');
   await mkdir(folder, { recursive: true });

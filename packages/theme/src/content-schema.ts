@@ -201,7 +201,7 @@ const dlAtlas = defineCollection({
     entityIds: z.array(z.string()).default([]),
     rootId: z.string().optional(),
     collection: z.string().optional(),
-    kind: z.enum(['archive', 'universe']).optional(),
+    kind: z.literal('universe').optional(),
     subtitle: z.string().optional(),
     translations: z
       .record(

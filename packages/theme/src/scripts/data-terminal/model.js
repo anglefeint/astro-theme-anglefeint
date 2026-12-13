@@ -1,7 +1,9 @@
-// Pure archive operations. The UI and command line use this same state machine.
+export const DL_DATA_ROOT = '/dldata';
+
+// Pure DL Data operations. The UI and command line use this same state machine.
 export const COMMANDS =
   'search <text> · open <AF-id> · random · download <AF-id> · help · clear · whoami';
-export function validateArchive(records) {
+export function validateDlDataRecords(records) {
   const ids = new Set();
   for (const record of records) {
     if (ids.has(record.recordId)) throw new Error(`Duplicate DL Data ID: ${record.recordId}`);
@@ -77,7 +79,7 @@ export function visibleRecords(records, state) {
             (state.category === 'user-' && r.personal) ||
             inDirectory(r, state.category)
         );
-  if (state.mode !== 'search' && !state.category && state.cwd === '/archives')
+  if (state.mode !== 'search' && !state.category && state.cwd === DL_DATA_ROOT)
     matches = matches.filter((record) => !record.personal);
   if (state.mode !== 'search' && state.category)
     matches.sort(
@@ -132,7 +134,7 @@ export function runCommand(records, state, input, random = Math.random) {
     case 'browse':
       return result(
         { ...state, mode: 'browse', category: '', query: '', nodeId: '', recordFilter: undefined },
-        '/archives'
+        DL_DATA_ROOT
       );
     case 'search': {
       if (!arg) return fail('usage');

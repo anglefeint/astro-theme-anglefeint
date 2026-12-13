@@ -1,4 +1,5 @@
 ---
+import MusicMatrixEffect from './MusicMatrixEffect.astro';
 import styleUrl from '../../styles/music-deck.css?url&no-inline';
 import type { MusicTrack } from '../../utils/music';
 import type { Messages } from '../../i18n/messages';
@@ -224,6 +225,7 @@ const resolvedTracks = tracks.map((track) => ({
   </div>
   <noscript>{labels.noScript}</noscript>
 </aside>
+{sceneEffect === 'matrix' && <MusicMatrixEffect />}
 <script>
   import { initMusicDeck } from '../../scripts/music/controller.js';
   initMusicDeck();

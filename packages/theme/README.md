@@ -2,6 +2,17 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
+## 0.45.0 — WebMCP and ARD
+
+An upgrade keeps your settings. New starters enable both features. Omitted switches are off. Add only the options you want inside the existing `site` object in `src/settings/site.ts` or `src/site.config.ts`.
+
+```ts
+webMcp: { enabled: true },
+ard: { enabled: true },
+```
+
+WebMCP exposes public tools in supported browsers. ARD helps agents discover Blog, Fragments and DL Data through localized links and generated guides, with or without WebMCP. Run `npm run build` then `npm run preview`. Check `/.well-known/ard.json` and its linked guides. Deploy all of `dist/`, including `.well-known/` and `_agents/`. Leave ARD off if you already publish your own manifest. See [configuration](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/docs/CONFIGURATION.md).
+
 ## Post and Fragment sharing images
 
 When the owner asks for a body image, add it in Markdown and preserve any existing `ogImage`. Leave automatic sharing cards in place unless the owner requests a custom sharing image. Keep `heroImage` separate. For a custom card, set `ogImage` in the entry's frontmatter. Use the local original without resizing it. The theme builds a separate 1200×630 JPEG, aiming for 500 KB or less, and fills any extra space with a blurred background. Keep important details near the center for platforms that crop previews.
@@ -28,7 +39,7 @@ Fragment detail links get a localized JPEG from the title and excerpt, or the ex
 
 **Existing npm projects:** Merge `"css-what": "8.1.0"` into the root `package.json` overrides alongside `"fflate": "0.7.5"`. Keep any other overrides. Run `npm install` and `npm audit`, then rebuild after upgrading. The new starter supplies both overrides. Installing the theme alone does not update root overrides. The theme also raises the minimum `node-html-parser` version to 9.0.20.
 
-The experimental DL Data archive uses `/<locale>/data/` by default. Disable it with `theme.dlData.enabled: false` if this conflicts with a custom route. New starters organize personal configuration under `src/settings/`. Inline configuration remains supported. Review `npx @anglefeint/astro-theme@latest config split --dry-run` before opting into migration. See the [upgrade guide](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md).
+The experimental DL Data page uses `/<locale>/data/` by default. Disable it with `theme.dlData.enabled: false` if this conflicts with a custom route. New starters organize personal configuration under `src/settings/`. Inline configuration remains supported. Review `npx @anglefeint/astro-theme@latest config split --dry-run` before opting into migration. See the [upgrade guide](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md).
 
 ## Fragment details and terminal preview paging
 

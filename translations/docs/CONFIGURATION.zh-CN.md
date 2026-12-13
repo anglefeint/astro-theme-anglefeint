@@ -18,7 +18,7 @@ depends_on: [docs/CONFIGURATION.md]
 | `src/settings/theme.ts`          | 功能开关、分页、评论、首页控制和公共 Footer      |
 | `src/settings/social.ts`         | 公共 Header/Footer 的社交链接                    |
 | `src/settings/music.ts`          | 音乐开关和播放列表                               |
-| `src/settings/dl-data.ts`        | 档案开关、专题导入顺序和初始专题                 |
+| `src/settings/dl-data.ts`        | DL Data 开关、专题导入顺序和初始专题             |
 | `src/settings/dl-data/*.json`    | 每个专题的资料、翻译、图谱和关系                 |
 | `src/settings/locales/index.ts`  | 默认语言、路由及明确的语言导入                   |
 | `src/settings/locales/<code>.ts` | 对应语言的元数据、首页、About 和可选界面文案覆盖 |
@@ -47,7 +47,7 @@ export const site = {
 
 旧版内联示例仍描述相同的最终字段路径，例如 `theme.fragments.enabled` 或 `i18n.locales.zh.about`。模块化项目应修改对应的已有导出，不要在入口重复声明 `theme` 或 `site`。旧项目可以保持单文件，也可以在保留入口导出的前提下自行拆分；普通依赖升级不会自动迁移或改写个人文件；下方的显式迁移命令是可选操作。
 
-starter 分发中性的设置文件，不复制 demo 的评论配置、歌单、About 文案或档案内容。升级只调整依赖，保留入口、导入模块与个人 JSON。CLI 语言发现以及 new-post／new-page 命令仍然加载组装后的 `THEME_CONFIG`。
+starter 分发中性的设置文件，不复制 demo 的评论配置、歌单、About 文案或 DL Data 内容。升级只调整依赖，保留入口、导入模块与个人 JSON。CLI 语言发现以及 new-post／new-page 命令仍然加载组装后的 `THEME_CONFIG`。
 
 2026-12-12 的拆分已逐字段确认 demo 合并后的配置不变。针对性检查覆盖中性 starter 默认值、TS／JS／JSON 导入、语言修改／关闭、旧单文件配置，以及依赖升级时保留个人设置。
 
@@ -56,6 +56,23 @@ starter 分发中性的设置文件，不复制 demo 的评论配置、歌单、
 长文和碎片详情页默认自动生成分享卡片。正文插图不会设置 `ogImage`。需要自定义时，在文件头写 `ogImage: /images/share.jpg`（对应 `public/images/share.jpg`），也可以使用相对路径 `./share.jpg` 或 HTTPS 直链。`site.ogImage` 仅作站点后备图。带锚点的列表链接使用列表分享图。
 
 从 0.44.3 起，本地自定义图（含 `site.ogImage`）会在 `/_social/custom/` 下生成独立的 1200×630 JPEG。即使关闭自动文字卡片，也会处理显式指定的图片。原图保持不变，画面完整居中，比例不匹配时以模糊背景填充。动图只取第一帧。JPEG 质量从 85 开始，按需降低，目标不超过 500 KB。相同内容复用缓存。部署时请包含完整构建产物。外部 HTTPS 图片保持直链，构建时不联网下载。
+
+## WebMCP 与智能体资源发现（ARD）
+
+在 `src/settings/site.ts` 或旧版 `src/site.config.ts` 的现有 `site` 对象中添加以下字段。两项可独立开关，省略时默认关闭。Demo 和新 Starter 显式开启两项。
+
+```ts
+webMcp: { enabled: true },
+ard: { enabled: true },
+```
+
+- **WebMCP** 仅在浏览器支持注册工具时加载模块。首次查询内容时才请求当前语言的共享索引。根据已发布的内容提供 `search_site`（搜索标题、描述及 Fragment 摘录）、`list_articles`、`get_article`（读取 Markdown）和 `list_fragments`。
+- **DL Data** 页面另提供 `list_collections`、`search_records`、`get_record`、`get_relations` 和 `open_record`。最后一项会在当前标签页进入本站公开档案。工具仅读取页面中的公开数据，不查询浏览器中的个人资料库。
+- **ARD** 在 `.well-known/ard.json` 中分别列出 Blog、Fragments 和 DL Data。每项包含按语言排列的页面链接（`metadata`）、示例问题、能力和独立的 `_agents/<模块>/SKILL.md` 指南。模块名分别为 `blog`、`fragments`、`dldata`。关闭 WebMCP 时仍可通过链接访问公开内容。启用 WebMCP 后，清单和指南还会列出对应的工具名。
+
+Blog 只列出有公开文章和文章列表页的语言。Fragments 需要开启 `theme.fragments.enabled` 且有公开碎片。DL Data 需要开启 `theme.dlData.enabled` 且有公开页面。关闭 `theme.search.enabled` 会移除 `search_site` 及相关说明。专题内搜索 `search_records` 独立跟随 DL Data 开关。
+
+依次运行 `npm run build` 和 `npm run preview` 检查生成的 HTML 和文件。开发模式不生成这些资源。部署时请保留站点基础路径下的 `.well-known` 和 `_agents`。已有自定义 ARD 清单的站点请关闭 ARD 开关。
 
 ## 可选导入 DL Data 示例
 
@@ -81,7 +98,7 @@ npx @anglefeint/astro-theme@latest config split --dry-run
 npx @anglefeint/astro-theme@latest config split
 ```
 
-预览只分析源码并列出目标，不执行配置，不写文件或备份。执行时将原入口备份至 `.anglefeint/backups/config-split-<id>/`，把已声明的网站、主题、社交、音乐、档案与语言覆盖移入个人模块，调整相对 import 路径，并保留入口原有 import／export。不会把主题包合并后的默认值灌入个人文件，不更新依赖、不发布 npm、不运行构建。可选的 `aiReadableContent` 字段保留在入口。
+预览只分析源码并列出目标，不执行配置，不写文件或备份。执行时将原入口备份至 `.anglefeint/backups/config-split-<id>/`，把已声明的网站、主题、社交、音乐、DL Data 与语言覆盖移入个人模块，调整相对 import 路径，并保留入口原有 import／export。不会把主题包合并后的默认值灌入个人文件，不更新依赖、不发布 npm、不运行构建。可选的 `aiReadableContent` 字段保留在入口。
 
 支持直接调用 `defineThemeConfig({ ... })`、明确的键及标准表达式／导入值。保留 `process.env.PUBLIC_SITE_URL` 等表达式，不把当前执行结果写成常量。自定义可执行声明、展开／计算键、调用／函数以及 `import.meta` 需要人工迁移，工具会在写入前停止。不会覆盖已有目标文件或沿设置目录的符号链接写入。已经模块化时成功返回，不重复修改。
 

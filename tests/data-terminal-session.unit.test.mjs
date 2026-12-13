@@ -57,48 +57,49 @@ function sessionFixture() {
 test('the About filesystem/session handles paths, ls flags, cd, pwd, and completion for real link entries', async () => {
   const f = sessionFixture(),
     s = f.session;
-  assert.deepEqual((await s.execute('pwd')).lines, ['/archives/ai']);
+  assert.deepEqual((await s.execute('pwd')).lines, ['/dldata/ai']);
   assert.deepEqual((await s.execute('ls -la')).lines, ['- AF-000001.url']);
   assert.equal(s.complete('vi AF-00000'), 'vi AF-000001.url');
   await s.execute('cd ..');
   assert.equal(f.state().category, '');
-  assert.equal(f.state().cwd, '/archives');
-  assert.deepEqual((await s.execute('ls -l /archives')).lines, ['d ai/', 'd networks/']);
+  assert.equal(f.state().cwd, '/dldata');
+  assert.deepEqual((await s.execute('ls -l /dldata')).lines, ['d ai/', 'd networks/']);
   assert.equal(s.complete('cd net'), 'cd networks/');
   await s.execute('cd "networks"');
   assert.equal(f.state().category, 'networks');
-  assert.equal(s.prompt, '/archives/networks $ ');
+  assert.equal(s.prompt, '/dldata/networks $ ');
   const before = f.state();
   assert.match((await s.execute('cd missing')).lines[0], /notFound/);
   assert.equal(f.state(), before);
   await s.execute('cd /');
   assert.equal(f.state().cwd, '/');
-  assert.deepEqual((await s.execute('ls')).lines, ['archives/', 'home/']);
+  assert.deepEqual((await s.execute('ls')).lines, ['dldata/', 'home/']);
+  assert.equal(s.complete('cd /dl'), 'cd /dldata/');
   await s.execute('cd');
-  assert.equal(s.prompt, '/archives/ai $ ');
+  assert.equal(s.prompt, '/dldata/ai $ ');
 });
 test('cat and vi/vim/view read the actual URL descriptor without fetching or inventing document content', async () => {
   const s = sessionFixture().session;
   const text = '[InternetShortcut]\nURL=https://source.test/read\n';
   assert.deepEqual((await s.execute('cat AF-000002')).lines, text.split('\n'));
   for (const command of ['vi', 'vim', 'view']) {
-    const result = await s.execute(`${command} /archives/networks/AF-000002.url`);
+    const result = await s.execute(`${command} /dldata/networks/AF-000002.url`);
     assert.equal(result.reader.content, text);
     assert.equal(result.reader.title, 'Old network');
   }
-  assert.match((await s.execute('cat /archives')).lines[0], /isDirectory/);
+  assert.match((await s.execute('cat /dldata')).lines[0], /isDirectory/);
   assert.match((await s.execute('vi "unfinished')).lines[0], /syntax/);
   assert.match((await s.execute('cat AF-000001 | sh')).lines[0], /usage/);
   assert.equal((await s.execute('clear')).clear, true);
 });
-test('archive selection, back restoration, window operations and help stay connected to the shell', async () => {
+test('record selection, back restoration, window operations and help stay connected to the shell', async () => {
   const f = sessionFixture(),
     s = f.session;
   await s.execute('open AF-000002');
   assert.equal(f.state().currentId, records[1].recordId);
-  assert.equal(s.prompt, '/archives/networks $ ');
-  await s.sync({ ...f.state(), category: 'ai', cwd: '/archives/ai' });
-  assert.equal(s.prompt, '/archives/ai $ ');
+  assert.equal(s.prompt, '/dldata/networks $ ');
+  await s.sync({ ...f.state(), category: 'ai', cwd: '/dldata/ai' });
+  assert.equal(s.prompt, '/dldata/ai $ ');
   for (const cmd of ['open', 'close', 'minimize', 'maximize', 'restore']) await s.execute(cmd);
   assert.deepEqual(f.windowCalls, ['reveal', 'open', 'close', 'minimize', 'maximize', 'restore']);
   const help = (await s.execute('help')).lines.join('\n');
@@ -141,7 +142,7 @@ test('shared topic files are aliases of one canonical record, while personal fil
       related: [],
     },
   ];
-  let state = { currentId: 'AF-000004', category: 'ai', cwd: '/archives/ai' };
+  let state = { currentId: 'AF-000004', category: 'ai', cwd: '/dldata/ai' };
   const shell = createDataTerminalSession({
     records,
     labels: {},
@@ -152,7 +153,7 @@ test('shared topic files are aliases of one canonical record, while personal fil
   });
   assert.deepEqual((await shell.execute('ls')).lines, ['AF-000004.url', 'U-PAPER.url']);
   const alias = await shell.execute('cat AF-000004.url');
-  await shell.execute('cd /archives/cryptography');
+  await shell.execute('cd /dldata/cryptography');
   assert.deepEqual((await shell.execute('cat AF-000004.url')).lines, alias.lines);
   await shell.execute('cd /home/user/research');
   assert.equal(state.category, 'user-research');

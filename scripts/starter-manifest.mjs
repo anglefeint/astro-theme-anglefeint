@@ -74,8 +74,8 @@ export function starterCoverFiles(manifest) {
 }
 
 // DL Data routes, schema, UI and commands also ship in the package.
-// src/content/dl-data/, dl-atlas/ and dl-knowledge/ are personal curator content; never copy the demo archive
-// or manage/overwrite a consumer archive during starter upgrades.
+// src/content/dl-data/, dl-atlas/ and dl-knowledge/ are personal curator content; never copy demo DL Data files
+// or manage/overwrite personal DL Data files during starter upgrades.
 // Imported menu JSON (e.g. src/data/menu.json) and configured DL Data directories are
 // also personal files; defaults/types/loaders/recursive renderers remain package-owned.
 // Reusable visuals under packages/theme/src/effects are package-owned (package.json

@@ -47,11 +47,15 @@ The theme package owns standard routes, configuration defaults/types, i18n, effe
 When upgrading, read the optional actions in the CLI output and summarize relevant choices in the owner's language. From 0.44.1, consult `node_modules/@anglefeint/astro-theme/migrations.json` and the adjacent README if you missed the output. Use `npm run upgrade -- --check` for a read-only check. An upgrade request alone does not authorize optional changes.
 
 - `config split --dry-run` previews moving supported inline settings into `src/settings/`. Keeping a single file is supported.
-- `data init --dry-run` previews three editable DL Data topics. It does not require config split. Preserve personal archives and stop on legacy content conflicts.
+- `data init --dry-run` previews three editable DL Data topics. It does not require config split. Preserve personal DL Data files and stop on legacy content conflicts.
 
 Review previews with the owner before applying either command without `--dry-run`. Retain backups.
 
 Upgrade this integration starter with `npm run upgrade` (npm projects). It invokes the latest package's upgrade command, checks Node/Astro compatibility and project schema, backs up dependency files, updates dependencies and runs doctor. User source/configuration/media are not rewritten. A failed validation restores dependency files and attempts to reinstall the previous dependencies. Preserve the owner's package manager: the automatic updater currently refuses pnpm/yarn/bun lockfiles. Pre-0.27 projects need the documented fresh-starter migration; do not run destructive in-place conversion.
+
+## WebMCP and ARD (0.45.0+)
+
+Explain the two independent options in the owner's language. An upgrade preserves the existing settings. New starters enable both, omitted fields stay off. To opt in, edit the existing `site` object in `src/settings/site.ts` or the inline `src/site.config.ts`. Set `webMcp: { enabled: true }` for public tools in supported browsers and `ard: { enabled: true }` for discovery. Preserve the owner's choices and other fields. Build and preview locally to verify. Check `/.well-known/ard.json` and its links to `_agents/<module>/SKILL.md`. Deploy the full output, including dot directories. Do not edit generated guides.
 
 ## Content and languages
 

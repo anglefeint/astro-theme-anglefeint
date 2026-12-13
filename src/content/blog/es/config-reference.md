@@ -16,6 +16,10 @@ Para empezar, sigue la [entrada a los ocho tutoriales](/es/blog/starter-guide-1-
 
 Ya están disponibles [inicio](/es/blog/config-home/), [Blog List y etiquetas](/es/blog/config-blog-list/), [detalle del artículo](/es/blog/config-article/), [Fragments](/es/blog/config-fragments/), [About](/es/blog/config-about/), [Decoder](/es/blog/config-decoder/), [música](/es/blog/config-music/), [Giscus](/es/blog/config-comments/), [idiomas y respaldo](/es/blog/config-languages/), [búsqueda y descubrimiento](/es/blog/config-search/), [GA4 y complementos para IA](/es/blog/config-analytics-ai/), [sitio e interfaz compartida](/es/blog/config-site-chrome/) y [terminal](/es/blog/config-terminal/).
 
+## WebMCP / ARD (0.45.0+)
+
+Los proyectos nuevos activan ambas funciones. Las actualizaciones conservan tus ajustes. En el objeto `site` de `src/settings/site.ts` o `src/site.config.ts`, añade `webMcp: { enabled: true }` para las herramientas del navegador o `ard: { enabled: true }` para descubrir recursos. Puedes activar ambas. Tras compilar, revisa `/.well-known/ard.json` y las guías enlazadas.
+
 ## DL Data
 
 La nueva plantilla incluye tres temas editables con 34 documentos. Las actualizaciones conservan tu archivo. Cada JSON de `src/settings/dl-data/` reúne documentos, vistas y traducciones de un tema. Importa los archivos en `src/settings/dl-data.ts` y ordénalos en `topics`. Si falta una traducción, se muestra el original.

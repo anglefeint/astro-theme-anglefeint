@@ -14,7 +14,7 @@ const en = {
   loadingProgress: 'Loading source',
   localMark: 'local',
   description:
-    'A curated archive of documents, papers, datasets, and signals from history, technology, and the networked world.',
+    'A curated collection of documents, papers, datasets, and signals from history, technology, and the networked world.',
   tagline: 'A terminal for the curious.',
   helpButton: 'Help',
   fileBrowser: 'Files',
@@ -103,7 +103,7 @@ const en = {
   permalink: 'Permalink',
   commandHint: 'Optional command line',
   skip: 'Skip to current record',
-  emptyArchive: 'The archive is empty. Add a record to begin.',
+  emptyDlData: 'DL Data is empty. Add a record to begin.',
   session: 'Public session · operations stay in this page',
 };
 const zh = {
@@ -194,7 +194,7 @@ const zh = {
   permalink: '永久链接',
   commandHint: '可选命令行',
   skip: '跳至当前档案',
-  emptyArchive: '档案库尚为空，添加资料后即可开始。',
+  emptyDlData: 'DL Data 暂无资料，添加一条即可开始。',
   session: '公开会话 · 操作仅保留在当前页面',
 };
 // Small, route-owned vocabulary; does not add About configuration or global navigation.

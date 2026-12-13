@@ -1,5 +1,5 @@
 import { expandTopics } from '../packages/theme/src/project/dl-topics.mjs';
-import { validateArchive } from '../packages/theme/src/scripts/data-terminal/model.js';
+import { validateDlDataRecords } from '../packages/theme/src/scripts/data-terminal/model.js';
 import {
   validateKnowledge,
   decorateRecords,
@@ -55,7 +55,7 @@ test('distributed settings resolve defaults, imports and edits while legacy inli
         records,
         knowledge: [knowledge],
       } = expandTopics(config.topics);
-      validateArchive(records);
+      validateDlDataRecords(records);
       validateKnowledge(records, knowledge.entities, knowledge.relations, atlas);
       validateAtlas(atlas, decorateRecords(records, atlas, knowledge));
       const tree = resolveDataMenu(config.menu, localizeTopics(atlas, 'zh'), records, 'zh');
@@ -65,7 +65,10 @@ test('distributed settings resolve defaults, imports and edits while legacy inli
       );
       assert.equal(config.defaultTopic, selected[0]?.id ?? '');
     }
-    const defaults = initial.defineThemeConfig({ analytics: { googleAnalyticsId: '' } });
+    const defaults = initial.defineThemeConfig({
+      analytics: { googleAnalyticsId: '' },
+      site: { webMcp: { enabled: true }, ard: { enabled: true } },
+    });
     assert.deepEqual(initial.THEME_CONFIG, { ...defaults, theme: { ...defaults.theme, dlData } });
     assert.equal(initial.THEME_CONFIG.theme.comments.enabled, false);
     assert.equal(initial.THEME_CONFIG.theme.music.enabled, false);

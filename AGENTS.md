@@ -142,7 +142,7 @@ Repository text uses UTF-8/LF, enforced by `.gitattributes`, `.editorconfig` and
 - Theme behavior: `src/settings/theme.ts` (assembled at `src/site.config.ts` -> `theme`)
 - About content/modals: `src/settings/locales/<code>.ts` -> `about`
 - Social links: `src/settings/social.ts` -> `social.links`
-- Site identity: `src/settings/site.ts` -> `site`; playlist and archive settings: `music.ts`, `dl-data.ts`
+- Site identity: `src/settings/site.ts` -> `site`; playlist and DL Data settings: `music.ts`, `dl-data.ts`
 - Content: `src/content/blog/<locale>/`; optional fragments: `src/content/fragments/<locale>/` (preserve stable IDs)
 
 ## High-Risk Areas

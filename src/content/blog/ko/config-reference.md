@@ -16,6 +16,10 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 다음 설정 사전을 제공합니다: [홈 설정](/ko/blog/config-home/), [Blog List·태그 목록 설정](/ko/blog/config-blog-list/), [글 상세 페이지 설정](/ko/blog/config-article/), [Fragments 설정](/ko/blog/config-fragments/), [About 설정](/ko/blog/config-about/), [Decoder 설정](/ko/blog/config-decoder/), [음악 플레이어 설정](/ko/blog/config-music/), [Giscus 댓글 설정](/ko/blog/config-comments/), [언어·대체값 설정](/ko/blog/config-languages/), [검색·콘텐츠 발견 설정](/ko/blog/config-search/), [GA4·AI 읽기 보충 설정](/ko/blog/config-analytics-ai/), [사이트·공용 UI 설정](/ko/blog/config-site-chrome/) 및 [터미널 설정](/ko/blog/config-terminal/).
 
+## WebMCP / ARD (0.45.0+)
+
+새 프로젝트에서는 두 기능이 모두 켜지며 업그레이드 시 기존 설정이 유지됩니다. `src/settings/site.ts` 또는 `src/site.config.ts`의 기존 `site` 객체에 브라우저 도구용 `webMcp: { enabled: true }`와 리소스 검색용 `ard: { enabled: true }`를 각각 추가할 수 있습니다. 빌드 후 `/.well-known/ard.json`과 연결된 안내서를 확인하세요.
+
 ## DL Data
 
 새 스타터에는 편집 가능한 주제 3개와 자료 34개가 있습니다. 일반 업그레이드는 기존 자료를 변경하지 않습니다. 주제별 자료, 보기 및 번역은 `src/settings/dl-data/` 아래 JSON 파일 하나에 저장합니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics` 배열로 순서를 정합니다. 번역이 없으면 원문을 표시합니다.

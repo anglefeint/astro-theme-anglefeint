@@ -25,7 +25,7 @@ New starters keep `src/site.config.ts` as the entry and organize editable values
 | `src/settings/theme.ts`          | Feature switches, pagination, comments, homepage controls and shared footer |
 | `src/settings/social.ts`         | Shared header/footer social links                                           |
 | `src/settings/music.ts`          | Music switch and playlist                                                   |
-| `src/settings/dl-data.ts`        | Archive switch, ordered topic imports and optional initial topic            |
+| `src/settings/dl-data.ts`        | DL Data switch, ordered topic imports and optional initial topic            |
 | `src/settings/dl-data/*.json`    | One topic per file with records, translations, views and relations          |
 | `src/settings/locales/index.ts`  | Default language, routing and explicit language imports                     |
 | `src/settings/locales/<code>.ts` | That language's metadata, homepage, About and optional message overrides    |
@@ -54,7 +54,7 @@ All nine package languages start enabled. Omitting a language or adding a file a
 
 Older inline examples still describe the same final field paths, such as `theme.fragments.enabled` or `i18n.locales.zh.about`. In a modular project edit the corresponding existing export; do not duplicate `theme` or `site` in the entry. Keep an older inline project as it is, or move values into modules while preserving its exports. Ordinary dependency upgrades do not migrate or rewrite personal files. The explicit migration command below is optional.
 
-The starter distributes neutral settings files, not demo comments, playlists, About text or archive content. Upgrades change dependencies and preserve the entry, imported modules and personal JSON. CLI locale discovery and new-post/new-page commands still load the assembled `THEME_CONFIG` export.
+The starter distributes neutral settings files, not demo comments, playlists, About text or DL Data content. Upgrades change dependencies and preserve the entry, imported modules and personal JSON. CLI locale discovery and new-post/new-page commands still load the assembled `THEME_CONFIG` export.
 
 The 2026-12-12 split preserved the demo's fully resolved configuration field for field. Focused checks cover neutral starter defaults, TS/JS/JSON imports, language edits/disabling, legacy inline configuration and settings preservation during dependency upgrades.
 
@@ -63,6 +63,23 @@ The 2026-12-12 split preserved the demo's fully resolved configuration field for
 For posts and Fragment detail pages, leave `ogImage` unset for automatic cards. Body images do not set this field. To override a card, use a frontmatter path such as `ogImage: /images/share.jpg` for `public/images/share.jpg`, a relative image such as `./share.jpg`, or an HTTPS URL. Use `site.ogImage` for site fallback only. A list URL with a hash shares the list card.
 
 From 0.44.3, local overrides (including `site.ogImage`) produce a separate 1200×630 JPEG in `/_social/custom/`, even when automatic text cards are disabled. The full frame is centered over blurred padding when proportions differ. Animated sources use the first frame. JPEG quality starts at 85 and drops if needed to target 500 KB. Keep originals intact and deploy the complete build output. Identical bytes share a cached card. External HTTPS URLs remain unchanged without network inspection.
+
+## WebMCP and Agent Resource Discovery (ARD)
+
+Add these fields to the existing `site` object in `src/settings/site.ts` or inline in `src/site.config.ts`. Each switch defaults to off when omitted. The demo and new starters explicitly enable both.
+
+```ts
+webMcp: { enabled: true },
+ard: { enabled: true },
+```
+
+- **WebMCP** loads a small module only when the browser exposes tool registration. The first content query fetches a shared index for the current language. Depending on published content, agents can use `search_site` (titles, descriptions and Fragment excerpts), `list_articles`, `get_article` (Markdown) and `list_fragments`.
+- **DL Data** pages also expose `list_collections`, `search_records`, `get_record`, `get_relations` and `open_record`. The last one navigates the current tab to a public record on this site. These tools use the public page data and never query personal browser storage.
+- **ARD** publishes `.well-known/ard.json` with separate Blog, Fragments and DL Data entries. Each includes localized page links in `metadata`, example queries, capabilities and a guide at `_agents/<module>/SKILL.md` (`blog`, `fragments`, `dldata`). Agents can follow the links without WebMCP. Enabling WebMCP adds the matching tool names to each entry and guide.
+
+Blog appears for languages with published articles and a public blog index. Fragments requires a public feed with entries and `theme.fragments.enabled`. DL Data requires its public page and `theme.dlData.enabled`. Turning off `theme.search.enabled` removes `search_site` from the tools and guides. The directory search `search_records` belongs to DL Data and remains independent.
+
+Run `npm run build` then `npm run preview` to check the generated HTML and files. Development mode skips these exports. Serve the generated `.well-known` and `_agents` paths under your site base. If you maintain your own ARD manifest, leave the ARD switch off.
 
 ## Optional DL Data examples
 
@@ -88,7 +105,7 @@ npx @anglefeint/astro-theme@latest config split --dry-run
 npx @anglefeint/astro-theme@latest config split
 ```
 
-The preview parses source and lists targets without executing configuration or writing files/backups. Execution backs up the original entry under `.anglefeint/backups/config-split-<id>/`, moves declared site/theme/social/music/archive/language overrides into personal modules, rebases relative imports and retains original entry imports/exports. It does not fill personal modules with resolved package defaults, update dependencies, publish npm or run a build. The optional `aiReadableContent` field remains inline.
+The preview parses source and lists targets without executing configuration or writing files/backups. Execution backs up the original entry under `.anglefeint/backups/config-split-<id>/`, moves declared site/theme/social/music/DL Data/language overrides into personal modules, rebases relative imports and retains original entry imports/exports. It does not fill personal modules with resolved package defaults, update dependencies, publish npm or run a build. The optional `aiReadableContent` field remains inline.
 
 The migrator supports a direct `defineThemeConfig({ ... })` call with explicit keys and standard expressions/imported values. It retains expressions such as `process.env.PUBLIC_SITE_URL` rather than serializing their current result. Custom executable declarations, spreads/computed keys, calls/functions and `import.meta` need manual migration; the tool declines them before writes. Existing target files and symlinked settings directories are not overwritten. Already modular configuration is a successful no-op.
 

@@ -16,6 +16,10 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 現在、[ホーム設定](/ja/blog/config-home/)、[Blog List とタグ設定](/ja/blog/config-blog-list/)、[記事詳細設定](/ja/blog/config-article/)、[Fragments 設定](/ja/blog/config-fragments/)、[About 設定](/ja/blog/config-about/)、[Decoder 設定](/ja/blog/config-decoder/)、[音楽設定](/ja/blog/config-music/)、[Giscus 設定](/ja/blog/config-comments/)、[言語と補完設定](/ja/blog/config-languages/)、[検索と発見設定](/ja/blog/config-search/)、[GA4 と AI 補足設定](/ja/blog/config-analytics-ai/)、[サイトと共通 UI 設定](/ja/blog/config-site-chrome/)および[ターミナル設定](/ja/blog/config-terminal/)。
 
+## WebMCP / ARD (0.45.0+)
+
+新規プロジェクトでは両方が有効です。更新時は既存の設定を保持します。`src/settings/site.ts` または `src/site.config.ts` の既存の `site` に、ブラウザツール用の `webMcp: { enabled: true }` とリソース検出用の `ard: { enabled: true }` を個別に追加できます。ビルド後に `/.well-known/ard.json` とリンク先のガイドを確認してください。
+
 ## DL Data
 
 新版のスターターには編集可能な 3 つのテーマと 34 件の資料が含まれます。通常の更新では資料は変更されません。資料、表示形式、翻訳はテーマごとに `src/settings/dl-data/` 内の JSON ファイルにまとめます。`src/settings/dl-data.ts` で読み込み、`topics` 配列で順序を指定します。未翻訳の項目には原文が表示されます。

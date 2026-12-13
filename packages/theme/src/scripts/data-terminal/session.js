@@ -1,7 +1,7 @@
 import { createFilesystem } from '../terminal/filesystem.js';
 import { createTerminalSession } from '../terminal/session.js';
 import { parseCommand, COMMAND_HELP } from '../terminal/commands.js';
-import { runCommand, primaryCategory, activeRecords } from './model.js';
+import { DL_DATA_ROOT, runCommand, primaryCategory, activeRecords } from './model.js';
 import { completeInput } from './completion.js';
 
 const FILE_COMMANDS = new Set(['ls', 'cd', 'pwd', 'cat', 'vi', 'vim', 'view', 'clear']);
@@ -9,8 +9,8 @@ export const WINDOW_COMMANDS = ['open', 'close', 'minimize', 'maximize', 'restor
 export const directoryPath = (category = '') =>
   category.startsWith('user-')
     ? `/home/user/${category.slice(5)}`
-    : `/archives${category ? `/${category}` : ''}`;
-export const archivePath = (record) =>
+    : `${DL_DATA_ROOT}${category ? `/${category}` : ''}`;
+export const recordPath = (record) =>
   `${directoryPath(primaryCategory(record))}/${record.recordId}.url`;
 
 // The actual About shell engine, supplied with DL Data's own read-only link files.
@@ -27,7 +27,7 @@ export function createDataTerminalSession({
   const state = getState();
   const descriptors = activeRecords(records, state.currentId).flatMap((record) => {
     const paths = new Set([
-      archivePath(record),
+      recordPath(record),
       ...(record.directories || record.topics || []).map(
         (category) => `${directoryPath(category)}/${record.recordId}.url`
       ),
@@ -41,7 +41,7 @@ export function createDataTerminalSession({
   });
   const filesystem = createFilesystem(
     [
-      { path: '/archives', type: 'directory' },
+      { path: DL_DATA_ROOT, type: 'directory' },
       { path: '/home/user', type: 'directory' },
       ...topics
         .filter((topic) => topic.personal)
@@ -60,7 +60,7 @@ export function createDataTerminalSession({
     if (!['cat', 'vi', 'vim', 'view'].includes(tokens[0]) || tokens.length !== 2) return input;
     const id = tokens[1].replace(/\.url$/i, '').toUpperCase();
     const record = records.find((r) => r.recordId === id);
-    return record ? `${tokens[0]} ${archivePath(record)}` : input;
+    return record ? `${tokens[0]} ${recordPath(record)}` : input;
   }
   return {
     get prompt() {
@@ -112,8 +112,8 @@ export function createDataTerminalSession({
         if (command === 'cd' && !result.lines?.length) {
           const category = shell.cwd.startsWith('/home')
             ? `user-${shell.cwd.startsWith('/home/user/') ? shell.cwd.slice('/home/user/'.length) : ''}`
-            : shell.cwd.startsWith('/archives/')
-              ? shell.cwd.slice('/archives/'.length)
+            : shell.cwd.startsWith(DL_DATA_ROOT + '/')
+              ? shell.cwd.slice(DL_DATA_ROOT.length + 1)
               : '';
           onState({
             ...getState(),

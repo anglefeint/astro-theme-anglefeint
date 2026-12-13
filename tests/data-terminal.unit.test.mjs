@@ -1,4 +1,4 @@
-import { demoArchive } from './fixtures/data-topics.mjs';
+import { demoDlData } from './fixtures/data-topics.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { URL } from 'node:url';
@@ -8,7 +8,7 @@ import {
   relatedRecords,
   searchRecords,
   visibleRecords,
-  validateArchive,
+  validateDlDataRecords,
 } from '../packages/theme/src/scripts/data-terminal/model.js';
 
 const records = [
@@ -47,7 +47,7 @@ const records = [
 ];
 const command = (state, input, random) => runCommand(records, state, input, random);
 
-test('archive selection and directory filtering do not mutate inputs', () => {
+test('record selection and directory filtering do not mutate inputs', () => {
   const initial = initialState(records);
   const selected = command(initial, 'open af-000003');
   assert.equal(selected.state.currentId, 'AF-000003');
@@ -112,18 +112,24 @@ test('invalid commands, shell text and missing downloads cannot change state or 
   assert.match(command(state, 'help').output, /open/);
 });
 
-test('archive validation rejects duplicate identities and broken/self relations', () => {
-  assert.equal(validateArchive(records), records);
-  assert.throws(() => validateArchive([records[0], records[0]]), /Duplicate/);
-  assert.throws(() => validateArchive([{ ...records[0], related: ['AF-999999'] }]), /Invalid/);
-  assert.throws(() => validateArchive([{ ...records[0], related: ['AF-000001'] }]), /Invalid/);
+test('DL Data validation rejects duplicate identities and broken/self relations', () => {
+  assert.equal(validateDlDataRecords(records), records);
+  assert.throws(() => validateDlDataRecords([records[0], records[0]]), /Duplicate/);
+  assert.throws(
+    () => validateDlDataRecords([{ ...records[0], related: ['AF-999999'] }]),
+    /Invalid/
+  );
+  assert.throws(
+    () => validateDlDataRecords([{ ...records[0], related: ['AF-000001'] }]),
+    /Invalid/
+  );
 });
 
 test('curated seed records have unique permanent IDs, real source links and consistent relations', async () => {
-  const { records: archive } = await demoArchive();
-  assert.ok(archive.length >= 16);
-  validateArchive(archive);
-  for (const record of archive) {
+  const { records: demoRecords } = await demoDlData();
+  assert.ok(demoRecords.length >= 16);
+  validateDlDataRecords(demoRecords);
+  for (const record of demoRecords) {
     assert.match(record.recordId, /^AF-\d{6}$/);
     assert.equal(new URL(record.sourceUrl).protocol, 'https:');
     assert.match(record.indexed, /^\d{4}-\d{2}-\d{2}$/);

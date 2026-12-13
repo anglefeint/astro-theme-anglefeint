@@ -1,4 +1,4 @@
-import { demoArchive } from './fixtures/data-topics.mjs';
+import { demoDlData } from './fixtures/data-topics.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -14,7 +14,7 @@ import {
 import { activeRecords, searchRecords } from '../packages/theme/src/scripts/data-terminal/model.js';
 import { atlasContext } from '../packages/theme/src/scripts/data-terminal/atlas/model.js';
 test('all 62 public entries and every declared reading stage localize in nine languages without changing identities', async () => {
-  const { topics, records, knowledge } = await demoArchive();
+  const { topics, records, knowledge } = await demoDlData();
   const ids = new Set(topics.flatMap((topic) => topic.recordIds));
   assert.equal(ids.size, 62);
   for (const locale of ['en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru']) {

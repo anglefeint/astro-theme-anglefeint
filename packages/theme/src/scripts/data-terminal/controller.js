@@ -507,7 +507,7 @@ export function initDataTerminal() {
     const category = summary.parentElement.dataset.category;
     if (category === undefined) return;
     event.preventDefault();
-    // Expanding a topic is a tree-only action; selecting a file owns archive navigation.
+    // Expanding a topic is a tree-only action; selecting a file owns record navigation.
     summary.parentElement.open = !summary.parentElement.open;
   });
   on(window, 'popstate', async () => {

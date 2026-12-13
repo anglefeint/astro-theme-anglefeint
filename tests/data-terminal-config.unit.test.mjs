@@ -1,5 +1,5 @@
 import { expandTopics } from '../packages/theme/src/project/dl-topics.mjs';
-import { demoArchive } from './fixtures/data-topics.mjs';
+import { demoDlData } from './fixtures/data-topics.mjs';
 import { URL } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -45,11 +45,11 @@ test('site settings preserve defaults, accept personal paths and reject unsafe l
   assert.equal(custom.content.records, defaults.content.records);
   assert.equal(normalizeDataTerminal().enabled, true);
   for (const records of [
-    '/tmp/archive',
-    '../archive',
-    'https://archive.test',
+    '/tmp/dldata',
+    '../dldata',
+    'https://dldata.test',
     './src/**/*.md',
-    'src\\archive',
+    'src\\dldata',
     '',
   ])
     assert.throws(
@@ -132,7 +132,7 @@ test('section and view translations belong to arbitrary topics, without category
 });
 
 test('configured demo menu and each localized Atlas contain exactly the same canonical works', async () => {
-  const { topics, records, menu } = await demoArchive();
+  const { topics, records, menu } = await demoDlData();
   for (const locale of ['en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru']) {
     const localized = localizeTopics(topics, locale);
     const tree = resolveDataMenu(menu, localized, records, locale);

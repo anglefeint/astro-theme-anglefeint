@@ -7,7 +7,7 @@ import { categories, visibleRecords, activeRecords } from './model.js';
 import { categoryLabel } from './labels.js';
 import { opensExternally, sourceUrl } from './opening.js';
 
-// Native views over the same archive. No fetched copies, separate index or simulated data.
+// Native views over the same DL Data records. No fetched copies, separate index or simulated data.
 export function createNativeExplorer({
   records,
   locale,

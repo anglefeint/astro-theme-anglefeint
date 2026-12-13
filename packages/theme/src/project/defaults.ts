@@ -105,6 +105,8 @@ const defaultThemeConfig: ThemeConfig = {
   analytics: { googleAnalyticsId: '' },
   site: {
     ogImage: '',
+    webMcp: { enabled: false },
+    ard: { enabled: false },
     title: 'My Blog',
     description:
       'Cinematic web interfaces, AI-era engineering notes, and system architecture essays.',
@@ -664,6 +666,10 @@ const defaultThemeConfig: ThemeConfig = {
 
 export function defineThemeConfig(config: ThemeConfigInput): ThemeConfig {
   const merged = deepMerge(defaultThemeConfig, config);
+  for (const key of ['webMcp', 'ard'] as const) {
+    if (typeof merged.site[key]?.enabled !== 'boolean')
+      throw new Error(`site.${key}.enabled must be a boolean`);
+  }
   validateBlogPageSize(merged.theme.blogPageSize);
   merged.theme = {
     ...merged.theme,

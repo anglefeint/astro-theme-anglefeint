@@ -1,4 +1,4 @@
-import { demoArchive } from './fixtures/data-topics.mjs';
+import { demoDlData } from './fixtures/data-topics.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -19,7 +19,7 @@ import {
 } from '../packages/theme/src/scripts/data-terminal/model.js';
 import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
 test('the five public collections expose scoped, canonical works and evidenced navigation', async () => {
-  const { topics, records: raw, knowledge } = await demoArchive();
+  const { topics, records: raw, knowledge } = await demoDlData();
   validateKnowledge(raw, knowledge.entities, knowledge.relations, topics);
   const records = decorateRecords(raw, topics, knowledge);
   const approved = [
@@ -247,7 +247,7 @@ test('the five public collections expose scoped, canonical works and evidenced n
     const picked = runCommand(records, { currentId: 'AF-000001' }, 'random', () => i / 10);
     assert.ok(activeRecords(records).some((record) => record.recordId === picked.state.currentId));
   }
-  await shell.execute('cd /archives');
+  await shell.execute('cd /dldata');
   assert.equal(shell.completion('open ').candidates.length, 62);
   const rootListing = (await shell.execute('ls')).lines.join(' ');
   assert.match(rootListing, /ai-and-computing/);

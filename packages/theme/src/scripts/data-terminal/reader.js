@@ -5,7 +5,7 @@ import { mountReaderFrame } from './reader-frame.js';
 import { paginateText } from './text-pages.js';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
-// Local iframe document: no remote HTML, native PDF plugin or Archive scripts.
+// Local iframe document: no remote HTML, native PDF plugin or Internet Archive scripts.
 export function mountReader({
   frame,
   record,

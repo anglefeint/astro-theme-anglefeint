@@ -3,7 +3,13 @@ import path from 'node:path';
 import { generateMachineReadable } from './machine/generate.mjs';
 
 /** Build-only export of public articles, Fragments and About; no production server. */
-export default function machineReadable({ title, description, aiReadableContent, locales } = {}) {
+export default function machineReadable({
+  title,
+  description,
+  aiReadableContent,
+  agents,
+  locales,
+} = {}) {
   let config;
   return {
     name: 'anglefeint-machine-readable',
@@ -20,6 +26,7 @@ export default function machineReadable({ title, description, aiReadableContent,
           title,
           description,
           aiReadableContent,
+          agents,
           locales,
           manifestPath: path.join(fileURLToPath(config.cacheDir), 'machine-readable.json'),
         });

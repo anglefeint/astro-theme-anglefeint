@@ -9,8 +9,9 @@ import { rewriteFragmentImages } from '../covers/fragment-render.mjs';
 import FormattedDate from '../components/FormattedDate.astro';
 import FragmentSignal from '../components/FragmentSignal.astro';
 import fragmentAvatar from '../assets/theme/avatars/matrix-typist.webp?url';
+import fragmentAvatar1x from '../assets/theme/avatars/matrix-typist-1x.webp?url';
 import fragmentAvatarStill from '../assets/theme/avatars/matrix-typist-still.png?url';
-import fragmentAvatarReaction from '../assets/theme/avatars/matrix-typist-hover-strip.png?url';
+import fragmentAvatarReaction from '../assets/theme/avatars/matrix-typist-hover-strip.webp?url';
 import { AVATAR_REACTION_MEDIA } from '../scripts/avatar-reaction-media.js';
 import HomeWhiteRabbit from '../components/HomeWhiteRabbit.astro';
 import KeyButton from '../effects/key-button/KeyButton.astro';
@@ -156,6 +157,7 @@ if (fragments.length) {
           totalCount={fragments.length}
           avatar={{
             src: fragmentAvatar,
+            src1x: fragmentAvatar1x,
             stillSrc: fragmentAvatarStill,
             reactionSrc: fragmentAvatarReaction,
           }}

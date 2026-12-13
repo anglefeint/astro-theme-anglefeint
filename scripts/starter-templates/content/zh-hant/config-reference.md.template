@@ -16,6 +16,10 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 目前已完成[首頁設定](/zh-hant/blog/config-home/)、[Blog List 與標籤列表設定](/zh-hant/blog/config-blog-list/)、[文章詳情頁設定](/zh-hant/blog/config-article/)、[Fragments 設定](/zh-hant/blog/config-fragments/)、[About 設定](/zh-hant/blog/config-about/)、[Decoder 設定](/zh-hant/blog/config-decoder/)、[音樂播放器設定](/zh-hant/blog/config-music/)、[Giscus 評論設定](/zh-hant/blog/config-comments/)、[語言與回退設定](/zh-hant/blog/config-languages/)、[搜尋與內容發現設定](/zh-hant/blog/config-search/)、[GA4 與 AI 閱讀補充設定](/zh-hant/blog/config-analytics-ai/)、[網站與公共介面設定](/zh-hant/blog/config-site-chrome/)和[終端機設定](/zh-hant/blog/config-terminal/)。
 
+## WebMCP / ARD (0.45.0+)
+
+新範本預設啟用兩項功能，升級會保留原有設定。在 `src/settings/site.ts` 或 `src/site.config.ts` 的現有 `site` 物件中，加入 `webMcp: { enabled: true }` 啟用瀏覽器工具，加入 `ard: { enabled: true }` 啟用資源探索。兩項可獨立設定。建置後檢查 `/.well-known/ard.json` 及其連結的指南。
+
 ## DL Data
 
 新版範本提供三個可編輯的專題，共 34 份資料。一般升級會保留原有資料，不會自動匯入範例。每個專題的資料、檢視與翻譯都在 `src/settings/dl-data/` 下的同一份 JSON 檔案中。在 `src/settings/dl-data.ts` 匯入檔案，依 `topics` 陣列順序排列。缺少翻譯時顯示原文。

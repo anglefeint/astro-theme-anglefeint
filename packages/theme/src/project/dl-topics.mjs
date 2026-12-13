@@ -1,4 +1,4 @@
-// Project portable JSON into the same three collections used by legacy archives.
+// Project portable JSON into the same three collections used by legacy DL Data projects.
 // Each topic must stand alone, including when its neighbours are removed.
 export function expandTopics(topics, unlisted) {
   const atlas = [],

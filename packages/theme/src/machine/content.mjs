@@ -101,11 +101,13 @@ export function extractPage(html, site) {
       )
         throw new Error('Invalid public Fragment export');
       const url = new URL(`#${id}`, feedURL).href;
+      const body = markdownBody(content.toString(), canonical);
       return {
         id,
         published,
         url,
-        markdown: `## ${id}\n\nPublished: ${published}\n\n[Original](${url})\n\n${markdownBody(content.toString(), canonical)}`,
+        body,
+        markdown: `## ${id}\n\nPublished: ${published}\n\n[Original](${url})\n\n${body}`,
       };
     });
     return { ...fields, kind, feedURL: feedURL.href, entries };

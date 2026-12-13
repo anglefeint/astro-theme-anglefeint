@@ -18,12 +18,12 @@ import {
   decorateRecords,
 } from '../../../scripts/data-terminal/atlas/knowledge.js';
 import { validateAtlas } from '../../../scripts/data-terminal/atlas/model.js';
-import { validateArchive } from '../../../scripts/data-terminal/model.js';
+import { validateDlDataRecords } from '../../../scripts/data-terminal/model.js';
 
 export const getStaticPaths = (async () => {
   if (!THEME.DL_DATA.enabled) return [];
   const records = (await getCollection('dlData')).map((entry) => entry.data);
-  validateArchive(records);
+  validateDlDataRecords(records);
   return ENABLED_LOCALES.flatMap((lang) => [
     { params: { lang, record: undefined } },
     ...records.map((r) => ({ params: { lang, record: r.recordId } })),
@@ -33,7 +33,7 @@ const locale = Astro.params.lang || DEFAULT_LOCALE;
 const rawRecords = (await getCollection('dlData'))
   .map((entry) => entry.data)
   .sort((a, b) => a.recordId.localeCompare(b.recordId));
-validateArchive(rawRecords);
+validateDlDataRecords(rawRecords);
 const topics = localizeTopics(
   (await getCollection('dlAtlas')).map((entry) => entry.data),
   locale
@@ -162,7 +162,7 @@ const payload = JSON.stringify({
     </div>
     <FunctionKeys locale={locale} />
     <DataRecord record={current} locale={locale} />
-    {!current && <p class="dt-empty">{labels.emptyArchive}</p>}
+    {!current && <p class="dt-empty">{labels.emptyDlData}</p>}
     <p class="dt-sr" data-announcement role="status" aria-live="polite" aria-atomic="true"></p>
   </main>
   <script id="dl-data-payload" type="application/json" set:html={payload} />

@@ -1,4 +1,4 @@
-/** Site-level settings only; archive content and view rendering have separate owners.
+/** Site-level settings only; DL Data content and view rendering have separate owners.
  * @param {Partial<Omit<import('./schema.ts').DataTerminalConfig, 'content'>> & {content?: Partial<import('./schema.ts').DataTerminalConfig['content']>}} input
  * @returns {import('./schema.ts').DataTerminalConfig}
  */

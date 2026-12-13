@@ -16,9 +16,13 @@ First-time users can follow [all eight tutorials](/en/blog/starter-guide-1-confi
 
 Available modules: [homepage](/en/blog/config-home/), [Blog List and tags](/en/blog/config-blog-list/), [article detail](/en/blog/config-article/), [Fragments](/en/blog/config-fragments/), [About](/en/blog/config-about/), [Decoder](/en/blog/config-decoder/), [music](/en/blog/config-music/), [Giscus](/en/blog/config-comments/), [languages and fallback](/en/blog/config-languages/), [search and discovery](/en/blog/config-search/), [GA4 and AI-readable context](/en/blog/config-analytics-ai/), [site and shared interface](/en/blog/config-site-chrome/), and [terminal](/en/blog/config-terminal/).
 
+## WebMCP / ARD (0.45.0+)
+
+New starters enable both features. Existing sites keep their settings. In the existing `site` object in `src/settings/site.ts` or `src/site.config.ts`, set `webMcp: { enabled: true }` for browser tools or `ard: { enabled: true }` for discovery. Enable either or both. After building, check `/.well-known/ard.json` and the guides it links to.
+
 ## DL Data
 
-New starters include three editable topics with 34 records. Upgrades keep your archive unchanged. Each file in `src/settings/dl-data/` contains one topic, including its records, views and translations. Import files in `src/settings/dl-data.ts` and order them in `topics`. Missing translations use the original text.
+New starters include three editable topics with 34 records. Upgrades leave your DL Data topics unchanged. Each file in `src/settings/dl-data/` contains one topic, including its records, views and translations. Import files in `src/settings/dl-data.ts` and order them in `topics`. Missing translations use the original text.
 
 Set `theme.dlData.enabled` to `false` to remove the navigation link and pages. It defaults to `true`. The first nonempty topic opens unless `theme.dlData.defaultTopic` specifies a topic ID. An empty `theme.dlData.topics` array clears the list. Omit the field to use legacy content directories.
 

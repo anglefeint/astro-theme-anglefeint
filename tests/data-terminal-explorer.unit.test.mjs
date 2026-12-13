@@ -66,7 +66,7 @@ test('native file and relation tools share window lifecycle without creating liv
     bar = f.node('div');
   const abort = new globalThis.AbortController(),
     commands = [];
-  let state = { currentId: records[0].recordId, category: '', mode: 'browse', cwd: '/archives' };
+  let state = { currentId: records[0].recordId, category: '', mode: 'browse', cwd: '/dldata' };
   let tabs;
   const explorer = createNativeExplorer({
     signal: abort.signal,
@@ -148,7 +148,7 @@ test('native file and relation tools share window lifecycle without creating liv
   assert.ok(graph.hasAttribute('data-source-minimized'));
   tabs.focus('tool-graph');
   assert.ok(!graph.hasAttribute('data-source-minimized'));
-  state = { ...state, category: 'networks', cwd: '/archives/networks' };
+  state = { ...state, category: 'networks', cwd: '/dldata/networks' };
   tabs.refresh();
   rows = host.querySelectorAll('[data-file-id]');
   assert.equal(rows.length, 2);
@@ -156,9 +156,9 @@ test('native file and relation tools share window lifecycle without creating liv
     .querySelectorAll('button')
     .filter((node) => node.dataset.explorerAction === 'directory');
   assert.deepEqual(directories.map((node) => node.dataset.value).sort(), ['computing', 'networks']);
-  assert.ok(!host.textContent.includes('/archives'));
+  assert.ok(!host.textContent.includes('/dldata'));
   dispatch(host, directories[0], 'click');
-  assert.equal(commands.at(-1), `cd /archives/${directories[0].dataset.value}`);
+  assert.equal(commands.at(-1), `cd /dldata/${directories[0].dataset.value}`);
   tabs.close('tool-graph');
   assert.ok(files.open);
   tabs.close('tool-files');

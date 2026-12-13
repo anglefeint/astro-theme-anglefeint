@@ -1,4 +1,4 @@
-// Geometry belongs to the floating window, independently of archive/tab state.
+// Geometry belongs to the floating window, independently of record and tab state.
 export function createWindowDrag({
   root,
   viewer,

@@ -104,7 +104,7 @@ async function guardLegacy(root, config) {
   if (config.topics !== undefined) return;
   const legacy = () => {
     throw new Error(
-      'Existing DL Data content or menu detected. Enabling JSON topics would hide it. Migrate the archive first. No files changed.'
+      'Existing DL Data content or menu detected. Enabling JSON topics would hide it. Migrate your DL Data files first. No files changed.'
     );
   };
   if (config.menu?.length) legacy();

@@ -16,6 +16,10 @@ Beginne beim ersten Einsatz mit dem [Einstieg in die acht Anleitungen](/de/blog/
 
 Verfügbar sind [Startseite](/de/blog/config-home/), [Blog List und Tag-Listen](/de/blog/config-blog-list/), [Beitragsansicht](/de/blog/config-article/), [Fragments](/de/blog/config-fragments/), [About](/de/blog/config-about/), [Decoder](/de/blog/config-decoder/), [Musikplayer](/de/blog/config-music/), [Giscus-Kommentare](/de/blog/config-comments/), [Sprachen und Fallback](/de/blog/config-languages/), [Suche und Inhaltsentdeckung](/de/blog/config-search/), [GA4 und Ergänzungen für KI-Leser](/de/blog/config-analytics-ai/), [Website und gemeinsame Oberfläche](/de/blog/config-site-chrome/) sowie [Terminal](/de/blog/config-terminal/).
 
+## WebMCP / ARD (0.45.0+)
+
+Neue Projekte aktivieren beide Funktionen. Updates erhalten deine Einstellungen. Ergänze im vorhandenen Objekt `site` in `src/settings/site.ts` oder `src/site.config.ts` je nach Bedarf `webMcp: { enabled: true }` für Browserwerkzeuge und `ard: { enabled: true }` für die Ressourcensuche. Prüfe nach dem Build `/.well-known/ard.json` und die verlinkten Anleitungen.
+
 ## DL Data
 
 Die neue Vorlage enthält drei bearbeitbare Themen mit 34 Einträgen. Updates lassen dein Archiv unverändert. Jede JSON-Datei in `src/settings/dl-data/` enthält die Einträge, Ansichten und Übersetzungen eines Themas. Importiere die Dateien in `src/settings/dl-data.ts` und lege die Reihenfolge in `topics` fest. Fehlt eine Übersetzung, erscheint der Originaltext.

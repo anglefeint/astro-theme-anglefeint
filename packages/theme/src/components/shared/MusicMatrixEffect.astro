@@ -1,0 +1,10 @@
+<script>
+  // Only Matrix decks emit this entry. Let the browser discover it alongside the player.
+  import { mountMusicEffect } from '../../scripts/music/effects/host.js';
+
+  function initMatrixEffect() {
+    mountMusicEffect(document.querySelector('[data-music-deck][data-effect="matrix"]'));
+  }
+  initMatrixEffect();
+  document.addEventListener('astro:page-load', initMatrixEffect);
+</script>

@@ -115,6 +115,8 @@ export interface ThemeConfig {
   site: {
     /** Default sharing image: public-root path or HTTPS URL; blank uses the theme artwork. */
     ogImage?: string;
+    webMcp?: { enabled: boolean };
+    ard?: { enabled: boolean };
     title: string;
     description: string;
     url: string;

@@ -16,6 +16,10 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 目前已完成[首页配置](/zh/blog/config-home/)、[Blog List 与标签列表配置](/zh/blog/config-blog-list/)、[文章详情页配置](/zh/blog/config-article/)、[Fragments 配置](/zh/blog/config-fragments/)、[About 配置](/zh/blog/config-about/)、[Decoder 配置](/zh/blog/config-decoder/)、[音乐播放器配置](/zh/blog/config-music/)、[Giscus 评论配置](/zh/blog/config-comments/)、[语言与回退配置](/zh/blog/config-languages/)、[搜索与内容发现配置](/zh/blog/config-search/)、[GA4 与 AI 阅读补充配置](/zh/blog/config-analytics-ai/)、[站点与公共界面配置](/zh/blog/config-site-chrome/)和[终端配置](/zh/blog/config-terminal/)。
 
+## WebMCP / ARD (0.45.0+)
+
+新模板默认开启两项功能，老用户升级后保持原有设置。在 `src/settings/site.ts` 或 `src/site.config.ts` 的现有 `site` 对象中，添加 `webMcp: { enabled: true }` 开启浏览器工具，添加 `ard: { enabled: true }` 开启资源发现。两项可独立设置。构建后检查 `/.well-known/ard.json` 及其链接的指南。
+
 ## DL Data
 
 新版模板预置三个可编辑专题，共 34 份资料。普通升级保留现有资料，不自动导入示例。每个专题的资料、视图和翻译都在 `src/settings/dl-data/` 下的同一个 JSON 文件内。在 `src/settings/dl-data.ts` 导入文件，按 `topics` 数组顺序排列专题。缺少翻译的字段显示原文。

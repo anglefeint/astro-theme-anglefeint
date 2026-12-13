@@ -89,19 +89,19 @@ test('Tab completion expands commands, paths and IDs and exposes ambiguous candi
   const session = createDataTerminalSession({
     records,
     labels: {},
-    getState: () => ({ category: '', cwd: '/archives' }),
+    getState: () => ({ category: '', cwd: '/dldata' }),
     onState: () => assert.fail('completion must not navigate'),
   });
   assert.equal(session.complete('rand'), 'random');
   assert.equal(session.complete('v'), 'vi');
   assert.deepEqual(session.completion('vi').candidates, ['vi', 'view', 'vim']);
   assert.equal(session.complete('cd cry'), 'cd cryptography/');
-  assert.equal(session.complete('cd /archives/comp'), 'cd /archives/computing/');
+  assert.equal(session.complete('cd /dldata/comp'), 'cd /dldata/computing/');
   assert.equal(session.complete('open af-000001'), 'open AF-000001');
   assert.equal(session.completion('open AF-').candidates.length, 2);
   assert.equal(
-    session.complete('cat /archives/cryptography/AF-'),
-    'cat /archives/cryptography/AF-000001.url'
+    session.complete('cat /dldata/cryptography/AF-'),
+    'cat /dldata/cryptography/AF-000001.url'
   );
   assert.equal(session.complete('search quantum'), 'search quantum');
   assert.equal(session.complete('download AF-'), 'download AF-');

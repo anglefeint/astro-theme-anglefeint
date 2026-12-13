@@ -10,6 +10,19 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.45.0 — Optional WebMCP and ARD
+
+Run `npm run upgrade -- --check` first. For ordinary DL Data topics, remove any explicit topic `kind` before upgrading. Fictional worlds keep `"kind": "universe"`. The terminal directory is now `/dldata`. Public page URLs are unchanged.
+
+Run `npm run upgrade`. The check and successful upgrade both print AI guidance, also available in the installed package's `migrations.json` and README. You can keep both features off. New starters enable both. To opt in after upgrading, add either or both fields to the existing `site` object in `src/settings/site.ts` or inline in `src/site.config.ts`.
+
+```ts
+webMcp: { enabled: true },
+ard: { enabled: true },
+```
+
+Rebuild after edits and preview locally. ARD publishes `.well-known/ard.json` and per-module guides in `_agents/`. Preserve both directories when deploying. Check WebMCP in a supported browser. See [configuration](docs/CONFIGURATION.md) and [中文说明](translations/docs/CONFIGURATION.zh-CN.md).
+
 ## 0.44.4 — Mobile DL Data navigation
 
 Run `npm run upgrade`, rebuild and redeploy. The [DL Data](docs/DL_DATA.md) landing page now opens the directory on mobile. Existing topics and settings need no changes. [中文说明](translations/docs/DL_DATA.zh-CN.md)
@@ -32,7 +45,7 @@ Use the printed `--dry-run` commands after upgrading. They are independent. Revi
 
 ## 0.44.0 — Optional DL Data examples
 
-Upgrading alone leaves your archives unchanged. After installing a theme version with JSON topics, preview and import the three example collections with the [data init command](docs/CONFIGURATION.md#optional-dl-data-examples). [中文操作说明](translations/docs/CONFIGURATION.zh-CN.md#可选导入-dl-data-示例)
+Upgrading alone leaves your DL Data files unchanged. After installing a theme version with JSON topics, preview and import the three example collections with the [data init command](docs/CONFIGURATION.md#optional-dl-data-examples). [中文操作说明](translations/docs/CONFIGURATION.zh-CN.md#可选导入-dl-data-示例)
 
 ## 0.43.0 — Fragment images, DL Data and settings
 
@@ -40,7 +53,7 @@ Upgrading alone leaves your archives unchanged. After installing a theme version
 
 已有 npm 项目请在根目录 `package.json` 的 `overrides` 中合并 `"css-what": "8.1.0"`，保留 `"fflate": "0.7.5"` 和其他已有项。运行 `npm install` 和 `npm audit`，升级后重新构建。新模板自带这两项，主题升级不会自动改写根项目的覆盖设置。
 
-Before upgrading, check for custom routes under `/<locale>/data/`. The new archive owns this path by default. Move conflicting pages or set `theme.dlData.enabled` to `false` when adopting this version. The new-page CLI reserves `data` even when disabled. The starter includes no demo archive. The former About download simulation is gone.
+Before upgrading, check for custom routes under `/<locale>/data/`. DL Data owns this path by default. Move conflicting pages or set `theme.dlData.enabled` to `false` when adopting this version. The new-page CLI reserves `data` even when disabled. The starter includes no demo DL Data records. The former About download simulation is gone.
 
 For npm schema-1 sites, save your work, run `npx @anglefeint/astro-theme@0.43.0 upgrade --to 0.43.0`, then build, preview and redeploy. Inline configuration still works. To migrate separately, review [the dry run and backup procedure](docs/CONFIGURATION.md#optional-migration-from-a-single-file-config). Fragment detail links now get generated JPEGs when automatic social images are enabled. A per-note `ogImage` takes priority over generated and site images.
 

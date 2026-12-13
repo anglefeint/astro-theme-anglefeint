@@ -16,6 +16,10 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 Готовы разделы: [главная](/ru/blog/config-home/), [Blog List и списки тегов](/ru/blog/config-blog-list/), [страница статьи](/ru/blog/config-article/), [Fragments](/ru/blog/config-fragments/), [About](/ru/blog/config-about/), [Decoder](/ru/blog/config-decoder/), [музыкальный проигрыватель](/ru/blog/config-music/), [Giscus](/ru/blog/config-comments/), [языки и резервные значения](/ru/blog/config-languages/), [поиск и обнаружение контента](/ru/blog/config-search/), [GA4 и дополнения для ИИ](/ru/blog/config-analytics-ai/), [сайт и общие элементы интерфейса](/ru/blog/config-site-chrome/), [терминал](/ru/blog/config-terminal/).
 
+## WebMCP / ARD (0.45.0+)
+
+В новых проектах включены обе функции. Обновление сохраняет прежние настройки. В объект `site` в `src/settings/site.ts` или `src/site.config.ts` добавьте `webMcp: { enabled: true }` для инструментов браузера или `ard: { enabled: true }` для обнаружения ресурсов. Можно включить обе функции. После сборки проверьте `/.well-known/ard.json` и ссылки на руководства.
+
 ## DL Data
 
 Новый шаблон содержит три редактируемые темы и 34 записи. Обновление сохраняет ваш архив. Каждый файл JSON в `src/settings/dl-data/` содержит материалы, представления и переводы одной темы. Импортируйте файлы в `src/settings/dl-data.ts` и задайте порядок в массиве `topics`. При отсутствии перевода отображается оригинал.

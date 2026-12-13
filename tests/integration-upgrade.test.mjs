@@ -302,6 +302,22 @@ test('upgrade and check surface independent previews for old sites without apply
       assert.doesNotMatch(output, /--dry-run|Optional actions/);
       assert.equal(await readFile(path.join(root, 'AGENTS.md'), 'utf8'), 'Personal rules');
     }
+    assert.doesNotMatch(await report('0.44.4'), /WebMCP|ard.json/);
+    for (const source of [inline, "import { theme } from './settings/theme';"]) {
+      await writeFile(config, source);
+      for (const check of [true, false]) {
+        const output = await report('0.45.0', check);
+        assert.match(
+          output,
+          /AI guidance.*WebMCP and ARD.*src\/settings\/site.ts.*src\/site.config.ts/
+        );
+        assert.ok(output.includes('webMcp: { enabled: true }'));
+        assert.ok(output.includes('ard: { enabled: true }'));
+        assert.ok(output.includes('/.well-known/ard.json'));
+        assert.equal(await readFile(config, 'utf8'), source);
+        assert.equal(await readFile(path.join(root, 'AGENTS.md'), 'utf8'), 'Personal rules');
+      }
+    }
     await writeFile(config, inline);
     assert.doesNotMatch(await report('0.44.1'), /data init/);
   } finally {

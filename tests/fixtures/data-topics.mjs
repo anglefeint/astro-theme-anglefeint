@@ -2,7 +2,7 @@ import { loadProjectModule } from '../../packages/theme/src/scaffold/project-con
 import { expandTopics } from '../../packages/theme/src/project/dl-topics.mjs';
 import { URL, fileURLToPath } from 'node:url';
 
-export async function demoArchive() {
+export async function demoDlData() {
   const { THEME_CONFIG } = await loadProjectModule(
     fileURLToPath(new URL('../../src/site.config.ts', import.meta.url))
   );

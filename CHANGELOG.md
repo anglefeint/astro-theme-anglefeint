@@ -13,6 +13,13 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.45.0] - 2026-12-13
+
+- Add independent WebMCP browser tools and ARD discovery for Blog, Fragments and DL Data. New starters enable both. Existing sites can opt in using the [upgrade guide](UPGRADING.md).
+- Explain the switches during upgrade checks and successful upgrades. Streamline nine localized starter guides and README files.
+- Use `/dldata` for public terminal files. Omit topic `kind` except for fictional universes. Website URLs stay unchanged.
+- Reduce homepage avatar downloads and simplify Matrix music effect loading.
+
 ## [0.44.4] - 2026-12-13
 
 - Open Data Directory on the plain DL Data landing page at widths up to 720px. Keep Files for record, topic and search links.
@@ -34,14 +41,14 @@ All notable changes to this project are documented in this file.
 ## [0.44.0] - 2026-12-13
 
 - New starters include three editable DL Data topics with 34 records. Each JSON file holds its own translations, views and relationships. Existing sites can keep their content directories.
-- Add the optional [data init command](docs/CONFIGURATION.md#optional-dl-data-examples) for existing projects. It previews changes, preserves existing files and backs up the edited configuration. Ordinary upgrades leave archives alone.
+- Add the optional [data init command](docs/CONFIGURATION.md#optional-dl-data-examples) for existing projects. It previews changes, preserves existing files and backs up the edited configuration. Ordinary upgrades preserve DL Data files.
 - Give the mobile DL Data menu an opaque background so terminal output stays behind the menu.
 
 ## [0.43.0] - 2026-12-13
 
 - Update `node-html-parser` and add a root `css-what` 8.1.0 override in main and the generated starter. Existing projects need the [root override](UPGRADING.md).
 - Generate localized Fragment detail share cards with a dedicated valley background and optional per-entry `ogImage`. Untitled notes use a bounded excerpt.
-- Add the experimental DL Data archive, topic views, local reading workspace and CRT layout. The default-on route reserves `data` for the theme. PDF previews add `pdfjs-dist`.
+- Add the experimental DL Data page, topic views, local reading workspace and CRT layout. The default-on route reserves `data` for the theme. PDF previews add `pdfjs-dist`.
 - Organize new starter settings by purpose and provide an optional `config split` migration for supported inline configurations. See the [upgrade notes](UPGRADING.md) and [release record](docs/releases/0.43.0.md).
 
 ## [0.42.0] - 2026-12-08
