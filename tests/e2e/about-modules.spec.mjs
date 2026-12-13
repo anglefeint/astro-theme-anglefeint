@@ -77,3 +77,9 @@ test('Oracle releases the passage and restores page interaction when About is di
   await page.locator('[data-modal="decryptor"]').click();
   await expect(page.locator('.hacker-decoder-form')).toBeVisible();
 });
+
+test('About sidebar opens DL Data in the current language', async ({ page }) => {
+  await page.goto('/zh/about/');
+  await page.locator('.hacker-sidebar [data-dl-data]').click();
+  await expect(page).toHaveURL(/\/zh\/data\/$/);
+});
