@@ -16,6 +16,10 @@ No primeiro uso, siga os [oito tutoriais](/pt-br/blog/starter-guide-1-configure-
 
 Estão disponíveis [página inicial](/pt-br/blog/config-home/), [Blog List e tags](/pt-br/blog/config-blog-list/), [detalhes da publicação](/pt-br/blog/config-article/), [Fragments](/pt-br/blog/config-fragments/), [About](/pt-br/blog/config-about/), [Decoder](/pt-br/blog/config-decoder/), [player de música](/pt-br/blog/config-music/), [Giscus](/pt-br/blog/config-comments/), [idiomas e fallback](/pt-br/blog/config-languages/), [busca e descoberta](/pt-br/blog/config-search/), [GA4 e complementos de leitura por IA](/pt-br/blog/config-analytics-ai/), [site e interface pública](/pt-br/blog/config-site-chrome/) e [terminal](/pt-br/blog/config-terminal/).
 
+## WebMCP / ARD (0.45.0+)
+
+Novos projetos ativam os dois recursos. Atualizações mantêm as configurações existentes. No objeto `site` de `src/settings/site.ts` ou `src/site.config.ts`, adicione `webMcp: { enabled: true }` para ferramentas do navegador ou `ard: { enabled: true }` para descoberta de recursos. Você pode ativar ambos. Após compilar, confira `/.well-known/ard.json` e os guias vinculados.
+
 ## DL Data
 
 O novo modelo inclui três temas editáveis com 34 registros. As atualizações preservam os dados existentes. Cada JSON em `src/settings/dl-data/` reúne registros, visualizações e traduções de um tema. Importe os arquivos em `src/settings/dl-data.ts` e ordene-os em `topics`. Sem tradução, aparece o original.
