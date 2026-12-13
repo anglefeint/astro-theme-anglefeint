@@ -212,7 +212,9 @@ Prioridad actual:
 3. `heroImage` cuando `theme.socialImage.enabled` está desactivado.
 4. `site.ogImage` para páginas sin imagen específica; después, el respaldo integrado.
 
-Con la generación automática, cada entrada y fragmento tiene su propia tarjeta en la página de detalle. Las imágenes del cuerpo no la cambian. Modifica `ogImage` solo si se solicita una imagen específica. Los enlaces con `#ID` usan la tarjeta de la lista. Se recomienda un JPEG de 1200×630 de menos de 500 KB con lo esencial centrado.
+Con la generación automática, cada entrada y fragmento tiene su propia tarjeta en la página de detalle. Las imágenes del cuerpo no la cambian. Modifica `ogImage` solo si se solicita una imagen específica. Los enlaces con `#ID` usan la tarjeta de la lista.
+
+El tema genera un JPEG de 1200×630 aparte para las imágenes locales de `ogImage` y `site.ogImage`. Conserva el original y los enlaces HTTPS. La imagen se centra completa y los márgenes se rellenan con un fondo desenfocado. El objetivo es no superar 500 KB. En las animaciones se usa el primer fotograma.
 
 Las automáticas están en `dist/_social/`. Las plataformas leen metadatos publicados y pueden mantener cachés antiguas; ver la imagen nueva localmente no actualiza sus vistas inmediatamente.
 

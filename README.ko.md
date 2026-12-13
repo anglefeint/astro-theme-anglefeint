@@ -166,6 +166,8 @@ npm run new-fragment -- --locales en,zh
 
 Fragment 상세 페이지는 제목과 본문 발췌문으로 공유 이미지를 만듭니다. 제목이 없으면 발췌문만 사용합니다. frontmatter의 `ogImage`에 로컬 이미지, 공개 경로 또는 HTTPS URL을 지정할 수 있습니다. `theme.socialImage.enabled: false`로 글과 Fragment의 자동 생성을 꺼도 직접 지정한 이미지는 유지됩니다.
 
+로컬 `ogImage`와 `site.ogImage` 파일에서 공유용 1200×630 JPEG를 별도로 생성합니다. 원본과 외부 HTTPS 주소는 그대로 유지됩니다.
+
 가이드: [Fragment 게시하기](https://demo.anglefeint.com/ko/blog/starter-guide-5-fragments/). 참조: [Fragments](https://demo.anglefeint.com/ko/blog/config-fragments/).
 
 ## 5. 사용자 페이지 만들기

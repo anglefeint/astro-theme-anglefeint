@@ -166,6 +166,8 @@ npm run new-fragment -- --locales en,zh
 
 Изображение для ссылки на заметку содержит заголовок и отрывок текста или только отрывок, если заголовка нет. В поле `ogImage` во frontmatter можно указать локальное изображение, публичный путь или HTTPS-адрес. Параметр `theme.socialImage.enabled: false` отключает автоматическую генерацию для статей и заметок, сохраняя заданные изображения.
 
+Для локальных файлов `ogImage` и `site.ogImage` тема создаёт отдельный JPEG 1200×630. Оригиналы и ссылки HTTPS остаются без изменений.
+
 Шаги: [заметка](https://demo.anglefeint.com/ru/blog/starter-guide-5-fragments/). Поля: [Fragments](https://demo.anglefeint.com/ru/blog/config-fragments/).
 
 ## 5. Собственная страница

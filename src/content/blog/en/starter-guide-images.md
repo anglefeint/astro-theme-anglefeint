@@ -209,7 +209,9 @@ Current priority:
 3. Article `heroImage` when `theme.socialImage.enabled` is off.
 4. `site.ogImage` for a page without a specific image, then the built-in default.
 
-Post and Fragment detail pages use automatic cards when enabled. Body images leave the card unchanged. Only set or change `ogImage` on request. A list link with `#ID` shares the list card. For a custom card, prefer a 1200×630 JPEG under 500 KB with key details near the center.
+Post and Fragment detail pages use automatic cards when enabled. Body images leave the card unchanged. Only set or change `ogImage` on request. A list link with `#ID` shares the list card.
+
+The theme creates a separate 1200×630 JPEG for local `ogImage` and `site.ogImage` files. It preserves the original and leaves HTTPS links unchanged. The full image stays centered with blurred padding as needed. The encoder aims for 500 KB or less. Animated images use the first frame.
 
 Automatic sharing images live in `dist/_social/`. Platforms read deployed metadata and may cache old images; seeing a new image locally does not mean their previews refresh immediately.
 

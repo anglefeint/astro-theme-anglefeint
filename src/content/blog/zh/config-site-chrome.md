@@ -4,7 +4,7 @@ title: '配置字典：站点名称、域名、公共导航、社交和页脚'
 subtitle: '全站身份、环境覆盖、固定导航与公共链接。'
 description: '以实际代码查阅 site、social、footer 和导航文案，列出类型、默认值、限制、环境覆盖以及兼容和未生效设置。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -39,7 +39,7 @@ site.description 也不等于首页可见介绍；可见介绍使用 `i18n.local
 
 site.ogImage 在公共 head 缺少页面图片时才使用。文章自己的 ogImage、自动生成分享图或文章封面可以先于它生效，详见[文章字典](/zh/blog/config-article/#frontmatter)。开启全局自动分享图时，不能指望 site.ogImage 覆盖每篇文章。
 
-本地示例 /images/share.webp 对应 public/images/share.webp；需要提前放好文件。缺文件、路径越出 publicDir 或无效路径会在解析该备用图时报错。本地图片会加上发布 base 和内容版本参数；HTTPS 图片保持远程地址，主题不下载验证。空值或纯空白继续用主题图，不是删除分享元信息。
+本地示例 /images/share.webp 对应 public/images/share.webp；需要提前放好文件。缺文件、路径越出 publicDir 或无效路径会在解析该备用图时报错。主题在 `_social/custom/` 中生成 JPEG，文件名含内容哈希。HTTPS 图片保持远程地址，主题不下载验证。空值或纯空白继续用主题图，不是删除分享元信息。
 
 site.ogImage 是字符串字段，不直接填写 Astro image import 对象；文章 frontmatter.ogImage 支持的类型不同。这个字段没有 PUBLIC_SITE_OG_IMAGE 环境覆盖，也不改变文章 heroImage。
 

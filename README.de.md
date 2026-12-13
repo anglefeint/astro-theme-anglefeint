@@ -166,6 +166,8 @@ Listen liegen unter `/<locale>/fragments/`, etwa `/en/fragments/` oder `/zh/frag
 
 Die Vorschau eines Fragments zeigt Titel und Textauszug, bei fehlendem Titel nur den Auszug. Mit `ogImage` im Frontmatter wählst du ein lokales Bild, einen öffentlichen Pfad oder eine HTTPS-URL. `theme.socialImage.enabled: false` deaktiviert die automatische Erstellung für Artikel und Fragmente. Eigene Bilder bleiben aktiv.
 
+Für lokale Dateien in `ogImage` und `site.ogImage` erzeugt das Theme ein separates JPEG mit 1200×630 Pixeln. Originale und HTTPS-Links bleiben unverändert.
+
 Anleitung: [Ein Fragment veröffentlichen](https://demo.anglefeint.com/de/blog/starter-guide-5-fragments/). Referenz: [Fragments](https://demo.anglefeint.com/de/blog/config-fragments/).
 
 ## 5. Eigene Seiten erstellen

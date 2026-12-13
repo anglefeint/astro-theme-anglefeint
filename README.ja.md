@@ -166,6 +166,8 @@ npm run new-fragment -- --locales en,zh
 
 Fragment の詳細ページではタイトルと本文の抜粋から共有画像を生成します。タイトルがなければ抜粋だけを使います。frontmatter の `ogImage` にローカル画像、公開パス、HTTPS URL を指定できます。`theme.socialImage.enabled: false` で記事と Fragment の自動生成を停止しても、指定した画像は有効です。
 
+ローカルの `ogImage` と `site.ogImage` から共有用の 1200×630 JPEG を別途生成します。元画像と HTTPS の外部リンクは変更しません。
+
 手順：[Fragment 投稿](https://demo.anglefeint.com/ja/blog/starter-guide-5-fragments/)。項目：[Fragments](https://demo.anglefeint.com/ja/blog/config-fragments/)。
 
 ## 5. 独自ページを作成する
