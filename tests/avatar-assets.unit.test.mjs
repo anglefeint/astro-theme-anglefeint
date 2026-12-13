@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fileURLToPath, URL } from 'node:url';
@@ -41,5 +42,50 @@ test('both idle sizes retain every frame, loop and original delay without soften
           assert.fail('Color changed beyond tolerance at pixel ' + i / 4);
       }
     }
+  }
+});
+
+test('idle strips reconstruct the published animation at both densities with the same timing', async () => {
+  const css = await readFile(
+    new URL('../packages/theme/src/styles/matrix-typist-idle.css', import.meta.url),
+    'utf8'
+  );
+  assert.match(css, /prefers-reduced-motion: no-preference/);
+  assert.match(css, /8660ms steps\(1, end\) infinite/);
+  const steps = new Map();
+  for (const [, selectors, y] of css.matchAll(
+    /([\d.,%\s]+)\{\s*transform: translateY\((-?\d+)px\)/g
+  )) {
+    for (const key of selectors.split(',')) {
+      steps.set(Math.round((parseFloat(key) * 8660) / 100), -Number(y) / 64);
+    }
+  }
+  assert.equal(steps.size, 66);
+  assert.equal(steps.get(8660), steps.get(0));
+  for (const [suffix, strip, size] of [
+    ['-1x.webp', '-idle-1x.webp', 64],
+    ['.webp', '-idle-2x.webp', 128],
+  ]) {
+    const idle = sharp(asset(suffix), { animated: true });
+    const { delay } = await idle.metadata();
+    const original = await pixels(idle);
+    const atlas = sharp(asset(strip));
+    const { width, height } = await atlas.metadata();
+    assert.equal(width, size);
+    assert.equal(height, 30 * size);
+    const frames = await pixels(atlas);
+    const bytes = size * size * 4;
+    let time = 0;
+    for (const [index, ms] of delay.entries()) {
+      const start = steps.get(time) * bytes;
+      assert.ok(
+        frames
+          .subarray(start, start + bytes)
+          .equals(original.subarray(index * bytes, (index + 1) * bytes)),
+        strip + ' frame ' + index
+      );
+      time += ms;
+    }
+    assert.equal(time, 8660);
   }
 });

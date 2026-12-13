@@ -50,7 +50,15 @@ export function dlDataTools(loadPublic, navigate) {
     tool(
       searchRecordsTool,
       'Find public DL Data records by words or a category from list_collections.',
-      { query, category: { type: 'string', maxLength: 160 }, ...pagination },
+      {
+        query,
+        category: {
+          type: 'string',
+          maxLength: 160,
+          description: 'Category key from list_collections. Omit to search all public collections.',
+        },
+        ...pagination,
+      },
       [],
       (args) => {
         const records = data().records.filter(

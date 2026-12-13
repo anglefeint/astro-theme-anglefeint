@@ -291,3 +291,15 @@ test('ARD destinations and tool names follow localized exports, search, Fragment
     assert.ok(![...outputs.keys()].some((key) => key.startsWith('_agents/de-')));
   }
 });
+
+test('all public tools describe their arguments and distinguish Markdown offsets from result offsets', () => {
+  const tools = createTools({ kinds: ['article', 'fragment'], loadPublic: () => ({}) });
+  assert.equal(tools.length, 9);
+  for (const tool of tools) {
+    for (const [name, rule] of Object.entries(tool.inputSchema.properties)) {
+      assert.ok(rule.description?.trim(), tool.name + '.' + name);
+      if (name === 'offset')
+        assert.match(rule.description, tool.name === 'get_article' ? /Markdown/ : /results/);
+    }
+  }
+});

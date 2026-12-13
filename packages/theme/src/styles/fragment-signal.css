@@ -1,3 +1,5 @@
+@import './matrix-typist-idle.css';
+
 .fragment-signal {
   --fragment-signal-top: 76px;
   position: fixed;
@@ -57,8 +59,7 @@
 .fragment-signal-avatar-idle img {
   display: block;
   width: 64px;
-  height: 64px;
-  object-fit: cover;
+  max-height: none;
   image-rendering: pixelated;
 }
 .fragment-signal-avatar-reaction-source {
@@ -155,10 +156,13 @@
   animation: fragment-signal-scan 600ms ease-out;
 }
 .fragment-signal-close {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 3;
+  /* Keep the close control above the scrollport, including overlay scrollbars. */
+  align-self: flex-end;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  margin: 4px 6px 4px 0;
+  padding: 0;
   width: 36px;
   height: 36px;
   border: 0;
@@ -181,13 +185,12 @@
   min-height: 0;
   /* Three full entries and two separators, without a fourth-entry preview.
      The window's viewport cap can shrink this area further on short screens. */
-  max-height: calc(
-    3 * var(--fragment-entry-height) + 4 * var(--fragment-entry-gap) + 2px + 3.25rem
-  );
+  max-height: calc(3 * var(--fragment-entry-height) + 4 * var(--fragment-entry-gap) + 2px + 1rem);
   box-sizing: border-box;
-  padding: 2.25rem 1rem 1rem;
+  padding: 0 1rem 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
   scrollbar-color: #336442 #001006;
 }
 .fragment-signal-entries {

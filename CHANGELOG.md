@@ -13,6 +13,12 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.46.1] - 2026-12-14
+
+- Reduce the homepage Fragments idle avatar download by over half at both pixel densities. The original 65-frame timing, hover reaction and reduced-motion still are preserved.
+- Keep the close button above the preview scrollbar on desktop and mobile.
+- Describe all WebMCP tool parameters, including the difference between list pagination and Markdown offsets. No settings changes are required.
+
 ## [0.46.0] - 2026-12-14
 
 - Show selected [upgrade notes](UPGRADING.md) only for versions newer than the installed theme through the target. Preflight and successful upgrades use the same range, independent of site settings.

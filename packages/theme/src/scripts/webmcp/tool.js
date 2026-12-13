@@ -5,8 +5,19 @@ export const query = {
   description: 'Words to match.',
 };
 export const pagination = {
-  offset: { type: 'integer', minimum: 0, maximum: 1000000 },
-  limit: { type: 'integer', minimum: 1, maximum: 20 },
+  offset: {
+    type: 'integer',
+    minimum: 0,
+    maximum: 1000000,
+    description:
+      'Number of matching results to skip. Defaults to 0. For the next page, add the returned item count to offset.',
+  },
+  limit: {
+    type: 'integer',
+    minimum: 1,
+    maximum: 20,
+    description: 'Maximum results per page, from 1 to 20. Defaults to 10.',
+  },
 };
 export function page(items, { offset = 0, limit = 10 }) {
   return { total: items.length, offset, items: items.slice(offset, offset + limit) };

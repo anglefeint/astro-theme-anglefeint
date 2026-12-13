@@ -36,7 +36,19 @@ export function contentTools({ loadIndex, readMarkdown, kinds, search = true }) 
       tool(
         getArticle,
         'Read up to 12000 characters of public Markdown by the exact article id returned by list_articles. Continue with nextOffset.',
-        { id: { type: 'string', maxLength: 2048 }, offset: pagination.offset },
+        {
+          id: {
+            type: 'string',
+            maxLength: 2048,
+            description:
+              'Exact article id returned by list_articles or an article result from search_site.',
+          },
+          offset: {
+            ...pagination.offset,
+            description:
+              'Starting offset in the Markdown text, in UTF-16 code units. Defaults to 0. Use nextOffset to continue reading.',
+          },
+        },
         ['id'],
         async ({ id, offset = 0 }) => {
           const item = (await loadIndex()).find((i) => i.kind === 'article' && i.id === id);
