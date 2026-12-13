@@ -222,6 +222,17 @@ npx @anglefeint/astro-theme prepare-covers --check
 
 場所が不明なら[設定リファレンス総合案内](https://demo.anglefeint.com/ja/blog/config-reference/)へ。1言語の文面変更で内容は自動翻訳せず、設定・記事変更には再ビルド・再配備が必要です。
 
+### DL Data
+
+新版のスターターには編集可能な 3 つのテーマと 34 件の資料が含まれます。通常の更新では資料は変更されません。資料、表示形式、翻訳はテーマごとに `src/settings/dl-data/` 内の JSON ファイルにまとめます。`src/settings/dl-data.ts` で読み込み、`topics` 配列で順序を指定します。未翻訳の項目には原文が表示されます。
+
+JSON 対応版に更新した後、必要に応じてプレビューしてから取り込めます。既存のファイルはスキップされます。開発サーバーを再起動してください。
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
+
 <a id="upgrade"></a>
 
 ## 7. 既存ブログを更新する

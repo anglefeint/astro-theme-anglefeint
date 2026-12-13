@@ -4,7 +4,7 @@ title: '設定字典：我想改的東西在哪裡？'
 subtitle: '按頁面、功能或完整設定路徑，找到 site.config 中的設定。'
 description: 'Anglefeint 設定參考總入口，區分設定位置、預設值和生效狀態，並提供已整理模組的欄位索引。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -15,6 +15,19 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 第一次使用請從[八篇教學總入口](/zh-hant/blog/starter-guide-1-configure-your-site/#tutorial-order)依序閱讀：安裝 → 寫文章 → 添加圖片 → 發佈碎片 → 調整頁面與功能 → 評論 → 多語言 → 部署。選用功能不必全部啟用；本字典用於隨時查欄位，不要求從頭讀完整份路徑表。
 
 目前已完成[首頁設定](/zh-hant/blog/config-home/)、[Blog List 與標籤列表設定](/zh-hant/blog/config-blog-list/)、[文章詳情頁設定](/zh-hant/blog/config-article/)、[Fragments 設定](/zh-hant/blog/config-fragments/)、[About 設定](/zh-hant/blog/config-about/)、[Decoder 設定](/zh-hant/blog/config-decoder/)、[音樂播放器設定](/zh-hant/blog/config-music/)、[Giscus 評論設定](/zh-hant/blog/config-comments/)、[語言與回退設定](/zh-hant/blog/config-languages/)、[搜尋與內容發現設定](/zh-hant/blog/config-search/)、[GA4 與 AI 閱讀補充設定](/zh-hant/blog/config-analytics-ai/)、[網站與公共介面設定](/zh-hant/blog/config-site-chrome/)和[終端機設定](/zh-hant/blog/config-terminal/)。
+
+## DL Data
+
+新版範本提供三個可編輯的專題，共 34 份資料。一般升級會保留原有資料，不會自動匯入範例。每個專題的資料、檢視與翻譯都在 `src/settings/dl-data/` 下的同一份 JSON 檔案中。在 `src/settings/dl-data.ts` 匯入檔案，依 `topics` 陣列順序排列。缺少翻譯時顯示原文。
+
+`theme.dlData.enabled` 預設開啟。設為 `false` 時隱藏入口並停止產生頁面。預設開啟第一個非空專題，也能以 `theme.dlData.defaultTopic` 指定專題 ID。將 `theme.dlData.topics` 設為 `[]` 可清空清單，省略此欄位則沿用舊版目錄。
+
+升級至支援 JSON 專題的版本後，可先預覽再選擇匯入。既有檔案會略過。完成後重新啟動開發伺服器。
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
 
 ## 按頁面或功能查找
 

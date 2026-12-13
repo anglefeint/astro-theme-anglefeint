@@ -4,7 +4,7 @@ title: 'Konfigurationsverzeichnis: About'
 subtitle: 'Vorstellung, Kontakt, Werkzeugdialoge, Effekte und Seitentexte.'
 description: 'Alle About-Felder einschließlich exakter Standardarrays, Fallbacks und derzeit ungenutzter Kompatibilitätstexte.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -118,7 +118,9 @@ Text wird als Klartext gerendert, nicht Markdown/HTML. Stile erhalten Zeilenumbr
 
 `scriptsPath` sollte ein kurzer absoluter virtueller Pfad wie /home/me/notes sein, ohne Zeilenumbrüche, Nullzeichen und Dateikonflikte. Das Terminal normalisiert ., .. und wiederholte Schrägstriche. Über 1024 Zeichen oder ungültige Steuerzeichen können die virtuelle Dateisysteminitialisierung scheitern lassen. Es führt keine Shell aus und liest keine beliebigen Serverordner. Dateien stammen aus generierten Sprachartikeln und `about.md`. All Scripts ist keine frei ausführbare Skriptliste.
 
-Der DL-Data-Knopf auf About ist derzeit ein inaktiver Platzhalter. Das experimentelle Terminal ist direkt unter `/<locale>/data/` erreichbar und noch nicht auf npm veröffentlicht. Quellen liegen in `src/content/dl-data/*.md`. Die alten Animationstitel werden nicht mehr verwendet. model/latency im KI-Panel bleiben statisch. Ersetze sie durch tatsächliche Angaben oder kennzeichne sie als Demo.
+Die Schaltfläche auf der About-Seite ist inaktiv. Öffne DL Data bei aktivierter Funktion über das Hauptmenü. Die Einstellungen der früheren Downloadanimation haben keine Wirkung. [DL Data](/de/blog/config-reference/#dl-data) · `/de/data/`
+
+model/latency im KI-Panel bleiben statisch. Ersetze sie durch tatsächliche Angaben oder kennzeichne sie als Demo.
 
 Die drei Help-Statistiktexte werden per Skript in Panel-HTML eingesetzt. Verwende nur vertrauenswürdigen kurzen Klartext, keine externen Eingaben. Leer fällt bei diesen dreien auf Englisch zurück statt Labels zu leeren. Andere About- und KI-Zeilen werden anders gerendert; nicht alle Konfiguration ist HTML.
 

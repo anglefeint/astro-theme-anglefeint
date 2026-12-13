@@ -4,7 +4,7 @@ title: 'Configuration Reference: About'
 subtitle: 'Profile content, contact links, tool panels, window controls and current compatibility fields.'
 description: 'Types, defaults, examples and limitations for About content and messages, including unused legacy decoder labels and fallback-only fields.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -118,7 +118,9 @@ Body strings render as ordinary text, not Markdown or HTML. Styles preserve para
 
 For `scriptsPath`, use a short absolute virtual directory starting with /, such as /home/me/notes. Avoid newlines, null characters and file-conflicting paths. Terminal paths normalize ., .. and repeated slashes. Paths over 1024 characters or with illegal control characters may prevent virtual-filesystem initialization. This neither executes a system shell nor reads arbitrary server directories. Files come from generated current-language articles and `about.md`; All Scripts is not a configurable executable-script list.
 
-The About DL Data button is currently an inactive placeholder. The experimental terminal is available directly at `/<locale>/data/`, with curator-owned records in `src/content/dl-data/*.md`; it is not yet published to npm. The old animation title/subtitle fields no longer apply. Default model/latency text in the AI panel is static display, not live model state. Replace it with accurate personal information or clearly identify it as demonstration content.
+The About button is inactive. Open DL Data from the main navigation when enabled. The old download animation settings have no effect. [DL Data](/en/blog/config-reference/#dl-data) · `/en/data/`
+
+Default model/latency text in the AI panel is static display, not live model state. Replace it with accurate personal information or clearly identify it as demonstration content.
 
 The script inserts Help's three statistics strings into panel HTML. Use trusted short plain text rather than external inputs. Empty strings fall back to English rather than clearing these labels. Other About body and AI-line text use different rendering; do not assume every configuration field supports HTML.
 

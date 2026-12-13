@@ -4,7 +4,7 @@ title: 'Diccionario de configuración: ¿dónde cambio lo que necesito?'
 subtitle: 'Entrada por página, función y ruta completa'
 description: 'Índice de módulos de configuración, rutas completas, estados de los campos y reglas de combinación.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -15,6 +15,19 @@ Si sabes qué quieres conseguir, empieza por los tutoriales. Si buscas el signif
 Para empezar, sigue la [entrada a los ocho tutoriales](/es/blog/starter-guide-1-configure-your-site/#tutorial-order): instalar → escribir artículos → añadir imágenes → publicar Fragments → ajustar páginas y funciones → comentarios → idiomas → despliegue. No hace falta activar todas las funciones opcionales. El diccionario permite consultar campos cuando los necesites, sin leer toda la tabla de rutas de principio a fin.
 
 Ya están disponibles [inicio](/es/blog/config-home/), [Blog List y etiquetas](/es/blog/config-blog-list/), [detalle del artículo](/es/blog/config-article/), [Fragments](/es/blog/config-fragments/), [About](/es/blog/config-about/), [Decoder](/es/blog/config-decoder/), [música](/es/blog/config-music/), [Giscus](/es/blog/config-comments/), [idiomas y respaldo](/es/blog/config-languages/), [búsqueda y descubrimiento](/es/blog/config-search/), [GA4 y complementos para IA](/es/blog/config-analytics-ai/), [sitio e interfaz compartida](/es/blog/config-site-chrome/) y [terminal](/es/blog/config-terminal/).
+
+## DL Data
+
+La nueva plantilla incluye tres temas editables con 34 documentos. Las actualizaciones conservan tu archivo. Cada JSON de `src/settings/dl-data/` reúne documentos, vistas y traducciones de un tema. Importa los archivos en `src/settings/dl-data.ts` y ordénalos en `topics`. Si falta una traducción, se muestra el original.
+
+`theme.dlData.enabled` está activo por defecto. Usa `false` para quitar el enlace y las páginas. Si no indicas un ID en `theme.dlData.defaultTopic`, se abre el primer tema con contenido. Con `theme.dlData.topics` en `[]` la lista queda vacía. Si omites el campo, se usan las carpetas anteriores.
+
+Tras actualizar a una versión compatible con temas JSON, puedes revisar e importar los ejemplos. Se omiten los archivos existentes. Reinicia el servidor de desarrollo.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
 
 ## Buscar por página o función
 

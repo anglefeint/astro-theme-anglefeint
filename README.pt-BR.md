@@ -224,6 +224,17 @@ Esta página cobre comandos comuns e primeiras operações. Para ajustar recurso
 
 Sem saber onde procurar, abra o [índice de configuração](https://demo.anglefeint.com/pt-br/blog/config-reference/). Alterar textos de um idioma não traduz conteúdo. Alterações de configuração e conteúdo exigem nova compilação e implantação.
 
+### DL Data
+
+O novo modelo inclui três temas editáveis com 34 registros. As atualizações preservam os dados existentes. Cada JSON em `src/settings/dl-data/` reúne registros, visualizações e traduções de um tema. Importe os arquivos em `src/settings/dl-data.ts` e ordene-os em `topics`. Sem tradução, aparece o original.
+
+Após atualizar para uma versão com suporte a temas JSON, você pode conferir e importar os exemplos. Arquivos existentes são ignorados. Reinicie o servidor de desenvolvimento.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
+
 <a id="upgrade"></a>
 
 ## 7. Atualize um blog existente

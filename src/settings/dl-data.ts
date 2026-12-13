@@ -1,14 +1,10 @@
 import type { ThemeConfigInput } from '@anglefeint/astro-theme/config';
+import cypherpunk from './dl-data/cypherpunk.json';
+import cyberpunk from './dl-data/cyberpunk.json';
+import espionage from './dl-data/communist-espionage.json';
 
-// Curator content is personal. The starter does not include the demo archive.
-// To customize navigation, import your JSON file here and assign it to menu.
+// The first topic opens by default. Remove both an import and its array entry to retire it.
 export const dlData = {
   enabled: true,
-  defaultTopic: '',
-  content: {
-    records: './src/content/dl-data',
-    atlas: './src/content/dl-atlas',
-    knowledge: './src/content/dl-knowledge',
-  },
-  menu: [],
+  topics: [cypherpunk, cyberpunk, espionage],
 } satisfies NonNullable<ThemeConfigInput['theme']>['dlData'];

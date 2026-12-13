@@ -4,7 +4,7 @@ title: 'Referência de configuração: onde alterar o que preciso?'
 subtitle: 'Índice de campos por página, função e caminho'
 description: 'Entrada dos dicionários de configuração, caminhos completos, estados de suporte e regras de mescla.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -15,6 +15,19 @@ Se sabe o que deseja fazer, comece pelos tutoriais. Para encontrar significado, 
 No primeiro uso, siga os [oito tutoriais](/pt-br/blog/starter-guide-1-configure-your-site/#tutorial-order): instalar → escrever → adicionar imagens → publicar fragments → ajustar páginas e recursos → comentários → idiomas → implantação. Não precisa ativar todos os recursos opcionais. Consulte os campos quando necessário, sem ler toda a tabela de caminhos de uma vez.
 
 Estão disponíveis [página inicial](/pt-br/blog/config-home/), [Blog List e tags](/pt-br/blog/config-blog-list/), [detalhes da publicação](/pt-br/blog/config-article/), [Fragments](/pt-br/blog/config-fragments/), [About](/pt-br/blog/config-about/), [Decoder](/pt-br/blog/config-decoder/), [player de música](/pt-br/blog/config-music/), [Giscus](/pt-br/blog/config-comments/), [idiomas e fallback](/pt-br/blog/config-languages/), [busca e descoberta](/pt-br/blog/config-search/), [GA4 e complementos de leitura por IA](/pt-br/blog/config-analytics-ai/), [site e interface pública](/pt-br/blog/config-site-chrome/) e [terminal](/pt-br/blog/config-terminal/).
+
+## DL Data
+
+O novo modelo inclui três temas editáveis com 34 registros. As atualizações preservam os dados existentes. Cada JSON em `src/settings/dl-data/` reúne registros, visualizações e traduções de um tema. Importe os arquivos em `src/settings/dl-data.ts` e ordene-os em `topics`. Sem tradução, aparece o original.
+
+`theme.dlData.enabled` vem ativado. Use `false` para remover o link e as páginas. Sem um ID em `theme.dlData.defaultTopic`, abre-se o primeiro tema com conteúdo. Definir `theme.dlData.topics` como `[]` esvazia a lista. Omitir o campo mantém as pastas antigas.
+
+Após atualizar para uma versão com suporte a temas JSON, você pode conferir e importar os exemplos. Arquivos existentes são ignorados. Reinicie o servidor de desenvolvimento.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
 
 ## Encontrar por página ou recurso
 

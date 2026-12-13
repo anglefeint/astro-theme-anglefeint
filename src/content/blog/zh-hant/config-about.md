@@ -4,7 +4,7 @@ title: '設定字典：About'
 subtitle: '個人介紹、聯絡方式、工具面板與 Hacker 終端機。'
 description: '以實際程式碼查閱 About 的內容、文字、工具與效果設定，標明預設值、限制和目前未使用的舊欄位。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -118,7 +118,9 @@ About 不從某篇 Markdown 文章讀取內文。內容寫在 `src/site.config.t
 
 `scriptsPath` 建議使用以 / 開頭的簡短絕對虛擬目錄，例如 /home/me/notes，避免換行、空字元及與檔案衝突的路徑。終端機路徑會規範化 .、.. 和重複斜線；超過 1024 字元或含非法控制字元的路徑可能使虛擬檔案系統初始化失敗。它既不執行系統 shell，也不讀取伺服器任意目錄。檔案來自主題生成的目前語言文章和 `about.md`；All Scripts 不是一個可以自訂腳本執行列表的設定。
 
-About 的 DL Data 按鈕暫不執行操作。實驗中的獨立資料終端可直接透過 `/<語言>/data/` 存取，作者在 `src/content/dl-data/*.md` 維護檔案，尚未發佈到 npm。舊動畫標題／副標題欄位不再生效。 AI 面板的 model、latency 等文字仍為靜態顯示，請改為真實資訊或標明示範。
+About 側欄的按鈕尚未啟用。啟用 DL Data 後，請從全站導覽列進入。舊下載動畫的標題設定已停用。 [DL Data](/zh-hant/blog/config-reference/#dl-data) · `/zh-hant/data/`
+
+AI 面板的 model、latency 等文字仍為靜態顯示，請改為真實資訊或標明示範。
 
 Help 的三段統計文字由腳本拼入面板 HTML，建議只填可信的短純文字，不把外部輸入拼入設定；這三個欄位的空字串會回退到英文，而不是清空標籤。其他 About 內文和 AI 行文字的呈現方式不同，不能一概認為所有設定都支援 HTML。
 

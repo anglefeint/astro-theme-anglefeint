@@ -224,6 +224,17 @@ This page covers common commands and first operations. Open a tutorial or field 
 
 Find unfamiliar fields in the [configuration index](https://demo.anglefeint.com/en/blog/config-reference/). Changing interface messages does not translate content. Both configuration and content changes require rebuilding and redeploying.
 
+### DL Data
+
+New starters include three editable topics with 34 records. Upgrades keep your archive unchanged. Each file in `src/settings/dl-data/` contains one topic, including its records, views and translations. Import files in `src/settings/dl-data.ts` and order them in `topics`. Missing translations use the original text.
+
+After upgrading to a version with JSON topic support, preview the optional import, then run it. Existing files are skipped. Restart the dev server.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
+
 <a id="upgrade"></a>
 
 ## 7. Upgrade an existing blog
