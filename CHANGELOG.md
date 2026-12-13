@@ -13,6 +13,10 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.44.4] - 2026-12-13
+
+- Open Data Directory on the plain DL Data landing page at widths up to 720px. Keep Files for record, topic and search links.
+
 ## [0.44.3] - 2026-12-13
 
 - Generate a separate 1200×630 JPEG for local Post, Fragment and site sharing images. Preserve the full foreground and fill spare space with a blurred background. The encoder targets 500 KB.

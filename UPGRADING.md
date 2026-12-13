@@ -10,6 +10,10 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.44.4 — Mobile DL Data navigation
+
+Run `npm run upgrade`, rebuild and redeploy. The [DL Data](docs/DL_DATA.md) landing page now opens the directory on mobile. Existing topics and settings need no changes. [中文说明](translations/docs/DL_DATA.zh-CN.md)
+
 ## 0.44.3 — Compressed sharing images
 
 Run `npm run upgrade` and redeploy the complete build, including `_social/custom/`. Keep your existing local `ogImage` and `site.ogImage` paths. The theme now creates separate 1200×630 JPEGs even when automatic text cards are off. Animated images use their first frame. External HTTPS URLs remain direct links. No migration or manual resizing is required.

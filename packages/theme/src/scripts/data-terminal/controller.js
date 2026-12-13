@@ -51,7 +51,9 @@ export function initDataTerminal() {
   let session;
   let sourceTabs;
   const docked = new Map();
-  const panes = mountPanes(root, events.signal);
+  const landing =
+    !location.pathname.slice(base.length) && !navigationParams(new URL(location.href)).size;
+  const panes = mountPanes(root, events.signal, landing ? 'directory' : 'files');
   let opening = false;
   const readState = () => {
     const url = new URL(location.href);

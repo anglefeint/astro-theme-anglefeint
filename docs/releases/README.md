@@ -29,7 +29,7 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.44.3](./0.44.3.md), automatic compression for custom sharing images. Delivery identities belong to the GitHub Release.
+Current release source: [0.44.4](./0.44.4.md), directory-first mobile entry for DL Data. Delivery identities belong to the GitHub Release.
 
 Previous release source: [0.44.2](./0.44.2.md), sharing image metadata and AI authoring guidance. Delivery identities belong to the GitHub Release.
 

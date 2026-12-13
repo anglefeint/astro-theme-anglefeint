@@ -1,5 +1,5 @@
 // Keep the same mounted panels, selection and Atlas position across layouts.
-export function mountPanes(root, signal) {
+export function mountPanes(root, signal, initialMobilePane) {
   const mobile = matchMedia('(max-width: 720px)');
   function show(pane) {
     if (pane) root.dataset.pane = pane;
@@ -23,7 +23,8 @@ export function mountPanes(root, signal) {
   function reset() {
     show(mobile.matches ? 'files' : '');
   }
-  reset();
+  if (mobile.matches) show(initialMobilePane);
+  else reset();
   mobile.addEventListener?.('change', reset, { signal });
   return {
     show,

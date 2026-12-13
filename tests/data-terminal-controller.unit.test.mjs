@@ -373,5 +373,19 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     assert.equal(secondFrame.src, 'about:blank');
     initDataTerminal();
     assert.equal(viewers().length, 0);
+    assert.equal(root.dataset.pane, undefined);
+
+    globalThis.matchMedia = (query) => ({ matches: query === '(max-width: 720px)' });
+    for (const [path, expected] of [
+      [initialPath, initialPath === '/en/data/' ? 'directory' : 'files'],
+      ['/en/data/?dir=computing', 'files'],
+      ['/en/data/?q=Source', 'files'],
+      ['/en/data/#record=AF-000002', 'files'],
+    ]) {
+      f.event(f.window, 'pagehide');
+      globalThis.location = new URL(path, 'https://example.test');
+      initDataTerminal();
+      assert.equal(root.dataset.pane, expected, path);
+    }
   });
 }

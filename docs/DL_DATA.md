@@ -128,7 +128,7 @@ Open DL Data from the shared header. Desktop shows the directory, Files, Knowled
 
 The first reader opens centered. More readers cascade and keep their own positions and tabs. Closing the last resets the cascade. Maximizing covers the shared header and footer inside the visible glass. The menu has an opaque background so terminal output cannot show through it.
 
-At 720px and below, the touch bar switches among the directory, files, Atlas and terminal, and offers random discovery. Use Search in the terminal. Exit search restores the previous selection when available. On desktop F2 and F5 toggle larger views. See [visual ownership](VISUAL_SYSTEMS.md#dl-data-bodydata-terminal-page).
+At 720px and below, opening the plain DL Data URL starts in Data Directory so readers can choose a topic. Selecting a record switches to Files. Direct record, topic and search links still start in Files. The touch bar switches among the directory, files, Atlas and terminal, and offers random discovery. Use Search in the terminal. Exit search restores the previous selection when available. On desktop F2 and F5 toggle larger views. See [visual ownership](VISUAL_SYSTEMS.md#dl-data-bodydata-terminal-page).
 
 ## Source files
 
