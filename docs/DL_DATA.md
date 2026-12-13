@@ -7,6 +7,11 @@ update_triggers: [architecture-change, feature-change, config-change, visual-cha
 source_of_truth: true
 audience: [maintainer, user]
 depends_on:
+  - src/settings/dl-data.ts
+  - scripts/starter-manifest.mjs
+  - packages/theme/src/project/dl-data.mjs
+  - packages/theme/src/project/dl-topics.mjs
+  - packages/theme/src/scaffold/data-init.mjs
   - packages/theme/src/content-schema.ts
   - packages/theme/src/routes/[lang]/data/[...record].astro
   - packages/theme/src/scripts/data-terminal/model.js
@@ -39,26 +44,55 @@ sync_targets: [translations/docs/DL_DATA.zh-CN.md]
 
 DL Data opens at `/<locale>/data/`; each source retains a permanent `/<locale>/data/AF-000001/` address. The About DL Data button is temporarily an inert `aria-disabled` placeholder with no link or modal action. The shared header links to the experimental page when `theme.dlData.enabled` is true (the default). BaseHead and the generic filesystem/session, native input/renderer and read-only reader used by About are reused. DL Data supplies its own entries and source-window adapter; About's modal, window state, stored preferences and backdrop are not mounted.
 
-## Site configuration and recursive menus — 2026-12-12
+<a id="site-configuration-and-recursive-menus--2026-12-12"></a>
 
-`src/site.config.ts` is the composition entry. Its `src/settings/theme.ts` imports the archive settings from `src/settings/dl-data.ts`, which references the personal `src/data/menu.json`:
+## Portable topics
+
+The current starter source imports three editable topics in `src/settings/dl-data.ts`. The website selects the enabled languages. Keep translations with each topic and record. Missing fields use the original text. Package upgrades leave personal settings alone.
 
 ```ts
-import dataMenu from '../data/menu.json';
-// The existing dlData export in src/settings/dl-data.ts:
-export const dlData = {
-  enabled: true,
-  defaultTopic: 'evolution-of-intelligence',
-  content: {
-    records: './src/content/dl-data',
-    atlas: './src/content/dl-atlas',
-    knowledge: './src/content/dl-knowledge',
-  },
-  menu: dataMenu,
-};
+import cypherpunk from './dl-data/cypherpunk.json';
+import cyberpunk from './dl-data/cyberpunk.json';
+import espionage from './dl-data/communist-espionage.json';
+
+export const dlData = { enabled: true, topics: [cypherpunk, cyberpunk, espionage] };
 ```
 
-`enabled: false` hides the shared header destination, clears the three archive collections and generates no DL Data pages. Defaults preserve existing directories and enable the page; an empty `defaultTopic` uses the first Atlas declaration. The default is only initial navigation: record permalinks and URL directory/search state take precedence. Content paths are project-relative directories, not remote URLs or glob expressions. Restart the dev server after changing collection paths. The package owns defaults, schema, loaders, recursive renderer and view registry; the site owns its config and imported JSON/Markdown. Starter generation/upgrades do not copy the demo archive/menu or overwrite personal paths.
+Create a file such as `src/settings/dl-data/research.json`, import it and add it to `topics`. A minimal topic looks like this.
+
+```json
+{
+  "id": "research",
+  "title": "Research",
+  "translations": { "zh": { "title": "研究" } },
+  "records": [
+    {
+      "recordId": "AF-900001",
+      "title": "A Cypherpunk’s Manifesto",
+      "sourceUrl": "https://www.activism.net/cypherpunk/manifesto.html",
+      "published": "1993",
+      "translations": { "zh": { "title": "密码朋克宣言" } }
+    }
+  ]
+}
+```
+
+Menu order follows the array. The first nonempty topic opens unless `defaultTopic` or a URL selects another. Remove both the import and the entry to retire a topic. Use `topics: []` for an empty archive or `enabled: false` to hide the entry and skip its routes. Restart the dev server after changing imports or topic data.
+
+Record and entity IDs must be unique across topics. The loader derives membership from `records` and `entities`. Keep references local. Optional `sections`, recursive `children`, `relations` and `views` live in the same JSON. With no views the Atlas uses a timeline. The three starter topics contain 34 records. Only the demo registers additional topics and retired permalinks.
+
+### Installing and editing topics
+
+The three examples are Cypherpunk (6), Evolution of Cyberpunk (10) and Communist Espionage (18). A new starter gets files through `scripts/starter-manifest.mjs`. For existing projects, see [optional import](CONFIGURATION.md#optional-dl-data-examples). The command requires theme version 0.44.0 or later. Neither ordinary upgrades nor `config split` installs the examples.
+
+- The registry controls inclusion. Keeping a JSON file on disk without registering it leaves it out of the archive. Removing a registered topic removes its generated record pages unless the site preserves those IDs separately. Keep IDs stable when translating or renaming.
+- The package derives membership and order from `records` and `entities`. Use HTTPS for `sourceUrl`. The JSON adapter also accepts `id`, `url` and a numeric `year` in place of `recordId`, `sourceUrl` and `published`. Use the canonical fields for a full date.
+- Each topic can translate `title`, `subtitle`, `viewTitles`, `stageTitles`, `sectionTitles` and `sectionDescriptions` inside `translations[locale]`. Use view and section IDs as keys, and original stage headings for stages. Records accept `title`, `summary` and `note`. Entity translations use `label`. Set `titleDisplay` to `original-first` for bilingual work titles. The global locale list controls route generation and the theme supplies interface labels.
+- Each section lists its record IDs. Sections must partition the topic. Omit `children` to derive folders from sections or list works directly. Simple topics need no entities or relations. The adapter supplies a timeline and never infers historical influence. Cross-topic links and retired addresses in the demo live separately in `src/data/unlisted.json`.
+
+## Legacy content paths and recursive menus
+
+Omit `topics` to use the existing `content.records`, `content.atlas`, `content.knowledge` directories and optional `menu`. Existing sites need no migration. These paths are relative to the project root. The following separate-file examples describe this mode.
 
 Menu nodes have unique `id` values. A folder accepts `title`, `translations: { zh: '标题' }` and recursive `children`. `topicId` references an Atlas **ID**, automatically supplies its localized title and (when `children` is omitted) its chapters/works. Within a topic, `sectionId` references a declared chapter and supplies its localized name and works. A leaf contains only identity/navigation fields: `{ "id": "my-work", "recordId": "AF-000001" }`. It uses the canonical work's title and opening behavior. Empty `menu: []` derives the whole tree from Atlas topics/sections, preserving existing sites.
 
@@ -90,13 +124,15 @@ Topic `translations.<locale>` supports `title`, `subtitle`, `stageTitles` (keyed
 
 ## Current surface
 
-The page fills the viewport with the terminal as the main workspace. The shared global Header/Footer surround the page; DL Data appears in the global dropdown, while an initially empty task strip sits above the multi-panel workspace: directory, native file list, Knowledge Atlas and compact command console are visible together. Startup runs a real `ls -l` in the archive filesystem, without a fake connection delay. The reference-inspired CRT material is shared by the screen bezel, directory, header tasks and floating-window bars: mint-green phosphor, grey-white text, fine luminous rules, bracketed controls, filled selection strips, static scanlines and a rounded dark vignette. The existing block cursor remains; no flicker, animated scan sweep, distortion filter or extra font is added. External iframe content keeps its native colors rather than being filtered. There is no article introduction, metadata column or embedded white webpage on entry. Native panels are mounted on entry; external sources remain closed.
+Open DL Data from the shared header. Desktop shows the directory, Files, Knowledge Atlas and console together. A top-level folder expands or collapses without changing the selection. Selecting a work synchronizes the file list and Atlas. Double-click a file, press Enter, use Open or issue `open AF-000005` to read it. Entry and direct links select content without requesting an external source. External-only sources ask for confirmation.
 
-Selecting a source or running `open <AF-id>` opens its own bounded, non-modal source window. Multiple dialogs remain visible together. The first window in a batch uses the CSS-centred position; additional new windows cascade in bounded 44px steps. Closing the last window resets the cascade, so the next batch starts centred. Activating, minimizing or restoring an existing window preserves its position and does not advance/reset the cascade; partial closes do not reset it. It has a title, original-tab arrow, minimize/restore and close buttons. The console remains behind the window and can still accept commands. The header contains a compact source tab strip. Each opened source owns its dialog, iframe, position and minimized state; the header is a window task toolbar. Activating a task raises/restores its window without hiding the others or reloading any document. Reopening the same record selects its existing tab. Closing a tab releases that frame, closing the active tab selects an adjacent one, and closing the last tab dismisses the window. Minimize hides only that window into the header task toolbar; its task restores it at its previous position. Root entry, direct record permalinks, refresh and cached-page restoration all start with no source windows. A permalink selects the archive context only; clicking a source or issuing an explicit open/restore command creates its window.
+The first reader opens centered. More readers cascade and keep their own positions and tabs. Closing the last resets the cascade. Maximizing covers the shared header and footer inside the visible glass. The menu has an opaque background so terminal output cannot show through it.
 
-The directory and console own their scroll areas; there is no bottom-strip terminal or page-height overflow. On narrow screens the collapsible directory moves above the console and occupies at most 28dvh. The source window remains inset from the viewport edges. The same native textarea input/renderer supports IME and touch keyboards, a current-directory prompt and block cursor. Mouse navigation does not append terminal history. Reduced-motion and hidden-page cursor handling follow the existing renderer.
+At 720px and below, the touch bar switches among the directory, files, Atlas and terminal, and offers random discovery. Use Search in the terminal. Exit search restores the previous selection when available. On desktop F2 and F5 toggle larger views. See [visual ownership](VISUAL_SYSTEMS.md#dl-data-bodydata-terminal-page).
 
 ## Source files
+
+The following Markdown example applies only when `topics` is omitted.
 
 Curator-owned files live in `src/content/dl-data/*.md`, loaded by the existing `dlData` collection. The frontmatter is structured data; Markdown bodies are not rendered. A minimal entry is:
 
@@ -111,7 +147,7 @@ sourceUrl: https://example.org/document
 
 Stable IDs match `AF-` plus six digits; filenames do not determine URLs. Duplicate IDs and broken/self relations fail route generation. Categories are populated one-level slugs. `previewUrl` optionally chooses a directly readable version of the resource. Existing author, type, publication/index dates, source, summary, note, language, translation, tag and relation fields remain accepted data, but none requires a visible archive panel. Type defaults to WEBSITE; author/source/summary default empty, and dates are optional. The existing demo notes are preserved as data rather than displayed articles.
 
-Personal archive files are not starter-managed content and upgrades must not overwrite them. The package does not inject the demo's sixteen records into consumer projects. Empty collections show an empty surface. No external document is mirrored and no new dependency/backend/account is added.
+Personal archive files are not starter-managed content and upgrades must not overwrite them. Empty collections show an empty surface. No external document is mirrored and no new dependency/backend/account is added.
 
 ## Commands and navigation
 
@@ -130,6 +166,10 @@ Archive-specific `open <AF-id>`, `search`, `random`, `download` and `whoami` rem
 The initial HTML contains an inert dialog template, with no live source window or iframe. No external source request is made until a user explicitly opens a source in the interface or command line; merely loading its permalink does not open a window. The titled iframe uses no referrer and a sandbox allowing scripts, same-origin access, forms and popups, without granting top navigation. Only configured HTTPS sources are used; no arbitrary address bar or proxy is added. Closing a source tab unloads its iframe; switching tabs does not. Page exit releases every source and clears the ephemeral tab strip. Tabs are not persisted to storage or automatically reopened on a root entry. The external-tab arrow remains available for sources that prohibit framing or require unsupported browser capabilities. A load event is never treated as proof that remote content rendered successfully. Escape closes the source window while focus is in the host page; the close button remains accessible above cross-origin iframe content.
 
 External availability and browser appearance remain user acceptance concerns under [Validation policy](VALIDATION_POLICY.md).
+
+## Design history
+
+The dated notes below describe successive revisions. For current behavior use [Current surface](#current-surface) and [Portable topics](#portable-topics).
 
 ## Design revision — 2026-12-09
 

@@ -1,5 +1,8 @@
 // Seed these user-owned modules in new starters; consumer upgrades never rewrite them.
 export const STARTER_SETTINGS_FILES = [
+  ...['cypherpunk', 'cyberpunk', 'communist-espionage'].map(
+    (name) => `src/settings/dl-data/${name}.json`
+  ),
   ...['site', 'theme', 'social', 'music', 'dl-data'].map((name) => `src/settings/${name}.ts`),
   ...['index', 'en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru'].map(
     (name) => `src/settings/locales/${name}.ts`
@@ -10,7 +13,7 @@ export const STARTER_SETTINGS_FILES = [
 export const STARTER_SOURCE_OVERRIDES = {
   'src/site.config.ts': 'scripts/starter-templates/site.config.ts.template',
   ...Object.fromEntries(
-    STARTER_SETTINGS_FILES.map((file) => [
+    STARTER_SETTINGS_FILES.filter((file) => file.endsWith('.ts')).map((file) => [
       file,
       file.replace('src/settings/', 'scripts/starter-templates/settings/') + '.template',
     ])

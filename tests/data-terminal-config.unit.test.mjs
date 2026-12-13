@@ -1,8 +1,8 @@
+import { expandTopics } from '../packages/theme/src/project/dl-topics.mjs';
+import { demoArchive } from './fixtures/data-topics.mjs';
 import { URL } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
-import yaml from 'js-yaml';
 import { normalizeDataTerminal } from '../packages/theme/src/project/dl-data.mjs';
 import { resolveDataMenu } from '../packages/theme/src/scripts/data-terminal/menu.js';
 import { localizeTopics } from '../packages/theme/src/scripts/data-terminal/i18n/topics.js';
@@ -132,22 +132,7 @@ test('section and view translations belong to arbitrary topics, without category
 });
 
 test('configured demo menu and each localized Atlas contain exactly the same canonical works', async () => {
-  const json = async (directory) =>
-    Promise.all(
-      (await readdir(directory)).map(async (f) =>
-        JSON.parse(await readFile(new URL(f, directory), 'utf8'))
-      )
-    );
-  const topics = await json(new URL('../src/content/dl-atlas/', import.meta.url));
-  const recordsDirectory = new URL('../src/content/dl-data/', import.meta.url);
-  const records = await Promise.all(
-    (await readdir(recordsDirectory)).map(async (f) =>
-      yaml.load((await readFile(new URL(f, recordsDirectory), 'utf8')).split('---')[1])
-    )
-  );
-  const menu = JSON.parse(
-    await readFile(new URL('../src/data/menu.json', import.meta.url), 'utf8')
-  );
+  const { topics, records, menu } = await demoArchive();
   for (const locale of ['en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru']) {
     const localized = localizeTopics(topics, locale);
     const tree = resolveDataMenu(menu, localized, records, locale);
@@ -162,4 +147,26 @@ test('configured demo menu and each localized Atlas contain exactly the same can
         );
     }
   }
+});
+
+test('a self-contained topic defaults to a timeline and keeps untranslated fields', () => {
+  const single = {
+    id: 'notes',
+    title: 'Notes',
+    records: [{ id: 'AF-900000', title: 'First', url: 'https://example.org/', year: 1990 }],
+  };
+  const { atlas, records, knowledge } = expandTopics([single]);
+  assert.equal(records[0].published, '1990');
+  assert.equal(records[0].sourceUrl, 'https://example.org/');
+  assert.equal(localizeTopics(atlas, 'ja')[0].title, 'Notes');
+  assert.deepEqual(atlas[0].views, [{ id: 'timeline', type: 'timeline' }]);
+  assert.deepEqual(knowledge[0].relations, []);
+  assert.deepEqual(flatten(resolveDataMenu([], atlas, records)), ['AF-900000']);
+  assert.throws(() => expandTopics([single, single]), /duplicate/);
+  assert.throws(
+    () => expandTopics([{ ...single, relations: [{ from: 'AF-900000', to: 'missing' }] }]),
+    /endpoint/
+  );
+  assert.deepEqual(expandTopics([]).records, []);
+  assert.equal(normalizeDataTerminal().topics, undefined);
 });

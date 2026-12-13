@@ -29,5 +29,20 @@ export function normalizeDataTerminal(input = {}) {
       throw new Error(`theme.dlData.content.${name} must be a project-relative directory.`);
   }
   if (!Array.isArray(config.menu)) throw new Error('theme.dlData.menu must be an array.');
+  if (config.topics !== undefined) {
+    if (!Array.isArray(config.topics)) throw new Error('theme.dlData.topics must be an array.');
+    for (const topic of config.topics) {
+      if (!topic?.id || !topic.title?.trim() || !Array.isArray(topic.records))
+        throw new Error('Each DL Data topic needs an id, title and records array.');
+    }
+    config.menu = config.topics
+      .filter((topic) => topic.records.length)
+      .map(({ id, children }) => ({
+        id,
+        topicId: id,
+        children,
+      }));
+    if (!config.defaultTopic) config.defaultTopic = config.menu[0]?.id ?? '';
+  }
   return config;
 }

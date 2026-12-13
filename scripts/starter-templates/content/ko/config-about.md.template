@@ -4,7 +4,7 @@ title: '설정 사전: About'
 subtitle: '개인 소개, 연락처, 도구 패널과 Hacker 터미널입니다.'
 description: '실제 코드로 About 콘텐츠, 문구, 도구, 효과의 기본값·제한과 현재 미사용 구형 필드를 조회합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -118,7 +118,9 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/sit
 
 `scriptsPath`는 /home/me/notes처럼 / 시작의 짧은 절대 가상 디렉터리를 권장합니다. 줄바꿈·널·파일 충돌 경로는 피하세요. .·..·중복 슬래시를 정규화하며 1024자 초과·불법 제어 문자는 가상 파일 초기화를 실패시킬 수 있습니다. shell을 실행하거나 서버 임의 디렉터리를 읽지 않습니다. 현재 언어 글·`about.md`만 사용하며 All Scripts는 사용자 스크립트 실행 목록이 아닙니다.
 
-About의 DL Data 버튼은 현재 동작하지 않는 자리표시자입니다. 개발 중인 터미널은 `/<locale>/data/`에서 직접 접근할 수 있으며 npm에 아직 배포되지 않았습니다. 자료는 `src/content/dl-data/*.md`에서 관리합니다. 이전 애니메이션 제목 설정은 적용되지 않습니다. AI의 model·latency는 정적 표시입니다. 실제 정보로 바꾸거나 데모임을 명시하세요.
+About 버튼은 비활성 상태입니다. DL Data를 활성화했다면 사이트 메뉴에서 여세요. 이전 다운로드 애니메이션 설정은 적용되지 않습니다. [DL Data](/ko/blog/config-reference/#dl-data) · `/ko/data/`
+
+AI의 model·latency는 정적 표시입니다. 실제 정보로 바꾸거나 데모임을 명시하세요.
 
 Help 통계 세 문구는 스크립트가 패널 HTML에 합치므로 신뢰하는 짧은 일반 텍스트만 쓰고 외부 입력을 넣지 마세요. 빈 문자열은 영어 대체이며 라벨 비우기가 아닙니다. 다른 본문·AI 행과 렌더링이 다르므로 모든 설정이 HTML을 지원한다고 생각하지 마세요.
 

@@ -4,7 +4,7 @@ title: 'Справочник настроек: где изменить нужн�
 subtitle: 'Поиск по странице, функции и полному пути'
 description: 'Указатель модулей настройки, полных путей, состояний полей и правил объединения.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -15,6 +15,19 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 При первом знакомстве следуйте [восьми руководствам](/ru/blog/starter-guide-1-configure-your-site/#tutorial-order): установка → статьи → изображения → Fragments → страницы и функции → комментарии → языки → публикация. Необязательно включать все дополнительные функции. Справочник позволяет находить отдельные поля по мере необходимости, без чтения всей таблицы путей подряд.
 
 Готовы разделы: [главная](/ru/blog/config-home/), [Blog List и списки тегов](/ru/blog/config-blog-list/), [страница статьи](/ru/blog/config-article/), [Fragments](/ru/blog/config-fragments/), [About](/ru/blog/config-about/), [Decoder](/ru/blog/config-decoder/), [музыкальный проигрыватель](/ru/blog/config-music/), [Giscus](/ru/blog/config-comments/), [языки и резервные значения](/ru/blog/config-languages/), [поиск и обнаружение контента](/ru/blog/config-search/), [GA4 и дополнения для ИИ](/ru/blog/config-analytics-ai/), [сайт и общие элементы интерфейса](/ru/blog/config-site-chrome/), [терминал](/ru/blog/config-terminal/).
+
+## DL Data
+
+Новый шаблон содержит три редактируемые темы и 34 записи. Обновление сохраняет ваш архив. Каждый файл JSON в `src/settings/dl-data/` содержит материалы, представления и переводы одной темы. Импортируйте файлы в `src/settings/dl-data.ts` и задайте порядок в массиве `topics`. При отсутствии перевода отображается оригинал.
+
+По умолчанию `theme.dlData.enabled` включён. Значение `false` убирает ссылку и страницы. Если в `theme.dlData.defaultTopic` нет ID, откроется первая непустая тема. Значение `[]` в `theme.dlData.topics` очищает список. Если поле пропущено, используются старые каталоги.
+
+Обновив пакет до версии с поддержкой тем JSON, проверьте изменения и при желании импортируйте примеры. Существующие файлы пропускаются. Перезапустите сервер разработки.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
 
 ## Поиск по странице или функции
 

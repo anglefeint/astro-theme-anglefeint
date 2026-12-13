@@ -4,7 +4,7 @@ title: '設定リファレンス：About'
 subtitle: '自己紹介、連絡先、ツールパネル、Hacker ターミナル。'
 description: 'About の内容、文面、ツール、効果を実装に基づいて調べ、既定値、制約、現在未使用の旧項目を示します。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -118,7 +118,9 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 scriptsPath は /home/me/notes のような / 始まりの短い絶対仮想パスを推奨し、改行・null・ファイル競合を避けます。.・..・連続 / を正規化します。1024文字超や不正制御文字は初期化失敗の原因です。shell 実行や任意サーバー参照はしません。現在言語の生成記事と about.md を読み、All Scripts は任意スクリプト実行リストではありません。
 
-About の DL Data ボタンは現在操作しないプレースホルダーです。開発中の端末は `/<locale>/data/` から直接利用でき、npm には未公開です。資料は `src/content/dl-data/*.md` で管理します。旧アニメーションのタイトル設定は使いません。 AI の model・latency は静的表示です。実際の情報に変えるかデモと明示してください。
+About のボタンは無効です。DL Data が有効な場合はサイトのナビゲーションから開きます。旧ダウンロードアニメーションの設定は使われません。 [DL Data](/ja/blog/config-reference/#dl-data) · `/ja/data/`
+
+AI の model・latency は静的表示です。実際の情報に変えるかデモと明示してください。
 
 Help の3統計文は script が HTML に組み込むため、信頼する短い純テキストを指定し、外部入力を入れないでください。空は英語へ戻りラベル消去ではありません。本文・AI 行とは異なり、全設定が HTML 対応とは限りません。
 

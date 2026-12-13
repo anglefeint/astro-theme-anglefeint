@@ -11,28 +11,57 @@ depends_on: [docs/DL_DATA.md]
 
 # DL Data
 
-入口为 `/<语言>/data/`，每份资料保留 `/<语言>/data/AF-000001/` 永久地址。About 快捷入口打开独立页面。复用 BaseHead 及 About 使用的通用虚拟文件系统、会话、原生输入／呈现和只读阅读器；DL Data 提供独立文件条目与资料窗口适配器，不挂载 About 弹窗、窗口状态、存储偏好或背景。
+入口为 `/<语言>/data/`，每份资料保留 `/<语言>/data/AF-000001/` 永久地址。默认从全局导航进入。About 侧栏的同名按钮仍标记为 `aria-disabled`，点击不会打开页面。复用 BaseHead 及 About 使用的通用虚拟文件系统、会话、原生输入／呈现和只读阅读器；DL Data 提供独立文件条目与资料窗口适配器，不挂载 About 弹窗、窗口状态、存储偏好或背景。
 
-## 站点配置与递归菜单 — 2026-12-12
+<a id="站点配置与递归菜单--2026-12-12"></a>
 
-`src/site.config.ts` 是统一组装入口。`src/settings/theme.ts` 导入 `src/settings/dl-data.ts` 的档案设置，后者引用个人文件 `src/data/menu.json`：
+## 独立专题
+
+新站点的 `src/settings/dl-data.ts` 默认导入密码朋克、赛博朋克的演进、共产主义间谍活动三个专题。全站语言配置决定生成哪些语言的页面。专题和资料各自在 JSON 内维护翻译，缺少的字段沿用原文。升级主题包不会改写个人设置。
 
 ```ts
-import dataMenu from '../data/menu.json';
-// src/settings/dl-data.ts 已有的 dlData 导出：
-export const dlData = {
-  enabled: true,
-  defaultTopic: 'evolution-of-intelligence',
-  content: {
-    records: './src/content/dl-data',
-    atlas: './src/content/dl-atlas',
-    knowledge: './src/content/dl-knowledge',
-  },
-  menu: dataMenu,
-};
+import cypherpunk from './dl-data/cypherpunk.json';
+import cyberpunk from './dl-data/cyberpunk.json';
+import espionage from './dl-data/communist-espionage.json';
+
+export const dlData = { enabled: true, topics: [cypherpunk, cyberpunk, espionage] };
 ```
 
-`enabled: false` 隐藏全局 Header 入口，清空三类档案集合，并且不生成 DL Data 页面。默认开启并沿用现有内容目录；空 `defaultTopic` 使用第一个 Atlas 声明。默认主题只控制初次导航，资料永久链接和 URL 中的目录、搜索状态优先。内容路径是相对于工程根目录的目录，不能使用远程 URL 或 glob 表达式。修改集合路径后重启开发服务器。默认值、类型、加载器、递归渲染器和视图注册表归主题包所有；配置与导入的 JSON/Markdown 归站点所有。Starter 不复制 demo 档案或菜单，升级不覆盖个人内容路径。
+在 `src/settings/dl-data/` 下新建 `research.json`，导入后加入 `topics` 数组即可。最小示例如下。
+
+```json
+{
+  "id": "research",
+  "title": "Research",
+  "translations": { "zh": { "title": "研究" } },
+  "records": [
+    {
+      "recordId": "AF-900001",
+      "title": "A Cypherpunk’s Manifesto",
+      "sourceUrl": "https://www.activism.net/cypherpunk/manifesto.html",
+      "published": "1993",
+      "translations": { "zh": { "title": "密码朋克宣言" } }
+    }
+  ]
+}
+```
+
+数组顺序决定左侧菜单顺序。未指定 `defaultTopic` 且 URL 没有指定内容时，默认进入第一个非空专题。移除专题时同时删除导入语句和数组项。用 `topics: []` 清空，用 `enabled: false` 隐藏入口并停止生成页面。修改导入或专题数据后重启开发服务。
+
+资料和实体 ID 在各专题间必须唯一。系统从 `records` 和 `entities` 推导归属。引用保留在专题内。章节 `sections`、递归子目录 `children`、关系 `relations`、视图 `views` 均可写在同一个 JSON 中。省略视图时默认使用时间轴。新站点共 34 份资料，只有 Demo 额外导入其他专题和已撤下的旧链接。
+
+### 导入与维护
+
+当前 Starter 源码通过 `scripts/starter-manifest.mjs` 提供密码朋克 6 份、赛博朋克的演进 10 份、共产主义间谍活动 18 份。已有项目请参阅[可选导入说明](CONFIGURATION.zh-CN.md#可选导入-dl-data-示例)。请先将项目中的主题包升级到 0.44.0 或更高版本。普通升级和 `config split` 都不会导入示例。
+
+- 只有注册到数组的文件才会显示。移除专题后，对应资料页面也会停止生成，除非站点另外保留这些 ID。翻译、改名时保留原 ID。
+- `records` 和 `entities` 决定归属与顺序。`sourceUrl` 使用 HTTPS。JSON 也接受 `id`、`url`、数字 `year` 作为 `recordId`、`sourceUrl`、`published` 的简写。完整日期使用 `published`。
+- 专题的 `translations[locale]` 支持 `title`、`subtitle`、`viewTitles`、`stageTitles`、`sectionTitles`、`sectionDescriptions`。视图和章节用 ID 作键，阶段用原始标题作键。资料可翻译 `title`、`summary`、`note`，实体可翻译 `label`。需要原名加译名时设 `titleDisplay` 为 `original-first`。全局语言列表决定生成哪些路由，主题提供操作界面译文。
+- 使用章节时，每份资料必须且只能归入一章。省略 `children` 时自动按章节展开，没有章节就直接列出资料。简单专题无需实体或关系，默认时间轴不会推断历史影响。Demo 的跨专题引用与旧链接由 `src/data/unlisted.json` 单独维护。
+
+## 旧版内容目录与递归菜单
+
+省略 `topics` 时仍使用 `content.records`、`content.atlas`、`content.knowledge` 三个相对项目根目录的路径和可选的 `menu`。已有站点无需迁移。下面的分文件示例适用于这种模式。
 
 菜单节点使用唯一 `id`。文件夹支持 `title`、`translations: { zh: '标题' }` 与递归 `children`。`topicId` 引用 Atlas **ID**，继承其本地化标题；不写 `children` 时自动使用该主题的章节／资料。在主题内部，`sectionId` 引用已声明的章节，继承其本地化标题与资料。叶子只引用规范资料，例如 `{ "id": "my-work", "recordId": "AF-000001" }`，标题与打开行为均来自原资料。`menu: []` 自动从全部 Atlas 主题／章节生成目录，兼容既有站点。
 
@@ -64,13 +93,15 @@ export const dlData = {
 
 ## 当前界面
 
-页面铺满视口，以终端为主要工作区。顶部只有 DL Data 与返回链接，下面是目录和占满剩余区域的磷光绿终端。启动执行虚拟档案文件系统中真实的 `ls -l`，没有模拟连接等待。参考图的 CRT 材质统一用于屏幕边框、目录、header 任务项和浮窗标题栏：薄荷绿磷光、灰白正文、细亮边框、方括号控件、实底选中条、静态扫描线与圆角暗边。保留原块状光标，不添加闪烁、动态扫光、扭曲滤镜或字体；外部 iframe 保留原站颜色。进入页面不显示文章介绍、元数据栏或白色外部网页。
+从全局导航进入 DL Data。桌面端同时展示目录、文件、知识图集和终端。单击顶层目录只展开或收起，选中资料后文件和图集联动。双击文件、按 Enter、点击打开或输入 `open AF-000005` 即可阅读。首次进入和直接访问资料链接时只选中内容。只能外部打开的资料会先请求确认。
 
-点击资料或输入 `open <AF编号>` 后，为该资料打开独立的非模态浮窗；多个窗口可以同时显示；同一批窗口首个居中，后续新窗口按有界的 44px 步长错位展开；全部关闭后重置，下次再次从中央开始。置顶／最小化／恢复已有窗口保留位置，不推进或重置偏移，部分关闭也不重置，提供标题、原站箭头、最小化／还原和关闭按钮。终端仍在窗口后方，可以继续接收命令。header 提供窗口任务栏，每份资料拥有自己的 dialog、iframe、位置和最小化状态。点击顶部任务只置顶／恢复对应窗口，不隐藏其他窗口、不重载网页；重复打开同一资料会找到已有窗口。关闭标签会卸载对应 iframe，关闭当前标签会选中相邻项，关闭最后一项才收起窗口。最小化仅将该窗口收起到顶部任务栏，点击对应项恢复原位置，其余窗口不受影响。根入口、资料永久链接、刷新及缓存返回均不默认打开窗口。永久链接只选中资料上下文，点击资料或明确执行打开／恢复命令后才创建窗口。
+首个阅读窗口居中，其余窗口错位展开，各自保留位置和标签。全部关闭后重新居中。最大化会在可见屏幕内覆盖全局页头和页脚。展开的菜单使用不透明底色，防止终端文字透出。
 
-目录和终端各自滚动，不再使用底部窄条终端，也不会撑出整个页面的高度。窄屏可折叠目录移至终端上方，最多占 28dvh；资料窗口与视口边缘保持间距。原生 textarea 输入／渲染器支持输入法、触屏键盘、当前目录提示符和块状光标。鼠标浏览不追加命令记录，减少动态和页面隐藏时的光标处理沿用已有终端。
+宽度不超过 720px 时，触控栏可切换目录、文件、图集和终端，并提供随机发现。在终端使用搜索。退出搜索时优先恢复之前的选择。桌面端 F2、F5 可切换文件和图集的放大状态。
 
 ## 资料文件
+
+以下 Markdown 示例只适用于未配置 `topics` 的旧版目录模式。
 
 资料属于作者，保存在 `src/content/dl-data/*.md`，由现有 `dlData` 集合加载。使用结构化 frontmatter，不渲染 Markdown 正文。最小条目：
 
@@ -85,7 +116,7 @@ sourceUrl: https://example.org/document
 
 编号为 `AF-` 加六位数字，保持稳定；文件名不决定 URL。重复编号、失效关联、自关联会使路由生成失败。分类为有实际内容的单层 slug。`previewUrl` 可选择更适合阅读的版本。旧作者、类型、发表／收录日期、来源、摘要、手记、语言、翻译、标签和关联字段仍作为可选数据接受，不要求显示档案面板。类型默认 WEBSITE，作者／来源／摘要默认空，日期可省略。已有 demo 手记保留为数据，不作为文章显示。
 
-个人资料不进入 starter 托管清单，升级不得覆盖。主题包不会为消费项目注入 demo 的 16 份资料，空集合显示空界面。不镜像外部文献，不增加依赖、后端或账户。
+个人资料不进入 starter 托管清单，升级不得覆盖。空集合显示空界面。不镜像外部文献，不增加依赖、后端或账户。
 
 ## 命令与导航
 
@@ -104,6 +135,10 @@ sourceUrl: https://example.org/document
 初始 HTML 仅包含惰性的窗口模板，没有活跃资料窗口或 iframe。用户在界面或命令行明确打开资料之前，不请求外部来源；进入资料永久链接本身不创建窗口。iframe 有资料标题，不发送 referrer；sandbox 允许脚本、同源访问、表单和弹窗，不开放顶层导航。只使用配置的 HTTPS 来源，不增加任意地址栏或代理。关闭资料标签才卸载对应 iframe，切换标签不会重新加载；页面离开释放全部来源并清空临时标签，不写入存储，也不在根入口自动恢复加载。部分来源禁止嵌入或需要 iframe 不支持的浏览器能力，原站新标签页箭头始终可用，不用 load 事件伪称渲染成功。焦点位于宿主页面时，Esc 可以关闭窗口；跨域 iframe 内容上方始终保留关闭按钮。
 
 外部可用性和浏览器视觉验收遵循[验证策略](../../docs/VALIDATION_POLICY.md)，由用户检验。
+
+## 设计历史
+
+下方按日期记录历次调整。当前行为以[当前界面](#当前界面)和[独立专题](#独立专题)为准。
 
 ## 设计修订 — 2026-12-09
 

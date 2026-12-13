@@ -92,6 +92,15 @@ export interface DataMenuNode {
 }
 
 export interface DataTerminalConfig {
+  /** Ordered, self-contained JSON collections. Omit to use legacy content paths. */
+  topics?: Array<{ id: string; title: string; records: object[]; children?: DataMenuNode[] }>;
+  /** Optional compatibility data for retired permalinks. */
+  unlisted?: {
+    records: object[];
+    entities: object[];
+    relations: object[];
+    related: Record<string, string[]>;
+  };
   enabled: boolean;
   /** Atlas topic ID, not its translated title. Empty selects the first topic. */
   defaultTopic: string;

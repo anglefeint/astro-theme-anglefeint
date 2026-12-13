@@ -1,0 +1,1317 @@
+{
+  "id": "resident-evil-universe",
+  "category": "resident-evil",
+  "title": "Resident Evil",
+  "collection": "005",
+  "kind": "universe",
+  "subtitle": "Universe Collection · Film Canon / Game Canon / Real World",
+  "rootId": "concept-resident-evil",
+  "sections": [
+    {
+      "id": "organizations",
+      "nodeId": "concept-resident-evil-organizations",
+      "number": "01",
+      "title": "Organizations & Facilities",
+      "description": "组织与设施",
+      "recordIds": ["AF-000097", "AF-000098", "AF-000099", "AF-000100"]
+    },
+    {
+      "id": "computing",
+      "nodeId": "concept-resident-evil-computing",
+      "number": "02",
+      "title": "Artificial Intelligence & Computing",
+      "description": "人工智能与计算",
+      "recordIds": ["AF-000101", "AF-000102", "AF-000103", "AF-000104"]
+    },
+    {
+      "id": "biotechnology",
+      "nodeId": "concept-resident-evil-biotechnology",
+      "number": "03",
+      "title": "Biotechnology",
+      "description": "虚构生物技术",
+      "recordIds": ["AF-000105", "AF-000106", "AF-000107", "AF-000108", "AF-000109"]
+    },
+    {
+      "id": "related",
+      "nodeId": "concept-resident-evil-related",
+      "number": "04",
+      "title": "Related Records",
+      "description": "现实技术关联 · Real World",
+      "recordIds": ["AF-000110", "AF-000111", "AF-000112", "AF-000113"]
+    }
+  ],
+  "views": [
+    {
+      "id": "structure",
+      "type": "tree",
+      "title": "Universe directory"
+    }
+  ],
+  "translations": {
+    "zh": {
+      "title": "生化危机",
+      "subtitle": "虚构世界档案集 · 电影设定／游戏设定／现实世界",
+      "sectionTitles": {
+        "organizations": "组织与设施",
+        "computing": "人工智能与计算",
+        "biotechnology": "生物技术",
+        "related": "现实关联资料"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      },
+      "viewTitles": {
+        "structure": "知识结构"
+      }
+    },
+    "zh-hant": {
+      "title": "惡靈古堡",
+      "subtitle": "虛構世界檔案集 · 電影設定／遊戲設定／現實世界",
+      "sectionTitles": {
+        "organizations": "組織與設施",
+        "computing": "人工智慧與計算",
+        "biotechnology": "生物技術",
+        "related": "現實關聯資料"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      },
+      "viewTitles": {
+        "structure": "知識結構"
+      }
+    },
+    "ja": {
+      "title": "バイオハザード",
+      "subtitle": "架空世界コレクション · 映画／ゲーム／現実",
+      "sectionTitles": {
+        "organizations": "組織と施設",
+        "computing": "人工知能と計算",
+        "biotechnology": "バイオテクノロジー",
+        "related": "現実の関連資料"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      },
+      "viewTitles": {
+        "structure": "知識構造"
+      }
+    },
+    "ko": {
+      "title": "바이오하자드",
+      "subtitle": "가상 세계 컬렉션 · 영화／게임／현실",
+      "sectionTitles": {
+        "organizations": "조직과 시설",
+        "computing": "인공지능과 컴퓨팅",
+        "biotechnology": "생명공학",
+        "related": "현실 관련 자료"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      },
+      "viewTitles": {
+        "structure": "지식 구조"
+      }
+    },
+    "de": {
+      "title": "Resident Evil",
+      "subtitle": "Fiktives Universum · Film / Spiel / reale Welt",
+      "sectionTitles": {
+        "organizations": "Organisationen und Einrichtungen",
+        "computing": "KI und Informatik",
+        "biotechnology": "Biotechnologie",
+        "related": "Verwandte reale Quellen"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      },
+      "viewTitles": {
+        "structure": "Wissensstruktur"
+      }
+    },
+    "es": {
+      "title": "Resident Evil",
+      "subtitle": "Universo ficticio · Cine / Juego / Mundo real",
+      "sectionTitles": {
+        "organizations": "Organizaciones e instalaciones",
+        "computing": "IA y computación",
+        "biotechnology": "Biotecnología",
+        "related": "Referencias del mundo real"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      },
+      "viewTitles": {
+        "structure": "Estructura del conocimiento"
+      }
+    },
+    "pt-br": {
+      "title": "Resident Evil",
+      "subtitle": "Universo fictício · Cinema / Jogo / Mundo real",
+      "sectionTitles": {
+        "organizations": "Organizações e instalações",
+        "computing": "IA e computação",
+        "biotechnology": "Biotecnologia",
+        "related": "Referências do mundo real"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      },
+      "viewTitles": {
+        "structure": "Estrutura do conhecimento"
+      }
+    },
+    "ru": {
+      "title": "Обитель зла",
+      "subtitle": "Вымышленная вселенная · Фильм / Игра / Реальный мир",
+      "sectionTitles": {
+        "organizations": "Организации и объекты",
+        "computing": "ИИ и вычисления",
+        "biotechnology": "Биотехнологии",
+        "related": "Реальные связанные материалы"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      },
+      "viewTitles": {
+        "structure": "Структура знаний"
+      }
+    },
+    "en": {
+      "sectionTitles": {
+        "organizations": "Organizations & Facilities",
+        "computing": "Artificial Intelligence & Computing",
+        "biotechnology": "Biotechnology",
+        "related": "Related Records"
+      },
+      "sectionDescriptions": {
+        "organizations": "",
+        "computing": "",
+        "biotechnology": "",
+        "related": ""
+      },
+      "viewTitles": {
+        "structure": "Knowledge structure"
+      }
+    }
+  },
+  "records": [
+    {
+      "recordId": "AF-000097",
+      "title": "Umbrella Corporation",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/spencers-letter.html",
+      "openMode": "iframe",
+      "continuity": ["Film Canon", "Game Canon"],
+      "summary": "A fictional pharmaceutical and biotechnology corporation with separate game and Anderson-film histories.",
+      "edition": "Game reference: a translated in-game letter about founding Umbrella; the film counterpart has separate continuity.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/spencers-letter.html",
+        "https://residentevil.fandom.com/wiki/Umbrella_Corporation",
+        "https://www.sonypictures.com/movies/residentevilretribution"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "保护伞公司：电影与游戏共享名称的虚构企业，两套历史不能混写。",
+          "title": "保护伞公司"
+        },
+        "zh-hant": {
+          "title": "保護傘公司"
+        },
+        "ja": {
+          "title": "アンブレラ社"
+        },
+        "ko": {
+          "title": "엄브렐러 코퍼레이션"
+        },
+        "de": {
+          "title": "Umbrella Corporation"
+        },
+        "es": {
+          "title": "Corporación Umbrella"
+        },
+        "pt-br": {
+          "title": "Corporação Umbrella"
+        },
+        "ru": {
+          "title": "Корпорация Umbrella"
+        }
+      },
+      "tags": ["resident-evil", "organizations", "film-canon", "game-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000098",
+      "title": "The Hive",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/anderson-movie-analysis-1.html#History",
+      "openMode": "iframe",
+      "continuity": ["Film Canon"],
+      "summary": "The underground Umbrella research complex beneath Raccoon City in the Anderson films.",
+      "edition": "Film reference: the Hive in the Anderson-film history analysis, not a dedicated technical specification.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/anderson-movie-analysis-1.html",
+        "https://residentevil.fandom.com/wiki/The_Hive_(Anderson)"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "蜂巢：安德森电影系列中位于浣熊市地下的保护伞研究设施。",
+          "title": "蜂巢"
+        },
+        "zh-hant": {
+          "title": "蜂巢"
+        },
+        "ja": {
+          "title": "ハイブ"
+        },
+        "ko": {
+          "title": "하이브"
+        },
+        "de": {
+          "title": "Der Hive"
+        },
+        "es": {
+          "title": "La Colmena"
+        },
+        "pt-br": {
+          "title": "A Colmeia"
+        },
+        "ru": {
+          "title": "«Улей»"
+        }
+      },
+      "tags": ["resident-evil", "organizations", "film-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000099",
+      "title": "Umbrella Prime",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/anderson-movie-analysis-1.html#History",
+      "openMode": "iframe",
+      "continuity": ["Film Canon"],
+      "summary": "The underwater testing complex of Resident Evil: Retribution, containing simulated urban environments.",
+      "edition": "Film reference: the Umbrella Prime history section in the Anderson-film analysis; the Sony film page remains corroborating provenance.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/anderson-movie-analysis-1.html",
+        "https://www.sonypictures.com/movies/residentevilretribution"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "保护伞 Prime：电影《惩罚》中的水下模拟实验基地，以城市环境测试生物兵器。",
+          "title": "保护伞 Prime"
+        },
+        "zh-hant": {
+          "title": "保護傘 Prime"
+        },
+        "ja": {
+          "title": "アンブレラ・プライム"
+        },
+        "ko": {
+          "title": "엄브렐러 프라임"
+        },
+        "de": {
+          "title": "Umbrella Prime"
+        },
+        "es": {
+          "title": "Umbrella Prime"
+        },
+        "pt-br": {
+          "title": "Umbrella Prime"
+        },
+        "ru": {
+          "title": "Umbrella Prime"
+        }
+      },
+      "tags": ["resident-evil", "organizations", "film-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000100",
+      "title": "Raccoon City",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/report-after-raccoon-citys-collapse.html",
+      "openMode": "iframe",
+      "continuity": ["Film Canon", "Game Canon"],
+      "summary": "A fictional city at the centre of Umbrella outbreaks, with distinct game and film versions.",
+      "edition": "Game reference: an in-game report on Raccoon City. The city in the Anderson films belongs to a separate continuity.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/report-after-raccoon-citys-collapse.html",
+        "https://residentevil.fandom.com/wiki/Raccoon_City",
+        "https://residentevil.fandom.com/wiki/The_Hive_(Anderson)"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "浣熊市：保护伞灾难的核心城市；游戏与电影中的年代、地理和事件分别理解。",
+          "title": "浣熊市"
+        },
+        "zh-hant": {
+          "title": "拉昆市"
+        },
+        "ja": {
+          "title": "ラクーンシティ"
+        },
+        "ko": {
+          "title": "라쿤 시티"
+        },
+        "de": {
+          "title": "Raccoon City"
+        },
+        "es": {
+          "title": "Raccoon City"
+        },
+        "pt-br": {
+          "title": "Raccoon City"
+        },
+        "ru": {
+          "title": "Раккун-Сити"
+        }
+      },
+      "tags": ["resident-evil", "organizations", "film-canon", "game-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000101",
+      "title": "Red Queen",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/anderson-movie-analysis-1.html#History",
+      "openMode": "iframe",
+      "continuity": ["Film Canon"],
+      "summary": "The Anderson-film artificial intelligence that controls the Hive and enforces containment decisions.",
+      "edition": "Film reference: Red Queen containment decisions in the Anderson-film history analysis. The game system remains a separate record.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/anderson-movie-analysis-1.html",
+        "https://residentevil.fandom.com/wiki/Red_Queen_(Anderson)"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "红皇后：电影版蜂巢控制人工智能，其封锁决策连接设施控制与目标冲突。",
+          "title": "红皇后"
+        },
+        "zh-hant": {
+          "title": "紅皇后"
+        },
+        "ja": {
+          "title": "レッドクイーン"
+        },
+        "ko": {
+          "title": "레드 퀸"
+        },
+        "de": {
+          "title": "Die Rote Königin"
+        },
+        "es": {
+          "title": "La Reina Roja"
+        },
+        "pt-br": {
+          "title": "A Rainha Vermelha"
+        },
+        "ru": {
+          "title": "Красная королева"
+        }
+      },
+      "tags": ["resident-evil", "computing", "film-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000102",
+      "title": "White Queen",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/anderson-movie-analysis-1.html#History",
+      "openMode": "iframe",
+      "continuity": ["Film Canon"],
+      "summary": "The film-series counterpart to the Red Queen, encountered in Umbrella’s North American facility.",
+      "edition": "Film reference: the White Queen and Extinction context within the Anderson-film history analysis; this is contextual commentary, not a dedicated system profile.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/anderson-movie-analysis-1.html",
+        "https://residentevil.fandom.com/wiki/White_Queen_(Anderson)"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "白皇后：电影《灭绝》中保护伞北美设施的人工智能；不与游戏中的同名系统合并。",
+          "title": "白皇后"
+        },
+        "zh-hant": {
+          "title": "白皇后"
+        },
+        "ja": {
+          "title": "ホワイトクイーン"
+        },
+        "ko": {
+          "title": "화이트 퀸"
+        },
+        "de": {
+          "title": "Die Weiße Königin"
+        },
+        "es": {
+          "title": "La Reina Blanca"
+        },
+        "pt-br": {
+          "title": "A Rainha Branca"
+        },
+        "ru": {
+          "title": "Белая королева"
+        }
+      },
+      "tags": ["resident-evil", "computing", "film-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000103",
+      "title": "U.M.F.-013",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/umf-013.html",
+      "openMode": "iframe",
+      "continuity": ["Game Canon"],
+      "summary": "Umbrella’s computer core and research archive in The Umbrella Chronicles.",
+      "edition": "Game Canon. Project Umbrella RE:Digest is a fan-maintained archive/transcription reference, not a Capcom-operated site. Cross-checked against a secondary reference citing the game. ",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/umf-013.html",
+        "https://residentevil.fandom.com/wiki/U.M.F.-013"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "保护伞计算机核心与研究档案库，出自游戏《安布雷拉历代记》。",
+          "title": "保护伞计算机核心"
+        },
+        "zh-hant": {
+          "title": "保護傘電腦核心"
+        },
+        "ja": {
+          "title": "アンブレラのコンピュータコア"
+        },
+        "ko": {
+          "title": "엄브렐러 컴퓨터 코어"
+        },
+        "de": {
+          "title": "Umbrellas Rechnerkern"
+        },
+        "es": {
+          "title": "Núcleo informático de Umbrella"
+        },
+        "pt-br": {
+          "title": "Núcleo computacional da Umbrella"
+        },
+        "ru": {
+          "title": "Компьютерное ядро Umbrella"
+        }
+      },
+      "tags": ["resident-evil", "computing", "game-canon"],
+      "related": [],
+      "titleDisplay": "original-first"
+    },
+    {
+      "recordId": "AF-000104",
+      "title": "T-A.L.O.S.",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/talos.html",
+      "openMode": "iframe",
+      "continuity": ["Game Canon"],
+      "summary": "A fictional computer-controlled Tyrant system combining a biological body with powered armour.",
+      "edition": "Game reference: Project Umbrella translation and Japanese transcript of the T-A.L.O.S. file from The Umbrella Chronicles.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/talos.html",
+        "https://residentevil.fandom.com/wiki/Tyrant-Armored_Lethal_Organic_System"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "游戏中的计算机控制生物兵器：暴君躯体与动力装甲、控制系统结合。",
+          "title": "计算机控制的生物兵器"
+        },
+        "zh-hant": {
+          "title": "電腦控制的生物兵器"
+        },
+        "ja": {
+          "title": "コンピュータ制御の生物兵器"
+        },
+        "ko": {
+          "title": "컴퓨터 제어 생체 병기"
+        },
+        "de": {
+          "title": "Computergesteuerte Biowaffe"
+        },
+        "es": {
+          "title": "Arma bioorgánica controlada por ordenador"
+        },
+        "pt-br": {
+          "title": "Arma bio-orgânica controlada por computador"
+        },
+        "ru": {
+          "title": "Биоорганическое оружие с компьютерным управлением"
+        }
+      },
+      "tags": ["resident-evil", "computing", "game-canon"],
+      "related": [],
+      "titleDisplay": "original-first"
+    },
+    {
+      "recordId": "AF-000105",
+      "title": "Progenitor Virus",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/progenitor-virus-analysis.html",
+      "openMode": "iframe",
+      "continuity": ["Game Canon"],
+      "summary": "The fictional ancestral virus underlying Umbrella’s research in the game continuity.",
+      "edition": "Game reference: fan-maintained Progenitor Virus analysis; fictional lore, not real-world virology.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/progenitor-virus-analysis.html",
+        "https://residentevil.fandom.com/wiki/Progenitor_Virus"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "始祖病毒：游戏设定中保护伞病毒研究的重要起点；属于虚构生物学。",
+          "title": "始祖病毒"
+        },
+        "zh-hant": {
+          "title": "始祖病毒"
+        },
+        "ja": {
+          "title": "始祖ウイルス"
+        },
+        "ko": {
+          "title": "시조 바이러스"
+        },
+        "de": {
+          "title": "Progenitor-Virus"
+        },
+        "es": {
+          "title": "Virus Progenitor"
+        },
+        "pt-br": {
+          "title": "Vírus Progenitor"
+        },
+        "ru": {
+          "title": "Вирус «Прародитель»"
+        }
+      },
+      "tags": ["resident-evil", "biotechnology", "game-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000106",
+      "title": "T-Virus",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/t-virus.html",
+      "openMode": "iframe",
+      "continuity": ["Film Canon", "Game Canon"],
+      "summary": "A fictional viral weapon appearing in both continuities, with different origins and narrative rules.",
+      "edition": "Game reference: Project Umbrella transcription of the BSAA Remote Desktop t-Virus file; film continuity remains separate.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/t-virus.html",
+        "https://www.projectumbrella.net/t-virus-analysis-1.html",
+        "https://residentevil.fandom.com/wiki/Tyrant_Virus",
+        "https://www.sonypictures.com/movies/residentevilretribution"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "T 病毒：电影与游戏均有出现，但起源与作用规则存在差异，不视为同一套技术资料。",
+          "title": "T 病毒"
+        },
+        "zh-hant": {
+          "title": "T 病毒"
+        },
+        "ja": {
+          "title": "T-ウイルス"
+        },
+        "ko": {
+          "title": "T 바이러스"
+        },
+        "de": {
+          "title": "T-Virus"
+        },
+        "es": {
+          "title": "Virus T"
+        },
+        "pt-br": {
+          "title": "Vírus T"
+        },
+        "ru": {
+          "title": "Т-вирус"
+        }
+      },
+      "tags": ["resident-evil", "biotechnology", "film-canon", "game-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000107",
+      "title": "G-Virus",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/g-virus.html",
+      "openMode": "iframe",
+      "continuity": ["Game Canon"],
+      "summary": "The fictional G-virus research associated with William Birkin in the game continuity.",
+      "edition": "Game reference: Project Umbrella transcription of the BSAA Remote Desktop G-Virus file; fictional lore, not real biotechnology.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/g-virus.html",
+        "https://www.projectumbrella.net/g-virus-analysis.html",
+        "https://residentevil.fandom.com/wiki/Golgotha_Virus"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "G 病毒：游戏中与威廉·柏金研究相关的虚构病毒，区别于 T 病毒。",
+          "title": "G 病毒"
+        },
+        "zh-hant": {
+          "title": "G 病毒"
+        },
+        "ja": {
+          "title": "G-ウイルス"
+        },
+        "ko": {
+          "title": "G 바이러스"
+        },
+        "de": {
+          "title": "G-Virus"
+        },
+        "es": {
+          "title": "Virus G"
+        },
+        "pt-br": {
+          "title": "Vírus G"
+        },
+        "ru": {
+          "title": "G-вирус"
+        }
+      },
+      "tags": ["resident-evil", "biotechnology", "game-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000108",
+      "title": "Project Alice",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/anderson-movie-analysis-3.html#Alice",
+      "openMode": "iframe",
+      "continuity": ["Film Canon"],
+      "summary": "Umbrella’s fictional programme studying Alice and producing clones in the Anderson films.",
+      "edition": "Film reference: the Alice section of the Anderson-film analysis; not part of the game continuity.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/anderson-movie-analysis-3.html",
+        "https://residentevil.fandom.com/wiki/Program:_Alice"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "爱丽丝计划：电影中的人体研究与克隆计划，围绕 Alice 展开。",
+          "title": "爱丽丝计划"
+        },
+        "zh-hant": {
+          "title": "愛麗絲計畫"
+        },
+        "ja": {
+          "title": "アリス計画"
+        },
+        "ko": {
+          "title": "앨리스 프로젝트"
+        },
+        "de": {
+          "title": "Projekt Alice"
+        },
+        "es": {
+          "title": "Proyecto Alice"
+        },
+        "pt-br": {
+          "title": "Projeto Alice"
+        },
+        "ru": {
+          "title": "Проект «Элис»"
+        }
+      },
+      "tags": ["resident-evil", "biotechnology", "film-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000109",
+      "title": "Human Cloning",
+      "category": "resident-evil",
+      "type": "WEBSITE",
+      "author": "Project Umbrella RE:Digest contributors",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "www.projectumbrella.net",
+      "sourceUrl": "https://www.projectumbrella.net/anderson-movie-analysis-1.html#History",
+      "openMode": "iframe",
+      "continuity": ["Film Canon"],
+      "summary": "Umbrella’s fictional mass-production of human clones, including implanted memories, in the films.",
+      "edition": "Film reference: cloning, manufactured identities and Umbrella Prime in the Anderson-film history analysis; fictional capabilities.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://www.projectumbrella.net/anderson-movie-analysis-1.html",
+        "https://residentevil.fandom.com/wiki/Cloning"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "人类克隆：此条专指电影中保护伞批量制造人体克隆、植入记忆的设定。",
+          "title": "人类克隆"
+        },
+        "zh-hant": {
+          "title": "人類複製"
+        },
+        "ja": {
+          "title": "人間のクローン"
+        },
+        "ko": {
+          "title": "인간 복제"
+        },
+        "de": {
+          "title": "Klonen von Menschen"
+        },
+        "es": {
+          "title": "Clonación humana"
+        },
+        "pt-br": {
+          "title": "Clonagem humana"
+        },
+        "ru": {
+          "title": "Клонирование человека"
+        }
+      },
+      "tags": ["resident-evil", "biotechnology", "film-canon"],
+      "related": []
+    },
+    {
+      "recordId": "AF-000110",
+      "title": "Apache Hive",
+      "category": "resident-evil",
+      "type": "SOFTWARE",
+      "author": "Apache Software Foundation",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "hive.apache.org",
+      "sourceUrl": "https://hive.apache.org/docs/latest/introduction-to-apache-hive/",
+      "openMode": "external",
+      "continuity": ["Real World"],
+      "summary": "Apache’s SQL data warehouse for distributed storage. A name-based discovery link to The Hive, without a claimed franchise connection.",
+      "edition": "Official Apache introduction, last updated 12 December 2024; that update is not the software’s original release date.",
+      "verified": "2026-12-12",
+      "verificationSources": ["https://hive.apache.org/docs/latest/introduction-to-apache-hive/"],
+      "translations": {
+        "zh": {
+          "summary": "Apache 分布式数据仓库：与蜂巢的关联是策展中的名称联想，没有证据表明该软件源自电影。",
+          "title": "分布式数据仓库"
+        },
+        "zh-hant": {
+          "title": "分散式資料倉儲"
+        },
+        "ja": {
+          "title": "分散データウェアハウス"
+        },
+        "ko": {
+          "title": "분산 데이터 웨어하우스"
+        },
+        "de": {
+          "title": "Verteiltes Data Warehouse"
+        },
+        "es": {
+          "title": "Almacén de datos distribuido"
+        },
+        "pt-br": {
+          "title": "Armazém de dados distribuído"
+        },
+        "ru": {
+          "title": "Распределённое хранилище данных"
+        }
+      },
+      "tags": ["resident-evil", "related", "real-world"],
+      "related": [],
+      "titleDisplay": "original-first"
+    },
+    {
+      "recordId": "AF-000111",
+      "title": "AI Alignment",
+      "category": "resident-evil",
+      "type": "PAPER",
+      "author": "Dario Amodei et al.",
+      "published": "2016-06-21",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "arxiv.org",
+      "sourceUrl": "https://arxiv.org/abs/1606.06565",
+      "openMode": "iframe",
+      "continuity": ["Real World"],
+      "summary": "Concrete Problems in AI Safety provides a real research entry into objectives, side effects and safe learning.",
+      "edition": "Selected entry point: Concrete Problems in AI Safety, Amodei et al., first submitted 21 June 2016, revised 25 July 2016. A related research topic, not evidence that fictional Red Queen technology exists.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://arxiv.org/pdf/1606.06565",
+        "https://arxiv.org/abs/1606.06565"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "人工智能对齐：以《Concrete Problems in AI Safety》作为现实研究入口，探索目标设定、副作用与安全学习。",
+          "title": "人工智能对齐"
+        },
+        "zh-hant": {
+          "title": "人工智慧對齊"
+        },
+        "ja": {
+          "title": "AIアラインメント"
+        },
+        "ko": {
+          "title": "AI 정렬"
+        },
+        "de": {
+          "title": "KI-Ausrichtung"
+        },
+        "es": {
+          "title": "Alineamiento de la IA"
+        },
+        "pt-br": {
+          "title": "Alinhamento de IA"
+        },
+        "ru": {
+          "title": "Согласование целей ИИ"
+        }
+      },
+      "tags": ["resident-evil", "related", "real-world"],
+      "related": [],
+      "titleDisplay": "original-first",
+      "previewUrl": "https://arxiv.org/pdf/1606.06565",
+      "previewFormat": "pdf",
+      "reader": "pdf"
+    },
+    {
+      "recordId": "AF-000112",
+      "title": "Autonomous Facilities",
+      "category": "resident-evil",
+      "type": "DOCUMENT",
+      "author": "CEDER Group at Berkeley and LBL",
+      "published": "2023-11-29",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "ceder.berkeley.edu",
+      "sourceUrl": "https://ceder.berkeley.edu/news/a-lab-paper-published-in-nature-featured-in-news-story/",
+      "openMode": "iframe",
+      "continuity": ["Real World"],
+      "summary": "A-Lab is a real example of automated laboratory workflows combining computation and robotic experimentation.",
+      "edition": "Representative example, not a general standard for autonomous facilities. CEDER Group’s 29 November 2023 announcement links the Nature research paper. No claim of a self-sufficient underground city or reproduction of Umbrella facilities.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://ceder.berkeley.edu/news/a-lab-paper-published-in-nature-featured-in-news-story/",
+        "https://www.nature.com/articles/s41586-023-06734-w"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "自主设施：以 Berkeley 的 A-Lab 自动化实验室为现实案例，了解计算与机器人实验形成闭环。",
+          "title": "自主控制设施"
+        },
+        "zh-hant": {
+          "title": "自主控制設施"
+        },
+        "ja": {
+          "title": "自律制御施設"
+        },
+        "ko": {
+          "title": "자율 제어 시설"
+        },
+        "de": {
+          "title": "Autonome Anlagen"
+        },
+        "es": {
+          "title": "Instalaciones autónomas"
+        },
+        "pt-br": {
+          "title": "Instalações autônomas"
+        },
+        "ru": {
+          "title": "Автономные объекты"
+        }
+      },
+      "tags": ["resident-evil", "related", "real-world"],
+      "related": [],
+      "titleDisplay": "original-first"
+    },
+    {
+      "recordId": "AF-000113",
+      "title": "Bio-Digital Convergence",
+      "category": "resident-evil",
+      "type": "DOCUMENT",
+      "author": "Policy Horizons Canada",
+      "published": "2020-02-11",
+      "indexed": "2026-12-12",
+      "language": "en",
+      "source": "horizons.service.canada.ca",
+      "sourceUrl": "https://horizons.service.canada.ca/en/2020/02/11/exploring-biodigital-convergence/",
+      "openMode": "external",
+      "continuity": ["Real World"],
+      "summary": "A Policy Horizons Canada foresight report on interactions between biological and digital systems.",
+      "edition": "Exploring Biodigital Convergence, published 11 February 2020. A strategic foresight report: scenarios and possibilities are not established capabilities or proof of Resident Evil’s fictional technologies.",
+      "verified": "2026-12-12",
+      "verificationSources": [
+        "https://horizons.service.canada.ca/en/2020/02/11/exploring-biodigital-convergence/"
+      ],
+      "translations": {
+        "zh": {
+          "summary": "生物与数字融合：加拿大 Policy Horizons 的前瞻研究，讨论生物系统与数字技术结合的可能影响。",
+          "title": "生物数字融合"
+        },
+        "zh-hant": {
+          "title": "生物數位融合"
+        },
+        "ja": {
+          "title": "生物とデジタルの融合"
+        },
+        "ko": {
+          "title": "생물학과 디지털 기술의 융합"
+        },
+        "de": {
+          "title": "Biodigitale Konvergenz"
+        },
+        "es": {
+          "title": "Convergencia biodigital"
+        },
+        "pt-br": {
+          "title": "Convergência biodigital"
+        },
+        "ru": {
+          "title": "Биоцифровая конвергенция"
+        }
+      },
+      "tags": ["resident-evil", "related", "real-world"],
+      "related": [],
+      "titleDisplay": "original-first"
+    }
+  ],
+  "entities": [
+    {
+      "id": "concept-resident-evil",
+      "kind": "concept",
+      "label": "Resident Evil",
+      "translations": {
+        "zh": {
+          "label": "生化危机"
+        },
+        "zh-hant": {
+          "label": "惡靈古堡"
+        },
+        "ja": {
+          "label": "バイオハザード"
+        },
+        "ko": {
+          "label": "바이오하자드"
+        },
+        "de": {
+          "label": "Resident Evil"
+        },
+        "es": {
+          "label": "Resident Evil"
+        },
+        "pt-br": {
+          "label": "Resident Evil"
+        },
+        "ru": {
+          "label": "Обитель зла"
+        }
+      }
+    },
+    {
+      "id": "concept-resident-evil-organizations",
+      "kind": "concept",
+      "label": "Organizations & Facilities"
+    },
+    {
+      "id": "concept-resident-evil-computing",
+      "kind": "concept",
+      "label": "Artificial Intelligence & Computing"
+    },
+    {
+      "id": "concept-resident-evil-biotechnology",
+      "kind": "concept",
+      "label": "Biotechnology"
+    },
+    {
+      "id": "concept-resident-evil-related",
+      "kind": "concept",
+      "label": "Related Records"
+    }
+  ],
+  "relations": [
+    {
+      "id": "resident-evil-source-AF-000097",
+      "from": "AF-000097",
+      "to": "concept-resident-evil-organizations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Umbrella_Corporation"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000098",
+      "from": "AF-000098",
+      "to": "concept-resident-evil-organizations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/The_Hive_(Anderson)"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000099",
+      "from": "AF-000099",
+      "to": "concept-resident-evil-organizations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.sonypictures.com/movies/residentevilretribution"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000100",
+      "from": "AF-000100",
+      "to": "concept-resident-evil-organizations",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Raccoon_City"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000101",
+      "from": "AF-000101",
+      "to": "concept-resident-evil-computing",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Red_Queen_(Anderson)"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000102",
+      "from": "AF-000102",
+      "to": "concept-resident-evil-computing",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/White_Queen_(Anderson)"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000103",
+      "from": "AF-000103",
+      "to": "concept-resident-evil-computing",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://www.projectumbrella.net/umf-013.html"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000104",
+      "from": "AF-000104",
+      "to": "concept-resident-evil-computing",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Tyrant-Armored_Lethal_Organic_System"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000105",
+      "from": "AF-000105",
+      "to": "concept-resident-evil-biotechnology",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Progenitor_Virus"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000106",
+      "from": "AF-000106",
+      "to": "concept-resident-evil-biotechnology",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Tyrant_Virus"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000107",
+      "from": "AF-000107",
+      "to": "concept-resident-evil-biotechnology",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Golgotha_Virus"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000108",
+      "from": "AF-000108",
+      "to": "concept-resident-evil-biotechnology",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Program:_Alice"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000109",
+      "from": "AF-000109",
+      "to": "concept-resident-evil-biotechnology",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Cloning"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000110",
+      "from": "AF-000110",
+      "to": "concept-resident-evil-related",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://hive.apache.org/docs/latest/introduction-to-apache-hive/"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000111",
+      "from": "AF-000111",
+      "to": "concept-resident-evil-related",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://arxiv.org/abs/1606.06565"],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000112",
+      "from": "AF-000112",
+      "to": "concept-resident-evil-related",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://ceder.berkeley.edu/news/a-lab-paper-published-in-nature-featured-in-news-story/"
+      ],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-source-AF-000113",
+      "from": "AF-000113",
+      "to": "concept-resident-evil-related",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": [
+        "https://horizons.service.canada.ca/en/2020/02/11/exploring-biodigital-convergence/"
+      ],
+      "note": "Editorial grouping within a universe collection; continuity labels distinguish fiction from real-world references."
+    },
+    {
+      "id": "resident-evil-section-organizations",
+      "from": "concept-resident-evil-organizations",
+      "to": "concept-resident-evil",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Umbrella_Corporation"],
+      "note": "Editorial section heading, not a source node or a historical evolution claim."
+    },
+    {
+      "id": "resident-evil-section-computing",
+      "from": "concept-resident-evil-computing",
+      "to": "concept-resident-evil",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Red_Queen_(Anderson)"],
+      "note": "Editorial section heading, not a source node or a historical evolution claim."
+    },
+    {
+      "id": "resident-evil-section-biotechnology",
+      "from": "concept-resident-evil-biotechnology",
+      "to": "concept-resident-evil",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://residentevil.fandom.com/wiki/Progenitor_Virus"],
+      "note": "Editorial section heading, not a source node or a historical evolution claim."
+    },
+    {
+      "id": "resident-evil-section-related",
+      "from": "concept-resident-evil-related",
+      "to": "concept-resident-evil",
+      "type": "belongs_to",
+      "basis": "curation",
+      "evidence": ["https://hive.apache.org/docs/latest/introduction-to-apache-hive/"],
+      "note": "Editorial section heading, not a source node or a historical evolution claim."
+    }
+  ]
+}

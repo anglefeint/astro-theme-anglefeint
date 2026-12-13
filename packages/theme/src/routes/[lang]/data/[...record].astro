@@ -38,6 +38,11 @@ const topics = localizeTopics(
   (await getCollection('dlAtlas')).map((entry) => entry.data),
   locale
 );
+// Astro collection iteration order is not the site's navigation order.
+if (THEME.DL_DATA.topics) {
+  const order = THEME.DL_DATA.menu.map((node) => node.topicId);
+  topics.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+}
 const pieces = (await getCollection('dlKnowledge')).map((entry) => entry.data);
 const canonicalKnowledge = validateKnowledge(
   rawRecords,

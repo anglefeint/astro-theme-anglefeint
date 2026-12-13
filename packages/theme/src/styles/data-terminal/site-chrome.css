@@ -17,10 +17,11 @@ html body.data-terminal-page {
   flex: 0 0 auto;
   position: relative;
   z-index: 45;
-  --bg: var(--chrome-bg);
+  /* Only the chrome is transparent. Floating menus need a solid surface. */
+  --bg: var(--dt-surface);
   color: var(--chrome-link);
 }
-.dt-site-header .social-links {
+.dt-site-header :is(.social-links, .mobile-menu-panel) {
   --lang-label-color: var(--dt-muted);
   --lang-select-bg: var(--dt-surface);
   --lang-select-arrow: var(--dt-green);

@@ -1,7 +1,6 @@
+import { demoArchive } from './fixtures/data-topics.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readdir, readFile } from 'node:fs/promises';
-import yaml from 'js-yaml';
 import { URL } from 'node:url';
 import {
   initialState,
@@ -121,14 +120,7 @@ test('archive validation rejects duplicate identities and broken/self relations'
 });
 
 test('curated seed records have unique permanent IDs, real source links and consistent relations', async () => {
-  const directory = new URL('../src/content/dl-data/', import.meta.url);
-  const files = (await readdir(directory)).filter((name) => name.endsWith('.md'));
-  const archive = await Promise.all(
-    files.map(async (name) => {
-      const text = await readFile(new URL(name, directory), 'utf8');
-      return yaml.load(text.split('---')[1]);
-    })
-  );
+  const { records: archive } = await demoArchive();
   assert.ok(archive.length >= 16);
   validateArchive(archive);
   for (const record of archive) {
@@ -140,6 +132,10 @@ test('curated seed records have unique permanent IDs, real source links and cons
       assert.ok(record.edition);
       assert.ok(record.verificationSources.length);
     }
-    if (record.translations?.zh) assert.ok(record.translations.zh.summary.length);
+    if (record.translations?.zh) {
+      const { title, summary } = record.translations.zh;
+      assert.ok(title?.trim() || summary?.trim());
+      if (summary !== undefined) assert.ok(summary.trim());
+    }
   }
 });

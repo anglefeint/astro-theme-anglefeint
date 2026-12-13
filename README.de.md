@@ -224,6 +224,17 @@ Häufige Befehle und erste Schritte stehen auf dieser Seite. Für Anpassungen ö
 
 Unklare Felder findest du im [Gesamtverzeichnis](https://demo.anglefeint.com/de/blog/config-reference/). Texte einer Sprache übersetzen keine Inhalte. Änderungen brauchen Build und Deployment.
 
+### DL Data
+
+Die neue Vorlage enthält drei bearbeitbare Themen mit 34 Einträgen. Updates lassen dein Archiv unverändert. Jede JSON-Datei in `src/settings/dl-data/` enthält die Einträge, Ansichten und Übersetzungen eines Themas. Importiere die Dateien in `src/settings/dl-data.ts` und lege die Reihenfolge in `topics` fest. Fehlt eine Übersetzung, erscheint der Originaltext.
+
+Nach dem Update auf eine Version mit JSON-Themen kannst du die Beispiele prüfen und bei Bedarf importieren. Vorhandene Dateien werden übersprungen. Starte den Entwicklungsserver neu.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
+
 <a id="upgrade"></a>
 
 ## 7. Bestehenden Blog aktualisieren

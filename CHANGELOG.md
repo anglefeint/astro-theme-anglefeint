@@ -13,6 +13,12 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.44.0] - 2026-12-13
+
+- New starters include three editable DL Data topics with 34 records. Each JSON file holds its own translations, views and relationships. Existing sites can keep their content directories.
+- Add the optional [data init command](docs/CONFIGURATION.md#optional-dl-data-examples) for existing projects. It previews changes, preserves existing files and backs up the edited configuration. Ordinary upgrades leave archives alone.
+- Give the mobile DL Data menu an opaque background so terminal output stays behind the menu.
+
 ## [0.43.0] - 2026-12-13
 
 - Update `node-html-parser` and add a root `css-what` 8.1.0 override in main and the generated starter. Existing projects need the [root override](UPGRADING.md).

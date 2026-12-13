@@ -3,13 +3,15 @@ doc_id: configuration_modules
 doc_role: user-guide
 doc_purpose: Explain the personal configuration modules and compatible single-file entry.
 doc_scope: [config, starter, routing]
-update_triggers: [config-change, architecture-change]
+update_triggers: [config-change, architecture-change, command-change]
 source_of_truth: true
 depends_on:
   - src/site.config.ts
   - packages/theme/src/project/schema.ts
   - packages/theme/src/project/defaults.ts
   - scripts/starter-manifest.mjs
+  - packages/theme/src/scaffold/data-init.mjs
+  - packages/theme/src/scaffold/config-transaction.mjs
 sync_targets: [translations/docs/CONFIGURATION.zh-CN.md]
 ---
 
@@ -23,7 +25,8 @@ New starters keep `src/site.config.ts` as the entry and organize editable values
 | `src/settings/theme.ts`          | Feature switches, pagination, comments, homepage controls and shared footer |
 | `src/settings/social.ts`         | Shared header/footer social links                                           |
 | `src/settings/music.ts`          | Music switch and playlist                                                   |
-| `src/settings/dl-data.ts`        | Archive switch, initial topic, content directories and imported menu        |
+| `src/settings/dl-data.ts`        | Archive switch, ordered topic imports and optional initial topic            |
+| `src/settings/dl-data/*.json`    | One topic per file with records, translations, views and relations          |
 | `src/settings/locales/index.ts`  | Default language, routing and explicit language imports                     |
 | `src/settings/locales/<code>.ts` | That language's metadata, homepage, About and optional message overrides    |
 | `src/site.config.ts`             | Assemble modules and apply package defaults once                            |
@@ -55,9 +58,24 @@ The starter distributes neutral settings files, not demo comments, playlists, Ab
 
 The 2026-12-12 split preserved the demo's fully resolved configuration field for field. Focused checks cover neutral starter defaults, TS/JS/JSON imports, language edits/disabling, legacy inline configuration and settings preservation during dependency upgrades.
 
+## Optional DL Data examples
+
+The optional command requires 0.44.0 or later. Upgrade the project dependency first. Then run these commands from the project root with TypeScript installed. Single-file and standard split settings both work.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
+
+The preview reads source without executing it or writing files. The second command loads your configuration, adds missing Cypherpunk, Evolution of Cyberpunk and Communist Espionage JSON files under `src/settings/dl-data/` and appends their imports to the existing topic list. It leaves existing files, topic order and the enabled flag intact. A skipped file is never automatically registered. Restart the dev server to reload the collections.
+
+The dry run only checks paths and source structure. Custom paths, resolved menu settings and ID conflicts can still block the actual import. If you set `enabled: false`, the command keeps it disabled.
+
+The command backs up the edited settings file under `.anglefeint/backups/data-init-*/` and verifies the resolved settings. Verification failure rolls back the changes. Existing legacy content or a custom legacy menu must be migrated first to avoid hiding it. Resolve conflicting IDs or unsupported dynamic settings manually. See [DL Data](DL_DATA.md) for the JSON format.
+
 ## Optional migration from a single-file config
 
-The `config split` command is available from version 0.43.0. Run them in an existing project with its dependencies (including TypeScript) installed:
+The `config split` command is available from version 0.43.0. Run it in an existing project with its dependencies (including TypeScript) installed:
 
 ```bash
 npx @anglefeint/astro-theme@latest config split --dry-run

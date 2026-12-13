@@ -222,6 +222,17 @@ npx @anglefeint/astro-theme prepare-covers --check
 
 不確定欄位在哪裡，從[設定字典總入口](https://demo.anglefeint.com/zh-hant/blog/config-reference/)查找。只修改目前語言的文字不會自動翻譯內容；設定和內容改動都需要重新建置部署。
 
+### DL Data
+
+新版範本提供三個可編輯的專題，共 34 份資料。一般升級會保留原有資料，不會自動匯入範例。每個專題的資料、檢視與翻譯都在 `src/settings/dl-data/` 下的同一份 JSON 檔案中。在 `src/settings/dl-data.ts` 匯入檔案，依 `topics` 陣列順序排列。缺少翻譯時顯示原文。
+
+升級至支援 JSON 專題的版本後，可先預覽再選擇匯入。既有檔案會略過。完成後重新啟動開發伺服器。
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
+
 <a id="upgrade"></a>
 
 ## 7. 升級已有部落格

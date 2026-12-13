@@ -1,8 +1,6 @@
+import { demoArchive } from './fixtures/data-topics.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
-import { URL } from 'node:url';
-import yaml from 'js-yaml';
 import {
   localizeRecords,
   localizeKnowledge,
@@ -16,24 +14,7 @@ import {
 import { activeRecords, searchRecords } from '../packages/theme/src/scripts/data-terminal/model.js';
 import { atlasContext } from '../packages/theme/src/scripts/data-terminal/atlas/model.js';
 test('all 62 public entries and every declared reading stage localize in nine languages without changing identities', async () => {
-  async function jsonDirectory(name) {
-    const base = new URL('../src/content/' + name + '/', import.meta.url);
-    return Promise.all(
-      (await readdir(base)).map(async (f) => JSON.parse(await readFile(new URL(f, base), 'utf8')))
-    );
-  }
-  const topics = await jsonDirectory('dl-atlas');
-  const pieces = await jsonDirectory('dl-knowledge');
-  const knowledge = {
-    entities: pieces.flatMap((p) => p.entities),
-    relations: pieces.flatMap((p) => p.relations),
-  };
-  const base = new URL('../src/content/dl-data/', import.meta.url);
-  const records = await Promise.all(
-    (await readdir(base)).map(async (f) =>
-      yaml.load((await readFile(new URL(f, base), 'utf8')).split('---')[1])
-    )
-  );
+  const { topics, records, knowledge } = await demoArchive();
   const ids = new Set(topics.flatMap((topic) => topic.recordIds));
   assert.equal(ids.size, 62);
   for (const locale of ['en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru']) {

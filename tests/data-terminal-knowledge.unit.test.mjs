@@ -1,8 +1,6 @@
+import { demoArchive } from './fixtures/data-topics.mjs';
 import { test } from 'node:test';
-import { URL } from 'node:url';
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
-import yaml from 'js-yaml';
 import {
   validateKnowledge,
   recordsForNode,
@@ -21,34 +19,7 @@ import {
 } from '../packages/theme/src/scripts/data-terminal/model.js';
 import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
 test('the five public collections expose scoped, canonical works and evidenced navigation', async () => {
-  const entries = await readdir(new URL('../src/content/dl-data/', import.meta.url));
-  const raw = await Promise.all(
-    entries.map(async (file) =>
-      yaml.load(
-        (await readFile(new URL('../src/content/dl-data/' + file, import.meta.url), 'utf8')).split(
-          '---'
-        )[1]
-      )
-    )
-  );
-  const pieces = await Promise.all(
-    (await readdir(new URL('../src/content/dl-knowledge/', import.meta.url))).map(async (file) =>
-      JSON.parse(
-        await readFile(new URL('../src/content/dl-knowledge/' + file, import.meta.url), 'utf8')
-      )
-    )
-  );
-  const knowledge = {
-    entities: pieces.flatMap((piece) => piece.entities),
-    relations: pieces.flatMap((piece) => piece.relations),
-  };
-  const topics = await Promise.all(
-    (await readdir(new URL('../src/content/dl-atlas/', import.meta.url))).map(async (file) =>
-      JSON.parse(
-        await readFile(new URL('../src/content/dl-atlas/' + file, import.meta.url), 'utf8')
-      )
-    )
-  );
+  const { topics, records: raw, knowledge } = await demoArchive();
   validateKnowledge(raw, knowledge.entities, knowledge.relations, topics);
   const records = decorateRecords(raw, topics, knowledge);
   const approved = [

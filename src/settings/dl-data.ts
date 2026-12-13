@@ -1,14 +1,14 @@
 import type { ThemeConfigInput } from '@anglefeint/astro-theme/config';
-import dataMenu from '../data/menu.json';
+import intelligence from './dl-data/intelligence.json';
+import cypherpunk from './dl-data/cypherpunk.json';
+import cyberpunk from './dl-data/cyberpunk.json';
+import residentEvil from './dl-data/resident-evil.json';
+import espionage from './dl-data/communist-espionage.json';
+import unlisted from '../data/unlisted.json';
 
-// Archive content remains in the referenced Markdown/JSON directories.
 export const dlData = {
   enabled: true,
-  defaultTopic: 'evolution-of-intelligence',
-  content: {
-    records: './src/content/dl-data',
-    atlas: './src/content/dl-atlas',
-    knowledge: './src/content/dl-knowledge',
-  },
-  menu: dataMenu,
+  topics: [intelligence, cypherpunk, cyberpunk, residentEvil, espionage],
+  // Preserve retired demo URLs and links across collections.
+  unlisted,
 } satisfies NonNullable<ThemeConfigInput['theme']>['dlData'];

@@ -12,6 +12,21 @@ depends_on: [docs/DOC_SYNC_WORKFLOW.md, docs/ARCHITECTURE.md, docs/VISUAL_SYSTEM
 
 # 代码与文档核对记录：2026-09-14
 
+## 2026-12-13 DL Data topics and optional import
+
+Reviewed DL Data across `2e1efa45..4102823b` (0.42.0 to 0.43.0) and the subsequent working tree. The initial combined path list contained 389 entries, including removed source paths and new CLI files. Unrelated untracked Fragment artwork was excluded. The helper selected 131 documents directly and no additional dependencies. This review covers the current DL Data changes, not a release or a re-audit of every historical feature.
+
+| Implementation                                                                                                        | Documentation decision                                                                                                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/settings/dl-data.ts`, topic JSON, `src/data/unlisted.json`, package loaders and localized route                  | Document 34 starter records, 62 active demo records and 51 retired addresses. Explain empty versus omitted topics, translation fallback and stable IDs in the English and Chinese configuration and DL Data guides.    |
+| `scripts/starter-manifest.mjs`, `packages/theme/src/scaffold/data-init.mjs`, `config-transaction.mjs`                 | Separate starter seeding, upgrade, split and optional import. Document dry-run limits, backup, skipped files, disabled state and legacy safeguards. Update the package README, upgrade guide and unreleased changelog. |
+| Shared header, About route, terminal controller and `site-chrome.css`                                                 | Correct the disabled About shortcut, actual navigation, touch controls and opaque mobile menu. Architecture maps the implementation and tests. Visual Systems keeps dated design history.                              |
+| Nine root READMEs, nine localized configuration indexes and About guides, and corresponding starter article templates | Update both publication sources. The manifest uses root README text and template overrides for the articles. Existing consumer articles remain user-owned.                                                             |
+
+Historical release records keep their original delivery claims. The release index, workflow rules, component reuse, unrelated content and deployment guides have no changed contract here. The repository maintains separate Chinese mirrors for Configuration and DL Data, with bilingual sections in Architecture and Visual Systems.
+
+本次核对以本地代码和模板清单为准，区分新建站点、旧站升级与主动导入。核对范围包括九种语言的入口说明、配置索引和 About 教程，保留历史发布记录。文档检查覆盖元数据、示例解析、内部链接、模板来源与格式。前一轮的打包、构建和本地浏览器结果属于实现验证，本次没有执行线上验收。
+
 ## 2026-12-08 Documentation workflow: current uncommitted archive and preview changes
 
 Scope baseline: `e452e29449713bbf549f36a0c628932055a28384` (HEAD), followed by the full current working tree, including untracked assets/modules and prior accepted edits. The initial helper input contained 108 paths/directory entries; metadata selected 92 direct and 33 propagated documents (125 unique). This is a documentation reconciliation, not a release or a new performance measurement.

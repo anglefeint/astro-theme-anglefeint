@@ -1,3 +1,12 @@
+import { expandTopics } from '../packages/theme/src/project/dl-topics.mjs';
+import { validateArchive } from '../packages/theme/src/scripts/data-terminal/model.js';
+import {
+  validateKnowledge,
+  decorateRecords,
+} from '../packages/theme/src/scripts/data-terminal/atlas/knowledge.js';
+import { validateAtlas } from '../packages/theme/src/scripts/data-terminal/atlas/model.js';
+import { resolveDataMenu } from '../packages/theme/src/scripts/data-terminal/menu.js';
+import { localizeTopics } from '../packages/theme/src/scripts/data-terminal/i18n/topics.js';
 import process from 'node:process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,11 +34,39 @@ test('distributed settings resolve defaults, imports and edits while legacy inli
     );
     const entry = path.join(root, 'src/site.config.ts');
     const initial = await loadProjectModule(entry);
-    // Split starter settings preserve the previous starter's complete resolved defaults.
+    const { dlData } = initial.THEME_CONFIG.theme;
     assert.deepEqual(
-      initial.THEME_CONFIG,
-      initial.defineThemeConfig({ analytics: { googleAnalyticsId: '' } })
+      dlData.topics.map((topic) => topic.title),
+      ['Cypherpunk', 'Evolution of Cyberpunk', 'Communist Espionage']
     );
+    assert.equal(dlData.topics.flatMap((topic) => topic.records).length, 34);
+    assert.equal(dlData.defaultTopic, dlData.topics[0].id);
+    assert.equal(dlData.unlisted, undefined);
+    for (const selected of [
+      dlData.topics,
+      ...dlData.topics.map((topic) => [topic]),
+      [...dlData.topics].reverse(),
+      [],
+    ]) {
+      const config = initial.defineThemeConfig({ theme: { dlData: { topics: selected } } }).theme
+        .dlData;
+      const {
+        atlas,
+        records,
+        knowledge: [knowledge],
+      } = expandTopics(config.topics);
+      validateArchive(records);
+      validateKnowledge(records, knowledge.entities, knowledge.relations, atlas);
+      validateAtlas(atlas, decorateRecords(records, atlas, knowledge));
+      const tree = resolveDataMenu(config.menu, localizeTopics(atlas, 'zh'), records, 'zh');
+      assert.deepEqual(
+        tree.map((node) => node.title),
+        selected.map((t) => t.translations.zh.title)
+      );
+      assert.equal(config.defaultTopic, selected[0]?.id ?? '');
+    }
+    const defaults = initial.defineThemeConfig({ analytics: { googleAnalyticsId: '' } });
+    assert.deepEqual(initial.THEME_CONFIG, { ...defaults, theme: { ...defaults.theme, dlData } });
     assert.equal(initial.THEME_CONFIG.theme.comments.enabled, false);
     assert.equal(initial.THEME_CONFIG.theme.music.enabled, false);
     assert.deepEqual((await loadProjectLocales(root)).sort(), [

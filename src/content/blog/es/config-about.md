@@ -4,7 +4,7 @@ title: 'Referencia de configuración: About'
 subtitle: 'Presentación, contacto, herramientas y ventanas'
 description: 'Tipos, valores y límites de About, con campos de respaldo y antiguos sin uso.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -118,7 +118,9 @@ El cuerpo es texto normal, no Markdown/HTML. Estilos conservan saltos; negrita, 
 
 Para `scriptsPath` usa directorio virtual absoluto corto con /, como /home/me/notes. Evita saltos, nulos y conflictos con archivos. Normaliza ., .. y barras repetidas. Más de 1024 caracteres o controles ilegales pueden impedir inicialización. No ejecuta shell ni lee servidor arbitrario. Archivos vienen de artículos actuales generados y `about.md`; All Scripts no es lista de scripts ejecutables configurables.
 
-El botón DL Data de About es por ahora un marcador inactivo. El terminal experimental está disponible directamente en `/<locale>/data/` y todavía no se ha publicado en npm. Los registros se mantienen en `src/content/dl-data/*.md`. Los títulos de la antigua animación ya no se utilizan. Modelo/latencia del panel IA siguen siendo estáticos. Usa información veraz o indica demostración.
+El botón de About está inactivo. Abre DL Data desde el menú principal si está habilitado. Los ajustes de la antigua animación ya no se usan. [DL Data](/es/blog/config-reference/#dl-data) · `/es/data/`
+
+Modelo/latencia del panel IA siguen siendo estáticos. Usa información veraz o indica demostración.
 
 El script inserta las tres strings estadísticas de Help en HTML. Usa texto corto fiable, no entradas externas. Vacío usa inglés, no borra etiquetas. Cuerpo About y líneas IA tienen otro renderizado: no todos los campos admiten HTML.
 

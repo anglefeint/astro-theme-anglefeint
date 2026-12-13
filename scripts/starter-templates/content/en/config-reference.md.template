@@ -4,7 +4,7 @@ title: 'Configuration Reference: Where Is the Setting I Need?'
 subtitle: 'Find site.config settings by page, feature or full configuration path.'
 description: 'The configuration-reference entry point, distinguishing field locations, defaults and status, with complete module and field indexes.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -15,6 +15,19 @@ If you know the task, start with its practical tutorial. To find a field's meani
 First-time users can follow [all eight tutorials](/en/blog/starter-guide-1-configure-your-site/#tutorial-order): install → write → images → fragments → customize → comments → languages → deploy. Optional features need not all be enabled. This is a lookup reference, not a requirement to read every field from beginning to end.
 
 Available modules: [homepage](/en/blog/config-home/), [Blog List and tags](/en/blog/config-blog-list/), [article detail](/en/blog/config-article/), [Fragments](/en/blog/config-fragments/), [About](/en/blog/config-about/), [Decoder](/en/blog/config-decoder/), [music](/en/blog/config-music/), [Giscus](/en/blog/config-comments/), [languages and fallback](/en/blog/config-languages/), [search and discovery](/en/blog/config-search/), [GA4 and AI-readable context](/en/blog/config-analytics-ai/), [site and shared interface](/en/blog/config-site-chrome/), and [terminal](/en/blog/config-terminal/).
+
+## DL Data
+
+New starters include three editable topics with 34 records. Upgrades keep your archive unchanged. Each file in `src/settings/dl-data/` contains one topic, including its records, views and translations. Import files in `src/settings/dl-data.ts` and order them in `topics`. Missing translations use the original text.
+
+Set `theme.dlData.enabled` to `false` to remove the navigation link and pages. It defaults to `true`. The first nonempty topic opens unless `theme.dlData.defaultTopic` specifies a topic ID. An empty `theme.dlData.topics` array clears the list. Omit the field to use legacy content directories.
+
+After upgrading to a version with JSON topic support, preview the optional import, then run it. Existing files are skipped. Restart the dev server.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
 
 ## Find settings by page or feature
 

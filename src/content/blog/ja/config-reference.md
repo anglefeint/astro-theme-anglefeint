@@ -4,7 +4,7 @@ title: '設定リファレンス：変更したい項目はどこにある？'
 subtitle: 'ページ、機能、完全な設定パスから site.config の項目を探します。'
 description: '設定位置、既定値、有効状態を区別し、整理済みモジュールへの全項目索引を提供する Anglefeint 設定の総合案内。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -15,6 +15,19 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 初めては[8本のガイド](/ja/blog/starter-guide-1-configure-your-site/#tutorial-order)を順に読めます。導入 → 執筆 → 画像 → Fragments → ページ・機能 → コメント → 多言語 → 配備です。任意機能を全部有効にする必要はありません。辞書は随時参照用で、全パス表の通読は不要です。
 
 現在、[ホーム設定](/ja/blog/config-home/)、[Blog List とタグ設定](/ja/blog/config-blog-list/)、[記事詳細設定](/ja/blog/config-article/)、[Fragments 設定](/ja/blog/config-fragments/)、[About 設定](/ja/blog/config-about/)、[Decoder 設定](/ja/blog/config-decoder/)、[音楽設定](/ja/blog/config-music/)、[Giscus 設定](/ja/blog/config-comments/)、[言語と補完設定](/ja/blog/config-languages/)、[検索と発見設定](/ja/blog/config-search/)、[GA4 と AI 補足設定](/ja/blog/config-analytics-ai/)、[サイトと共通 UI 設定](/ja/blog/config-site-chrome/)および[ターミナル設定](/ja/blog/config-terminal/)。
+
+## DL Data
+
+新版のスターターには編集可能な 3 つのテーマと 34 件の資料が含まれます。通常の更新では資料は変更されません。資料、表示形式、翻訳はテーマごとに `src/settings/dl-data/` 内の JSON ファイルにまとめます。`src/settings/dl-data.ts` で読み込み、`topics` 配列で順序を指定します。未翻訳の項目には原文が表示されます。
+
+`theme.dlData.enabled` は初期状態で有効です。`false` にするとメニューから消え、ページも生成されません。`theme.dlData.defaultTopic` に ID を指定しなければ最初の空でないテーマが開きます。`theme.dlData.topics` が `[]` なら空の一覧になり、省略すると従来のディレクトリを使います。
+
+JSON 対応版に更新した後、必要に応じてプレビューしてから取り込めます。既存のファイルはスキップされます。開発サーバーを再起動してください。
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
 
 ## ページや機能から探す
 

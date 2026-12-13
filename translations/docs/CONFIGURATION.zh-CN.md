@@ -3,7 +3,7 @@ doc_id: configuration_modules_zh_cn
 doc_role: user-guide
 doc_purpose: 说明个人配置模块以及兼容的单文件入口。
 doc_scope: [config, starter, routing]
-update_triggers: [config-change, architecture-change]
+update_triggers: [config-change, architecture-change, command-change]
 source_of_truth: false
 depends_on: [docs/CONFIGURATION.md]
 ---
@@ -18,7 +18,8 @@ depends_on: [docs/CONFIGURATION.md]
 | `src/settings/theme.ts`          | 功能开关、分页、评论、首页控制和公共 Footer      |
 | `src/settings/social.ts`         | 公共 Header/Footer 的社交链接                    |
 | `src/settings/music.ts`          | 音乐开关和播放列表                               |
-| `src/settings/dl-data.ts`        | 档案开关、初始主题、内容目录和导入的菜单         |
+| `src/settings/dl-data.ts`        | 档案开关、专题导入顺序和初始专题                 |
+| `src/settings/dl-data/*.json`    | 每个专题的资料、翻译、图谱和关系                 |
 | `src/settings/locales/index.ts`  | 默认语言、路由及明确的语言导入                   |
 | `src/settings/locales/<code>.ts` | 对应语言的元数据、首页、About 和可选界面文案覆盖 |
 | `src/site.config.ts`             | 组装模块，统一应用一次主题包默认值               |
@@ -49,6 +50,21 @@ export const site = {
 starter 分发中性的设置文件，不复制 demo 的评论配置、歌单、About 文案或档案内容。升级只调整依赖，保留入口、导入模块与个人 JSON。CLI 语言发现以及 new-post／new-page 命令仍然加载组装后的 `THEME_CONFIG`。
 
 2026-12-12 的拆分已逐字段确认 demo 合并后的配置不变。针对性检查覆盖中性 starter 默认值、TS／JS／JSON 导入、语言修改／关闭、旧单文件配置，以及依赖升级时保留个人设置。
+
+## 可选导入 DL Data 示例
+
+此命令从 0.44.0 起可用。先升级项目中安装的主题包至 0.44.0 或更高版本，确认已安装 TypeScript。在项目根目录运行以下命令。单文件配置和标准拆分配置均可使用。
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
+
+第一条只预览，不执行站点配置，也不写文件。第二条加载配置，在 `src/settings/dl-data/` 下补充缺少的密码朋克、赛博朋克的演进、共产主义间谍活动 JSON，并把新专题追加到列表末尾。同名文件跳过，不会自动重新注册。已有专题顺序和开关保持不变。完成后重启开发服务。
+
+预览只检查路径与源码结构。自定义目录、实际菜单配置或 ID 冲突可能在正式导入时才被发现。导入不会自动启用已关闭的终端。
+
+命令会将修改前的配置保存到 `.anglefeint/backups/data-init-*/`，校验失败时回滚。旧版目录已有内容或自定义菜单时，需要先迁移，避免隐藏资料。遇到 ID 冲突或无法安全修改的动态配置时，按提示手动处理。[专题格式说明](DL_DATA.zh-CN.md)
 
 ## 从单文件配置选择性迁移
 

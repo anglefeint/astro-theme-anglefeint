@@ -4,7 +4,7 @@ title: '配置字典：我想改的东西在哪里？'
 subtitle: '按页面、功能或完整配置路径，找到 site.config 中的设置。'
 description: 'Anglefeint 配置参考总入口，区分配置位置、默认值和生效状态，并提供已整理模块的字段索引。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -15,6 +15,19 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 第一次使用请从[八篇教程总入口](/zh/blog/starter-guide-1-configure-your-site/#tutorial-order)按顺序阅读：安装 → 写文章 → 添加图片 → 发布碎片 → 调整页面与功能 → 评论 → 多语言 → 部署。可选功能不必全部启用；本字典用于随时查字段，不要求从头读完整份路径表。
 
 目前已完成[首页配置](/zh/blog/config-home/)、[Blog List 与标签列表配置](/zh/blog/config-blog-list/)、[文章详情页配置](/zh/blog/config-article/)、[Fragments 配置](/zh/blog/config-fragments/)、[About 配置](/zh/blog/config-about/)、[Decoder 配置](/zh/blog/config-decoder/)、[音乐播放器配置](/zh/blog/config-music/)、[Giscus 评论配置](/zh/blog/config-comments/)、[语言与回退配置](/zh/blog/config-languages/)、[搜索与内容发现配置](/zh/blog/config-search/)、[GA4 与 AI 阅读补充配置](/zh/blog/config-analytics-ai/)、[站点与公共界面配置](/zh/blog/config-site-chrome/)和[终端配置](/zh/blog/config-terminal/)。
+
+## DL Data
+
+新版模板预置三个可编辑专题，共 34 份资料。普通升级保留现有资料，不自动导入示例。每个专题的资料、视图和翻译都在 `src/settings/dl-data/` 下的同一个 JSON 文件内。在 `src/settings/dl-data.ts` 导入文件，按 `topics` 数组顺序排列专题。缺少翻译的字段显示原文。
+
+`theme.dlData.enabled` 默认开启，设为 `false` 后隐藏入口并停止生成页面。默认打开第一个非空专题，也可将 `theme.dlData.defaultTopic` 设为专题 ID。将 `theme.dlData.topics` 设为 `[]` 会清空列表，省略该字段则沿用旧版内容目录。
+
+项目升级到支持 JSON 专题的版本后，可按需先预览再导入。已有文件会跳过。导入后重启开发服务。
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
 
 ## 按页面或功能查找
 

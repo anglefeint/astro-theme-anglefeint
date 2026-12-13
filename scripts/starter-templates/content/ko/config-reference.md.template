@@ -4,7 +4,7 @@ title: '설정 사전: 바꾸고 싶은 항목은 어디에 있나요?'
 subtitle: '페이지, 기능, 전체 경로로 site.config 설정을 찾으세요.'
 description: 'Anglefeint 설정 참조의 시작 페이지입니다. 위치, 기본값, 적용 상태를 구분하고 정리된 모듈의 필드 인덱스를 제공합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -15,6 +15,19 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 처음이라면 [여덟 편의 가이드 시작 페이지](/ko/blog/starter-guide-1-configure-your-site/#tutorial-order)에서 설치 → 글 쓰기 → 이미지 추가 → Fragment 게시 → 페이지·기능 조정 → 댓글 → 다국어 → 배포 순서로 읽으세요. 선택 기능을 모두 켤 필요는 없습니다. 이 사전은 필요할 때 필드를 찾는 용도이며 전체 경로 표를 처음부터 읽을 필요는 없습니다.
 
 다음 설정 사전을 제공합니다: [홈 설정](/ko/blog/config-home/), [Blog List·태그 목록 설정](/ko/blog/config-blog-list/), [글 상세 페이지 설정](/ko/blog/config-article/), [Fragments 설정](/ko/blog/config-fragments/), [About 설정](/ko/blog/config-about/), [Decoder 설정](/ko/blog/config-decoder/), [음악 플레이어 설정](/ko/blog/config-music/), [Giscus 댓글 설정](/ko/blog/config-comments/), [언어·대체값 설정](/ko/blog/config-languages/), [검색·콘텐츠 발견 설정](/ko/blog/config-search/), [GA4·AI 읽기 보충 설정](/ko/blog/config-analytics-ai/), [사이트·공용 UI 설정](/ko/blog/config-site-chrome/) 및 [터미널 설정](/ko/blog/config-terminal/).
+
+## DL Data
+
+새 스타터에는 편집 가능한 주제 3개와 자료 34개가 있습니다. 일반 업그레이드는 기존 자료를 변경하지 않습니다. 주제별 자료, 보기 및 번역은 `src/settings/dl-data/` 아래 JSON 파일 하나에 저장합니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics` 배열로 순서를 정합니다. 번역이 없으면 원문을 표시합니다.
+
+`theme.dlData.enabled`는 기본적으로 켜져 있습니다. `false`로 설정하면 메뉴와 페이지가 사라집니다. `theme.dlData.defaultTopic`에 ID를 지정하지 않으면 내용이 있는 첫 주제가 열립니다. `theme.dlData.topics`를 `[]`로 설정하면 목록이 비고, 생략하면 기존 디렉터리를 사용합니다.
+
+JSON 주제를 지원하는 버전으로 업데이트한 후 미리 보고 필요한 경우 가져오세요. 기존 파일은 건너뜁니다. 개발 서버를 다시 시작하세요.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
 
 ## 페이지나 기능으로 찾기
 

@@ -224,6 +224,17 @@ Aquí puedes completar comandos y primeras operaciones. Para personalizar, abre 
 
 Si no sabes dónde está un campo, usa el [índice de configuración](https://demo.anglefeint.com/es/blog/config-reference/). Cambiar textos de un idioma no traduce contenido; configuración y contenido necesitan recompilar/desplegar.
 
+### DL Data
+
+La nueva plantilla incluye tres temas editables con 34 documentos. Las actualizaciones conservan tu archivo. Cada JSON de `src/settings/dl-data/` reúne documentos, vistas y traducciones de un tema. Importa los archivos en `src/settings/dl-data.ts` y ordénalos en `topics`. Si falta una traducción, se muestra el original.
+
+Tras actualizar a una versión compatible con temas JSON, puedes revisar e importar los ejemplos. Se omiten los archivos existentes. Reinicia el servidor de desarrollo.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
+
 <a id="upgrade"></a>
 
 ## 7. Actualizar un blog existente

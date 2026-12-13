@@ -4,7 +4,7 @@ title: 'Konfigurationslexikon: Wo ändere ich was?'
 subtitle: 'Einstieg nach Seite, Funktion und vollständigem Pfad'
 description: 'Verzeichnis aller Konfigurationsmodule, vollständiger Pfade, Feldstatus und Regeln zum Zusammenführen.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -15,6 +15,19 @@ Wenn du bereits weißt, was du erreichen möchtest, beginne mit den Anleitungen.
 Beginne beim ersten Einsatz mit dem [Einstieg in die acht Anleitungen](/de/blog/starter-guide-1-configure-your-site/#tutorial-order): installieren → Beiträge schreiben → Bilder hinzufügen → Fragments veröffentlichen → Seiten und Funktionen anpassen → Kommentare → Mehrsprachigkeit → Bereitstellung. Du musst nicht jede optionale Funktion aktivieren. Das Lexikon dient zum Nachschlagen einzelner Felder; die vollständige Pfadtabelle musst du nicht am Stück lesen.
 
 Verfügbar sind [Startseite](/de/blog/config-home/), [Blog List und Tag-Listen](/de/blog/config-blog-list/), [Beitragsansicht](/de/blog/config-article/), [Fragments](/de/blog/config-fragments/), [About](/de/blog/config-about/), [Decoder](/de/blog/config-decoder/), [Musikplayer](/de/blog/config-music/), [Giscus-Kommentare](/de/blog/config-comments/), [Sprachen und Fallback](/de/blog/config-languages/), [Suche und Inhaltsentdeckung](/de/blog/config-search/), [GA4 und Ergänzungen für KI-Leser](/de/blog/config-analytics-ai/), [Website und gemeinsame Oberfläche](/de/blog/config-site-chrome/) sowie [Terminal](/de/blog/config-terminal/).
+
+## DL Data
+
+Die neue Vorlage enthält drei bearbeitbare Themen mit 34 Einträgen. Updates lassen dein Archiv unverändert. Jede JSON-Datei in `src/settings/dl-data/` enthält die Einträge, Ansichten und Übersetzungen eines Themas. Importiere die Dateien in `src/settings/dl-data.ts` und lege die Reihenfolge in `topics` fest. Fehlt eine Übersetzung, erscheint der Originaltext.
+
+`theme.dlData.enabled` ist standardmäßig aktiv. Mit `false` entfallen Menüeintrag und Seiten. Ohne ID in `theme.dlData.defaultTopic` öffnet sich das erste nicht leere Thema. Mit `theme.dlData.topics` auf `[]` bleibt die Liste leer. Ohne dieses Feld gelten die bisherigen Verzeichnisse.
+
+Nach dem Update auf eine Version mit JSON-Themen kannst du die Beispiele prüfen und bei Bedarf importieren. Vorhandene Dateien werden übersprungen. Starte den Entwicklungsserver neu.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
 
 ## Nach Seite oder Funktion suchen
 

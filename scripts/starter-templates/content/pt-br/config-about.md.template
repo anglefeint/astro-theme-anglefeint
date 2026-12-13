@@ -4,7 +4,7 @@ title: 'Referência de configuração: About'
 subtitle: 'Apresentação, contato, ferramentas e textos das janelas'
 description: 'Campos About, padrões reais, limites de texto, ferramentas e opções antigas sem efeito.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -118,7 +118,9 @@ O corpo é texto simples, sem interpretar Markdown/HTML. O estilo preserva quebr
 
 Para `scriptsPath`, use um diretório virtual absoluto curto iniciado por /, como /home/me/notes, sem quebras, caracteres nulos ou conflito com arquivos. O terminal normaliza . e .. e barras repetidas. Caminhos com mais de 1024 caracteres ou controles inválidos podem impedir inicialização do sistema virtual. Não executa shell do sistema nem lê diretórios arbitrários do servidor. Os arquivos vêm das publicações atuais do idioma e de `about.md` gerados pelo tema. All Scripts não é uma lista configurável de scripts executáveis.
 
-O botão DL Data do About está temporariamente inativo. O terminal experimental pode ser acessado diretamente em `/<locale>/data/` e ainda não foi publicado no npm. Os registros ficam em `src/content/dl-data/*.md`. Os títulos da antiga animação não são mais utilizados. model/latency do painel AI continuam estáticos. Use informações verdadeiras ou identifique a demonstração.
+O botão de About está inativo. Abra o DL Data pelo menu principal quando estiver habilitado. As configurações da antiga animação não têm efeito. [DL Data](/pt-br/blog/config-reference/#dl-data) · `/pt-br/data/`
+
+model/latency do painel AI continuam estáticos. Use informações verdadeiras ou identifique a demonstração.
 
 Os três textos de estatísticas Help são inseridos pelo script no HTML do painel. Use textos curtos confiáveis, sem entradas externas na configuração. Strings vazias nesses três campos voltam ao inglês, sem limpar rótulos. Corpo About e linhas AI usam outra renderização; nem toda configuração aceita HTML.
 

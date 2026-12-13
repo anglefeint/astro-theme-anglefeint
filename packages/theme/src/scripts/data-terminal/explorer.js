@@ -237,13 +237,14 @@ export function createNativeExplorer({
       chooser.setAttribute('aria-label', labels.knowledgeAtlas);
       for (const view of context.views) {
         const control = button(
-          view.layout === 'lineage'
-            ? labels.atlasLineage
-            : view.type === 'timeline'
-              ? labels.atlasTimeline
-              : view.type === 'tree'
-                ? labels.atlasTree
-                : labels.atlasGraph,
+          view.title ||
+            (view.layout === 'lineage'
+              ? labels.atlasLineage
+              : view.type === 'timeline'
+                ? labels.atlasTimeline
+                : view.type === 'tree'
+                  ? labels.atlasTree
+                  : labels.atlasGraph),
           'atlas-view',
           view.id
         );

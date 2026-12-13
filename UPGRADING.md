@@ -10,6 +10,10 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.44.0 — Optional DL Data examples
+
+Upgrading alone leaves your archives unchanged. After installing a theme version with JSON topics, preview and import the three example collections with the [data init command](docs/CONFIGURATION.md#optional-dl-data-examples). [中文操作说明](translations/docs/CONFIGURATION.zh-CN.md#可选导入-dl-data-示例)
+
 ## 0.43.0 — Fragment images, DL Data and settings
 
 **Existing npm projects:** Merge `"css-what": "8.1.0"` into the root `package.json` overrides alongside `"fflate": "0.7.5"`. Keep any other overrides. Run `npm install` and `npm audit`, then rebuild after upgrading. The new starter supplies both overrides. Installing the theme alone does not update root overrides. The theme also raises the minimum `node-html-parser` version to 9.0.20.

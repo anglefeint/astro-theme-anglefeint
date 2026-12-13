@@ -222,6 +222,17 @@ npx @anglefeint/astro-theme prepare-covers --check
 
 위치를 모르겠다면 [사전 시작 페이지](https://demo.anglefeint.com/ko/blog/config-reference/)에서 찾으세요. 한 언어 문구를 바꿔도 콘텐츠는 자동 번역하지 않습니다. 설정·콘텐츠 변경은 재빌드·재배포가 필요합니다.
 
+### DL Data
+
+새 스타터에는 편집 가능한 주제 3개와 자료 34개가 있습니다. 일반 업그레이드는 기존 자료를 변경하지 않습니다. 주제별 자료, 보기 및 번역은 `src/settings/dl-data/` 아래 JSON 파일 하나에 저장합니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics` 배열로 순서를 정합니다. 번역이 없으면 원문을 표시합니다.
+
+JSON 주제를 지원하는 버전으로 업데이트한 후 미리 보고 필요한 경우 가져오세요. 기존 파일은 건너뜁니다. 개발 서버를 다시 시작하세요.
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
+
 <a id="upgrade"></a>
 
 ## 7. 기존 블로그 업그레이드

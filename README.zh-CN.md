@@ -224,6 +224,17 @@ npx @anglefeint/astro-theme prepare-covers --check
 
 不确定字段在哪里，从[配置字典总入口](https://demo.anglefeint.com/zh/blog/config-reference/)查找。只修改当前语言的文案不会自动翻译内容；配置和内容改动都需要重新构建部署。
 
+### DL Data
+
+新版模板预置三个可编辑专题，共 34 份资料。普通升级保留现有资料，不自动导入示例。每个专题的资料、视图和翻译都在 `src/settings/dl-data/` 下的同一个 JSON 文件内。在 `src/settings/dl-data.ts` 导入文件，按 `topics` 数组顺序排列专题。缺少翻译的字段显示原文。
+
+项目升级到支持 JSON 专题的版本后，可按需先预览再导入。已有文件会跳过。导入后重启开发服务。
+
+```bash
+npx @anglefeint/astro-theme@latest data init --dry-run
+npx @anglefeint/astro-theme@latest data init
+```
+
 <a id="upgrade"></a>
 
 ## 7. 升级已有博客

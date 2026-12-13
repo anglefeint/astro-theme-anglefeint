@@ -2,6 +2,10 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
+## 0.44.0 — Optional DL Data examples
+
+Upgrade the project dependency to 0.44.0 or later first. Preview `npx @anglefeint/astro-theme@latest data init --dry-run` in your project, then run `npx @anglefeint/astro-theme@latest data init` to add three editable topics. Existing files are skipped. Restart the dev server after import.
+
 ## 0.43.0 highlights
 
 Fragment detail links get a localized JPEG from the title and excerpt, or the excerpt alone. Set `ogImage` on a note to override it. The global `theme.socialImage.enabled` switch controls automatic generation for articles and fragments.

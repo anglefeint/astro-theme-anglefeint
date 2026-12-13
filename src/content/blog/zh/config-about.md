@@ -4,7 +4,7 @@ title: '配置字典：About'
 subtitle: '个人介绍、联系方式、工具面板与 Hacker 终端。'
 description: '以实际代码查阅 About 的内容、文案、工具与效果配置，标明默认值、限制和当前未使用的旧字段。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -118,7 +118,9 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/site.config.t
 
 `scriptsPath` 建议使用以 / 开头的简短绝对虚拟目录，例如 /home/me/notes，避免换行、空字符及与文件冲突的路径。终端路径会规范化 .、.. 和重复斜杠；超过 1024 字符或含非法控制字符的路径可能使虚拟文件系统初始化失败。它既不执行系统 shell，也不读取服务器任意目录。文件来自主题生成的当前语言文章和 `about.md`；All Scripts 不是一个可以自定义脚本执行列表的配置。
 
-About 的 DL Data 按钮暂不执行操作。实验中的独立资料终端可直接通过 `/<语言>/data/` 访问，作者在 `src/content/dl-data/*.md` 维护档案，尚未发布到 npm。旧动画标题／副标题字段不再生效。 AI 面板中的 model、latency 等默认文字仍是静态展示，不是实时模型状态；请替换为真实信息，或明确说明为演示。
+About 侧栏的按钮暂未启用。开启 DL Data 后，请从全局导航进入。旧下载动画的标题配置已停用。 [DL Data](/zh/blog/config-reference/#dl-data) · `/zh/data/`
+
+AI 面板中的 model、latency 等默认文字仍是静态展示，不是实时模型状态；请替换为真实信息，或明确说明为演示。
 
 Help 的三段统计文字由脚本拼入面板 HTML，建议只填可信的短纯文本，不把外部输入拼入配置；这三个字段的空字符串会回退到英文，而不是清空标签。其他 About 正文和 AI 行文本的渲染方式不同，不能一概认为所有配置都支持 HTML。
 
