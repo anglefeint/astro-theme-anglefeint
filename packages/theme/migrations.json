@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "optional": [
+    {
+      "since": "0.43.0",
+      "command": "config split",
+      "preview": "config split --dry-run",
+      "description": "Split supported inline src/site.config.ts settings into src/settings/. The single-file layout remains supported."
+    },
+    {
+      "since": "0.44.0",
+      "command": "data init",
+      "preview": "data init --dry-run",
+      "description": "Add editable DL Data topics (Cypherpunk, Evolution of Cyberpunk, Communist Espionage). Existing files are skipped. Migrate legacy archives first.",
+      "topics": ["cypherpunk", "cyberpunk", "communist-espionage"]
+    }
+  ]
+}

@@ -2,6 +2,12 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
+## 0.44.1 — Discover optional changes
+
+Run `npm run upgrade -- --check` to preview the target version and optional actions. The latest upgrade CLI also prints them after a successful upgrade, even if your blog has older AI instructions. It skips recognized modular setups for configuration splitting and skips topic import when all three example files exist.
+
+Use the printed `--dry-run` commands after upgrading. They are independent. Review proposed changes and get the site owner's approval before removing `--dry-run`. Upgrades never apply these actions automatically. AI tools can also read `node_modules/@anglefeint/astro-theme/migrations.json` for the full list of optional commands and their minimum versions.
+
 ## 0.44.0 — Optional DL Data examples
 
 Upgrade the project dependency to 0.44.0 or later first. Preview `npx @anglefeint/astro-theme@latest data init --dry-run` in your project, then run `npx @anglefeint/astro-theme@latest data init` to add three editable topics. Existing files are skipped. Restart the dev server after import.

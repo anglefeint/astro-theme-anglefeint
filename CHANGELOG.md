@@ -13,6 +13,10 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.44.1] - 2026-12-13
+
+- Show relevant optional configuration and DL Data previews during upgrade checks and after successful upgrades. Ship a machine-readable command catalog and update starter AI guidance. See the [upgrade guide](UPGRADING.md).
+
 ## [0.44.0] - 2026-12-13
 
 - New starters include three editable DL Data topics with 34 records. Each JSON file holds its own translations, views and relationships. Existing sites can keep their content directories.

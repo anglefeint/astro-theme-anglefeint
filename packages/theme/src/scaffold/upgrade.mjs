@@ -5,6 +5,7 @@ import { promisify } from 'node:util';
 import path from 'node:path';
 import process from 'node:process';
 import semver from 'semver';
+import migrations from '../../migrations.json' with { type: 'json' };
 
 const exec = promisify(execFile);
 export const PROJECT_SCHEMA = 1;
@@ -61,6 +62,50 @@ async function requireNpmProject(root) {
   }
 }
 
+// Advisory only. Never evaluate consumer config or run a migration during an upgrade.
+async function showOptions(root, version, log) {
+  const options = migrations.optional.filter((item) => semver.gte(version, item.since));
+  if (!options.length) return;
+  const config = await readFile(path.join(root, 'src/site.config.ts'), 'utf8').catch(() => '');
+  const lines = [];
+  for (const item of options) {
+    if (
+      item.command === 'config split' &&
+      (config.startsWith('// anglefeint: config-split v1') ||
+        /\bfrom\s*['"]\.\/settings\/theme(?:\.ts)?['"]/.test(config))
+    )
+      continue;
+    if (item.command === 'data init') {
+      const existing = await Promise.all(
+        item.topics.map((id) =>
+          access(path.join(root, 'src/settings/dl-data', id + '.json')).then(
+            () => true,
+            () => false
+          )
+        )
+      );
+      if (existing.every(Boolean)) continue;
+    }
+    lines.push(
+      `  [${item.since}] ${item.description}`,
+      `    npx ${PACKAGE}@${version} ${item.preview}`
+    );
+  }
+  if (!lines.length) return;
+  log(
+    [
+      'Optional actions after installing the target version (none applied).',
+      ...lines,
+      'AI assistants: explain these choices to the owner. Review previews and obtain consent before applying changes without --dry-run.',
+      ...(semver.gte(version, '0.44.1')
+        ? [
+            `Local guide: node_modules/${PACKAGE}/README.md and migrations.json in the same directory.`,
+          ]
+        : []),
+    ].join('\n')
+  );
+}
+
 /** Update dependencies only. User source/assets/configuration are never rewritten. */
 export async function upgradeProject({
   root = process.cwd(),
@@ -102,7 +147,10 @@ export async function upgradeProject({
   log(
     `Anglefeint ${current.version} -> ${metadata.version}; project schema ${PROJECT_SCHEMA}. User configuration and content are retained.`
   );
-  if (check) return { version: metadata.version, changed: false };
+  if (check) {
+    await showOptions(root, metadata.version, log);
+    return { version: metadata.version, changed: false };
+  }
   const backup = path.join(root, '.anglefeint', 'backups', `${Date.now()}-${randomUUID()}`);
   await mkdir(backup, { recursive: true });
   const saved = new Map();
@@ -149,5 +197,6 @@ export async function upgradeProject({
     );
   }
   log('Upgrade and doctor completed. Deploy the rebuilt dist/ using your normal hosting workflow.');
+  await showOptions(root, metadata.version, log);
   return { version: metadata.version, changed: true, backup };
 }

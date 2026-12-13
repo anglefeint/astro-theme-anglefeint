@@ -29,7 +29,7 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.44.0](./0.44.0.md), portable DL Data topics and optional import. Delivery identities belong to the GitHub Release.
+Current release source: [0.44.1](./0.44.1.md), optional upgrade guidance for site owners and AI assistants. Delivery identities belong to the GitHub Release.
 
 Previous release source: [0.43.0](./0.43.0.md), Fragment share cards, DL Data and modular configuration. See the GitHub Release for delivery identities.
 

@@ -240,3 +240,63 @@ test('dry run is read-only and unsupported target/schema/host requirements stop 
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test('upgrade and check surface independent previews for old sites without applying them', async () => {
+  const { root, files } = await fixture();
+  try {
+    const config = path.join(root, 'src/site.config.ts');
+    const inline = 'export default { theme: {} };';
+    await writeFile(config, inline);
+    await writeFile(path.join(root, 'AGENTS.md'), 'Personal rules');
+    const report = async (version, check = true) => {
+      const lines = [];
+      await upgradeProject({
+        root,
+        check,
+        log: (line) => lines.push(line),
+        run: async (args) => {
+          if (args[0] === 'view') return JSON.stringify({ ...metadata, version });
+          assert.equal(check, false);
+          return '';
+        },
+      });
+      return lines.join('\n');
+    };
+    assert.doesNotMatch(await report('0.42.0'), /--dry-run/);
+    const old = await report('0.43.0');
+    assert.match(old, /config split --dry-run/);
+    assert.doesNotMatch(old, /data init|migrations.json/);
+    await writeFile(
+      path.join(root, 'node_modules/@anglefeint/astro-theme/package.json'),
+      '{"version":"0.44.0"}'
+    );
+    const preview = await report('0.44.1');
+    assert.deepEqual(await readdir(root).then((names) => names.includes('.anglefeint')), false);
+    const upgraded = await report('0.44.1', false);
+    for (const text of [preview, upgraded]) {
+      assert.match(text, /@0\.44\.1 config split --dry-run/);
+      assert.match(text, /@0\.44\.1 data init --dry-run/);
+      assert.match(text, /migrations.json/);
+    }
+    assert.equal(await readFile(config, 'utf8'), inline);
+    assert.equal(await readFile(path.join(root, 'AGENTS.md'), 'utf8'), 'Personal rules');
+    assert.equal(
+      await readFile(path.join(root, 'package-lock.json'), 'utf8'),
+      files['package-lock.json']
+    );
+    const dir = path.join(root, 'src/settings/dl-data');
+    await mkdir(dir);
+    await writeFile(config, "import { theme } from './settings/theme';");
+    await writeFile(path.join(dir, 'cyberpunk.json'), '{}');
+    const partial = await report('0.44.1');
+    assert.doesNotMatch(partial, /config split/);
+    assert.match(partial, /data init --dry-run/);
+    for (const name of ['cypherpunk', 'communist-espionage'])
+      await writeFile(path.join(dir, name + '.json'), '{}');
+    assert.doesNotMatch(await report('0.44.1'), /--dry-run/);
+    await writeFile(config, inline);
+    assert.doesNotMatch(await report('0.44.1'), /data init/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

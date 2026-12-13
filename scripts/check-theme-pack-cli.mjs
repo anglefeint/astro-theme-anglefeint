@@ -85,6 +85,7 @@ function main() {
       'package/src/covers/virtual.d.ts',
       'package/src/utils/blog-cover.ts',
       'package/src/integration.d.mts',
+      'package/migrations.json',
       'package/src/cli.mjs',
       'package/src/project/defaults.ts',
       'package/src/project/schema.ts',
