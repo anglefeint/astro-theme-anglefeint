@@ -168,7 +168,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-`--check` は変更・インストール・ビルドをしません。実更新は npm、package-lock.json、anglefeint.projectSchema: 1 の統合 starter 用です。pnpm／yarn／bun でロックを消して回避しないでください。
+0.47.0 の更新ツールは単独のスキーマ 1 プロジェクトで npm、pnpm、Yarn 1、Yarn 4（`node_modules`）、Bun（`bun.lock`、Node.js で実行）に対応します。対応するロックファイルは 1 つだけ必要です。`--check` は事前確認専用です。中断後は変更を保存し、復元内容を確認してから実行してください。
+
+`npx @anglefeint/astro-theme@latest upgrade --recover`
 
 テーマ依存を更新して doctor を実行し、記事、個人設定、音楽、画像、独自ページを残します。2つの依存ファイルを `.anglefeint/backups/` へ保存しますが全体バックアップではありません。失敗時は復元と旧依存再導入を試みます。失敗後の dist は公開しません。
 

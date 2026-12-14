@@ -51,7 +51,9 @@ When upgrading, read the version notes in the CLI output and summarize relevant 
 
 Prefer the exact version printed by the CLI. Review previews with the owner before applying either command without `--dry-run`. Retain backups.
 
-Upgrade this integration starter with `npm run upgrade` (npm projects). It invokes the latest package's upgrade command, checks Node/Astro compatibility and project schema, backs up dependency files, updates dependencies and runs doctor. User source/configuration/media are not rewritten. A failed validation restores dependency files and attempts to reinstall the previous dependencies. Preserve the owner's package manager: the automatic updater currently refuses pnpm/yarn/bun lockfiles. Pre-0.27 projects need the documented fresh-starter migration; do not run destructive in-place conversion.
+Preserve the manager and matching lockfile. For standalone schema-1 projects with the 0.47.0 upgrader, preview using `npm run upgrade -- --check`, `pnpm run upgrade --check`, `yarn run upgrade --check` (Classic or Yarn 4 node_modules) or `bun run upgrade --check` (bun.lock, Node runtime). Apply with the same manager's `run upgrade` after approval. Existing npx scripts remain valid. Keep user scripts, content and configuration intact. Avoid mixing locks or converting projects. For pre-0.27 copies migrate to a fresh starter.
+
+If interrupted, stop all installers. Save recent changes and preview using `npx @anglefeint/astro-theme@latest upgrade --recover`. Review the dependency backup and ask before using its confirmation command. Never deploy partial dist. Run the project's doctor after recovery.
 
 ## WebMCP and ARD (0.45.0+)
 

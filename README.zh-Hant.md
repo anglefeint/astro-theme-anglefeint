@@ -168,7 +168,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-`--check` 不修改檔案、不安裝或建置。實際升級適用於使用 npm、帶 `package-lock.json` 且 `anglefeint.projectSchema: 1` 的整合版 starter；pnpm／yarn／bun 專案不能通過刪除鎖檔案繞過限制。
+0.47.0 升級工具支援獨立的 schema 1 專案，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，以 Node.js 執行）。只保留對應的一個鎖定檔。`--check` 僅預檢。升級中斷後，請先儲存後續變更，預覽還原內容再確認。
+
+`npx @anglefeint/astro-theme@latest upgrade --recover`
 
 升級工具更新主題相依並執行 doctor，保留文章、個人設定、音樂、圖片和自訂頁面。它會將兩個相依檔案備份到 `.anglefeint/backups/`；這不是整站備份。安裝或檢查失敗時會還原相依檔案並嘗試重裝舊相依；失敗後不要部署遺留的 `dist/`。
 

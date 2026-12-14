@@ -168,7 +168,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-`--check` ändert keine Dateien, installiert und baut nicht. Tatsächliche Updates unterstützen integrierte npm-Starter mit `package-lock.json` und `anglefeint.projectSchema: 1`. pnpm/yarn/bun-Projekte dürfen Sperren nicht durch Löschen ihrer Lockdateien umgehen.
+Der Updater 0.47.0 unterstützt eigenständige Schema-1-Projekte mit npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) oder Bun (`bun.lock`, Laufzeit Node.js). Verwende genau eine passende Sperrdatei. `--check` prüft nur. Sichere nach einem Abbruch deine Änderungen und prüfe die Wiederherstellung vor der Bestätigung.
+
+`npx @anglefeint/astro-theme@latest upgrade --recover`
 
 Der Upgrader aktualisiert die Abhängigkeit und startet doctor; Artikel, Konfiguration, Musik, Bilder und eigene Seiten bleiben. Beide Abhängigkeitsdateien werden unter `.anglefeint/backups/` gesichert, kein vollständiges Backup. Bei Installations-/Prüffehlern stellt er sie wieder her und versucht alte Pakete erneut zu installieren. Veröffentliche nach Fehlern kein Rest-`dist/`.
 

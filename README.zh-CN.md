@@ -168,7 +168,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-`--check` 不修改文件、不安装或构建。实际升级适用于使用 npm、带 `package-lock.json` 且 `anglefeint.projectSchema: 1` 的集成版 starter；pnpm／yarn／bun 项目不能通过删除锁文件绕过限制。
+0.47.0 升级器支持独立的 schema 1 项目，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，用 Node.js 运行）。只保留对应的一个锁文件。`--check` 仅预检。升级中断后，请先保存后续修改，预览恢复内容再确认。
+
+`npx @anglefeint/astro-theme@latest upgrade --recover`
 
 升级器更新主题依赖并运行 doctor，保留文章、个人配置、音乐、图片和自定义页面。它会将两个依赖文件备份到 `.anglefeint/backups/`；这不是整站备份。安装或检查失败时会恢复依赖文件并尝试重装旧依赖；失败后不要部署遗留的 `dist/`。
 
