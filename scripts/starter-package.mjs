@@ -6,7 +6,7 @@ export const STARTER_SCRIPTS = {
   'check:no-build': 'astro check',
   check: 'astro-theme doctor',
   doctor: 'astro-theme doctor',
-  upgrade: 'npx @anglefeint/astro-theme@latest upgrade',
+  upgrade: 'astro-theme upgrade-latest',
   'new-fragment': 'astro-theme new-fragment',
   'new-post': 'anglefeint-new-post',
   'new-page': 'anglefeint-new-page',

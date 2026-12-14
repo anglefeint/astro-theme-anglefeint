@@ -58,7 +58,7 @@ Before changing signature effects, identify the intended visual gain, compare ag
 
 ## Integration architecture (0.27.0)
 
-Standard routes and default configuration/i18n/build logic are package-owned under `packages/theme/src/routes`, `project` and `integration.mjs`. The starter is thin; do not add copied standard-page or adapter implementations to consumer projects. User articles/fragments, site-config values, music/images, custom pages and hosting settings must survive upgrades. The package's upgrade command supports npm schema-1 projects and refuses old copied skeletons; those require a fresh-starter migration. Existing root config/i18n adapters are maintainer diagnostic fixtures, not shipped runtime ownership. Actual delivery status and verification belong in docs/releases/0.27.0.md.
+Standard routes and default configuration/i18n/build logic are package-owned under `packages/theme/src/routes`, `project` and `integration.mjs`. The starter is thin; do not add copied standard-page or adapter implementations to consumer projects. User articles/fragments, site-config values, music/images, custom pages and hosting settings must survive upgrades. The package's upgrade command supports standalone schema-1 projects with npm, pnpm, Yarn 1, Yarn 4 node_modules or Bun (text lockfile, Node runtime) and refuses old copied skeletons; those require a fresh-starter migration. Existing root config/i18n adapters are maintainer diagnostic fixtures, not shipped runtime ownership. Actual delivery status and verification belong in docs/releases/0.27.0.md.
 
 ## Third-party dependency boundaries
 

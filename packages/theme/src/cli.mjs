@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 import process from 'node:process';
-import { upgradeProject, inspectIntegrationProject } from './scaffold/upgrade.mjs';
-import { npmCommand } from './scaffold/upgrade.mjs';
+import { upgradeProject } from './upgrade/index.mjs';
+import { inspectIntegrationProject, PACKAGE } from './upgrade/compatibility.mjs';
+import { packageManager } from './package-manager/index.mjs';
+import { guard, recover } from './upgrade/snapshot.mjs';
 
 async function main() {
   const [command, ...args] = process.argv.slice(2);
@@ -54,25 +56,42 @@ async function main() {
   }
   if (!command || command === '--help' || command === 'help') {
     console.log(
-      'Usage: astro-theme upgrade [--to <version|tag>] [--check]\n       astro-theme config split [--dry-run]\n       astro-theme data init [--dry-run]\n       astro-theme doctor\n       astro-theme prepare-covers [--check]\n       astro-theme new-fragment [--locales en,zh]\nUpgrade entry: npx @anglefeint/astro-theme@latest upgrade'
+      'Usage: astro-theme upgrade [--to <version|tag>] [--check]\n       astro-theme upgrade --recover [confirmation]\n       astro-theme config split [--dry-run]\n       astro-theme data init [--dry-run]\n       astro-theme doctor\n       astro-theme prepare-covers [--check]\n       astro-theme new-fragment [--locales en,zh]\nUpgrade entry: npx @anglefeint/astro-theme@latest upgrade'
     );
     return;
   }
   if (command === 'doctor') {
     if (args.length) throw new Error('doctor takes no arguments.');
-    await inspectIntegrationProject(process.cwd());
+    await guard(process.cwd(), true);
+    const manager = await packageManager(
+      process.cwd(),
+      await inspectIntegrationProject(process.cwd()),
+      { strict: false }
+    );
     const { prepareProjectCovers } = await import('./covers/project.mjs');
     // Local and CI doctor use the same preparation policy as normal builds.
     // Explicit prepare-covers --check remains the read-only validation entry.
     await prepareProjectCovers();
-    process.stdout.write(await npmCommand(['exec', '--', 'astro', 'check'], process.cwd()));
-    process.stdout.write(await npmCommand(['run', 'build'], process.cwd()));
+    process.stdout.write(await manager.check());
+    process.stdout.write(await manager.runScript('build'));
     // Source validation is shipped with the package, not copied into the starter.
     const { loadProjectModule } = await import('./scaffold/project-config.mjs');
     const { resolve } = await import('node:path');
     const config = await loadProjectModule(resolve('src/site.config.ts'));
     if (config.THEME_CONFIG.theme.enableAboutPage)
       await import('./scaffold/check-about-runtime.mjs');
+    return;
+  }
+  if (command === 'upgrade-latest' && args[0] !== '--recover') {
+    const root = process.cwd();
+    await guard(root);
+    const manager = await packageManager(root, await inspectIntegrationProject(root));
+    process.stdout.write(await manager.launch(PACKAGE + '@latest', ['upgrade', ...args]));
+    return;
+  }
+  if (['upgrade', 'upgrade-latest'].includes(command) && args[0] === '--recover') {
+    if (args.length > 2) throw new Error('Usage: upgrade --recover [confirmation]');
+    await recover(process.cwd(), args[1] ?? true, console.log);
     return;
   }
   if (command !== 'upgrade') throw new Error(`Unknown command: ${command}`);

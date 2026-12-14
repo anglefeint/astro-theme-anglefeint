@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { URL, pathToFileURL } from 'node:url';
+import { URL, pathToFileURL, fileURLToPath } from 'node:url';
 import process from 'node:process';
 import socialImage from '../packages/theme/src/social-image.mjs';
 
@@ -30,6 +30,13 @@ test('social renderer retains Node dependency context without externalizing unre
     );
     assert.equal(plugin.resolveId('./render.mjs', '/another/project/endpoint.ts'), undefined);
     assert.equal(plugin.resolveId('satori', route.entrypoint), undefined);
+  }
+  const resolver = fileURLToPath(
+    new URL('../packages/theme/src/social/resolve.mjs', import.meta.url)
+  );
+  for (const id of ['./inspect.mjs', './custom.mjs']) {
+    assert.equal(plugin.resolveId(id, resolver).external, true);
+    assert.equal(plugin.resolveId(id, '/elsewhere/resolve.mjs'), undefined);
   }
   assert.equal(plugin.resolveId('virtual:anglefeint-social'), '\0virtual:anglefeint-social');
 });

@@ -160,6 +160,10 @@ test('upgrader skips intermediate versions, preserves user files and runs doctor
       if (args[0] === 'install') {
         const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
         pkg.dependencies['@anglefeint/astro-theme'] = metadata.version;
+        await writeFile(
+          path.join(root, 'node_modules/@anglefeint/astro-theme/package.json'),
+          JSON.stringify(metadata)
+        );
         await writeFile(path.join(root, 'package.json'), JSON.stringify(pkg));
       }
       return '';
@@ -169,7 +173,8 @@ test('upgrader skips intermediate versions, preserves user files and runs doctor
     assert.deepEqual(calls.at(-1), ['run', 'doctor']);
     assert(calls.some((args) => args[1] === '@anglefeint/astro-theme@0.29.0'));
     for (const [name, value] of Object.entries(files)) {
-      if (name === 'package.json') continue;
+      if (name === 'package.json' || name === 'node_modules/@anglefeint/astro-theme/package.json')
+        continue;
       assert.equal(await readFile(path.join(root, name), 'utf8'), value, name);
     }
     assert.equal(
@@ -225,7 +230,7 @@ test('dry run is read-only and unsupported target/schema/host requirements stop 
       );
     await assert.rejects(upgradeProject({ root, target: 'latest && echo bad', run }));
     await writeFile(path.join(root, 'pnpm-lock.yaml'), 'owned');
-    await assert.rejects(upgradeProject({ root, run }), /npm projects only/);
+    await assert.rejects(upgradeProject({ root, run }), /Conflicting lockfiles/);
     await rm(path.join(root, 'pnpm-lock.yaml'));
     await rm(path.join(root, 'package-lock.json'));
     await assert.rejects(upgradeProject({ root, run }), /package-lock.json is required/);
@@ -282,7 +287,12 @@ test('upgrade guide uses only the open-closed version range and pins full comman
         run: async (args) => {
           if (args[0] === 'view') return JSON.stringify({ ...metadata, version });
           assert.equal(check, false);
-          if (args[0] === 'install') await writeFile(installed, JSON.stringify({ version }));
+          if (args[0] === 'install') {
+            await writeFile(installed, JSON.stringify({ version }));
+            const pkg = JSON.parse(files['package.json']);
+            pkg.dependencies['@anglefeint/astro-theme'] = version;
+            await writeFile(path.join(root, 'package.json'), JSON.stringify(pkg));
+          }
           return '';
         },
       });

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "releases": {
     "0.28.0": {
       "title": "Shared article comments",
@@ -10,7 +10,10 @@
       "summary": "For short posts, set theme.fragments.enabled to true after checking for a custom /<locale>/fragments/ page. Keep published IDs stable.",
       "details": [
         "Create a Fragment after upgrading:",
-        "npx @anglefeint/astro-theme@{version} new-fragment"
+        {
+          "command": "theme",
+          "args": ["new-fragment"]
+        }
       ]
     },
     "0.31.0": {
@@ -18,7 +21,10 @@
       "summary": "New Fragments now get a file in every enabled language. You provide the translations.",
       "details": [
         "To create only a Chinese file:",
-        "npx @anglefeint/astro-theme@{version} new-fragment --locales zh"
+        {
+          "command": "theme",
+          "args": ["new-fragment", "--locales", "zh"]
+        }
       ]
     },
     "0.34.0": {
@@ -32,7 +38,12 @@
     "0.37.0": {
       "title": "Astro compatibility",
       "summary": "The theme now requires Astro ^7.4.7. For older Astro 7 installations, update Astro before upgrading the theme.",
-      "details": ["npm install astro@^7.4.12"]
+      "details": [
+        {
+          "command": "add",
+          "args": ["astro@^7.4.12"]
+        }
+      ]
     },
     "0.40.0": {
       "title": "Fragment detail pages",
@@ -43,13 +54,23 @@
       "summary": "DL Data uses /<locale>/data/. Before upgrading, move any conflicting page or set theme.dlData.enabled to false.",
       "details": [
         "Check root package.json overrides for \"css-what\": \"8.1.0\" and \"fflate\": \"0.7.5\". Preserve other overrides. After edits run:",
-        "npm install",
-        "npm audit",
+        {
+          "command": "install"
+        },
+        {
+          "command": "audit"
+        },
         "Optional: split src/site.config.ts into smaller files under src/settings/. Keeping one file is supported.",
         "Preview after upgrading:",
-        "npx @anglefeint/astro-theme@{version} config split --dry-run",
+        {
+          "command": "theme",
+          "args": ["config", "split", "--dry-run"]
+        },
         "Apply only after reviewing the preview and confirming with the owner:",
-        "npx @anglefeint/astro-theme@{version} config split"
+        {
+          "command": "theme",
+          "args": ["config", "split"]
+        }
       ]
     },
     "0.44.0": {
@@ -58,9 +79,15 @@
       "details": [
         "Existing files are skipped. Migrate legacy DL Data content first. Both inline and modular settings are supported.",
         "Preview after upgrading:",
-        "npx @anglefeint/astro-theme@{version} data init --dry-run",
+        {
+          "command": "theme",
+          "args": ["data", "init", "--dry-run"]
+        },
         "Apply only after reviewing the preview and confirming with the owner:",
-        "npx @anglefeint/astro-theme@{version} data init",
+        {
+          "command": "theme",
+          "args": ["data", "init"]
+        },
         "Restart the dev server after importing."
       ]
     },
@@ -81,10 +108,20 @@
         "webMcp: { enabled: true },",
         "ard: { enabled: true },",
         "After editing, rebuild and preview:",
-        "npm run build",
-        "npm run preview",
+        {
+          "command": "run",
+          "args": ["build"]
+        },
+        {
+          "command": "run",
+          "args": ["preview"]
+        },
         "Check WebMCP in a supported browser. For ARD, verify /.well-known/ard.json and its linked guides. Deploy all of dist/ including .well-known/ and _agents/."
       ]
+    },
+    "0.47.0": {
+      "title": "Package manager support",
+      "summary": "Keep your current package manager and its lockfile. Existing upgrade scripts still work. Do not convert lockfiles or switch managers. If an upgrade is interrupted, review the saved dependency snapshot before recovery."
     }
   }
 }

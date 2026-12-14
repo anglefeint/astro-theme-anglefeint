@@ -89,6 +89,8 @@ function main() {
       'package/src/utils/blog-cover.ts',
       'package/src/integration.d.mts',
       'package/migrations.json',
+      'package/src/upgrade/index.mjs',
+      'package/src/package-manager/index.mjs',
       'package/src/cli.mjs',
       'package/src/project/defaults.ts',
       'package/src/project/schema.ts',

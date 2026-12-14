@@ -95,7 +95,7 @@ Doctor includes build/runtime assertions for schema-1 integration starters. This
 
 ## 5) Upgrade flow for users
 
-The 0.27.0 integration starter provides `npx @anglefeint/astro-theme@latest upgrade` for npm projects with supported projectSchema/Node/Astro versions. It updates dependencies, backs up dependency files and runs doctor while retaining user source/config/media. `--check` is a project preflight and `--to` selects a version. Automatic pnpm/yarn/bun conversion and cross-schema migrations are not implemented. See `UPGRADING.md` for recovery limits and the deliberate fresh-starter migration from pre-0.27 skeletons.
+From 0.47.0 the Starter launches the latest upgrader with `astro-theme upgrade-latest`. Existing `npx @anglefeint/astro-theme@latest upgrade` scripts remain supported. Standalone schema 1 projects keep their package manager and lockfile. Use `--check` for preflight and `--to` to select a compatible target. See [Upgrading](../UPGRADING.md) for supported managers, recovery limits and migration from pre-0.27 skeletons. Automatic lockfile conversion and cross-schema migration remain unsupported.
 
 Do not treat npm update alone as an old-skeleton migration. Do not announce the local 0.27 preparation as published. After authorized delivery, GitHub Release notes must link the one-time migration, supported automatic-upgrade boundary and actual acceptance evidence. Starter-only maintenance outside shipped runtime continues to follow [its distinct announcement policy](MAINTAINER_WORKFLOW.md#announcing-starter-only-upgrades); no empty npm publication is required for documentation alone.
 

@@ -56,7 +56,7 @@ Du kannst `my-blog` durch einen anderen Ordnernamen ersetzen; passe auch `cd` an
 
 Alle weiteren Befehle führst du im Projektstamm aus, also dort, wo `package.json` liegt. Um ein vorhandenes Projekt erneut zu öffnen, wechsle dorthin und starte `npm run dev`. `npm install` ist nur bei der ersten Installation oder nach Änderungen an Abhängigkeiten nötig.
 
-Dieses Tutorial verwendet npm. Für neue pnpm-Projekte kannst du Installation und Start durch `pnpm install` und `pnpm dev` ersetzen. Der automatische Upgrader am Artikelende unterstützt derzeit jedoch nur npm-Projekte. Bleibe innerhalb eines Projekts bei einem Paketmanager.
+Die Beispiele nutzen npm. Mit pnpm verwende `pnpm install` und `pnpm dev`. Bleibe bei einem Paketmanager pro Projekt.
 
 ## 2. Eigene Website-Angaben und Startseitentexte eintragen
 
@@ -199,9 +199,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-Automatische Upgrades unterstützen den integrierten npm-Starter mit `package-lock.json`. `package.json` muss `anglefeint.projectSchema: 1` enthalten, Standardseiten werden vom Theme-Paket geliefert. Bei pnpm-, yarn- oder bun-Lockdateien stoppt der Upgrader. Lösche deine Lockdatei nicht zum Umgehen der Prüfung. Aktualisiere Nicht-npm-Projekte nach Kompatibilitätsprüfung mit ihrem bisherigen Paketmanager und starte deren doctor. Dafür bietet der automatische Upgrader keinen Rollback.
+Der Updater 0.47.0 unterstützt eigenständige Schema-1-Projekte mit npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) oder Bun (`bun.lock`, Laufzeit Node.js). Verwende genau eine passende Sperrdatei. `--check` prüft nur. Sichere nach einem Abbruch deine Änderungen und prüfe die Wiederherstellung vor der Bestätigung.
 
-Der Upgrader aktualisiert die Theme-Abhängigkeit und startet doctor. Er überschreibt keine Artikel, Konfiguration, Musik, Bilder oder eigenen Seiten. `package.json` und `package-lock.json` werden unter `.anglefeint/backups/` gesichert; das ist kein vollständiges Website-Backup. Scheitern Installation oder doctor, stellt er beide Abhängigkeitsdateien wieder her und versucht, die ursprünglichen Pakete zu installieren. Scheitert auch das, behebe den Abhängigkeitsfehler laut Terminal und führe `npm run doctor` erfolgreich aus. Alte Build-Dateien werden nicht wiederhergestellt; veröffentliche nach einem Fehler kein `dist/`.
+Der Upgrader aktualisiert die Theme-Abhängigkeit und startet doctor. Er überschreibt keine Artikel, Konfiguration, Musik, Bilder oder eigenen Seiten. `package.json` und die zugehörige Sperrdatei werden unter `.anglefeint/backups/` gesichert; das ist kein vollständiges Website-Backup. Scheitern Installation oder doctor, stellt er beide Abhängigkeitsdateien wieder her und versucht, die ursprünglichen Pakete zu installieren. Scheitert auch das, behebe den Abhängigkeitsfehler laut Terminal und führe `npm run doctor` erfolgreich aus. Alte Build-Dateien werden nicht wiederhergestellt; veröffentliche nach einem Fehler kein `dist/`.
 
 Bei inkompatiblen Node.js-, Astro- oder Starter-Schema-Versionen stoppt er und migriert Astro nicht automatisch. `--to` wählt eine ausdrückliche kompatible Theme-Version; automatische Downgrades sind nicht unterstützt. Änderungen findest du in [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases). Nach Erfolg kannst du direkt `npm run preview` für den bereits vorhandenen Build nutzen und wie gewohnt veröffentlichen. Ein sofortiger weiterer Build ist unnötig.
 

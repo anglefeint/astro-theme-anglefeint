@@ -21,7 +21,7 @@ sync_targets: [translations/docs/CONFIGURATION.zh-CN.md]
 
 New starters keep `src/site.config.ts` as the entry and organize editable values by purpose. Existing single-file configurations still work and do not require migration.
 
-Starting with 0.46.0, the upgrade CLI lists selected changes between the installed and target versions during `npm run upgrade -- --check` and after `npm run upgrade`. Suggestions depend only on versions. Skip settings you already use and review each optional preview before applying it.
+Starting with 0.46.0, the upgrade CLI lists selected changes between the installed and target versions during `npm run upgrade -- --check` and after `npm run upgrade`. Versions select the notes. From 0.47.0, the detected package manager determines the printed commands without any site settings. Skip settings you already use and review each optional preview before applying it.
 
 | File                             | What to edit                                                                |
 | -------------------------------- | --------------------------------------------------------------------------- |

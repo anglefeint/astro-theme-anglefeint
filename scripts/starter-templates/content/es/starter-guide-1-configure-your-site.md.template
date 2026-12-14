@@ -56,7 +56,7 @@ Puedes sustituir `my-blog` por otro nombre; cambia también el comando `cd`. Abr
 
 Ejecuta los siguientes comandos desde la raíz del proyecto, el directorio que contiene `package.json`. Al volver a un proyecto existente, entra en ese directorio y ejecuta `npm run dev`. Solo necesitas `npm install` para instalar las dependencias por primera vez o cuando cambien.
 
-Este tutorial utiliza npm. Los proyectos nuevos con pnpm pueden usar `pnpm install` y `pnpm dev`, pero el actualizador automático descrito abajo solo admite proyectos npm. Utiliza un único gestor por proyecto.
+Los ejemplos usan npm. Con pnpm, ejecuta `pnpm install` y `pnpm dev`. Usa un solo gestor por proyecto.
 
 ## 2. Cambiar la información del sitio y los textos de inicio
 
@@ -199,9 +199,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-La actualización automática admite starters de integración con npm y `package-lock.json`. `package.json` debe contener `anglefeint.projectSchema: 1` y las páginas estándar deben proceder del paquete del tema. Un lockfile de pnpm, yarn o bun detiene el actualizador; no lo borres para eludir esta protección. Otros gestores deben actualizar dependencias con su gestor original tras revisar compatibilidad y ejecutar doctor. El actualizador automático no ofrece reversión en ese caso.
+El actualizador 0.47.0 admite proyectos independientes de esquema 1 con npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) o Bun (`bun.lock`, con Node.js). Usa un único archivo de bloqueo correspondiente. `--check` solo comprueba. Tras una interrupción, guarda tus cambios y revisa la recuperación antes de confirmarla.
 
-El actualizador cambia la dependencia del tema y ejecuta doctor sin reescribir entradas, configuración, música, imágenes ni páginas personalizadas. Guarda `package.json` y `package-lock.json` en `.anglefeint/backups/`; no es una copia completa del sitio. Si falla la instalación o doctor, restaura ambos archivos e intenta reinstalar las dependencias anteriores. Si la restauración también falla, resuelve el error y ejecuta correctamente `npm run doctor`. La salida compilada anterior no se restaura: no publiques `dist/` tras un fallo.
+El actualizador cambia la dependencia del tema y ejecuta doctor sin reescribir entradas, configuración, música, imágenes ni páginas personalizadas. Guarda `package.json` y el archivo de bloqueo correspondiente en `.anglefeint/backups/`; no es una copia completa del sitio. Si falla la instalación o doctor, restaura ambos archivos e intenta reinstalar las dependencias anteriores. Si la restauración también falla, resuelve el error y ejecuta correctamente `npm run doctor`. La salida compilada anterior no se restaura: no publiques `dist/` tras un fallo.
 
 Una incompatibilidad de Node.js, Astro o schema detiene la actualización; las migraciones Astro no son automáticas. `--to` elige una versión explícita compatible del tema, pero no admite bajar automáticamente de versión. Consulta los cambios en [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases). Tras actualizar, usa `npm run preview` para revisar el resultado ya compilado y despliega normalmente; no hace falta compilar inmediatamente otra vez.
 

@@ -10,11 +10,36 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.47.0 — Multi-package manager support
+
+Use Node.js 22.12+ and one standalone schema-1 integration starter. Save your work and stop other installs, builds and development servers first. Keep the project's original manager and one matching lockfile. Never delete an existing project's lock to force detection. If a fresh template includes an npm lock, choose the intended manager before the first installation. Resolve conflicting files with the owner.
+
+| Manager                                          | Lockfile            | Preview with the new Starter | Apply              |
+| ------------------------------------------------ | ------------------- | ---------------------------- | ------------------ |
+| npm                                              | `package-lock.json` | `npm run upgrade -- --check` | `npm run upgrade`  |
+| pnpm                                             | `pnpm-lock.yaml`    | `pnpm run upgrade --check`   | `pnpm run upgrade` |
+| Yarn 1 or Yarn 4 with `nodeLinker: node-modules` | `yarn.lock`         | `yarn run upgrade --check`   | `yarn run upgrade` |
+| Bun as package manager                           | `bun.lock`          | `bun run upgrade --check`    | `bun run upgrade`  |
+
+Existing scripts that call `npx @anglefeint/astro-theme@latest upgrade` still work. Yarn Classic also needs npx for this launcher. The downloaded upgrader selects the project's manager to change dependencies. Preview only checks compatibility. The CLI can be newer than the target, for example `npx @anglefeint/astro-theme@latest upgrade --to 0.46.2 --check`. Older target versions can still require npm for their own doctor. Honor registry minimum-age policies and wait if the release is quarantined. Workspaces, Yarn PnP, binary bun.lockb, Bun as the JS runtime and downgrades are outside this contract.
+
+### Interrupted upgrades
+
+The updater saves package.json and the lockfile under `.anglefeint/backups/`. On failure it attempts a frozen reinstall and verifies the restored files and installed Astro and theme versions. This cannot undo arbitrary scripts, rebuild output or external changes. Keep a separate backup of your site.
+
+If interrupted, stop any remaining installers first. Save edits made after the snapshot. With the same manager version, preview recovery using a separate CLI, even if local dependencies are damaged.
+
+```bash
+npx @anglefeint/astro-theme@latest upgrade --recover
+```
+
+Compare the backup with your files before using the confirmation command printed by the preview. It replaces both dependency files. A changed file invalidates the confirmation. If automatic recovery fails, keep the backup and address the reported problem before retrying. Run the project's `doctor` script again before deploying. Never deploy partial output.
+
 ## 0.46.0 — Upgrade notes for your version range
 
 Run `npm run upgrade -- --check` before `npm run upgrade`. The CLI prints selected changes newer than the installed version through the resolved target, in version order. The same guide appears after success. For example, 0.44.4 → 0.45.0 shows only the 0.45.0 entry. Versions without a note are silent.
 
-The guide uses version numbers alone. Skip options you already use. After upgrading, review the printed preview commands and get the owner's approval before applying optional changes. The CLI pins example commands to the target version. The full table ships in `node_modules/@anglefeint/astro-theme/migrations.json`. Tools reading this file directly should use schema 2’s `releases` object keyed by version. The project schema remains 1. Older CLIs through 0.45.0 may repeat earlier tips.
+The guide uses version numbers alone. Skip options you already use. After upgrading, review the printed preview commands and get the owner's approval before applying optional changes. The CLI pins example commands to the target version. The full table ships in `node_modules/@anglefeint/astro-theme/migrations.json`. Tools reading this file directly should use the `releases` object keyed by version. Schema 3 allows text or operation objects in `details`. The CLI formats operations for the selected manager without executing them. The project schema remains 1. Older CLIs through 0.45.0 may repeat earlier tips.
 
 ## 0.45.0 — Optional WebMCP and ARD
 
@@ -253,9 +278,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade --to 0.27.1
 ```
 
-`npm run upgrade` is the same default command in the new starter. The updater validates the project marker, npm lockfile family, target package name/version/schema, Node engine and installed Astro peer range. It resolves the target before installation, supports skipping package versions within schema 1, backs up package.json/package-lock.json under `.anglefeint/backups/`, installs the exact version with lifecycle scripts disabled, and runs the project's doctor. It does not rewrite configuration, source, content, music, images, custom pages or host settings; it does not push or deploy. It preserves user dependency overrides. Review new dependencies if they require installation lifecycle scripts.
+`npm run upgrade` is the same default command in the new starter. The updater validates the project marker, lockfile family, target package name/version/schema, Node engine and installed Astro peer range. It resolves the target before installation, supports skipping package versions within schema 1, backs up package.json and the matching lockfile under `.anglefeint/backups/`, installs the exact version with lifecycle scripts disabled, and runs the project's doctor. It does not rewrite configuration, source, content, music, images, custom pages or host settings; it does not push or deploy. It preserves user dependency overrides. Review new dependencies if they require installation lifecycle scripts.
 
-On failure, dependency files are restored and the tool attempts to reinstall the old dependencies. If reinstall fails, it reports the backup path and incomplete recovery; keep that backup. Astro/Node incompatibilities, unknown project schemas and old skeletons stop before dependency changes. There are currently no cross-schema migrations: future schema changes require a documented migration and a matching upgrader implementation. A package-lock.json is required for recoverable upgrades; run npm install first if it is absent. Automatic upgrades currently support **npm only**; pnpm/yarn/bun lockfiles are rejected rather than rewritten. These guarantees cover unmodified package-owned standard pages; deeply customized replacement components may need manual adaptation. Keep a backup/Git commit for application-specific customizations.
+On failure, dependency files are restored and the tool attempts to reinstall the old dependencies. If reinstall fails, it reports the backup path and incomplete recovery; keep that backup. Astro/Node incompatibilities, unknown project schemas and old skeletons stop before dependency changes. There are currently no cross-schema migrations: future schema changes require a documented migration and a matching upgrader implementation. Use the supported standalone project and lockfile combinations listed above. These guarantees cover unmodified package-owned standard pages; deeply customized replacement components may need manual adaptation. Keep a backup/Git commit for application-specific customizations.
 
 Dependency recovery does not restore build output: a failed build can leave `dist/` incomplete. Do not deploy it. After recovering dependencies, rerun `npm run doctor` successfully before deployment. Run only one upgrade/install/build against a project at a time. The dependency backup is not a backup of articles or media.
 

@@ -2,11 +2,36 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
+## 0.47.0 — Multi-package manager support
+
+Use Node.js 22.12+ and one standalone schema-1 integration starter. Save your work and stop other installs, builds and development servers first. Keep the project's original manager and one matching lockfile. Never delete an existing project's lock to force detection. If a fresh template includes an npm lock, choose the intended manager before the first installation. Resolve conflicting files with the owner.
+
+| Manager                                          | Lockfile            | Preview with the new Starter | Apply              |
+| ------------------------------------------------ | ------------------- | ---------------------------- | ------------------ |
+| npm                                              | `package-lock.json` | `npm run upgrade -- --check` | `npm run upgrade`  |
+| pnpm                                             | `pnpm-lock.yaml`    | `pnpm run upgrade --check`   | `pnpm run upgrade` |
+| Yarn 1 or Yarn 4 with `nodeLinker: node-modules` | `yarn.lock`         | `yarn run upgrade --check`   | `yarn run upgrade` |
+| Bun as package manager                           | `bun.lock`          | `bun run upgrade --check`    | `bun run upgrade`  |
+
+Existing scripts that call `npx @anglefeint/astro-theme@latest upgrade` still work. Yarn Classic also needs npx for this launcher. The downloaded upgrader selects the project's manager to change dependencies. Preview only checks compatibility. The CLI can be newer than the target, for example `npx @anglefeint/astro-theme@latest upgrade --to 0.46.2 --check`. Older target versions can still require npm for their own doctor. Honor registry minimum-age policies and wait if the release is quarantined. Workspaces, Yarn PnP, binary bun.lockb, Bun as the JS runtime and downgrades are outside this contract.
+
+### Interrupted upgrades
+
+The updater saves package.json and the lockfile under `.anglefeint/backups/`. On failure it attempts a frozen reinstall and verifies the restored files and installed Astro and theme versions. This cannot undo arbitrary scripts, rebuild output or external changes. Keep a separate backup of your site.
+
+If interrupted, stop any remaining installers first. Save edits made after the snapshot. With the same manager version, preview recovery using a separate CLI, even if local dependencies are damaged.
+
+```bash
+npx @anglefeint/astro-theme@latest upgrade --recover
+```
+
+Compare the backup with your files before using the confirmation command printed by the preview. It replaces both dependency files. A changed file invalidates the confirmation. If automatic recovery fails, keep the backup and address the reported problem before retrying. Run the project's `doctor` script again before deploying. Never deploy partial output.
+
 ## 0.46.0 — Upgrade notes for your version range
 
 Run `npm run upgrade -- --check` before `npm run upgrade`. The CLI prints selected changes newer than the installed version through the resolved target, in version order. The same guide appears after success. For example, 0.44.4 → 0.45.0 shows only the 0.45.0 entry. Versions without a note are silent.
 
-The guide uses version numbers alone. Skip options you already use. After upgrading, review the printed preview commands and get the owner's approval before applying optional changes. The CLI pins example commands to the target version. The full table ships in `node_modules/@anglefeint/astro-theme/migrations.json`. Tools reading this file directly should use schema 2’s `releases` object keyed by version. The project schema remains 1. Older CLIs through 0.45.0 may repeat earlier tips.
+The guide uses version numbers alone. Skip options you already use. After upgrading, review the printed preview commands and get the owner's approval before applying optional changes. The CLI pins example commands to the target version. The full table ships in `node_modules/@anglefeint/astro-theme/migrations.json`. Tools reading this file directly should use the `releases` object keyed by version. Schema 3 allows text or operation objects in `details`. The CLI formats operations for the selected manager without executing them. The project schema remains 1. Older CLIs through 0.45.0 may repeat earlier tips.
 
 ## 0.45.0 — WebMCP and ARD
 
@@ -76,7 +101,7 @@ export default defineConfig({ integrations: [anglefeint(THEME_CONFIG)] });
 
 In site.config.ts, import `defineThemeConfig` and types from `@anglefeint/astro-theme/config`. The starter tsconfig extends `@anglefeint/astro-theme/tsconfig`, keeping internal type/alias mappings upgradeable. Standard routes are injected with their existing behavior; no generated config/i18n adapters or local standard-page implementations are needed. Keep custom pages outside reserved Home/Blog/Tags/About/Decoder/RSS/terminal paths. Add unrelated integrations deliberately; do not duplicate the theme's MDX/search/social/machine-readable/sitemap integrations.
 
-npm integration starters can run `npx @anglefeint/astro-theme@latest upgrade` (or `npm run upgrade`). `--check` is a read-only project preflight; `--to <version>` selects a release. The tool checks schema/Node/Astro compatibility, backs up dependency files, installs the exact version with lifecycle scripts disabled and runs doctor. User files are never rewritten. Failure restores dependency files and attempts previous-dependency installation; incomplete recovery is reported with the backup path. Automatic upgrades require an npm package-lock.json (run npm install first) and support npm only; unsupported lockfile families, old skeletons and unknown schemas stop before writes. Deployment is separate.
+Use the upgrade instructions at the top of this page. Deployment remains a separate step.
 
 Pre-0.27 projects need a one-time fresh-starter migration preserving content, config values, music/images and URLs. Do not copy old standard routes or config helpers into the new skeleton. See [Upgrading](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md). The historical version-specific starter requirements below apply to old copied skeletons, not additional files required by the new integration starter. Astro peer support is `^7.4.7` from 0.37.0 to exclude affected older Astro 7 versions; Node remains `>=22.12.0`. Update Astro within major version 7 before upgrading an older project; the starter currently targets `^7.4.12`.
 

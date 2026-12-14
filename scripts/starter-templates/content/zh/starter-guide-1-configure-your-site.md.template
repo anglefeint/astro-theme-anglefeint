@@ -56,7 +56,7 @@ npm run dev
 
 后续命令都在这个项目根目录执行，也就是包含 `package.json` 的目录。再次打开已有项目时，只需进入该目录运行 `npm run dev`。首次安装依赖或依赖发生变化时才需要运行 `npm install`。
 
-这篇使用 npm。使用 pnpm 的新项目可把安装、启动命令换成 `pnpm install`、`pnpm dev`，但文末的自动升级器目前只支持 npm 项目。一个项目保持使用同一种包管理器。
+本教程以 npm 为例。使用 pnpm 时运行 `pnpm install` 和 `pnpm dev`。同一个项目请始终使用同一种包管理器。
 
 ## 2. 换成自己的站点信息和首页文案
 
@@ -197,9 +197,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-自动升级适用于使用 npm、带有 `package-lock.json` 的集成版 starter。项目的 `package.json` 应带有 `anglefeint.projectSchema: 1`，标准页面由主题包提供。检测到 pnpm、yarn 或 bun 锁文件时会停止；不要为了绕过检查删除自己的锁文件。非 npm 项目需使用原包管理器，在确认目标版本兼容后更新依赖并运行项目的 doctor，自动升级器不提供这一路径的回滚。
+0.47.0 升级器支持独立的 schema 1 项目，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，用 Node.js 运行）。只保留对应的一个锁文件。`--check` 仅预检。升级中断后，请先保存后续修改，预览恢复内容再确认。
 
-升级器更新主题依赖并运行 doctor，不重写你的文章、配置、音乐、图片或自建页面。它会把 `package.json`、`package-lock.json` 备份到 `.anglefeint/backups/`，不是整站备份。安装或 doctor 失败时会恢复这两个依赖文件并尝试重装原依赖；如果恢复安装也失败，按终端错误修复依赖，再成功运行 `npm run doctor`。旧的构建产物不会一起恢复，失败后不要部署 `dist/`。
+升级器更新主题依赖并运行 doctor，不重写你的文章、配置、音乐、图片或自建页面。它会把 `package.json`、对应的锁文件 备份到 `.anglefeint/backups/`，不是整站备份。安装或 doctor 失败时会恢复这两个依赖文件并尝试重装原依赖；如果恢复安装也失败，按终端错误修复依赖，再成功运行 `npm run doctor`。旧的构建产物不会一起恢复，失败后不要部署 `dist/`。
 
 Node.js、Astro 或 starter schema 不兼容时会停止，不会自动迁移 Astro。`--to` 可指定一个兼容的明确主题版本，但不支持自动降级；版本变更说明可查 [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases)。升级成功后可直接运行 `npm run preview` 检查已构建的结果，再按原流程部署，无需为了升级立即再构建一遍。
 

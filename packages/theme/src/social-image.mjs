@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 export default function socialImage() {
   const endpoint = fileURLToPath(new URL('./social/endpoint.ts', import.meta.url));
   const fragmentEndpoint = fileURLToPath(new URL('./social/fragment-endpoint.ts', import.meta.url));
+  const resolver = fileURLToPath(new URL('./social/resolve.mjs', import.meta.url));
   const renderer = new URL('./social/render.mjs', import.meta.url).href;
   return {
     name: 'anglefeint-social-image',
@@ -42,6 +43,16 @@ export default function socialImage() {
                     )
                   )
                     return { id: renderer, external: true };
+                  // The custom-card modules also import native Sharp. Resolve them
+                  // from this package rather than the consumer's prerender directory.
+                  if (
+                    (id === './inspect.mjs' || id === './custom.mjs') &&
+                    importer?.split('?')[0].replaceAll('\\', '/') === resolver.replaceAll('\\', '/')
+                  )
+                    return {
+                      id: new URL('./social/' + id.slice(2), import.meta.url).href,
+                      external: true,
+                    };
                   if (id === 'virtual:anglefeint-social') return '\0' + id;
                 },
                 load(id) {

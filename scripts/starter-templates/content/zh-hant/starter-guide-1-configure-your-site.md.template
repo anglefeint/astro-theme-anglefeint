@@ -54,7 +54,7 @@ npm run dev
 
 後續指令都在這個專案根目錄執行，也就是包含 `package.json` 的目錄。再次打開已有專案時，只需進入該目錄執行 `npm run dev`。首次安裝相依或相依發生變化時才需要執行 `npm install`。
 
-這篇使用 npm。使用 pnpm 的新專案可把安裝、啟動指令換成 `pnpm install`、`pnpm dev`，但文末的自動升級工具目前只支援 npm 專案。一個專案保持使用同一種套件管理工具。
+本教學以 npm 為例。使用 pnpm 時執行 `pnpm install` 和 `pnpm dev`。同一個專案請沿用同一種套件管理器。
 
 ## 2. 換成自己的網站資訊和首頁文字
 
@@ -195,9 +195,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-自動升級適用於使用 npm、帶有 `package-lock.json` 的整合版 starter。專案的 `package.json` 應帶有 `anglefeint.projectSchema: 1`，標準頁面由主題套件提供。檢測到 pnpm、yarn 或 bun 鎖檔案時會停止；不要為了繞過檢查刪除自己的鎖檔案。非 npm 專案需使用原套件管理工具，在確認目標版本相容後更新相依並執行專案的 doctor，自動升級工具不提供這一路徑的回滾。
+0.47.0 升級工具支援獨立的 schema 1 專案，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，以 Node.js 執行）。只保留對應的一個鎖定檔。`--check` 僅預檢。升級中斷後，請先儲存後續變更，預覽還原內容再確認。
 
-升級工具更新主題相依並執行 doctor，不重寫你的文章、設定、音樂、圖片或自建頁面。它會把 `package.json`、`package-lock.json` 備份到 `.anglefeint/backups/`，不是整站備份。安裝或 doctor 失敗時會還原這兩個相依檔案並嘗試重新安裝原相依；如果還原安裝也失敗，按終端機錯誤修復相依，再成功執行 `npm run doctor`。舊的建置產物不會一起還原，失敗後不要部署 `dist/`。
+升級工具更新主題相依並執行 doctor，不重寫你的文章、設定、音樂、圖片或自建頁面。它會把 `package.json`、對應的鎖定檔 備份到 `.anglefeint/backups/`，不是整站備份。安裝或 doctor 失敗時會還原這兩個相依檔案並嘗試重新安裝原相依；如果還原安裝也失敗，按終端機錯誤修復相依，再成功執行 `npm run doctor`。舊的建置產物不會一起還原，失敗後不要部署 `dist/`。
 
 Node.js、Astro 或 starter schema 不相容時會停止，不會自動遷移 Astro。`--to` 可指定一個相容的明確主題版本，但不支援自動降級；版本變更說明可查 [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases)。升級成功後可直接執行 `npm run preview` 檢查已建置的結果，再按原流程部署，無需為了升級立即再建置一遍。
 

@@ -68,3 +68,7 @@ If impact is unclear, investigate implementation and select additional technical
 `npm run e2e`, `check:template` (npm/pnpm/published upgrade), `check:upgrade` and music-browser scripts contain browser operations. They remain available for explicitly approved diagnostics. Listing a tool, a successful build or skipped browser activity does not establish visual correctness. Public demo and third-party availability are not package correctness gates.
 
 Do not delete regression tests or change public consumer doctor/upgrade semantics merely to shorten a maintainer run. Record selected technical results, user-reported demo findings and unperformed optional checks separately, without claiming omitted checks passed.
+
+## Manager compatibility
+
+For detection, execution or upgrade changes, use `node --test tests/package-manager-contract.unit.test.mjs tests/integration-upgrade.test.mjs`. Check all supported managers for shared installation or recovery changes. Select only the affected manager for an adapter change. Unrelated page edits require no manager matrix. See [Release tools](RELEASE_TOOLS.md).

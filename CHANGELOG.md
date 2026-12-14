@@ -13,6 +13,12 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.47.0] - 2026-12-14
+
+- Extend standalone upgrades and Doctor to pnpm, Yarn Classic, Yarn 4 with node_modules, and Bun with a text lockfile under Node.js. Keep existing npm commands and project schema 1.
+- Add interrupted-upgrade detection, previewed dependency recovery and manager-specific CLI guidance.
+- Resolve Sharp for custom sharing images from the theme package in isolated pnpm builds.
+
 ## [0.46.2] - 2026-12-14
 
 - Restore the About sidebar link to DL Data in the current language. Disabling `theme.dlData.enabled` hides it along with the header link. No configuration changes are required.

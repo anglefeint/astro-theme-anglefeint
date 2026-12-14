@@ -54,7 +54,7 @@ npm run dev
 
 이후 명령은 모두 `package.json`이 있는 프로젝트 루트에서 실행합니다. 기존 프로젝트를 다시 열 때는 그 디렉터리로 이동해 `npm run dev`만 실행하면 됩니다. 최초 설치 시나 의존성이 바뀌었을 때만 `npm install`이 필요합니다.
 
-이 글은 npm을 사용합니다. pnpm으로 새 프로젝트를 사용한다면 설치와 실행 명령을 `pnpm install`, `pnpm dev`로 바꿀 수 있지만 글 끝의 자동 업그레이드는 현재 npm 프로젝트만 지원합니다. 한 프로젝트에서는 같은 패키지 관리자를 계속 사용하세요.
+이 예시는 npm을 사용합니다. pnpm에서는 `pnpm install`과 `pnpm dev`를 실행하세요. 한 프로젝트에서 패키지 관리자를 섞지 마세요.
 
 ## 2. 사이트 정보와 홈 문구를 내 것으로 바꾸기
 
@@ -195,9 +195,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-자동 업그레이드는 npm을 사용하며 `package-lock.json`이 있는 통합형 starter에 적용됩니다. 프로젝트 `package.json`에는 `anglefeint.projectSchema: 1`이 있어야 하며 표준 페이지는 테마 패키지가 제공합니다. pnpm, yarn, bun 잠금 파일을 발견하면 중단합니다. 검사를 우회하려고 자신의 잠금 파일을 지우지 마세요. npm 이외 프로젝트는 기존 패키지 관리자로 대상 버전의 호환성을 확인한 다음 의존성을 업데이트하고 프로젝트 doctor를 실행해야 합니다. 자동 업그레이드는 이 경로의 롤백을 제공하지 않습니다.
+0.47.0 업그레이드 도구는 독립형 스키마 1 프로젝트에서 npm, pnpm, Yarn 1, Yarn 4(`node_modules`), Bun(`bun.lock`, Node.js 런타임)을 지원합니다. 해당 잠금 파일 하나만 사용하세요. `--check`는 사전 점검용입니다. 중단 후에는 변경 사항을 저장하고 복구 내용을 확인한 뒤 승인하세요.
 
-업그레이드는 테마 의존성을 업데이트하고 doctor를 실행하며 글, 설정, 음악, 이미지, 사용자 페이지를 다시 쓰지 않습니다. `package.json`, `package-lock.json`을 `.anglefeint/backups/`에 백업하지만 전체 사이트 백업은 아닙니다. 설치나 doctor가 실패하면 두 의존성 파일을 복구하고 원래 의존성 재설치를 시도합니다. 복구 설치도 실패하면 터미널 오류에 따라 의존성을 고친 뒤 `npm run doctor`를 성공적으로 실행하세요. 이전 빌드 산출물은 함께 복구하지 않으므로 실패 후 `dist/`를 배포하지 마세요.
+업그레이드는 테마 의존성을 업데이트하고 doctor를 실행하며 글, 설정, 음악, 이미지, 사용자 페이지를 다시 쓰지 않습니다. `package.json`, 해당 잠금 파일을 `.anglefeint/backups/`에 백업하지만 전체 사이트 백업은 아닙니다. 설치나 doctor가 실패하면 두 의존성 파일을 복구하고 원래 의존성 재설치를 시도합니다. 복구 설치도 실패하면 터미널 오류에 따라 의존성을 고친 뒤 `npm run doctor`를 성공적으로 실행하세요. 이전 빌드 산출물은 함께 복구하지 않으므로 실패 후 `dist/`를 배포하지 마세요.
 
 Node.js, Astro, starter schema가 호환되지 않으면 멈추며 Astro를 자동 마이그레이션하지 않습니다. `--to`로 호환되는 명시적인 테마 버전을 지정할 수 있지만 자동 다운그레이드는 지원하지 않습니다. 변경 내용은 [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases)를 참고하세요. 업그레이드 성공 후에는 `npm run preview`로 이미 빌드된 결과를 확인하고 기존 배포 흐름을 따르면 됩니다. 업그레이드를 위해 바로 한 번 더 빌드할 필요는 없습니다.
 

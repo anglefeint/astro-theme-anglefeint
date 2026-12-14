@@ -168,7 +168,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-`--check` changes no files, installs nothing and does not build. Actual upgrades support npm integration starters with `package-lock.json` and `anglefeint.projectSchema: 1`. pnpm/yarn/bun projects cannot bypass restrictions by deleting their lockfile.
+The 0.47.0 upgrader supports standalone schema-1 starters using npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) or Bun (`bun.lock`, Node.js runtime). Keep one matching lockfile. `--check` only previews the upgrade. After an interruption, save recent edits and preview recovery before confirming.
+
+`npx @anglefeint/astro-theme@latest upgrade --recover`
 
 The upgrader updates theme dependencies and runs doctor while preserving articles, personal settings, music, images and custom pages. It backs up two dependency files under `.anglefeint/backups/`, not the entire site. Installation/check failures restore those files and attempt reinstalling old dependencies. Never deploy leftover `dist/` after a failure.
 

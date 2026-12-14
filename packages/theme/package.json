@@ -1,6 +1,6 @@
 {
   "name": "@anglefeint/astro-theme",
-  "version": "0.46.2",
+  "version": "0.47.0",
   "type": "module",
   "description": "Anglefeint core theme package for Astro",
   "keywords": [
@@ -50,7 +50,8 @@
     "src/routes",
     "src/sitemap.mjs",
     "src/cli.mjs",
-    "src/scaffold/upgrade.mjs"
+    "src/package-manager",
+    "src/upgrade"
   ],
   "bin": {
     "anglefeint-new-post": "src/cli-new-post.mjs",

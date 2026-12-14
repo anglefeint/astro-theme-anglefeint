@@ -21,7 +21,7 @@ The package exports `./integration`, `./config`, `./env`, `./runtime/*` and exis
 
 `starter` remains a maintainer-generated distribution branch, never a branch for hand-edited runtime. `scripts/starter-manifest.mjs` lists thin managed entrypoints, neutral config/guidance source overrides, whitelisted sample posts and all referenced cover/font/favicon resources. Obsolete copied standard routes/adapters/helper scripts are removed only during maintainer distribution generation. Never use this deletion list against an existing personal blog.
 
-`starter-package.mjs` emits only Astro/theme runtime dependencies, check/TypeScript tools, projectSchema 1 and package-owned commands. npm is supported by the automatic upgrader; manual pnpm installation/check/build remains separate. Existing rendering security overrides are retained. Main stays a workspace for development and the full public demo content library. Starter sync must not replace that library or the demo's identity/configuration.
+`starter-package.mjs` emits only Astro/theme runtime dependencies, check/TypeScript tools, projectSchema 1 and package-owned commands. The supported automatic upgrade combinations are listed in [UPGRADING](../UPGRADING.md). Maintainer releases still use npm. Existing rendering security overrides are retained. Main stays a workspace for development and the full public demo content library. Starter sync must not replace that library or the demo's identity/configuration.
 
 ## Consumer upgrades
 

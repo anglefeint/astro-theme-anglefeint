@@ -168,7 +168,9 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-`--check`는 파일 변경·설치·빌드를 하지 않습니다. 실제 업그레이드는 npm, `package-lock.json`, `anglefeint.projectSchema: 1`이 있는 통합 starter에 적용합니다. pnpm／yarn／bun 잠금 파일을 지워 제한을 우회하지 마세요.
+0.47.0 업그레이드 도구는 독립형 스키마 1 프로젝트에서 npm, pnpm, Yarn 1, Yarn 4(`node_modules`), Bun(`bun.lock`, Node.js 런타임)을 지원합니다. 해당 잠금 파일 하나만 사용하세요. `--check`는 사전 점검용입니다. 중단 후에는 변경 사항을 저장하고 복구 내용을 확인한 뒤 승인하세요.
+
+`npx @anglefeint/astro-theme@latest upgrade --recover`
 
 테마 의존성을 업데이트하고 doctor를 실행하며 글·설정·음악·이미지·사용자 페이지를 유지합니다. 의존성 파일 두 개를 `.anglefeint/backups/`에 보관하지만 전체 사이트 백업은 아닙니다. 설치·검사 실패 시 복구하고 이전 의존성 재설치를 시도합니다. 실패 후 남은 `dist/`를 배포하지 마세요.
 

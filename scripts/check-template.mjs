@@ -31,7 +31,11 @@ const upgradeFrom = process.argv
   .find((arg) => arg.startsWith('--upgrade-from='))
   ?.slice('--upgrade-from='.length);
 if (upgradeFrom) {
-  assert.equal(pm, 'npm', 'Automatic published upgrade acceptance supports npm only');
+  assert.equal(
+    pm,
+    'npm',
+    'This historical npx fixture uses npm. Use check:manager-upgrade for other managers.'
+  );
   assert.match(upgradeFrom, /^\d+\.\d+\.\d+$/);
 }
 const parent = await realpath(tmpdir());
@@ -350,6 +354,9 @@ try {
     initial.dependencies['@anglefeint/astro-theme'] = upgradeFrom;
     await writeFile(file('package.json'), JSON.stringify(initial, null, 2));
   }
+  // A fresh --no-install test fixture has no owner data. Model selecting
+  // pnpm before first install without passing two locks to the upgrader.
+  if (pm === 'pnpm') await rm(file('package-lock.json'), { force: true });
   await command(['install']);
   const managerVersion = (await command(['--version'])).trim();
   const pkg = JSON.parse(await read('package.json'));
@@ -435,11 +442,7 @@ try {
   assert.equal(await read('src/site.config.ts'), oldConfig);
   assert.equal(await read(article), originalArticle);
   for (const name of ['check:no-build', 'check', 'doctor', 'build']) await run(name);
-  if (pm === 'npm') await run('upgrade', ['--check']);
-  else {
-    await run('upgrade', ['--check'], { reject: true });
-    scripts.add('upgrade');
-  }
+  await run('upgrade', ['--check']);
   await checkArticleAlternates(project, 'en');
   results.push({ check: 'partial translation SEO and language menus', status: 'passed' });
   await run('astro', ['--version']);
