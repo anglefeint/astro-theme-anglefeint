@@ -1,8 +1,8 @@
+import { pickOther } from '../../utils/random/index.js';
 export const DL_DATA_ROOT = '/dldata';
 
 // Pure DL Data operations. The UI and command line use this same state machine.
-export const COMMANDS =
-  'search <text> · open <AF-id> · random · download <AF-id> · help · clear · whoami';
+export const COMMANDS = 'open <AF-id> · random · download <AF-id> · help · clear · whoami';
 export function validateDlDataRecords(records) {
   const ids = new Set();
   for (const record of records) {
@@ -34,34 +34,29 @@ export const activeRecords = (records, currentId) =>
   records.filter(
     (record) => !record.directories || record.directories.length || record.recordId === currentId
   );
-export function searchRecords(records, query) {
-  const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return records.filter((record) => {
-    const text = [
-      record.recordId,
-      record.title,
-      record.originalTitle || '',
-      record.author,
-      record.source,
-      record.category,
-      record.type,
-      record.summary,
-      record.note || '',
-      record.published || '',
-      record.edition || '',
-      ...(record.knowledgeTerms || []),
-      ...(record.continuity || []),
-      ...record.tags,
-      ...Object.values(record.translations || {}).flatMap((t) => [
-        t.title || '',
-        t.summary || '',
-        t.note || '',
-      ]),
-    ]
-      .join(' ')
-      .toLocaleLowerCase();
-    return terms.every((term) => text.includes(term));
-  });
+export function recordText(record) {
+  return [
+    record.recordId,
+    `${record.recordId}.url`,
+    record.title,
+    record.originalTitle || '',
+    record.author,
+    record.source,
+    record.category,
+    record.type,
+    record.summary,
+    record.note || '',
+    record.published || '',
+    record.edition || '',
+    ...(record.knowledgeTerms || []),
+    ...(record.continuity || []),
+    ...record.tags,
+    ...Object.values(record.translations || {}).flatMap((t) => [
+      t.title || '',
+      t.summary || '',
+      t.note || '',
+    ]),
+  ].join(' ');
 }
 /**
  * @template T
@@ -72,7 +67,7 @@ export function visibleRecords(records, state) {
   const available = activeRecords(records, state.currentId);
   let matches =
     state.mode === 'search'
-      ? searchRecords(available, state.query)
+      ? (state.searchResults ?? [])
       : available.filter(
           (r) =>
             !state.category ||
@@ -114,7 +109,7 @@ export function initialState(records, id) {
     query: '',
   };
 }
-export function runCommand(records, state, input, random = Math.random) {
+export function runCommand(records, state, input, random) {
   const [verb = '', ...rest] = input.trim().split(/\s+/);
   const arg = rest.join(' ').replace(/^(["'])(.*)\1$/, '$2');
   const command = verb.toLowerCase();
@@ -136,11 +131,6 @@ export function runCommand(records, state, input, random = Math.random) {
         { ...state, mode: 'browse', category: '', query: '', nodeId: '', recordFilter: undefined },
         DL_DATA_ROOT
       );
-    case 'search': {
-      if (!arg) return fail('usage');
-      const next = { ...state, mode: 'search', query: arg, nodeId: '', recordFilter: undefined };
-      return result(next, `${visibleRecords(records, next).length}`, { count: true });
-    }
     case 'open': {
       if (!arg) return fail('usage');
       const current = find();
@@ -161,10 +151,8 @@ export function runCommand(records, state, input, random = Math.random) {
     }
     case 'random': {
       const available = activeRecords(records);
-      const pool = available.filter((r) => r.recordId !== state.currentId);
-      const current =
-        pool[Math.min(pool.length - 1, Math.max(0, Math.floor(random() * pool.length)))] ||
-        available[0];
+      const previous = available.find((r) => r.recordId === state.currentId);
+      const current = pickOther(available, previous, random);
       if (!current) return fail('empty');
       return result(
         {

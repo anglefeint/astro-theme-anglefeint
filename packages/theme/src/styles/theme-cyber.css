@@ -31,8 +31,6 @@ body.cyber-page header {
   left: 0;
   right: 0;
   z-index: 6;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
 }
 body.cyber-page main {
   position: relative;

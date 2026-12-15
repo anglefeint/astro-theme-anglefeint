@@ -6,7 +6,7 @@ import {
   initialState,
   runCommand,
   relatedRecords,
-  searchRecords,
+  recordText,
   visibleRecords,
   validateDlDataRecords,
 } from '../packages/theme/src/scripts/data-terminal/model.js';
@@ -61,15 +61,16 @@ test('record selection and directory filtering do not mutate inputs', () => {
   assert.equal(selected.state.category, 'networks');
 });
 
-test('search spans tags, metadata and translations, requiring all terms', () => {
-  const result = command(initialState(records), 'search "Turing machines"');
-  assert.equal(result.count, true);
-  assert.equal(result.output, '1');
-  assert.equal(result.state.mode, 'search');
-  assert.equal(visibleRecords(records, result.state)[0].recordId, 'AF-000001');
-  assert.equal(searchRecords(records, '学习')[0].recordId, 'AF-000001');
-  assert.equal(searchRecords(records, 'Turing Gopher').length, 0);
-  assert.equal(searchRecords(records, 'AF-000002').length, 1);
+test('DL Data exports searchable text and never matches a query independently', () => {
+  const text = recordText(records[0]);
+  for (const field of ['AF-000001', 'Turing', 'learning', '学习']) assert.ok(text.includes(field));
+  const state = { mode: 'search', query: 'Turing' };
+  assert.deepEqual(visibleRecords(records, state), []);
+  assert.deepEqual(visibleRecords(records, { ...state, searchResults: [records[2], records[0]] }), [
+    records[2],
+    records[0],
+  ]);
+  assert.equal(command(initialState(records), 'search Turing').error, true);
 });
 
 test('random avoids the current item and handles one/zero records', () => {

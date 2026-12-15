@@ -1,3 +1,4 @@
+import { createXorshift } from '../packages/theme/src/utils/random/index.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -146,6 +147,7 @@ test('page adapter is idempotent and clears ownership after replacement for same
       document: f.document,
       HTMLElement: Element,
       bindCyberAtmosphere,
+      createXorshift,
       performance: { now: () => 1 },
       location: { pathname: '/en/blog/' },
       mountCyberRain() {

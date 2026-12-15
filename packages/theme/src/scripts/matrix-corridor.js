@@ -1,3 +1,4 @@
+import { fastUnit } from '../utils/random/index.js';
 import { createMaterials, resolvePassageQuality } from './matrix-passage/materials.js';
 import { createPassageScene } from './matrix-passage/scene.js';
 import { createPassageRenderer } from './matrix-passage/renderer.js';
@@ -10,11 +11,11 @@ export function createMatrixCorridor(canvas, palette = 'matrix', viewport, mode 
   const quality = viewport
     ? resolvePassageQuality(width, viewport.height, devicePixelRatio || 1)
     : undefined;
-  const scene = createPassageScene(Math.random, { mode, quality });
+  const scene = createPassageScene(fastUnit, { mode, quality });
   const render = createPassageRenderer(
     canvas,
     scene,
-    createMaterials(width, Math.random, quality),
+    createMaterials(width, fastUnit, quality),
     PASSAGE_PALETTES[palette] ?? PASSAGE_PALETTES.matrix,
     viewport
   );
@@ -36,7 +37,7 @@ export function createMatrixCorridor(canvas, palette = 'matrix', viewport, mode 
   let revealed = mode !== 'corridor';
   draw.reveal = () => {
     if (revealed) return;
-    const courtyard = createPassageScene(Math.random, { mode: 'oracle', quality });
+    const courtyard = createPassageScene(fastUnit, { mode: 'oracle', quality });
     render.addGroups(courtyard.groups);
     revealed = true;
   };

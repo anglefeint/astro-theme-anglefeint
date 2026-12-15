@@ -1,7 +1,8 @@
+import { fastUnit, randomIndex } from '../../utils/random/index.js';
 // Local articulated crow meshes are packed once; GPU time drives their motion.
-export function buildCrows(createGeometry, { floor, end }, benchZ, random = Math.random) {
+export function buildCrows(createGeometry, { floor, end }, benchZ, random = fastUnit) {
   const positions = [],
-    count = 18 + Math.floor(random() * 10);
+    count = 18 + randomIndex(10, random);
   for (let attempt = 0; positions.length < count && attempt < 3000; attempt++) {
     const near = positions.length < Math.ceil(count * 0.55) && attempt < 600;
     const x = (random() - 0.5) * (near ? 12 : 28);

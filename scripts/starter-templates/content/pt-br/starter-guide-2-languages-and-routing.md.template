@@ -183,7 +183,7 @@ doctor inclui verificação e build; após o sucesso não é preciso executar ch
 
 ### Por que a pesquisa não encontra artigos em dev?
 
-O índice completo é gerado no build. A busca em `npm run dev` mostra um aviso de desenvolvimento. Pesquise uma frase do corpo no preview do build para conferir a busca real e o link do artigo.
+O servidor local usa o índice do último build. Depois de editar o conteúdo, execute `npm run build` e procure uma frase do artigo.
 
 Por padrão, a busca usa títulos e corpos de artigos do idioma atual. Para excluir um artigo da busca interna, adicione `search: false` ao frontmatter; omitido, ele participa. Isso não remove o artigo das listas, RSS, sitemap ou links públicos. `theme.search.enabled: false` desabilita tanto o botão global quanto a geração do índice.
 

@@ -43,7 +43,7 @@ async function main() {
     process.exit(1);
   }
   if (
-    ['index', 'about', 'blog', 'tags', 'decoder', 'data', 'terminal', 'rss'].includes(
+    ['index', 'about', 'blog', 'tags', 'decoder', 'dldata', 'terminal', 'rss'].includes(
       slug.split('/')[0]
     )
   ) {

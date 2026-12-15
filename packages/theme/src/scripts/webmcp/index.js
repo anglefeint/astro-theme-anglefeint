@@ -22,7 +22,7 @@ export async function registerTools(context, tools) {
   }
 }
 
-export function mount({ index, kinds, dlData, search }, browser = globalThis) {
+export function mount({ index, kinds, dlData, search, searchBundle }, browser = globalThis) {
   const { document, navigator, location } = browser;
   const context = document.modelContext?.registerTool
     ? document.modelContext
@@ -49,13 +49,17 @@ export function mount({ index, kinds, dlData, search }, browser = globalThis) {
     createTools({
       kinds,
       search,
-      loadIndex: () =>
-        (pending ??= read(index)
-          .then((response) => response.json())
-          .catch((error) => {
-            pending = undefined;
-            throw error;
-          })),
+      searchBundle,
+      origin: location.origin,
+      loadIndex:
+        index &&
+        (() =>
+          (pending ??= read(index)
+            .then((response) => response.json())
+            .catch((error) => {
+              pending = undefined;
+              throw error;
+            }))),
       readMarkdown: async (path) => (await read(path)).text(),
       loadPublic: payload ? () => JSON.parse(payload.textContent) : undefined,
       navigate: (path) => location.assign(sameSite(path).href),

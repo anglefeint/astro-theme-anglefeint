@@ -57,7 +57,7 @@ Anglefeint 是纯静态 Astro 博客主题，提供四种电影感氛围：首�
 
 ## Key Features (EN)
 
-- Pagefind full-text article search, generated with the static build and scoped to the current language
+- Language-specific Pagefind search across articles, Fragments and public DL Data records
 - Automatic Markdown article contents and per-language tag directories with paginated archives
 - Code-block copy buttons and keyboard-accessible article image previews
 - Astro 7 static output
@@ -71,7 +71,7 @@ Anglefeint 是纯静态 Astro 博客主题，提供四种电影感氛围：首�
 
 ## 核心特性 (ZH)
 
-- 构建时自动生成 Pagefind 全文索引，搜索当前语言文章
+- 构建时生成 Pagefind 索引，可搜索当前语言的文章、碎片和 DL Data 公开资料
 - Markdown 自动文章目录、各语言标签目录和分页归档
 - 代码块一键复制、支持键盘操作的正文图片预览
 - 基于 Astro 7 静态输出

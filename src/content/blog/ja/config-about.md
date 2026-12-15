@@ -62,7 +62,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `sidebar.dlData`     | string | `"DL Data"`            | 有効。側欄 DL Data ボタンとアクセシブル名。改名で動作は変わらない。                | `"データパネル"`   |
 | `sidebar.ai`         | string | `"AI"`                 | 有効。側欄 AI ボタンと名前。                                                       | `"私のツール構成"` |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | 有効。デコーダー入口で内部ボタン文面ではない。                                     | `"デコードツール"` |
-| `sidebar.help`       | string | `"Help"`               | 有効。側欄キーボードパネルの入口。                                                 | `"キーボード"`     |
+| `sidebar.help`       | string | `"Help"`               | サイトの使い方                                                                     | `"サイトの使い方"` |
 | `sidebar.allScripts` | string | `"All Scripts"`        | 有効。現在言語の記事目次入口。                                                     | `"すべての記事"`   |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | 有効。目次表示パス、仮想接頭辞、初期ディレクトリ。本機・サーバーディスクではない。 | `"/home/me/notes"` |
 
@@ -97,7 +97,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                           | 現在未使用。現デコーダーは変えない。                                     | `"現在のパスフレーズ"`                      |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                    | 現在未使用。現デコーダーは変えない。                                     | `"マスターキー"`                            |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                 | 現在未使用。現デコーダーは変えない。                                     | `"一時キー"`                                |
-| `modals.help.title`                       | string   | `"Help"`                                          | 条件付き。キーボードパネルのタイトル。                                   | `"キーボードパネル"`                        |
+| `modals.help.title`                       | string   | `"Help"`                                          | ガイドのタイトル                                                         | `"サイトの使い方"`                          |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                          | 条件付き。統計見出し。空は内蔵英語へ戻る。                               | `"入力統計"`                                |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                    | 条件付き。入力数の接頭辞。空は内蔵英語。                                 | `"入力済み："`                              |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                    | 条件付き。入力数の接尾辞。空は内蔵英語。                                 | `"文字"`                                    |
@@ -118,11 +118,11 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 scriptsPath は /home/me/notes のような / 始まりの短い絶対仮想パスを推奨し、改行・null・ファイル競合を避けます。.・..・連続 / を正規化します。1024文字超や不正制御文字は初期化失敗の原因です。shell 実行や任意サーバー参照はしません。現在言語の生成記事と about.md を読み、All Scripts は任意スクリプト実行リストではありません。
 
-About のボタンは無効です。DL Data が有効な場合はサイトのナビゲーションから開きます。旧ダウンロードアニメーションの設定は使われません。 [DL Data](/ja/blog/config-reference/#dl-data) · `/ja/data/`
+DL Data を有効にすると、About のサイドバーまたはメインナビゲーションから開けます。 [DL Data](/ja/blog/config-reference/#dl-data) · `/ja/dldata/`
 
 AI の model・latency は静的表示です。実際の情報に変えるかデモと明示してください。
 
-Help の3統計文は script が HTML に組み込むため、信頼する短い純テキストを指定し、外部入力を入れないでください。空は英語へ戻りラベル消去ではありません。本文・AI 行とは異なり、全設定が HTML 対応とは限りません。
+ヘルプはサイトの機能を紹介します。キーボードは引き続き `modals.help` の統計用の3項目をプレーンテキストで表示します。空欄の場合は英語を使います。
 
 スクロール案内は文書全体の進捗で、スクロール開始後に各閾値が初期化ごと最大1回発火します。読んだ語数・AI 処理ではなく、閾値・時間の設定もありません。空文字でも止まりません。
 

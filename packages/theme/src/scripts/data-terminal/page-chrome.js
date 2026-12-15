@@ -2,7 +2,7 @@
 export function dataLocaleHref(targetHref, currentHref) {
   const target = new URL(targetHref, currentHref),
     current = new URL(currentHref);
-  const marker = '/data/';
+  const marker = '/dldata/';
   if (
     target.origin !== current.origin ||
     !target.pathname.includes(marker) ||
@@ -10,7 +10,7 @@ export function dataLocaleHref(targetHref, currentHref) {
   )
     return target.href;
   target.pathname = target.pathname.split(marker)[0] + marker + current.pathname.split(marker)[1];
-  target.search = current.search;
+  target.search = '';
   target.hash = current.hash;
   return target.href;
 }

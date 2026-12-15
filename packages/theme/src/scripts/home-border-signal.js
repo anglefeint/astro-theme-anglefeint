@@ -1,6 +1,6 @@
 import { mountAnimationVisibility } from './effects/animation-visibility.js';
 
-// Keep the rectangular mask and conic scan; do not allocate a diagonal-sized texture.
+// All four edge animations share the visibility state of the main panel.
 export function initHomeBorderSignal() {
   const main = document.querySelector('body.page-home main');
   return mountAnimationVisibility(main ? [main] : [], { manageLifecycle: false });

@@ -1,0 +1,40 @@
+---
+import type { blogCover } from '../utils/blog-cover';
+
+interface Props {
+  cover: ReturnType<typeof blogCover>;
+  labels: { heroMonitor: string; heroSignalSync: string; heroModelOnline: string };
+}
+const { cover, labels } = Astro.props;
+---
+
+<div class="hero-shell">
+  <div class="hero-pane">
+    <div class="hero-image">
+      <div class="hero-stack">
+        <div class="hero-base-wrap">
+          <img
+            class="hero-base-image"
+            {...cover}
+            sizes="(max-width: 720px) calc(100vw - 1.75rem - 2px), (max-width: 820px) calc(100vw - 3rem), 780px"
+            alt=""
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-outline" aria-hidden="true"></div>
+        <div class="hero-beam" aria-hidden="true"></div>
+        <div class="hero-ambient" aria-hidden="true"></div>
+      </div>
+      <div class="hero-frame" aria-hidden="true">
+        <span>{labels.heroMonitor}</span>
+        <span class="hero-frame-dot"></span>
+      </div>
+    </div>
+    <div class="hero-threat-bar" aria-hidden="true">
+      <span>{labels.heroSignalSync}</span>
+      <span>{labels.heroModelOnline}</span>
+    </div>
+  </div>
+</div>

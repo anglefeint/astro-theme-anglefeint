@@ -1,6 +1,6 @@
 import {
+  searchSite,
   listCollections,
-  searchRecordsTool,
   getRecord,
   getRelations,
   openRecord,
@@ -17,6 +17,12 @@ export const dlData = {
   capabilities: ['browse-collections', 'explore-relations'],
   instructions:
     'Open the DL Data page for the requested language. Browse the public directory, select a record and inspect its Knowledge Atlas.',
-  tools: () => [listCollections, searchRecordsTool, getRecord, getRelations, openRecord],
-  usage: `Use a category from ${listCollections} with ${searchRecordsTool}. Pass a returned ID to ${getRecord} or ${getRelations}. Use ${openRecord} only when the user requests navigation. It changes the current tab.`,
+  tools: (search) => [
+    ...(search ? [searchSite] : []),
+    listCollections,
+    getRecord,
+    getRelations,
+    openRecord,
+  ],
+  usage: `Use ${listCollections} to browse collections. Pass a public record ID to ${getRecord} or ${getRelations}. Use ${openRecord} only when the user requests navigation. It changes the current tab.`,
 };

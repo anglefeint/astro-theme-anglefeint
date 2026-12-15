@@ -66,3 +66,21 @@ test('function keys operate the native terminal, prefill search, respect reader 
   terminal.dispose();
   assert.equal(terminal.setInput('search '), false);
 });
+
+test('disabled search leaves F3 to the browser', (t) => {
+  const f = nativeEnvironment(t);
+  const root = f.node('main');
+  const bar = f.node('footer');
+  root.querySelector = () => bar;
+  const abort = new globalThis.AbortController();
+  f.cleanup.push(() => abort.abort());
+  const calls = [];
+  mountFunctionKeys({
+    root,
+    terminal: { setInput: (value) => calls.push(value) },
+    signal: abort.signal,
+    searchEnabled: false,
+  });
+  f.event(f.document, 'keydown', { key: 'F3' });
+  assert.deepEqual(calls, []);
+});

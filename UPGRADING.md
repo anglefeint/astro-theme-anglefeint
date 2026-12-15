@@ -10,6 +10,14 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.48.0 — DL Data and site search
+
+Update saved links from `/<locale>/data/` to `/<locale>/dldata/`. Interactive state now uses hashes such as `#files/cyberpunk` and `#search?q=turing`. Old directory query strings no longer select a folder. Check for custom routes at the new path before upgrading. Existing topic files stay unchanged.
+
+The default index now includes individual Fragments and listed public DL Data records alongside articles. To retain article-only search, set `theme.search.sources` to `{ articles: true, fragments: false, dlData: false }`. Existing post exclusions still apply. Rebuild and deploy the matching `pagefind/` assets with your pages.
+
+Agent integrations that called `search_records` should call `search_site` with `query` and optional `offset` and `limit`. Results span all enabled sources. Check `kind` before passing a DL Data ID to `get_record` or an article ID to `get_article`. The old category argument is unsupported. Turning off `theme.search.enabled` also disables terminal search.
+
 ## 0.47.0 — Multi-package manager support
 
 Use Node.js 22.12+ and one standalone schema-1 integration starter. Save your work and stop other installs, builds and development servers first. Keep the project's original manager and one matching lockfile. Never delete an existing project's lock to force detection. If a fresh template includes an npm lock, choose the intended manager before the first installation. Resolve conflicting files with the owner.
@@ -70,7 +78,7 @@ Run `npm run upgrade` and redeploy the rebuilt site. No content migration is nee
 
 ## 0.44.0 — Optional DL Data examples
 
-Upgrading alone leaves your DL Data files unchanged. After installing a theme version with JSON topics, preview and import the three example collections with the [data init command](docs/CONFIGURATION.md#optional-dl-data-examples). [中文操作说明](translations/docs/CONFIGURATION.zh-CN.md#可选导入-dl-data-示例)
+Upgrading alone leaves your DL Data files unchanged. After installing a theme version with JSON topics, preview and import the available example collections with the [data init command](docs/CONFIGURATION.md#optional-dl-data-examples). [中文操作说明](translations/docs/CONFIGURATION.zh-CN.md#可选导入-dl-data-示例)
 
 ## 0.43.0 — Fragment images, DL Data and settings
 

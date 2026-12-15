@@ -1,4 +1,4 @@
-import { initHeroCanvas } from './hero-canvas.js';
+import { initHeroSignal } from './hero/index.js';
 import { initNetworkCanvas } from './network-canvas.js';
 import { initPostInteractions } from './interactions.js';
 import { initRedQueenTv } from './red-queen-tv.js';
@@ -17,8 +17,12 @@ export function initArticleMotion() {
     const group = createEffectScope('article-motion');
     motion = group;
     const mount = (label, init) => mountOptionalEffect(group, label, () => init(next));
-    mount('hero', initHeroCanvas);
-    mount('interactions', initPostInteractions);
+    let hero;
+    mount('hero', (reduced) => {
+      hero = initHeroSignal(reduced);
+      return hero?.dispose;
+    });
+    mount('interactions', (reduced) => initPostInteractions(reduced, hero?.replay));
     const startNetwork = () => mount('network', initNetworkCanvas);
     const startTv = () => mount('red queen', initRedQueenTv);
     if (typeof window.requestIdleCallback === 'function') {

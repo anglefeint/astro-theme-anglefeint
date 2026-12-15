@@ -206,6 +206,11 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
           class="fragment-card"
           id={entry.data.id}
           data-fragment-id={entry.data.id}
+          data-anglefeint-search={
+            detail && THEME.SEARCH.ENABLED && THEME.SEARCH.SOURCES.fragments !== false
+              ? ''
+              : undefined
+          }
           tabindex="-1"
         >
           <div class="fragment-meta">
@@ -257,7 +262,17 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
           {entry.data.title?.trim() && (
             <FragmentTitle class="fragment-title">{entry.data.title}</FragmentTitle>
           )}
-          <div class="fragment-body">
+          {detail && (
+            <span
+              hidden
+              data-pagefind-body
+              data-pagefind-filter="file[data-file]"
+              data-file={`fragment-${entry.data.id}.md`}
+            >
+              <span data-pagefind-meta="title">{cardMetadata.title}</span> {entry.data.id}
+            </span>
+          )}
+          <div class="fragment-body" data-pagefind-body={detail ? '' : undefined}>
             <Fragment set:html={html} />
           </div>
           {THEME.FRAGMENTS.comments.enabled && (

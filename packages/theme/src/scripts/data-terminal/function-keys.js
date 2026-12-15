@@ -1,6 +1,6 @@
 const KEYS = { F1: 'help', F2: 'files', F3: 'search', F4: 'random', F5: 'graph' };
 // Function-strip input only; command execution remains in the existing shell.
-export function mountFunctionKeys({ root, terminal, signal, switchPane }) {
+export function mountFunctionKeys({ root, terminal, signal, switchPane, searchEnabled = true }) {
   const bar = root.querySelector('[data-function-keys]');
   if (!bar) return;
   bar.hidden = false;
@@ -31,6 +31,7 @@ export function mountFunctionKeys({ root, terminal, signal, switchPane }) {
     (event) => {
       if (
         !KEYS[event.key] ||
+        (event.key === 'F3' && !searchEnabled) ||
         event.defaultPrevented ||
         event.ctrlKey ||
         event.metaKey ||

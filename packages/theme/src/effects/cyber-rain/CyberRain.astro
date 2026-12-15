@@ -28,7 +28,6 @@ const { sizing = 'container', class: className, ...attributes } = Astro.props;
   }
   [data-cyber-rain][data-sizing='viewport'] {
     position: fixed;
-    --cyber-rain-distance: 100vh;
   }
   /* Blade Runner: 雨滴 - 白色中脏脏的感觉，非琥珀也非冷青 */
   [data-cyber-rain] .cyber-rain-drop {
@@ -36,40 +35,63 @@ const { sizing = 'container', class: className, ...attributes } = Astro.props;
     top: -20px;
     width: 6px;
     height: 38px;
-    clip-path: polygon(1.5px 0, 4.5px 0, 6px 100%, 0 100%);
     will-change: transform;
     background: var(
       --cyber-rain-background,
-      linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(210, 208, 198, 0.38) 40%,
-        rgba(195, 190, 182, 0.52) 70%,
-        transparent 100%
-      )
+      url('./rain.svg') var(--drop-x, 0px) var(--cyber-rain-row, 0px) / 24px 80px no-repeat
     );
     animation: cyber-rain-fall linear infinite;
-  }
-  @keyframes cyber-rain-fall {
-    to {
-      transform: translateY(var(--cyber-rain-distance, 100cqh));
-    }
   }
   [data-cyber-rain] .cyber-rain-drop--thin {
     width: 4px;
     height: 28px;
-    clip-path: polygon(0.5px 0, 3.5px 0, 4px 100%, 0 100%);
+    --drop-x: -8px;
   }
   [data-cyber-rain] .cyber-rain-drop--fog {
     opacity: 0.15;
-    filter: blur(0.5px);
+    --drop-x: -16px;
   }
   [data-cyber-rain] .cyber-rain-drop--skew {
     animation-name: cyber-rain-fall-skew;
   }
-  @keyframes cyber-rain-fall-skew {
+  /* Keep both endpoints explicit. Resolving a custom property inside every
+     drop's transform keyframes costs style work even on a stationary page. */
+  @keyframes cyber-rain-fall {
+    from {
+      transform: translateY(0);
+    }
     to {
-      transform: skewX(-3deg) translateY(var(--cyber-rain-distance, 100cqh));
+      transform: translateY(100vh);
+    }
+  }
+  @keyframes cyber-rain-fall-skew {
+    from {
+      transform: skewX(0deg) translateY(0);
+    }
+    to {
+      transform: skewX(-3deg) translateY(100vh);
+    }
+  }
+  [data-cyber-rain][data-sizing='container'] .cyber-rain-drop {
+    animation-name: cyber-rain-local;
+  }
+  [data-cyber-rain][data-sizing='container'] .cyber-rain-drop--skew {
+    animation-name: cyber-rain-local-skew;
+  }
+  @keyframes cyber-rain-local {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(100cqh);
+    }
+  }
+  @keyframes cyber-rain-local-skew {
+    from {
+      transform: skewX(0deg) translateY(0);
+    }
+    to {
+      transform: skewX(-3deg) translateY(100cqh);
     }
   }
   [data-cyber-rain][data-rain-paused] .cyber-rain-drop {

@@ -2,7 +2,6 @@
 import DataDirectoryTree from '../../../components/data-terminal/DataDirectoryTree.astro';
 import { THEME } from '@anglefeint/site-config/theme';
 import { resolveDataMenu } from '../../../scripts/data-terminal/menu.js';
-import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import DataTerminalLayout from '../../../layouts/DataTerminalLayout.astro';
 import FunctionKeys from '../../../components/data-terminal/FunctionKeys.astro';
@@ -18,7 +17,9 @@ import {
   decorateRecords,
 } from '../../../scripts/data-terminal/atlas/knowledge.js';
 import { validateAtlas } from '../../../scripts/data-terminal/atlas/model.js';
-import { validateDlDataRecords } from '../../../scripts/data-terminal/model.js';
+import { recordText, validateDlDataRecords } from '../../../scripts/data-terminal/model.js';
+
+import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async () => {
   if (!THEME.DL_DATA.enabled) return [];
@@ -29,6 +30,7 @@ export const getStaticPaths = (async () => {
     ...records.map((r) => ({ params: { lang, record: r.recordId } })),
   ]);
 }) satisfies GetStaticPaths;
+
 const locale = Astro.params.lang || DEFAULT_LOCALE;
 const rawRecords = (await getCollection('dlData'))
   .map((entry) => entry.data)
@@ -63,10 +65,10 @@ const current =
   records.find((r) => r.recordId === Astro.params.record) ||
   records.find((r) => r.recordId === defaultTopic?.recordIds[0]) ||
   records[0];
-const base = localePath(locale, '/data/');
+const base = localePath(locale, '/dldata/');
 const labels = getDataLabels(locale);
 const localeHrefs = Object.fromEntries(
-  ENABLED_LOCALES.map((lang) => [lang, localePath(lang, `/data/${Astro.params.record || ''}`)])
+  ENABLED_LOCALES.map((lang) => [lang, localePath(lang, `/dldata/${Astro.params.record || ''}`)])
 );
 const title = Astro.params.record && current ? `${current.title} | DL Data` : 'DL Data';
 const payload = JSON.stringify({
@@ -141,7 +143,13 @@ const payload = JSON.stringify({
       >
         <div class="dt-console-title">
           <h2 class="dt-panel-title">&gt;_ {labels.terminal}</h2>
-          <button type="button" data-touch-search>{labels.search}</button>
+          {
+            THEME.SEARCH.ENABLED && (
+              <button type="button" data-touch-search>
+                {labels.search}
+              </button>
+            )
+          }
           <button type="button" data-console-toggle aria-controls="dt-console" aria-expanded="false"
             >{labels.expandTerminal}</button
           >
@@ -161,6 +169,23 @@ const payload = JSON.stringify({
       </section>
     </div>
     <FunctionKeys locale={locale} />
+    {
+      Astro.params.record &&
+        current &&
+        current.directories?.length !== 0 &&
+        THEME.SEARCH.ENABLED &&
+        THEME.SEARCH.SOURCES.dlData !== false && (
+          <div
+            hidden
+            data-anglefeint-search
+            data-pagefind-body
+            data-pagefind-filter="file[data-file]"
+            data-file={current.recordId + '.url'}
+          >
+            <span data-pagefind-meta="title">{current.title}</span> {recordText(current)}
+          </div>
+        )
+    }
     <DataRecord record={current} locale={locale} />
     {!current && <p class="dt-empty">{labels.emptyDlData}</p>}
     <p class="dt-sr" data-announcement role="status" aria-live="polite" aria-atomic="true"></p>

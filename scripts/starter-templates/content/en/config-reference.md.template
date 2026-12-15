@@ -22,7 +22,7 @@ New starters enable both features. Existing sites keep their settings. In the ex
 
 ## DL Data
 
-New starters include three editable topics with 34 records. Upgrades leave your DL Data topics unchanged. Each file in `src/settings/dl-data/` contains one topic, including its records, views and translations. Import files in `src/settings/dl-data.ts` and order them in `topics`. Missing translations use the original text.
+New starters include four editable topics with 45 records. Upgrades leave your DL Data topics unchanged. Each file in `src/settings/dl-data/` contains one topic, including its records, views and translations. Import files in `src/settings/dl-data.ts` and order them in `topics`. Missing translations use the original text.
 
 Set `theme.dlData.enabled` to `false` to remove the navigation link and pages. It defaults to `true`. The first nonempty topic opens unless `theme.dlData.defaultTopic` specifies a topic ID. An empty `theme.dlData.topics` array clears the list. Omit the field to use legacy content directories.
 
@@ -104,6 +104,7 @@ This index follows the current public configuration type, including unused field
 | `theme.math.enabled`                                                  | [Article feature switches](/en/blog/config-article/#feature-switches)                |
 | `theme.effects.enableRedQueen`                                        | [Article feature switches](/en/blog/config-article/#feature-switches)                |
 | `theme.search.enabled`                                                | [Site-search switch](/en/blog/config-search/#enabled)                                |
+| `theme.search.sources`                                                | [Search sources](/en/blog/config-search/#sources)                                    |
 | `theme.socialImage.enabled`                                           | [Article feature switches](/en/blog/config-article/#feature-switches)                |
 | `site.author`                                                         | [Site and shared-interface settings](/en/blog/config-site-chrome/#identity)          |
 | `site.ogImage`                                                        | [Site and shared-interface settings](/en/blog/config-site-chrome/#identity)          |
@@ -355,7 +356,6 @@ This index follows the current public configuration type, including unused field
 | `i18n.locales.<locale>.messages.search.retry`                         | [Search messages](/en/blog/config-search/#messages)                                  |
 | `i18n.locales.<locale>.messages.search.more`                          | [Search messages](/en/blog/config-search/#messages)                                  |
 | `i18n.locales.<locale>.messages.search.results`                       | [Search messages](/en/blog/config-search/#messages)                                  |
-| `i18n.locales.<locale>.messages.search.dev`                           | [Search messages](/en/blog/config-search/#messages)                                  |
 | `analytics`                                                           | [GA4 and AI-readable context](/en/blog/config-analytics-ai/#analytics)               |
 | `analytics.googleAnalyticsId`                                         | [GA4 and AI-readable context](/en/blog/config-analytics-ai/#analytics)               |
 | `aiReadableContent`                                                   | [GA4 and AI-readable context](/en/blog/config-analytics-ai/#supplement)              |

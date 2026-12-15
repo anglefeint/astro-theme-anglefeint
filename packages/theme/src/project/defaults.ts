@@ -128,7 +128,7 @@ const defaultThemeConfig: ThemeConfig = {
     tags: { enabled: true },
     math: { enabled: true },
     toc: { enabled: true },
-    search: { enabled: true },
+    search: { enabled: true, sources: { articles: true, fragments: true, dlData: true } },
     socialImage: { enabled: true },
     sharing: { platforms: [...DEFAULT_SHARE_PLATFORMS] },
     pagination: {

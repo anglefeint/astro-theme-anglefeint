@@ -62,7 +62,7 @@ Strings não têm validação universal de comprimento ou URL. Use textos curtos
 | `sidebar.dlData`     | string | `"DL Data"`            | Ativo: botão lateral DL Data e nome acessível; renomear não altera a função                                           | `"Painel de dados"`             |
 | `sidebar.ai`         | string | `"AI"`                 | Ativo: botão AI e nome acessível                                                                                      | `"Minhas ferramentas"`          |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | Ativo: entrada lateral do decoder, não os botões internos                                                             | `"Ferramenta de decodificação"` |
-| `sidebar.help`       | string | `"Help"`               | Ativo: entrada do painel de teclado                                                                                   | `"Teclado"`                     |
+| `sidebar.help`       | string | `"Help"`               | Guia do site                                                                                                          | `"Guia do site"`                |
 | `sidebar.allScripts` | string | `"All Scripts"`        | Ativo: entrada do diretório de publicações do idioma atual                                                            | `"Todos os artigos"`            |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | Ativo: caminho exibido, prefixo dos arquivos virtuais e diretório inicial do terminal. Não é disco local nem servidor | `"/home/me/notes"`              |
 
@@ -97,7 +97,7 @@ Strings não têm validação universal de comprimento ou URL. Use textos curtos
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                              | Não usado atualmente; não altera o decoder atual                                                              | `"Senha atual"`                             |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                       | Não usado atualmente; não altera o decoder atual                                                              | `"Chave principal"`                         |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                    | Não usado atualmente; não altera o decoder atual                                                              | `"Chave temporária"`                        |
-| `modals.help.title`                       | string   | `"Help"`                                             | Condicional: título do painel de teclado                                                                      | `"Painel do teclado"`                       |
+| `modals.help.title`                       | string   | `"Help"`                                             | Título do guia                                                                                                | `"Guia do site"`                            |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                             | Condicional: título das estatísticas; string vazia usa inglês integrado                                       | `"Estatísticas de digitação"`               |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                       | Condicional: prefixo da contagem digitada; string vazia usa inglês integrado                                  | `"Você digitou:"`                           |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                       | Condicional: sufixo da contagem; string vazia usa inglês integrado                                            | `"caracteres"`                              |
@@ -118,11 +118,11 @@ O corpo é texto simples, sem interpretar Markdown/HTML. O estilo preserva quebr
 
 Para `scriptsPath`, use um diretório virtual absoluto curto iniciado por /, como /home/me/notes, sem quebras, caracteres nulos ou conflito com arquivos. O terminal normaliza . e .. e barras repetidas. Caminhos com mais de 1024 caracteres ou controles inválidos podem impedir inicialização do sistema virtual. Não executa shell do sistema nem lê diretórios arbitrários do servidor. Os arquivos vêm das publicações atuais do idioma e de `about.md` gerados pelo tema. All Scripts não é uma lista configurável de scripts executáveis.
 
-O botão de About está inativo. Abra o DL Data pelo menu principal quando estiver habilitado. As configurações da antiga animação não têm efeito. [DL Data](/pt-br/blog/config-reference/#dl-data) · `/pt-br/data/`
+Quando ativado, o DL Data fica disponível na barra lateral de About e no menu principal. [DL Data](/pt-br/blog/config-reference/#dl-data) · `/pt-br/dldata/`
 
 model/latency do painel AI continuam estáticos. Use informações verdadeiras ou identifique a demonstração.
 
-Os três textos de estatísticas Help são inseridos pelo script no HTML do painel. Use textos curtos confiáveis, sem entradas externas na configuração. Strings vazias nesses três campos voltam ao inglês, sem limpar rótulos. Corpo About e linhas AI usam outra renderização; nem toda configuração aceita HTML.
+A ajuda apresenta os recursos do site. O teclado usa os três rótulos de estatísticas de `modals.help` em texto simples. Campos vazios usam inglês.
 
 Avisos de rolagem usam o progresso do documento inteiro. Após iniciar a rolagem, cada limite dispara no máximo uma vez por inicialização. Não contam palavras lidas ou progresso IA. Sem limites/duração públicos; string vazia não desativa avisos.
 

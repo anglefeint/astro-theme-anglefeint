@@ -1,6 +1,7 @@
+import { fastUnit } from '../../utils/random/index.js';
 // Explicit root and optional random source; no rain or route dependency.
 const instances = new WeakMap();
-export function mountCyberDust(root, { random = Math.random } = {}) {
+export function mountCyberDust(root, { random = fastUnit } = {}) {
   if (!(root instanceof HTMLElement)) return;
   if (instances.has(root)) return instances.get(root);
   const particles = [];

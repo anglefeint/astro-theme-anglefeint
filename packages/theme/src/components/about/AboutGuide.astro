@@ -1,0 +1,255 @@
+---
+import { THEME_CONFIG } from '@anglefeint/user-config';
+import { THEME } from '@anglefeint/site-config/theme';
+import { getAboutConfig } from '@anglefeint/site-config/about';
+import { getMessages } from '@anglefeint/site-i18n/messages';
+import { localePath, type Locale } from '@anglefeint/site-i18n/config';
+import { aboutGuide } from './guide';
+import { blogViewLabels } from '../../i18n/blog-view';
+import { getDataLabels } from '../../scripts/data-terminal/labels.js';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const guide = aboutGuide(locale);
+const { sidebar, labels } = getAboutConfig(locale);
+const { site } = THEME_CONFIG;
+const {
+  nav,
+  home,
+  blog,
+  fragments,
+  search,
+  music,
+  decoderPage,
+  decoder,
+  linkActions,
+  terminal,
+  codeCopy,
+  imagePreview,
+  windowControls,
+} = getMessages(locale);
+const [, cards, list] = blogViewLabels(locale);
+const data = getDataLabels(locale);
+type Entry = { title: string; description: string; path?: string; href?: string };
+const sections: { title: string; entries: (Entry | false | undefined)[] }[] = [
+  {
+    title: nav.home,
+    entries: [
+      { title: 'Frontier', description: guide.nav },
+      {
+        title: home.latest + ' / ' + home.viewAll,
+        description: guide.latest,
+        href: localePath(locale, '/blog/'),
+      },
+      THEME.FRAGMENTS.enabled && {
+        title: fragments.title,
+        description: guide.notes,
+        href: localePath(locale, '/fragments/'),
+      },
+      { title: home.openDoor, description: guide.door },
+      THEME.MUSIC?.enabled && { title: music.label, description: guide.music },
+    ],
+  },
+  {
+    title: nav.blog,
+    entries: [
+      { title: cards + ' / ' + list, description: guide.views },
+      THEME.TAGS.ENABLED && {
+        title: blog.tags,
+        description: guide.tags,
+        href: localePath(locale, '/tags/'),
+      },
+      THEME.PAGINATION.JUMP.ENABLED && { title: blog.jumpInputLabel, description: guide.jump },
+      THEME.SEARCH.ENABLED && { title: search.label, description: guide.search },
+    ],
+  },
+  {
+    title: blog.taggedPosts,
+    entries: [
+      THEME.TOC.ENABLED && { title: blog.toc, description: guide.toc },
+      { title: imagePreview.open + ' / ' + codeCopy.copy, description: guide.article },
+      { title: linkActions.copy + ' / ' + linkActions.share, description: guide.share },
+      { title: blog.regenerate, description: guide.replay },
+      THEME.EFFECTS.ENABLE_RED_QUEEN && { title: 'Red Queen', description: blog.rqReplayAria },
+      THEME.COMMENTS.ENABLED && { title: blog.comments, description: guide.discuss },
+      { title: 'RSS', description: guide.rss, href: '/' + locale + '/rss.xml' },
+    ],
+  },
+  {
+    title: fragments.title,
+    entries: [
+      THEME.FRAGMENTS.enabled && {
+        title: fragments.title,
+        description: guide.fragments,
+        href: localePath(locale, '/fragments/'),
+      },
+      THEME.FRAGMENTS.enabled &&
+        THEME.FRAGMENTS.comments.enabled && {
+          title: fragments.comments,
+          description: guide.discuss,
+        },
+    ],
+  },
+  {
+    title: 'Decoder Lab',
+    entries: THEME.DECODER_PAGE_ENABLED
+      ? [
+          {
+            title: decoderPage.textTask + ' / ' + decoderPage.export,
+            href: localePath(locale, '/decoder/'),
+            description: guide.text,
+          },
+          { title: decoderPage.callTask, description: guide.call },
+          { title: decoderPage.addressTask, description: guide.address },
+        ]
+      : [],
+  },
+  {
+    title: 'DL Data',
+    entries: THEME.DL_DATA.enabled
+      ? [
+          {
+            title: data.directory + ' / ' + data.knowledgeAtlas,
+            description: guide.data,
+            href: localePath(locale, '/dldata/'),
+          },
+          { title: data.fileBrowser, description: data.fileKeys },
+          { title: data.search + ' / ' + data.random, description: guide.discover },
+          { title: data.terminal, description: guide.local },
+        ]
+      : [],
+  },
+  {
+    title: nav.about,
+    entries: [
+      { title: labels.quickAccess, description: guide.launch },
+      { title: terminal.commandInput, description: terminal.hint },
+      { title: 'Oracle', description: guide.oracle },
+      { title: guide.lights, description: guide.beams },
+      { title: sidebar.ai, description: guide.ai },
+      {
+        title: sidebar.decryptor,
+        description:
+          guide.decode +
+          ' Base64 · URL · Hex · ' +
+          decoder.html +
+          ' · ' +
+          decoder.unicode +
+          ' · JWT',
+      },
+      { title: guide.keyboard, description: guide.keys },
+      { title: sidebar.allScripts, description: guide.scripts },
+      {
+        title: windowControls.collapse + ' / ' + windowControls.fullscreen,
+        description: guide.window,
+      },
+    ],
+  },
+  {
+    title: 'AI Reading',
+    entries: [
+      { title: 'llms.txt', description: guide.read, path: '/llms.txt' },
+      site.webMcp?.enabled && { title: 'WebMCP', description: guide.web },
+      site.ard?.enabled && { title: 'ARD', description: guide.ard, path: '/.well-known/ard.json' },
+    ],
+  },
+];
+---
+
+<template id="about-guide">
+  <div class="about-guide">
+    {
+      sections
+        .filter((section) => section.entries.some(Boolean))
+        .map(({ title, entries }) => (
+          <details>
+            <summary>{title}</summary>
+            <dl>
+              {entries.map((entry) => {
+                if (!entry) return null;
+                const { path } = entry;
+                // Both resources are generated on build.
+                const href =
+                  path && import.meta.env.PROD && Astro.site
+                    ? new URL(path, Astro.site).href
+                    : null;
+                return (
+                  <div>
+                    <dt>
+                      {entry.href ? (
+                        <a class="guide-link" href={entry.href}>
+                          {entry.title} ↗
+                        </a>
+                      ) : (
+                        entry.title
+                      )}
+                    </dt>
+                    <dd>
+                      {entry.description}
+                      {href ? (
+                        <a href={href} target="_blank" rel="noopener noreferrer">
+                          {href} ↗
+                        </a>
+                      ) : (
+                        path && <code>{path}</code>
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </details>
+        ))
+    }
+  </div>
+</template>
+<style>
+  summary {
+    cursor: pointer;
+    padding: 0.8rem 0;
+    color: #ffda93;
+    font: bold 1rem/1.4 var(--hacker-mono-font, monospace);
+  }
+  summary:hover,
+  summary:focus-visible {
+    color: white;
+  }
+  details + details {
+    border-top: 1px solid var(--hacker-border);
+  }
+  dl {
+    margin: 0 0 1rem 1rem;
+  }
+  dt {
+    font: bold 0.9rem/1.5 var(--hacker-mono-font, monospace);
+    color: #efbd66;
+  }
+  dt::before {
+    content: '> ';
+  }
+  dd {
+    margin: 0.25rem 0 0;
+    color: #dedee2;
+    overflow-wrap: anywhere;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  dl > div + div {
+    border-top: 1px dashed var(--hacker-border);
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .guide-link {
+    color: inherit;
+  }
+  dd a,
+  code {
+    display: block;
+    margin-top: 4px;
+    font: 0.8rem/1.6 var(--hacker-mono-font, monospace);
+    color: #ffda93;
+    user-select: all;
+  }
+</style>

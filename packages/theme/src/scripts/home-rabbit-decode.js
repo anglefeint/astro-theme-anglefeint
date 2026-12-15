@@ -1,3 +1,4 @@
+import { shuffle } from '../utils/random/index.js';
 import { mountWhiteRabbit } from '../effects/white-rabbit/white-rabbit.js';
 const instances = new WeakMap();
 
@@ -12,11 +13,7 @@ export function initHomeRabbitDecode() {
       '.home-post-record[data-decode], .home-archive-command[data-decode]'
     ),
   ];
-  const modes = ['scatter', 'rain', 'rebuild', 'scan'];
-  for (let i = modes.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [modes[i], modes[j]] = [modes[j], modes[i]];
-  }
+  const modes = shuffle(['scatter', 'rain', 'rebuild', 'scan']);
   const controls = rows
     .map((row, index) => {
       row.dataset.decode = modes[index % modes.length];

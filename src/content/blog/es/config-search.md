@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 
 Empieza por [escribir entradas](/es/blog/starter-guide-2-languages-and-routing/) o [preview/despliegue](/es/blog/starter-guide-deployment/). Consulta el archivo en [instalación](/es/blog/starter-guide-1-configure-your-site/) y otros módulos en el [índice](/es/blog/config-reference/).
 
-La búsqueda recupera artículos de índices compilados. Recientes de inicio, etiquetas, recomendaciones y RSS son otras entradas, no todas controladas por búsqueda. Los valores vienen del tema, no del demo.
+La cabecera y la terminal DL Data comparten un índice Pagefind por idioma para artículos, Fragments individuales y registros públicos de DL Data incluidos en el catálogo.
 
 <a id="enabled"></a>
 
@@ -21,7 +21,19 @@ La búsqueda recupera artículos de índices compilados. Recientes de inicio, et
 - **Límites:** false quita entrada estándar e indexación de esta compilación. search: true individual no supera apagado global. No borra artículos, evita indexación en internet ni limpia índices antiguos publicados.
 - **Ejemplo:** theme: { search: { enabled: false } }.
 
-Único campo hoja público theme.search. Sin URL de servidor, API key, directorio, orden, pesos ni control entre idiomas. Pagefind compila búsqueda estática sin backend desplegado.
+<a id="sources"></a>
+
+### Fuentes de búsqueda
+
+La cabecera, la terminal y `search_site` de WebMCP comparten el índice. Desactivar `theme.search.enabled` deshabilita las tres búsquedas. Los archivos personales se quedan en el dispositivo.
+
+`theme.search.sources` — Las tres fuentes están activas por defecto y se pueden desactivar por separado.
+
+```js
+export const theme = {
+  search: { enabled: true, sources: { articles: true, fragments: true, dlData: true } },
+};
+```
 
 <a id="article-search"></a>
 
@@ -45,27 +57,26 @@ Los artículos estándar emiten data-anglefeint-search si ambos controles permit
 
 Navegación, reproductor, pie, comentarios y relacionados quedan fuera del cuerpo. frontmatter.description no es el extracto directo de esta UI; tags no son filtros configurables. Pagefind devuelve metadatos de título/extractos. No hace OCR ni transcribe audio/vídeo.
 
-About, Fragments, Decoder, inicio y listas no tienen raíz de indexación de artículos y no pasan a resultados al activar búsqueda. Las páginas personalizadas deben implementar el contrato de marcadores; claves arbitrarias site.config no lo añaden.
+Busca por texto, URL, slug o ID. `search start-here` → `vi start-here.md` / `open start-here.md`.
 
 <a id="messages"></a>
 
-## messages.search: once textos
+## messages.search: diez textos
 
 Prefijo `i18n.locales.<locale>.messages.search.`. Strings opcionales con textos integrados/respaldo. Abajo chino simplificado / inglés y valores de ejemplo. Condicionales a entrada/interfaz/estado correspondiente.
 
-| Campo         | Predeterminado chino simplificado / inglés                                                                                           | Función, límites y marcadores                                                                            | Ejemplo                                        |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `label`       | 搜索 / Search                                                                                                                        | Nombre accesible/tooltip y título del diálogo, no consulta                                               | `"Buscar entradas"`                            |
-| `close`       | 关闭搜索 / Close search                                                                                                              | Nombre accesible/tooltip de cerrar; esc/icono fijos                                                      | `"Cerrar búsqueda"`                            |
-| `placeholder` | 搜索文章… / Search articles…                                                                                                         | Placeholder y etiqueta accesible; no rellena consulta                                                    | `"Introduce palabras clave"`                   |
-| `hint`        | 搜索当前语言的文章。 / Search articles in the current language.                                                                      | Aviso de producción antes de consulta                                                                    | `"Busca entradas en el idioma actual."`        |
-| `loading`     | 正在搜索… / Searching…                                                                                                               | Estado buscando/preparando, no ajuste de tiempo/carga                                                    | `"Buscando…"`                                  |
-| `empty`       | 没有找到匹配的文章。 / No matching articles.                                                                                         | Sin resultados; también puede aparecer sin índice del idioma                                             | `"No se encontraron entradas relacionadas."`   |
-| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                                                                    | Fallo de manifiesto, módulo o detalles, no error de compilación                                          | `"La búsqueda no está disponible; reintenta."` |
-| `retry`       | 重试 / Retry                                                                                                                         | Reintenta cargar motor, no recompila índice en navegador                                                 | `"Volver a cargar"`                            |
-| `more`        | 加载更多 / Load more                                                                                                                 | Carga lote adicional sin cambiar tamaño                                                                  | `"Más resultados"`                             |
-| `results`     | 找到 {count} 篇文章 / {count} articles found                                                                                         | Total encontrado. Conserva literal {count}; sustituye primera aparición. No es número de tarjetas vistas | `"Se encontraron {count} entradas"`            |
-| `dev`         | 本地完整搜索请先运行 npm run build，再运行 npm run preview。 / To test full search locally, run npm run build, then npm run preview. | Aviso dev sin búsqueda real; editarlo no genera índices                                                  | `"Compila y prueba la búsqueda en preview."`   |
+| Campo         | Predeterminado chino simplificado / inglés                                              | Función, límites y marcadores                                                                            | Ejemplo                                        |
+| ------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `label`       | 搜索 / Search                                                                           | Nombre accesible/tooltip y título del diálogo, no consulta                                               | `"Buscar entradas"`                            |
+| `close`       | 关闭搜索 / Close search                                                                 | Nombre accesible/tooltip de cerrar; esc/icono fijos                                                      | `"Cerrar búsqueda"`                            |
+| `placeholder` | 搜索全站… / Search this site…                                                           | Placeholder y etiqueta accesible; no rellena consulta                                                    | `"Introduce palabras clave"`                   |
+| `hint`        | 在当前语言中搜索正文、网址或编号。 / Search by text, URL or ID in the current language. | Aviso de producción antes de consulta                                                                    | `"Busca entradas en el idioma actual."`        |
+| `loading`     | 正在搜索… / Searching…                                                                  | Estado buscando/preparando, no ajuste de tiempo/carga                                                    | `"Buscando…"`                                  |
+| `empty`       | 没有找到匹配的内容。 / No matches.                                                      | Sin resultados; también puede aparecer sin índice del idioma                                             | `"No se encontraron entradas relacionadas."`   |
+| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                       | Fallo de manifiesto, módulo o detalles, no error de compilación                                          | `"La búsqueda no está disponible; reintenta."` |
+| `retry`       | 重试 / Retry                                                                            | Reintenta cargar motor, no recompila índice en navegador                                                 | `"Volver a cargar"`                            |
+| `more`        | 加载更多 / Load more                                                                    | Carga lote adicional sin cambiar tamaño                                                                  | `"Más resultados"`                             |
+| `results`     | 找到 {count} 条结果 / {count} results                                                   | Total encontrado. Conserva literal {count}; sustituye primera aparición. No es número de tarjetas vistas | `"Se encontraron {count} entradas"`            |
 
 Se muestran como texto, no HTML ejecutable. Vacío sustituye etiquetas sin ocultar controles y puede perjudicar nombres accesibles. {count} no se añade automáticamente a results personalizado; consérvalo una vez.
 
@@ -97,7 +108,7 @@ i18n: {
 
 ## Idioma, recursos y resultados
 
-- pagefind/ compilado contiene anglefeint.json y módulos. Abrir búsqueda carga manifiesto/motor; script UI ya viene con páginas con entrada. No todo espera clic.
+- pagefind/ compilado contiene anglefeint.json y módulos. El buscador solo carga el índice al introducir una consulta.
 - Rutas incluyen BASE_URL Astro. Omitir pagefind/, desplegar solo HTML o reescribir recursos a HTML puede fallar. Sin campo público de ruta de índice.
 - Compara html lang con manifiesto sin mayúsculas. Sin índice actual devuelve vacío, no inglés de respaldo. El idioma efectivo de página, no fallback de textos, elige artículos.
 - Espera unos 200ms al escribir. IME espera fin de composición; enviar formulario puede buscar ya. Vacío no busca. Tiempo no configurable ni solicitud IA.
@@ -108,9 +119,9 @@ Consulta [metadatos de idioma](/es/blog/config-languages/#meta). Textos de búsq
 
 <a id="preview"></a>
 
-## ¿Por qué no hay búsqueda real en dev?
+## Vista previa local
 
-El índice se genera tras compilar Astro, no con npm run dev. Dev muestra messages.search.dev y no busca lo escrito. Es conducta prevista, no falta configuración.
+El servidor local usa el último índice generado. Ejecuta `npm run build` tras editar el contenido.
 
 Prepara contenido y ejecuta:
 
@@ -157,6 +168,6 @@ Relacionados son los tres más recientes del idioma, excluyendo el actual; no si
 
 Usa nombres, dominios y descripciones reales. Consulta [despliegue](/es/blog/starter-guide-deployment/) para URLs y [descripciones de listas](/es/blog/config-blog-list/#archive-messages) para archiveDescription RSS. Sin resultados internos no significa contenido no público.
 
-Controles global/individual y los once textos se consumen. Sin campos antiguos extra. canonicalTopic no usado no se vuelve categoría por estar cerca de búsqueda; consulta [compatibilidad de artículos](/es/blog/config-article/#legacy-frontmatter). No se exponen búsqueda combinada multilingüe, OCR, estadísticas de consultas, pesos ni tipos configurables.
+Controles global/individual y los diez textos se consumen. Sin campos antiguos extra. canonicalTopic no usado no se vuelve categoría por estar cerca de búsqueda; consulta [compatibilidad de artículos](/es/blog/config-article/#legacy-frontmatter).
 
 Vuelve al [índice](/es/blog/config-reference/).

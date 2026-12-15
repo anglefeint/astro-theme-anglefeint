@@ -1,4 +1,4 @@
-import { selectVisualVariant } from '../utils/visual-variant.js';
+import { selectVisualVariant } from '../utils/random/index.js';
 import { applyNeonVariant, NEON_COLOR_COUNT } from './effects/neon-palette.js';
 
 const instances = new WeakMap();

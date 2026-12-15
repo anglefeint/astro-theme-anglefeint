@@ -1,5 +1,5 @@
 import { clamp, int } from './number';
-import { selectVisualVariant } from './visual-variant.js';
+import { selectVisualVariant, stableVariant } from './random/index.js';
 
 type PaginationStyleMode = 'random' | 'sequential' | 'fixed';
 
@@ -16,14 +16,6 @@ interface ResolvePaginationVariantOptions {
   locale: string;
   pathname: string;
   config: PaginationStyleConfig;
-}
-
-function hashString(value: string): number {
-  let hash = 5381;
-  for (let i = 0; i < value.length; i += 1) {
-    hash = (hash * 33) ^ value.charCodeAt(i);
-  }
-  return Math.abs(hash) >>> 0;
 }
 
 export function resolvePaginationVariant(options: ResolvePaginationVariantOptions): {
@@ -52,7 +44,7 @@ export function resolvePaginationVariant(options: ResolvePaginationVariantOption
     });
   } else {
     const seedKey = `${options.locale}:${options.pathname}:${options.currentPage}:${options.totalPages}`;
-    variant = (hashString(seedKey) % variants) + 1;
+    variant = stableVariant(seedKey, variants);
   }
 
   return {
@@ -87,7 +79,7 @@ export function resolvePaginationItemVariant(options: ResolvePaginationItemVaria
   } else if (mode === 'sequential') {
     variant = selectVisualVariant({ count: variants, mode, index: int(options.index) });
   } else {
-    variant = (hashString(options.seed) % variants) + 1;
+    variant = stableVariant(options.seed, variants);
   }
 
   return { className: `pg-var-${variant}`, variant };

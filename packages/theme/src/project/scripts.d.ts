@@ -7,7 +7,7 @@ declare module '@anglefeint/astro-theme/scripts/blogpost-effects.js' {
 }
 
 declare module '@anglefeint/astro-theme/scripts/home-matrix.js' {
-  export function initHomeMatrix():
+  export function initHomeMatrix(signal: AbortSignal):
     | {
         start(): void;
         pause(): void;

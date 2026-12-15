@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initCyberChrome } from '../packages/theme/src/scripts/cyber-chrome.js';
 
-test('archive chrome follows wrapped navigation and controls, restores and ignores non-Cyber shells', () => {
+test('archive chrome follows wrapped navigation, restores and ignores non-Cyber shells', () => {
   const names = ['window', 'document', 'ResizeObserver'];
   const previous = names.map((name) => Object.getOwnPropertyDescriptor(globalThis, name));
   const window = new EventTarget(),
@@ -19,14 +19,9 @@ test('archive chrome follows wrapped navigation and controls, restores and ignor
       removeProperty: (key) => values.delete(key),
     },
   };
-  let headerHeight = 56,
-    controlsHeight = 0,
-    hasControls = true;
+  let headerHeight = 56;
   const header = { getBoundingClientRect: () => ({ height: headerHeight }) };
-  const controls = { getBoundingClientRect: () => ({ height: controlsHeight }) };
-  const main = {
-    querySelector: () => (hasControls ? controls : null),
-  };
+  const main = {};
   document.querySelector = (selector) => (selector === 'main.cyber-content' ? main : header);
   const observers = [];
   class Observer {
@@ -45,18 +40,11 @@ test('archive chrome follows wrapped navigation and controls, restores and ignor
   Object.assign(globalThis, { window, document, ResizeObserver: Observer });
   try {
     initCyberChrome();
-    assert.deepEqual(observers[0].targets, [header, controls]);
+    assert.deepEqual(observers[0].targets, [header]);
     assert.equal(values.get('--cyber-nav-height'), '56px');
     headerHeight = 112;
-    controlsHeight = 44;
     observers[0].callback();
     flushFrames();
-    assert.equal(values.get('--cyber-nav-height'), '112px');
-    assert.equal(values.get('--blog-controls-height'), '44px');
-    controlsHeight = 96;
-    observers[0].callback();
-    flushFrames();
-    assert.equal(values.get('--blog-controls-height'), '96px');
     assert.equal(values.get('--cyber-nav-height'), '112px');
     window.dispatchEvent(new Event('pagehide'));
     assert.equal(observers[0].disconnected, true);
@@ -69,7 +57,6 @@ test('archive chrome follows wrapped navigation and controls, restores and ignor
     assert.equal(values.get('--cyber-nav-height'), '120px');
     document.dispatchEvent(new Event('astro:before-swap'));
     assert.equal(values.size, 0);
-    hasControls = false;
     initCyberChrome();
     assert.deepEqual(observers[2].targets, [header]);
     assert.equal(values.has('--blog-controls-height'), false);

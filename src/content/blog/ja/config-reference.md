@@ -22,7 +22,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## DL Data
 
-新版のスターターには編集可能な 3 つのテーマと 34 件の資料が含まれます。通常の更新では資料は変更されません。資料、表示形式、翻訳はテーマごとに `src/settings/dl-data/` 内の JSON ファイルにまとめます。`src/settings/dl-data.ts` で読み込み、`topics` 配列で順序を指定します。未翻訳の項目には原文が表示されます。
+新版のスターターには編集可能な 4 つのテーマと 45 件の資料が含まれます。通常の更新では資料は変更されません。資料、表示形式、翻訳はテーマごとに `src/settings/dl-data/` 内の JSON ファイルにまとめます。`src/settings/dl-data.ts` で読み込み、`topics` 配列で順序を指定します。未翻訳の項目には原文が表示されます。
 
 `theme.dlData.enabled` は初期状態で有効です。`false` にするとメニューから消え、ページも生成されません。`theme.dlData.defaultTopic` に ID を指定しなければ最初の空でないテーマが開きます。`theme.dlData.topics` が `[]` なら空の一覧になり、省略すると従来のディレクトリを使います。
 
@@ -104,6 +104,7 @@ npx @anglefeint/astro-theme@latest data init
 | `theme.math.enabled`                                                  | [記事機能スイッチ](/ja/blog/config-article/#feature-switches)                   |
 | `theme.effects.enableRedQueen`                                        | [記事機能スイッチ](/ja/blog/config-article/#feature-switches)                   |
 | `theme.search.enabled`                                                | [サイト内検索スイッチ](/ja/blog/config-search/#enabled)                         |
+| `theme.search.sources`                                                | [検索対象](/ja/blog/config-search/#sources)                                     |
 | `theme.socialImage.enabled`                                           | [記事機能スイッチ](/ja/blog/config-article/#feature-switches)                   |
 | `site.author`                                                         | [サイトと共通 UI 設定](/ja/blog/config-site-chrome/#identity)                   |
 | `site.ogImage`                                                        | [サイトと共通 UI 設定](/ja/blog/config-site-chrome/#identity)                   |
@@ -355,7 +356,6 @@ npx @anglefeint/astro-theme@latest data init
 | `i18n.locales.<locale>.messages.search.retry`                         | [検索文面](/ja/blog/config-search/#messages)                                    |
 | `i18n.locales.<locale>.messages.search.more`                          | [検索文面](/ja/blog/config-search/#messages)                                    |
 | `i18n.locales.<locale>.messages.search.results`                       | [検索文面](/ja/blog/config-search/#messages)                                    |
-| `i18n.locales.<locale>.messages.search.dev`                           | [検索文面](/ja/blog/config-search/#messages)                                    |
 | `analytics`                                                           | [GA4 と AI 補足](/ja/blog/config-analytics-ai/#analytics)                       |
 | `analytics.googleAnalyticsId`                                         | [GA4 と AI 補足](/ja/blog/config-analytics-ai/#analytics)                       |
 | `aiReadableContent`                                                   | [GA4 と AI 補足](/ja/blog/config-analytics-ai/#supplement)                      |

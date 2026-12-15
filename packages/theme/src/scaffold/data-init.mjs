@@ -11,7 +11,7 @@ import { validateKnowledge } from '../scripts/data-terminal/atlas/knowledge.js';
 import { normalizeDataTerminal } from '../project/dl-data.mjs';
 
 export const DATA_INIT_USAGE = 'Usage: astro-theme data init [--dry-run]';
-const seeds = ['cypherpunk', 'cyberpunk', 'communist-espionage'];
+const seeds = ['intelligence', 'cypherpunk', 'cyberpunk', 'communist-espionage'];
 const unsupported = () => {
   throw new Error(
     'Cannot safely edit this configuration. Use literal theme, dlData and topics settings or the standard settings imports.'
@@ -169,7 +169,7 @@ export async function initData({
     additions.push(JSON.parse(text));
   }
   if (!files.size) {
-    log('[data init] All three files already exist. Nothing changed.');
+    log('[data init] All starter topic files already exist. Nothing changed.');
     return { changed: false, files: [] };
   }
   if (!topics) await guardLegacy(root, normalizeDataTerminal());

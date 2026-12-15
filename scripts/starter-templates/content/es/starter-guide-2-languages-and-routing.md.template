@@ -183,7 +183,7 @@ doctor incluye comprobaciones y compilación; tras completarlo no repitas inmedi
 
 ### ¿Por qué la búsqueda no encuentra mi entrada en dev?
 
-El índice de texto completo se genera al compilar. `npm run dev` muestra un aviso de desarrollo en la búsqueda. Busca una frase del cuerpo en preview compilado para comprobar resultados y navegación.
+El servidor local usa el último índice compilado. Tras editar el contenido, ejecuta `npm run build` y busca una frase del artículo.
 
 Por defecto se buscan títulos y cuerpos del idioma actual. Añade `search: false` al frontmatter para excluir una entrada; omitirlo la incluye. No la quita de listas, RSS, sitemap ni enlaces públicos. `theme.search.enabled: false` desactiva tanto la entrada de búsqueda como la generación del índice.
 

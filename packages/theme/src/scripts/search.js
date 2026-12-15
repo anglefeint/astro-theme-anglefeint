@@ -1,3 +1,4 @@
+import { resetSearch, searchSite } from '../search/client.js';
 for (const root of document.querySelectorAll('[data-search]')) {
   if (root.dataset.ready) continue;
   root.dataset.ready = 'true';
@@ -9,40 +10,11 @@ for (const root of document.querySelectorAll('[data-search]')) {
   const results = root.querySelector('ol');
   const retry = root.querySelector('[data-search-retry]');
   const more = root.querySelector('[data-search-more]');
-  const isDev = root.dataset.dev === 'true';
-  let engine;
-  let pendingEngine;
   let revision = 0;
   let matches = [];
   let shown = 0;
   let timer;
   let composing = false;
-  let importAttempt = 0;
-
-  async function loadEngine() {
-    if (engine) return engine;
-    if (!pendingEngine)
-      pendingEngine = (async () => {
-        const response = await fetch(`${root.dataset.bundle}anglefeint.json`);
-        if (!response.ok) throw new Error('Missing search index');
-        const { languages } = await response.json();
-        if (
-          !languages.some(
-            (language) => language.toLowerCase() === document.documentElement.lang.toLowerCase()
-          )
-        ) {
-          return { search: async () => ({ results: [] }) };
-        }
-        const url = `${root.dataset.bundle}pagefind.js?attempt=${importAttempt++}`;
-        return import(/* @vite-ignore */ url);
-      })()
-        .then((value) => (engine = value))
-        .finally(() => {
-          pendingEngine = undefined;
-        });
-    return pendingEngine;
-  }
-
   function failure(ticket) {
     if (ticket !== revision) return;
     status.textContent = labels.error;
@@ -90,14 +62,12 @@ for (const root of document.querySelectorAll('[data-search]')) {
 
   async function run(ticket) {
     const term = input.value.trim();
-    if (isDev || !term || ticket !== revision) return;
+    if (!term || ticket !== revision) return;
     status.textContent = labels.loading;
     try {
-      const api = await loadEngine();
+      const found = await searchSite(term);
       if (ticket !== revision) return;
-      const found = await api.search(term);
-      if (ticket !== revision) return;
-      matches = found?.results ?? [];
+      matches = found;
       shown = 0;
       await showNext(ticket);
     } catch {
@@ -112,15 +82,14 @@ for (const root of document.querySelectorAll('[data-search]')) {
     results.setAttribute('aria-busy', 'false');
     retry.hidden = true;
     more.hidden = true;
-    status.textContent = isDev ? labels.dev : input.value.trim() ? labels.loading : labels.hint;
-    if (!composing) timer = setTimeout(() => run(ticket), immediate ? 0 : 200);
+    status.textContent = input.value.trim() ? labels.loading : labels.hint;
+    if (!composing && input.value.trim())
+      timer = setTimeout(() => run(ticket), immediate ? 0 : 200);
   }
   trigger.addEventListener('click', () => {
     dialog.showModal();
     input.focus();
     schedule(true);
-    const ticket = revision;
-    if (!isDev) loadEngine().catch(() => failure(ticket));
   });
   root.querySelector('[data-search-close]').addEventListener('click', () => dialog.close());
   const isBackdrop = (event) => {
@@ -171,9 +140,8 @@ for (const root of document.querySelectorAll('[data-search]')) {
   });
   input.addEventListener('input', () => schedule());
   retry.addEventListener('click', () => {
-    engine = undefined;
+    resetSearch();
     schedule(true);
-    if (!input.value.trim()) loadEngine().catch(() => failure(revision));
   });
   more.addEventListener('click', () => showNext(revision));
 }

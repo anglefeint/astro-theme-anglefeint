@@ -1,6 +1,7 @@
+import { fastUnit } from '../../utils/random/index.js';
 // The owner supplies the root and optional random source; no route or dust dependency.
 const instances = new WeakMap();
-export function mountCyberRain(root, { random = Math.random } = {}) {
+export function mountCyberRain(root, { random = fastUnit } = {}) {
   if (!(root instanceof HTMLElement)) return;
   if (instances.has(root)) return instances.get(root);
   const drops = [];

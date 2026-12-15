@@ -94,7 +94,7 @@
     max-width: 100%;
   }
 }
-/* GPU 风格：散热鳍片 + PCB 底 + 金属边框 */
+/* GPU 风格：散热鳍片 + PCB 底 */
 body.ai-page .ai-content .prose {
   position: relative;
   background:
@@ -166,35 +166,6 @@ body.ai-page .ai-content .prose .ai-title {
 }
 body.ai-page .ai-content .prose .ai-prose-body {
   box-shadow: inset 0 0 80px rgba(124, 206, 255, 0.035);
-}
-/* GPU 金属边框：铝银质感 */
-body.ai-page .ai-content .prose::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(200, 210, 225, 0.4) 0%,
-    rgba(140, 155, 180, 0.25) 25%,
-    rgba(100, 115, 140, 0.2) 50%,
-    rgba(140, 155, 180, 0.28) 75%,
-    rgba(180, 195, 215, 0.35) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-body.ai-page .ai-content .prose:hover::before {
-  opacity: 1.3;
 }
 /* 链接 hover 光晕/脉冲 */
 body.ai-page .ai-content .prose a {
@@ -369,14 +340,15 @@ body.ai-page .ai-content .prose blockquote::after {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+body.ai-page {
+  --rq-backdrop: none;
+}
 body.ai-page header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 11;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
 }
 body.ai-page .ai-content {
   padding-top: calc(3em + 56px);

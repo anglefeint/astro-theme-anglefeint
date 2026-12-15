@@ -40,7 +40,10 @@ export const THEME = {
   ABOUT_PAGE_ENABLED: THEME_CONFIG.theme.enableAboutPage,
   /** Default for article contents; individual posts may override it. */
   TOC: { ENABLED: THEME_CONFIG.theme.toc?.enabled ?? true },
-  SEARCH: { ENABLED: THEME_CONFIG.theme.search?.enabled ?? true },
+  SEARCH: {
+    SOURCES: THEME_CONFIG.theme.search?.sources ?? {},
+    ENABLED: THEME_CONFIG.theme.search?.enabled ?? true,
+  },
   TAGS: { ENABLED: THEME_CONFIG.theme.tags?.enabled ?? true },
   SOCIAL_IMAGE: { ENABLED: THEME_CONFIG.theme.socialImage?.enabled ?? true },
   /** Pagination behavior and style strategy for blog list */

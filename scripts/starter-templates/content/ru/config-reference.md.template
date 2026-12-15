@@ -22,7 +22,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## DL Data
 
-Новый шаблон содержит три редактируемые темы и 34 записи. Обновление сохраняет ваш архив. Каждый файл JSON в `src/settings/dl-data/` содержит материалы, представления и переводы одной темы. Импортируйте файлы в `src/settings/dl-data.ts` и задайте порядок в массиве `topics`. При отсутствии перевода отображается оригинал.
+Новый шаблон содержит четыре редактируемые темы и 45 записей. Обновление сохраняет ваш архив. Каждый файл JSON в `src/settings/dl-data/` содержит материалы, представления и переводы одной темы. Импортируйте файлы в `src/settings/dl-data.ts` и задайте порядок в массиве `topics`. При отсутствии перевода отображается оригинал.
 
 По умолчанию `theme.dlData.enabled` включён. Значение `false` убирает ссылку и страницы. Если в `theme.dlData.defaultTopic` нет ID, откроется первая непустая тема. Значение `[]` в `theme.dlData.topics` очищает список. Если поле пропущено, используются старые каталоги.
 
@@ -104,6 +104,7 @@ npx @anglefeint/astro-theme@latest data init
 | `theme.math.enabled`                                                  | [Функции статьи](/ru/blog/config-article/#feature-switches)                              |
 | `theme.effects.enableRedQueen`                                        | [Функции статьи](/ru/blog/config-article/#feature-switches)                              |
 | `theme.search.enabled`                                                | [Включение поиска по сайту](/ru/blog/config-search/#enabled)                             |
+| `theme.search.sources`                                                | [Источники поиска](/ru/blog/config-search/#sources)                                      |
 | `theme.socialImage.enabled`                                           | [Функции статьи](/ru/blog/config-article/#feature-switches)                              |
 | `site.author`                                                         | [Сайт и общие элементы интерфейса](/ru/blog/config-site-chrome/#identity)                |
 | `site.ogImage`                                                        | [Сайт и общие элементы интерфейса](/ru/blog/config-site-chrome/#identity)                |
@@ -355,7 +356,6 @@ npx @anglefeint/astro-theme@latest data init
 | `i18n.locales.<locale>.messages.search.retry`                         | [Тексты поиска](/ru/blog/config-search/#messages)                                        |
 | `i18n.locales.<locale>.messages.search.more`                          | [Тексты поиска](/ru/blog/config-search/#messages)                                        |
 | `i18n.locales.<locale>.messages.search.results`                       | [Тексты поиска](/ru/blog/config-search/#messages)                                        |
-| `i18n.locales.<locale>.messages.search.dev`                           | [Тексты поиска](/ru/blog/config-search/#messages)                                        |
 | `analytics`                                                           | [GA4 и дополнения для чтения ИИ](/ru/blog/config-analytics-ai/#analytics)                |
 | `analytics.googleAnalyticsId`                                         | [GA4 и дополнения для чтения ИИ](/ru/blog/config-analytics-ai/#analytics)                |
 | `aiReadableContent`                                                   | [GA4 и дополнения для чтения ИИ](/ru/blog/config-analytics-ai/#supplement)               |

@@ -1,6 +1,6 @@
 import { createEffectScope } from '../effects/lifecycle.js';
 import { mountPointerGlow } from './pointer-glow.js';
-function mount(prefersReducedMotion, scope) {
+function mount(prefersReducedMotion, scope, replay) {
   scope.add(mountPointerGlow(document.querySelector('.ai-mouse-glow')));
 
   document
@@ -44,9 +44,12 @@ function mount(prefersReducedMotion, scope) {
         scan.style.top = '0';
         scan.style.opacity = '1';
       }
+      const playback = replay?.();
       scope.setTimeout(
-        function () {
+        async () => {
           article.classList.remove('ai-regenerate-flash');
+          await playback;
+          if (scope.disposed) return;
           regen.classList.remove('ai-regenerating');
           regen.disabled = false;
         },
@@ -56,10 +59,10 @@ function mount(prefersReducedMotion, scope) {
   }
 }
 
-export function initPostInteractions(prefersReducedMotion) {
+export function initPostInteractions(prefersReducedMotion, replay) {
   const scope = createEffectScope('interactions');
   try {
-    mount(prefersReducedMotion, scope);
+    mount(prefersReducedMotion, scope, replay);
   } catch (error) {
     scope.dispose();
     throw error;

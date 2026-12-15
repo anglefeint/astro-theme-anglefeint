@@ -44,7 +44,9 @@ test('CLI previews and seeds a single-file site once, with identical starter dat
   await assert.rejects(readdir(path.join(root, '.anglefeint')), { code: 'ENOENT' });
   await run(root);
   const data = await read();
-  assert.equal(data.topics.flatMap((t) => t.records).length, 34);
+  assert.equal(data.topics.flatMap((t) => t.records).length, 45);
+  assert.equal(data.defaultTopic, 'evolution-of-intelligence');
+  assert.equal(data.topics[0].records.length, 11);
   assert.equal(data.defaultTopic, data.topics[0].id);
   const folder = path.join(root, 'src/settings/dl-data');
   for (const name of await readdir(folder))
@@ -57,6 +59,30 @@ test('CLI previews and seeds a single-file site once, with identical starter dat
   assert.match((await run(root)).stdout, /Nothing changed/);
   assert.equal(await readFile(file, 'utf8'), '{"personal":true}');
 });
+test('existing three-topic starters only append intelligence and keep their default', async (t) => {
+  const { root, entry, read } = await fixture(t);
+  const seeds = ['cypherpunk', 'cyberpunk', 'communist-espionage'];
+  const folder = path.join(root, 'src/settings/dl-data');
+  await mkdir(folder);
+  const imports = [];
+  for (const [index, seed] of seeds.entries()) {
+    const name = seed + '.json';
+    await writeFile(path.join(folder, name), await readFile('src/settings/dl-data/' + name));
+    imports.push(`import topic${index} from './settings/dl-data/${name}';`);
+  }
+  await writeFile(
+    entry,
+    imports.join('\n') + '\n' + config('theme:{dlData:{topics:[topic0,topic1,topic2]}}')
+  );
+  const before = await read();
+  assert.match((await run(root, '--dry-run')).stdout, /11 records/);
+  await run(root);
+  const after = await read();
+  assert.equal(after.defaultTopic, before.defaultTopic);
+  assert.deepEqual(after.topics.slice(0, 3), before.topics);
+  assert.equal(after.topics[3].id, 'evolution-of-intelligence');
+});
+
 test('modular site keeps existing topics, user edits and disabled status', async (t) => {
   const { root, entry, read } = await fixture(t);
   await writeFile(entry, "import { theme } from './settings/theme';\n" + config('theme'));
@@ -82,7 +108,7 @@ test('modular site keeps existing topics, user edits and disabled status', async
   assert.equal(data.defaultTopic, 'personal');
   assert.deepEqual(
     data.topics.map((topic) => topic.title),
-    ['My research', 'Cypherpunk', 'Communist Espionage']
+    ['My research', 'The Evolution of Artificial Intelligence', 'Cypherpunk', 'Communist Espionage']
   );
   assert.equal(await readFile(path.join(folder, 'dl-data/cyberpunk.json'), 'utf8'), personal);
 });

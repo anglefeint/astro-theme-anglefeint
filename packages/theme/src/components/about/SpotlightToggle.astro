@@ -4,18 +4,8 @@ interface Props {
   locale: string;
 }
 const { locale } = Astro.props;
-const names: Record<string, string> = {
-  en: 'Searchlights',
-  zh: '探照灯',
-  'zh-hant': '探照燈',
-  ja: 'サーチライト',
-  ko: '탐조등',
-  de: 'Suchlichter',
-  es: 'Reflectores',
-  'pt-br': 'Holofotes',
-  ru: 'Прожекторы',
-};
-const label = names[locale] ?? names.en;
+import { aboutGuide } from './guide';
+const label = aboutGuide(locale).lights;
 ---
 
 <button

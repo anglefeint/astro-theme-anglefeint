@@ -22,7 +22,7 @@ Neue Projekte aktivieren beide Funktionen. Updates erhalten deine Einstellungen.
 
 ## DL Data
 
-Die neue Vorlage enthält drei bearbeitbare Themen mit 34 Einträgen. Updates lassen dein Archiv unverändert. Jede JSON-Datei in `src/settings/dl-data/` enthält die Einträge, Ansichten und Übersetzungen eines Themas. Importiere die Dateien in `src/settings/dl-data.ts` und lege die Reihenfolge in `topics` fest. Fehlt eine Übersetzung, erscheint der Originaltext.
+Die neue Vorlage enthält vier bearbeitbare Themen mit 45 Einträgen. Updates lassen dein Archiv unverändert. Jede JSON-Datei in `src/settings/dl-data/` enthält die Einträge, Ansichten und Übersetzungen eines Themas. Importiere die Dateien in `src/settings/dl-data.ts` und lege die Reihenfolge in `topics` fest. Fehlt eine Übersetzung, erscheint der Originaltext.
 
 `theme.dlData.enabled` ist standardmäßig aktiv. Mit `false` entfallen Menüeintrag und Seiten. Ohne ID in `theme.dlData.defaultTopic` öffnet sich das erste nicht leere Thema. Mit `theme.dlData.topics` auf `[]` bleibt die Liste leer. Ohne dieses Feld gelten die bisherigen Verzeichnisse.
 
@@ -104,6 +104,7 @@ Der folgende Index folgt den öffentlichen Konfigurationstypen und enthält auch
 | `theme.math.enabled`                                                      | [Beitragsfunktionen](/de/blog/config-article/#feature-switches)                           |
 | `theme.effects.enableRedQueen`                                            | [Beitragsfunktionen](/de/blog/config-article/#feature-switches)                           |
 | `theme.search.enabled`                                                    | [Website-Suche aktivieren](/de/blog/config-search/#enabled)                               |
+| `theme.search.sources`                                                    | [Suchquellen](/de/blog/config-search/#sources)                                            |
 | `theme.socialImage.enabled`                                               | [Beitragsfunktionen](/de/blog/config-article/#feature-switches)                           |
 | `site.author`                                                             | [Website und gemeinsame Oberfläche](/de/blog/config-site-chrome/#identity)                |
 | `site.ogImage`                                                            | [Website und gemeinsame Oberfläche](/de/blog/config-site-chrome/#identity)                |
@@ -355,7 +356,6 @@ Der folgende Index folgt den öffentlichen Konfigurationstypen und enthält auch
 | `i18n.locales.<Sprachcode>.messages.search.retry`                         | [Suchtexte](/de/blog/config-search/#messages)                                             |
 | `i18n.locales.<Sprachcode>.messages.search.more`                          | [Suchtexte](/de/blog/config-search/#messages)                                             |
 | `i18n.locales.<Sprachcode>.messages.search.results`                       | [Suchtexte](/de/blog/config-search/#messages)                                             |
-| `i18n.locales.<Sprachcode>.messages.search.dev`                           | [Suchtexte](/de/blog/config-search/#messages)                                             |
 | `analytics`                                                               | [GA4 und Ergänzungen für KI-Leser](/de/blog/config-analytics-ai/#analytics)               |
 | `analytics.googleAnalyticsId`                                             | [GA4 und Ergänzungen für KI-Leser](/de/blog/config-analytics-ai/#analytics)               |
 | `aiReadableContent`                                                       | [GA4 und Ergänzungen für KI-Leser](/de/blog/config-analytics-ai/#supplement)              |

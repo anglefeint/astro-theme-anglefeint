@@ -1,0 +1,179 @@
+.hero-shell {
+  width: 100%;
+  margin: 0 auto 1rem;
+  position: relative;
+  box-sizing: border-box;
+}
+.hero-image {
+  width: 100%;
+  margin: 0;
+  position: relative;
+  box-sizing: border-box;
+  border-radius: 0;
+  overflow: hidden;
+}
+.hero-pane {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(156, 192, 218, 0.36);
+  box-shadow:
+    0 0 0 1px rgba(186, 222, 246, 0.14),
+    0 24px 48px rgba(8, 18, 30, 0.68),
+    0 0 34px rgba(8, 18, 30, 0.64);
+}
+.hero-stack {
+  position: relative;
+  aspect-ratio: 3 / 1;
+  background: #0a1218;
+}
+.hero-base-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-base-image {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+.hero-frame {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  padding: 0.26rem 0.62rem;
+  border: 1px solid rgba(164, 206, 232, 0.44);
+  background: rgba(8, 18, 30, 0.8);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: rgba(208, 236, 254, 0.9);
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow:
+    0 0 0 1px rgba(176, 216, 240, 0.14),
+    0 0 14px rgba(20, 54, 84, 0.4);
+}
+.hero-frame-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 64, 82, 0.98);
+  box-shadow: 0 0 10px rgba(255, 72, 96, 0.72);
+  animation: hero-frame-alert 1.1s ease-in-out 2;
+}
+.hero-threat-bar {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.24rem 0.5rem;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(164, 206, 232, 0.24);
+  background: linear-gradient(90deg, rgba(10, 22, 38, 0.7), rgba(8, 16, 28, 0.76));
+  border-radius: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: rgba(188, 226, 248, 0.82);
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes hero-frame-alert {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+@media (max-width: 720px) {
+  .hero-stack {
+    aspect-ratio: 2 / 1;
+  }
+  .hero-frame {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+  .hero-threat-bar {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+  }
+}
+.hero-outline,
+.hero-beam,
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-stack {
+  overflow: hidden;
+}
+.hero-outline,
+.hero-beam {
+  opacity: 0;
+}
+.hero-outline {
+  background:
+    linear-gradient(110deg, #0a1b2bba, #26607b55),
+    repeating-linear-gradient(0deg, #74caff22 0 1px, transparent 1px 8px);
+  background-size: 100% 100%;
+}
+.hero-beam::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: #e2ffff;
+  box-shadow:
+    0 0 6px #5eeaff,
+    0 0 14px 4px #42cfffaa,
+    0 -12px 35px 8px #36aaff66;
+}
+.hero-ambient {
+  overflow: hidden;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 0 1px, transparent 1px 3px);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-stack:hover .hero-ambient::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 32%, #a0eaff22 50%, transparent 68%);
+    animation: hero-pass 0.85s ease-out forwards;
+  }
+}
+@keyframes hero-pass {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.hero-rebuild {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(8, 1fr);
+  pointer-events: none;
+}
+.hero-rebuild span {
+  opacity: 0;
+  background:
+    radial-gradient(circle, #b5f7ff 1px, transparent 2px),
+    linear-gradient(135deg, #0f293788, transparent), #06111c;
+  box-shadow: inset 0 0 0 1px #56c5ee44;
+}

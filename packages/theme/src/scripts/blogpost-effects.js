@@ -1,3 +1,4 @@
+import { initMobileTools } from './blogpost/mobile/index.js';
 import { initCodeCopy } from './blogpost/code-copy.js';
 import { initArticleChrome } from './blogpost/chrome.js';
 import { initSectionLinks } from './blogpost/section-links.js';
@@ -13,6 +14,7 @@ export function initBlogpostEffects() {
   disposePost?.();
   const scope = createEffectScope('article');
   const mount = (label, init) => mountOptionalEffect(scope, label, init);
+  mount('mobile tools', initMobileTools);
   mount('article chrome', initArticleChrome);
   mount('code copy', initCodeCopy);
   mount('section links', initSectionLinks);

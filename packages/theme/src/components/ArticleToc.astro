@@ -16,7 +16,9 @@ const entries = enabled ? buildArticleToc(headings) : [];
   entries.length > 0 && (
     <div class="ai-toc-rail">
       <details class="ai-article-toc" open>
-        <summary>{label}</summary>
+        <summary>
+          <span>{label}</span>
+        </summary>
         <nav aria-label={label}>
           <ul>
             {entries.map((entry) => (

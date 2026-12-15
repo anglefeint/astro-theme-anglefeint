@@ -13,6 +13,13 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.48.0] - 2026-12-16
+
+- Share language-specific Pagefind search across the header, DL Data terminal and WebMCP. Configure indexed sources through `theme.search.sources`. See the [upgrade notes](UPGRADING.md) for agent tool and URL changes.
+- Move DL Data to `/<locale>/dldata/` and keep navigation state in the URL hash. New starters include four editable collections, including the evolution of artificial intelligence.
+- Add a draggable mobile About menu with separate help and keyboard actions, and floating controls for article navigation, copying and sharing.
+- Keep the blog view switch open for repeated changes, streamline mobile reading and reduce repeated rendering work across the theme.
+
 ## [0.47.0] - 2026-12-14
 
 - Extend standalone upgrades and Doctor to pnpm, Yarn Classic, Yarn 4 with node_modules, and Bun with a text lockfile under Node.js. Keep existing npm commands and project schema 1.

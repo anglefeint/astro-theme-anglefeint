@@ -47,13 +47,17 @@ The theme package owns standard routes, configuration defaults/types, i18n, effe
 When upgrading, read the version notes in the CLI output and summarize relevant choices in the owner's language. From 0.44.1, consult `node_modules/@anglefeint/astro-theme/migrations.json` and the adjacent README if you missed the output. Use `npm run upgrade -- --check` for a read-only check. The guide selects notes by version alone. Check the owner’s settings before recommending changes. An upgrade request alone does not authorize optional changes.
 
 - `npx @anglefeint/astro-theme@latest config split --dry-run` previews moving supported inline settings into `src/settings/`. Keeping a single file is supported.
-- `npx @anglefeint/astro-theme@latest data init --dry-run` previews three editable DL Data topics. It does not require config split. Preserve personal DL Data files and stop on legacy content conflicts.
+- `npx @anglefeint/astro-theme@latest data init --dry-run` previews four editable DL Data topics. It does not require config split. Preserve personal DL Data files and stop on legacy content conflicts.
 
 Prefer the exact version printed by the CLI. Review previews with the owner before applying either command without `--dry-run`. Retain backups.
 
 Preserve the manager and matching lockfile. For standalone schema-1 projects with the 0.47.0 upgrader, preview using `npm run upgrade -- --check`, `pnpm run upgrade --check`, `yarn run upgrade --check` (Classic or Yarn 4 node_modules) or `bun run upgrade --check` (bun.lock, Node runtime). Apply with the same manager's `run upgrade` after approval. Existing npx scripts remain valid. Keep user scripts, content and configuration intact. Avoid mixing locks or converting projects. For pre-0.27 copies migrate to a fresh starter.
 
 If interrupted, stop all installers. Save recent changes and preview using `npx @anglefeint/astro-theme@latest upgrade --recover`. Review the dependency backup and ask before using its confirmation command. Never deploy partial dist. Run the project's doctor after recovery.
+
+## Site search
+
+The header, DL Data terminal and WebMCP `search_site` use one language-specific Pagefind index. Configure `theme.search.enabled` and `theme.search.sources` (`articles`, `fragments`, `dlData`). Each defaults to true. Respect post-level `search: false`. Run `npm run build` to refresh the index used by dev and preview. Search settings do not restrict public access.
 
 ## WebMCP and ARD (0.45.0+)
 

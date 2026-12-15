@@ -8,3 +8,18 @@ export const social = {
     { label: 'GitHub', icon: 'github', href: 'https://github.com/anglefeint' },
   ],
 } satisfies NonNullable<ThemeConfigInput['social']>;
+
+// Shared by the About contact sections. An empty email hides the mail link.
+const email = 'anglefeint@gmail.com';
+export const aboutContact = {
+  contact: {
+    email,
+    githubUrl: 'https://github.com/anglefeint/astro-theme-anglefeint',
+    githubLabel: 'GitHub',
+  },
+  labels: {
+    contactEmailLead: '',
+    contactEmailLabel: email,
+    contactConnectLead: email.trim() ? ' · ' : '',
+  },
+};

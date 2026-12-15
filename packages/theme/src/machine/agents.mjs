@@ -80,7 +80,7 @@ export async function prepareAgents({ options = {}, pages, groups, outputs, publ
       const route = lang + '/' + section + '/';
       for (const file of [route + 'index.html', route.slice(0, -1) + '.html']) {
         const source = html.get(file);
-        if (source && !excluded(source) && (section !== 'data' || hasPayload(source)))
+        if (source && !excluded(source) && (section !== 'dldata' || hasPayload(source)))
           return publicURL(file.endsWith('/index.html') ? route : file);
       }
     };
@@ -90,7 +90,7 @@ export async function prepareAgents({ options = {}, pages, groups, outputs, publ
     const feed = posts.find((p) => p.kind === 'fragments');
     if (feed && kinds.includes('fragment'))
       routes.fragments.push({ lang, url: feed.feedURL, markdown: feed.markdownURL });
-    const data = dlData && page('data');
+    const data = dlData && page('dldata');
     if (data) routes.dldata.push({ lang, url: data });
   }
   let link = '';
@@ -114,7 +114,7 @@ export async function prepareAgents({ options = {}, pages, groups, outputs, publ
       kinds: [],
       ...catalog,
       dlData: isDlDataPage,
-      ...(!search && { search: false }),
+      ...(search ? { searchBundle: path('pagefind/') } : { search: false }),
     };
     return (
       link +

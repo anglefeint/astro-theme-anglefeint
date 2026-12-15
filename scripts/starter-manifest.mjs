@@ -1,6 +1,6 @@
 // Seed these user-owned modules in new starters; consumer upgrades never rewrite them.
 export const STARTER_SETTINGS_FILES = [
-  ...['cypherpunk', 'cyberpunk', 'communist-espionage'].map(
+  ...['intelligence', 'cypherpunk', 'cyberpunk', 'communist-espionage'].map(
     (name) => `src/settings/dl-data/${name}.json`
   ),
   ...['site', 'theme', 'social', 'music', 'dl-data'].map((name) => `src/settings/${name}.ts`),

@@ -62,19 +62,19 @@ test('localized chapter headings preserve canonical identities and source member
 test('language navigation keeps current source, directory, view and private hash on the same origin', () => {
   assert.equal(
     dataLocaleHref(
-      '/ja/data/',
-      'https://example.test/zh/data/AF-000097/?dir=resident-evil&view=structure'
+      '/ja/dldata/',
+      'https://example.test/zh/dldata/#atlas/resident-evil?record=AF-000097&view=structure'
     ),
-    'https://example.test/ja/data/AF-000097/?dir=resident-evil&view=structure'
+    'https://example.test/ja/dldata/#atlas/resident-evil?record=AF-000097&view=structure'
   );
-  const privateUrl = 'https://example.test/zh/data/#personal=1&local=U-ABC&dir=user-research';
+  const privateUrl = 'https://example.test/zh/dldata/#files/user-research?record=U-ABC';
   assert.equal(
-    dataLocaleHref('/de/data/AF-000001/', privateUrl),
-    'https://example.test/de/data/#personal=1&local=U-ABC&dir=user-research'
+    dataLocaleHref('/de/dldata/AF-000001/', privateUrl),
+    'https://example.test/de/dldata/#files/user-research?record=U-ABC'
   );
   assert.equal(
-    dataLocaleHref('https://other.test/ja/data/', privateUrl),
-    'https://other.test/ja/data/'
+    dataLocaleHref('https://other.test/ja/dldata/', privateUrl),
+    'https://other.test/ja/dldata/'
   );
 });
 
@@ -117,7 +117,7 @@ test('shared chrome resize updates source-window bounds and disconnects on navig
       },
     },
   };
-  mountDataChrome(root, new URL('https://example.test/en/data/'));
+  mountDataChrome(root, new URL('https://example.test/en/dldata/'));
   assert.equal(values.get('--dt-safe-top'), '120px');
   assert.equal(values.get('--dt-safe-bottom'), '60px');
   assert.equal(values.get('--dt-site-header-height'), '70px');

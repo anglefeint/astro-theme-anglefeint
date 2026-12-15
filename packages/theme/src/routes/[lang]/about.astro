@@ -1,4 +1,6 @@
 ---
+import AboutGuide from '@anglefeint/astro-theme/components/about/AboutGuide.astro';
+import { aboutGuide } from '@anglefeint/astro-theme/components/about/guide.ts';
 import SpotlightToggle from '@anglefeint/astro-theme/components/about/SpotlightToggle.astro';
 import AboutContents from '@anglefeint/astro-theme/components/about/AboutContents.astro';
 import AboutWindowControls from '@anglefeint/astro-theme/components/about/AboutWindowControls.astro';
@@ -57,6 +59,7 @@ const escapeHtml = (value: string): string =>
 const aiBody = `<pre>${ABOUT_CONFIG.modals.ai.lines.map(escapeHtml).join('\n')}</pre>`;
 const decoder = messages.decoder;
 
+const keyboardTitle = aboutGuide(locale).keyboard;
 const aboutRuntimeConfig = {
   effects: ABOUT_CONFIG.effects,
   terminal: {
@@ -100,6 +103,11 @@ const aboutRuntimeConfig = {
     help: {
       title: ABOUT_CONFIG.modals.help.title,
       body: '',
+      type: 'guide',
+    },
+    keyboard: {
+      title: keyboardTitle,
+      body: '',
       type: 'keyboard',
     },
     'all-scripts': {
@@ -124,6 +132,7 @@ const aboutRuntimeConfig = {
   }}
 >
   <Fragment slot="body-start">
+    <AboutGuide locale={locale} />
     <template id="hacker-decoder-tpl"
       ><DecoderForm labels={decoder} pageLabels={messages.decoderPage} /></template
     >
@@ -141,13 +150,31 @@ const aboutRuntimeConfig = {
     >
     <div class="hacker-toast" aria-live="polite" aria-atomic="true"></div>
     <div class="hacker-mouse-glow" aria-hidden="true"></div>
-    <nav class="hacker-sidebar" aria-label={ABOUT_CONFIG.labels.quickAccess}>
+    <button
+      type="button"
+      class="about-launcher"
+      aria-label={ABOUT_CONFIG.labels.quickAccess}
+      popovertarget="about-tools"
+      hidden
+    >
+      <span aria-hidden="true">&gt;_</span>
+    </button>
+    <nav id="about-tools" class="hacker-sidebar" aria-label={ABOUT_CONFIG.labels.quickAccess}>
+      <div class="about-tools-bar">
+        <span>{ABOUT_CONFIG.labels.quickAccess}</span>
+        <button
+          type="button"
+          popovertarget="about-tools"
+          popovertargetaction="hide"
+          aria-label={ABOUT_CONFIG.labels.modalClose}>×</button
+        >
+      </div>
       {
         THEME.DL_DATA.enabled && (
           <a
             class="hacker-folder"
             data-dl-data
-            href={alternatePathForLocale(locale, '/data/')}
+            href={alternatePathForLocale(locale, '/dldata/')}
             aria-label={ABOUT_CONFIG.sidebar.dlData}
           >
             <svg
@@ -214,6 +241,22 @@ const aboutRuntimeConfig = {
           ></circle>
         </svg>
         <span>{ABOUT_CONFIG.sidebar.help}</span>
+      </button>
+      <button type="button" class="hacker-folder" data-modal="keyboard">
+        <svg
+          class="hacker-folder-icon"
+          viewBox="0 0 24 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <rect x="1.5" y="3" width="21" height="14" rx="2"></rect>
+          <path
+            d="M4 7h2m1.5 0h2m1.5 0h2m1.5 0h2M18 7h2M4 10h2m1.5 0h2m1.5 0h2m1.5 0h2m1.5 0h2M7 13h10"
+          ></path>
+        </svg>
+        <span>{keyboardTitle}</span>
       </button>
       <button
         type="button"

@@ -1,0 +1,160 @@
+.about-launcher,
+.about-tools-bar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body:not([data-about-window='maximized']) .about-launcher:not([hidden]) {
+    --size: 54px;
+    --left: max(10px, env(safe-area-inset-left));
+    --right: calc(100% - var(--size) - max(10px, env(safe-area-inset-right)));
+    position: fixed;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    left: clamp(var(--left), var(--launcher-x, var(--right)), var(--right));
+    top: clamp(
+      max(64px, env(safe-area-inset-top)),
+      var(--launcher-y, 68dvh),
+      calc(100dvh - var(--size) - 7rem - env(safe-area-inset-bottom))
+    );
+    width: var(--size);
+    height: var(--size);
+    padding: 0;
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    cursor: grab;
+    border-radius: 16px;
+    border: 1px solid #efbd6666;
+    background: linear-gradient(145deg, #272629f5, #0b0b0def);
+    box-shadow:
+      inset 0 1px #ffffff17,
+      0 4px 16px #0009;
+    color: #ffcf80;
+  }
+  .about-launcher[data-left] {
+    --launcher-x: var(--left);
+  }
+  .about-launcher span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    box-shadow:
+      0 0 0 3px #efbd6629,
+      inset 0 0 12px #efbd6624;
+    text-shadow: 0 0 8px #efbd6677;
+    font:
+      bold 17px/1 Consolas,
+      monospace;
+    pointer-events: none;
+  }
+  .about-launcher:active {
+    cursor: grabbing;
+  }
+  .about-launcher:focus-visible,
+  .about-tools-bar button:focus-visible {
+    outline: 2px solid #efbd66;
+    outline-offset: 2px;
+  }
+  /* Author display rules otherwise override the browser's closed popover. */
+  .hacker-sidebar[popover] {
+    display: none;
+  }
+  .hacker-sidebar:popover-open {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: min(21rem, 100vw - 2rem);
+    max-width: none;
+    max-height: calc(100dvh - 2rem - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 8px 8px;
+    border-radius: 16px;
+    border: 1px solid var(--hacker-border);
+    background: var(--hacker-surface);
+    box-shadow: 0 16px 54px #000a;
+  }
+  .hacker-sidebar::backdrop {
+    background: #0007;
+  }
+  .hacker-sidebar:popover-open .about-tools-bar {
+    display: flex;
+    box-sizing: border-box;
+    flex: 0 0 calc(100% + 16px);
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -8px 6px;
+    padding-left: 16px;
+    color: #e8e7ea;
+    background: var(--hacker-titlebar);
+    font:
+      13px/1.4 Consolas,
+      monospace;
+  }
+  .about-tools-bar span::before {
+    content: '>_ ';
+    color: #efbd66;
+  }
+  .about-tools-bar button {
+    min-width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    color: #efbd66;
+    font-size: 22px;
+  }
+  .hacker-sidebar[popover] .hacker-folder:not([hidden]) {
+    display: flex;
+    box-sizing: border-box;
+    flex: 0 0 calc(100% / 3);
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 78px;
+    margin: 0;
+    padding: 10px 3px;
+    gap: 8px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .hacker-sidebar[popover] .hacker-folder span {
+    text-align: center;
+    max-width: 100%;
+  }
+  .hacker-sidebar[popover] .hacker-folder-icon {
+    width: 26px;
+    height: 24px;
+    color: #efbd66;
+  }
+  .hacker-sidebar[popover] .hacker-folder::before {
+    display: none;
+  }
+  .hacker-sidebar[popover] .hacker-folder:is(:active, [aria-pressed='true']) {
+    background: #efbd661c;
+    color: #ffda93;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .about-launcher:not([data-dragging]) {
+      transition: left 180ms ease-out;
+    }
+    .hacker-sidebar:popover-open {
+      animation: about-tools-in 150ms ease-out;
+    }
+    @keyframes about-tools-in {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+    }
+  }
+}

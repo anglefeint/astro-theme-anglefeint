@@ -62,7 +62,7 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 | `sidebar.dlData`     | string | `"DL Data"`            | Wirksam: DL-Data-Knopf und zugänglicher Name, keine Funktionsänderung                              | `"Datenübersicht"`    |
 | `sidebar.ai`         | string | `"AI"`                 | Wirksam: AI-Knopf und zugänglicher Name                                                            | `"Meine Werkzeuge"`   |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | Wirksam: Decoder-Einstieg, keine internen Werkzeugtexte                                            | `"Decoder-Werkzeuge"` |
-| `sidebar.help`       | string | `"Help"`               | Wirksam: Tastaturpanel-Einstieg                                                                    | `"Tastatur"`          |
+| `sidebar.help`       | string | `"Help"`               | Website-Hilfe                                                                                      | `"Website-Hilfe"`     |
 | `sidebar.allScripts` | string | `"All Scripts"`        | Wirksam: Verzeichnis aktueller Sprachartikel                                                       | `"Alle Artikel"`      |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | Wirksam: sichtbarer Verzeichnispfad, virtueller Präfix und Startordner, kein Server-/Laufwerkspfad | `"/home/me/notes"`    |
 
@@ -97,7 +97,7 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                                 | Derzeit ungenutzt, ändert Decoder nicht                                                        | `"Aktuelle Passphrase"`                     |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                          | Derzeit ungenutzt, ändert Decoder nicht                                                        | `"Hauptschlüssel"`                          |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                       | Derzeit ungenutzt, ändert Decoder nicht                                                        | `"Temporärer Schlüssel"`                    |
-| `modals.help.title`                       | string   | `"Help"`                                                | Bedingt: Tastaturpanel-Titel                                                                   | `"Tastaturbereich"`                         |
+| `modals.help.title`                       | string   | `"Help"`                                                | Titel der Hilfe                                                                                | `"Website-Hilfe"`                           |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                                | Bedingt: Statistiküberschrift, leer fällt auf Englisch zurück                                  | `"Eingabestatistik"`                        |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                          | Bedingt: Eingabezählpräfix, leer fällt auf Englisch zurück                                     | `"Eingegeben:"`                             |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                          | Bedingt: Eingabezählsuffix, leer fällt auf Englisch zurück                                     | `"Zeichen"`                                 |
@@ -118,11 +118,11 @@ Text wird als Klartext gerendert, nicht Markdown/HTML. Stile erhalten Zeilenumbr
 
 `scriptsPath` sollte ein kurzer absoluter virtueller Pfad wie /home/me/notes sein, ohne Zeilenumbrüche, Nullzeichen und Dateikonflikte. Das Terminal normalisiert ., .. und wiederholte Schrägstriche. Über 1024 Zeichen oder ungültige Steuerzeichen können die virtuelle Dateisysteminitialisierung scheitern lassen. Es führt keine Shell aus und liest keine beliebigen Serverordner. Dateien stammen aus generierten Sprachartikeln und `about.md`. All Scripts ist keine frei ausführbare Skriptliste.
 
-Die Schaltfläche auf der About-Seite ist inaktiv. Öffne DL Data bei aktivierter Funktion über das Hauptmenü. Die Einstellungen der früheren Downloadanimation haben keine Wirkung. [DL Data](/de/blog/config-reference/#dl-data) · `/de/data/`
+Wenn DL Data aktiviert ist, öffnest du es über die Seitenleiste von About oder das Hauptmenü. [DL Data](/de/blog/config-reference/#dl-data) · `/de/dldata/`
 
 model/latency im KI-Panel bleiben statisch. Ersetze sie durch tatsächliche Angaben oder kennzeichne sie als Demo.
 
-Die drei Help-Statistiktexte werden per Skript in Panel-HTML eingesetzt. Verwende nur vertrauenswürdigen kurzen Klartext, keine externen Eingaben. Leer fällt bei diesen dreien auf Englisch zurück statt Labels zu leeren. Andere About- und KI-Zeilen werden anders gerendert; nicht alle Konfiguration ist HTML.
+Die Hilfe erklärt die Website. Die Tastatur verwendet die drei Statistiktexte aus `modals.help` als Klartext. Bei leeren Feldern gilt Englisch.
 
 Scrollhinweise folgen dem gesamten Dokumentfortschritt. Nach Scrollbeginn erscheint jede Schwelle höchstens einmal pro Initialisierung. Keine gelesenen Wörter oder KI-Verarbeitung. Keine öffentlichen Schwellen-/Dauerfelder; leer deaktiviert Hinweise nicht.
 

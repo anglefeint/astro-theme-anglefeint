@@ -1,12 +1,6 @@
-import {
-  listCollections,
-  searchRecordsTool,
-  getRecord,
-  getRelations,
-  openRecord,
-} from './names.js';
-import { activeRecords, inDirectory, searchRecords } from '../data-terminal/model.js';
-import { tool, query, page, pagination } from './tool.js';
+import { listCollections, getRecord, getRelations, openRecord } from './names.js';
+import { activeRecords, inDirectory } from '../data-terminal/model.js';
+import { tool, page, pagination } from './tool.js';
 
 // Use only the immutable public page payload. Never read the user's workspace or session.
 export function dlDataTools(loadPublic, navigate) {
@@ -46,26 +40,6 @@ export function dlDataTools(loadPublic, navigate) {
           })),
           args
         )
-    ),
-    tool(
-      searchRecordsTool,
-      'Find public DL Data records by words or a category from list_collections.',
-      {
-        query,
-        category: {
-          type: 'string',
-          maxLength: 160,
-          description: 'Category key from list_collections. Omit to search all public collections.',
-        },
-        ...pagination,
-      },
-      [],
-      (args) => {
-        const records = data().records.filter(
-          (r) => !args.category || inDirectory(r, args.category)
-        );
-        return page((args.query ? searchRecords(records, args.query) : records).map(summary), args);
-      }
     ),
     tool(
       getRecord,

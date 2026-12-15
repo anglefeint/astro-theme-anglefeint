@@ -11,7 +11,7 @@ import {
   decorateRecords,
   validateKnowledge,
 } from '../packages/theme/src/scripts/data-terminal/atlas/knowledge.js';
-import { activeRecords, searchRecords } from '../packages/theme/src/scripts/data-terminal/model.js';
+import { activeRecords, recordText } from '../packages/theme/src/scripts/data-terminal/model.js';
 import { atlasContext } from '../packages/theme/src/scripts/data-terminal/atlas/model.js';
 test('all 62 public entries and every declared reading stage localize in nine languages without changing identities', async () => {
   const { topics, records, knowledge } = await demoDlData();
@@ -44,7 +44,7 @@ test('all 62 public entries and every declared reading stage localize in nine la
         else assert.equal(display.title, original.translations[locale].title);
       }
       assert.ok(display.title?.trim());
-      assert.ok(searchRecords([display], original.title).length);
+      assert.ok(recordText(display).includes(original.title));
     }
     for (const topic of topics) {
       const display = localizedTopics.find((t) => t.id === topic.id);

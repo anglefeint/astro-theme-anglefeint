@@ -145,6 +145,7 @@ export interface ThemeConfig {
     };
     search: {
       enabled: boolean;
+      sources?: { articles?: boolean; fragments?: boolean; dlData?: boolean };
     };
     pagination: {
       windowSize: number;

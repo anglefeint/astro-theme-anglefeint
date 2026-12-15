@@ -8,11 +8,9 @@ export function initCyberChrome() {
   const header = document.querySelector('body > header');
   if (!main || !header) return;
   const scope = createEffectScope('cyber-chrome');
-  const controls = main.querySelector('.blog-controls');
-  const bindings = [{ source: header, target: document.body, property: '--cyber-nav-height' }];
-  if (controls)
-    bindings.push({ source: controls, target: document.body, property: '--blog-controls-height' });
-  scope.add(bindCssMeasurements(bindings));
+  scope.add(
+    bindCssMeasurements([{ source: header, target: document.body, property: '--cyber-nav-height' }])
+  );
   scope.listen(window, 'pagehide', scope.dispose, { once: true });
   scope.listen(document, 'astro:before-swap', scope.dispose, { once: true });
   cleanup = scope.dispose;

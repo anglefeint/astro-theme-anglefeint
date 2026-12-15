@@ -19,6 +19,8 @@ export function createDataTerminalSession({
   labels,
   getState,
   onState,
+  siteSearch,
+  searchError,
   windowCommands,
   tools,
   personal,
@@ -72,12 +74,62 @@ export function createDataTerminalSession({
     async execute(input) {
       let tokens;
       try {
-        tokens = parseCommand(input);
+        // Search takes the entire remainder verbatim, including apostrophes and quotes.
+        const term = siteSearch && /^search\s+(.+)$/i.exec(input.trim());
+        tokens = term ? ['search', term[1]] : parseCommand(input);
       } catch {
         return { lines: [labels.syntax] };
       }
       const [command, ...args] = tokens;
       if (!command) return { lines: [] };
+      if (command === 'search' && siteSearch) {
+        const query = args.join(' ').trim();
+        if (!query || input.length > 512) return { lines: [labels.usage] };
+        const previous = getState();
+        try {
+          const searchResults = await siteSearch.load(query);
+          if (!searchResults || getState() !== previous) return { lines: [] };
+          onState(
+            {
+              ...previous,
+              mode: 'search',
+              query,
+              searchResults,
+              currentId: searchResults[0]?.recordId || '',
+              nodeId: '',
+              recordFilter: undefined,
+            },
+            { pane: 'files' }
+          );
+          return {
+            lines: [
+              `${searchResults.length} ${labels.results}`,
+              ...searchResults.slice(0, 8).map((file) => file.recordId),
+            ],
+            prompt: shell.prompt,
+          };
+        } catch {
+          return { lines: [searchError || labels.failed] };
+        }
+      }
+      if (['open', 'cat', 'vi', 'vim', 'view'].includes(command) && args.length <= 1) {
+        const { searchResults, currentId } = getState();
+        const name = args[0] || currentId;
+        const file = searchResults?.find(
+          (r) => r.siteUrl && (r.recordId === name || r.recordId === name + '.md')
+        );
+        if (file) {
+          if (command === 'open') {
+            location.assign(file.siteUrl);
+            return { lines: [] };
+          }
+          if (command === 'cat') return { lines: [file.read()] };
+          return {
+            lines: [],
+            reader: { path: file.recordId, title: file.title, content: file.read() },
+          };
+        }
+      }
       if (tools && ['files', 'graph'].includes(command)) {
         const record = args[0]
           ? records.find((r) => r.recordId === args[0].toUpperCase())
@@ -99,7 +151,8 @@ export function createDataTerminalSession({
             labels.help,
             COMMAND_HELP,
             'vim <file> · view <file> · open [AF-id] · close · minimize · maximize · restore',
-            'search <text> · random · download [AF-id] · whoami',
+            'random · download [AF-id] · whoami',
+            ...(siteSearch ? ['search <text|URL|ID>', 'vi [file.md] · open [file.md] · Tab'] : []),
             'files · graph [AF-id] · local (personal knowledge commands)',
           ],
         };
@@ -137,16 +190,14 @@ export function createDataTerminalSession({
           await shell.execute(`cd ${directoryPath(result.state.category)}`);
         onState({ ...result.state, cwd: shell.cwd });
       }
-      const text = result.count
-        ? `${result.output} ${labels.results}`
-        : labels[result.output] || result.output;
+      const text = labels[result.output] || result.output;
       return {
         clear: result.clear,
         lines: result.clear ? [] : [text, ...(result.download ? [result.download] : [])],
         prompt: shell.prompt,
       };
     },
-    completion(input) {
+    completion(input, aliases) {
       return completeInput(input, {
         commands: [
           ...new Set([
@@ -155,7 +206,7 @@ export function createDataTerminalSession({
             'files',
             'graph',
             'help',
-            'search',
+            ...(siteSearch ? ['search'] : []),
             'random',
             'download',
             'whoami',
@@ -171,6 +222,10 @@ export function createDataTerminalSession({
           ]),
         ],
         records: activeRecords(records, getState().currentId),
+        searchFiles: siteSearch ? aliases : [],
+        files: getState()
+          .searchResults?.filter((r) => r.siteUrl)
+          .map((r) => r.recordId),
         filesystem,
         cwd: shell.cwd,
       });

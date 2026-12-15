@@ -62,7 +62,7 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/sit
 | `sidebar.dlData`     | string | `"DL Data"`            | 적용: 사이드바 DL Data 버튼·접근성 이름입니다. 이름이 기능을 바꾸지 않습니다.              | `"데이터 패널"`    |
 | `sidebar.ai`         | string | `"AI"`                 | 적용: 사이드바 AI 버튼·접근성 이름입니다.                                                  | `"내 도구 모음"`   |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | 적용: 디코더 입구이며 내부 버튼 문구는 아닙니다.                                           | `"디코딩 도구"`    |
-| `sidebar.help`       | string | `"Help"`               | 적용: 사이드바 키보드 패널 입구입니다.                                                     | `"키보드"`         |
+| `sidebar.help`       | string | `"Help"`               | 사이트 기능 안내 | `"사이트 기능 안내"` |
 | `sidebar.allScripts` | string | `"All Scripts"`        | 적용: 현재 언어 글 디렉터리 입구입니다.                                                    | `"모든 글"`        |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | 적용: 디렉터리 표시·가상 파일 접두사·초기 터미널 디렉터리이며 실제 디스크 경로는 아닙니다. | `"/home/me/notes"` |
 
@@ -97,7 +97,7 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/sit
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                               | 현재 미사용: 현 디코더를 바꾸지 않습니다.                                                              | `"현재 암호"`                               |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                        | 현재 미사용: 현 디코더를 바꾸지 않습니다.                                                              | `"마스터 키"`                               |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                     | 현재 미사용: 현 디코더를 바꾸지 않습니다.                                                              | `"임시 키"`                                 |
-| `modals.help.title`                       | string   | `"Help"`                                              | 조건부: 키보드 패널 제목입니다.                                                                        | `"키보드 패널"`                             |
+| `modals.help.title`                       | string   | `"Help"`                                              | 안내 제목 | `"사이트 기능 안내"` |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                              | 조건부: 키보드 통계 제목이며 빈 문자열은 내장 영어로 대체합니다.                                       | `"입력 통계"`                               |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                        | 조건부: 입력 수 접두사이며 빈 문자열은 내장 영어로 대체합니다.                                         | `"입력:"`                                   |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                        | 조건부: 입력 수 접미사이며 빈 문자열은 내장 영어로 대체합니다.                                         | `"자"`                                      |
@@ -118,11 +118,11 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/sit
 
 `scriptsPath`는 /home/me/notes처럼 / 시작의 짧은 절대 가상 디렉터리를 권장합니다. 줄바꿈·널·파일 충돌 경로는 피하세요. .·..·중복 슬래시를 정규화하며 1024자 초과·불법 제어 문자는 가상 파일 초기화를 실패시킬 수 있습니다. shell을 실행하거나 서버 임의 디렉터리를 읽지 않습니다. 현재 언어 글·`about.md`만 사용하며 All Scripts는 사용자 스크립트 실행 목록이 아닙니다.
 
-About 버튼은 비활성 상태입니다. DL Data를 활성화했다면 사이트 메뉴에서 여세요. 이전 다운로드 애니메이션 설정은 적용되지 않습니다. [DL Data](/ko/blog/config-reference/#dl-data) · `/ko/data/`
+DL Data를 활성화하면 About 사이드바 또는 기본 메뉴에서 열 수 있습니다. [DL Data](/ko/blog/config-reference/#dl-data) · `/ko/dldata/`
 
 AI의 model·latency는 정적 표시입니다. 실제 정보로 바꾸거나 데모임을 명시하세요.
 
-Help 통계 세 문구는 스크립트가 패널 HTML에 합치므로 신뢰하는 짧은 일반 텍스트만 쓰고 외부 입력을 넣지 마세요. 빈 문자열은 영어 대체이며 라벨 비우기가 아닙니다. 다른 본문·AI 행과 렌더링이 다르므로 모든 설정이 HTML을 지원한다고 생각하지 마세요.
+도움말은 사이트 기능을 소개합니다. 키보드는 `modals.help`의 통계 문구 세 개를 일반 텍스트로 표시합니다. 비어 있으면 영어로 표시합니다.
 
 스크롤 안내는 전체 문서 진행률입니다. 스크롤 시작 뒤 각 임계값은 초기화당 최대 한 번입니다. 읽은 단어·AI 진행이 아니며 임계값·시간 공개 설정은 없습니다. 빈 문자열로 끌 수 없습니다.
 

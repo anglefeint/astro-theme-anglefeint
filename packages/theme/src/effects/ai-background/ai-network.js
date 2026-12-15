@@ -1,3 +1,5 @@
+import { prepareEdge, paintEdges } from './network-paint.js';
+import { createLcg } from '../../utils/random/index.js';
 import { createEffectScope } from '../../scripts/effects/lifecycle.js';
 import { AI_NETWORK_PALETTE as palette } from './ai-network-palette.js';
 const instances = new WeakMap();
@@ -19,14 +21,6 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
   var height = 0;
   var pixelRatio = 0;
 
-  function seededRandom(seed) {
-    var s = seed >>> 0;
-    return function () {
-      s = (1664525 * s + 1013904223) >>> 0;
-      return s / 4294967296;
-    };
-  }
-
   function resize() {
     // CSS drift transforms must not feed back into the graph's layout dimensions.
     var w = canvas.clientWidth;
@@ -45,7 +39,7 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (!geometryChanged) return true;
 
-    var rand = seededRandom(0xa13f09);
+    var rand = createLcg(0xa13f09);
     var count = Math.max(20, Math.min(36, Math.round((w * h) / 32000)));
     var connectDist = Math.min(160, Math.max(90, Math.min(w, h) * 0.18));
     var maxEdges = 120;
@@ -57,7 +51,7 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
         y: 20 + rand() * Math.max(20, h - 40),
         r: 1 + rand() * 1.6,
         p: rand() * Math.PI * 2,
-        a: 0.5 + rand() * 0.5,
+        color: 'rgba(' + palette.point + ',' + (0.58 * (0.5 + rand() * 0.5)).toFixed(3) + ')',
       });
     }
 
@@ -68,7 +62,7 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
         var dx = points[a].x - points[b].x;
         var dy = points[a].y - points[b].y;
         var d = Math.sqrt(dx * dx + dy * dy);
-        if (d < connectDist) edges.push([a, b, d / connectDist]);
+        if (d < connectDist) edges.push(prepareEdge(points[a], points[b], d / connectDist));
       }
       if (edges.length >= maxEdges) break;
     }
@@ -88,23 +82,12 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
     var h = height;
     ctx.clearRect(0, 0, w, h);
 
-    for (var i = 0; i < edges.length; i++) {
-      var e = edges[i];
-      var p1 = points[e[0]];
-      var p2 = points[e[1]];
-      var alpha = (1 - e[2]) * (prefersReducedMotion ? 0.2 : 0.18 + 0.06 * Math.sin(t * 0.9 + i));
-      ctx.strokeStyle = 'rgba(' + palette.edge + ',' + Math.max(0.06, alpha).toFixed(3) + ')';
-      ctx.lineWidth = 0.6;
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.stroke();
-    }
+    paintEdges(ctx, edges, t, prefersReducedMotion);
 
     for (var j = 0; j < points.length; j++) {
       var p = points[j];
       var pulse = prefersReducedMotion ? 1 : 1 + 0.18 * Math.sin(t * 1.5 + p.p);
-      ctx.fillStyle = 'rgba(' + palette.point + ',' + (0.58 * p.a).toFixed(3) + ')';
+      ctx.fillStyle = p.color;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * pulse, 0, Math.PI * 2);
       ctx.fill();
@@ -118,8 +101,8 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
         var cycle = Math.floor(phase);
         var progress = phase - cycle;
         var edge = edges[(cycle + Math.floor((s * edges.length) / signalCount)) % edges.length];
-        var from = points[edge[0]];
-        var to = points[edge[1]];
+        var from = edge.from;
+        var to = edge.to;
         if (progress < 0.8) {
           var travel = progress / 0.8;
           var tail = Math.max(0, travel - 0.18);

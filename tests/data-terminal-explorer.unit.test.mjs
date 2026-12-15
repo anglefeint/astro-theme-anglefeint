@@ -68,12 +68,14 @@ test('native file and relation tools share window lifecycle without creating liv
     commands = [];
   let state = { currentId: records[0].recordId, category: '', mode: 'browse', cwd: '/dldata' };
   let tabs;
+  let mobile = false;
   const explorer = createNativeExplorer({
+    isMobile: () => mobile,
     signal: abort.signal,
     records,
     locale: 'en',
     labels: getDataLabels('en'),
-    base: '/en/data/',
+    base: '/en/dldata/',
     getState: () => state,
     onSelect: (id) => {
       state = { ...state, currentId: id };
@@ -117,6 +119,11 @@ test('native file and relation tools share window lifecycle without creating liv
   assert.deepEqual(commands, ['open AF-000002']);
   dispatch(host, rows[1], 'dblclick');
   assert.equal(commands.length, 2); // Double-click opens; a single click only selects.
+  mobile = true;
+  dispatch(host, rows[1], 'click');
+  dispatch(host, rows[1], 'dblclick');
+  assert.deepEqual(commands.splice(2), ['open AF-000002']);
+  mobile = false;
   const link = host.querySelectorAll('a')[0];
   assert.equal(link.href, records[1].sourceUrl);
   assert.equal(link.target, '_blank');
@@ -241,7 +248,7 @@ test('topic maps retain the full structure, scroll and collapsed branches when s
     knowledge,
     locale: 'en',
     labels: getDataLabels('en'),
-    base: '/en/data/',
+    base: '/en/dldata/',
     signal: abort.signal,
     getState: () => state,
     execute() {},
@@ -316,7 +323,7 @@ test('a declared lineage renders only its works in vertical stages with an indep
     topics,
     locale: 'en',
     labels: getDataLabels('en'),
-    base: '/en/data/',
+    base: '/en/dldata/',
     signal: abort.signal,
     getState: () => state,
     onSelect() {},
@@ -375,7 +382,7 @@ test('universe collections show continuity in the file index and grouped atlas w
     topics,
     locale: 'en',
     labels: getDataLabels('en'),
-    base: '/en/data/',
+    base: '/en/dldata/',
     signal: abort.signal,
     getState: () => ({ category: 'universe', mode: 'browse', currentId: 'AF-000001' }),
     execute() {},

@@ -31,7 +31,7 @@ export function initHomeEffects() {
     return control;
   };
   const border = mount('border signal', initHomeBorderSignal);
-  const rain = mount('matrix', initHomeMatrix);
+  const rain = mount('matrix', () => initHomeMatrix(listeners.signal));
   let detachMirror;
   const mirror = mount('mirror', () =>
     createHomeMirror(canvas, { onDispose: () => detachMirror?.() })

@@ -35,6 +35,13 @@ test('signal dismissal stays local while other widgets are used, with header tra
     let focusCount = 0;
     const trigger = { focus: () => focusCount++ };
     const positions = new Map();
+    const panel = {
+      style: {
+        setProperty: (key, value) => positions.set(key, value),
+        removeProperty: (key) => positions.delete(key),
+      },
+    };
+    root.closest = () => ({ querySelector: () => panel });
     root.querySelector = (selector) =>
       selector === 'details'
         ? null
@@ -55,6 +62,7 @@ test('signal dismissal stays local while other widgets are used, with header tra
     headerBottom = 120;
     observer.callback();
     assert.equal(positions.get('--fragment-signal-top'), '132px');
+    assert.equal(positions.get('--home-panel-top'), '132px');
 
     // Player OPEN/CLOSE/QUEUE events must not dismiss the signal window.
     for (let i = 0; i < 3; i++) document.dispatchEvent(new globalThis.Event('click'));

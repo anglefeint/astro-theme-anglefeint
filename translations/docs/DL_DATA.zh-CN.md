@@ -11,20 +11,21 @@ depends_on: [docs/DL_DATA.md]
 
 # DL Data
 
-入口为 `/<语言>/data/`，每份资料保留 `/<语言>/data/AF-000001/` 永久地址。从 0.46.2 起，全局导航和 About 侧栏都链接到当前语言的资料终端。`theme.dlData.enabled` 默认开启，关闭后会隐藏两个入口并停用资料路由。复用 BaseHead 及 About 使用的通用虚拟文件系统、会话、原生输入／呈现和只读阅读器；DL Data 提供独立文件条目与资料窗口适配器，不挂载 About 弹窗、窗口状态、存储偏好或背景。
+入口为 `/<语言>/dldata/`，每份资料保留 `/<语言>/dldata/AF-000001/` 永久地址。交互位置保存在哈希中，例如 `#directory`、`#files/cyberpunk?record=AF-000071`、`#atlas/cyberpunk?view=timeline`、`#terminal` 和 `#search?q=turing`。移动端切换面板可刷新、前进或后退，桌面端保留多栏。旧路径与地址栏查询参数已停用。从 0.46.2 起，全局导航和 About 侧栏都链接到当前语言的资料终端。`theme.dlData.enabled` 默认开启，关闭后会隐藏两个入口并停用资料路由。复用 BaseHead 及 About 使用的通用虚拟文件系统、会话、原生输入／呈现和只读阅读器；DL Data 提供独立文件条目与资料窗口适配器，不挂载 About 弹窗、窗口状态、存储偏好或背景。
 
 <a id="站点配置与递归菜单--2026-12-12"></a>
 
 ## 独立专题
 
-新站点的 `src/settings/dl-data.ts` 默认导入密码朋克、赛博朋克的演进、共产主义间谍活动三个专题。全站语言配置决定生成哪些语言的页面。专题和资料各自在 JSON 内维护翻译，缺少的字段沿用原文。升级主题包不会改写个人设置。
+新站点的 `src/settings/dl-data.ts` 默认导入人工智能的演进、密码朋克、赛博朋克的演进、共产主义间谍活动四个专题。全站语言配置决定生成哪些语言的页面。专题和资料各自在 JSON 内维护翻译，缺少的字段沿用原文。升级主题包不会改写个人设置。
 
 ```ts
+import intelligence from './dl-data/intelligence.json';
 import cypherpunk from './dl-data/cypherpunk.json';
 import cyberpunk from './dl-data/cyberpunk.json';
 import espionage from './dl-data/communist-espionage.json';
 
-export const dlData = { enabled: true, topics: [cypherpunk, cyberpunk, espionage] };
+export const dlData = { enabled: true, topics: [intelligence, cypherpunk, cyberpunk, espionage] };
 ```
 
 在 `src/settings/dl-data/` 下新建 `research.json`，导入后加入 `topics` 数组即可。最小示例如下。
@@ -48,11 +49,13 @@ export const dlData = { enabled: true, topics: [cypherpunk, cyberpunk, espionage
 
 数组顺序决定左侧菜单顺序。未指定 `defaultTopic` 且 URL 没有指定内容时，默认进入第一个非空专题。移除专题时同时删除导入语句和数组项。用 `topics: []` 清空，用 `enabled: false` 隐藏入口并停止生成页面。修改导入或专题数据后重启开发服务。
 
-资料和实体 ID 在各专题间必须唯一。系统从 `records` 和 `entities` 推导归属。引用保留在专题内。章节 `sections`、递归子目录 `children`、关系 `relations`、视图 `views` 均可写在同一个 JSON 中。省略视图时默认使用时间轴。新站点共 34 份资料，只有 Demo 额外导入其他专题和已撤下的旧链接。
+资料和实体 ID 在各专题间必须唯一。系统从 `records` 和 `entities` 推导归属。引用保留在专题内。章节 `sections`、递归子目录 `children`、关系 `relations`、视图 `views` 均可写在同一个 JSON 中。省略视图时默认使用时间轴。新站点共 45 份资料，只有 Demo 额外导入其他专题和已撤下的旧链接。
+
+移动端底栏用亮绿底标记当前视图。目录、文件、图集和终端可以相互切换，右侧的随机发现是独立操作。
 
 ### 导入与维护
 
-当前 Starter 源码通过 `scripts/starter-manifest.mjs` 提供密码朋克 6 份、赛博朋克的演进 10 份、共产主义间谍活动 18 份。已有项目请参阅[可选导入说明](CONFIGURATION.zh-CN.md#可选导入-dl-data-示例)。请先将项目中的主题包升级到 0.44.0 或更高版本。普通升级和 `config split` 都不会导入示例。
+当前 Starter 源码通过 `scripts/starter-manifest.mjs` 提供人工智能的演进 11 份、密码朋克 6 份、赛博朋克的演进 10 份、共产主义间谍活动 18 份。已有项目请参阅[可选导入说明](CONFIGURATION.zh-CN.md#可选导入-dl-data-示例)。请先将项目中的主题包升级到 0.44.0 或更高版本。普通升级和 `config split` 都不会导入示例。
 
 - 只有注册到数组的文件才会显示。移除专题后，对应资料页面也会停止生成，除非站点另外保留这些 ID。翻译、改名时保留原 ID。
 - `records` 和 `entities` 决定归属与顺序。`sourceUrl` 使用 HTTPS。JSON 也接受 `id`、`url`、数字 `year` 作为 `recordId`、`sourceUrl`、`published` 的简写。完整日期使用 `published`。
@@ -95,9 +98,9 @@ export const dlData = { enabled: true, topics: [cypherpunk, cyberpunk, espionage
 
 从全局导航进入 DL Data。桌面端同时展示目录、文件、知识图集和终端。单击顶层目录只展开或收起，选中资料后文件和图集联动。双击文件、按 Enter、点击打开或输入 `open AF-000005` 即可阅读。首次进入和直接访问资料链接时只选中内容。只能外部打开的资料会先请求确认。
 
-首个阅读窗口居中，其余窗口错位展开，各自保留位置和标签。全部关闭后重新居中。最大化会在可见屏幕内覆盖全局页头和页脚。展开的菜单使用不透明底色，防止终端文字透出。
+外部网页使用白色底板，透明页面上的黑字也能看清。内置阅读器保留深色背景。首个阅读窗口居中，其余窗口错位展开，各自保留位置和标签。全部关闭后重新居中。最大化会在可见屏幕内覆盖全局页头和页脚。展开的菜单使用不透明底色，防止终端文字透出。
 
-宽度不超过 720px 时，直接打开不带参数的 DL Data 首页会先显示档案目录，方便选择专题。选中资料后切换到文件列表。资料、专题和搜索结果的直链仍默认显示文件列表。触控栏可切换目录、文件、图集和终端，并提供随机发现。在终端使用搜索。退出搜索时优先恢复之前的选择。桌面端 F2、F5 可切换文件和图集的放大状态。
+宽度不超过 720px 时，直接打开不带参数的 DL Data 首页会先显示档案目录，方便选择专题。在目录选中资料后切换到文件列表。轻点文件行或文件列表内的搜索结果即可打开。重复提交同一搜索也会回到文件列表。资料、专题和搜索结果的直链仍默认显示文件列表。触控栏可切换目录、文件、图集和终端，并提供随机发现。在终端使用搜索。退出搜索时优先恢复之前的选择。桌面端 F2、F5 可切换文件和图集的放大状态。
 
 ## 资料文件
 
@@ -126,9 +129,13 @@ sourceUrl: https://example.org/document
 
 `window.js` 为资料区提供无参数 `open`、`close`、`minimize`、`maximize`、`restore`。close 关闭并释放当前资料标签，仍有资料时切换到另一项；minimize 仅隐藏目标窗口，保留其网页及其他窗口。open／restore 恢复窗口与当前标签。进入 vi 阅读器时隐藏资料窗口，标签继续保留。在多窗口桌面中，maximize 仅扩大目标浮窗，restore 恢复该窗口的原位置。通用独立窗口控制器保留受保护的可选原生全屏实现，但资料多窗口使用桌面内最大化。
 
-资料专用的 `open <AF编号>`、`search`、`random`、`download`、`whoami` 仍由独立模型管理。搜索结果替换左侧列表，download 输出实际文件 URL，不伪称传输完成；命令均不执行操作系统 shell。
+### 全站搜索
 
-`controller.js` 连接鼠标和 shell 状态，不记录鼠标操作。URL 的 `q`、`dir` 和仅用于根目录的 `cwd=/` 保存导航上下文；前进后退同步 shell 目录与提示符。静态页面保留 canonical、语言关联与 sitemap，不属于博客、Pagefind 或新增 AI 可读导出。元数据仍服务于搜索和 head 描述；通用引擎使用 About 已有的九语言终端消息。
+`search start-here` 与页头、WebMCP 的 `search_site` 共用当前语言、来源和排序。Tab 可补全索引中的文件名。用 `vi start-here.md` 阅读索引中的纯文本，用 `open start-here.md` 访问文章。碎片文件名为 `fragment-<id>.md`。这些临时文件只在当前结果中可用，图集只展示匹配的 DL Data 资料。个人文件不进入索引。
+
+[全站搜索配置](CONFIGURATION.zh-CN.md#全站搜索)对各入口统一生效。关闭后，F3、终端搜索命令和搜索补全一起停用，仍可浏览目录、阅读链接文件。`open <AF编号>`、`random`、`download` 和 `whoami` 由 DL Data 模型管理。`download` 输出可用地址。命令不会调用操作系统 shell。
+
+`controller.js` 从 URL 哈希恢复面板与选中项。例如刷新 `#search?q=start-here&record=start-here.md` 时会重新查询并恢复选择。退出搜索时通过浏览器历史恢复之前的目录。静态资料页保留 canonical、语言关联和站点地图入口。
 
 ## Iframe 生命周期与限制
 
@@ -160,7 +167,7 @@ DL Data 采用全屏资料探索界面。终端应直接呈现外部内容，并
 
 用户提供的参考图用于材质和控件语言，不改变终端主界面与独立多窗口结构。进入页面仍不自动打开资料，不添加时间轴、虚构指标、标题副注或介绍段落。下述原生关联图仅在用户明确请求时打开。
 
-`FunctionKeys.astro` 提供五个实际操作：F1/help、F2/files、F3/search、F4/random、F5/graph。`function-keys.js` 将点击／宿主页面键盘事件接到现有终端；F3 通过原生终端控制器的有界 `setInput` 接口预填 `search ` 并聚焦输入。带修饰键、重复按键、输入法组合中或只读阅读模式下不执行这些命令。右侧显示真实当前目录，阅读时改为 `:q / Esc`，同时禁用操作按钮。窄屏保留五个触摸操作，沿用路由词汇及未翻译字段的英语回退。控件随页面 signal 初始化和销毁，不添加时钟或资源请求。
+开启全站搜索时，`FunctionKeys.astro` 在桌面端提供五个操作：F1/help、F2/files、F3/search、F4/random、F5/graph。`function-keys.js` 将点击／宿主页面键盘事件接到现有终端；F3 通过原生终端控制器的有界 `setInput` 接口预填 `search ` 并聚焦输入。带修饰键、重复按键、输入法组合中或只读阅读模式下不执行这些命令。右侧显示真实当前目录，阅读时改为 `:q / Esc`，同时禁用操作按钮。窄屏保留五个触摸操作，沿用路由词汇及未翻译字段的英语回退。控件随页面 signal 初始化和销毁，不添加时钟或资源请求。
 
 外观仍由单一路由 CSS 管理，CRT 屏幕覆盖层位于资料浮窗下方，不影响外部原文；强制颜色模式去掉纹理、装饰阴影和文字光晕。没有引入参考图中的文章／元数据面板。视觉效果继续按验证策略由用户检查。
 
@@ -237,7 +244,7 @@ IndexedDB `anglefeint-knowledge` 的 `workspace` store 原子保存个人快照�
 
 export 下载 `anglefeint-knowledge` 版本化 JSON，包含公开快照与个人层。import 完整验证后合并，重复相同身份幂等，冲突停止；import replace 明确替换个人快照。文件中的 public 不覆盖本站公开库，关系必须指向当前公开身份或导入的个人节点。版本、角色、URL、无证据历史断言、环、身份冲突及体积不符均在写入前拒绝。MVP 文件限 2 MB，个人层限 400 资料、400 实体（含主题根）、2,000 关系、50 主题，并校验完整备份仍可往返导入。请定期导出；清除浏览器数据会删除个人库。
 
-localStorage 只保存视图及终端展开偏好。个人 ID、目录和搜索状态放在 URL fragment，不随 HTTP 查询发送；内容不 POST 到应用后端，只有明确打开时才访问来源。个人链接只对该浏览器有效，不是服务器公开永久链接。页面销毁时解除监听并关闭本地 DB。不新增账户、图数据库、AI 服务或运行时爬虫。本地实现不代表 npm 发布。
+localStorage 只保存终端展开偏好。个人 ID、目录和搜索状态放在 URL fragment，不随 HTTP 查询发送；内容不 POST 到应用后端，只有明确打开时才访问来源。个人链接只对该浏览器有效，不是服务器公开永久链接。页面销毁时解除监听并关闭本地 DB。不新增账户、图数据库、AI 服务或运行时爬虫。本地实现不代表 npm 发布。
 
 ### 核验范围与待研究内容
 
@@ -459,7 +466,7 @@ i18n/content.js 不可变投影资料与知识实体，i18n/topics.js 投影内�
 
 ### 全局导航入口 — 2026-12-12
 
-在现有 CommonHeader 的 frontierItems 中增加固定产品名 DL Data，使用语言感知的 /data/ 路径。桌面 Frontier 下拉菜单与移动端 Menu 共用该列表及既有 HeaderLink 当前栏目样式，不新建 Header／菜单，不增加配置项，也不启用 About 侧栏入口。工作站保留仅供辅助技术读取的页面标题，可见产品入口位于全局下拉菜单。
+在现有 CommonHeader 的 frontierItems 中增加固定产品名 DL Data，使用语言感知的 /dldata/ 路径。桌面 Frontier 下拉菜单与移动端 Menu 共用该列表及既有 HeaderLink 当前栏目样式，不新建 Header／菜单，不增加配置项，也不启用 About 侧栏入口。工作站保留仅供辅助技术读取的页面标题，可见产品入口位于全局下拉菜单。
 
 ### 减少菜单层级与主题改名 — 2026-12-12
 

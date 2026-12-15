@@ -1,4 +1,4 @@
-/* global window, document, CanvasRenderingContext2D */
+/* global window, CanvasRenderingContext2D */
 import { test, expect } from '@playwright/test';
 
 test.use({ screenshot: 'off', viewport: { width: 1600, height: 900 } });
@@ -40,11 +40,9 @@ test('pointer movement retains chrome feedback without waking rain glyphs', asyn
   }
   await expect.poll(() => page.evaluate(() => window.rainGlyphs)).toBeGreaterThan(0);
   expect(await page.evaluate(() => window.awakenedGlyphs)).toBe(0);
-  expect(await page.evaluate(() => document.body.style.getPropertyValue('--matrix-mx'))).toBe(
-    '1400px'
-  );
-  expect(await page.evaluate(() => document.body.style.getPropertyValue('--matrix-my'))).toBe(
-    '700px'
+  await expect(page.locator('.matrix-glow')).toHaveAttribute(
+    'style',
+    /translate3d\(1400px, 700px, 0(px)?\)/
   );
 });
 

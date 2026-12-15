@@ -22,7 +22,7 @@ Novos projetos ativam os dois recursos. Atualizações mantêm as configuraçõe
 
 ## DL Data
 
-O novo modelo inclui três temas editáveis com 34 registros. As atualizações preservam os dados existentes. Cada JSON em `src/settings/dl-data/` reúne registros, visualizações e traduções de um tema. Importe os arquivos em `src/settings/dl-data.ts` e ordene-os em `topics`. Sem tradução, aparece o original.
+O novo modelo inclui quatro temas editáveis com 45 registros. As atualizações preservam os dados existentes. Cada JSON em `src/settings/dl-data/` reúne registros, visualizações e traduções de um tema. Importe os arquivos em `src/settings/dl-data.ts` e ordene-os em `topics`. Sem tradução, aparece o original.
 
 `theme.dlData.enabled` vem ativado. Use `false` para remover o link e as páginas. Sem um ID em `theme.dlData.defaultTopic`, abre-se o primeiro tema com conteúdo. Definir `theme.dlData.topics` como `[]` esvazia a lista. Omitir o campo mantém as pastas antigas.
 
@@ -104,6 +104,7 @@ O índice segue os tipos públicos atuais, incluindo campos não usados. Abra a 
 | `theme.math.enabled`                                                  | [Recursos de publicações](/pt-br/blog/config-article/#feature-switches)                      |
 | `theme.effects.enableRedQueen`                                        | [Recursos de publicações](/pt-br/blog/config-article/#feature-switches)                      |
 | `theme.search.enabled`                                                | [Ativar busca interna](/pt-br/blog/config-search/#enabled)                                   |
+| `theme.search.sources`                                                | [Fontes de busca](/pt-br/blog/config-search/#sources)                                        |
 | `theme.socialImage.enabled`                                           | [Recursos de publicações](/pt-br/blog/config-article/#feature-switches)                      |
 | `site.author`                                                         | [Site e interface pública](/pt-br/blog/config-site-chrome/#identity)                         |
 | `site.ogImage`                                                        | [Site e interface pública](/pt-br/blog/config-site-chrome/#identity)                         |
@@ -355,7 +356,6 @@ O índice segue os tipos públicos atuais, incluindo campos não usados. Abra a 
 | `i18n.locales.<locale>.messages.search.retry`                         | [Textos de busca](/pt-br/blog/config-search/#messages)                                       |
 | `i18n.locales.<locale>.messages.search.more`                          | [Textos de busca](/pt-br/blog/config-search/#messages)                                       |
 | `i18n.locales.<locale>.messages.search.results`                       | [Textos de busca](/pt-br/blog/config-search/#messages)                                       |
-| `i18n.locales.<locale>.messages.search.dev`                           | [Textos de busca](/pt-br/blog/config-search/#messages)                                       |
 | `analytics`                                                           | [GA4 e complementos de leitura por IA](/pt-br/blog/config-analytics-ai/#analytics)           |
 | `analytics.googleAnalyticsId`                                         | [GA4 e complementos de leitura por IA](/pt-br/blog/config-analytics-ai/#analytics)           |
 | `aiReadableContent`                                                   | [GA4 e complementos de leitura por IA](/pt-br/blog/config-analytics-ai/#supplement)          |

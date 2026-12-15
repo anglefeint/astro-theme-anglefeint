@@ -68,6 +68,21 @@ For posts and Fragment detail pages, leave `ogImage` unset for automatic cards. 
 
 From 0.44.3, local overrides (including `site.ogImage`) produce a separate 1200×630 JPEG in `/_social/custom/`, even when automatic text cards are disabled. The full frame is centered over blurred padding when proportions differ. Animated sources use the first frame. JPEG quality starts at 85 and drops if needed to target 500 KB. Keep originals intact and deploy the complete build output. Identical bytes share a cached card. External HTTPS URLs remain unchanged without network inspection.
 
+## Site search
+
+Edit the existing `search` field in `src/settings/theme.ts` or `theme.search` in a single-file configuration. All four switches default to `true`. To keep only article results, use this value for `search`.
+
+```json
+{
+  "enabled": true,
+  "sources": { "articles": true, "fragments": false, "dlData": false }
+}
+```
+
+Source switches control inclusion across the header, DL Data terminal and WebMCP. A post with `search: false` stays excluded. Fragments are indexed once per detail page. DL Data contributes only listed public records. Private browser data stays out. Excluding content leaves its public URL accessible.
+
+Run `npm run build` after edits. Development reads the last build’s index. Deploy `pagefind/` with the matching HTML.
+
 ## WebMCP and Agent Resource Discovery (ARD)
 
 Add these fields to the existing `site` object in `src/settings/site.ts` or inline in `src/site.config.ts`. Each switch defaults to off when omitted. The demo and new starters explicitly enable both.
@@ -77,11 +92,11 @@ webMcp: { enabled: true },
 ard: { enabled: true },
 ```
 
-- **WebMCP** loads a small module only when the browser exposes tool registration. The first content query fetches a shared index for the current language. Depending on published content, agents can use `search_site` (titles, descriptions and Fragment excerpts), `list_articles`, `get_article` (Markdown) and `list_fragments`.
-- **DL Data** pages also expose `list_collections`, `search_records`, `get_record`, `get_relations` and `open_record`. The last one navigates the current tab to a public record on this site. These tools use the public page data and never query personal browser storage.
+- **WebMCP** loads a small module only when the browser exposes tool registration. `search_site` shares Pagefind matching and ranking with the header and DL Data terminal. It accepts text, URLs, slugs and IDs in the current language. The public catalog supplies metadata and article IDs for `get_article` (Markdown), `list_articles` and `list_fragments`.
+- **DL Data** pages also expose `list_collections`, `get_record`, `get_relations` and `open_record`. The last one navigates the current tab to a public record on this site. These tools use the public page data and never query personal browser storage.
 - **ARD** publishes `.well-known/ard.json` with separate Blog, Fragments and DL Data entries. Each includes localized page links in `metadata`, example queries, capabilities and a guide at `_agents/<module>/SKILL.md` (`blog`, `fragments`, `dldata`). Agents can follow the links without WebMCP. Enabling WebMCP adds the matching tool names to each entry and guide.
 
-Blog appears for languages with published articles and a public blog index. Fragments requires a public feed with entries and `theme.fragments.enabled`. DL Data requires its public page and `theme.dlData.enabled`. Turning off `theme.search.enabled` removes `search_site` from the tools and guides. The directory search `search_records` belongs to DL Data and remains independent.
+Blog appears for languages with published articles and a public blog index. Fragments requires a public feed with entries and `theme.fragments.enabled`. DL Data requires its public page and `theme.dlData.enabled`. Turning off `theme.search.enabled` removes `search_site` from the tools and guides. The same switch disables terminal search and its shortcuts. Directory browsing remains available.
 
 Run `npm run build` then `npm run preview` to check the generated HTML and files. Development mode skips these exports. Serve the generated `.well-known` and `_agents` paths under your site base. If you maintain your own ARD manifest, leave the ARD switch off.
 
@@ -94,7 +109,7 @@ npx @anglefeint/astro-theme@latest data init --dry-run
 npx @anglefeint/astro-theme@latest data init
 ```
 
-The preview reads source without executing it or writing files. The second command loads your configuration, adds missing Cypherpunk, Evolution of Cyberpunk and Communist Espionage JSON files under `src/settings/dl-data/` and appends their imports to the existing topic list. It leaves existing files, topic order and the enabled flag intact. A skipped file is never automatically registered. Restart the dev server to reload the collections.
+The preview reads source without executing it or writing files. The second command loads your configuration, adds missing The Evolution of Artificial Intelligence, Cypherpunk, Evolution of Cyberpunk and Communist Espionage JSON files under `src/settings/dl-data/` and appends their imports to the existing topic list. It leaves existing files, topic order and the enabled flag intact. A skipped file is never automatically registered. Restart the dev server to reload the collections.
 
 The dry run only checks paths and source structure. Custom paths, resolved menu settings and ID conflicts can still block the actual import. If you set `enabled: false`, the command keeps it disabled.
 

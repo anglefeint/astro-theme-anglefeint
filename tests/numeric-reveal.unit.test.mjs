@@ -1,3 +1,4 @@
+import { randomIndex } from '../packages/theme/src/utils/random/index.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -129,6 +130,8 @@ function fixture(source, { atlas = false } = {}) {
     window,
     document,
     Math: math,
+    fastUnit: math.random,
+    randomIndex,
     AbortController: globalThis.AbortController,
     matchMedia: () => reduced,
     getComputedStyle: () => ({ position: 'static' }),

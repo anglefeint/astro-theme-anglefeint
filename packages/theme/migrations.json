@@ -122,6 +122,28 @@
     "0.47.0": {
       "title": "Package manager support",
       "summary": "Keep your current package manager and its lockfile. Existing upgrade scripts still work. Do not convert lockfiles or switch managers. If an upgrade is interrupted, review the saved dependency snapshot before recovery."
+    },
+    "0.48.0": {
+      "title": "Shared site search and DL Data links",
+      "summary": "Update /<locale>/data/ links to /<locale>/dldata/. Check for custom route conflicts. Use #files/cyberpunk instead of ?dir=cyberpunk.",
+      "details": [
+        "Header, terminal and WebMCP now search articles, Fragments and public DL Data records together. For article-only results set theme.search.sources to { articles: true, fragments: false, dlData: false }. Replace search_records with search_site and check each result kind.",
+        "Upgrades leave topic files intact. To add missing examples including AI, preview after upgrading:",
+        {
+          "command": "theme",
+          "args": ["data", "init", "--dry-run"]
+        },
+        "Only apply after owner review:",
+        {
+          "command": "theme",
+          "args": ["data", "init"]
+        },
+        "Rebuild and deploy the matching pagefind/ directory with your site:",
+        {
+          "command": "run",
+          "args": ["build"]
+        }
+      ]
     }
   }
 }

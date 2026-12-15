@@ -1,3 +1,4 @@
+import { toolFocusTarget } from './launcher.js';
 let playerModule;
 const loadPlayer = () =>
   (playerModule ||= import('./oracle-player.js').catch((error) => {
@@ -32,7 +33,7 @@ export function initOracle(load = loadPlayer) {
       element.inert = inert;
     });
     siblings = [];
-    button.focus({ preventScroll: true });
+    toolFocusTarget(button).focus({ preventScroll: true });
   };
   const dismiss = (event) => {
     event.preventDefault();
@@ -57,7 +58,7 @@ export function initOracle(load = loadPlayer) {
         const { playPassage, randomPassagePalette, prepareFont } = await load();
         await prepareFont();
         if (disposed) return;
-        const palette = randomPassagePalette(Math.random, previousPalette);
+        const palette = randomPassagePalette(previousPalette);
         previousPalette = palette;
         closePlayer = playPassage({
           trigger: button,
@@ -87,7 +88,7 @@ export function initOracle(load = loadPlayer) {
         document.addEventListener('keydown', keyboard, true);
       } catch {
         // Keep About usable on devices without WebGL.
-        if (!disposed) button.focus({ preventScroll: true });
+        if (!disposed) toolFocusTarget(button).focus({ preventScroll: true });
       } finally {
         starting = false;
       }

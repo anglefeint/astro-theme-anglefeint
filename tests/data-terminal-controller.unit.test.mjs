@@ -5,7 +5,9 @@ import { nativeEnvironment } from './fixtures/native-dom.mjs';
 import { sourceWindowTemplate } from './fixtures/data-source-window.mjs';
 import { initDataTerminal } from '../packages/theme/src/scripts/data-terminal/controller.js';
 
-for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
+import { parseRoute } from '../packages/theme/src/scripts/data-terminal/navigation/index.js';
+const route = () => parseRoute(globalThis.location, '/en/dldata/');
+for (const initialPath of ['/en/dldata/', '/en/dldata/AF-000001/']) {
   test(`entry at ${initialPath} shows native panels without opening sources until requested`, async (t) => {
     const f = nativeEnvironment(t),
       root = f.node('main'),
@@ -45,7 +47,7 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
         { ...records[0], recordId: 'AF-999999', category: 'other', title: 'Other directory work' },
       ],
       locale: 'en',
-      base: '/en/data/',
+      base: '/en/dldata/',
       initialId: records[0].recordId,
       knowledge: {
         entities: [{ id: 'concept-test-chapter', kind: 'concept', label: 'Chapter' }],
@@ -98,16 +100,26 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     });
     root.querySelectorAll = (s) =>
       s === '[data-open]' ? links : s === '[data-menu-folder]' ? menuFolders : [];
-    f.document.querySelector = (s) => (s === '[data-terminal]' ? root : null);
+    const search = { dataset: { labels: '{}' } };
+    f.document.querySelector = (s) =>
+      s === '[data-search]' ? search : s === '[data-terminal]' ? root : null;
+    const searchIndex = async (query) => {
+      const ids =
+        { Other: ['AF-999999'], Source: ['AF-000001', 'AF-000002', 'AF-000003'] }[query] || [];
+      return ids.map((id) => ({ data: async () => ({ url: '/en/dldata/' + id + '/' }) }));
+    };
     f.document.querySelectorAll = () => [];
     f.document.getElementById = () => payload;
+    const entries = [];
     f.window.history = {
       pushState(_s, _t, url) {
+        entries.push(url.href);
+        this.state = _s;
         globalThis.location = new URL(url);
       },
     };
     selectors.get('.dt-command').contains = () => true;
-    initDataTerminal();
+    initDataTerminal({ searchIndex });
     f.cleanup.push(() => f.event(f.window, 'pagehide'));
     const tick = async () => {
       for (let i = 0; i < 20; i++) await Promise.resolve();
@@ -154,13 +166,13 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     };
     chapter.closest = (selector) => (selector === '[data-category]' ? topicFolder : null);
     // Simulate browser Back to a different directory, then choose the chapter.
-    globalThis.location = new URL('/en/data/?dir=other', 'https://example.test');
+    globalThis.location = new URL('/en/dldata/#files/other', 'https://example.test');
     f.event(f.window, 'popstate');
     await tick();
     chooseChapter();
-    assert.equal(globalThis.location.searchParams.get('dir'), 'computing');
+    assert.equal(route().category, 'computing');
     assert.equal(chapter.open, true);
-    assert.equal(globalThis.location.searchParams.get('node'), 'concept-test-chapter');
+    assert.equal(route().nodeId, 'concept-test-chapter');
     assert.doesNotMatch(selectors.get('[data-docked-files]').textContent, /Source 1/);
     assert.match(selectors.get('[data-docked-files]').textContent, /Source 2/);
     assert.match(selectors.get('[data-docked-graph]').textContent, /Source 1/);
@@ -182,7 +194,7 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     Object.defineProperty(select, 'target', { value: row });
     filesHost.dispatchEvent(select);
     await tick();
-    assert.match(globalThis.location.pathname, /AF-000002/);
+    assert.match(route().currentId, /AF-000002/);
     assert.ok(selectors.get('[data-docked-graph]').textContent.includes('Source 2'));
     assert.equal(viewers().length, 0); // Single-click only selects.
     const atlasHost = selectors.get('[data-docked-graph]');
@@ -201,7 +213,7 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     menuFolders[1].open = false;
     chooseView('chronology');
     assert.equal(menuFolders[1].open, false);
-    assert.equal(globalThis.location.searchParams.get('view'), 'chronology');
+    assert.equal(route().atlasView, 'chronology');
     assert.ok(atlasHost.querySelector('.dt-atlas-timeline'));
     const timelineUrl = new URL(globalThis.location);
     chooseView('connections');
@@ -334,9 +346,11 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     await command('files');
     await command('graph');
     assert.equal(viewers().length, 1); // Tools focus the mounted panels, not duplicate dialogs.
-    const priorRecord = globalThis.location.pathname;
-    const priorView = globalThis.location.searchParams.get('view');
+    const priorRecord = route().currentId;
+    const priorView = route().atlasView;
     await command('search Other');
+    assert.match(globalThis.location.hash, /^#search\?q=Other&record=AF-999999$/);
+    assert.equal(globalThis.location.search, '');
     await command('search Missing');
     const reset = f.node('button');
     reset.closest = (selector) => (selector === '[data-reset]' ? reset : null);
@@ -344,9 +358,9 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     Object.defineProperties(leave, { target: { value: reset }, button: { value: 0 } });
     root.dispatchEvent(leave);
     await tick();
-    assert.equal(globalThis.location.searchParams.has('q'), false);
-    assert.equal(globalThis.location.pathname, priorRecord);
-    assert.equal(globalThis.location.searchParams.get('view'), priorView);
+    assert.equal(!!route().query, false);
+    assert.equal(route().currentId, priorRecord);
+    assert.equal(route().atlasView, priorView);
     assert.equal(selectors.get('[data-tree]').hidden, false);
     await command('search Source');
     const resultList = selectors.get('[data-results]');
@@ -371,21 +385,53 @@ for (const initialPath of ['/en/data/', '/en/data/AF-000001/']) {
     assert.equal(viewers().length, 0);
     assert.equal(firstFrame.src, 'about:blank');
     assert.equal(secondFrame.src, 'about:blank');
-    initDataTerminal();
+    initDataTerminal({ searchIndex });
     assert.equal(viewers().length, 0);
     assert.equal(root.dataset.pane, undefined);
 
     globalThis.matchMedia = (query) => ({ matches: query === '(max-width: 720px)' });
+    const functionBar = f.node('footer');
+    selectors.set('[data-function-keys]', functionBar);
     for (const [path, expected] of [
-      [initialPath, initialPath === '/en/data/' ? 'directory' : 'files'],
-      ['/en/data/?dir=computing', 'files'],
-      ['/en/data/?q=Source', 'files'],
-      ['/en/data/#record=AF-000002', 'files'],
+      ['/en/dldata/#directory/computing?record=AF-000002', 'directory'],
+      ['/en/dldata/#atlas/computing?record=AF-000002', 'graph'],
+      ['/en/dldata/#terminal/computing', 'terminal'],
+      [initialPath, initialPath === '/en/dldata/' ? 'directory' : 'files'],
+      ['/en/dldata/?dir=computing', 'directory'],
+      ['/en/dldata/#search?q=Source', 'files'],
+      ['/en/dldata/#files/computing?record=AF-000002', 'files'],
     ]) {
       f.event(f.window, 'pagehide');
       globalThis.location = new URL(path, 'https://example.test');
-      initDataTerminal();
+      initDataTerminal({ searchIndex });
       assert.equal(root.dataset.pane, expected, path);
     }
+    function tap(pane) {
+      const button = f.node('button');
+      button.dataset.pane = pane;
+      button.closest = (selector) => (selector === 'button[data-pane]' ? button : null);
+      const event = new globalThis.Event('click');
+      Object.defineProperty(event, 'target', { value: button });
+      functionBar.dispatchEvent(event);
+    }
+    const count = entries.length;
+    tap('graph');
+    tap('directory');
+    tap('directory');
+    assert.equal(entries.length, count + 2);
+    assert.equal(globalThis.location.hash, '#directory/computing?record=AF-000002');
+    f.event(f.window, 'pagehide');
+    initDataTerminal({ searchIndex });
+    assert.equal(root.dataset.pane, 'directory');
+    globalThis.location = new URL(entries.at(-2));
+    f.event(f.window, 'popstate');
+    f.event(f.window, 'hashchange');
+    await tick();
+    assert.equal(root.dataset.pane, 'graph');
+    globalThis.location = new URL(entries.at(-1));
+    f.event(f.window, 'hashchange');
+    await tick();
+    assert.equal(root.dataset.pane, 'directory');
+    assert.equal(entries.length, count + 2);
   });
 }

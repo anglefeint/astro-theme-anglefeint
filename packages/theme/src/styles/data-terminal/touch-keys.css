@@ -1,0 +1,74 @@
+/* A single phosphor strip. Brackets mark the current pane even without colour. */
+@media (max-width: 720px) {
+  .data-terminal-page .dt-function-bar {
+    padding: 0 0 6px;
+  }
+  .dt-function-bar nav.dt-touch-nav {
+    gap: 0;
+    align-items: stretch;
+  }
+  .data-terminal-page .dt-function-bar .dt-touch-nav button {
+    position: relative;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 62px;
+    min-width: 0;
+    padding: 11px 2px 7px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--dt-text);
+    font: 500 12px/1.25 var(--dt-font);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .dt-touch-nav svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: square;
+  }
+  .data-terminal-page .dt-function-bar .dt-touch-nav button[aria-pressed='true'] {
+    background: linear-gradient(var(--dt-glow), transparent);
+    color: var(--dt-green);
+    font-weight: 700;
+    text-shadow: 0 0 7px var(--dt-glow);
+    box-shadow: inset 0 2px currentColor;
+  }
+  .dt-touch-nav button[aria-pressed='true']::before,
+  .dt-touch-nav button[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    top: 13px;
+    width: 4px;
+    height: 16px;
+    border-block: 1px solid;
+  }
+  .dt-touch-nav button[aria-pressed='true']::before {
+    right: calc(50% + 14px);
+    border-left: 1px solid;
+  }
+  .dt-touch-nav button[aria-pressed='true']::after {
+    left: calc(50% + 14px);
+    border-right: 1px solid;
+  }
+  .dt-touch-nav button[data-console-action='random']::before {
+    content: '';
+    position: absolute;
+    inset: 20% auto 20% 0;
+    border-left: 1px dashed var(--dt-line);
+  }
+  .data-terminal-page .dt-function-bar .dt-touch-nav button:active {
+    color: var(--dt-ink);
+    background: var(--dt-green);
+  }
+  .data-terminal-page .dt-function-bar .dt-touch-nav button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+}

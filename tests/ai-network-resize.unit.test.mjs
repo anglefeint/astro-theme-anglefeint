@@ -1,3 +1,8 @@
+import {
+  prepareEdge,
+  paintEdges,
+} from '../packages/theme/src/effects/ai-background/network-paint.js';
+import { createLcg } from '../packages/theme/src/utils/random/index.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -89,6 +94,9 @@ async function fixture(t, { reduced = false, observeResize = true } = {}) {
       window: viewport,
       document,
       Math: math,
+      createLcg,
+      prepareEdge,
+      paintEdges,
       performance: { now: () => 1000 },
       ResizeObserver: class {
         constructor(fn) {
@@ -203,4 +211,38 @@ test('container observation disconnects on teardown', async (t) => {
   const f = await fixture(t);
   f.dispose();
   assert.equal(f.stats().disconnected, 1);
+});
+
+test('a static edge reuses its path while its pulse continues', () => {
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'Path2D');
+  let builds = 0;
+  class Path {
+    moveTo(x, y) {
+      this.start = [x, y];
+    }
+    lineTo(x, y) {
+      this.end = [x, y];
+      builds++;
+    }
+  }
+  try {
+    globalThis.Path2D = Path;
+    const edge = prepareEdge({ x: 1, y: 2 }, { x: 3, y: 4 }, 0.25);
+    const strokes = [];
+    const ctx = {
+      stroke(path) {
+        strokes.push([path, this.strokeStyle]);
+      },
+    };
+    paintEdges(ctx, [edge], 0, false);
+    paintEdges(ctx, [edge], 1, false);
+    assert.equal(builds, 1);
+    assert.deepEqual(edge.path.start, [1, 2]);
+    assert.deepEqual(edge.path.end, [3, 4]);
+    assert.equal(strokes[0][0], strokes[1][0]);
+    assert.notEqual(strokes[0][1], strokes[1][1]);
+  } finally {
+    if (saved) Object.defineProperty(globalThis, 'Path2D', saved);
+    else delete globalThis.Path2D;
+  }
 });

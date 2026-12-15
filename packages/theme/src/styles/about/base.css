@@ -37,8 +37,6 @@ body.hacker-page header {
   left: 0;
   right: 0;
   z-index: 100;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
 }
 body.hacker-page .hacker-content {
   padding-top: calc(3em + 56px);

@@ -12,6 +12,7 @@
   background: rgba(10, 10, 12, 0.88);
 }
 .hacker-folder {
+  box-sizing: border-box;
   position: relative;
   display: flex;
   align-items: center;

@@ -46,6 +46,10 @@ test(
       );
       await fixture.build({ enabled: false, comments: false });
       const about = parse(await fixture.read('en/about/index.html'));
+      assert.ok(about.querySelector('a[data-dl-data][href="/en/dldata/"]'));
+      const sitemap = await fixture.read('sitemap-0.xml');
+      assert.ok(sitemap.includes('/en/dldata/'));
+      assert.ok(!sitemap.includes('/en/data/'));
       const toggle = about.querySelector('[data-about-spotlight-toggle]');
       assert.equal(toggle.getAttribute('aria-pressed'), 'false');
       assert.ok(toggle.hasAttribute('hidden'), 'no-JS action stays hidden');
@@ -67,6 +71,7 @@ test(
         assert.ok(html.querySelector('.frontier-dropdown a[href="/en/tags/"]'));
         assert.ok(html.querySelector('.mobile-menu-links a[href="/en/tags/"]'));
         assert.equal(html.querySelector('.blog-controls .tag-shortcut'), null);
+        assert.equal(Boolean(html.querySelector('.blog-view-grip')), file === 'en/blog/index.html');
         const images = html.querySelectorAll(
           '.blog-cards template[data-blog-cover] img:not(.blog-cover-hover)'
         );
@@ -136,7 +141,8 @@ test(
         assert.equal(hero.getAttribute('height'), '500');
         assert.equal(hero.getAttribute('loading'), 'eager');
         assert.equal(hero.getAttribute('fetchpriority'), 'high');
-        assert.equal(article.querySelector('.hero-canvas').hasAttribute('data-hero-src'), false);
+        assert.equal(article.querySelector('.hero-canvas, .hero-compare, [data-hero-mode]'), null);
+        assert.ok(article.querySelector('.hero-outline'));
         const mathCss = article.querySelector('link[rel="stylesheet"][href*="math."]');
         assert.equal(Boolean(mathCss), index !== 0);
         if (index !== 0) assert.ok(article.querySelector('.anglefeint-math .katex'));

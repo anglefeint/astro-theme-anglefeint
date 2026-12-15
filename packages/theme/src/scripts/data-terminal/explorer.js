@@ -9,6 +9,7 @@ import { opensExternally, sourceUrl } from './opening.js';
 
 // Native views over the same DL Data records. No fetched copies, separate index or simulated data.
 export function createNativeExplorer({
+  isMobile = () => false,
   records,
   locale,
   labels,
@@ -22,7 +23,9 @@ export function createNativeExplorer({
   onSelect,
   onView,
 }) {
-  const find = (id) => records.find((record) => record.recordId === id);
+  const find = (id) =>
+    getState().searchResults?.find((r) => r.recordId === id) ??
+    records.find((record) => record.recordId === id);
   const open = (kind, id) => {
     if (kind === 'graph' && id) onSelect?.(id);
     openWindow(kind);
@@ -50,7 +53,9 @@ export function createNativeExplorer({
     };
     const sourceLink = (record) => {
       const link = element('a', labels.openSelected);
-      link.href = opensExternally(record) ? sourceUrl(record) : `${base}${record.recordId}/`;
+      link.href =
+        record.siteUrl ||
+        (opensExternally(record) ? sourceUrl(record) : `${base}${record.recordId}/`);
       link.dataset.open = record.recordId;
       if (opensExternally(record)) {
         link.target = '_blank';
@@ -69,7 +74,10 @@ export function createNativeExplorer({
       const actions = host.querySelector('[data-file-actions]');
       const record = find(id);
       if (actions && record)
-        actions.replaceChildren(sourceLink(record), button(labels.relationMap, 'graph', id));
+        actions.replaceChildren(
+          sourceLink(record),
+          ...(record.siteUrl ? [] : [button(labels.relationMap, 'graph', id)])
+        );
     }
     function files() {
       const state = getState();
@@ -180,7 +188,12 @@ export function createNativeExplorer({
       const footer = element('div', undefined, 'dt-explorer-footer');
       const actions = element('div');
       actions.dataset.fileActions = '';
-      const count = element('span', `${matches.length} / ${activeRecords(records).length}`);
+      const count = element(
+        'span',
+        state.searchResults
+          ? `${matches.length} ${labels.results}`
+          : `${matches.length} / ${activeRecords(records).length}`
+      );
       count.append(element('span', ` · ${labels.fileKeys}`, 'dt-keyboard-hint'));
       footer.append(count, actions);
       host.replaceChildren(path, panes, footer);
@@ -293,7 +306,10 @@ export function createNativeExplorer({
         if (!target) return;
         const { explorerAction: action, value } = target.dataset;
         if (action === 'directory') void execute(`cd ${directoryPath(value)}`);
-        if (action === 'select') navigate(value);
+        if (action === 'select') {
+          if (isMobile()) void execute(`open ${value}`);
+          else navigate(value);
+        }
         if (action === 'graph') open('graph', value);
         if (action === 'atlas-select') {
           if (event.target.closest('summary')) event.preventDefault();
@@ -345,7 +361,7 @@ export function createNativeExplorer({
       'dblclick',
       (event) => {
         const row = event.target.closest('[data-file-id]');
-        if (row) void execute(`open ${row.dataset.fileId}`);
+        if (row && !isMobile()) void execute(`open ${row.dataset.fileId}`);
       },
       { signal }
     );

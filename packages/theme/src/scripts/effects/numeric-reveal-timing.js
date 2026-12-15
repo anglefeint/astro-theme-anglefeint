@@ -1,8 +1,9 @@
+import { fastUnit } from '../../utils/random/index.js';
 // Total time includes the crossfade. Input length only biases the sampled range.
 export function numericRevealDuration({
   rangeMs = [1500, 3000],
   inputLength = 0,
-  random = Math.random,
+  random = fastUnit,
 } = {}) {
   const clamp = (value, fallback) =>
     Number.isFinite(value) ? Math.max(0, Math.min(value, 10000)) : fallback;

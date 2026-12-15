@@ -19,13 +19,7 @@ const { variant = 'blog' } = Astro.props;
   body:has([data-atmosphere='tags']) {
     .cyber-rain {
       opacity: 0.7;
-      --cyber-rain-background: linear-gradient(
-        to bottom,
-        transparent,
-        rgba(177, 204, 231, 0.4) 40%,
-        rgba(197, 186, 224, 0.55) 70%,
-        transparent
-      );
+      --cyber-rain-row: -40px;
     }
     .cyber-dust {
       opacity: 0.45;

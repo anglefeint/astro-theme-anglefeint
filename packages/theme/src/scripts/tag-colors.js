@@ -1,4 +1,4 @@
-import { randomUnit, selectVisualVariant } from '../utils/visual-variant.js';
+import { randomUnit, selectVisualVariant } from '../utils/random/index.js';
 import { applyNeonVariant, NEON_COLOR_COUNT } from './effects/neon-palette.js';
 
 export function initTagColors(root = document, random = randomUnit) {

@@ -56,7 +56,7 @@ async function fixture(
     mountOptionalEffect,
     window,
     document,
-    initHeroCanvas: init('hero'),
+    initHeroSignal: (reduced) => ({ dispose: init('hero')(reduced) }),
     initPostInteractions: init('interactions'),
     initNetworkCanvas: init('network'),
     initRedQueenTv: init('tv'),
@@ -80,6 +80,7 @@ async function fixture(
     {
       ...imports,
       initArticleMotion,
+      initMobileTools: init('dock'),
       initArticleChrome: init('chrome'),
       initCodeCopy: init('copy'),
       initSectionLinks: init('sections'),
@@ -186,7 +187,7 @@ test('failed motion startup releases its listener/resources without removing rea
   assert.equal(warnings.length, 1);
   assert.deepEqual(
     [...f.active.keys()],
-    ['chrome', 'copy', 'sections', 'images', 'progress', 'decorations']
+    ['dock', 'chrome', 'copy', 'sections', 'images', 'progress', 'decorations']
   );
   const count = f.calls.length;
   f.change(true);

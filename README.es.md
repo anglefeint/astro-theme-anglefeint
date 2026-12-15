@@ -10,7 +10,7 @@
 
 Genera automáticamente `llms.txt`, índices multilingües, recopilaciones de texto completo y Markdown de artículos para facilitar la lectura y cita por agentes de IA, con soporte para GEO (optimización para motores generativos).
 
-**ARD** publica una guía (`SKILL.md`) por módulo disponible. En navegadores compatibles, **WebMCP** permite buscar artículos, listar Fragments y explorar DL Data.
+**ARD** publica una guía (`SKILL.md`) por módulo disponible. En navegadores compatibles, **WebMCP** permite buscar en el sitio, listar Fragments y explorar DL Data.
 
 <p align="center">
   <a href="https://demo.anglefeint.com/es/">Demo en vivo</a>
@@ -148,7 +148,7 @@ El tema genera un JPEG de 1200×630 aparte para las imágenes locales de `ogImag
 
 ### DL Data
 
-La nueva plantilla incluye tres temas editables con 34 documentos. Las actualizaciones conservan tu archivo. Cada JSON de `src/settings/dl-data/` reúne documentos, vistas y traducciones de un tema. Importa los archivos en `src/settings/dl-data.ts` y ordénalos en `topics`. Si falta una traducción, se muestra el original.
+La nueva plantilla incluye cuatro temas editables con 45 documentos. Las actualizaciones conservan tu archivo. Cada JSON de `src/settings/dl-data/` reúne documentos, vistas y traducciones de un tema. Importa los archivos en `src/settings/dl-data.ts` y ordénalos en `topics`. Si falta una traducción, se muestra el original.
 
 Tras actualizar a una versión compatible con temas JSON, puedes revisar e importar los ejemplos. Se omiten los archivos existentes. Reinicia el servidor de desarrollo.
 

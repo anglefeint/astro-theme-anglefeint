@@ -4,6 +4,7 @@ import { dlData } from './dl-data';
 
 // Feature switches and shared presentation. Omitted fields use package defaults.
 export const theme = {
+  search: { enabled: true, sources: { articles: true, fragments: true, dlData: true } },
   homeLatestCount: 8,
   blogPageSize: 12,
   sharing: { platforms: ['x', 'telegram', 'email'] },

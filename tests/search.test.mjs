@@ -109,3 +109,75 @@ test('search indexes only opted-in articles, supports empty and disabled sites',
     await rm(root, { recursive: true, force: true });
   }
 });
+
+import { lookupKey } from '../packages/theme/src/search/client.js';
+import { siteFile } from '../packages/theme/src/scripts/data-terminal/site-search.js';
+import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
+import { resolveRoute } from '../packages/theme/src/scripts/data-terminal/navigation/parse.js';
+import { visibleRecords } from '../packages/theme/src/scripts/data-terminal/model.js';
+
+test('site lookup accepts text, slugs, paths, hashes and terminal aliases', () => {
+  for (const [input, key] of [
+    ['AI is not a God', 'AI is not a God'],
+    ['start-here.md', 'start-here'],
+    ['/zh/blog/why-fragments-starcraft/#section', 'why-fragments-starcraft'],
+    ['https://example.org/en/fragments/#Ab12CD34', 'Ab12CD34'],
+    ['fragment-Ab12CD34.md', 'Ab12CD34'],
+    ['#files/topic?record=AF-000001', 'AF-000001'],
+    ['AF-000001.url', 'AF-000001'],
+    ['AF-00071.url', 'AF-00071'],
+  ])
+    assert.equal(lookupKey(input), key);
+});
+
+test('terminal uses ranked site results, restores a selected file, completes and reads it without modifying the collection', async () => {
+  const records = [{ recordId: 'AF-000001', category: 'ai', title: 'AI', tags: [], related: [] }];
+  const hit = (url) =>
+    siteFile(
+      { url, meta: { title: 'Guide' }, content: 'Example body' },
+      records,
+      'https://example.org'
+    );
+  const files = [
+    hit('/en/fragments/Ab12CD34/'),
+    hit('/en/blog/start-here/'),
+    hit('/en/dldata/AF-000001/'),
+  ];
+  assert.equal(hit('https://elsewhere.example/blog/page/'), undefined);
+  assert.equal(files[2], records[0]);
+  const siteSearch = {
+    load: async (query) => {
+      assert.equal(query, 'AI is not a God');
+      return files;
+    },
+    results: () => files,
+  };
+  let state = {};
+  const session = createDataTerminalSession({
+    records,
+    siteSearch,
+    labels: { results: 'results' },
+    getState: () => state,
+    onState: (next) => {
+      state = next;
+    },
+  });
+  await session.execute('search AI is not a God');
+  assert.deepEqual(visibleRecords(records, state), files);
+  state = resolveRoute(
+    { query: state.query, currentId: 'start-here.md' },
+    { records, topics: [], siteSearch }
+  );
+  assert.equal(state.currentId, 'start-here.md');
+  assert.equal(session.complete('vi start-'), 'vi start-here.md');
+  assert.equal((await session.execute('vi')).reader.content, 'Example body');
+  assert.equal((await session.execute('vi fragment-Ab12CD34.md')).reader.content, 'Example body');
+  assert.equal(records.length, 1);
+});
+
+test('a search hash cannot activate an independent search when site search is disabled', () => {
+  const records = [{ recordId: 'AF-000001', category: 'ai', title: 'AI', tags: [], related: [] }];
+  const state = resolveRoute({ query: 'AI' }, { records, topics: [] });
+  assert.equal(state.mode, 'browse');
+  assert.equal(state.query, '');
+});

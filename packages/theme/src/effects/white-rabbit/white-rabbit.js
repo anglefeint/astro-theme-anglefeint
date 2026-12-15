@@ -1,3 +1,4 @@
+import { fastUnit } from '../../utils/random/index.js';
 import { sampleRabbitSilhouette } from './rabbit-silhouette.js';
 
 // The owner supplies both the trigger and the visual; no homepage selectors/configuration.
@@ -65,9 +66,9 @@ export function mountWhiteRabbit(trigger, element, { mode = 'scatter' } = {}) {
     for (const cell of particles) {
       cell.tx = cell.u * width;
       cell.ty = cell.v * height;
-      cell.x = Math.random() * width;
-      cell.y = Math.random() * height;
-      cell.seed = Math.random() * 100;
+      cell.x = fastUnit() * width;
+      cell.y = fastUnit() * height;
+      cell.seed = fastUnit() * 100;
     }
     ctx.font = `${Math.max(4, width / 4)}px ui-monospace, monospace`;
     ctx.textAlign = 'center';

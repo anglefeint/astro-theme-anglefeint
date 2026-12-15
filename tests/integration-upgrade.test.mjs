@@ -128,8 +128,8 @@ test('reserved routes also reject concrete locales, Markdown, index aliases and 
     for (const relative of [
       'index.md',
       'en/decoder/index.mdx',
-      'en/data/index.md',
-      'zh/data/AF-000001.astro',
+      'en/dldata/index.md',
+      'zh/dldata/AF-000001.astro',
       '[language]/about.md',
       'en/blog/custom.astro',
       'en/terminal/private.json.ts',
@@ -299,6 +299,11 @@ test('upgrade guide uses only the open-closed version range and pins full comman
       return lines.filter((line) => line.startsWith('[')).join('\n');
     };
     const versions = (text) => [...text.matchAll(/^\[([\d.]+)\]/gm)].map((match) => match[1]);
+    const sharedSearch = await report('0.47.0', '0.48.0');
+    assert.deepEqual(versions(sharedSearch), ['0.48.0']);
+    assert.match(sharedSearch, /search_site/);
+    assert.ok(sharedSearch.includes('/<locale>/dldata/'));
+    assert.ok(sharedSearch.includes('npx @anglefeint/astro-theme@0.48.0 data init --dry-run'));
     const preview = await report('0.42.0', '0.45.0');
     assert.deepEqual(versions(preview), ['0.43.0', '0.44.0', '0.44.2', '0.44.3', '0.45.0']);
     assert.doesNotMatch(preview, /\{version\}|@latest/);

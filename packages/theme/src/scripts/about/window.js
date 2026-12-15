@@ -1,3 +1,4 @@
+import { toolFocusTarget } from './launcher.js';
 import { createLifetime } from './lifetime.js';
 
 const MODES = ['normal', 'closed', 'minimized', 'maximized'];
@@ -87,7 +88,7 @@ export function initAboutWindow() {
       (visible()
         ? panel.querySelector('[data-about-action="maximize"]')
         : state.mode === 'closed'
-          ? opener
+          ? toolFocusTarget(opener)
           : dock
       ).focus({
         preventScroll: true,

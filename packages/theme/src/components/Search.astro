@@ -1,21 +1,21 @@
 ---
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import type { Locale } from '@anglefeint/site-i18n/config';
-import scriptUrl from '../scripts/search.js?url';
+
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const labels = getMessages(locale).search;
+const { loading, empty, error, results, hint } = labels;
 const bundle = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pagefind/`;
 ---
 
 <div
   class="angle-search"
   data-search
-  data-labels={JSON.stringify(labels)}
+  data-labels={JSON.stringify({ loading, empty, error, results, hint })}
   data-bundle={bundle}
-  data-dev={import.meta.env.DEV}
 >
   <button
     class="search-trigger"
@@ -76,7 +76,7 @@ const bundle = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pagefind/`;
       </div>
     </form>
     <p id="search-status" role="status" aria-live="polite">
-      {import.meta.env.DEV ? labels.dev : labels.hint}
+      {labels.hint}
     </p>
     <div class="search-scroll">
       <button type="button" data-search-retry hidden>{labels.retry}</button>
@@ -85,7 +85,9 @@ const bundle = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pagefind/`;
     </div>
   </dialog>
 </div>
-<script is:inline type="module" src={scriptUrl}></script>
+<script>
+  import '../scripts/search.js';
+</script>
 <style>
   .angle-search {
     --search-accent: var(--chrome-active, #84d6ff);

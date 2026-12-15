@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
-import { initialState } from '../packages/theme/src/scripts/data-terminal/model.js';
+import { initialState, visibleRecords } from '../packages/theme/src/scripts/data-terminal/model.js';
 const records = [
   {
     recordId: 'AF-000001',
@@ -34,11 +34,12 @@ const labels = Object.fromEntries(
     'empty',
   ].map((key) => [key, `${key}: {value}`])
 );
-function sessionFixture() {
+function sessionFixture(siteSearch) {
   let state = initialState(records);
   const windowCalls = [];
   const session = createDataTerminalSession({
     records,
+    siteSearch,
     labels,
     getState: () => state,
     onState: (next) => {
@@ -78,6 +79,27 @@ test('the About filesystem/session handles paths, ls flags, cd, pwd, and complet
   await s.execute('cd');
   assert.equal(s.prompt, '/dldata/ai $ ');
 });
+test('search completes filenames across directories and accepts the completed filename', async () => {
+  const f = sessionFixture({
+    load: async (term) => {
+      assert.equal(term, 'AF-000002.url');
+      return [records[1]];
+    },
+  });
+  const s = f.session;
+  const aliases = records.map((r) => r.recordId + '.url');
+  assert.deepEqual(s.completion('search af', aliases), {
+    input: 'search AF-00000',
+    candidates: ['search AF-000001.url', 'search AF-000002.url'],
+  });
+  const command = s.completion('search af-000002', aliases).input;
+  assert.equal(command, 'search AF-000002.url');
+  assert.deepEqual(s.completion('search AF-00002.url', aliases).candidates, []);
+  await s.execute(command);
+  assert.deepEqual(visibleRecords(records, f.state()), [records[1]]);
+  assert.equal(s.complete('search network'), 'search network');
+  assert.equal(s.complete('open af-000002'), 'open AF-000002');
+});
 test('cat and vi/vim/view read the actual URL descriptor without fetching or inventing document content', async () => {
   const s = sessionFixture().session;
   const text = '[InternetShortcut]\nURL=https://source.test/read\n';
@@ -114,7 +136,6 @@ test('record selection, back restoration, window operations and help stay connec
     'minimize',
     'maximize',
     'restore',
-    'search',
     'random',
   ])
     assert.ok(help.includes(command));
@@ -158,4 +179,15 @@ test('shared topic files are aliases of one canonical record, while personal fil
   await shell.execute('cd /home/user/research');
   assert.equal(state.category, 'user-research');
   assert.deepEqual((await shell.execute('ls')).lines, ['U-PAPER.url']);
+});
+
+test('search disabled removes help, command completion and local fallback', async () => {
+  const f = sessionFixture();
+  const s = f.session;
+  const prev = f.state();
+  assert.equal(s.complete('sear'), 'sear');
+  assert.deepEqual(s.completion('search af', ['AF-000001.url']).candidates, []);
+  assert.doesNotMatch((await s.execute('help')).lines.join(' '), /search/);
+  await s.execute('search Original');
+  assert.equal(f.state(), prev);
 });

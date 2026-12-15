@@ -1,5 +1,5 @@
 import { bindPaginationJump } from './pagination-jump.js';
-import { randomUnit, selectVisualVariant } from '../utils/visual-variant.js';
+import { randomUnit, selectVisualVariant } from '../utils/random/index.js';
 import { applyNeonVariant } from './effects/neon-palette.js';
 
 export function initCyberPagination(root = document, random = randomUnit) {

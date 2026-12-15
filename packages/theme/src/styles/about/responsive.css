@@ -1,13 +1,13 @@
 /* About responsive layer: viewport-specific overrides. */
 @media (max-width: 900px) {
-  /* Keep the interactive decoder and Oracle reachable on narrow screens. */
-  .hacker-sidebar:has([data-oracle]) {
+  /* Compact fallback until the mobile launcher mounts. */
+  .hacker-sidebar:not([popover]):has([data-oracle]) {
     display: flex;
     top: auto;
     bottom: 10rem;
     right: 1rem;
   }
-  .hacker-sidebar
+  .hacker-sidebar:not([popover])
     > :not([data-oracle]):not([data-dl-data]):not([data-modal='decryptor']):not(
       [data-about-open]
     ):not([data-about-spotlight-toggle]):not(template) {

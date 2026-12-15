@@ -261,7 +261,7 @@ export function createTerminal({
     );
     document.addEventListener(
       'keydown',
-      (event) => {
+      async (event) => {
         if (
           !focused ||
           event.defaultPrevented ||
@@ -321,9 +321,14 @@ export function createTerminal({
         } else if (event.key === 'ArrowDown') {
           historyIndex = Math.min(commands.length, historyIndex + 1);
           input = commands[historyIndex] || '';
-        } else if (event.key === 'Tab' && onComplete)
-          input = onComplete(input).slice(0, maxInputLength);
-        else if (event.key.length === 1 && input.length < maxInputLength) input += event.key;
+        } else if (event.key === 'Tab' && onComplete) {
+          event.preventDefault();
+          const original = input;
+          let completed = onComplete(input);
+          if (typeof completed !== 'string') completed = await completed;
+          if (disposed || busy || !focused || input !== original) return;
+          input = completed.slice(0, maxInputLength);
+        } else if (event.key.length === 1 && input.length < maxInputLength) input += event.key;
         else return;
         event.preventDefault();
         if (inputElement) inputElement.value = input;

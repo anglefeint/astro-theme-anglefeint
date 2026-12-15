@@ -1,4 +1,5 @@
 import type { LocaleConfigInput } from '@anglefeint/astro-theme/config';
+import { aboutContact } from '../social';
 
 // Optional overrides for this language. Package defaults provide missing copy.
 // Decoder cards: messages.decoderPage.readings. AI export context: aiReadableContent.
@@ -19,16 +20,9 @@ export const zh = {
         '开放开发，用真实使用反馈持续改进。',
       ],
       now: '主题已内置搜索、标签、文章目录、代码复制、图片预览和自动分享图。音乐与评论可按需要开启。',
-      contactLead: '问题、建议或作品分享，欢迎前往项目的 ',
+      contactLead: '有问题、建议或作品想分享？欢迎联系我。',
       signature: '> 四种氛围，你的故事。',
     },
-    contact: {
-      email: '',
-      githubUrl: 'https://github.com/anglefeint/astro-theme-anglefeint',
-      githubLabel: 'GitHub',
-    },
-    labels: {
-      contactConnectLead: '',
-    },
+    ...aboutContact,
   },
 } satisfies LocaleConfigInput;

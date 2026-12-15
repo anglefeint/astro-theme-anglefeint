@@ -8,6 +8,7 @@ import { isReducedMotion, readAboutRuntimeConfig } from './about/runtime.js';
 import { initAboutSpotlight } from './about/spotlight.js';
 import { initOracle } from './about/oracle.js';
 import { createDecoderClock } from './decoder/clock.js';
+import { initAboutLauncher } from './about/launcher.js';
 import { initAboutWindow } from './about/window.js';
 
 let disposeAbout;
@@ -37,6 +38,7 @@ export function initAboutEffects() {
   mount('initAboutReadingUi', () => initAboutReadingUi(runtimeConfig, reduced));
   mount('initAboutModals', () => initAboutModals(runtimeConfig, reduced, decoderClock));
   mount('initAboutInteractions', () => initAboutInteractions(reduced));
+  mount('initAboutLauncher', initAboutLauncher);
   mount('initAboutSpotlight', initAboutSpotlight);
   mount('initOracle', () => initOracle());
   mount('initAboutDecorations', initAboutDecorations);

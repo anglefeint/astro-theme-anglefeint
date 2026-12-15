@@ -62,7 +62,7 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/site.config.t
 | `sidebar.dlData`     | string | `"DL Data"`            | 生效；侧栏 DL Data 按钮及无障碍名称；改名不改变功能                          | `"数据面板"`       |
 | `sidebar.ai`         | string | `"AI"`                 | 生效；侧栏 AI 按钮及无障碍名称                                               | `"我的工具栈"`     |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | 生效；侧栏解码器入口；不是工具内部按钮文案                                   | `"解码工具"`       |
-| `sidebar.help`       | string | `"Help"`               | 生效；侧栏键盘面板入口                                                       | `"键盘"`           |
+| `sidebar.help`       | string | `"Help"`               | 站点功能指南                                                                 | `"站点功能指南"`   |
 | `sidebar.allScripts` | string | `"All Scripts"`        | 生效；侧栏当前语言文章目录入口                                               | `"全部文章"`       |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | 生效；文章目录显示路径、虚拟文件前缀及终端初始目录；不是服务器或本机磁盘路径 | `"/home/me/notes"` |
 
@@ -97,7 +97,7 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/site.config.t
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                             | 当前未使用；不会改变当前解码器                                              | `"当前口令"`                                |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                      | 当前未使用；不会改变当前解码器                                              | `"主密钥"`                                  |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                   | 当前未使用；不会改变当前解码器                                              | `"临时密钥"`                                |
-| `modals.help.title`                       | string   | `"Help"`                                            | 条件生效；键盘面板标题                                                      | `"键盘面板"`                                |
+| `modals.help.title`                       | string   | `"Help"`                                            | 指南标题                                                                    | `"站点功能指南"`                            |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                            | 条件生效；键盘统计区标题；空字符串回退英文内置值                            | `"输入统计"`                                |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                      | 条件生效；输入计数前缀；空字符串回退英文内置值                              | `"已输入："`                                |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                      | 条件生效；输入计数后缀；空字符串回退英文内置值                              | `"个字符"`                                  |
@@ -118,11 +118,11 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/site.config.t
 
 `scriptsPath` 建议使用以 / 开头的简短绝对虚拟目录，例如 /home/me/notes，避免换行、空字符及与文件冲突的路径。终端路径会规范化 .、.. 和重复斜杠；超过 1024 字符或含非法控制字符的路径可能使虚拟文件系统初始化失败。它既不执行系统 shell，也不读取服务器任意目录。文件来自主题生成的当前语言文章和 `about.md`；All Scripts 不是一个可以自定义脚本执行列表的配置。
 
-About 侧栏的按钮暂未启用。开启 DL Data 后，请从全局导航进入。旧下载动画的标题配置已停用。 [DL Data](/zh/blog/config-reference/#dl-data) · `/zh/data/`
+启用 DL Data 后，可从 About 侧栏或全局导航进入。 [DL Data](/zh/blog/config-reference/#dl-data) · `/zh/dldata/`
 
 AI 面板中的 model、latency 等默认文字仍是静态展示，不是实时模型状态；请替换为真实信息，或明确说明为演示。
 
-Help 的三段统计文字由脚本拼入面板 HTML，建议只填可信的短纯文本，不把外部输入拼入配置；这三个字段的空字符串会回退到英文，而不是清空标签。其他 About 正文和 AI 行文本的渲染方式不同，不能一概认为所有配置都支持 HTML。
+Help 介绍本站功能。键盘仍使用 `modals.help` 下的三项统计文案，按纯文本显示，留空时回退到英文。
 
 滚动提示按整个文档的滚动进度计算；用户开始滚动后，每个阈值在一次初始化中最多触发一次。它不是已读字数统计，也不是 AI 处理进度；没有公开的阈值或时长配置。填空字符串不会关闭提示。
 

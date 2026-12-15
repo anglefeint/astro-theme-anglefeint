@@ -1,4 +1,5 @@
 @import './matrix-font.css';
+@import './home-border-signal.css';
 
 .home-signal-monitor {
   display: none;
@@ -286,19 +287,28 @@ body.page-home::before {
   opacity: 0.28;
 }
 
-body.page-home::after {
-  content: '';
+.matrix-light {
+  overflow: hidden;
   position: fixed;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background:
-    radial-gradient(
-      circle at var(--matrix-mx, 50%) var(--matrix-my, 50%),
-      rgba(96, 255, 128, 0.12),
-      transparent 45%
-    ),
-    radial-gradient(ellipse 85% 80% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
+  background: radial-gradient(
+    ellipse 85% 80% at 50% 50%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
+}
+.matrix-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(96, 255, 128, 0.12), transparent 45%);
+}
+.matrix-glow.is-tracking {
+  inset: -384px auto auto -384px;
+  width: 768px;
+  height: 768px;
+  background: radial-gradient(circle closest-side, rgba(96, 255, 128, 0.12), transparent);
 }
 
 body.page-home main {
@@ -313,10 +323,9 @@ body.page-home main {
   box-shadow:
     0 0 18px rgba(96, 255, 128, 0.15),
     inset 0 0 30px rgba(18, 70, 30, 0.26);
-  backdrop-filter: blur(2px);
 }
 
-body.page-home main > :not(.home-mirror-surface) {
+body.page-home main > :not(.home-mirror-surface, .home-signal-frame) {
   position: relative;
   z-index: 1;
 }
@@ -353,66 +362,6 @@ body.page-home main > :not(.home-mirror-surface) {
     width: 32%;
     height: 150px;
     opacity: 0.8;
-  }
-}
-
-@property --home-signal-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-body.page-home main::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 2px;
-  pointer-events: none;
-  background: conic-gradient(
-    from var(--home-signal-angle),
-    transparent 0deg 310deg,
-    rgba(60, 255, 120, 0.15) 325deg,
-    rgba(100, 255, 155, 0.85) 350deg,
-    rgba(210, 255, 225, 0.95) 357deg,
-    transparent 360deg
-  );
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  animation: home-border-signal 6s linear infinite;
-}
-
-body.page-home main[data-motion-paused]::before {
-  animation-play-state: paused;
-}
-
-@keyframes home-border-signal {
-  0% {
-    --home-signal-angle: 0deg;
-    opacity: 0;
-  }
-  5% {
-    opacity: 1;
-  }
-  45% {
-    opacity: 1;
-  }
-  50% {
-    --home-signal-angle: 360deg;
-    opacity: 0;
-  }
-  100% {
-    --home-signal-angle: 360deg;
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.page-home main::before {
-    display: none;
-    animation: none;
   }
 }
 
@@ -812,7 +761,9 @@ body.page-home .home-archive-command:is(:hover, :focus-visible) {
 @media (max-width: 720px) {
   body.page-home main {
     padding: 1.25rem 1rem 0.75rem;
-    margin-top: calc(1em + 56px);
+    box-sizing: border-box;
+    max-width: calc(100% - 24px);
+    margin-top: var(--home-panel-top, 68px);
     margin-bottom: 1rem;
   }
 }
@@ -823,6 +774,4 @@ body.page-home header {
   left: 0;
   right: 0;
   z-index: 100;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
 }

@@ -1,4 +1,5 @@
 import type { LocaleConfigInput } from '@anglefeint/astro-theme/config';
+import { aboutContact } from '../social';
 
 // Optional overrides for this language. Package defaults provide missing copy.
 // Decoder cards: messages.decoderPage.readings. AI export context: aiReadableContent.
@@ -19,16 +20,9 @@ export const ko = {
         '공개적으로 개발하고 실제 사용 경험을 바탕으로 개선합니다.',
       ],
       now: '검색, 태그, 목차, 코드 복사, 이미지 미리보기, 공유 이미지 자동 생성이 내장되어 있습니다. 음악과 댓글은 필요할 때 켤 수 있습니다.',
-      contactLead: '질문, 제안, 작품 공유는 프로젝트의 다음 페이지를 이용해 주세요: ',
+      contactLead: '질문이나 제안, 공유하고 싶은 작품이 있다면 연락해 주세요. ',
       signature: '> 네 가지 분위기. 당신의 이야기.',
     },
-    contact: {
-      email: '',
-      githubUrl: 'https://github.com/anglefeint/astro-theme-anglefeint',
-      githubLabel: 'GitHub',
-    },
-    labels: {
-      contactConnectLead: '',
-    },
+    ...aboutContact,
   },
 } satisfies LocaleConfigInput;

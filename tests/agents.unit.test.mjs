@@ -37,6 +37,19 @@ test('registration is lazy, bounded and limited to public article IDs', async ()
   const calls = [];
   const tools = createTools({
     kinds: ['article', 'fragment'],
+    origin: 'https://example.org',
+    searchIndex: async (query) => {
+      assert.equal(query, '你好');
+      return [
+        {
+          data: async () => ({
+            url: '/zh/fragments/testtest/',
+            meta: { title: 'Hello' },
+            content: '你好',
+          }),
+        },
+      ];
+    },
     loadIndex: async () => {
       reads++;
       return [
@@ -83,7 +96,7 @@ test('DL Data navigation accepts only active public records and preserves direct
     loadPublic: () => {
       loads++;
       return {
-        base: '/zh/data/',
+        base: '/zh/dldata/',
         records: ['AF-1', 'AF-2', 'AF-3'].map((recordId, i) => ({
           recordId,
           title: 'Alpha',
@@ -106,7 +119,10 @@ test('DL Data navigation accepts only active public records and preserves direct
   const run = async (name, args) =>
     JSON.parse(await tools.find((t) => t.name === name).execute(args));
   assert.equal((await run('list_collections')).items[0].count, 2);
-  assert.equal((await run('search_records', { category: 'ai', query: 'Alpha' })).total, 2);
+  assert.deepEqual(
+    tools.filter((t) => t.name.startsWith('search')).map((t) => t.name),
+    ['search_site']
+  );
   assert.equal((await run('get_record', { id: 'AF-1' })).title, 'Alpha');
   assert.deepEqual((await run('get_relations', { id: 'AF-2' })).items, [
     { from: 'AF-1', to: 'AF-2', type: 'cites', label: 'Alpha' },
@@ -114,7 +130,7 @@ test('DL Data navigation accepts only active public records and preserves direct
   for (const id of ['U-personal', 'AF-3', '../other', 'https://other.invalid/'])
     await assert.rejects(run('open_record', { id }));
   await run('open_record', { id: 'AF-2' });
-  assert.deepEqual(routes, ['/zh/data/AF-2/']);
+  assert.deepEqual(routes, ['/zh/dldata/AF-2/']);
   assert.equal(loads, 1);
 });
 
@@ -133,9 +149,9 @@ test('static exports honor subpaths, locale, noindex, toggles, repeated builds a
   const markup =
     '<html lang="zh-CN"><head><link rel="canonical" href="https://example.org/project/zh/"></head><body><article data-machine-readable data-machine-locale="zh"><h1>你好</h1><div class="ai-prose-body">A</div></article></body></html>';
   await writeFile(path.join(dir, 'zh/index.html'), markup);
-  await mkdir(path.join(dir, 'zh/data'));
+  await mkdir(path.join(dir, 'zh/dldata'));
   await writeFile(
-    path.join(dir, 'zh/data/index.html'),
+    path.join(dir, 'zh/dldata/index.html'),
     '<html><head></head><body><script id="dl-data-payload" type="application/json">{}</script></body></html>'
   );
   await writeFile(
@@ -160,11 +176,11 @@ test('static exports honor subpaths, locale, noindex, toggles, repeated builds a
   assert.doesNotMatch(await read('_agents/' + catalog), /private/);
   await generateMachineReadable(options);
   assert.equal(await read('zh/index.html'), first);
-  assert.match(await read('_agents/dldata/SKILL.md'), /example.org\/project\/zh\/data\//);
+  assert.match(await read('_agents/dldata/SKILL.md'), /example.org\/project\/zh\/dldata\//);
   options.agents.dlData = false;
   await generateMachineReadable(options);
   await assert.rejects(read('_agents/dldata/SKILL.md'), { code: 'ENOENT' });
-  assert.doesNotMatch(await read('zh/data/index.html'), /"dlData":true/);
+  assert.doesNotMatch(await read('zh/dldata/index.html'), /"dlData":true/);
   options.agents.ard = false;
   await generateMachineReadable(options);
   assert.doesNotMatch(await read('zh/index.html'), /rel="ard"/);
@@ -205,10 +221,7 @@ test('browser registration supports both API locations and shares a lazy locale 
       assert.equal(tools.size, 0);
       continue;
     }
-    await Promise.all([
-      tools.get('search_site').execute({ query: 'AI' }),
-      tools.get('list_articles').execute(),
-    ]);
+    await Promise.all([tools.get('list_articles').execute(), tools.get('list_articles').execute()]);
     assert.equal(calls.length, 1);
     assert.equal(calls[0].url.href, 'https://example.org/en/catalog.json');
     assert.equal(calls[0].options.credentials, 'omit');
@@ -233,9 +246,9 @@ test('ARD destinations and tool names follow localized exports, search, Fragment
   ]);
   const pages = [
     { file: 'zh/blog/index.html', clean: '<html></html>' },
-    { file: 'zh/data/index.html', clean: '<script id="dl-data-payload"></script>' },
+    { file: 'zh/dldata/index.html', clean: '<script id="dl-data-payload"></script>' },
     {
-      file: 'en/data/index.html',
+      file: 'en/dldata/index.html',
       clean: '<meta name="robots" content="noindex"><script id="dl-data-payload"></script>',
     },
   ];
@@ -294,7 +307,7 @@ test('ARD destinations and tool names follow localized exports, search, Fragment
 
 test('all public tools describe their arguments and distinguish Markdown offsets from result offsets', () => {
   const tools = createTools({ kinds: ['article', 'fragment'], loadPublic: () => ({}) });
-  assert.equal(tools.length, 9);
+  assert.equal(tools.length, 8);
   for (const tool of tools) {
     for (const [name, rule] of Object.entries(tool.inputSchema.properties)) {
       assert.ok(rule.description?.trim(), tool.name + '.' + name);
@@ -302,4 +315,45 @@ test('all public tools describe their arguments and distinguish Markdown offsets
         assert.match(rule.description, tool.name === 'get_article' ? /Markdown/ : /results/);
     }
   }
+});
+
+test('search_site pages Pagefind ranks before fetching details and keeps public IDs', async () => {
+  const origin = 'https://example.org';
+  const reads = [];
+  const tools = createTools({
+    kinds: ['article'],
+    origin,
+    searchBundle: '/site/pagefind/',
+    searchIndex: async (term, bundle) => {
+      assert.equal(term, 'body only');
+      assert.equal(bundle, '/site/pagefind/');
+      return ['fragments/ABCDEFGH', 'dldata/AF-000001', 'blog/start-here'].map((path) => ({
+        data: async () => {
+          reads.push(path);
+          return { url: '/site/en/' + path + '/', meta: { title: path }, content: term };
+        },
+      }));
+    },
+    loadIndex: async () => [
+      {
+        kind: 'article',
+        url: origin + '/site/en/blog/start-here/',
+        id: '/site/en/blog/start-here/index.md',
+      },
+    ],
+    readMarkdown: async (id) => id,
+  });
+  const run = async (name, args) =>
+    JSON.parse(await tools.find((t) => t.name === name).execute(args));
+  const result = await run('search_site', { query: 'body only', offset: 1, limit: 2 });
+  assert.equal(result.total, 3);
+  assert.deepEqual(reads, ['dldata/AF-000001', 'blog/start-here']);
+  assert.deepEqual(
+    result.items.map((i) => i.id),
+    ['AF-000001', '/site/en/blog/start-here/index.md']
+  );
+  assert.equal((await run('get_article', { id: result.items[1].id })).markdown, result.items[1].id);
+  assert.ok(
+    createTools({ kinds: [], loadPublic: () => ({}) }).some((t) => t.name === 'search_site')
+  );
 });

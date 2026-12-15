@@ -1,3 +1,4 @@
+import { fastUnit } from '../../utils/random/index.js';
 // Rear scenery uses the same batches and textures as the entrance corridor.
 // Closed side doors are shallow panels; only the nearest four pairs have solid frames.
 export function buildDoorHall(shell, walls, road, { top, floor, half, doorTop }) {
@@ -133,7 +134,7 @@ export function buildDoorHall(shell, walls, road, { top, floor, half, doorTop })
 export function buildCorridor(
   geometry,
   dimensions,
-  random = Math.random,
+  random = fastUnit,
   walls = geometry,
   road = geometry
 ) {

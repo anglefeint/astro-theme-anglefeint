@@ -37,9 +37,14 @@ test('distributed settings resolve defaults, imports and edits while legacy inli
     const { dlData } = initial.THEME_CONFIG.theme;
     assert.deepEqual(
       dlData.topics.map((topic) => topic.title),
-      ['Cypherpunk', 'Evolution of Cyberpunk', 'Communist Espionage']
+      [
+        'The Evolution of Artificial Intelligence',
+        'Cypherpunk',
+        'Evolution of Cyberpunk',
+        'Communist Espionage',
+      ]
     );
-    assert.equal(dlData.topics.flatMap((topic) => topic.records).length, 34);
+    assert.equal(dlData.topics.flatMap((topic) => topic.records).length, 45);
     assert.equal(dlData.defaultTopic, dlData.topics[0].id);
     assert.equal(dlData.unlisted, undefined);
     for (const selected of [

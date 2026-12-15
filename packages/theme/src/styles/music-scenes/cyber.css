@@ -1,4 +1,5 @@
 /* Blog list and tags share the Cyber shell; keep their player effects here. */
 .music-deck:where([data-scene='cyber']) {
+  backdrop-filter: none;
   --music-accent-alt: var(--chrome-link, #c4e2ff);
 }

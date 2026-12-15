@@ -1,3 +1,6 @@
+import { advanceTrail, paintTail } from './trail.js';
+import { glyphPadding } from './glyph-padding.js';
+import { fastUnit, randomIndex } from '../../utils/random/index.js';
 import { MATRIX_CHARACTERS as chars, MATRIX_CODE_FONT as matrixFont } from './glyphs.js';
 import { createHeadGlyphCache } from './head-glyph-cache.js';
 import { createGlyphBounds, glyphIntersectsViewport } from './glyph-bounds.js';
@@ -34,6 +37,7 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
   let lastTime = 0;
   let lastFrameTime = 0;
   const cols = [];
+  const headStyles = [];
   const fontSize = 22;
   const speed = 80;
   const fpsInput = Number(fps);
@@ -44,29 +48,41 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
   let pixelRatio = 1;
 
   function randomChar() {
-    return chars[Math.floor(Math.random() * chars.length)];
+    return chars[randomIndex(chars.length, fastUnit)];
   }
 
   function resize() {
     const dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
-    pixelRatio = dpr;
     const rect = sizing === 'viewport' ? null : canvas.getBoundingClientRect();
-    width = rect ? rect.width : window.innerWidth;
-    height = rect ? rect.height : window.innerHeight;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    const w = rect ? rect.width : window.innerWidth;
+    const h = rect ? rect.height : window.innerHeight;
+    if (!w || !h || (w === width && h === height && dpr === pixelRatio)) return;
+    const rebuild = w !== width;
+    const densityChanged = dpr !== pixelRatio;
+    width = w;
+    height = h;
+    pixelRatio = dpr;
+    const pixelsX = Math.round(width * dpr);
+    const pixelsY = Math.round(height * dpr);
+    if (canvas.width !== pixelsX) canvas.width = pixelsX;
+    if (canvas.height !== pixelsY) canvas.height = pixelsY;
     if (sizing === 'viewport') {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Browser chrome and DPR changes need a fresh surface, not a new rain pattern.
+    if (!rebuild) {
+      if (densityChanged) heads.configure(headStyles, dpr);
+      return;
+    }
     cols.length = 0;
+    headStyles.length = 0;
     const layers = [
       { size: 13, spacing: 17, brightness: 0.32, velocity: 0.48, glow: 2 },
       { size: fontSize, spacing: fontSize, brightness: 1, velocity: 1, glow: 8 },
       { size: 32, spacing: 135, brightness: 0.85, velocity: 1.35, glow: 12 },
     ];
-    const headStyles = [];
     for (const layer of layers) {
       const font = `${layer.size}px ${matrixFont}`;
       const head = {
@@ -78,9 +94,9 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
       headStyles.push(head);
       const stylesByTrail = new Map();
       for (let i = 0; i < Math.ceil(width / layer.spacing); i += 1) {
-        const y = Math.random() * height;
+        const y = fastUnit() * height;
         const row = Math.floor(y / layer.size);
-        const trail = 14 + Math.floor(Math.random() * 10);
+        const trail = 14 + randomIndex(10, fastUnit);
         let styles = stylesByTrail.get(trail);
         if (!styles) {
           styles = Array.from({ length: trail }, (_, j) => {
@@ -97,7 +113,7 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
           head,
           styles,
           y,
-          speed: speed * layer.velocity * (0.75 + Math.random() * 0.55),
+          speed: speed * layer.velocity * (0.75 + fastUnit() * 0.55),
           trail,
           drops: Array.from({ length: trail }, (_, j) => ({
             y: (row - j) * layer.size,
@@ -109,12 +125,21 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
     heads.configure(headStyles, dpr);
   }
 
+  let resizePending = false;
+  const scheduleResize = () => {
+    resizePending = true;
+  };
   function draw(now) {
     animationId = 0;
     if (!running || disposed) return;
     if (lastFrameTime && now - lastFrameTime < frameIntervalMs) {
       animationId = window.requestAnimationFrame(draw);
       return;
+    }
+    // A backing resize erases the canvas. Commit only on a frame that paints.
+    if (resizePending) {
+      resizePending = false;
+      resize();
     }
     lastFrameTime = now;
     const elapsed = lastTime ? Math.min(now - lastTime, 80) / 1000 : 0;
@@ -123,7 +148,9 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, width, height);
     ctx.shadowColor = '#50ff90';
-    let activeFont;
+    let activeFont, bounds;
+    const loaded = document.fonts?.status === 'loaded';
+    const pad = glyphPadding(0) / pixelRatio;
 
     for (let i = 0; i < cols.length; i += 1) {
       const col = cols[i];
@@ -131,44 +158,23 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
       if (activeFont !== col.font) {
         ctx.font = col.font;
         activeFont = col.font;
+        bounds = loaded ? glyphBounds.measure(ctx, col.font) : null;
       }
 
-      const prevRow = Math.floor(col.y / col.size);
-      col.y += col.speed * dt;
-      const currRow = Math.floor(col.y / col.size);
-
-      for (let row = prevRow + 1; row <= currRow; row += 1) {
-        const dropY = row * col.size;
-        col.drops.unshift({ y: dropY, c: randomChar() });
+      advanceTrail(col, dt, randomChar);
+      paintTail(ctx, col, bounds, width, height, pad);
+      const head = col.drops[0];
+      if (
+        glyphIntersectsViewport(bounds, x, head.y, width, height, col.glow, pixelRatio) &&
+        !heads.draw(ctx, head.c, x, head.y, col.head)
+      ) {
+        ctx.fillStyle = col.styles[0];
+        ctx.shadowBlur = col.glow;
+        ctx.fillText(head.c, x, head.y);
+        ctx.shadowBlur = 0;
       }
 
-      while (col.drops.length > col.trail) col.drops.pop();
-
-      const bounds =
-        document.fonts?.status === 'loaded' ? glyphBounds.measure(ctx, col.font) : null;
-      for (let j = col.drops.length - 1; j >= 0; j -= 1) {
-        const drop = col.drops[j];
-        if (
-          !glyphIntersectsViewport(
-            bounds,
-            x,
-            drop.y,
-            width,
-            height,
-            j === 0 ? col.glow : 0,
-            pixelRatio
-          )
-        )
-          continue;
-        ctx.fillStyle = col.styles[j];
-        if (j === 0 && heads.draw(ctx, drop.c, x, drop.y, col.head)) continue;
-        // Font loading, unsupported pixel phases or cache failure use the original head.
-        if (j === 0) ctx.shadowBlur = col.glow;
-        ctx.fillText(drop.c, x, drop.y);
-      }
-      ctx.shadowBlur = 0;
-
-      if (col.y > height && Math.random() > 0.975) {
+      if (col.y > height && fastUnit() > 0.975) {
         col.y = 0;
         col.drops = [{ y: 0, c: randomChar() }];
       }
@@ -216,9 +222,9 @@ export function mountMatrixRain(canvas, { fps = 45, sizing = 'element', onPointe
     },
   };
   instances.set(canvas, controller);
-  const observer = sizing === 'viewport' ? null : new ResizeObserver(resize);
+  const observer = sizing === 'viewport' ? null : new ResizeObserver(scheduleResize);
   observer?.observe(canvas);
-  window.addEventListener('resize', resize, { signal: listeners.signal });
+  window.addEventListener('resize', scheduleResize, { signal: listeners.signal });
   document.addEventListener(
     'mousemove',
     (event) => {

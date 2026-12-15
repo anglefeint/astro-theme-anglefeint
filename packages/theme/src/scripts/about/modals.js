@@ -1,6 +1,6 @@
 import { createTitleReveal } from '../effects/title-reveal.js';
 import { createWindowController } from '../window-controller.js';
-import { mountHelpKeyboard } from './modal-keyboard.js';
+import { mountKeyboard } from './modal-keyboard.js';
 import { mountScriptFolders } from './modal-scripts.js';
 let cleanupAboutModals;
 let decoderModule;
@@ -55,7 +55,10 @@ export function initAboutModals(
       'hacker-modal-body' +
       (data.type === 'keyboard' ? ' hacker-modal-keyboard' : '') +
       (data.type === 'scripts' ? ' hacker-modal-scripts-wrap' : '');
-    if (data.type === 'decryptor') {
+    if (data.type === 'guide') {
+      const guide = document.getElementById('about-guide');
+      modalBody.replaceChildren(guide.content.cloneNode(true));
+    } else if (data.type === 'decryptor') {
       modalEl.classList.add('hacker-modal-decoder');
       const request = revision;
       modalBody.setAttribute('aria-busy', 'true');
@@ -82,7 +85,7 @@ export function initAboutModals(
         });
     } else if (data.type === 'keyboard') {
       modalEl.classList.add('hacker-modal-wide');
-      cleanupKeyboard = mountHelpKeyboard(overlay, modalBody, runtimeConfig);
+      cleanupKeyboard = mountKeyboard(overlay, modalBody, runtimeConfig);
     } else if (data.type === 'scripts') {
       const template = document.getElementById('hacker-scripts-folders-tpl');
       if (template) modalBody.replaceChildren(template.content.cloneNode(true));

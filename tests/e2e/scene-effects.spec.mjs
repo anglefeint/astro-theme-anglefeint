@@ -47,25 +47,31 @@ for (const [route, left, right, opacity] of [
 
 for (const width of [1280, 390]) {
   for (const route of ['blog', 'tags']) {
-    test(`${route} retains viewport rain, dust and mobile thinning (${width})`, async ({
+    test(`${route} retains viewport rain sprites and mobile thinning (${width})`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/en/${route}/`);
       const rain = page.locator('[data-cyber-rain]');
       await expect(rain.locator('.cyber-rain-drop')).toHaveCount(48);
-      await expect(page.locator('[data-cyber-dust] .cyber-dust-particle')).toHaveCount(22);
+      await expect(page.locator('[data-cyber-dust]')).toHaveCount(0);
       await expect(rain).toHaveCSS('position', 'fixed');
       await expect(rain).toHaveCSS('z-index', '6');
       await expect(rain).toHaveCSS('opacity', route === 'tags' ? '0.7' : '1');
       await expect(rain.locator('.cyber-rain-drop:visible')).toHaveCount(width <= 720 ? 24 : 48);
-      await expect(page.locator('.cyber-dust-particle:visible')).toHaveCount(
-        width <= 720 ? 11 : 22
-      );
-      await expect(rain.locator('.cyber-rain-drop').first()).toHaveCSS(
-        'background-image',
-        route === 'tags' ? /177, 204, 231/ : /210, 208, 198/
-      );
+      const row = route === 'tags' ? '-40px' : '0px';
+      for (const [type, x] of [
+        ['normal', 0],
+        ['thin', -8],
+        ['fog', -16],
+        ['skew', 0],
+      ]) {
+        const drop = rain.locator('.cyber-rain-drop--' + type).first();
+        await expect(drop).toHaveCSS('background-image', /^url\(/);
+        await expect(drop).toHaveCSS('background-position', `${x}px ${row}`);
+        await expect(drop).toHaveCSS('clip-path', 'none');
+        await expect(drop).toHaveCSS('filter', 'none');
+      }
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await expect(rain).toBeHidden();
       await page.emulateMedia({ reducedMotion: 'no-preference' });

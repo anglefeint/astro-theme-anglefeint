@@ -1,25 +1,12 @@
-import { searchSite, listArticles, getArticle, listFragments } from './names.js';
-import { tool, query, page, pagination } from './tool.js';
+import { listArticles, getArticle, listFragments } from './names.js';
+import { tool, page, pagination } from './tool.js';
 
-export function contentTools({ loadIndex, readMarkdown, kinds, search = true }) {
+import { siteSearchTool } from './search.js';
+
+export function contentTools(options) {
+  const { loadIndex, readMarkdown, kinds, search = true } = options;
   const tools = [];
-  if (search && kinds.length)
-    tools.push(
-      tool(
-        searchSite,
-        'Search public titles, descriptions and Fragment text in the current language.',
-        { query, ...pagination },
-        ['query'],
-        async (args) => {
-          const terms = args.query.trim().toLowerCase().split(/\s+/);
-          const matches = (await loadIndex()).filter((item) => {
-            const text = [item.title, item.description].join(' ').toLowerCase();
-            return terms.every((term) => text.includes(term));
-          });
-          return page(matches, args);
-        }
-      )
-    );
+  if (search && (kinds.length || options.loadPublic)) tools.push(siteSearchTool(options));
   if (kinds.includes('article'))
     tools.push(
       tool(

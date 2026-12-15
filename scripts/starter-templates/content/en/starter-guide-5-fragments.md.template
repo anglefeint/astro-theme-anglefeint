@@ -192,7 +192,7 @@ npm run preview
 
 doctor includes local image preparation, checks and building; do not immediately repeat build after success. Use built preview to check sharing/positioning and images, plus comment dialogs if configured. Preview does not publish: deploy updated static files for live changes.
 
-Fragments are not included in article full-text search or article RSS. Building produces the language's `/zh/fragments/index.md` (replace `zh` for others), combining its public fragments with IDs, dates, bodies and stable links, and includes it in AI-readable indexes. It is public output, not a private backup; comments are excluded.
+Fragment detail pages are searchable by default. The article RSS feed still excludes them. Building produces the language's `/zh/fragments/index.md` (replace `zh` for others), combining its public fragments with IDs, dates, bodies and stable links, and includes it in AI-readable indexes. It is public output, not a private backup; comments are excluded.
 
 - Missing list: check the Fragments and target-language switches.
 - Missing avatar: confirm that the current language has fragments. Content in another language does not fill it.

@@ -1,3 +1,4 @@
+import { fastUnit, randomIndex } from '../../utils/random/index.js';
 import { createNumericGlyphAtlas } from './numeric-glyph-atlas.js';
 import { numericRevealDuration } from './numeric-reveal-timing.js';
 
@@ -72,8 +73,8 @@ function playReveal(heading, clock, duration, onFinish, options) {
       slots.push({
         x,
         y,
-        phase: Math.random(),
-        digit: Math.floor(Math.random() * 10),
+        phase: fastUnit(),
+        digit: randomIndex(10, fastUnit),
       });
     }
   }
@@ -127,7 +128,7 @@ function playReveal(heading, clock, duration, onFinish, options) {
     }
     ctx.clearRect(0, 0, bounds.width, decodeHeight);
     for (const slot of slots) {
-      if (Math.random() < 0.45) slot.digit = Math.floor(Math.random() * 10);
+      if (fastUnit() < 0.45) slot.digit = randomIndex(10, fastUnit);
       const light = (Math.sin(elapsed / 110 + slot.phase * Math.PI * 2) + 1) / 2;
       ctx.globalAlpha = opacityRange[0] + light * (opacityRange[1] - opacityRange[0]);
       ctx.fillStyle = light > 0.85 ? highlight : color;
@@ -175,7 +176,7 @@ export function createNumericReveal({
   durationMs,
   durationRangeMs = [1500, 3000],
   inputLength = 0,
-  random = Math.random,
+  random = fastUnit,
   ...options
 }) {
   let active;

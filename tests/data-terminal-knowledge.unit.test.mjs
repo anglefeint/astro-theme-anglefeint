@@ -12,6 +12,7 @@ import {
 } from '../packages/theme/src/scripts/data-terminal/atlas/model.js';
 import {
   visibleRecords,
+  recordText,
   initialState,
   categories,
   activeRecords,
@@ -154,12 +155,9 @@ test('the five public collections expose scoped, canonical works and evidenced n
       .slice(13)
       .every((record) => record.continuity.length === 1 && record.continuity[0] === 'Real World')
   );
-  const realSearch = visibleRecords(records, {
-    category: 'resident-evil',
-    mode: 'search',
-    query: 'Real World',
-  });
-  assert.ok(realSearch.some((record) => record.title === 'Apache Hive'));
+  assert.ok(
+    recordText(universeRecords.find((r) => r.title === 'Apache Hive')).includes('Real World')
+  );
   for (const section of universe.sections)
     assert.deepEqual(recordsForNode(records, knowledge, section.nodeId), section.recordIds);
 

@@ -259,7 +259,12 @@ body.data-terminal-page {
 }
 .dt-viewer iframe {
   border: 0;
+  /* External books may set black text without painting a page background. */
   background: #fff;
+  color-scheme: normal;
+}
+.dt-viewer iframe[srcdoc] {
+  background: var(--dt-surface);
 }
 .dt-viewer:not([data-active]) .dt-source-frames::after {
   content: '';
@@ -376,6 +381,9 @@ body.data-terminal-page {
 .dt-file-list .dt-file-row {
   border-bottom: 1px solid var(--dt-line);
   font-size: 12px;
+}
+.dt-file-id {
+  overflow-wrap: anywhere;
 }
 .dt-file-id,
 .dt-file-type {
@@ -705,10 +713,6 @@ body.data-terminal-page {
 }
 .dt-viewer {
   border-radius: 4px;
-}
-.dt-viewer iframe {
-  background: var(--dt-surface);
-  color-scheme: normal;
 }
 .dt-viewer-bar {
   background: linear-gradient(180deg, var(--dt-raised), var(--dt-raised));

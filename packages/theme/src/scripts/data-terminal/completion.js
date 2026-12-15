@@ -1,23 +1,21 @@
 // Completion only inspects the application's virtual filesystem and indexed IDs.
-export function completeInput(input, { commands, records, filesystem, cwd }) {
+export function completeInput(
+  input,
+  { commands, records, searchFiles = [], files = [], filesystem, cwd }
+) {
   let candidates = [];
   if (!input.includes(' ')) candidates = commands.filter((command) => command.startsWith(input));
   else {
     const match = /^(\S+)\s+([^"']*)$/.exec(input);
     if (!match) return { input, candidates };
     const [, command, prefix] = match;
-    if (['open', 'download', 'graph'].includes(command) && /^(?:AF-|U-)/i.test(prefix)) {
-      candidates = records
-        .filter(
-          (record) =>
-            record.recordId.toLowerCase().startsWith(prefix.toLowerCase()) &&
-            (command !== 'download' || record.downloadUrl)
-        )
-        .map((record) => `${command} ${record.recordId}`);
-    } else if (['open', 'download', 'graph'].includes(command) && !prefix) {
+    if (['open', 'download', 'graph'].includes(command)) {
+      const start = prefix.toLowerCase();
       candidates = records
         .filter((record) => command !== 'download' || record.downloadUrl)
-        .map((record) => `${command} ${record.recordId}`);
+        .map((record) => record.recordId)
+        .filter((name) => name.toLowerCase().startsWith(start))
+        .map((name) => `${command} ${name}`);
     } else if (['ls', 'cd', 'cat', 'vi', 'vim', 'view'].includes(command)) {
       const slash = prefix.lastIndexOf('/');
       const directory = slash < 0 ? '.' : prefix.slice(0, slash + 1);
@@ -43,6 +41,10 @@ export function completeInput(input, { commands, records, filesystem, cwd }) {
         /* An invalid virtual path has no completions. */
       }
     }
+    if (['search', 'open', 'vi', 'vim', 'view', 'cat'].includes(command))
+      for (const name of command === 'search' ? searchFiles : files)
+        if (name.toLowerCase().startsWith(prefix.toLowerCase()))
+          candidates.push(command + ' ' + name);
   }
   candidates = [...new Set(candidates)].sort();
   if (!candidates.length) return { input, candidates };

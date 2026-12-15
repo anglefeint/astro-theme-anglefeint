@@ -1,3 +1,4 @@
+import { createXorshift } from '../utils/random/index.js';
 import { mountCyberDust } from '../effects/cyber-dust/cyber-dust.js';
 import { mountCyberRain } from '../effects/cyber-rain/cyber-rain.js';
 
@@ -22,14 +23,8 @@ export function initCyberRainAndDust() {
     return h >>> 0;
   };
 
-  let seed = (Date.now() ^ Math.floor(performance.now() * 1000) ^ hash(location.pathname)) >>> 0;
-  if (seed === 0) seed = 0x9e3779b9;
-  const rand = () => {
-    seed ^= seed << 13;
-    seed ^= seed >>> 17;
-    seed ^= seed << 5;
-    return (seed >>> 0) / 4294967296;
-  };
+  const seed = (Date.now() ^ Math.floor(performance.now() * 1000) ^ hash(location.pathname)) >>> 0;
+  const rand = createXorshift(seed);
 
   const controllers = [];
   try {

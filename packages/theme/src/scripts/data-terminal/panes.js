@@ -1,5 +1,5 @@
 // Keep the same mounted panels, selection and Atlas position across layouts.
-export function mountPanes(root, signal, initialMobilePane) {
+export function mountPanes(root, signal, initialPane, navigate) {
   const mobile = matchMedia('(max-width: 720px)');
   function show(pane) {
     if (pane) root.dataset.pane = pane;
@@ -17,26 +17,38 @@ export function mountPanes(root, signal, initialMobilePane) {
         .querySelector('[data-file-id][aria-pressed="true"]')
         ?.scrollIntoView?.({ block: 'nearest' });
   }
-  function mobileShow(pane) {
-    if (mobile.matches) show(pane);
+  let active = initialPane;
+  function restore(pane) {
+    active = pane;
+    show(mobile.matches ? active : '');
+  }
+  function select(pane) {
+    if (mobile.matches) navigate(pane);
+    else show(pane);
   }
   function reset() {
-    show(mobile.matches ? 'files' : '');
+    select(mobile.matches ? 'files' : '');
   }
-  if (mobile.matches) show(initialMobilePane);
-  else reset();
-  mobile.addEventListener?.('change', reset, { signal });
+  restore(active);
+  mobile.addEventListener?.('change', () => restore(active), { signal });
   return {
-    show,
-    mobileShow,
+    get mobile() {
+      return mobile.matches;
+    },
+    select,
+    sync(pane) {
+      active = pane;
+      if (mobile.matches && root.dataset.pane !== pane) show(pane);
+    },
+    restore,
     reset,
     invoke(action) {
       if (action === 'help' || action === 'search') {
-        mobileShow('terminal');
+        if (mobile.matches) navigate('terminal');
         return false;
       }
       if (action === 'random') return false;
-      show(!mobile.matches && root.dataset.pane === action ? '' : action);
+      select(!mobile.matches && root.dataset.pane === action ? '' : action);
       return true;
     },
   };

@@ -1,0 +1,117 @@
+/* A clockwise sweep, starting and ending at the top midpoint.
+   Each strip clips its own moving highlight, independent of the panel area. */
+.home-signal-frame {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+  --lap: 3s;
+}
+
+.home-signal-frame > span {
+  position: absolute;
+  overflow: hidden;
+  --direction: right;
+  --x: 100%;
+  --y: 0%;
+}
+.home-signal-frame .top,
+.home-signal-frame .bottom {
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+.home-signal-frame .left,
+.home-signal-frame .right {
+  top: 0;
+  width: 2px;
+  height: 100%;
+  --direction: bottom;
+  --x: 0%;
+  --y: 100%;
+}
+.home-signal-frame .top {
+  top: 0;
+  --start: -0.125;
+}
+.home-signal-frame .right {
+  right: 0;
+  --start: 0.125;
+}
+.home-signal-frame .bottom {
+  bottom: 0;
+  transform: rotate(180deg);
+  --start: 0.375;
+}
+.home-signal-frame .left {
+  left: 0;
+  transform: rotate(180deg);
+  --start: 0.625;
+}
+
+.home-signal-frame > span::before,
+.home-signal-frame .top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to var(--direction),
+    transparent 50%,
+    rgba(60, 255, 120, 0.15) 65%,
+    rgba(100, 255, 155, 0.85) 90%,
+    rgba(210, 255, 225, 0.95) 97%,
+    transparent
+  );
+  animation: home-edge-travel calc(2 * var(--lap)) linear calc(var(--lap) * var(--start)) infinite
+    both;
+}
+/* The top edge carries the first and last half-edge of the sweep. */
+.home-signal-frame .top::before {
+  animation-name: home-edge-travel, home-edge-enter;
+  animation-delay: calc(-0.125 * var(--lap)), 0s;
+}
+.home-signal-frame .top::after {
+  --start: 0.875;
+  animation-name: home-edge-travel, home-edge-exit;
+  animation-delay: calc(var(--start) * var(--lap)), 0s;
+}
+@keyframes home-edge-travel {
+  from {
+    transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
+  }
+  25%,
+  100% {
+    transform: translate(var(--x), var(--y));
+  }
+}
+@keyframes home-edge-enter {
+  0%,
+  90%,
+  100% {
+    opacity: 0;
+  }
+  5%,
+  25% {
+    opacity: 1;
+  }
+}
+@keyframes home-edge-exit {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+main[data-motion-paused] .home-signal-frame > span::before,
+main[data-motion-paused] .home-signal-frame .top::after {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-signal-frame {
+    display: none;
+  }
+}

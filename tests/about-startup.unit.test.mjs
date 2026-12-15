@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { initAboutModals } from '../packages/theme/src/scripts/about/modals.js';
 import { initOracle } from '../packages/theme/src/scripts/about/oracle.js';
 import { initAboutInteractions } from '../packages/theme/src/scripts/about/interactions.js';
+import { initAboutLauncher } from '../packages/theme/src/scripts/about/launcher.js';
 import { initAboutWindow } from '../packages/theme/src/scripts/about/window.js';
 import { loadStylesheet } from '../packages/theme/src/scripts/effects/stylesheet.js';
 
@@ -372,4 +373,55 @@ test('tool styles wait for load, share in-flight requests, and retry failed link
   doc.head.children[1].dispatchEvent(new globalThis.Event('load'));
   await retry;
   assert.equal(loadStylesheet('/tool-test.css'), retry);
+});
+
+test('mobile launcher separates taps and drags, docks and releases the desktop sidebar', (t) => {
+  const { doc, win, ids } = environment(t);
+  const button = new Node();
+  const tools = new Node();
+  const media = new Node();
+  doc.one.set('.about-launcher', button);
+  ids.set('about-tools', tools);
+  assert.equal(initAboutLauncher(), undefined);
+  tools.showPopover = () => {};
+  media.matches = true;
+  win.matchMedia = () => media;
+  win.innerWidth = 400;
+  win.innerHeight = 800;
+  button.getBoundingClientRect = () => ({ left: 336, top: 500 });
+  button.style.setProperty = (key, value) => (button.style[key] = value);
+  button.style.removeProperty = (key) => delete button.style[key];
+  button.setPointerCapture = (id) => assert.equal(id, 1);
+  const send = (type, clientX = 350, clientY = 520) =>
+    button.dispatchEvent(
+      Object.assign(new globalThis.Event(type, { cancelable: true }), {
+        pointerId: 1,
+        isPrimary: true,
+        button: 0,
+        clientX,
+        clientY,
+        detail: 1,
+      })
+    );
+  const dispose = initAboutLauncher();
+  assert.equal(tools.getAttribute('popover'), 'auto');
+  send('pointerdown');
+  send('pointermove', 347, 522);
+  send('lostpointercapture');
+  assert.equal(send('click'), true);
+  send('pointerdown');
+  send('pointermove', 60, 420);
+  assert.equal(button.style['--launcher-y'], '50dvh');
+  send('lostpointercapture');
+  assert.equal(button.getAttribute('data-left'), '');
+  assert.equal(button.style['--launcher-x'], undefined);
+  assert.equal(send('click'), false);
+  media.matches = false;
+  media.dispatchEvent(new globalThis.Event('change'));
+  assert.equal(button.hidden, true);
+  assert.equal(tools.getAttribute('popover'), null);
+  dispose();
+  media.matches = true;
+  media.dispatchEvent(new globalThis.Event('change'));
+  assert.equal(button.hidden, true);
 });

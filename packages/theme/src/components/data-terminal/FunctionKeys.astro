@@ -1,4 +1,5 @@
 ---
+import { THEME } from '@anglefeint/site-config/theme';
 import { getDataLabels } from '../../scripts/data-terminal/labels.js';
 interface Props {
   locale: string;
@@ -7,9 +8,23 @@ const labels = getDataLabels(Astro.props.locale);
 const keys = [
   ['F1', 'help', labels.helpButton],
   ['F2', 'files', labels.fileBrowser],
-  ['F3', 'search', labels.search],
+  ...(THEME.SEARCH.ENABLED ? [['F3', 'search', labels.search]] : []),
   ['F4', 'random', labels.random],
   ['F5', 'graph', labels.relationMap],
+];
+const touchKeys = [
+  { pane: 'directory', label: labels.directory, path: 'M2 19V5h7l3 3h9v3M2 19l3-8h17l-3 8Z' },
+  { pane: 'files', label: labels.fileBrowser, path: 'M5 3h10l4 4v14H5ZM14 3v5h5M8 12h8M8 16h6' },
+  {
+    pane: 'graph',
+    label: labels.relationMap,
+    path: 'M10 2h4v4h-4ZM2 17h4v4H2ZM18 17h4v4h-4ZM12 6v6H4v5m8-5h8v5',
+  },
+  { pane: 'terminal', label: labels.terminal, path: 'm3 6 6 6-6 6m9 0h9' },
+  {
+    label: labels.random,
+    path: 'M12 1v4m0 14v4M1 12h4m14 0h4M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z',
+  },
 ];
 ---
 
@@ -27,11 +42,16 @@ const keys = [
     }
   </nav>
   <nav class="dt-touch-nav" aria-label={labels.commands}>
-    <button type="button" data-pane="directory">{labels.directory}</button>
-    <button type="button" data-pane="files">{labels.fileBrowser}</button>
-    <button type="button" data-pane="graph">{labels.relationMap}</button>
-    <button type="button" data-console-action="random">{labels.random}</button>
-    <button type="button" data-pane="terminal">{labels.terminal}</button>
+    {
+      touchKeys.map(({ pane, label, path }) => (
+        <button type="button" data-pane={pane} data-console-action={pane ? undefined : 'random'}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={path} />
+          </svg>
+          {label}
+        </button>
+      ))
+    }
   </nav>
   <span class="dt-footer-path">:q / Esc</span>
 </footer>

@@ -2,6 +2,10 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
+## 0.48.0 — Shared site search
+
+Update DL Data links to `/<locale>/dldata/`. Header search, terminal search and WebMCP `search_site` share the current language's index. Replace calls to `search_records`. Review [search sources and migration steps](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) before deploying.
+
 ## 0.47.0 — Multi-package manager support
 
 Use Node.js 22.12+ and one standalone schema-1 integration starter. Save your work and stop other installs, builds and development servers first. Keep the project's original manager and one matching lockfile. Never delete an existing project's lock to force detection. If a fresh template includes an npm lock, choose the intended manager before the first installation. Resolve conflicting files with the owner.
@@ -56,7 +60,7 @@ Local `ogImage` and `site.ogImage` paths now produce a JPEG under `_social/custo
 
 ## 0.44.0 — Optional DL Data examples
 
-Upgrade the project dependency to 0.44.0 or later first. Preview `npx @anglefeint/astro-theme@latest data init --dry-run` in your project, then run `npx @anglefeint/astro-theme@latest data init` to add three editable topics. Existing files are skipped. Restart the dev server after import.
+Upgrade the project dependency to 0.44.0 or later first. Preview `npx @anglefeint/astro-theme@latest data init --dry-run` in your project, then run `npx @anglefeint/astro-theme@latest data init` to add four editable topics. Existing files are skipped. Restart the dev server after import.
 
 ## 0.43.0 highlights
 
@@ -64,7 +68,7 @@ Fragment detail links get a localized JPEG from the title and excerpt, or the ex
 
 **Existing npm projects:** Merge `"css-what": "8.1.0"` into the root `package.json` overrides alongside `"fflate": "0.7.5"`. Keep any other overrides. Run `npm install` and `npm audit`, then rebuild after upgrading. The new starter supplies both overrides. Installing the theme alone does not update root overrides. The theme also raises the minimum `node-html-parser` version to 9.0.20.
 
-The experimental DL Data page opens at `/<locale>/data/` from the header or About sidebar. Disable it with `theme.dlData.enabled: false` if this conflicts with a custom route. New starters organize personal configuration under `src/settings/`. Inline configuration remains supported. Review `npx @anglefeint/astro-theme@latest config split --dry-run` before opting into migration. See the [upgrade guide](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md).
+The experimental DL Data page opens at `/<locale>/dldata/` from the header or About sidebar. Disable it with `theme.dlData.enabled: false` if this conflicts with a custom route. New starters organize personal configuration under `src/settings/`. Inline configuration remains supported. Review `npx @anglefeint/astro-theme@latest config split --dry-run` before opting into migration. See the [upgrade guide](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md).
 
 ## Fragment details and terminal preview paging
 
@@ -293,11 +297,13 @@ About exports its public biography, contact links and reachable AI text popup, e
 
 The matching starter also preconfigures the build-only `@anglefeint/astro-theme/machine-readable` integration. Normal builds generate `/llms.txt`, per-language indexes/full-text bundles and article Markdown companions, with discovery links in article HTML. Site identity, URLs, languages and public metadata come from existing settings/pages; no extra configuration or server is needed. Custom integrations can call `machineReadable({ title, description })` in `astro.config.mjs`. Remove the old `public/llms.txt` placeholder when migrating; user-authored conflicting files are never overwritten. Exports skip noindex pages and exclude navigation/player/decorative content; `search: false` controls site search, not public Markdown. Files are available after build/preview, not during dev. See [UPGRADING.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) for existing projects.
 
-## Static article search
+## Static site search
 
-Register `import search from '@anglefeint/astro-theme/search'` in Astro's integrations with `search({ enabled: THEME.SEARCH.ENABLED })`. After build, the integration writes `pagefind/` into Astro's output directory. The package owns the dependency, indexing hook and dialog; the starter supplies configuration and integration registration. Only `BlogPost` panels marked `data-anglefeint-search` are indexed, limited to title, subtitle and body. Frontmatter `search: false` excludes an article. The default `theme.search.enabled: true` controls both UI and indexing.
+The header, DL Data terminal and WebMCP `search_site` share a language-specific Pagefind index. Set `theme.search.enabled` to control indexing and the header. The three `theme.search.sources` flags (`articles`, `fragments`, `dlData`) default to true. Article frontmatter `search: false` still excludes individual posts. Only public, listed DL Data records are indexed. Personal data stays local.
 
-Indexes load only after opening search, using the current HTML language. Full search works in build + preview and deployed static output. Dev mode displays instructions. This integration targets static output and requires no search server.
+Search by text, URL, slug or ID. Try `search start-here`, then `vi start-here.md` to read indexed text or `open start-here.md` to navigate. Tab completes filenames. Disabling site search also turns off the terminal search command and WebMCP `search_site`.
+
+Run `npm run build` to refresh the static index used by dev and preview. Deploy `pagefind/` with the built pages.
 
 ## Tag browsing
 

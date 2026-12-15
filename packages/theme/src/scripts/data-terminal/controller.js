@@ -1,5 +1,7 @@
-import { navigationParams, navigationUrl } from './navigation.js';
-import { initialState, visibleRecords, inDirectory, primaryCategory } from './model.js';
+import { searchFiles } from '../../search/client.js';
+import { createSiteSearch } from './site-search.js';
+import { createNavigation, resolveRoute } from './navigation/index.js';
+import { visibleRecords, inDirectory, primaryCategory } from './model.js';
 import { getDataLabels } from './labels.js';
 import { decorateRecords, recordsForNode } from './atlas/knowledge.js';
 import { readPreferences, writePreferences } from './personal/preferences.js';
@@ -14,7 +16,7 @@ import { mountFunctionKeys } from './function-keys.js';
 import { createTerminal } from '../terminal/controller.js';
 let disposeTerminal;
 
-export function initDataTerminal() {
+export function initDataTerminal({ searchIndex } = {}) {
   disposeTerminal?.();
   const root = document.querySelector('[data-terminal]');
   const payload = document.getElementById('dl-data-payload');
@@ -51,48 +53,27 @@ export function initDataTerminal() {
   let session;
   let sourceTabs;
   const docked = new Map();
-  const landing =
-    !location.pathname.slice(base.length) && !navigationParams(new URL(location.href)).size;
-  const panes = mountPanes(root, events.signal, landing ? 'directory' : 'files');
+  const navigation = createNavigation({ base, signal: events.signal, restore: restoreRoute });
+  const searchRoot = document.querySelector('[data-search]');
+  const siteSearch = searchRoot ? createSiteSearch(records, searchIndex) : undefined;
+  const searchLabels = searchRoot && JSON.parse(searchRoot.dataset.labels);
+  const searchError = searchLabels?.error;
+  const findFile = (id) =>
+    state.searchResults?.find((r) => r.recordId === id) ?? records.find((r) => r.recordId === id);
+  const model = { siteSearch, records, topics, knowledge, initialId, defaultCategory };
+  const initialRoute = navigation.read();
+  let state = resolveRoute(initialRoute, model);
+  const panes = mountPanes(root, events.signal, initialRoute.pane, switchPane);
   let opening = false;
-  const readState = () => {
-    const url = new URL(location.href);
-    const params = navigationParams(url);
-    const id =
-      params.get('local') ||
-      params.get('record') ||
-      decodeURIComponent(url.pathname.slice(base.length).replace(/\/$/, ''));
-    const next = initialState(records, id || initialId);
-    if (!id) next.category = defaultCategory ?? topics[0]?.category ?? '';
-    if (params.get('cwd') === '/') {
-      next.cwd = '/';
-      next.category = '';
-    }
-    next.atlasView = params.get('view') || '';
-    next.nodeId = params.get('node') || '';
-    if (next.nodeId) next.recordFilter = recordsForNode(records, knowledge, next.nodeId);
-    const query = params.get('q');
-    if (query) return { ...next, mode: 'search', query };
-    const directory = params.get('dir');
-    if (
-      directory === '' ||
-      directory === 'user-' ||
-      topics.some((topic) => topic.category === directory) ||
-      records.some((r) => r.category === directory)
-    )
-      next.category = directory;
-    if (next.cwd === '/') next.category = '';
-    if (next.cwd !== '/') next.cwd = directoryPath(next.category);
-    return next;
-  };
   let revealedTreeSelection;
   let searchResultsKey;
-  let state = readState();
   let beforeSearch = window.history.state?.dlBeforeSearch;
 
-  const initialMatches = visibleRecords(records, state);
-  if (!initialMatches.some((record) => record.recordId === state.currentId))
-    state.currentId = initialMatches[0]?.recordId || '';
+  function switchPane(pane) {
+    if (pane === 'directory' && state.mode === 'search') return exitSearch(pane);
+    if (pane === root.dataset.pane) return;
+    applyState(state, { pane });
+  }
   function renderFooter() {
     const reading = root.hasAttribute('data-terminal-reading');
     root.querySelectorAll('[data-console-action]').forEach((button) => {
@@ -140,7 +121,7 @@ export function initDataTerminal() {
         $('[data-results]').replaceChildren(
           ...matches.map((r) => {
             const a = document.createElement('a');
-            a.href = opensExternally(r) ? sourceUrl(r) : `${base}${r.recordId}/`;
+            a.href = r.siteUrl || (opensExternally(r) ? sourceUrl(r) : `${base}${r.recordId}/`);
             if (opensExternally(r)) {
               a.target = '_blank';
               a.rel = 'noopener noreferrer';
@@ -179,18 +160,23 @@ export function initDataTerminal() {
     }
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
       const href = new URL(link.href);
-      const index = href.pathname.indexOf('/data/');
+      const index = href.pathname.indexOf('/dldata/');
       if (index >= 0) {
-        href.pathname = href.pathname.slice(0, index) + path.slice(path.indexOf('/data/'));
+        href.pathname = href.pathname.slice(0, index) + path.slice(path.indexOf('/dldata/'));
         link.href = href.href;
       }
     });
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
   }
-  function applyState(next, { preserveSection = false } = {}) {
+  function applyState(next, { preserveSection = false, pane = root.dataset.pane || 'files' } = {}) {
     if (events.signal.aborted) return;
     const previous = state;
-    if (next.mode === 'search' && previous.mode !== 'search') beforeSearch = previous;
+    // Revisit the query if the user changes panes while a shared link is loading.
+    const loading = next.query && siteSearch && !siteSearch.results(next.query);
+    if (next.mode === 'search' && previous.mode !== 'search') {
+      beforeSearch = previous;
+      next = { ...next, atlasView: '' };
+    }
     if (next.mode !== 'search') beforeSearch = undefined;
     if (next.category !== previous.category)
       next = {
@@ -199,23 +185,26 @@ export function initDataTerminal() {
         atlasView: preserveSection ? next.atlasView : '',
       };
     const matches = visibleRecords(records, next);
-    if (
-      next.mode === 'search' &&
-      root.dataset.pane &&
-      (previous.query !== next.query || previous.mode !== next.mode)
-    )
-      panes.show('files');
-    state = matches.some((record) => record.recordId === next.currentId)
+    const searching =
+      next.mode === 'search' && (previous.query !== next.query || previous.mode !== next.mode);
+    if (searching) pane = 'files';
+    const selected = matches.some((record) => record.recordId === next.currentId)
       ? next
       : { ...next, currentId: matches[0]?.recordId || '' };
-    if (JSON.stringify(previous) !== JSON.stringify(state)) {
-      const url = navigationUrl(state, records, base, location.href);
-      window.history.pushState(beforeSearch ? { dlBeforeSearch: beforeSearch } : null, '', url);
+    if (
+      JSON.stringify(previous) !== JSON.stringify(selected) ||
+      (panes.mobile && pane !== root.dataset.pane)
+    ) {
+      const route = navigation.push(selected, pane, beforeSearch);
+      state = resolveRoute(route, model);
+      panes.sync(route.pane);
+      if (!panes.mobile && searching && root.dataset.pane) panes.select('files');
     }
     render();
     updateHead();
+    if (loading) void hydrateSearch(navigation.read());
     if (session) terminal?.setPrompt(session.prompt);
-    announcement.textContent = records.find((r) => r.recordId === state.currentId)?.title || '';
+    announcement.textContent = findFile(state.currentId)?.title || '';
   }
   const externalConfirmation = createExternalConfirmation({ root, labels, signal: events.signal });
   const sourceWindow = {
@@ -251,12 +240,12 @@ export function initDataTerminal() {
       return (await sourceTabs.command(command)) || { lines: [] };
     },
   };
-  function selectRecord(id) {
+  function selectRecord(id, pane = root.dataset.pane || 'files') {
     if (!id || id === state.nodeId) {
       applyState({ ...state, nodeId: '', recordFilter: undefined });
       return;
     }
-    const record = records.find((entry) => entry.recordId === id);
+    const record = findFile(id);
     if (!record) {
       if (knowledge.entities.some((entity) => entity.id === id))
         applyState({
@@ -267,20 +256,23 @@ export function initDataTerminal() {
       return;
     }
     const matches = visibleRecords(records, state);
-    if (matches.includes(record)) applyState({ ...state, currentId: id });
+    if (matches.includes(record)) applyState({ ...state, currentId: id }, { pane });
     else if (inDirectory(record, state.category))
-      applyState({ ...state, currentId: id, nodeId: '', recordFilter: undefined });
+      applyState({ ...state, currentId: id, nodeId: '', recordFilter: undefined }, { pane });
     else {
-      applyState({
-        ...state,
-        currentId: id,
-        mode: 'browse',
-        query: '',
-        nodeId: '',
-        recordFilter: undefined,
-        category: primaryCategory(record),
-        cwd: directoryPath(primaryCategory(record)),
-      });
+      applyState(
+        {
+          ...state,
+          currentId: id,
+          mode: 'browse',
+          query: '',
+          nodeId: '',
+          recordFilter: undefined,
+          category: primaryCategory(record),
+          cwd: directoryPath(primaryCategory(record)),
+        },
+        { pane }
+      );
       void session?.sync(state).then(() => terminal?.setPrompt(session.prompt));
     }
     root.querySelectorAll('[data-file-id]').forEach((row) => {
@@ -288,6 +280,7 @@ export function initDataTerminal() {
     });
   }
   const explorer = createNativeExplorer({
+    isMobile: () => panes.mobile,
     signal: events.signal,
     records,
     topics,
@@ -304,7 +297,7 @@ export function initDataTerminal() {
     openWindow: (kind) => {
       const view = docked.get(kind);
       if (view) {
-        panes.show(kind);
+        panes.select(kind);
         view.render();
         $(`[data-docked-${kind}]`)?.focus({ preventScroll: true });
         $(`[data-docked-${kind}]`)?.scrollIntoView?.({ block: 'nearest' });
@@ -343,6 +336,8 @@ export function initDataTerminal() {
   });
   const makeSession = () =>
     createDataTerminalSession({
+      siteSearch,
+      searchError,
       records,
       topics,
       personal,
@@ -377,12 +372,17 @@ export function initDataTerminal() {
     labels: terminalLabels,
     onCommand: (input) => session.execute(input),
     onComplete: (input) => {
-      const result = session.completion(input);
-      if (result.candidates.length > 1)
-        terminal.write(
-          result.candidates.slice(0, 20).join('  ') + (result.candidates.length > 20 ? ' …' : '')
-        );
-      return result.input;
+      const complete = (files) => {
+        const result = session.completion(input, files);
+        if (result.candidates.length > 1)
+          terminal.write(
+            result.candidates.slice(0, 20).join('  ') + (result.candidates.length > 20 ? ' …' : '')
+          );
+        return result.input;
+      };
+      return siteSearch && /^search\s/i.test(input)
+        ? searchFiles().then(complete, () => complete())
+        : complete();
     },
     onModeChange: (mode) => {
       root.toggleAttribute('data-terminal-reading', mode === 'reader');
@@ -391,9 +391,19 @@ export function initDataTerminal() {
     },
     signal: events.signal,
   });
-  mountFunctionKeys({ root, terminal, signal: events.signal, switchPane: panes.invoke });
-  on($('[data-touch-search]'), 'click', () => terminal.setInput('search '));
-  on($('.dt-skip'), 'click', () => panes.mobileShow('terminal'));
+  mountFunctionKeys({
+    root,
+    terminal,
+    searchEnabled: Boolean(siteSearch),
+    signal: events.signal,
+    switchPane: panes.invoke,
+  });
+  if (siteSearch) on($('[data-touch-search]'), 'click', () => terminal.setInput('search '));
+  on($('.dt-skip'), 'click', (event) => {
+    event.preventDefault();
+    if (panes.mobile) switchPane('terminal');
+    terminal.setFocused(true);
+  });
   const toggle = $('[data-console-toggle]');
   function expandConsole(expanded) {
     root.toggleAttribute('data-console-expanded', expanded);
@@ -438,18 +448,18 @@ export function initDataTerminal() {
         void session.execute(`open ${link.dataset.open}`);
         return;
       }
-      panes.mobileShow('files');
-      selectRecord(link.dataset.open);
+      selectRecord(link.dataset.open, 'files');
     }
     if (event.target.closest('[data-restore-pane]')) panes.reset();
     if (event.target.closest('[data-reset]')) exitSearch();
   });
-  function exitSearch() {
+  function exitSearch(pane = 'files') {
     if (state.mode !== 'search') return;
     const target = beforeSearch ?? { ...state, mode: 'browse', query: '', atlasView: '' };
-    panes.reset();
-    applyState(target, { preserveSection: true });
+    if (!panes.mobile) panes.reset();
+    applyState(target, { preserveSection: true, pane });
     void session.sync(state).then(() => terminal.setPrompt(session.prompt));
+    if (pane === 'directory') return;
     $('[data-docked-files]')?.focus({ preventScroll: true });
     $('[data-file-id][aria-pressed="true"]')?.scrollIntoView?.({ block: 'nearest' });
   }
@@ -510,22 +520,36 @@ export function initDataTerminal() {
     // Expanding a topic is a tree-only action; selecting a file owns record navigation.
     summary.parentElement.open = !summary.parentElement.open;
   });
-  on(window, 'popstate', async () => {
-    beforeSearch = window.history.state?.dlBeforeSearch;
-    panes.reset();
-    state = readState();
-    const matches = visibleRecords(records, state);
-    if (!matches.some((record) => record.recordId === state.currentId))
-      state.currentId = matches[0]?.recordId || '';
-    await session.sync(state);
-    if (events.signal.aborted) return;
-    terminal.setPrompt(session.prompt);
-    opening = false;
-    if (!location.pathname.slice(base.length).replace(/\/$/, '')) sourceWindow.hide();
+  async function hydrateSearch(route) {
+    if (!route.query || !siteSearch || siteSearch.results(route.query)) return;
+    const current = state;
+    const heading = $('[data-results-title]');
+    heading.textContent = searchLabels.loading;
+    try {
+      await siteSearch.load(route.query);
+      if (events.signal.aborted || state !== current) return;
+      state = resolveRoute(route, model);
+      render();
+    } catch {
+      if (state === current) {
+        heading.textContent = searchError;
+        terminal.write(searchError);
+      }
+    }
+  }
+  function restoreRoute(route, previousSearch) {
+    beforeSearch = previousSearch;
+    state = resolveRoute(route, model);
+    panes.restore(route.pane);
+    sourceWindow.hide();
     render();
     updateHead();
-    announcement.textContent = records.find((r) => r.recordId === state.currentId)?.title || '';
-  });
+    announcement.textContent = findFile(state.currentId)?.title || '';
+    void hydrateSearch(route);
+    void session.sync(state).then(() => {
+      if (!events.signal.aborted) terminal.setPrompt(session.prompt);
+    });
+  }
   function renderPersonal(personalData) {
     if (events.signal.aborted) return;
     const allTopics = [
@@ -572,7 +596,7 @@ export function initDataTerminal() {
         }
       }
     }
-    state = readState();
+    state = resolveRoute(navigation.read(), model);
     if (state.nodeId && !knowledge.entities.some((entity) => entity.id === state.nodeId))
       state = { ...state, nodeId: '', recordFilter: undefined };
     session = makeSession();
@@ -595,7 +619,9 @@ export function initDataTerminal() {
   render();
   // Show a real directory listing, without a simulated connection or startup delay.
   void personal.ready.then(() => {
-    if (!events.signal.aborted) void terminal.run('ls -l');
+    if (events.signal.aborted) return;
+    if (!state.query) void terminal.run('ls -l');
+    else void hydrateSearch(navigation.read());
   });
   const dispose = () => {
     events.abort();

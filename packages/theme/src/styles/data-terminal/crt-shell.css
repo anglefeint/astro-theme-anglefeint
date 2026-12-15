@@ -91,7 +91,7 @@ html body.data-terminal-page {
     padding: 4px 0;
   }
   .data-terminal-page .dt-crt-glass > .dt-system {
-    padding: 0 4px 4px;
+    padding: 0 0 4px;
   }
   .dt-crt-machine::after {
     bottom: 8px;

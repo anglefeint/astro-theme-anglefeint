@@ -1,3 +1,4 @@
+import { fastUnit, randomIndex } from '../../utils/random/index.js';
 import { MATRIX_CHARACTERS as alphabet, MATRIX_CODE_FONT } from '../matrix-glyphs.js';
 // Texture canvases and flow roles are independent of WebGL ownership.
 export function resolvePassageQuality(width, height, pixelRatio = 1) {
@@ -11,7 +12,7 @@ export function resolvePassageQuality(width, height, pixelRatio = 1) {
   });
 }
 
-export function createMaterials(width, random = Math.random, quality) {
+export function createMaterials(width, random = fastUnit, quality) {
   const density = quality?.glyphStep ?? 1;
   const makeTexture = (kind) => {
     const size = quality?.textureSize ?? (width < 721 ? 512 : 1024);
@@ -33,7 +34,7 @@ export function createMaterials(width, random = Math.random, quality) {
         const pulse = Math.max(0, 1 - run / length);
         const alpha = featured ? 0.35 + pulse * 0.55 : 0.12 + random() * 0.18;
         ink.fillStyle = featured && pulse > 0.82 ? '#bbffcc' : `rgba(60,255,85,${alpha})`;
-        ink.fillText(alphabet[Math.floor(random() * alphabet.length)], x, y + 8);
+        ink.fillText(alphabet[randomIndex(alphabet.length, random)], x, y + 8);
       }
       if (featured) {
         ink.fillStyle = 'rgba(45,255,80,0.08)';
@@ -45,14 +46,14 @@ export function createMaterials(width, random = Math.random, quality) {
       const x = random() * 1024;
       const start = random() * 250;
       const length = 300 + random() * 700;
-      const glyphSize = 20 + Math.floor(random() * 11);
+      const glyphSize = 20 + randomIndex(11, random);
       ink.font = `bold ${glyphSize}px ${MATRIX_CODE_FONT}`;
       ink.shadowColor = '#30ff65';
       ink.shadowBlur = 2;
       for (let y = start; y < Math.min(1024, start + length); y += glyphSize + 2) {
         const pulse = (y - start) / length;
         ink.fillStyle = pulse < 0.18 ? '#caffd0' : `rgba(65,255,90,${0.95 - pulse * 0.4})`;
-        ink.fillText(alphabet[Math.floor(random() * alphabet.length)], x, y);
+        ink.fillText(alphabet[randomIndex(alphabet.length, random)], x, y);
       }
       ink.shadowBlur = 0;
     }
@@ -101,7 +102,7 @@ export function createMaterials(width, random = Math.random, quality) {
   metalInk.fillStyle = 'rgba(70,255,115,0.45)';
   for (let x = 4; x < 128; x += 13)
     for (let y = 35; y < 95; y += 9)
-      metalInk.fillText(alphabet[Math.floor(random() * alphabet.length)], x, y);
+      metalInk.fillText(alphabet[randomIndex(alphabet.length, random)], x, y);
 
   return [
     ...Array.from({ length: 8 }, (_, i) => ({

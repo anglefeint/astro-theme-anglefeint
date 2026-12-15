@@ -1,3 +1,6 @@
+import { advanceTrail, paintTail } from '../packages/theme/src/effects/matrix-rain/trail.js';
+import { glyphPadding } from '../packages/theme/src/effects/matrix-rain/glyph-padding.js';
+import { randomIndex } from '../packages/theme/src/utils/random/index.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -194,6 +197,11 @@ function harness(
   const media = { matches: fine };
   const sandbox = vm.createContext({
     Math: math,
+    advanceTrail,
+    paintTail,
+    glyphPadding,
+    fastUnit: math.random,
+    randomIndex,
     chars: MATRIX_CHARACTERS,
     matrixFont: MATRIX_CODE_FONT,
     createHeadGlyphCache: withFonts ? makeHeadCache : createHeadGlyphCache,
@@ -281,10 +289,10 @@ function harness(
       doc.emit('mousemove', { clientX: x, clientY: y });
     },
     leave: () => doc.emit('pointerleave'),
-    resize() {
-      win.innerWidth = Math.round(width * 0.8);
-      win.innerHeight = Math.round(height * 0.7);
-      win.devicePixelRatio = 3;
+    resize(w = Math.round(width * 0.8), h = Math.round(height * 0.7), ratio = 3) {
+      win.innerWidth = w;
+      win.innerHeight = h;
+      win.devicePixelRatio = ratio;
       canvas.bounds = { width: win.innerWidth, height: win.innerHeight, left: 24, top: 36 };
       win.emit('resize');
     },
@@ -375,7 +383,8 @@ test('offscreen clipping preserves visible draw order, randomness and frame subs
   before.control.start();
   after.control.start();
   for (let frame = 1; frame <= 600; frame++) {
-    if (frame === 300) {
+    // Compare the synchronous reference on a paint tick. Skipped ticks are tested separately.
+    if (frame === 301) {
       before.resize();
       after.resize();
     }
@@ -417,7 +426,7 @@ for (const options of [
     for (let i = 0; i < 480; i++) {
       if (i === 80) both((run) => run.control.pause());
       if (i === 86) both((run) => run.control.resume());
-      if (i === 180) both((run) => run.resize());
+      if (i === 184) both((run) => run.resize());
       if (i === 240) both((run) => run.setFine(false));
       if (i === 260) after.setFine(options.fine);
       if (i === 300) both((run) => run.unsubscribe());
@@ -444,3 +453,35 @@ for (const options of [
     compare();
   });
 }
+
+test('resize bursts commit once on a painted frame and preserve columns on height and DPR changes', () => {
+  const f = harness(optimized, {
+    width: 320,
+    height: 180,
+    dpr: 1,
+    fine: false,
+    sizing: 'viewport',
+    fps: 45,
+  });
+  f.control.start();
+  const initial = f.snapshot();
+  for (let i = 0; i < 10; i++) f.resize(320, 200 + i, 2);
+  f.step(100);
+  const first = f.snapshot();
+  assert.equal(first.random, initial.random);
+  assert.deepEqual(first.backing, [640, 418]);
+  assert.equal(first.paints.filter((p) => p[0] === 'transform').length, 1);
+  f.resize(320, 209, 2);
+  f.step(135);
+  const same = f.snapshot();
+  assert.ok(!same.paints.some((p) => p[0] === 'transform'));
+  for (let i = 0; i < 10; i++) f.resize(400 + i, 240, 1);
+  f.step(140);
+  assert.deepEqual(f.snapshot(), { ...same, paints: [] });
+  f.step(170);
+  const changed = f.snapshot();
+  assert.deepEqual(changed.backing, [409, 240]);
+  assert.equal(changed.paints.filter((p) => p[0] === 'transform').length, 1);
+  assert.ok(changed.paints.some((p) => p[0] === 'glyph'));
+  f.control.dispose();
+});

@@ -66,6 +66,15 @@ for (const filePath of aboutPages) {
     continue;
   }
 
+  // Earlier package builds combined the keyboard and Help.
+  if (
+    modalContent.help.type === 'guide' &&
+    (!html.includes('id="about-guide"') ||
+      !html.includes('data-modal="keyboard"') ||
+      modalContent.keyboard?.type !== 'keyboard')
+  )
+    errors.push(`${filePath}: missing About guide or standalone keyboard.`);
+
   const aiBody = modalContent.ai?.body;
   if (typeof aiBody !== 'string' || aiBody.trim().length === 0) {
     errors.push(`${filePath}: runtime config has empty AI modal content.`);

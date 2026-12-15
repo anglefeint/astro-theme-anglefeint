@@ -49,18 +49,25 @@ for (const viewport of [
       await page.keyboard.press('Escape');
       await expect(page.locator('#hacker-modal')).toHaveAttribute('aria-hidden', 'true');
     } else {
+      const launcher = page.locator('.about-launcher');
+      await expect(launcher).toBeVisible();
+      await launcher.click();
       await expect(page.locator('.hacker-sidebar [data-modal]')).toHaveCount(5);
-      for (const tool of await page.locator('.hacker-sidebar [data-modal]').all()) {
-        if ((await tool.getAttribute('data-modal')) === 'decryptor')
-          await expect(tool).toBeVisible();
-        else await expect(tool).toBeHidden();
-      }
+      await page.locator('[data-modal="help"]').click();
+      await expect(page.locator('.about-guide')).toContainText('AI Reading');
+      await page.keyboard.press('Escape');
+      await launcher.click();
+      await page.locator('[data-modal="keyboard"]').click();
+      await page.locator('[data-code="KeyA"]').click();
+      await expect(page.locator('#keyboard-char-count')).toHaveText('1');
+      await page.keyboard.press('Escape');
+      await launcher.click();
       await expect(page.locator('[data-oracle]')).toBeVisible();
       await page.locator('[data-oracle]').click();
       await expect(page.locator('.oracle-passage.is-static')).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(page.locator('.oracle-passage')).toHaveCount(0);
-      await expect(page.locator('[data-oracle]')).toBeFocused();
+      await expect(launcher).toBeFocused();
       const contact = page
         .locator('main a[href^="mailto:"], main a[href^="https://github.com/"]')
         .first();

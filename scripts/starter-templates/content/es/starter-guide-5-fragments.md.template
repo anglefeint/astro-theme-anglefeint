@@ -184,7 +184,7 @@ npm run preview
 
 doctor incluye preparación local de imágenes, verificaciones y compilación; no repitas build inmediatamente después. Usa preview compilado para comprobar enlaces/posición, imágenes y diálogos si están configurados. Preview no publica: despliega los archivos estáticos actualizados.
 
-Fragments no entra en la búsqueda de artículos ni en su RSS. La compilación genera `/zh/fragments/index.md` del idioma (sustituye `zh` para otros), con fragments públicos, IDs, fechas, cuerpos y enlaces estables; lo incluye en los índices para IA. Es una salida pública, no copia privada; excluye comentarios.
+La búsqueda incluye cada Fragment por defecto. El RSS de artículos los excluye. La compilación genera `/zh/fragments/index.md` del idioma (sustituye `zh` para otros), con fragments públicos, IDs, fechas, cuerpos y enlaces estables; lo incluye en los índices para IA. Es una salida pública, no copia privada; excluye comentarios.
 
 - Falta la lista: revisa Fragments y el idioma destino.
 - Falta el avatar: comprueba contenido del idioma actual; otro idioma no lo rellena.

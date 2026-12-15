@@ -9,14 +9,13 @@ test('keyboard article focus enhances cover reflection without pointer hover', a
   await page.mouse.move(0, 0);
   const link = page.locator('.archive-post-link').first();
   const cover = page.locator('.blog-entry .img-wrapper').first();
-  await page.locator('[data-blog-view="cards"]').focus();
-  await page.keyboard.press('Tab');
+  await page.locator('.blog-view-grip').focus();
   await page.keyboard.press('Tab');
   await expect(link).toBeFocused();
   await expect
     .poll(() => cover.evaluate((element) => getComputedStyle(element, '::after').opacity))
     .toBe('1');
-  await page.locator('[data-blog-view="cards"]').focus();
+  await page.locator('.blog-view-grip').focus();
   await expect
     .poll(() => cover.evaluate((element) => getComputedStyle(element, '::after').opacity))
     .toBe('0.65');
@@ -24,7 +23,13 @@ test('keyboard article focus enhances cover reflection without pointer hover', a
 
 test('list tags navigate to their archive independently of the article', async ({ page }) => {
   await page.goto('/en/blog/');
+  await page.locator('.blog-view-grip').click();
   await page.locator('[data-blog-view="list"]').click();
+  await expect(page.locator('.blog-view-toolbar')).toBeVisible();
+  await page.locator('[data-blog-view="cards"]').click();
+  await page.locator('[data-blog-view="list"]').click();
+  await page.locator('.blog-view-grip').click();
+  await expect(page.locator('.blog-view-toolbar')).toBeHidden();
   const tag = page.locator('.archive-tags a').first();
   const href = await tag.getAttribute('href');
   await tag.click();
@@ -42,7 +47,9 @@ test('archive view persists across reloads, locales and tag archives', async ({ 
   const hrefs = await browser
     .locator('li .archive-post-link')
     .evaluateAll((links) => links.map((a) => a.href));
+  await page.locator('.blog-view-grip').click();
   await page.locator('[data-blog-view="list"]').click();
+  await expect(page.locator('.blog-view-toolbar')).toBeVisible();
   await expect(browser).toHaveAttribute('data-view', 'list');
   await expect(browser.locator('.img-wrapper').first()).toBeHidden();
   await expect(browser.locator('.archive-index').first()).toBeHidden();
@@ -70,7 +77,9 @@ test('archive view persists across reloads, locales and tag archives', async ({ 
 
 test('list ranges and row numbers continue on the next static page', async ({ page }) => {
   await page.goto('/en/blog/');
+  await page.locator('.blog-view-grip').click();
   await page.locator('[data-blog-view="list"]').click();
+  await expect(page.locator('.blog-view-toolbar')).toBeVisible();
   const firstCount = await page.locator('.blog-cards > li').count();
   expect(firstCount).toBe(10);
   expect((firstCount - 1) % 3).toBe(0);
@@ -95,7 +104,9 @@ test('switching works when local storage is blocked', async ({ page }) => {
     });
   });
   await page.goto('/en/blog/');
+  await page.locator('.blog-view-grip').click();
   await page.locator('[data-blog-view="list"]').click();
+  await expect(page.locator('.blog-view-toolbar')).toBeVisible();
   await expect(page.locator('[data-blog-browser]')).toHaveAttribute('data-view', 'list');
   await page.reload();
   await expect(page.locator('[data-blog-browser]')).toHaveAttribute('data-view', 'cards');

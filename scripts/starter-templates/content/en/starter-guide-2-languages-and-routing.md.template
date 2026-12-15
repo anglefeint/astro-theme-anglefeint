@@ -183,7 +183,7 @@ doctor includes checks and a build; do not immediately repeat check or build aft
 
 ### Why does search not find my post in dev?
 
-The full-text index is generated during building. `npm run dev` shows a development notice in the search interface. Search for a sentence from the body in the built preview to check full search and article navigation.
+Dev reads the most recent build. Run `npm run build` after editing content, then search for a sentence in the article.
 
 By default, search covers article titles and bodies in the current language. Add `search: false` to frontmatter to exclude one post; omission includes it. This does not remove it from lists, RSS, sitemap or public links. Global `theme.search.enabled: false` disables both the entry point and index generation.
 

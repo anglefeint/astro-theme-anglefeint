@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { Buffer } from 'node:buffer';
 import path from 'node:path';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const check = (result) => {
   if (result.errors?.length) throw new Error(result.errors.join('\n'));
@@ -30,11 +30,38 @@ export async function writeSearchIndex(index, outputPath) {
   return count;
 }
 
-/** Build-only integration: the deployed site needs no Node process. */
+/** Static search integration: the deployed site needs no Node process. */
 export default function search({ enabled = true } = {}) {
+  let outDir;
   return {
     name: 'anglefeint-search',
     hooks: {
+      'astro:config:done': ({ config }) => {
+        outDir = config.outDir;
+      },
+      // Serve only the last local Pagefind build in dev. Never index unpublished dev pages.
+      'astro:server:setup': ({ server }) => {
+        if (!enabled) return;
+        server.middlewares.use('/pagefind', async (req, res, next) => {
+          const file = req.url.split('?')[0];
+          if (!/^\/(?:[\w-]+\/)?[\w.-]+\.(?:js|json|pf_\w+|wasm|pagefind)$/.test(file))
+            return next();
+          try {
+            const bytes = await readFile(new URL('pagefind' + file, outDir));
+            res.setHeader(
+              'Content-Type',
+              file.endsWith('.js')
+                ? 'text/javascript'
+                : file.endsWith('.json')
+                  ? 'application/json'
+                  : 'application/octet-stream'
+            );
+            res.end(bytes);
+          } catch {
+            next();
+          }
+        });
+      },
       'astro:build:done': async ({ dir, logger }) => {
         if (!enabled) return;
         const pagefind = await import('pagefind');
@@ -49,7 +76,7 @@ export default function search({ enabled = true } = {}) {
           check(await index.addDirectory({ path: fileURLToPath(dir) }));
           const outputPath = path.join(fileURLToPath(dir), 'pagefind');
           const count = await writeSearchIndex(index, outputPath);
-          logger.info(`Indexed ${count} articles for search.`);
+          logger.info(`Indexed ${count} documents for search.`);
         } finally {
           if (index) await index.deleteIndex();
           await pagefind.close();

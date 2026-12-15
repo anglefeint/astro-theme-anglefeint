@@ -56,6 +56,10 @@ function main() {
     const required = [
       'package/tsconfig.json',
       'package/src/integration.mjs',
+      'package/src/search.mjs',
+      'package/src/search/client.js',
+      'package/src/scripts/webmcp/search.js',
+      'package/src/routes/[lang]/dldata/[...record].astro',
       'package/src/covers/prepare.mjs',
       'package/src/covers/project.mjs',
       'package/src/utils/article-author.ts',
@@ -109,6 +113,7 @@ function main() {
       'package/src/scaffold/data-init.mjs',
       'package/src/scaffold/config-transaction.mjs',
       'package/src/project/dl-topics.mjs',
+      'package/src/scaffold/data/intelligence.json',
       'package/src/scaffold/data/cypherpunk.json',
       'package/src/scaffold/data/cyberpunk.json',
       'package/src/scaffold/data/communist-espionage.json',

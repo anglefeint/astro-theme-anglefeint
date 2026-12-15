@@ -1,0 +1,231 @@
+.article-dock {
+  display: none;
+}
+@media (max-width: 720px) {
+  .article-dock {
+    position: fixed;
+    left: env(safe-area-inset-left);
+    top: 50dvh;
+    transform: translateY(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    width: 24px;
+    color: #bbe6ff;
+    background: linear-gradient(90deg, #081727f5, #102639ed);
+    border: 1px solid #7dcfff52;
+    border-left: 0;
+    border-radius: 0 10px 10px 0;
+    box-shadow:
+      2px 5px 15px #0006,
+      inset -2px 0 5px #71cfff15;
+  }
+  .article-dock > .link-actions {
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    color: inherit;
+  }
+  .article-dock .link-actions > .link-action,
+  .article-dock .ai-article-toc summary {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 40px;
+    padding: 0;
+    box-sizing: border-box;
+    color: inherit;
+    list-style: none;
+    border-radius: 0 12px 12px 0;
+  }
+  .article-dock .link-actions > .link-action {
+    height: 32px;
+    min-width: 0;
+  }
+  .article-dock .link-actions > .link-action[hidden] {
+    display: none;
+  }
+  .article-dock .link-action svg {
+    width: 15px;
+    height: 15px;
+  }
+  .article-dock .ai-article-toc {
+    margin: 0;
+    border: none;
+    background: none;
+    color: inherit;
+  }
+  .article-dock .ai-article-toc summary::-webkit-details-marker {
+    display: none;
+  }
+  .article-dock summary span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  /* Knurled crown, viewed from the side. The entire summary remains tappable. */
+  .article-dock .ai-article-toc summary::before {
+    content: '';
+    width: 12px;
+    height: 33px;
+    border-radius: 4px;
+    border: 1px solid #7eacc4;
+    background:
+      linear-gradient(90deg, #02101dc9, transparent 30%, #e0fbff73 58%, transparent 78%, #061224bf),
+      repeating-linear-gradient(180deg, #9ccde1 0 1px, #42657b 1px 2px, #162f45 2px 3px);
+    box-shadow:
+      0 1px 4px #000b,
+      inset 0 1px 2px #d7f6ff88;
+  }
+  .article-dock .ai-article-toc[open] summary::before {
+    background-position:
+      0 0,
+      0 1px;
+    border-color: #a3f6ff;
+    box-shadow: 0 0 8px #49dfff70;
+  }
+  @media (forced-colors: active) {
+    .article-dock .ai-article-toc summary::before {
+      content: '☰';
+      width: auto;
+      height: auto;
+      border: none;
+    }
+  }
+  .article-dock details[open] summary,
+  .article-dock :is(button, summary):active {
+    background: #73dbff22;
+    color: #7aeaff;
+  }
+  .article-dock .ai-article-toc nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: calc(100% + 7px);
+    box-sizing: border-box;
+    width: min(20rem, calc(100vw - 64px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    max-height: min(60dvh, calc(100dvh - 160px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #477a96 #091622;
+    padding: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 3px, #70ceff08 3px 4px),
+      radial-gradient(ellipse at top left, #123447, #071420 65%);
+    border: 1px solid #5485a0;
+    border-radius: 9px;
+    box-shadow:
+      0 12px 32px #000b,
+      inset 0 0 16px #020b1580,
+      0 0 12px #45bfff21;
+    scroll-padding-top: 3rem;
+  }
+  .article-dock .outline-monitor {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 14px;
+    color: #b5e7fc;
+    font:
+      600 0.78rem/1.45 ui-monospace,
+      monospace;
+    letter-spacing: 0.08em;
+    background:
+      linear-gradient(90deg, #74e4ff var(--section-progress), #25485e var(--section-progress))
+        bottom/100% 2px no-repeat,
+      linear-gradient(100deg, #153145, #091727);
+  }
+  .article-dock .outline-monitor::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ff5968;
+    box-shadow: 0 0 7px #ff4053b0;
+  }
+  .article-dock .outline-monitor span {
+    margin-left: auto;
+    white-space: nowrap;
+    font-weight: 400;
+    color: #8fcae4;
+  }
+  .article-dock .ai-article-toc nav > ul {
+    padding: 5px 8px 8px;
+    counter-reset: chapter;
+  }
+  .article-dock .ai-article-toc nav > ul > li + li {
+    border-top: 1px dashed #7ddaff33;
+  }
+  .article-dock .ai-article-toc nav a {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 0.68rem 0.55rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #d6eaf5;
+    box-shadow: inset 2px 0 transparent;
+  }
+  .article-dock nav > ul > li > a::before {
+    counter-increment: chapter;
+    content: counter(chapter, decimal-leading-zero);
+    color: #82c2df;
+    font:
+      0.75rem ui-monospace,
+      monospace;
+    flex-shrink: 0;
+  }
+  .article-dock .ai-article-toc nav ul ul {
+    margin: 0 0 6px 1rem;
+    padding: 0;
+    border-left: 1px solid #48809b;
+  }
+  .article-dock .ai-article-toc nav ul ul a {
+    color: #a4c5db;
+    font-size: 0.84rem;
+    padding-left: 0;
+    gap: 8px;
+  }
+  .article-dock nav ul ul a::before {
+    content: '';
+    width: 12px;
+    flex-shrink: 0;
+    border-top: 1px solid #48809b;
+    transform: translateY(-0.25rem);
+  }
+  .article-dock .ai-article-toc nav a:is([aria-current], :active, :focus-visible) {
+    color: #e8fcff;
+    background: linear-gradient(90deg, #289ec547, #2cc5ff0a);
+    box-shadow: inset 2px 0 #7beaff;
+    text-shadow: 0 0 9px #65cdff66;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .article-dock details[open] nav {
+      animation: outline-in 160ms ease-out;
+    }
+    @keyframes outline-in {
+      from {
+        opacity: 0;
+        transform: translate(-7px, -50%);
+      }
+    }
+  }
+}
+.article-dock .link-action-feedback:not([hidden]) {
+  position: absolute;
+  inset: 50% auto auto calc(100% + 6px);
+  transform: translateY(-50%);
+  width: min(16rem, 65vw);
+  padding: 0.5rem;
+  border: 1px solid #5385a3;
+  background: #091622;
+}

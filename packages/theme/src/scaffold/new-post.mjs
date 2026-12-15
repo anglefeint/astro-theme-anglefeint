@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { readdir } from 'node:fs/promises';
-import { randomInt } from 'node:crypto';
+import { randomIndex } from '../utils/random/index.js';
 import { toTitleFromSlug, validatePostSlug } from './shared.mjs';
 
 export function usageNewPost() {
@@ -93,9 +93,9 @@ export async function loadDefaultCovers(defaultCoversRoot) {
   }
 }
 
-export function pickDefaultCover(defaultCovers, randomIndex = randomInt) {
+export function pickDefaultCover(defaultCovers, chooseIndex = randomIndex) {
   if (defaultCovers.length === 0) return '';
-  return defaultCovers[randomIndex(defaultCovers.length)];
+  return defaultCovers[chooseIndex(defaultCovers.length)];
 }
 
 export { validatePostSlug };

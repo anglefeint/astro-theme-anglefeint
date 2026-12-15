@@ -14,7 +14,6 @@ const NAV_KEYS = new Set([
   'Del',
   'End',
   'PgDn',
-  'Purge',
   '↑',
   '↓',
   '←',
@@ -106,13 +105,8 @@ function keyData(key) {
   return key;
 }
 
-function buildHelpKeyboardHtml(runtimeConfig) {
-  const keyboardConfig = runtimeConfig.keyboard || {};
-  const statsLabel = keyboardConfig.statsLabel || 'Stats & Achievements';
-  const typedPrefix = keyboardConfig.typedPrefix || 'You typed:';
-  const typedSuffix = keyboardConfig.typedSuffix || 'characters';
-
-  let html = '<div class="hacker-vkeyboard-wrap" id="help-keyboard">';
+function buildKeyboardHtml() {
+  let html = '<div class="hacker-vkeyboard-wrap">';
   html += '<div class="hacker-vkeyboard hacker-vkeyboard-main">';
 
   KEY_ROWS.forEach((row) => {
@@ -149,17 +143,15 @@ function buildHelpKeyboardHtml(runtimeConfig) {
   html +=
     '<div class="hacker-vkeyboard-side-row"><span class="hacker-vkey" data-code="Delete" data-key="Del">Delete</span><span class="hacker-vkey nav-end" data-code="End" data-key="End">End</span><span class="hacker-vkey" data-code="PageDown" data-key="PgDn">PgDn</span></div>';
   html += '</div>';
-  html +=
-    '<div class="hacker-vkeyboard-side-row"><span class="hacker-vkey" data-code="Purge" data-key="Purge">Purge</span></div>';
-  html += '<div class="hacker-vkeyboard-arrows-wrap">';
   html += '<div class="hacker-vkeyboard-arrows">';
   html += '<span class="hacker-vkey arr-u" data-code="ArrowUp" data-key="↑">↑</span>';
   html += '<span class="hacker-vkey arr-l" data-code="ArrowLeft" data-key="←">←</span>';
   html += '<span class="hacker-vkey arr-r" data-code="ArrowRight" data-key="→">→</span>';
   html += '<span class="hacker-vkey arr-d" data-code="ArrowDown" data-key="↓">↓</span>';
   html += '</div>';
-  html += '</div></div></div>';
-  html += `<div class="hacker-vkeyboard-stats"><span class="hacker-vkeyboard-stats-label">${statsLabel}</span><br>${typedPrefix} <span id="help-char-count">0</span> ${typedSuffix}</div>`;
+  html += '</div></div>';
+  html +=
+    '<div class="hacker-vkeyboard-stats"><span class="hacker-vkeyboard-stats-label"></span><br><span data-prefix></span> <span id="keyboard-char-count">0</span> <span data-suffix></span></div>';
   return html;
 }
 
@@ -183,14 +175,22 @@ function highlightKey(modalBody, code, lifetime) {
   }, 150);
 }
 
-export function mountHelpKeyboard(modalOverlay, modalBody, runtimeConfig) {
+export function mountKeyboard(modalOverlay, modalBody, runtimeConfig) {
   const lifetime = createLifetime();
-  let helpCharCount = 0;
-  modalBody.innerHTML = buildHelpKeyboardHtml(runtimeConfig);
+  let characterCount = 0;
+  const keyboardConfig = runtimeConfig.keyboard || {};
+  const statsLabel = keyboardConfig.statsLabel || 'Stats & Achievements';
+  const typedPrefix = keyboardConfig.typedPrefix || 'You typed:';
+  const typedSuffix = keyboardConfig.typedSuffix || 'characters';
+
+  modalBody.innerHTML = buildKeyboardHtml();
+  modalBody.querySelector('.hacker-vkeyboard-stats-label').textContent = statsLabel;
+  modalBody.querySelector('[data-prefix]').textContent = typedPrefix;
+  modalBody.querySelector('[data-suffix]').textContent = typedSuffix;
 
   const updateCount = () => {
-    const charEl = modalBody.querySelector('#help-char-count');
-    if (charEl) charEl.textContent = String(helpCharCount);
+    const charEl = modalBody.querySelector('#keyboard-char-count');
+    if (charEl) charEl.textContent = String(characterCount);
   };
 
   const onKeyClick = (keyEl) => {
@@ -200,7 +200,7 @@ export function mountHelpKeyboard(modalOverlay, modalBody, runtimeConfig) {
     const key = keyEl.getAttribute('data-key');
     if (!key) return;
     if (!NAV_KEYS.has(key) || key === 'Space') {
-      helpCharCount += 1;
+      characterCount += 1;
       updateCount();
     }
   };
@@ -223,7 +223,7 @@ export function mountHelpKeyboard(modalOverlay, modalBody, runtimeConfig) {
     event.preventDefault();
     highlightKey(modalBody, event.code, lifetime);
     if (event.key.length !== 1) return;
-    helpCharCount += 1;
+    characterCount += 1;
     updateCount();
   };
 

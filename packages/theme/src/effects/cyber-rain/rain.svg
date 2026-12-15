@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="80" viewBox="0 0 24 80">
+  <!-- 8 x 40 cells: regular (also skew), thin, fog. Each row has its own palette. -->
+  <defs>
+    <linearGradient id="warm" x2="0" y2="1">
+      <stop stop-color="#d2d0c6" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#d2d0c6" stop-opacity=".38"/>
+      <stop offset=".7" stop-color="#c3beb6" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#c3beb6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cool" x2="0" y2="1">
+      <stop stop-color="#b1cce7" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#b1cce7" stop-opacity=".4"/>
+      <stop offset=".7" stop-color="#c5bae0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c5bae0" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-25%" y="-5%" width="150%" height="110%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation=".5"/>
+    </filter>
+    <g id="row">
+      <path d="M1.5 0H4.5L6 38H0Z"/>
+      <path d="M8.5 0H11.5L12 28H8Z"/>
+      <path d="M17.5 0H20.5L22 38H16Z" filter="url(#soft)"/>
+    </g>
+  </defs>
+  <use href="#row" fill="url(#warm)"/>
+  <use href="#row" y="40" fill="url(#cool)"/>
+</svg>

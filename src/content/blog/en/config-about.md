@@ -62,7 +62,7 @@ Strings have no universal length or URL-format validation: enter suitable short 
 | `sidebar.dlData`     | string | `"DL Data"`                           | Active: DL Data sidebar button and accessible name; renaming does not change behavior.                                      | `"Data panel"`     |
 | `sidebar.ai`         | string | `"AI"`                                | Active: AI sidebar button and accessible name.                                                                              | `"My tool stack"`  |
 | `sidebar.decryptor`  | string | `"Decryptor"`                         | Active: sidebar decoder entry, not internal tool-button text.                                                               | `"Decoder tools"`  |
-| `sidebar.help`       | string | `"Help"`                              | Active: sidebar keyboard-panel entry.                                                                                       | `"Keyboard"`       |
+| `sidebar.help`       | string | `"Help"`                              | Site guide                                                                                                                  | `"Site guide"`     |
 | `sidebar.allScripts` | string | `"All Scripts"`                       | Active: sidebar article directory for the current language.                                                                 | `"All articles"`   |
 | `scriptsPath`        | string | `"/root/bash/scripts"`                | Active: displayed article-directory path, virtual-file prefix and initial terminal directory. Not a server/local disk path. | `"/home/me/notes"` |
 
@@ -97,7 +97,7 @@ Strings have no universal length or URL-format validation: enter suitable short 
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                                | Currently unused; does not change the current decoder.                                                                                    | `"Current passphrase"`                      |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                         | Currently unused; does not change the current decoder.                                                                                    | `"Master key"`                              |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                      | Currently unused; does not change the current decoder.                                                                                    | `"Transient key"`                           |
-| `modals.help.title`                       | string   | `"Help"`                                               | Conditional: keyboard-panel title.                                                                                                        | `"Keyboard panel"`                          |
+| `modals.help.title`                       | string   | `"Help"`                                               | Guide title                                                                                                                               | `"Site guide"`                              |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                               | Conditional: keyboard statistics heading; empty strings fall back to built-in English.                                                    | `"Typing statistics"`                       |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                         | Conditional: typed-character count prefix; empty strings fall back to built-in English.                                                   | `"Typed:"`                                  |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                         | Conditional: typed-character count suffix; empty strings fall back to built-in English.                                                   | `"characters"`                              |
@@ -118,11 +118,11 @@ Body strings render as ordinary text, not Markdown or HTML. Styles preserve para
 
 For `scriptsPath`, use a short absolute virtual directory starting with /, such as /home/me/notes. Avoid newlines, null characters and file-conflicting paths. Terminal paths normalize ., .. and repeated slashes. Paths over 1024 characters or with illegal control characters may prevent virtual-filesystem initialization. This neither executes a system shell nor reads arbitrary server directories. Files come from generated current-language articles and `about.md`; All Scripts is not a configurable executable-script list.
 
-The About button is inactive. Open DL Data from the main navigation when enabled. The old download animation settings have no effect. [DL Data](/en/blog/config-reference/#dl-data) · `/en/data/`
+When DL Data is enabled, open it from the About sidebar or the main navigation. [DL Data](/en/blog/config-reference/#dl-data) · `/en/dldata/`
 
 Default model/latency text in the AI panel is static display, not live model state. Replace it with accurate personal information or clearly identify it as demonstration content.
 
-The script inserts Help's three statistics strings into panel HTML. Use trusted short plain text rather than external inputs. Empty strings fall back to English rather than clearing these labels. Other About body and AI-line text use different rendering; do not assume every configuration field supports HTML.
+Help shows site features. Keyboard still uses the three statistics labels under `modals.help` as plain text. Empty labels fall back to English.
 
 Scroll toasts use whole-document progress. Once scrolling begins, each threshold fires at most once per initialization. This is neither words-read tracking nor AI processing progress; there is no public threshold or duration setting. Empty strings do not disable toasts.
 

@@ -48,12 +48,16 @@ export function validateAtlas(topics, records) {
   return topics;
 }
 export function atlasContext(records, topics, state, knowledge = { entities: [], relations: [] }) {
-  const scope = visibleRecords(records, state);
+  const scope = visibleRecords(records, state).filter((r) => !r.siteUrl);
   const current = scope.find((record) => record.recordId === state.currentId) || scope[0];
   const topic =
     state.mode !== 'search' && topics.find((entry) => entry.category === state.category);
   // The index may be filtered by a concept; the atlas remains the whole topic.
-  const atlasScope = visibleRecords(records, { ...state, recordFilter: undefined, nodeId: '' });
+  const atlasScope = visibleRecords(records, {
+    ...state,
+    recordFilter: undefined,
+    nodeId: '',
+  }).filter((r) => !r.siteUrl);
   const dates = atlasScope.filter((record) => record.published);
   const views =
     state.mode === 'search'

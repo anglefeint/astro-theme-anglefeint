@@ -49,7 +49,7 @@ test('About disposes on pagehide and restores its independent modules on bfcache
     );
     await expect.poll(() => canvas.evaluate((node) => node.width)).toBeGreaterThan(0);
   }
-  await expect(page.locator('a[data-dl-data]')).toHaveAttribute('href', '/en/data/');
+  await expect(page.locator('a[data-dl-data]')).toHaveAttribute('href', '/en/dldata/');
   await page.locator('[data-modal="decryptor"]').click();
   await expect(page.locator('.hacker-decoder-form')).toBeVisible();
   await page.keyboard.press('Escape');
@@ -81,5 +81,5 @@ test('Oracle releases the passage and restores page interaction when About is di
 test('About sidebar opens DL Data in the current language', async ({ page }) => {
   await page.goto('/zh/about/');
   await page.locator('.hacker-sidebar [data-dl-data]').click();
-  await expect(page).toHaveURL(/\/zh\/data\/$/);
+  await expect(page).toHaveURL(/\/zh\/dldata\/$/);
 });

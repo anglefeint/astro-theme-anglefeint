@@ -9,9 +9,9 @@ import {
 import { createPersonalWorkspace } from '../packages/theme/src/scripts/data-terminal/personal/workspace.js';
 import { createPersonalStore } from '../packages/theme/src/scripts/data-terminal/personal/store.js';
 import {
-  navigationParams,
+  parseRoute,
   navigationUrl,
-} from '../packages/theme/src/scripts/data-terminal/navigation.js';
+} from '../packages/theme/src/scripts/data-terminal/navigation/index.js';
 const publicData = {
   records: [{ recordId: 'AF-000001', category: 'ai', title: 'Public', tags: [], related: [] }],
   entities: [{ id: 'concept-learning', kind: 'concept', label: 'Learning' }],
@@ -141,19 +141,19 @@ test('private identifiers, personal directory names and searches remain in fragm
     atlasView: 'default',
     nodeId: 'U-CONCEPT',
   };
-  const url = navigationUrl(state, [record], '/zh/data/', 'https://example.org/zh/data/');
+  const url = navigationUrl(state, 'files', '/zh/dldata/', 'https://example.org/zh/dldata/');
   assert.equal(url.search, '');
-  assert.equal(url.pathname, '/zh/data/');
-  assert.equal(navigationParams(url).get('local'), 'U-PRIVATE');
-  assert.equal(navigationParams(url).get('dir'), 'user-secret');
+  assert.equal(url.pathname, '/zh/dldata/');
+  assert.equal(parseRoute(url, '/zh/dldata/').currentId, 'U-PRIVATE');
+  assert.equal(parseRoute(url, '/zh/dldata/').category, 'user-secret');
   const search = navigationUrl(
     { mode: 'search', query: 'private thought' },
-    [record],
-    '/zh/data/',
+    'files',
+    '/zh/dldata/',
     url.href
   );
   assert.equal(search.search, '');
-  assert.equal(navigationParams(search).get('q'), 'private thought');
+  assert.equal(parseRoute(search, '/zh/dldata/').query, 'private thought');
 });
 // Transaction fixture exercises commit timing, abort and cross-tab revision conflicts without a browser.
 function indexedFixture() {

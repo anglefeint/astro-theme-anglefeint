@@ -11,6 +11,10 @@ for (const width of [1440, 1360, 1280, 390]) {
     await page.goto('/zh/blog/starter-guide-1-configure-your-site/');
     const toc = page.locator('.ai-article-toc');
     await expect(toc).toBeVisible();
+    if (width <= 720) {
+      await expect(toc).not.toHaveAttribute('open', '');
+      await toc.locator('summary').click();
+    }
     await expect(toc).toHaveAttribute('open', '');
     const panel = page.locator('.ai-article > .prose');
     const panelBox = await panel.boundingBox();
@@ -36,7 +40,7 @@ for (const width of [1440, 1360, 1280, 390]) {
       const endBox = await toc.boundingBox();
       const endPanelBox = await panel.boundingBox();
       expect(endBox.y + endBox.height).toBeLessThanOrEqual(endPanelBox.y + endPanelBox.height + 2);
-    } else {
+    } else if (width > 720) {
       expect(tocBox.x).toBeGreaterThan(panelBox.x);
       expect(tocBox.x + tocBox.width).toBeLessThan(panelBox.x + panelBox.width);
     }
@@ -63,7 +67,11 @@ for (const width of [1440, 1360, 1280, 390]) {
     // The existing article panel animates continuously; keyboard activation is stable.
     await links.first().press('Enter');
     expect(new URL(page.url()).hash).toBe(href);
-    expect(await toc.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+    if (width <= 720) await expect(toc).not.toHaveAttribute('open', '');
+    else
+      expect(await toc.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(
+        true
+      );
     await page.goto('/zh/blog/');
     await expect(page.locator('.ai-article-toc')).toHaveCount(0);
     await page.goto('/zh/about/');
@@ -71,7 +79,7 @@ for (const width of [1440, 1360, 1280, 390]) {
   });
 }
 
-test('sidebar remains usable in a short viewport and returns inline after resizing', async ({
+test('sidebar remains usable in a short viewport and moves into the mobile dock after resizing', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 240 });
@@ -83,7 +91,7 @@ test('sidebar remains usable in a short viewport and returns inline after resizi
   const bounds = await toc.boundingBox();
   expect(bounds.height).toBeLessThan(240);
   await page.setViewportSize({ width: 390, height: 844 });
-  expect(await toc.evaluate((element) => window.getComputedStyle(element).position)).toBe('static');
+  await expect(page.locator('.article-dock .ai-article-toc')).not.toHaveAttribute('open', '');
   expect(await toc.evaluate((element) => element.scrollHeight <= element.clientHeight + 1)).toBe(
     true
   );

@@ -1,3 +1,4 @@
+import { fastUnit, randomIndex } from '../../utils/random/index.js';
 const NS = 'http://www.w3.org/2000/svg';
 const element = (name, attrs = {}) => {
   const el = document.createElementNS(NS, name);
@@ -23,7 +24,7 @@ export function mountNetworkBackground(svg, { observeResize = true } = {}) {
     last = 0,
     time = 0,
     disposed = false;
-  const random = (min, max) => min + Math.random() * (max - min);
+  const random = (min, max) => min + fastUnit() * (max - min);
   const set = (el, key, value) => el.setAttribute(key, value.toFixed(2));
   function draw() {
     for (const n of nodes) {
@@ -102,14 +103,14 @@ export function mountNetworkBackground(svg, { observeResize = true } = {}) {
         const i = row * cols + col;
         if (col + 1 < cols) connect(i, i + 1);
         if (row + 1 < rows) connect(i, i + cols);
-        if (col + 1 < cols && row + 1 < rows && Math.random() < 0.4) connect(i, i + cols + 1);
+        if (col + 1 < cols && row + 1 < rows && fastUnit() < 0.4) connect(i, i + cols + 1);
       }
     const choices = [...edges];
     for (let i = 0; i < Math.min(w <= 720 ? 3 : 7, edges.length); i++) {
-      const edge = choices.splice(Math.floor(Math.random() * choices.length), 1)[0];
+      const edge = choices.splice(randomIndex(choices.length, fastUnit), 1)[0];
       const el = element('circle', { class: 'network-background-signal', r: 2.5 });
       packets.append(el);
-      signals.push({ edge, el, duration: random(3, 6), phase: Math.random() });
+      signals.push({ edge, el, duration: random(3, 6), phase: fastUnit() });
     }
     svg.replaceChildren(wires, points, packets);
     draw();

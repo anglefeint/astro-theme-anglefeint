@@ -27,10 +27,7 @@
   margin: 0;
   background: transparent;
 }
-.data-terminal-page .dt-directory [data-category] {
-  margin-inline: 2px;
-}
-.data-terminal-page .dt-directory-chapter {
+.data-terminal-page .dt-directory :is([data-category], .dt-directory-chapter) {
   margin-inline: 2px;
 }
 @media (max-width: 1100px) {
@@ -40,6 +37,9 @@
   }
 }
 @media (max-width: 720px) {
+  .data-terminal-page .dt-directory :is([data-category], .dt-directory-chapter) {
+    margin-inline: 0;
+  }
   .data-terminal-page .dt-directory {
     border-inline-end: 0;
     border-bottom: 1px solid var(--dt-line);
@@ -103,14 +103,6 @@
   .dt-system[data-pane]:not([data-terminal-reading]) nav.dt-touch-nav {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .data-terminal-page .dt-touch-nav button {
-    justify-content: center;
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-size: 12px;
-    line-height: 1.2;
-    padding: 4px 2px;
   }
   .dt-system[data-pane] .dt-explorer-footer :is(a, button) {
     display: inline-flex;

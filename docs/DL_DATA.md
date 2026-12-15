@@ -13,7 +13,7 @@ depends_on:
   - packages/theme/src/project/dl-topics.mjs
   - packages/theme/src/scaffold/data-init.mjs
   - packages/theme/src/content-schema.ts
-  - packages/theme/src/routes/[lang]/data/[...record].astro
+  - packages/theme/src/routes/[lang]/dldata/[...record].astro
   - packages/theme/src/scripts/data-terminal/model.js
   - packages/theme/src/scripts/data-terminal/controller.js
   - packages/theme/src/scripts/data-terminal/session.js
@@ -32,7 +32,7 @@ depends_on:
   - packages/theme/src/scripts/data-terminal/atlas/model.js
   - packages/theme/src/scripts/data-terminal/atlas/views.js
   - packages/theme/src/scripts/data-terminal/atlas/knowledge.js
-  - packages/theme/src/scripts/data-terminal/navigation.js
+  - packages/theme/src/scripts/data-terminal/navigation/index.js
   - packages/theme/src/scripts/data-terminal/personal/data.js
   - packages/theme/src/scripts/data-terminal/personal/store.js
   - packages/theme/src/scripts/data-terminal/personal/workspace.js
@@ -42,20 +42,21 @@ sync_targets: [translations/docs/DL_DATA.zh-CN.md]
 
 # DL Data
 
-DL Data opens at `/<locale>/data/`; each source retains a permanent `/<locale>/data/AF-000001/` address. Since 0.46.2, the About sidebar and shared header both link to the terminal in the current language. Setting `theme.dlData.enabled` to `false` hides both links and disables the routes. The default is `true`. BaseHead and the generic filesystem/session, native input/renderer and read-only reader used by About are reused. DL Data supplies its own entries and source-window adapter; About's modal, window state, stored preferences and backdrop are not mounted.
+DL Data opens at `/<locale>/dldata/`; each source retains a permanent `/<locale>/dldata/AF-000001/` address. Interactive URLs use fragments such as `#directory`, `#files/cyberpunk?record=AF-000071`, `#atlas/cyberpunk?view=timeline`, `#terminal` and `#search?q=turing`. The fragment stores the current location. Browser history tracks changes, including mobile pane switches. The desktop keeps its multi-pane layout. The legacy data route and request query parameters are no longer navigation inputs. Since 0.46.2, the About sidebar and shared header both link to the terminal in the current language. Setting `theme.dlData.enabled` to `false` hides both links and disables the routes. The default is `true`. BaseHead and the generic filesystem/session, native input/renderer and read-only reader used by About are reused. DL Data supplies its own entries and source-window adapter; About's modal, window state, stored preferences and backdrop are not mounted.
 
 <a id="site-configuration-and-recursive-menus--2026-12-12"></a>
 
 ## Portable topics
 
-The current starter source imports three editable topics in `src/settings/dl-data.ts`. The website selects the enabled languages. Keep translations with each topic and record. Missing fields use the original text. Package upgrades leave personal settings alone.
+The current starter source imports four editable topics in `src/settings/dl-data.ts`. The website selects the enabled languages. Keep translations with each topic and record. Missing fields use the original text. Package upgrades leave personal settings alone.
 
 ```ts
+import intelligence from './dl-data/intelligence.json';
 import cypherpunk from './dl-data/cypherpunk.json';
 import cyberpunk from './dl-data/cyberpunk.json';
 import espionage from './dl-data/communist-espionage.json';
 
-export const dlData = { enabled: true, topics: [cypherpunk, cyberpunk, espionage] };
+export const dlData = { enabled: true, topics: [intelligence, cypherpunk, cyberpunk, espionage] };
 ```
 
 Create a file such as `src/settings/dl-data/research.json`, import it and add it to `topics`. A minimal topic looks like this.
@@ -79,11 +80,13 @@ Create a file such as `src/settings/dl-data/research.json`, import it and add it
 
 Menu order follows the array. The first nonempty topic opens unless `defaultTopic` or a URL selects another. Remove both the import and the entry to retire a topic. Use `topics: []` for an empty DL Data page or `enabled: false` to hide the entry and skip its routes. Restart the dev server after changing imports or topic data.
 
-Record and entity IDs must be unique across topics. The loader derives membership from `records` and `entities`. Keep references local. Optional `sections`, recursive `children`, `relations` and `views` live in the same JSON. With no views the Atlas uses a timeline. The three starter topics contain 34 records. Only the demo registers additional topics and retired permalinks.
+Record and entity IDs must be unique across topics. The loader derives membership from `records` and `entities`. Keep references local. Optional `sections`, recursive `children`, `relations` and `views` live in the same JSON. With no views the Atlas uses a timeline. The four starter topics contain 45 records. Only the demo registers additional topics and retired permalinks.
+
+On mobile, the solid green button identifies the active pane. Directory, Files, Atlas and Terminal switch views. Random is a separate action.
 
 ### Installing and editing topics
 
-The three examples are Cypherpunk (6), Evolution of Cyberpunk (10) and Communist Espionage (18). A new starter gets files through `scripts/starter-manifest.mjs`. For existing projects, see [optional import](CONFIGURATION.md#optional-dl-data-examples). The command requires theme version 0.44.0 or later. Neither ordinary upgrades nor `config split` installs the examples.
+The four examples are The Evolution of Artificial Intelligence (11), Cypherpunk (6), Evolution of Cyberpunk (10) and Communist Espionage (18). A new starter gets files through `scripts/starter-manifest.mjs`. For existing projects, see [optional import](CONFIGURATION.md#optional-dl-data-examples). The command requires theme version 0.44.0 or later. Neither ordinary upgrades nor `config split` installs the examples.
 
 - The registry controls inclusion. Keeping a JSON file on disk without registering it leaves it out of DL Data. Removing a registered topic removes its generated record pages unless the site preserves those IDs separately. Keep IDs stable when translating or renaming.
 - The package derives membership and order from `records` and `entities`. Use HTTPS for `sourceUrl`. The JSON adapter also accepts `id`, `url` and a numeric `year` in place of `recordId`, `sourceUrl` and `published`. Use the canonical fields for a full date.
@@ -126,9 +129,9 @@ Topic `translations.<locale>` supports `title`, `subtitle`, `stageTitles` (keyed
 
 Open DL Data from the shared header. Desktop shows the directory, Files, Knowledge Atlas and console together. A top-level folder expands or collapses without changing the selection. Selecting a work synchronizes the file list and Atlas. Double-click a file, press Enter, use Open or issue `open AF-000005` to read it. Entry and direct links select content without requesting an external source. External-only sources ask for confirmation.
 
-The first reader opens centered. More readers cascade and keep their own positions and tabs. Closing the last resets the cascade. Maximizing covers the shared header and footer inside the visible glass. The menu has an opaque background so terminal output cannot show through it.
+External HTML frames have a white backing for transparent pages with black text. The local reader keeps its dark surface. The first reader opens centered. More readers cascade and keep their own positions and tabs. Closing the last resets the cascade. Maximizing covers the shared header and footer inside the visible glass. The menu has an opaque background so terminal output cannot show through it.
 
-At 720px and below, opening the plain DL Data URL starts in Data Directory so readers can choose a topic. Selecting a record switches to Files. Direct record, topic and search links still start in Files. The touch bar switches among the directory, files, Atlas and terminal, and offers random discovery. Use Search in the terminal. Exit search restores the previous selection when available. On desktop F2 and F5 toggle larger views. See [visual ownership](VISUAL_SYSTEMS.md#dl-data-bodydata-terminal-page).
+At 720px and below, opening the plain DL Data URL starts in Data Directory so readers can choose a topic. Selecting a directory record switches to Files. Tap a row in Files, including a search result, once to open it. Repeating a search returns to Files even when the query is unchanged. Direct record, topic and search links still start in Files. The touch bar switches among the directory, files, Atlas and terminal, and offers random discovery. Use Search in the terminal. Exit search restores the previous selection when available. On desktop F2 and F5 toggle larger views. See [visual ownership](VISUAL_SYSTEMS.md#dl-data-bodydata-terminal-page).
 
 ## Source files
 
@@ -157,9 +160,13 @@ Personal DL Data files are not starter-managed content and upgrades must not ove
 
 `window.js` supplies `open` (without an ID), `close`, `minimize`, `maximize` and `restore` for the source pane. Close releases the active source tab, selecting another if available; minimize hides only the targeted window while preserving its loaded source and all neighbours. Open/restore reveal the window and the selected tab. Entering the vi reader hides the source window but keeps its tabs available. In the multi-window workspace, maximize enlarges only the targeted dialog within the desktop; restore returns its normal placement. The generic standalone window controller retains its guarded optional native-fullscreen implementation, but independent source dialogs use workspace maximization.
 
-DL Data-specific `open <AF-id>`, `search`, `random`, `download` and `whoami` remain in the independent model. Search results replace the left list. A download command prints an available URL, never a fake completed transfer. No application command invokes an operating-system shell.
+### Site search
 
-`controller.js` connects mouse navigation and shell state without logging mouse operations. URL parameters `q`, `dir` and the root-only `cwd=/` preserve navigation context; browser back/forward synchronizes the shell directory/prompt. Static source routes retain canonical/alternate metadata and sitemap discovery, without becoming blog articles, Pagefind entries or new AI-readable exports. Original metadata still supports search and head descriptions. About's existing nine-language terminal messages are supplied to the shared engine.
+`search start-here` uses the same language, sources and ranking as the header and WebMCP `search_site`. Tab completes indexed filenames. Try `vi start-here.md` to read indexed text or `open start-here.md` to visit the article. Fragment results use `fragment-<id>.md`. These files exist only in the current results. The Atlas includes only matching DL Data records. The index excludes personal files.
+
+The [site search settings](CONFIGURATION.md#site-search) apply to every entry point. Disabling search removes F3, the terminal search command and its completions. Directory browsing and reading existing link files remain available. `open <AF-id>`, `random`, `download` and `whoami` stay in the DL Data model. `download` prints the available URL. Commands cannot run an operating-system shell.
+
+`controller.js` restores selection and pane state from the URL fragment. For example, `#search?q=start-here&record=start-here.md` reruns the query and restores the selection. The previous directory is kept in browser history to support leaving search. Static record routes retain canonical links, language alternates and sitemap entries.
 
 ## Iframe lifetime and limits
 
@@ -191,7 +198,7 @@ The later multi-window correction replaces the single tab-switched viewer: heade
 
 The visual reference guides the styling of surfaces and controls. The workspace presents native exploration panels, sources remain independent windows, and entry never opens a source automatically. No timeline, fake system telemetry, header subtitle or introductory paragraph is added. The native relation tool described below opens only on request.
 
-`FunctionKeys.astro` presents five actual shell affordances: F1/help, F2/files, F3/search, F4/random and F5/graph. `function-keys.js` connects click/host-page key events to the existing terminal; F3 uses the native controller's bounded `setInput` API to prefill `search ` and focus input. Modified/repeated/composing key events and reader mode do not dispatch these commands. The strip shows the actual current directory, or `:q / Esc` during read-only viewing; reader mode disables the action buttons. The five buttons remain touch-sized on narrow layouts. Labels use the route vocabulary, with the existing English fallback outside translated fields. The strip is initialized/disposed with the page signal and does not run its own clock or fetch resources.
+With search enabled, `FunctionKeys.astro` presents five desktop actions: F1/help, F2/files, F3/search, F4/random and F5/graph. `function-keys.js` connects click/host-page key events to the existing terminal; F3 uses the native controller's bounded `setInput` API to prefill `search ` and focus input. Modified/repeated/composing key events and reader mode do not dispatch these commands. The strip shows the actual current directory, or `:q / Esc` during read-only viewing; reader mode disables the action buttons. The five buttons remain touch-sized on narrow layouts. Labels use the route vocabulary, with the existing English fallback outside translated fields. The strip is initialized/disposed with the page signal and does not run its own clock or fetch resources.
 
 The CSS is one route-owned stylesheet, with the common CRT screen overlay below independent source windows so it does not degrade external documents. Forced colors removes texture, decorative shading and text glow. The visual reference's extra article/metadata panels are intentionally not introduced. Appearance remains user-reviewed under the validation policy.
 
@@ -423,7 +430,7 @@ Fictional sources identify Resident Evil Wiki and Project Umbrella as fan refere
 
 `DataTerminalLayout.astro` owns the standalone document, BaseHead and shared Header/Footer composition. The data route continues to own the workstation and source payload. `styles/data-terminal/site-chrome.css` supplies route-scoped layout and existing shared chrome color variables without modifying CommonHeader/CommonFooter or borrowing About’s scene effects. The live workstation flexes into the remaining viewport; short landscape screens allow document scrolling, and the footer remains bounded on mobile. The duplicate return link is removed because global navigation now provides the site entry points.
 
-The existing nine locales now have complete main-interface vocabulary, localized source-window controls and reader progress/navigation strings. Core translations remain in labels.js; interface and reader/control dictionaries live in `data-terminal/i18n/`. Localized chapter headings are projections over stable section IDs and unchanged record membership. Original document titles, collection identities, canon labels, shell commands and paths retain their source identity. Advanced personal-workspace diagnostic exceptions remain developer-oriented English strings. `page-chrome.js` adapts the shared language selector to the live source URL, directory/search/view query and private fragment; personal navigation stays in the fragment. The reader document uses the selected locale rather than forcing every non-Chinese locale to English.
+The existing nine locales now have complete main-interface vocabulary, localized source-window controls and reader progress/navigation strings. Core translations remain in labels.js; interface and reader/control dictionaries live in `data-terminal/i18n/`. Localized chapter headings are projections over stable section IDs and unchanged record membership. Original document titles, collection identities, canon labels, shell commands and paths retain their source identity. Advanced personal-workspace diagnostic exceptions remain developer-oriented English strings. `page-chrome.js` adapts the shared language selector to the live source path and navigation fragment; personal navigation stays in the fragment. The reader document uses the selected locale rather than forcing every non-Chinese locale to English.
 
 Focused non-browser tests cover nine-locale key coverage, reader controls, immutable chapter projections, source/fragment-preserving language changes and existing explorer/session behavior. Production output is checked for shared header/footer and localized payloads; browser and visual acceptance remain user-owned under the validation policy.
 
@@ -501,7 +508,7 @@ The task’s existing explicit Firefox testing authorization was used to verify 
 
 ### Global navigation entry — 2026-12-12
 
-The existing CommonHeader frontierItems list now includes the fixed product name DL Data and a locale-aware /data/ link. Desktop Frontier and the mobile Menu reuse that same list and existing HeaderLink active-section styling. No separate header/menu implementation, additional configuration or About-sidebar activation was introduced. The workstation keeps a visually hidden page heading; its visible product entry lives in the global dropdown.
+The existing CommonHeader frontierItems list now includes the fixed product name DL Data and a locale-aware /dldata/ link. Desktop Frontier and the mobile Menu reuse that same list and existing HeaderLink active-section styling. No separate header/menu implementation, additional configuration or About-sidebar activation was introduced. The workstation keeps a visually hidden page heading; its visible product entry lives in the global dropdown.
 
 ### Flatter navigation and collection names — 2026-12-12
 

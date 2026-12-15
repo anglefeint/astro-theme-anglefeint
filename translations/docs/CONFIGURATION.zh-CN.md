@@ -59,6 +59,21 @@ starter 分发中性的设置文件，不复制 demo 的评论配置、歌单、
 
 从 0.44.3 起，本地自定义图（含 `site.ogImage`）会在 `/_social/custom/` 下生成独立的 1200×630 JPEG。即使关闭自动文字卡片，也会处理显式指定的图片。原图保持不变，画面完整居中，比例不匹配时以模糊背景填充。动图只取第一帧。JPEG 质量从 85 开始，按需降低，目标不超过 500 KB。相同内容复用缓存。部署时请包含完整构建产物。外部 HTTPS 图片保持直链，构建时不联网下载。
 
+## 全站搜索
+
+在 `src/settings/theme.ts` 中修改已有的 `search`，单文件配置则修改 `theme.search`。四个开关默认都为 `true`。如果只想搜文章，可以把 `search` 的值设为下面的对象。
+
+```json
+{
+  "enabled": true,
+  "sources": { "articles": true, "fragments": false, "dlData": false }
+}
+```
+
+来源开关同时影响页头、DL Data 终端和 WebMCP。单篇文章设置 `search: false` 后仍会排除。碎片只收录详情页，DL Data 只收录公开在列的资料，浏览器中的私人资料不会进入索引。关闭收录后，原有公开链接仍能访问。
+
+修改后运行 `npm run build`。开发服务读取最近一次构建的索引。部署时请一起上传同一版本的 HTML 和 `pagefind/`。
+
 ## WebMCP 与智能体资源发现（ARD）
 
 在 `src/settings/site.ts` 或旧版 `src/site.config.ts` 的现有 `site` 对象中添加以下字段。两项可独立开关，省略时默认关闭。Demo 和新 Starter 显式开启两项。
@@ -68,11 +83,11 @@ webMcp: { enabled: true },
 ard: { enabled: true },
 ```
 
-- **WebMCP** 仅在浏览器支持注册工具时加载模块。首次查询内容时才请求当前语言的共享索引。根据已发布的内容提供 `search_site`（搜索标题、描述及 Fragment 摘录）、`list_articles`、`get_article`（读取 Markdown）和 `list_fragments`。
-- **DL Data** 页面另提供 `list_collections`、`search_records`、`get_record`、`get_relations` 和 `open_record`。最后一项会在当前标签页进入本站公开档案。工具仅读取页面中的公开数据，不查询浏览器中的个人资料库。
+- **WebMCP** 仅在浏览器支持注册工具时加载模块。首次查询内容时才请求当前语言的共享索引。根据已发布的内容提供 `search_site`（与页头、终端共用 Pagefind 全文索引和排序）、`list_articles`、`get_article`（读取 Markdown）和 `list_fragments`。
+- **DL Data** 页面另提供 `list_collections`、`get_record`、`get_relations` 和 `open_record`。最后一项会在当前标签页进入本站公开档案。工具仅读取页面中的公开数据，不查询浏览器中的个人资料库。
 - **ARD** 在 `.well-known/ard.json` 中分别列出 Blog、Fragments 和 DL Data。每项包含按语言排列的页面链接（`metadata`）、示例问题、能力和独立的 `_agents/<模块>/SKILL.md` 指南。模块名分别为 `blog`、`fragments`、`dldata`。关闭 WebMCP 时仍可通过链接访问公开内容。启用 WebMCP 后，清单和指南还会列出对应的工具名。
 
-Blog 只列出有公开文章和文章列表页的语言。Fragments 需要开启 `theme.fragments.enabled` 且有公开碎片。DL Data 需要开启 `theme.dlData.enabled` 且有公开页面。关闭 `theme.search.enabled` 会移除 `search_site` 及相关说明。专题内搜索 `search_records` 独立跟随 DL Data 开关。
+Blog 只列出有公开文章和文章列表页的语言。Fragments 需要开启 `theme.fragments.enabled` 且有公开碎片。DL Data 需要开启 `theme.dlData.enabled` 且有公开页面。关闭 `theme.search.enabled` 会移除 `search_site` 及相关说明。同一开关也会关闭终端搜索和搜索快捷键，仍可浏览目录。
 
 依次运行 `npm run build` 和 `npm run preview` 检查生成的 HTML 和文件。开发模式不生成这些资源。部署时请保留站点基础路径下的 `.well-known` 和 `_agents`。已有自定义 ARD 清单的站点请关闭 ARD 开关。
 
@@ -85,7 +100,7 @@ npx @anglefeint/astro-theme@latest data init --dry-run
 npx @anglefeint/astro-theme@latest data init
 ```
 
-第一条只预览，不执行站点配置，也不写文件。第二条加载配置，在 `src/settings/dl-data/` 下补充缺少的密码朋克、赛博朋克的演进、共产主义间谍活动 JSON，并把新专题追加到列表末尾。同名文件跳过，不会自动重新注册。已有专题顺序和开关保持不变。完成后重启开发服务。
+第一条只预览，不执行站点配置，也不写文件。第二条加载配置，在 `src/settings/dl-data/` 下补充缺少的人工智能的演进、密码朋克、赛博朋克的演进、共产主义间谍活动 JSON，并把新专题追加到列表末尾。同名文件跳过，不会自动重新注册。已有专题顺序和开关保持不变。完成后重启开发服务。
 
 预览只检查路径与源码结构。自定义目录、实际菜单配置或 ID 冲突可能在正式导入时才被发现。导入不会自动启用已关闭的终端。
 

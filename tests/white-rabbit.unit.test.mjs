@@ -171,6 +171,7 @@ function fixture(
     matchMedia: (query) => (query.includes('reduced') ? media.reduced : media.fine),
     devicePixelRatio: dpr,
     Math: math,
+    fastUnit: math.random,
     sampleRabbitSilhouette,
     Path2D: class {
       constructor(data) {

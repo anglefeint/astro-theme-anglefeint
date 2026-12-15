@@ -27,12 +27,12 @@ export function initFragmentSignal(root, header = null) {
   if (reaction) {
     scope.add(initAvatarReaction(root, trigger, reaction));
   }
+  const panel = root.closest?.('body.page-home')?.querySelector('main');
   const position = () => {
     if (header) {
-      root.style.setProperty(
-        '--fragment-signal-top',
-        `${Math.max(0, Math.ceil(header.getBoundingClientRect().bottom)) + 12}px`
-      );
+      const top = `${Math.max(0, Math.ceil(header.getBoundingClientRect().bottom)) + 12}px`;
+      root.style.setProperty('--fragment-signal-top', top);
+      panel?.style.setProperty('--home-panel-top', top);
     }
   };
   const close = (restoreFocus = false) => {
@@ -55,6 +55,7 @@ export function initFragmentSignal(root, header = null) {
   }
   const dispose = () => {
     scope.dispose();
+    panel?.style.removeProperty('--home-panel-top');
     instances.delete(root);
   };
   scope.listen(window, 'pagehide', (event) => {
