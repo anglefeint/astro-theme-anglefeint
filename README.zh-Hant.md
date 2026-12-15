@@ -10,7 +10,7 @@
 
 自動生成 `llms.txt`、多語言索引、全文合集與文章 Markdown，方便 AI Agent 讀取和引用內容，支援 GEO（生成式引擎最佳化）。
 
-**ARD** 為每個可用模組提供一份 `SKILL.md` 指南。在支援 **WebMCP** 的瀏覽器中，AI 助手可以搜尋文章、列出碎片並探索 DL Data。
+**ARD** 為每個可用模組提供一份 `SKILL.md` 指南。在支援 **WebMCP** 的瀏覽器中，AI 助手可以搜尋全站、列出碎片並探索 DL Data。
 
 <p align="center">
   <a href="https://demo.anglefeint.com/">線上展示</a>
@@ -148,7 +148,7 @@ npm run new-page -- projects
 
 ### DL Data
 
-新版範本提供三個可編輯的專題，共 34 份資料。一般升級會保留原有資料，不會自動匯入範例。每個專題的資料、檢視與翻譯都在 `src/settings/dl-data/` 下的同一份 JSON 檔案中。在 `src/settings/dl-data.ts` 匯入檔案，依 `topics` 陣列順序排列。缺少翻譯時顯示原文。
+新版範本提供四個可編輯的專題，共 45 份資料。一般升級會保留原有資料，不會自動匯入範例。每個專題的資料、檢視與翻譯都在 `src/settings/dl-data/` 下的同一份 JSON 檔案中。在 `src/settings/dl-data.ts` 匯入檔案，依 `topics` 陣列順序排列。缺少翻譯時顯示原文。
 
 升級至支援 JSON 專題的版本後，可先預覽再選擇匯入。既有檔案會略過。完成後重新啟動開發伺服器。
 

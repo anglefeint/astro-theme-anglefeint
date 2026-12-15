@@ -10,7 +10,7 @@
 
 自动生成 `llms.txt`、多语言索引、全文合集与文章 Markdown，方便 AI Agent 读取和引用内容，支持 GEO（生成式引擎优化）。
 
-**ARD** 为每个可用模块发布一份 `SKILL.md` 指南。在支持 **WebMCP** 的浏览器中，AI 助手可以搜索文章、列出碎片、探索 DL Data。
+**ARD** 为每个可用模块发布一份 `SKILL.md` 指南。在支持 **WebMCP** 的浏览器中，AI 助手可以搜索全站、列出碎片、探索 DL Data。
 
 <p align="center">
   <a href="https://demo.anglefeint.com/">在线演示</a>
@@ -148,7 +148,7 @@ npm run new-page -- projects
 
 ### DL Data
 
-新版模板预置三个可编辑专题，共 34 份资料。普通升级保留现有资料，不自动导入示例。每个专题的资料、视图和翻译都在 `src/settings/dl-data/` 下的同一个 JSON 文件内。在 `src/settings/dl-data.ts` 导入文件，按 `topics` 数组顺序排列专题。缺少翻译的字段显示原文。
+新版模板预置四个可编辑专题，共 45 份资料。普通升级保留现有资料，不自动导入示例。每个专题的资料、视图和翻译都在 `src/settings/dl-data/` 下的同一个 JSON 文件内。在 `src/settings/dl-data.ts` 导入文件，按 `topics` 数组顺序排列专题。缺少翻译的字段显示原文。
 
 项目升级到支持 JSON 专题的版本后，可按需先预览再导入。已有文件会跳过。导入后重启开发服务。
 

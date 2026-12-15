@@ -184,7 +184,7 @@ npm run preview
 
 doctor enthält lokale Bildvorbereitung, Prüfungen und Build; ein sofortiger weiterer build ist unnötig. Prüfe in der gebauten preview Freigabe-Positionierung und Bilder sowie konfigurierte Kommentar-Dialoge. Die Vorschau veröffentlicht nicht. Erst erneutes Deployment aktualisierter statischer Dateien ändert die Website.
 
-Fragments gehören nicht zur Artikel-Volltextsuche oder zum Artikel-RSS. Der Build erzeugt `/zh/fragments/index.md` für diese Sprache (ersetze `zh` bei anderen), vereint öffentliche Fragments mit ID, Zeit, Text und stabilen Links und nimmt sie in den KI-lesbaren Index auf. Das ist öffentliche Ausgabe, kein privates Backup; Kommentare sind nicht enthalten.
+Einzelne Fragments erscheinen standardmäßig in der Suche. Im Artikel-RSS fehlen sie weiterhin. Der Build erzeugt `/zh/fragments/index.md` für diese Sprache (ersetze `zh` bei anderen), vereint öffentliche Fragments mit ID, Zeit, Text und stabilen Links und nimmt sie in den KI-lesbaren Index auf. Das ist öffentliche Ausgabe, kein privates Backup; Kommentare sind nicht enthalten.
 
 - Liste fehlt: Prüfe Fragment-Schalter und aktive Zielsprache.
 - Startseitenavatar fehlt: Prüfe tatsächliche Inhalte der aktuellen Sprache. Inhalte anderer Sprachen reichen nicht.

@@ -22,7 +22,7 @@ Los proyectos nuevos activan ambas funciones. Las actualizaciones conservan tus 
 
 ## DL Data
 
-La nueva plantilla incluye tres temas editables con 34 documentos. Las actualizaciones conservan tu archivo. Cada JSON de `src/settings/dl-data/` reúne documentos, vistas y traducciones de un tema. Importa los archivos en `src/settings/dl-data.ts` y ordénalos en `topics`. Si falta una traducción, se muestra el original.
+La nueva plantilla incluye cuatro temas editables con 45 documentos. Las actualizaciones conservan tu archivo. Cada JSON de `src/settings/dl-data/` reúne documentos, vistas y traducciones de un tema. Importa los archivos en `src/settings/dl-data.ts` y ordénalos en `topics`. Si falta una traducción, se muestra el original.
 
 `theme.dlData.enabled` está activo por defecto. Usa `false` para quitar el enlace y las páginas. Si no indicas un ID en `theme.dlData.defaultTopic`, se abre el primer tema con contenido. Con `theme.dlData.topics` en `[]` la lista queda vacía. Si omites el campo, se usan las carpetas anteriores.
 
@@ -104,6 +104,7 @@ El índice sigue los tipos públicos actuales e incluye campos sin uso. Abre su 
 | `theme.math.enabled`                                                  | [Funciones de artículos](/es/blog/config-article/#feature-switches)                       |
 | `theme.effects.enableRedQueen`                                        | [Funciones de artículos](/es/blog/config-article/#feature-switches)                       |
 | `theme.search.enabled`                                                | [Activar búsqueda interna](/es/blog/config-search/#enabled)                               |
+| `theme.search.sources`                                                | [Fuentes de búsqueda](/es/blog/config-search/#sources)                                    |
 | `theme.socialImage.enabled`                                           | [Funciones de artículos](/es/blog/config-article/#feature-switches)                       |
 | `site.author`                                                         | [Sitio e interfaz compartida](/es/blog/config-site-chrome/#identity)                      |
 | `site.ogImage`                                                        | [Sitio e interfaz compartida](/es/blog/config-site-chrome/#identity)                      |
@@ -355,7 +356,6 @@ El índice sigue los tipos públicos actuales e incluye campos sin uso. Abre su 
 | `i18n.locales.<locale>.messages.search.retry`                         | [Textos de búsqueda](/es/blog/config-search/#messages)                                    |
 | `i18n.locales.<locale>.messages.search.more`                          | [Textos de búsqueda](/es/blog/config-search/#messages)                                    |
 | `i18n.locales.<locale>.messages.search.results`                       | [Textos de búsqueda](/es/blog/config-search/#messages)                                    |
-| `i18n.locales.<locale>.messages.search.dev`                           | [Textos de búsqueda](/es/blog/config-search/#messages)                                    |
 | `analytics`                                                           | [GA4 y complementos para lectura por IA](/es/blog/config-analytics-ai/#analytics)         |
 | `analytics.googleAnalyticsId`                                         | [GA4 y complementos para lectura por IA](/es/blog/config-analytics-ai/#analytics)         |
 | `aiReadableContent`                                                   | [GA4 y complementos para lectura por IA](/es/blog/config-analytics-ai/#supplement)        |

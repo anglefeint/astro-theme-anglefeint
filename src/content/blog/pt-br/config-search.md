@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 
 Antes de começar a escrever, leia [Escreva sua primeira publicação](/pt-br/blog/starter-guide-2-languages-and-routing/); para prévia local e implantação, veja o [guia de publicação](/pt-br/blog/starter-guide-deployment/). O arquivo de configuração e a instalação estão no [primeiro tutorial](/pt-br/blog/starter-guide-1-configure-your-site/). Acesse os outros módulos pelo [índice de configuração](/pt-br/blog/config-reference/).
 
-Este artigo distingue duas coisas: a caixa de busca pesquisa publicações no índice gerado na compilação; publicações recentes na página inicial, tags, relacionados e RSS são outras entradas de conteúdo, sem controle unificado pelo botão de busca. Os padrões vêm do pacote do tema, não das substituições do demo.
+O cabeçalho e o terminal DL Data usam o mesmo índice Pagefind por idioma para artigos, Fragments individuais e registros públicos listados no DL Data.
 
 <a id="enabled"></a>
 
@@ -21,7 +21,19 @@ Este artigo distingue duas coisas: a caixa de busca pesquisa publicações no í
 - **Limites:** false desativa a entrada do cabeçalho padrão e a geração do índice desta compilação. search: true de uma publicação não supera o controle global. Desativar não apaga publicações, não impede a indexação por mecanismos externos e não remove índices de implantações anteriores da hospedagem.
 - **Exemplo:** theme: { search: { enabled: false } }.
 
-Este é o único campo folha público de theme.search. Não há configurações públicas de endereço do serviço, API key, pasta de índice, ordenação, peso de palavras ou busca entre idiomas. O tema usa Pagefind na compilação; não exige um servidor de busca separado após publicar.
+<a id="sources"></a>
+
+### Fontes de busca
+
+O cabeçalho, o terminal e `search_site` do WebMCP compartilham o índice. Desativar `theme.search.enabled` desliga a busca nos três locais. Arquivos pessoais ficam no dispositivo.
+
+`theme.search.sources` — As três fontes vêm ativas e podem ser desativadas separadamente.
+
+```js
+export const theme = {
+  search: { enabled: true, sources: { articles: true, fragments: true, dlData: true } },
+};
+```
 
 <a id="article-search"></a>
 
@@ -45,27 +57,26 @@ O layout padrão emite o marcador raiz data-anglefeint-search quando os controle
 
 Navegação, player, rodapé, comentários e relacionados não entram junto com o corpo. frontmatter.description não é o resumo diretamente usado por esta interface, e tags não são filtros configuráveis da busca. Os resultados usam os metadados de título e os trechos retornados pelo Pagefind. O tema não faz OCR nem transcreve texto presente apenas em imagens, vídeos ou áudio.
 
-About, Fragments, Decoder, página inicial e listas padrão não têm o marcador raiz de publicações e não viram resultados automaticamente. Páginas personalizadas precisam seguir a convenção de marcação; adicionar um campo inexistente em site.config não ativa essa função.
+Busque por texto, URL, slug ou ID. `search start-here` → `vi start-here.md` / `open start-here.md`.
 
 <a id="messages"></a>
 
-## messages.search: onze textos da busca
+## messages.search: dez textos da busca
 
 O prefixo completo é `i18n.locales.<locale>.messages.search.`. Todos são string opcionais e usam os textos integrados do idioma atual e sua cadeia de fallback. A tabela mostra apenas os padrões em chinês simplificado / inglês; cada exemplo é o valor do campo. Todos se aplicam condicionalmente, quando a entrada de busca existe e a interface ou o estado correspondente aparece.
 
-| Campo         | Padrão em chinês simplificado / inglês                                                                                               | Efeito, limites e marcadores                                                                                                                 | Exemplo                                         |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `label`       | 搜索 / Search                                                                                                                        | Nome acessível do botão de busca, dica e título da janela; não é a palavra pesquisada                                                        | `"Buscar artigos"`                              |
-| `close`       | 关闭搜索 / Close search                                                                                                              | Nome acessível e dica do botão de fechar; a indicação esc e o ícone são fixos na implementação                                               | `"Fechar busca"`                                |
-| `placeholder` | 搜索文章… / Search articles…                                                                                                         | Placeholder e rótulo acessível do campo; não preenche uma consulta                                                                           | `"Digite palavras-chave"`                       |
-| `hint`        | 搜索当前语言的文章。 / Search articles in the current language.                                                                      | Mensagem em produção antes de informar uma consulta                                                                                          | `"Busque artigos no idioma atual."`             |
-| `loading`     | 正在搜索… / Searching…                                                                                                               | Mensagem ao pesquisar ou preparar a busca; não altera o atraso nem a estratégia de carregamento                                              | `"Buscando…"`                                   |
-| `empty`       | 没有找到匹配的文章。 / No matching articles.                                                                                         | Mensagem sem resultados; também pode aparecer quando não há índice no idioma atual                                                           | `"Nenhum artigo relacionado foi encontrado."`   |
-| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                                                                    | Falha ao carregar manifesto, módulo ou detalhes dos resultados; não representa erros de geração do índice                                    | `"A busca está indisponível; tente novamente."` |
-| `retry`       | 重试 / Retry                                                                                                                         | Texto para tentar novamente; recarrega o mecanismo, sem reconstruir o índice no navegador                                                    | `"Recarregar"`                                  |
-| `more`        | 加载更多 / Load more                                                                                                                 | Botão para carregar os resultados restantes; não altera o tamanho do lote                                                                    | `"Mais resultados"`                             |
-| `results`     | 找到 {count} 篇文章 / {count} articles found                                                                                         | Contagem total de resultados; mantenha o marcador literal {count}. O script substitui a primeira ocorrência; não é o total de cards exibidos | `"{count} artigos encontrados"`                 |
-| `dev`         | 本地完整搜索请先运行 npm run build，再运行 npm run preview。 / To test full search locally, run npm run build, then npm run preview. | Aviso do modo dev, que não faz buscas reais; mudar o texto não gera um índice                                                                | `"Compile e teste a busca em preview."`         |
+| Campo         | Padrão em chinês simplificado / inglês                                                  | Efeito, limites e marcadores                                                                                                                 | Exemplo                                         |
+| ------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `label`       | 搜索 / Search                                                                           | Nome acessível do botão de busca, dica e título da janela; não é a palavra pesquisada                                                        | `"Buscar artigos"`                              |
+| `close`       | 关闭搜索 / Close search                                                                 | Nome acessível e dica do botão de fechar; a indicação esc e o ícone são fixos na implementação                                               | `"Fechar busca"`                                |
+| `placeholder` | 搜索全站… / Search this site…                                                           | Placeholder e rótulo acessível do campo; não preenche uma consulta                                                                           | `"Digite palavras-chave"`                       |
+| `hint`        | 在当前语言中搜索正文、网址或编号。 / Search by text, URL or ID in the current language. | Mensagem em produção antes de informar uma consulta                                                                                          | `"Busque artigos no idioma atual."`             |
+| `loading`     | 正在搜索… / Searching…                                                                  | Mensagem ao pesquisar ou preparar a busca; não altera o atraso nem a estratégia de carregamento                                              | `"Buscando…"`                                   |
+| `empty`       | 没有找到匹配的内容。 / No matches.                                                      | Mensagem sem resultados; também pode aparecer quando não há índice no idioma atual                                                           | `"Nenhum artigo relacionado foi encontrado."`   |
+| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                       | Falha ao carregar manifesto, módulo ou detalhes dos resultados; não representa erros de geração do índice                                    | `"A busca está indisponível; tente novamente."` |
+| `retry`       | 重试 / Retry                                                                            | Texto para tentar novamente; recarrega o mecanismo, sem reconstruir o índice no navegador                                                    | `"Recarregar"`                                  |
+| `more`        | 加载更多 / Load more                                                                    | Botão para carregar os resultados restantes; não altera o tamanho do lote                                                                    | `"Mais resultados"`                             |
+| `results`     | 找到 {count} 条结果 / {count} results                                                   | Contagem total de resultados; mantenha o marcador literal {count}. O script substitui a primeira ocorrência; não é o total de cards exibidos | `"{count} artigos encontrados"`                 |
 
 Os textos são exibidos como texto, sem executar HTML da configuração. Uma string vazia substitui o texto, mas não esconde o botão; seu uso indevido pode remover um nome acessível claro. O {count} de results não é acrescentado automaticamente à frase personalizada: mantenha uma ocorrência para mostrar a contagem.
 
@@ -95,7 +106,7 @@ i18n: {
 
 ## Idiomas, carregamento e resultados
 
-- A compilação gera pagefind/, com o manifesto de idiomas anglefeint.json e os módulos Pagefind. O navegador carrega o manifesto e o mecanismo ao abrir a busca; o script da interface já é carregado nas páginas com a entrada. Nem todo código espera o clique.
+- A compilação gera pagefind/, com o manifesto de idiomas anglefeint.json e os módulos Pagefind. A busca só carrega o índice ao receber uma consulta.
 - Os caminhos incluem automaticamente BASE_URL do Astro. Publicar só o HTML, omitir pagefind/ ou reescrever seus caminhos para HTML pode causar falhas. Não existe configuração separada de caminho do índice em site.config.
 - O cliente compara html lang do documento ao manifesto sem distinguir maiúsculas. Sem índice do idioma atual, retorna resultados vazios e não muda para inglês. Usa o idioma efetivo da página, não o idioma de fallback dos textos.
 - A pesquisa ocorre após cerca de 200 ms; ao digitar com um IME chinês, espera o fim da composição. Enviar o formulário pode disparar imediatamente. Uma consulta vazia não pesquisa o texto integral. O atraso não é configurável nem envolve IA remota.
@@ -106,9 +117,9 @@ Veja metadados, ativação e fallback no [dicionário de idiomas](/pt-br/blog/co
 
 <a id="preview"></a>
 
-## Por que não há busca real em dev?
+## Prévia local
 
-O índice é gerado ao terminar a compilação do Astro; npm run dev não executa essa etapa. O ambiente de desenvolvimento mostra messages.search.dev e não pesquisa mesmo ao digitar. Esse é o comportamento atual, não uma falha nem uma configuração ausente.
+O servidor local usa o último índice gerado. Execute `npm run build` após editar o conteúdo.
 
 Depois de preparar o conteúdo, execute localmente:
 
@@ -155,6 +166,6 @@ Os relacionados são as três publicações mais recentes do idioma atual, exclu
 
 Preencha nome do site, domínio e descrição do feed com valores reais. Veja implantação e URL pública no [guia de publicação](/pt-br/blog/starter-guide-deployment/) e archiveDescription nos [textos das listas](/pt-br/blog/config-blog-list/#archive-messages). Ausência de resultados internos não significa que o conteúdo não esteja público.
 
-O controle global, search individual e os onze textos são consumidos pelo código atual; não há campos antigos de compatibilidade de busca a preencher. Campos não consumidos, como canonicalTopic, não se tornam categorias do índice por aparecerem perto da busca; veja o [estado dos campos da publicação](/pt-br/blog/config-article/#legacy-frontmatter). Não existem opções públicas de busca unificada entre idiomas, OCR, análise de consultas, peso dos resultados ou novos tipos de índice.
+O controle global, search individual e os dez textos são consumidos pelo código atual; não há campos antigos de compatibilidade de busca a preencher. Campos não consumidos, como canonicalTopic, não se tornam categorias do índice por aparecerem perto da busca; veja o [estado dos campos da publicação](/pt-br/blog/config-article/#legacy-frontmatter).
 
 Volte ao [índice de configuração](/pt-br/blog/config-reference/) para consultar outros módulos.

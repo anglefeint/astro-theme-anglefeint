@@ -10,7 +10,7 @@
 
 Automatically generates `llms.txt`, multilingual indexes, full-text collections and article Markdown for AI agents to read and cite, supporting GEO (generative engine optimization).
 
-**ARD** publishes a guide (`SKILL.md`) for each available module. In supported browsers, **WebMCP** lets agents search articles, list Fragments and explore DL Data.
+**ARD** publishes a guide (`SKILL.md`) for each available module. In supported browsers, **WebMCP** lets agents search the site, list Fragments and explore DL Data.
 
 <p align="center">
   <a href="https://demo.anglefeint.com/en/">Live demo</a>
@@ -148,7 +148,7 @@ The theme creates a separate 1200×630 JPEG for local `ogImage` and `site.ogImag
 
 ### DL Data
 
-New starters include three editable topics with 34 records. Upgrades leave your DL Data topics unchanged. Each file in `src/settings/dl-data/` contains one topic, including its records, views and translations. Import files in `src/settings/dl-data.ts` and order them in `topics`. Missing translations use the original text.
+New starters include four editable topics with 45 records. Upgrades leave your DL Data topics unchanged. Each file in `src/settings/dl-data/` contains one topic, including its records, views and translations. Import files in `src/settings/dl-data.ts` and order them in `topics`. Missing translations use the original text.
 
 After upgrading to a version with JSON topic support, preview the optional import, then run it. Existing files are skipped. Restart the dev server.
 

@@ -22,7 +22,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## DL Data
 
-新版模板预置三个可编辑专题，共 34 份资料。普通升级保留现有资料，不自动导入示例。每个专题的资料、视图和翻译都在 `src/settings/dl-data/` 下的同一个 JSON 文件内。在 `src/settings/dl-data.ts` 导入文件，按 `topics` 数组顺序排列专题。缺少翻译的字段显示原文。
+新版模板预置四个可编辑专题，共 45 份资料。普通升级保留现有资料，不自动导入示例。每个专题的资料、视图和翻译都在 `src/settings/dl-data/` 下的同一个 JSON 文件内。在 `src/settings/dl-data.ts` 导入文件，按 `topics` 数组顺序排列专题。缺少翻译的字段显示原文。
 
 `theme.dlData.enabled` 默认开启，设为 `false` 后隐藏入口并停止生成页面。默认打开第一个非空专题，也可将 `theme.dlData.defaultTopic` 设为专题 ID。将 `theme.dlData.topics` 设为 `[]` 会清空列表，省略该字段则沿用旧版内容目录。
 
@@ -104,6 +104,7 @@ npx @anglefeint/astro-theme@latest data init
 | `theme.math.enabled`                                                | [文章功能开关](/zh/blog/config-article/#feature-switches)               |
 | `theme.effects.enableRedQueen`                                      | [文章功能开关](/zh/blog/config-article/#feature-switches)               |
 | `theme.search.enabled`                                              | [站内搜索开关](/zh/blog/config-search/#enabled)                         |
+| `theme.search.sources`                                              | [搜索来源](/zh/blog/config-search/#sources)                             |
 | `theme.socialImage.enabled`                                         | [文章功能开关](/zh/blog/config-article/#feature-switches)               |
 | `site.author`                                                       | [站点与公共界面配置](/zh/blog/config-site-chrome/#identity)             |
 | `site.ogImage`                                                      | [站点与公共界面配置](/zh/blog/config-site-chrome/#identity)             |
@@ -355,7 +356,6 @@ npx @anglefeint/astro-theme@latest data init
 | `i18n.locales.<语言>.messages.search.retry`                         | [搜索文案](/zh/blog/config-search/#messages)                            |
 | `i18n.locales.<语言>.messages.search.more`                          | [搜索文案](/zh/blog/config-search/#messages)                            |
 | `i18n.locales.<语言>.messages.search.results`                       | [搜索文案](/zh/blog/config-search/#messages)                            |
-| `i18n.locales.<语言>.messages.search.dev`                           | [搜索文案](/zh/blog/config-search/#messages)                            |
 | `analytics`                                                         | [GA4 与 AI 阅读补充](/zh/blog/config-analytics-ai/#analytics)           |
 | `analytics.googleAnalyticsId`                                       | [GA4 与 AI 阅读补充](/zh/blog/config-analytics-ai/#analytics)           |
 | `aiReadableContent`                                                 | [GA4 与 AI 阅读补充](/zh/blog/config-analytics-ai/#supplement)          |

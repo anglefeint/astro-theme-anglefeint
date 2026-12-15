@@ -184,7 +184,7 @@ npm run preview
 
 doctor inclui preparação local de imagens, verificações e build; após o sucesso não é preciso repetir build imediatamente. No preview do build, confira imagens e localização dos links e, se configurado, o popup de comentários. A prévia não publica: é necessário republicar os arquivos estáticos atualizados para mudar o site online.
 
-Fragments não entra na busca completa de artigos nem no RSS de artigos. O build gera `/zh/fragments/index.md` no exemplo, trocando `zh` pelos demais idiomas. Ele reúne os Fragments públicos daquele idioma com ID, data, corpo e links estáveis e participa dos índices legíveis por IA. É uma saída pública, não um backup privado; comentários ficam de fora.
+A busca inclui cada Fragment por padrão. O RSS de artigos continua sem Fragments. O build gera `/zh/fragments/index.md` no exemplo, trocando `zh` pelos demais idiomas. Ele reúne os Fragments públicos daquele idioma com ID, data, corpo e links estáveis e participa dos índices legíveis por IA. É uma saída pública, não um backup privado; comentários ficam de fora.
 
 - Lista ausente: confira a opção fragments e se o idioma está habilitado.
 - Sem avatar inicial: confira se há Fragments no idioma atual; conteúdo em outro idioma não basta.

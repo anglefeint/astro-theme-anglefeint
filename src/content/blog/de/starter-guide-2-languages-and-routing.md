@@ -183,7 +183,7 @@ doctor enthält Prüfung und Build. Nach Erfolg musst du nicht direkt check oder
 
 ### Warum findet die Suche in dev keine Artikel?
 
-Der Volltextindex entsteht beim Build. Die Suche in `npm run dev` zeigt einen Entwicklungshinweis. Suche in der gebauten preview nach einem Satz des Texts, um Suche und Zielseite zu prüfen.
+Der Entwicklungsserver nutzt den letzten Build. Nach Änderungen `npm run build` ausführen und nach einem Satz im Artikel suchen.
 
 Standardmäßig werden Titel und Text der aktuellen Sprache durchsucht. `search: false` im frontmatter schließt einen Beitrag von der internen Suche aus; ohne Angabe nimmt er teil. Listen, RSS, Sitemap und öffentliche Links bleiben unverändert. Globales `theme.search.enabled: false` deaktiviert sowohl den Einstieg als auch die Indexerzeugung.
 

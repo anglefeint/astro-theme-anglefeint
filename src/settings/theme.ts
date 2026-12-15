@@ -6,7 +6,7 @@ import { dlData } from './dl-data';
 export const theme = {
   enableAboutPage: true,
   enableDecoderPage: true,
-  search: { enabled: true },
+  search: { enabled: true, sources: { articles: true, fragments: true, dlData: true } },
   tags: { enabled: true },
   toc: { enabled: true },
   math: { enabled: true },

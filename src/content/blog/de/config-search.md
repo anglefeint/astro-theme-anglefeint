@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 
 Zum Schreiben lies [Den ersten Beitrag schreiben](/de/blog/starter-guide-2-languages-and-routing/), für Vorschau und Deployment das [Veröffentlichungstutorial](/de/blog/starter-guide-deployment/). Installation und Konfigurationsort stehen in [Teil 1](/de/blog/starter-guide-1-configure-your-site/), andere Module im [Gesamtverzeichnis](/de/blog/config-reference/).
 
-Unterscheide die Suche in einem Build-Index von anderen Inhaltseinstiegen wie Startseitenartikeln, Tags, Empfehlungen und RSS. Der Suchschalter steuert diese nicht gemeinsam. Vorgaben stammen aus dem Theme-Paket, nicht der Demo.
+Kopfzeile und DL Data-Terminal nutzen pro Sprache denselben Pagefind-Index für Artikel, einzelne Fragments und öffentlich gelistete DL Data-Einträge.
 
 <a id="enabled"></a>
 
@@ -21,7 +21,19 @@ Unterscheide die Suche in einem Build-Index von anderen Inhaltseinstiegen wie St
 - **Grenzen:** false deaktiviert den Standardeinstieg und die Indexerzeugung dieses Builds. Ein einzelnes search: true überwindet keine globale Deaktivierung. Es löscht keine Artikel, verbietet keine Suchmaschinenaufnahme und entfernt keine alten Hosting-Indizes.
 - **Beispiel:** theme: { search: { enabled: false } }.
 
-Einziges öffentliches Blattfeld von theme.search. Keine Dienstadresse, API key, Indexpfad, Sortierung, Wortgewichtung oder sprachübergreifender Schalter. Pagefind läuft beim Build, ohne zusätzlichen Suchserver nach Deployment.
+<a id="sources"></a>
+
+### Suchquellen
+
+Kopfzeile, Terminal und WebMCP `search_site` nutzen denselben Index. Mit `theme.search.enabled` lässt sich die Suche an allen drei Stellen abschalten. Persönliche Dateien bleiben lokal.
+
+`theme.search.sources` — Alle drei Quellen sind einzeln abschaltbar und standardmäßig aktiv.
+
+```js
+export const theme = {
+  search: { enabled: true, sources: { articles: true, fragments: true, dlData: true } },
+};
+```
 
 <a id="article-search"></a>
 
@@ -45,27 +57,26 @@ Das Standardlayout emittiert data-anglefeint-search nur, wenn global und einzeln
 
 Navigation, Player, Fußzeile, Kommentare und verwandte Artikel gehören nicht zum Textindex. frontmatter.description ist nicht direkt der Ergebnis-Auszug dieser UI. Tags sind keine konfigurierbaren Suchfilter. Ergebnisse nutzen Pagefind-Titelmetadaten und Textauszüge. Das Theme erkennt keinen Text per OCR aus Bildpixeln und transkribiert keine Videos oder Audios.
 
-Standard-About, Fragments, Decoder, Startseite und Listen haben keine Artikelindexwurzel und werden nicht automatisch Suchtreffer. Eigene Seiten müssen die Markierungskonvention selbst einhalten. Ein erfundenes site.config-Feld aktiviert das nicht.
+Suche nach Text, URL, Slug oder ID. `search start-here` → `vi start-here.md` / `open start-here.md`.
 
 <a id="messages"></a>
 
-## messages.search: elf Suchtexte
+## messages.search: zehn Suchtexte
 
 Präfix `i18n.locales.<Sprachcode>.messages.search.`. Alle optionale string mit integrierter aktueller Sprache und Fallback-Kette. Die Tabelle zeigt vereinfachtes Chinesisch/Englisch und Feldwerte als Beispiele. Alle wirken bedingt bei vorhandenem Einstieg und entsprechendem UI-Zustand.
 
-| Feld          | Standard vereinfachtes Chinesisch / Englisch                                                                                         | Wirkung, Grenzen und Platzhalter                                                                     | Beispiel                                            |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `label`       | 搜索 / Search                                                                                                                        | Zugänglicher Einstiegsname, Tooltip und Dialogtitel, kein Suchbegriff                                | `"Artikel suchen"`                                  |
-| `close`       | 关闭搜索 / Close search                                                                                                              | Zugänglicher Schließname und Tooltip; sichtbares esc und Symbol sind fest                            | `"Suche schließen"`                                 |
-| `placeholder` | 搜索文章… / Search articles…                                                                                                         | Eingabeplatzhalter und zugängliches Label, keine vorgefüllte Anfrage                                 | `"Suchbegriffe für Artikel eingeben"`               |
-| `hint`        | 搜索当前语言的文章。 / Search articles in the current language.                                                                      | Produktionshinweis ohne Anfrage                                                                      | `"Artikel in der aktuellen Sprache durchsuchen."`   |
-| `loading`     | 正在搜索… / Searching…                                                                                                               | Suche oder Vorbereitung, ohne andere Verzögerung oder Ladestrategie                                  | `"Wird gesucht…"`                                   |
-| `empty`       | 没有找到匹配的文章。 / No matching articles.                                                                                         | Keine Treffer, auch bei fehlendem Index der aktuellen Sprache möglich                                | `"Keine passenden Artikel gefunden."`               |
-| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                                                                    | Manifest-, Modul- oder Ergebnisladefehler, nicht Index-Build-Fehler                                  | `"Suche nicht verfügbar. Bitte erneut versuchen."`  |
-| `retry`       | 重试 / Retry                                                                                                                         | Lädt Suchmaschine erneut, baut keinen Browserindex                                                   | `"Neu laden"`                                       |
-| `more`        | 加载更多 / Load more                                                                                                                 | Weitere Ergebnisse, keine andere Batchgröße                                                          | `"Weitere Ergebnisse"`                              |
-| `results`     | 找到 {count} 篇文章 / {count} articles found                                                                                         | Gesamtzahl gefundener Ergebnisse, nicht gezeigte Karten. Erste wörtliche {count}-Stelle wird ersetzt | `"{count} Artikel gefunden"`                        |
-| `dev`         | 本地完整搜索请先运行 npm run build，再运行 npm run preview。 / To test full search locally, run npm run build, then npm run preview. | dev-Hinweis ohne echte Suche. Andere Texte erzeugen keinen Index                                     | `"Zuerst bauen, dann die Suche in preview testen."` |
+| Feld          | Standard vereinfachtes Chinesisch / Englisch                                            | Wirkung, Grenzen und Platzhalter                                                                     | Beispiel                                           |
+| ------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `label`       | 搜索 / Search                                                                           | Zugänglicher Einstiegsname, Tooltip und Dialogtitel, kein Suchbegriff                                | `"Artikel suchen"`                                 |
+| `close`       | 关闭搜索 / Close search                                                                 | Zugänglicher Schließname und Tooltip; sichtbares esc und Symbol sind fest                            | `"Suche schließen"`                                |
+| `placeholder` | 搜索全站… / Search this site…                                                           | Eingabeplatzhalter und zugängliches Label, keine vorgefüllte Anfrage                                 | `"Suchbegriffe für Artikel eingeben"`              |
+| `hint`        | 在当前语言中搜索正文、网址或编号。 / Search by text, URL or ID in the current language. | Produktionshinweis ohne Anfrage                                                                      | `"Artikel in der aktuellen Sprache durchsuchen."`  |
+| `loading`     | 正在搜索… / Searching…                                                                  | Suche oder Vorbereitung, ohne andere Verzögerung oder Ladestrategie                                  | `"Wird gesucht…"`                                  |
+| `empty`       | 没有找到匹配的内容。 / No matches.                                                      | Keine Treffer, auch bei fehlendem Index der aktuellen Sprache möglich                                | `"Keine passenden Artikel gefunden."`              |
+| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                       | Manifest-, Modul- oder Ergebnisladefehler, nicht Index-Build-Fehler                                  | `"Suche nicht verfügbar. Bitte erneut versuchen."` |
+| `retry`       | 重试 / Retry                                                                            | Lädt Suchmaschine erneut, baut keinen Browserindex                                                   | `"Neu laden"`                                      |
+| `more`        | 加载更多 / Load more                                                                    | Weitere Ergebnisse, keine andere Batchgröße                                                          | `"Weitere Ergebnisse"`                             |
+| `results`     | 找到 {count} 条结果 / {count} results                                                   | Gesamtzahl gefundener Ergebnisse, nicht gezeigte Karten. Erste wörtliche {count}-Stelle wird ersetzt | `"{count} Artikel gefunden"`                       |
 
 Klartext ohne HTML-Ausführung. Leer überschreibt Text, verbirgt keine Knöpfe und kann zugängliche Namen entfernen. results hängt {count} nicht automatisch an deine Formulierung an. Erhalte eine Stelle für die Zahl.
 
@@ -95,7 +106,7 @@ i18n: {
 
 ## Sprache, Laden und Ergebnisse
 
-- Der Build erzeugt pagefind/ mit Sprachmanifest anglefeint.json und Modulen. Manifest und Suchmaschine laden erst beim Öffnen. Das UI-Skript lädt dagegen mit Seiten, die den Einstieg enthalten; nicht sämtlicher Suchcode wartet auf den Klick.
+- Der Build erzeugt pagefind/ mit Sprachmanifest anglefeint.json und Modulen. Das Suchfenster lädt den Index erst bei einer Eingabe.
 - Pfade enthalten Astro BASE_URL. Nur HTML, fehlendes pagefind/ oder auf HTML umgeschriebene Ressourcen verursachen Ladefehler. Kein eigener site.config-Indexpfad.
 - Der Client vergleicht html lang ohne Großschreibungsunterscheidung mit dem Manifest. Ohne Index der aktuellen Sprache gibt es leere Ergebnisse statt englischer Suche. Es gilt die wirksame Seitensprache, nicht die Fallback-Sprache der Texte.
 - Suche nach etwa 200 ms, bei chinesischer IME nach Kompositionsende; Formular absenden kann sofort suchen. Leere Anfrage startet keine Volltextsuche. Verzögerung ist kein Feld und keine Remote-KI-Anfrage.
@@ -106,9 +117,9 @@ Metadaten, Aktivierung und Fallback stehen im [Sprachenverzeichnis](/de/blog/con
 
 <a id="preview"></a>
 
-## Warum gibt es in dev keine echte Suche?
+## Lokale Suchvorschau
 
-Der Index entsteht nach Astros Build, nicht mit npm run dev. Die Umgebung zeigt messages.search.dev und sucht auch bei eingegebenen Begriffen nicht. Das ist vorgesehen, kein Defekt oder fehlendes Feld.
+Der Entwicklungsserver nutzt den letzten Index. Nach Änderungen `npm run build` ausführen.
 
 Nach vorbereiteten Inhalten lokal:
 
@@ -155,6 +166,6 @@ Empfehlungen sind die neuesten drei anderen Artikel derselben Sprache, nicht anh
 
 Setze echte Namen, Domains und Feedbeschreibungen. Öffentliche Adressen erklärt [Deployment](/de/blog/starter-guide-deployment/), archiveDescription die [Listentexte](/de/blog/config-blog-list/#archive-messages). Keine internen Ergebnisse bedeutet nicht, dass Inhalte nicht öffentlich sind.
 
-Globaler Schalter, einzelnes search und elf Texte werden aktuell verwendet. Keine alten Such-Kompatibilitätsfelder nötig. Ungenutztes canonicalTopic wird auch nahe der Suche nicht automatisch zur Indexkategorie, siehe [alte Artikelfelder](/de/blog/config-article/#legacy-frontmatter). Keine öffentlichen Optionen für vereinte Sprachsuche, OCR, Suchbegriffanalyse, Gewichtung oder weitere Indextypen.
+Globaler Schalter, einzelnes search und zehn Texte werden aktuell verwendet. Keine alten Such-Kompatibilitätsfelder nötig. Ungenutztes canonicalTopic wird auch nahe der Suche nicht automatisch zur Indexkategorie, siehe [alte Artikzehnelder](/de/blog/config-article/#legacy-frontmatter).
 
 Weitere Module im [Gesamtverzeichnis](/de/blog/config-reference/).

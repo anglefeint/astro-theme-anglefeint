@@ -22,7 +22,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## DL Data
 
-新版範本提供三個可編輯的專題，共 34 份資料。一般升級會保留原有資料，不會自動匯入範例。每個專題的資料、檢視與翻譯都在 `src/settings/dl-data/` 下的同一份 JSON 檔案中。在 `src/settings/dl-data.ts` 匯入檔案，依 `topics` 陣列順序排列。缺少翻譯時顯示原文。
+新版範本提供四個可編輯的專題，共 45 份資料。一般升級會保留原有資料，不會自動匯入範例。每個專題的資料、檢視與翻譯都在 `src/settings/dl-data/` 下的同一份 JSON 檔案中。在 `src/settings/dl-data.ts` 匯入檔案，依 `topics` 陣列順序排列。缺少翻譯時顯示原文。
 
 `theme.dlData.enabled` 預設開啟。設為 `false` 時隱藏入口並停止產生頁面。預設開啟第一個非空專題，也能以 `theme.dlData.defaultTopic` 指定專題 ID。將 `theme.dlData.topics` 設為 `[]` 可清空清單，省略此欄位則沿用舊版目錄。
 
@@ -104,6 +104,7 @@ npx @anglefeint/astro-theme@latest data init
 | `theme.math.enabled`                                                  | [文章功能開關](/zh-hant/blog/config-article/#feature-switches)               |
 | `theme.effects.enableRedQueen`                                        | [文章功能開關](/zh-hant/blog/config-article/#feature-switches)               |
 | `theme.search.enabled`                                                | [站內搜尋開關](/zh-hant/blog/config-search/#enabled)                         |
+| `theme.search.sources`                                                | [搜尋來源](/zh-hant/blog/config-search/#sources)                             |
 | `theme.socialImage.enabled`                                           | [文章功能開關](/zh-hant/blog/config-article/#feature-switches)               |
 | `site.author`                                                         | [網站與公共介面設定](/zh-hant/blog/config-site-chrome/#identity)             |
 | `site.ogImage`                                                        | [網站與公共介面設定](/zh-hant/blog/config-site-chrome/#identity)             |
@@ -355,7 +356,6 @@ npx @anglefeint/astro-theme@latest data init
 | `i18n.locales.<locale>.messages.search.retry`                         | [搜尋文字](/zh-hant/blog/config-search/#messages)                            |
 | `i18n.locales.<locale>.messages.search.more`                          | [搜尋文字](/zh-hant/blog/config-search/#messages)                            |
 | `i18n.locales.<locale>.messages.search.results`                       | [搜尋文字](/zh-hant/blog/config-search/#messages)                            |
-| `i18n.locales.<locale>.messages.search.dev`                           | [搜尋文字](/zh-hant/blog/config-search/#messages)                            |
 | `analytics`                                                           | [GA4 與 AI 閱讀補充](/zh-hant/blog/config-analytics-ai/#analytics)           |
 | `analytics.googleAnalyticsId`                                         | [GA4 與 AI 閱讀補充](/zh-hant/blog/config-analytics-ai/#analytics)           |
 | `aiReadableContent`                                                   | [GA4 與 AI 閱讀補充](/zh-hant/blog/config-analytics-ai/#supplement)          |

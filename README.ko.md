@@ -10,7 +10,7 @@
 
 `llms.txt`, 다국어 인덱스, 전문 모음, 글 Markdown을 자동 생성해 AI 에이전트가 읽고 인용하도록 돕고 GEO(생성형 엔진 최적화)를 지원합니다.
 
-**ARD**는 사용 가능한 모듈마다 `SKILL.md` 안내서를 제공합니다. **WebMCP**를 지원하는 브라우저에서는 AI가 글을 검색하고 Fragments 목록을 가져오며 DL Data를 탐색할 수 있습니다.
+**ARD**는 사용 가능한 모듈마다 `SKILL.md` 안내서를 제공합니다. **WebMCP**를 지원하는 브라우저에서는 AI가 사이트를 검색하고 Fragments 목록을 가져오며 DL Data를 탐색할 수 있습니다.
 
 <p align="center">
   <a href="https://demo.anglefeint.com/">라이브 데모</a>
@@ -148,7 +148,7 @@ npm run new-page -- projects
 
 ### DL Data
 
-새 스타터에는 편집 가능한 주제 3개와 자료 34개가 있습니다. 일반 업그레이드는 기존 자료를 변경하지 않습니다. 주제별 자료, 보기 및 번역은 `src/settings/dl-data/` 아래 JSON 파일 하나에 저장합니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics` 배열로 순서를 정합니다. 번역이 없으면 원문을 표시합니다.
+새 스타터에는 편집 가능한 주제 4개와 자료 45개가 있습니다. 일반 업그레이드는 기존 자료를 변경하지 않습니다. 주제별 자료, 보기 및 번역은 `src/settings/dl-data/` 아래 JSON 파일 하나에 저장합니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics` 배열로 순서를 정합니다. 번역이 없으면 원문을 표시합니다.
 
 JSON 주제를 지원하는 버전으로 업데이트한 후 미리 보고 필요한 경우 가져오세요. 기존 파일은 건너뜁니다. 개발 서버를 다시 시작하세요.
 

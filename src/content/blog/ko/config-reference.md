@@ -22,7 +22,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## DL Data
 
-새 스타터에는 편집 가능한 주제 3개와 자료 34개가 있습니다. 일반 업그레이드는 기존 자료를 변경하지 않습니다. 주제별 자료, 보기 및 번역은 `src/settings/dl-data/` 아래 JSON 파일 하나에 저장합니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics` 배열로 순서를 정합니다. 번역이 없으면 원문을 표시합니다.
+새 스타터에는 편집 가능한 주제 4개와 자료 45개가 있습니다. 일반 업그레이드는 기존 자료를 변경하지 않습니다. 주제별 자료, 보기 및 번역은 `src/settings/dl-data/` 아래 JSON 파일 하나에 저장합니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics` 배열로 순서를 정합니다. 번역이 없으면 원문을 표시합니다.
 
 `theme.dlData.enabled`는 기본적으로 켜져 있습니다. `false`로 설정하면 메뉴와 페이지가 사라집니다. `theme.dlData.defaultTopic`에 ID를 지정하지 않으면 내용이 있는 첫 주제가 열립니다. `theme.dlData.topics`를 `[]`로 설정하면 목록이 비고, 생략하면 기존 디렉터리를 사용합니다.
 
@@ -104,6 +104,7 @@ npx @anglefeint/astro-theme@latest data init
 | `theme.math.enabled`                                                  | [글 기능 스위치](/ko/blog/config-article/#feature-switches)                |
 | `theme.effects.enableRedQueen`                                        | [글 기능 스위치](/ko/blog/config-article/#feature-switches)                |
 | `theme.search.enabled`                                                | [사이트 검색 스위치](/ko/blog/config-search/#enabled)                      |
+| `theme.search.sources`                                                | [검색 대상](/ko/blog/config-search/#sources)                               |
 | `theme.socialImage.enabled`                                           | [글 기능 스위치](/ko/blog/config-article/#feature-switches)                |
 | `site.author`                                                         | [사이트·공용 UI 설정](/ko/blog/config-site-chrome/#identity)               |
 | `site.ogImage`                                                        | [사이트·공용 UI 설정](/ko/blog/config-site-chrome/#identity)               |
@@ -355,7 +356,6 @@ npx @anglefeint/astro-theme@latest data init
 | `i18n.locales.<locale>.messages.search.retry`                         | [검색 문구](/ko/blog/config-search/#messages)                              |
 | `i18n.locales.<locale>.messages.search.more`                          | [검색 문구](/ko/blog/config-search/#messages)                              |
 | `i18n.locales.<locale>.messages.search.results`                       | [검색 문구](/ko/blog/config-search/#messages)                              |
-| `i18n.locales.<locale>.messages.search.dev`                           | [검색 문구](/ko/blog/config-search/#messages)                              |
 | `analytics`                                                           | [GA4·AI 읽기 보충](/ko/blog/config-analytics-ai/#analytics)                |
 | `analytics.googleAnalyticsId`                                         | [GA4·AI 읽기 보충](/ko/blog/config-analytics-ai/#analytics)                |
 | `aiReadableContent`                                                   | [GA4·AI 읽기 보충](/ko/blog/config-analytics-ai/#supplement)               |

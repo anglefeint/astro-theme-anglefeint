@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 
 Start with [writing posts](/en/blog/starter-guide-2-languages-and-routing/), or [preview/deployment](/en/blog/starter-guide-deployment/). See [installation](/en/blog/starter-guide-1-configure-your-site/) for configuration location, and the [reference index](/en/blog/config-reference/) for other modules.
 
-Search retrieves articles from build-generated indexes. Homepage latest posts, tags, recommendations and RSS are separate discovery routes, not all controlled by the search switch. Defaults come from the theme package rather than demo overrides.
+The header and DL Data terminal share one Pagefind index per language for articles, individual Fragments and listed public DL Data records.
 
 <a id="enabled"></a>
 
@@ -21,7 +21,19 @@ Search retrieves articles from build-generated indexes. Homepage latest posts, t
 - **Limits:** false removes the standard entry and this build's indexing. Per-article search: true cannot override global off. It does not delete posts, prevent Internet indexing or clean old deployed index files.
 - **Example:** theme: { search: { enabled: false } }.
 
-This is the only public theme.search leaf field. No server URL, API key, index directory, sorting, term-weight or cross-language switch exists. Pagefind builds static search without a deployed search backend.
+<a id="sources"></a>
+
+### Search sources
+
+The header, terminal and WebMCP `search_site` share this index. Turning off `theme.search.enabled` disables all three. Personal files stay local.
+
+`theme.search.sources` — All three sources default to true. Disable each independently.
+
+```js
+export const theme = {
+  search: { enabled: true, sources: { articles: true, fragments: true, dlData: true } },
+};
+```
 
 <a id="article-search"></a>
 
@@ -45,27 +57,26 @@ Standard articles emit data-anglefeint-search only when both switches permit it.
 
 Navigation, player, footer, comments and related posts are excluded from the article body. frontmatter.description is not directly used as this UI's result excerpt; tags are not configurable filters. Pagefind returns title metadata/body excerpts. No OCR or audio/video transcription is performed.
 
-About, Fragments, Decoder, home and lists have no default article indexing roots and do not become results merely by enabling search. Custom pages must implement the indexing-marker contract; arbitrary site.config fields cannot add that capability.
+Search by text, URL, slug or ID. `search start-here` → `vi start-here.md` / `open start-here.md`.
 
 <a id="messages"></a>
 
-## messages.search: eleven messages
+## messages.search: ten messages
 
 Full prefix: `i18n.locales.<locale>.messages.search.`. All are optional string overrides using built-in language text/fallback. Defaults below are Simplified Chinese / English. Examples are field values. All are conditional on the corresponding search entry/interface/state.
 
-| Field         | Simplified Chinese / English default                                                                                                 | Purpose, limits and placeholders                                                                      | Example value                                    |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `label`       | 搜索 / Search                                                                                                                        | Search-entry accessible name/tooltip and dialog title, not a query.                                   | `"SearchArticles"`                               |
-| `close`       | 关闭搜索 / Close search                                                                                                              | Close-button accessible name/tooltip; visible esc/icon stay fixed.                                    | `"Close search"`                                 |
-| `placeholder` | 搜索文章… / Search articles…                                                                                                         | Input placeholder and accessible label; does not prefill a query.                                     | `"Enter article keywords"`                       |
-| `hint`        | 搜索当前语言的文章。 / Search articles in the current language.                                                                      | Production hint before a query.                                                                       | `"Search articles in the current language."`     |
-| `loading`     | 正在搜索… / Searching…                                                                                                               | Searching/preparing status, not a timing/loading-policy setting.                                      | `"Searching…"`                                   |
-| `empty`       | 没有找到匹配的文章。 / No matching articles.                                                                                         | No-result message; may also appear without an index for the language.                                 | `"No matching articles found."`                  |
-| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                                                                    | Failure loading language manifest, search module or result details, not build-error text.             | `"Search is unavailable; please retry."`         |
-| `retry`       | 重试 / Retry                                                                                                                         | Retry-button text; retries engine loading without rebuilding an index in the browser.                 | `"Reload"`                                       |
-| `more`        | 加载更多 / Load more                                                                                                                 | Loads another batch without changing batch size.                                                      | `"More results"`                                 |
-| `results`     | 找到 {count} 篇文章 / {count} articles found                                                                                         | Found-result count. Preserve literal {count}; first occurrence is replaced. Not displayed-card count. | `"{count} articles found"`                       |
-| `dev`         | 本地完整搜索请先运行 npm run build，再运行 npm run preview。 / To test full search locally, run npm run build, then npm run preview. | Development-mode notice. No real search in dev, and editing this cannot create indexes.               | `"Build the site, then test search in preview."` |
+| Field         | Simplified Chinese / English default                                                    | Purpose, limits and placeholders                                                                      | Example value                                |
+| ------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `label`       | 搜索 / Search                                                                           | Search-entry accessible name/tooltip and dialog title, not a query.                                   | `"SearchArticles"`                           |
+| `close`       | 关闭搜索 / Close search                                                                 | Close-button accessible name/tooltip; visible esc/icon stay fixed.                                    | `"Close search"`                             |
+| `placeholder` | 搜索全站… / Search this site…                                                           | Input placeholder and accessible label; does not prefill a query.                                     | `"Enter article keywords"`                   |
+| `hint`        | 在当前语言中搜索正文、网址或编号。 / Search by text, URL or ID in the current language. | Production hint before a query.                                                                       | `"Search articles in the current language."` |
+| `loading`     | 正在搜索… / Searching…                                                                  | Searching/preparing status, not a timing/loading-policy setting.                                      | `"Searching…"`                               |
+| `empty`       | 没有找到匹配的内容。 / No matches.                                                      | No-result message; may also appear without an index for the language.                                 | `"No matching articles found."`              |
+| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                       | Failure loading language manifest, search module or result details, not build-error text.             | `"Search is unavailable; please retry."`     |
+| `retry`       | 重试 / Retry                                                                            | Retry-button text; retries engine loading without rebuilding an index in the browser.                 | `"Reload"`                                   |
+| `more`        | 加载更多 / Load more                                                                    | Loads another batch without changing batch size.                                                      | `"More results"`                             |
+| `results`     | 找到 {count} 条结果 / {count} results                                                   | Found-result count. Preserve literal {count}; first occurrence is replaced. Not displayed-card count. | `"{count} articles found"`                   |
 
 Messages render as text, not executable HTML. Empty strings replace labels without hiding controls and may harm accessible naming. {count} is not appended automatically to custom results text; retain it once to show the number.
 
@@ -95,7 +106,7 @@ i18n: {
 
 ## Language, resource loading and results
 
-- Build output pagefind/ includes language manifest anglefeint.json and Pagefind modules. Opening search loads the manifest/engine, while the UI script itself ships with pages containing the entry. Not all search code waits for the click.
+- Build output pagefind/ includes language manifest anglefeint.json and Pagefind modules. The dialog loads the index only for a nonempty query.
 - Resource paths include Astro BASE_URL. Missing pagefind/, HTML-only deployment or resource URLs rewritten to HTML can fail loading. There is no public index-path setting.
 - The client compares document html lang with the manifest case-insensitively. Missing current-language indexes yield no results, not fallback English search. Effective page language, not message fallback, chooses articles.
 - Input debounces about 200ms. IME composition waits until completion; form submission can search immediately. Empty terms do not search. Timing is not configurable or an AI request.
@@ -106,9 +117,9 @@ See [language metadata](/en/blog/config-languages/#meta). Search messages change
 
 <a id="preview"></a>
 
-## Why is real search unavailable in dev?
+## Local search preview
 
-Indexing runs after Astro builds, not in npm run dev. Dev displays messages.search.dev and does not actually search entered terms. This is intended, not missing configuration.
+Dev uses the last built index. Run `npm run build` after changing content.
 
 After preparing content, run locally:
 
@@ -155,6 +166,6 @@ Related posts are the latest three current-language posts excluding the current 
 
 Use real site names, domains and feed descriptions. See [deployment](/en/blog/starter-guide-deployment/) for public URLs and [list descriptions](/en/blog/config-blog-list/#archive-messages) for RSS archiveDescription. No site-search result does not mean the content is not public.
 
-Global search, per-article search and all eleven messages have consumers. No old search compatibility fields need filling. Unused article canonicalTopic does not become an index category by proximity to search settings; see [article compatibility](/en/blog/config-article/#legacy-frontmatter). No cross-language merged search, OCR, search-term analytics, result weights or configurable index types are exposed.
+Global search, per-article search and all ten messages have consumers. No old search compatibility fields need filling. Unused article canonicalTopic does not become an index category by proximity to search settings; see [article compatibility](/en/blog/config-article/#legacy-frontmatter).
 
 Return to the [reference index](/en/blog/config-reference/).

@@ -181,7 +181,7 @@ doctor 包含檢查和建置，成功後無需立即再跑 check 或 build。pre
 
 ### 搜尋為什麼在 dev 中搜不到文章？
 
-全文索引在建置時生成。`npm run dev` 的搜尋入口顯示開發提示；在建置後的 preview 中搜尋一句內文，才能核對完整搜尋和文章跳轉。
+開發服務讀取最近一次建置的索引。修改內容後執行 `npm run build`，再搜尋正文中的一句話。
 
 預設搜尋目前語言的文章標題和內文。單篇不希望進入站內搜尋時，在 frontmatter 加 `search: false`；省略預設參與。它不阻止文章在列表、RSS、sitemap 或公開連結中出現。全站 `theme.search.enabled: false` 則同時關閉搜尋入口與索引生成。
 

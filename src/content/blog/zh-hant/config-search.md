@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 
 先寫文章可讀[寫第一篇文章](/zh-hant/blog/starter-guide-2-languages-and-routing/)，本機預覽和部署見[發佈教學](/zh-hant/blog/starter-guide-deployment/)。設定位置與安裝見[第一篇教學](/zh-hant/blog/starter-guide-1-configure-your-site/)，其他模組從[設定字典總入口](/zh-hant/blog/config-reference/)進入。
 
-本篇區分兩件事：搜尋框從建置生成的索引檢索文章；首頁最新文章、標籤、文章底部推薦和 RSS 等是其他內容入口，不由搜尋開關統一控制。預設值來自主題套件，不是 demo 的覆寫值。
+頁首和 DL Data 終端共用目前語言的 Pagefind 索引，預設收錄文章、碎片詳情和公開列出的 DL Data 資料。
 
 <a id="enabled"></a>
 
@@ -21,7 +21,19 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 - **限制：** false 同時關閉標準頁頭入口和本次建置的索引生成；單篇 search: true 不能越過全域關閉狀態。關閉不等於刪除文章、停用搜尋引擎收錄或清除託管平臺以前部署的索引檔案。
 - **範例：** theme: { search: { enabled: false } }。
 
-這是唯一的 theme.search 公開葉子欄位。沒有公開的搜尋服務地址、API key、索引目錄、結果排序、關鍵詞權重或跨語言檢索開關。主題目前使用建置期 Pagefind，部署後不需要單獨執行搜尋後端。
+<a id="sources"></a>
+
+### 搜尋來源
+
+頁首、終端和 WebMCP 的 `search_site` 共用這個索引。關閉 `theme.search.enabled` 會同時停用三處搜尋。個人檔案只保存在本機。
+
+`theme.search.sources` — 三個來源預設開啟，可逐項關閉。
+
+```js
+export const theme = {
+  search: { enabled: true, sources: { articles: true, fragments: true, dlData: true } },
+};
+```
 
 <a id="article-search"></a>
 
@@ -45,27 +57,26 @@ search: false
 
 導覽、播放器、頁尾、評論和相關文章不作為文章內文一起收錄。frontmatter.description 不是此搜尋 UI 直接使用的結果摘要，標籤也不是可設定的搜尋過濾器；搜尋結果使用 Pagefind 返回的標題中繼資料與內文摘要。只出現在圖片像素、影片或音頻中的文字不會被主題做 OCR 或轉寫。
 
-預設 About、Fragments、Decoder、首頁和列表沒有文章索引根標記，不因搜尋開關開啟而自動成為搜尋結果。自訂頁面需要自己遵守索引標記約定；這不是添加一個不存在的 site.config 欄位就能啟用的功能。
+可依內文、網址、短名或編號搜尋。 `search start-here` → `vi start-here.md` / `open start-here.md`.
 
 <a id="messages"></a>
 
-## messages.search：十一項搜尋文字
+## messages.search：十項搜尋文字
 
 完整前綴是 `i18n.locales.<locale>.messages.search.`。以下均為可省略的 string，預設取內建目前語言文字與語言回退鏈。表中只列中文 / 英文預設值；每行範例是欄位值。所有欄位條件生效：搜尋入口存在且對應介面或狀態出現時使用。
 
-| 欄位          | 簡體中文 / 英文預設值                                                                                                                | 作用、限制與佔位符                                                                   | 範例值                              |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ----------------------------------- |
-| `label`       | 搜索 / Search                                                                                                                        | 搜尋入口按鈕的無障礙名稱、提示及彈窗標題；不是要搜尋的關鍵字                         | `"搜索文章"`                        |
-| `close`       | 关闭搜索 / Close search                                                                                                              | 關閉按鈕的無障礙名稱和提示；可見 esc 提示及圖標由實作固定                            | `"關閉搜索"`                        |
-| `placeholder` | 搜索文章… / Search articles…                                                                                                         | 搜尋框佔位文字及其無障礙標籤；不預填關鍵字                                           | `"輸入文章關鍵詞"`                  |
-| `hint`        | 搜索当前语言的文章。 / Search articles in the current language.                                                                      | 正式環境環境中沒有輸入關鍵字時的提示                                                 | `"搜索當前語言的文章。"`            |
-| `loading`     | 正在搜索… / Searching…                                                                                                               | 正在檢索或準備檢索的提示，不改變延遲與資源載入策略                                   | `"正在查找…"`                       |
-| `empty`       | 没有找到匹配的文章。 / No matching articles.                                                                                         | 沒有結果的提示；目前語言沒有索引時也可能顯示它                                       | `"沒有找到相關文章。"`              |
-| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                                                                    | 索引清單、搜尋模組或結果詳情載入失敗的提示；不用於生成建置錯誤                       | `"搜索暫時不可用，請重試。"`        |
-| `retry`       | 重试 / Retry                                                                                                                         | 失敗狀態的重試按鈕文字；點選會重試載入搜尋引擎，不會在瀏覽器重建索引                 | `"重新載入"`                        |
-| `more`        | 加载更多 / Load more                                                                                                                 | 還有未顯示結果時的繼續載入按鈕；不改變每批數量                                       | `"更多結果"`                        |
-| `results`     | 找到 {count} 篇文章 / {count} articles found                                                                                         | 有結果時的數量提示；保留字面佔位符 {count}，腳本替換第一個該佔位符，不是已顯示卡片數 | `"共找到 {count} 篇文章"`           |
-| `dev`         | 本地完整搜索请先运行 npm run build，再运行 npm run preview。 / To test full search locally, run npm run build, then npm run preview. | dev 模式提示，開發時不執行真實檢索；不能靠改文字生成索引                             | `"請構建后在 preview 中測試搜索。"` |
+| 欄位          | 簡體中文 / 英文預設值                                                                   | 作用、限制與佔位符                                                                   | 範例值                       |
+| ------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------- |
+| `label`       | 搜索 / Search                                                                           | 搜尋入口按鈕的無障礙名稱、提示及彈窗標題；不是要搜尋的關鍵字                         | `"搜索文章"`                 |
+| `close`       | 关闭搜索 / Close search                                                                 | 關閉按鈕的無障礙名稱和提示；可見 esc 提示及圖標由實作固定                            | `"關閉搜索"`                 |
+| `placeholder` | 搜索全站… / Search this site…                                                           | 搜尋框佔位文字及其無障礙標籤；不預填關鍵字                                           | `"輸入文章關鍵詞"`           |
+| `hint`        | 在当前语言中搜索正文、网址或编号。 / Search by text, URL or ID in the current language. | 正式環境環境中沒有輸入關鍵字時的提示                                                 | `"搜索當前語言的文章。"`     |
+| `loading`     | 正在搜索… / Searching…                                                                  | 正在檢索或準備檢索的提示，不改變延遲與資源載入策略                                   | `"正在查找…"`                |
+| `empty`       | 没有找到匹配的内容。 / No matches.                                                      | 沒有結果的提示；目前語言沒有索引時也可能顯示它                                       | `"沒有找到相關文章。"`       |
+| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                       | 索引清單、搜尋模組或結果詳情載入失敗的提示；不用於生成建置錯誤                       | `"搜索暫時不可用，請重試。"` |
+| `retry`       | 重试 / Retry                                                                            | 失敗狀態的重試按鈕文字；點選會重試載入搜尋引擎，不會在瀏覽器重建索引                 | `"重新載入"`                 |
+| `more`        | 加载更多 / Load more                                                                    | 還有未顯示結果時的繼續載入按鈕；不改變每批數量                                       | `"更多結果"`                 |
+| `results`     | 找到 {count} 条结果 / {count} results                                                   | 有結果時的數量提示；保留字面佔位符 {count}，腳本替換第一個該佔位符，不是已顯示卡片數 | `"共找到 {count} 篇文章"`    |
 
 文字按文字輸出，不執行設定裡的 HTML。空字串會覆寫文字，不會隱藏相應按鈕；錯誤使用空字串還可能讓控制項失去清楚的無障礙名稱。results 的 {count} 不會自動附加到你自訂的句子中，想顯示數字就保留一次佔位符。
 
@@ -95,7 +106,7 @@ i18n: {
 
 ## 語言、資源載入與結果顯示
 
-- 建置輸出 pagefind/，包含語言清單 anglefeint.json 和 Pagefind 模組。瀏覽器打開搜尋時才載入清單及搜尋引擎；搜尋 UI 腳本本身會隨含入口的頁面載入，不是整套搜尋程式碼都等點選才下載。
+- 建置輸出 pagefind/，包含語言清單 anglefeint.json 和 Pagefind 模組。搜尋框有關鍵字時才會載入索引。
 - 資源路徑自動包含 Astro 的 BASE_URL。只部署 HTML、漏傳 pagefind/，或把路徑錯誤重寫成 HTML，可能導致載入失敗；沒有單獨的 site.config 索引路徑設定。
 - 客戶端先用文檔 html lang 對照索引語言清單，比較時不區分大小寫；目前語言沒有索引則返回空結果，不切換到英文搜尋。這裡使用頁面有效語言值，不是根據文字的回退語言查詢文章。
 - 輸入約 200 毫秒後檢索；中文輸入法組合輸入結束後再安排檢索，提交表單可立即觸發。空關鍵字不執行全文搜尋。延遲不是設定欄位，也不是請求遠端 AI。
@@ -106,9 +117,9 @@ i18n: {
 
 <a id="preview"></a>
 
-## 為什麼 dev 中沒有真實搜尋？
+## 本機搜尋預覽
 
-索引在 Astro 建置結束後生成，npm run dev 不執行這一步。開發環境會顯示 messages.search.dev 提示；即使輸入關鍵詞也不會真正檢索。這是目前行為，不是搜尋失效或少填設定。
+開發服務讀取上次建置的索引。修改內容後請執行 `npm run build` 更新。
 
 準備好內容後，在本機執行：
 
@@ -155,6 +166,6 @@ preview 使用建置產物；編輯文章、語言中繼資料、單篇收錄開
 
 網站名稱、網域和訂閱描述應填寫真實值；部署與公開地址見[發佈教學](/zh-hant/blog/starter-guide-deployment/)，RSS 使用的 archiveDescription 見[列表文字](/zh-hant/blog/config-blog-list/#archive-messages)。不要把「站內沒有結果」理解成「網站沒有公開這個內容」。
 
-目前全域搜尋開關、單篇 search 和十一項搜尋文字都有消費位置，沒有需要填寫的舊搜尋相容欄位。canonicalTopic 等目前不消費的文章欄位，也不會因為放在搜尋附近就自動成為索引分類；相關狀態見[文章字典](/zh-hant/blog/config-article/#legacy-frontmatter)。沒有公開的跨語言合併搜尋、圖片 OCR、搜尋詞分析、搜尋結果權重或新增索引型別設定。
+目前全域搜尋開關、單篇 search 和十項搜尋文字都有消費位置，沒有需要填寫的舊搜尋相容欄位。canonicalTopic 等目前不消費的文章欄位，也不會因為放在搜尋附近就自動成為索引分類；相關狀態見[文章字典](/zh-hant/blog/config-article/#legacy-frontmatter)。
 
 返回[設定字典總入口](/zh-hant/blog/config-reference/)查其他模組。

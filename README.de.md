@@ -10,7 +10,7 @@
 
 Erzeugt automatisch `llms.txt`, mehrsprachige Indizes, Volltextsammlungen und Artikel-Markdown für KI-Agenten und GEO (Generative Engine Optimization).
 
-**ARD** veröffentlicht für jedes verfügbare Modul eine Anleitung (`SKILL.md`). Mit **WebMCP** können Agenten in unterstützten Browsern Artikel suchen, Fragments auflisten und DL Data erkunden.
+**ARD** veröffentlicht für jedes verfügbare Modul eine Anleitung (`SKILL.md`). Mit **WebMCP** können Agenten in unterstützten Browsern die Website durchsuchen, Fragments auflisten und DL Data erkunden.
 
 <p align="center">
   <a href="https://demo.anglefeint.com/">Live-Demo</a>
@@ -148,7 +148,7 @@ Für lokale Dateien in `ogImage` und `site.ogImage` erzeugt das Theme ein separa
 
 ### DL Data
 
-Die neue Vorlage enthält drei bearbeitbare Themen mit 34 Einträgen. Updates lassen dein Archiv unverändert. Jede JSON-Datei in `src/settings/dl-data/` enthält die Einträge, Ansichten und Übersetzungen eines Themas. Importiere die Dateien in `src/settings/dl-data.ts` und lege die Reihenfolge in `topics` fest. Fehlt eine Übersetzung, erscheint der Originaltext.
+Die neue Vorlage enthält vier bearbeitbare Themen mit 45 Einträgen. Updates lassen dein Archiv unverändert. Jede JSON-Datei in `src/settings/dl-data/` enthält die Einträge, Ansichten und Übersetzungen eines Themas. Importiere die Dateien in `src/settings/dl-data.ts` und lege die Reihenfolge in `topics` fest. Fehlt eine Übersetzung, erscheint der Originaltext.
 
 Nach dem Update auf eine Version mit JSON-Themen kannst du die Beispiele prüfen und bei Bedarf importieren. Vorhandene Dateien werden übersprungen. Starte den Entwicklungsserver neu.
 
