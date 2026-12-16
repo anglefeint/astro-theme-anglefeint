@@ -13,6 +13,11 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [0.48.1] - 2026-12-16
+
+- Fix garbled multilingual text and punctuation in Markdown, Agent Skills and `llms` indexes on hosts that apply `_headers`. [Rebuild and redeploy](UPGRADING.md#0481--utf-8-for-text-exports) to apply the new response headers.
+- Require `semver` 7.8.6 or later in the 7.x series for upgrade checks to address [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6).
+
 ## [0.48.0] - 2026-12-16
 
 - Share language-specific Pagefind search across the header, DL Data terminal and WebMCP. Configure indexed sources through `theme.search.sources`. See the [upgrade notes](UPGRADING.md) for agent tool and URL changes.

@@ -10,6 +10,12 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.48.1 — UTF-8 for text exports
+
+After upgrading, rebuild and deploy the entire `dist/` directory, including `_headers`. No site configuration or content migration is needed. Existing rules that set or remove `Content-Type` take precedence. Check those rules in `public/_headers` if text still looks garbled.
+
+For hosts that ignore `_headers`, set `text/plain; charset=utf-8` for `llms.txt` and `llms-full.txt`, and `text/markdown; charset=utf-8` for Markdown exports and Agent Skills. Verify the deployed response headers. Astro preview does not apply host rules.
+
 ## 0.48.0 — DL Data and site search
 
 Update saved links from `/<locale>/data/` to `/<locale>/dldata/`. Interactive state now uses hashes such as `#files/cyberpunk` and `#search?q=turing`. Old directory query strings no longer select a folder. Check for custom routes at the new path before upgrading. Existing topic files stay unchanged.

@@ -2,6 +2,10 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
+## 0.48.1 — UTF-8 for text exports
+
+Rebuild and deploy the complete `dist/` directory to apply UTF-8 response headers for Markdown and text indexes. See [machine-readable content](#machine-readable-content) for custom header rules and other hosts.
+
 ## 0.48.0 — Shared site search
 
 Update DL Data links to `/<locale>/dldata/`. Header search, terminal search and WebMCP `search_site` share the current language's index. Replace calls to `search_records`. Review [search sources and migration steps](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) before deploying.
