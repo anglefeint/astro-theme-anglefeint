@@ -62,7 +62,7 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/site.config.t
 | `sidebar.dlData`     | string | `"DL Data"`            | 生效；侧栏 DL Data 按钮及无障碍名称；改名不改变功能                          | `"数据面板"`       |
 | `sidebar.ai`         | string | `"AI"`                 | 生效；侧栏 AI 按钮及无障碍名称                                               | `"我的工具栈"`     |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | 生效；侧栏解码器入口；不是工具内部按钮文案                                   | `"解码工具"`       |
-| `sidebar.help`       | string | `"Help"`               | 站点功能指南 | `"站点功能指南"` |
+| `sidebar.help`       | string | `"Help"`               | 站点功能指南                                                                 | `"站点功能指南"`   |
 | `sidebar.allScripts` | string | `"All Scripts"`        | 生效；侧栏当前语言文章目录入口                                               | `"全部文章"`       |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | 生效；文章目录显示路径、虚拟文件前缀及终端初始目录；不是服务器或本机磁盘路径 | `"/home/me/notes"` |
 
@@ -97,7 +97,7 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/site.config.t
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                             | 当前未使用；不会改变当前解码器                                              | `"当前口令"`                                |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                      | 当前未使用；不会改变当前解码器                                              | `"主密钥"`                                  |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                   | 当前未使用；不会改变当前解码器                                              | `"临时密钥"`                                |
-| `modals.help.title`                       | string   | `"Help"`                                            | 指南标题 | `"站点功能指南"` |
+| `modals.help.title`                       | string   | `"Help"`                                            | 指南标题                                                                    | `"站点功能指南"`                            |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                            | 条件生效；键盘统计区标题；空字符串回退英文内置值                            | `"输入统计"`                                |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                      | 条件生效；输入计数前缀；空字符串回退英文内置值                              | `"已输入："`                                |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                      | 条件生效；输入计数后缀；空字符串回退英文内置值                              | `"个字符"`                                  |

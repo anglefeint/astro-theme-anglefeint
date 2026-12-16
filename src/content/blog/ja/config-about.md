@@ -62,7 +62,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `sidebar.dlData`     | string | `"DL Data"`            | 有効。側欄 DL Data ボタンとアクセシブル名。改名で動作は変わらない。                | `"データパネル"`   |
 | `sidebar.ai`         | string | `"AI"`                 | 有効。側欄 AI ボタンと名前。                                                       | `"私のツール構成"` |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | 有効。デコーダー入口で内部ボタン文面ではない。                                     | `"デコードツール"` |
-| `sidebar.help`       | string | `"Help"`               | サイトの使い方 | `"サイトの使い方"` |
+| `sidebar.help`       | string | `"Help"`               | サイトの使い方                                                                     | `"サイトの使い方"` |
 | `sidebar.allScripts` | string | `"All Scripts"`        | 有効。現在言語の記事目次入口。                                                     | `"すべての記事"`   |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | 有効。目次表示パス、仮想接頭辞、初期ディレクトリ。本機・サーバーディスクではない。 | `"/home/me/notes"` |
 
@@ -97,7 +97,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                           | 現在未使用。現デコーダーは変えない。                                     | `"現在のパスフレーズ"`                      |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                    | 現在未使用。現デコーダーは変えない。                                     | `"マスターキー"`                            |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                 | 現在未使用。現デコーダーは変えない。                                     | `"一時キー"`                                |
-| `modals.help.title`                       | string   | `"Help"`                                          | ガイドのタイトル | `"サイトの使い方"` |
+| `modals.help.title`                       | string   | `"Help"`                                          | ガイドのタイトル                                                         | `"サイトの使い方"`                          |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                          | 条件付き。統計見出し。空は内蔵英語へ戻る。                               | `"入力統計"`                                |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                    | 条件付き。入力数の接頭辞。空は内蔵英語。                                 | `"入力済み："`                              |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                    | 条件付き。入力数の接尾辞。空は内蔵英語。                                 | `"文字"`                                    |

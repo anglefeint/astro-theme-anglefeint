@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "astro": "^7.4.12",
-    "@anglefeint/astro-theme": "^0.48.1"
+    "@anglefeint/astro-theme": "^0.48.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

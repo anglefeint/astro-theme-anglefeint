@@ -57,14 +57,14 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/sit
 
 ### 도구 입구
 
-| 필드                 | 타입   | zh / en 기본값         | 상태·역할·제한                                                                             | 한국어 예시 값     |
-| -------------------- | ------ | ---------------------- | ------------------------------------------------------------------------------------------ | ------------------ |
-| `sidebar.dlData`     | string | `"DL Data"`            | 적용: 사이드바 DL Data 버튼·접근성 이름입니다. 이름이 기능을 바꾸지 않습니다.              | `"데이터 패널"`    |
-| `sidebar.ai`         | string | `"AI"`                 | 적용: 사이드바 AI 버튼·접근성 이름입니다.                                                  | `"내 도구 모음"`   |
-| `sidebar.decryptor`  | string | `"Decryptor"`          | 적용: 디코더 입구이며 내부 버튼 문구는 아닙니다.                                           | `"디코딩 도구"`    |
-| `sidebar.help`       | string | `"Help"`               | 사이트 기능 안내 | `"사이트 기능 안내"` |
-| `sidebar.allScripts` | string | `"All Scripts"`        | 적용: 현재 언어 글 디렉터리 입구입니다.                                                    | `"모든 글"`        |
-| `scriptsPath`        | string | `"/root/bash/scripts"` | 적용: 디렉터리 표시·가상 파일 접두사·초기 터미널 디렉터리이며 실제 디스크 경로는 아닙니다. | `"/home/me/notes"` |
+| 필드                 | 타입   | zh / en 기본값         | 상태·역할·제한                                                                             | 한국어 예시 값       |
+| -------------------- | ------ | ---------------------- | ------------------------------------------------------------------------------------------ | -------------------- |
+| `sidebar.dlData`     | string | `"DL Data"`            | 적용: 사이드바 DL Data 버튼·접근성 이름입니다. 이름이 기능을 바꾸지 않습니다.              | `"데이터 패널"`      |
+| `sidebar.ai`         | string | `"AI"`                 | 적용: 사이드바 AI 버튼·접근성 이름입니다.                                                  | `"내 도구 모음"`     |
+| `sidebar.decryptor`  | string | `"Decryptor"`          | 적용: 디코더 입구이며 내부 버튼 문구는 아닙니다.                                           | `"디코딩 도구"`      |
+| `sidebar.help`       | string | `"Help"`               | 사이트 기능 안내                                                                           | `"사이트 기능 안내"` |
+| `sidebar.allScripts` | string | `"All Scripts"`        | 적용: 현재 언어 글 디렉터리 입구입니다.                                                    | `"모든 글"`          |
+| `scriptsPath`        | string | `"/root/bash/scripts"` | 적용: 디렉터리 표시·가상 파일 접두사·초기 터미널 디렉터리이며 실제 디스크 경로는 아닙니다. | `"/home/me/notes"`   |
 
 <a id="label-fields"></a>
 
@@ -97,7 +97,7 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/sit
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                               | 현재 미사용: 현 디코더를 바꾸지 않습니다.                                                              | `"현재 암호"`                               |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                        | 현재 미사용: 현 디코더를 바꾸지 않습니다.                                                              | `"마스터 키"`                               |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                     | 현재 미사용: 현 디코더를 바꾸지 않습니다.                                                              | `"임시 키"`                                 |
-| `modals.help.title`                       | string   | `"Help"`                                              | 안내 제목 | `"사이트 기능 안내"` |
+| `modals.help.title`                       | string   | `"Help"`                                              | 안내 제목                                                                                              | `"사이트 기능 안내"`                        |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                              | 조건부: 키보드 통계 제목이며 빈 문자열은 내장 영어로 대체합니다.                                       | `"입력 통계"`                               |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                        | 조건부: 입력 수 접두사이며 빈 문자열은 내장 영어로 대체합니다.                                         | `"입력:"`                                   |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                        | 조건부: 입력 수 접미사이며 빈 문자열은 내장 영어로 대체합니다.                                         | `"자"`                                      |
