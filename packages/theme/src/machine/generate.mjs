@@ -1,3 +1,4 @@
+import { writeExportHeaders } from './headers.mjs';
 import { mkdir, readFile, readdir, rm, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { prepareAgents } from './agents.mjs';
@@ -193,6 +194,7 @@ export async function generateMachineReadable({
     // Keep Markdown fences and index headings at the start of UTF-8 exports.
     await writeFile(filename, text, 'utf8');
   }
+  await writeExportHeaders(dir, outputs.keys(), prefix);
   for (const relative of previous)
     if (!outputs.has(relative)) await rm(outputPath(dir, relative), { force: true });
   const articleMap = new Map(

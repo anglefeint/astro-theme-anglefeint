@@ -66,7 +66,7 @@ White-rabbit visuals remain in `effects/white-rabbit/`, with homepage policy in 
 
 CyberShell measures navigation height with `scripts/cyber-chrome.js`. BlogCards uses a fixed edge button and a native popover on Blog. Tag results pass their count through the controls slot and keep the switch inline. Fragments retains its own observer.
 
-The package command entry `src/cli.mjs` is executable in Git and the npm bin path, rather than depending on shell-specific permission recovery. `machine/generate.mjs` writes UTF-8 exports without a BOM so Markdown frontmatter/headings begin at the first character; the demo supplies charset headers separately in `public/_headers`. Package export encoding and demo hosting headers have distinct ownership. CLI 可执行权限与导出无 BOM 编码属于包；demo charset 响应头属于托管文件。
+The package command entry `src/cli.mjs` is executable in Git and the npm bin path, rather than depending on shell-specific permission recovery. `machine/generate.mjs` writes UTF-8 exports without a BOM so Markdown frontmatter/headings begin at the first character. `machine/headers.mjs` merges UTF-8 content types for exported Markdown and text into `dist/_headers` at build time. Existing content-type overrides and removals take precedence. 构建时按导出路径补齐字符集，保留用户响应头，不修改源文件 `public/_headers`。
 
 ## Website icons
 

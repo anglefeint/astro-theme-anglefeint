@@ -90,6 +90,9 @@ test('build exports nine languages, base paths and nested slugs, with real disco
       locales: 9,
       files: 28,
     });
+    const headers = await readFile(path.join(dir, '_headers'), 'utf8');
+    assert(headers.includes('/project/zh/blog/*.md\n  Content-Type: text/markdown; charset=utf-8'));
+    assert(headers.includes('/project/llms.txt\n  Content-Type: text/plain; charset=utf-8'));
     const index = await readFile(path.join(dir, 'llms.txt'), 'utf8');
     assert(index.startsWith('# My Site\n'));
     const markdown = await readFile(path.join(dir, 'zh/blog/nested/hello/index.md'), 'utf8');
@@ -235,4 +238,37 @@ test('site context validates destinations and leaves fenced examples and inline 
   assert.throws(() => siteSupplement({ notes: 42 }, {}, base), /notes/);
   assert.throws(() => siteSupplement({ links: {} }, {}, base), /array/);
   assert.throws(() => siteSupplement({ links: [{ label: '', href: '/' }] }, {}, base), /label/);
+});
+
+test('export headers preserve custom rules, removals and nested slugs across builds', async (t) => {
+  const { writeExportHeaders } = await import('../packages/theme/src/machine/headers.mjs');
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-headers-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const filename = path.join(dir, '_headers');
+  const custom =
+    '/zh/blog/a/index.md\r\n  content-type: text/custom\r\n/en/*\r\n  ! Content-Type\r\n/*\r\n  X-Test: kept';
+  await writeFile(filename, custom);
+  const files = [
+    'zh/blog/a/index.md',
+    'zh/blog/b/index.md',
+    'en/llms.txt',
+    'llms.txt',
+    '_agents/blog/SKILL.md',
+    'zh/llms.txt',
+    'zh/llms-full.txt',
+    'zh/about/index.md',
+    'zh/fragments/index.md',
+    ...Array.from({ length: 120 }, (_, i) => 'ja/blog/nested/' + i + '/index.md'),
+  ];
+  await writeExportHeaders(dir, files);
+  const first = await readFile(filename, 'utf8');
+  assert(first.startsWith(custom));
+  assert(first.includes('/zh/blog/b/index.md\n  Content-Type: text/markdown; charset=utf-8'));
+  assert(first.includes('/ja/blog/*.md\n'));
+  assert(!first.includes('/:locale/blog/'));
+  assert(!first.includes('/:locale/llms.txt'));
+  assert.equal(first.match(/text\/plain; charset=utf-8/g).length, 3);
+  assert.equal(first.match(/text\/markdown; charset=utf-8/g).length, 5);
+  await writeExportHeaders(dir, files);
+  assert.equal(await readFile(filename, 'utf8'), first);
 });
