@@ -12,7 +12,9 @@ export function renderDecoderHistory(
     scope.dispose();
     return scope.dispose;
   }
-  if (signal) scope.listen(signal, 'abort', scope.dispose, { once: true });
+  if (signal) {
+    scope.listen(signal, 'abort', scope.dispose, { once: true });
+  }
   const doc = root.ownerDocument;
   root.replaceChildren();
   records.forEach((record, index) => {
@@ -21,8 +23,10 @@ export function renderDecoderHistory(
     const summary = doc.createElement('summary');
     summary.textContent = formatName(record.format);
     details.append(summary);
-    const expand = () => {
-      if (!details.open) return;
+    function expand() {
+      if (!details.open) {
+        return;
+      }
       details.removeEventListener('toggle', expand);
       for (const [label, value] of [
         [labels.input, record.input],
@@ -49,7 +53,7 @@ export function renderDecoderHistory(
       back.disabled = record.text.length > DECODER_INPUT_LIMIT;
       scope.listen(back, 'click', () => onBack(record, index));
       details.append(back);
-    };
+    }
     scope.listen(details, 'toggle', expand);
     item.append(details);
     root.append(item);

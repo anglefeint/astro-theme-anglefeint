@@ -1,3 +1,4 @@
+import { records, topicFixture } from './fixtures/data-explorer.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { nativeEnvironment, DomNode } from './fixtures/native-dom.mjs';
@@ -13,7 +14,9 @@ function environment(t) {
   const matches = DomNode.prototype.matches;
   DomNode.prototype.matches = function (selector) {
     const attr = /^\[data-([\w-]+)\]$/.exec(selector);
-    if (attr) return attr[1].replace(/-([a-z])/g, (_, c) => c.toUpperCase()) in this.dataset;
+    if (attr) {
+      return attr[1].replace(/-([a-z])/g, (_, c) => c.toUpperCase()) in this.dataset;
+    }
     return matches.call(this, selector);
   };
   f.cleanup.push(() => {
@@ -22,36 +25,6 @@ function environment(t) {
   f.document.createElementNS = (_, tag) => f.node(tag);
   return f;
 }
-const records = [
-  {
-    recordId: 'AF-000001',
-    title: 'First',
-    category: 'computing',
-    tags: ['history'],
-    related: ['AF-000002'],
-    sourceUrl: 'https://source.test/1',
-    type: 'PAPER',
-  },
-  {
-    recordId: 'AF-000002',
-    title: 'Second',
-    category: 'networks',
-    tags: ['history'],
-    related: [],
-    sourceUrl: 'https://source.test/2',
-    type: 'WEBSITE',
-    openMode: 'external',
-  },
-  {
-    recordId: 'AF-000003',
-    title: 'Unrelated',
-    category: 'networks',
-    tags: [],
-    related: [],
-    sourceUrl: 'https://source.test/3',
-    type: 'WEBSITE',
-  },
-];
 function dispatch(host, target, name, extra = {}) {
   const event = new globalThis.Event(name, { cancelable: true });
   Object.defineProperty(event, 'target', { value: target });
@@ -61,48 +34,8 @@ function dispatch(host, target, name, extra = {}) {
 }
 
 test('native file and relation tools share window lifecycle without creating live iframes', async (t) => {
-  const f = environment(t),
-    root = f.node('main'),
-    bar = f.node('div');
-  const abort = new globalThis.AbortController(),
-    commands = [];
-  let state = { currentId: records[0].recordId, category: '', mode: 'browse', cwd: '/dldata' };
-  let tabs;
-  let mobile = false;
-  const explorer = createNativeExplorer({
-    isMobile: () => mobile,
-    signal: abort.signal,
-    records,
-    locale: 'en',
-    labels: getDataLabels('en'),
-    base: '/en/dldata/',
-    getState: () => state,
-    onSelect: (id) => {
-      state = { ...state, currentId: id };
-      tabs?.refresh();
-    },
-    onView: (atlasView) => {
-      state = { ...state, atlasView };
-      tabs?.refresh();
-    },
-    execute: (command) => {
-      commands.push(command);
-    },
-    openWindow: (kind) => tabs.open({ recordId: `tool-${kind}`, title: kind, native: kind }),
-  });
-  tabs = createSourceTabs({
-    root,
-    bar,
-    template: sourceWindowTemplate(f),
-    mountNative: explorer.mount,
-    labels: getDataLabels('en'),
-    signal: abort.signal,
-    onActivate: (id) => tabs.focus(id),
-  });
-  f.cleanup.push(() => {
-    tabs.dispose();
-    abort.abort();
-  });
+  const ctx = mountExplorer(t);
+  const { tabs, commands, abort, explorer } = ctx;
   assert.equal(tabs.size, 0);
   explorer.open('files');
   const files = tabs.getWindow('tool-files');
@@ -119,11 +52,11 @@ test('native file and relation tools share window lifecycle without creating liv
   assert.deepEqual(commands, ['open AF-000002']);
   dispatch(host, rows[1], 'dblclick');
   assert.equal(commands.length, 2); // Double-click opens; a single click only selects.
-  mobile = true;
+  ctx.mobile = true;
   dispatch(host, rows[1], 'click');
   dispatch(host, rows[1], 'dblclick');
   assert.deepEqual(commands.splice(2), ['open AF-000002']);
-  mobile = false;
+  ctx.mobile = false;
   const link = host.querySelectorAll('a')[0];
   assert.equal(link.href, records[1].sourceUrl);
   assert.equal(link.target, '_blank');
@@ -146,7 +79,7 @@ test('native file and relation tools share window lifecycle without creating liv
     nodes.find((node) => node.dataset.value === 'AF-000001'),
     'click'
   );
-  assert.equal(state.currentId, 'AF-000001');
+  assert.equal(ctx.state.currentId, 'AF-000001');
   assert.ok(graphHost.textContent.includes('Curated relation'));
   assert.equal(host.querySelectorAll('[data-file-id]')[0].getAttribute('aria-pressed'), 'true');
   assert.equal(commands.length, 2); // Pivoting explores the index without opening a source.
@@ -155,7 +88,7 @@ test('native file and relation tools share window lifecycle without creating liv
   assert.ok(graph.hasAttribute('data-source-minimized'));
   tabs.focus('tool-graph');
   assert.ok(!graph.hasAttribute('data-source-minimized'));
-  state = { ...state, category: 'networks', cwd: '/dldata/networks' };
+  ctx.state = { ...ctx.state, category: 'networks', cwd: '/dldata/networks' };
   tabs.refresh();
   rows = host.querySelectorAll('[data-file-id]');
   assert.equal(rows.length, 2);
@@ -208,39 +141,7 @@ test('topic maps retain the full structure, scroll and collapsed branches when s
     host = f.node('div');
   const abort = new globalThis.AbortController();
   t.after(() => abort.abort());
-  const topicRecords = records.map((record) => ({
-    ...record,
-    category: 'networks',
-    published: '1950',
-  }));
-  const topics = [
-    {
-      id: 'network',
-      category: 'networks',
-      rootId: 'root',
-      recordIds: topicRecords.map((r) => r.recordId),
-      entityIds: ['root', 'branch'],
-      views: [
-        { id: 'structure', type: 'tree' },
-        { id: 'chronology', type: 'timeline' },
-        { id: 'connections', type: 'graph' },
-      ],
-    },
-  ];
-  const knowledge = {
-    entities: [
-      { id: 'root', kind: 'concept', label: 'Whole topic' },
-      { id: 'branch', kind: 'concept', label: 'Branch' },
-    ],
-    relations: [
-      { from: 'branch', to: 'root', type: 'belongs_to' },
-      ...topicRecords.map((record) => ({
-        from: record.recordId,
-        to: 'branch',
-        type: 'belongs_to',
-      })),
-    ],
-  };
+  const { topicRecords, topics, knowledge } = topicFixture();
   let state = { category: 'networks', mode: 'browse', currentId: 'AF-000001' };
   const panel = createNativeExplorer({
     records: topicRecords,
@@ -361,10 +262,11 @@ test('universe collections show continuity in the file index and grouped atlas w
   const f = environment(t);
   const abort = new globalThis.AbortController();
   t.after(() => abort.abort());
+  const continuities = [['Film Canon', 'Game Canon'], ['Game Canon']];
   const universeRecords = records.map((record, i) => ({
     ...record,
     category: 'universe',
-    continuity: i === 0 ? ['Film Canon', 'Game Canon'] : i === 1 ? ['Game Canon'] : ['Real World'],
+    continuity: continuities[i] ?? ['Real World'],
   }));
   const topics = [
     {
@@ -404,3 +306,63 @@ test('universe collections show continuity in the file index and grouped atlas w
   assert.equal(atlas.querySelector('.dt-atlas-timeline'), null);
   assert.equal(atlas.querySelector('.dt-atlas-tree').querySelectorAll('button').length, 3);
 });
+
+function mountExplorer(t) {
+  const f = environment(t),
+    root = f.node('main'),
+    bar = f.node('div');
+  const abort = new globalThis.AbortController(),
+    commands = [];
+  let state = { currentId: records[0].recordId, category: '', mode: 'browse', cwd: '/dldata' };
+  let tabs;
+  let mobile = false;
+  const explorer = createNativeExplorer({
+    isMobile: () => mobile,
+    signal: abort.signal,
+    records,
+    locale: 'en',
+    labels: getDataLabels('en'),
+    base: '/en/dldata/',
+    getState: () => state,
+    onSelect: (id) => {
+      state = { ...state, currentId: id };
+      tabs?.refresh();
+    },
+    onView: (atlasView) => {
+      state = { ...state, atlasView };
+      tabs?.refresh();
+    },
+    execute: (command) => {
+      commands.push(command);
+    },
+    openWindow: (kind) => tabs.open({ recordId: `tool-${kind}`, title: kind, native: kind }),
+  });
+  tabs = createSourceTabs({
+    root,
+    bar,
+    template: sourceWindowTemplate(f),
+    mountNative: explorer.mount,
+    labels: getDataLabels('en'),
+    signal: abort.signal,
+    onActivate: (id) => tabs.focus(id),
+  });
+  f.cleanup.push(() => {
+    tabs.dispose();
+    abort.abort();
+  });
+  return {
+    tabs,
+    commands,
+    abort,
+    explorer,
+    set mobile(value) {
+      mobile = value;
+    },
+    get state() {
+      return state;
+    },
+    set state(value) {
+      state = value;
+    },
+  };
+}

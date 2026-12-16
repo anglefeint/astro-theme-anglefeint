@@ -1,35 +1,15 @@
 // One versioned snapshot committed atomically. Public data never enters the editable store.
 export function createPersonalStore(indexedDB) {
-  let connection,
-    revision = 0;
-  async function database() {
-    indexedDB ||= globalThis.indexedDB;
-    if (!indexedDB) throw new Error('IndexedDB is unavailable. Public browsing remains available.');
-    if (!connection)
-      connection = new Promise((resolve, reject) => {
-        const request = indexedDB.open('anglefeint-knowledge', 1);
-        request.onupgradeneeded = () => request.result.createObjectStore('workspace');
-        request.onsuccess = () => {
-          const db = request.result;
-          db.onversionchange = () => {
-            db.close();
-            connection = undefined;
-          };
-          resolve(db);
-        };
-        request.onerror = () => {
-          connection = undefined;
-          reject(new Error('Cannot open the local knowledge store.'));
-        };
-        request.onblocked = () => {
-          connection = undefined;
-          reject(new Error('Local storage upgrade is blocked by another tab.'));
-        };
-      });
-    return connection;
-  }
+  const database = createConnection(indexedDB);
+  let revision = 0;
+  return {
+    read: () => transaction('readonly'),
+    write: (data) => transaction('readwrite', data),
+    close: database.close,
+  };
+
   async function transaction(mode, data) {
-    const db = await database();
+    const db = await database.open();
     return new Promise((resolve, reject) => {
       const tx = db.transaction('workspace', mode),
         store = tx.objectStore('workspace');
@@ -59,16 +39,65 @@ export function createPersonalStore(indexedDB) {
         revision = nextRevision;
         resolve(result);
       };
-      tx.onerror = tx.onabort = () =>
+      function rejectTransaction() {
         reject(failure || new Error('Local storage write/read failed; no success was recorded.'));
+      }
+      tx.onabort = rejectTransaction;
+      tx.onerror = rejectTransaction;
     });
   }
-  return {
-    read: () => transaction('readonly'),
-    write: (data) => transaction('readwrite', data),
-    async close() {
-      if (connection) (await connection).close();
-      connection = undefined;
-    },
-  };
+}
+
+function createConnection(indexedDB) {
+  let connection;
+  return { open, close };
+
+  function open() {
+    if (connection) {
+      return connection;
+    }
+    indexedDB ||= globalThis.indexedDB;
+    if (!indexedDB) {
+      throw new Error('IndexedDB is unavailable. Public browsing remains available.');
+    }
+    // open() can throw synchronously. Cache only requests that actually started.
+    const request = indexedDB.open('anglefeint-knowledge', 1);
+    const pending = new Promise((resolve, reject) => {
+      request.onupgradeneeded = () => request.result.createObjectStore('workspace');
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => {
+          release();
+          db.close();
+        };
+        resolve(db);
+      };
+      request.onerror = () => {
+        release();
+        reject(new Error('Cannot open the local knowledge store.'));
+      };
+      request.onblocked = () => {
+        // IndexedDB can still finish a blocked request after the caller has retried.
+        request.onsuccess = () => request.result.close();
+        release();
+        reject(new Error('Local storage upgrade is blocked by another tab.'));
+      };
+    });
+    connection = pending;
+    return pending;
+
+    function release() {
+      if (connection === pending) {
+        connection = undefined;
+      }
+    }
+  }
+
+  async function close() {
+    const current = connection;
+    connection = undefined;
+    if (current) {
+      (await current).close();
+    }
+  }
 }

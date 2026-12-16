@@ -11,27 +11,19 @@ export async function searchFiles() {
 }
 
 export async function loadEngine(bundle = document.querySelector('[data-search]')?.dataset.bundle) {
-  if (!bundle) throw new Error('Search disabled');
-  if (engine) return engine;
-  if (!pendingEngine)
-    pendingEngine = (async () => {
-      const response = await fetch(`${bundle}anglefeint.json`);
-      if (!response.ok) throw new Error('Missing search index');
-      const { languages } = await response.json();
-      if (
-        !languages.some(
-          (language) => language.toLowerCase() === document.documentElement.lang.toLowerCase()
-        )
-      ) {
-        return { search: async () => ({ results: [] }) };
-      }
-      const url = `${bundle}pagefind.js?attempt=${importAttempt++}`;
-      return import(/* @vite-ignore */ url);
-    })()
+  if (!bundle) {
+    throw new Error('Search disabled');
+  }
+  if (engine) {
+    return engine;
+  }
+  if (!pendingEngine) {
+    pendingEngine = importEngine(bundle)
       .then((value) => (engine = value))
       .finally(() => {
         pendingEngine = undefined;
       });
+  }
   return pendingEngine;
 }
 
@@ -56,7 +48,26 @@ export function lookupKey(value) {
 
 export async function searchSite(term, bundle) {
   const key = lookupKey(term);
-  if (!key) return [];
+  if (!key) {
+    return [];
+  }
   const api = await loadEngine(bundle);
   return (await api.search(key))?.results ?? [];
+}
+
+async function importEngine(bundle) {
+  const response = await fetch(`${bundle}anglefeint.json`);
+  if (!response.ok) {
+    throw new Error('Missing search index');
+  }
+  const { languages } = await response.json();
+  if (
+    !languages.some(
+      (language) => language.toLowerCase() === document.documentElement.lang.toLowerCase()
+    )
+  ) {
+    return { search: async () => ({ results: [] }) };
+  }
+  const url = `${bundle}pagefind.js?attempt=${importAttempt++}`;
+  return import(/* @vite-ignore */ url);
 }

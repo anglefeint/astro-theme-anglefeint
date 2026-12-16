@@ -40,23 +40,41 @@ const env = {
 // A candidate may be repacked with the same version. Keep it out of shared caches.
 env.npm_config_cache = path.join(dir, 'npm-cache');
 env.XDG_CACHE_HOME = path.join(dir, 'cache');
-if (pm === 'pnpm') env.npm_config_store_dir = path.join(dir, 'pnpm-store');
-if (pm === 'yarn1') env.YARN_CACHE_FOLDER = path.join(dir, 'classic-cache');
-if (pm === 'yarn4') env.YARN_GLOBAL_FOLDER = path.join(dir, 'modern-cache');
-if (pm === 'bun') env.BUN_INSTALL_CACHE_DIR = path.join(dir, 'bun-cache');
+if (pm === 'pnpm') {
+  env.npm_config_store_dir = path.join(dir, 'pnpm-store');
+}
+if (pm === 'yarn1') {
+  env.YARN_CACHE_FOLDER = path.join(dir, 'classic-cache');
+}
+if (pm === 'yarn4') {
+  env.YARN_GLOBAL_FOLDER = path.join(dir, 'modern-cache');
+}
+if (pm === 'bun') {
+  env.BUN_INSTALL_CACHE_DIR = path.join(dir, 'bun-cache');
+}
 delete env.npm_execpath;
 delete env.npm_config_workspace;
 delete env.npm_config_workspaces;
 const exec = promisify(execFile);
-const run = async (cmd, args, cwd = root) =>
-  (await exec(cmd, args, { cwd, env, maxBuffer: 30 * 1024 * 1024, timeout: 600000 })).stdout;
-const file = (f) => path.join(root, f);
-const read = (f) => readFile(file(f), 'utf8');
-const write = (f, data) => writeFile(file(f), data);
-const installed = async () =>
-  JSON.parse(await read('node_modules/' + name + '/package.json')).version;
+async function run(cmd, args, cwd = root) {
+  return (await exec(cmd, args, { cwd, env, maxBuffer: 30 * 1024 * 1024, timeout: 600000 })).stdout;
+}
+function file(f) {
+  return path.join(root, f);
+}
+function read(f) {
+  return readFile(file(f), 'utf8');
+}
+function write(f, data) {
+  return writeFile(file(f), data);
+}
+async function installed() {
+  return JSON.parse(await read('node_modules/' + name + '/package.json')).version;
+}
 const cli = path.join(theme, 'src/cli.mjs');
-const upgrade = (...args) => run(process.execPath, [cli, 'upgrade', ...args]);
+function upgrade(...args) {
+  return run(process.execPath, [cli, 'upgrade', ...args]);
+}
 const files = [
   'package.json',
   lock,
@@ -67,7 +85,9 @@ const files = [
   'public/personal.txt',
   'src/content/blog/en/starter-guide-1-configure-your-site.md',
 ];
-const sample = () => Promise.all(files.map(read));
+function sample() {
+  return Promise.all(files.map(read));
+}
 const previous = pm === 'yarn4' ? '0.44.4' : '0.46.2';
 const missing = '99.0.0-test.1';
 let server;
@@ -82,15 +102,22 @@ try {
   manifest.scripts.upgrade = 'npx @anglefeint/astro-theme@latest upgrade';
   await write('package.json', JSON.stringify(manifest, null, 2) + '\n');
   await write('public/personal.txt', 'preserve');
-  if (pm !== 'npm') await rm(file('package-lock.json'), { force: true });
-  if (pm === 'yarn4')
+  if (pm !== 'npm') {
+    await rm(file('package-lock.json'), { force: true });
+  }
+  if (pm === 'yarn4') {
     await write(
       '.yarnrc.yml',
       'nodeLinker: node-modules\nnpmRegistryServer: "https://registry.npmjs.org"\n'
     );
-  if (pm === 'yarn1') await write('.npmrc', 'registry=https://registry.npmjs.org/\n');
+  }
+  if (pm === 'yarn1') {
+    await write('.npmrc', 'registry=https://registry.npmjs.org/\n');
+  }
   const managerVersion = (await run(binary, ['--version'])).trim();
-  if (binary === 'yarn') assert.equal(managerVersion[0], pm.at(-1));
+  if (binary === 'yarn') {
+    assert.equal(managerVersion[0], pm.at(-1));
+  }
   console.log(pm, managerVersion, previous, '->', version, dir);
   await run(binary, [
     'install',
@@ -142,7 +169,7 @@ try {
     registryData.versions[v] = { ...pkg, version: v, dist };
     registryData.time[v] = new Date().toISOString();
   }
-  if (pm === 'yarn4')
+  if (pm === 'yarn4') {
     await write(
       '.yarnrc.yml',
       (await read('.yarnrc.yml')) +
@@ -150,15 +177,16 @@ try {
         registry +
         '"\n'
     );
-  else if (pm === 'bun')
+  } else if (pm === 'bun') {
     await write('bunfig.toml', '[install.scopes]\n"@anglefeint" = "' + registry + '"\n');
-  else
+  } else {
     await write(
       '.npmrc',
       '@anglefeint:registry=' +
         registry +
         '/\nregistry=https://registry.npmjs.org/\nfetch-retries=0\n'
     );
+  }
   const initial = await sample();
   const preview = await upgrade('--check');
   assert.ok(preview.includes(previous + ' -> ' + version));
@@ -168,7 +196,7 @@ try {
   }
   assert.deepEqual(await sample(), initial);
   for (const failure of ['install', 'doctor', 'kill']) {
-    if (failure === 'doctor')
+    if (failure === 'doctor') {
       await write(
         'package.json',
         JSON.stringify(
@@ -177,6 +205,7 @@ try {
           2
         )
       );
+    }
     const before = await sample();
     if (failure === 'kill') {
       // Kill only this child, after the real installer exits and before doctor.
@@ -203,7 +232,9 @@ try {
     } else {
       await assert.rejects(upgrade('--to', failure === 'install' ? missing : version), (error) => {
         assert.match(error.message, /previous dependencies restored/);
-        if (failure === 'doctor') assert.match(error.message, /run doctor/);
+        if (failure === 'doctor') {
+          assert.match(error.message, /run doctor/);
+        }
         return true;
       });
     }
@@ -212,8 +243,11 @@ try {
     await write('package.json', initial[0]);
     console.log(failure, 'recovery passed');
   }
-  if (pm === 'npm') await run('npm', ['run', 'upgrade', '--', '--to', version]);
-  else await upgrade('--to', version);
+  if (pm === 'npm') {
+    await run('npm', ['run', 'upgrade', '--', '--to', version]);
+  } else {
+    await upgrade('--to', version);
+  }
   assert.equal(await installed(), version);
   for (const source of [
     'src/cli.mjs',
@@ -233,13 +267,18 @@ try {
     'package.json',
     JSON.stringify({ ...JSON.parse(await read('package.json')), scripts: STARTER_SCRIPTS }, null, 2)
   );
-  if (pm === 'bun') env.BUN_CONFIG_REGISTRY = registry;
+  if (pm === 'bun') {
+    env.BUN_CONFIG_REGISTRY = registry;
+  }
   const result = await run(binary, ['run', 'upgrade', ...(pm === 'npm' ? ['--'] : []), '--check']);
   assert.ok(result.includes('Upgrader ' + version), result);
   console.log(pm, 'passed upgrade, doctor, build, preservation and latest launcher');
   ok = true;
 } finally {
   server?.close();
-  if (ok) await rm(dir, { force: true, recursive: true });
-  else console.error('Retained isolated fixture:', dir);
+  if (ok) {
+    await rm(dir, { force: true, recursive: true });
+  } else {
+    console.error('Retained isolated fixture:', dir);
+  }
 }

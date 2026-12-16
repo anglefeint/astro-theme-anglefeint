@@ -6,9 +6,13 @@ function mount(prefersReducedMotion, scope, replay) {
   document
     .querySelectorAll('.ai-prose-body a[href]:not([data-section-link])')
     .forEach(function (a) {
-      if (a.dataset.aiLinkPreviewBound === 'true') return;
+      if (a.dataset.aiLinkPreviewBound === 'true') {
+        return;
+      }
       var href = a.getAttribute('href') || '';
-      if (!href || href.startsWith('#')) return;
+      if (!href || href.startsWith('#')) {
+        return;
+      }
       a.dataset.aiLinkPreviewBound = 'true';
       a.classList.add('ai-link-preview');
       try {
@@ -25,7 +29,9 @@ function mount(prefersReducedMotion, scope, replay) {
   const article = document.querySelector('.ai-article');
   const scan = document.querySelector('.ai-load-scan');
   if (regen && article) {
-    if (regen.dataset.aiRegenerateBound === 'true') return;
+    if (regen.dataset.aiRegenerateBound === 'true') {
+      return;
+    }
     regen.dataset.aiRegenerateBound = 'true';
     scope.add(() => {
       delete regen.dataset.aiRegenerateBound;
@@ -49,7 +55,9 @@ function mount(prefersReducedMotion, scope, replay) {
         async () => {
           article.classList.remove('ai-regenerate-flash');
           await playback;
-          if (scope.disposed) return;
+          if (scope.disposed) {
+            return;
+          }
           regen.classList.remove('ai-regenerating');
           regen.disabled = false;
         },

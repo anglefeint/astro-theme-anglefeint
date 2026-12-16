@@ -34,49 +34,7 @@ test('distributed settings resolve defaults, imports and edits while legacy inli
     );
     const entry = path.join(root, 'src/site.config.ts');
     const initial = await loadProjectModule(entry);
-    const { dlData } = initial.THEME_CONFIG.theme;
-    assert.deepEqual(
-      dlData.topics.map((topic) => topic.title),
-      [
-        'The Evolution of Artificial Intelligence',
-        'Cypherpunk',
-        'Evolution of Cyberpunk',
-        'Communist Espionage',
-      ]
-    );
-    assert.equal(dlData.topics.flatMap((topic) => topic.records).length, 45);
-    assert.equal(dlData.defaultTopic, dlData.topics[0].id);
-    assert.equal(dlData.unlisted, undefined);
-    for (const selected of [
-      dlData.topics,
-      ...dlData.topics.map((topic) => [topic]),
-      [...dlData.topics].reverse(),
-      [],
-    ]) {
-      const config = initial.defineThemeConfig({ theme: { dlData: { topics: selected } } }).theme
-        .dlData;
-      const {
-        atlas,
-        records,
-        knowledge: [knowledge],
-      } = expandTopics(config.topics);
-      validateDlDataRecords(records);
-      validateKnowledge(records, knowledge.entities, knowledge.relations, atlas);
-      validateAtlas(atlas, decorateRecords(records, atlas, knowledge));
-      const tree = resolveDataMenu(config.menu, localizeTopics(atlas, 'zh'), records, 'zh');
-      assert.deepEqual(
-        tree.map((node) => node.title),
-        selected.map((t) => t.translations.zh.title)
-      );
-      assert.equal(config.defaultTopic, selected[0]?.id ?? '');
-    }
-    const defaults = initial.defineThemeConfig({
-      analytics: { googleAnalyticsId: '' },
-      site: { webMcp: { enabled: true }, ard: { enabled: true } },
-    });
-    assert.deepEqual(initial.THEME_CONFIG, { ...defaults, theme: { ...defaults.theme, dlData } });
-    assert.equal(initial.THEME_CONFIG.theme.comments.enabled, false);
-    assert.equal(initial.THEME_CONFIG.theme.music.enabled, false);
+    verifyTopics(initial);
     assert.deepEqual((await loadProjectLocales(root)).sort(), [
       'de',
       'en',
@@ -138,3 +96,49 @@ test('distributed settings resolve defaults, imports and edits while legacy inli
     await rm(root, { recursive: true, force: true });
   }
 });
+
+function verifyTopics(initial) {
+  const { dlData } = initial.THEME_CONFIG.theme;
+  assert.deepEqual(
+    dlData.topics.map((topic) => topic.title),
+    [
+      'The Evolution of Artificial Intelligence',
+      'Cypherpunk',
+      'Evolution of Cyberpunk',
+      'Communist Espionage',
+    ]
+  );
+  assert.equal(dlData.topics.flatMap((topic) => topic.records).length, 45);
+  assert.equal(dlData.defaultTopic, dlData.topics[0].id);
+  assert.equal(dlData.unlisted, undefined);
+  for (const selected of [
+    dlData.topics,
+    ...dlData.topics.map((topic) => [topic]),
+    [...dlData.topics].reverse(),
+    [],
+  ]) {
+    const config = initial.defineThemeConfig({ theme: { dlData: { topics: selected } } }).theme
+      .dlData;
+    const {
+      atlas,
+      records,
+      knowledge: [knowledge],
+    } = expandTopics(config.topics);
+    validateDlDataRecords(records);
+    validateKnowledge(records, knowledge.entities, knowledge.relations, atlas);
+    validateAtlas(atlas, decorateRecords(records, atlas, knowledge));
+    const tree = resolveDataMenu(config.menu, localizeTopics(atlas, 'zh'), records, 'zh');
+    assert.deepEqual(
+      tree.map((node) => node.title),
+      selected.map((t) => t.translations.zh.title)
+    );
+    assert.equal(config.defaultTopic, selected[0]?.id ?? '');
+  }
+  const defaults = initial.defineThemeConfig({
+    analytics: { googleAnalyticsId: '' },
+    site: { webMcp: { enabled: true }, ard: { enabled: true } },
+  });
+  assert.deepEqual(initial.THEME_CONFIG, { ...defaults, theme: { ...defaults.theme, dlData } });
+  assert.equal(initial.THEME_CONFIG.theme.comments.enabled, false);
+  assert.equal(initial.THEME_CONFIG.theme.music.enabled, false);
+}

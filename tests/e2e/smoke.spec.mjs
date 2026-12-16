@@ -24,7 +24,9 @@ for (const viewport of [
     const mediaRequests = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('request', (request) => {
-      if (request.url().includes('theme-redqueen')) mediaRequests.push(request.url());
+      if (request.url().includes('theme-redqueen')) {
+        mediaRequests.push(request.url());
+      }
     });
     await page.goto('/');
     await page.locator('a.home-post-title').first().click();

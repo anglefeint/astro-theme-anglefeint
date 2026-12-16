@@ -62,7 +62,7 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 | `sidebar.dlData`     | string | `"DL Data"`            | Wirksam: DL-Data-Knopf und zugänglicher Name, keine Funktionsänderung                              | `"Datenübersicht"`    |
 | `sidebar.ai`         | string | `"AI"`                 | Wirksam: AI-Knopf und zugänglicher Name                                                            | `"Meine Werkzeuge"`   |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | Wirksam: Decoder-Einstieg, keine internen Werkzeugtexte                                            | `"Decoder-Werkzeuge"` |
-| `sidebar.help`       | string | `"Help"`               | Website-Hilfe | `"Website-Hilfe"` |
+| `sidebar.help`       | string | `"Help"`               | Website-Hilfe                                                                                      | `"Website-Hilfe"`     |
 | `sidebar.allScripts` | string | `"All Scripts"`        | Wirksam: Verzeichnis aktueller Sprachartikel                                                       | `"Alle Artikel"`      |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | Wirksam: sichtbarer Verzeichnispfad, virtueller Präfix und Startordner, kein Server-/Laufwerkspfad | `"/home/me/notes"`    |
 
@@ -97,7 +97,7 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                                 | Derzeit ungenutzt, ändert Decoder nicht                                                        | `"Aktuelle Passphrase"`                     |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                          | Derzeit ungenutzt, ändert Decoder nicht                                                        | `"Hauptschlüssel"`                          |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                       | Derzeit ungenutzt, ändert Decoder nicht                                                        | `"Temporärer Schlüssel"`                    |
-| `modals.help.title`                       | string   | `"Help"`                                                | Titel der Hilfe | `"Website-Hilfe"` |
+| `modals.help.title`                       | string   | `"Help"`                                                | Titel der Hilfe                                                                                | `"Website-Hilfe"`                           |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                                | Bedingt: Statistiküberschrift, leer fällt auf Englisch zurück                                  | `"Eingabestatistik"`                        |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                          | Bedingt: Eingabezählpräfix, leer fällt auf Englisch zurück                                     | `"Eingegeben:"`                             |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                          | Bedingt: Eingabezählsuffix, leer fällt auf Englisch zurück                                     | `"Zeichen"`                                 |

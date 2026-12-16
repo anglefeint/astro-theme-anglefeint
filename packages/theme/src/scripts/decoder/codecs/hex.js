@@ -4,7 +4,9 @@ export function decodeHexBytes(input) {
     .trim()
     .replace(/(^|[\s:,])0x/gi, '$1')
     .replace(/[\s:,]/g, '');
-  if (!/^(?:[\da-f]{2})+$/i.test(value)) fail('invalid');
+  if (!/^(?:[\da-f]{2})+$/i.test(value)) {
+    fail('invalid');
+  }
   return Uint8Array.from(value.match(/../g), (byte) => parseInt(byte, 16));
 }
 

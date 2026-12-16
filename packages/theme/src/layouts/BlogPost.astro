@@ -24,7 +24,7 @@ import mathCssUrl from '../styles/math.css?url';
 import { SITE_AUTHOR, SITE_TITLE, SITE_URL } from '@anglefeint/site-config/site';
 import { custom, publicDir } from 'virtual:anglefeint-social';
 import { resolveSocialImage } from '../social/resolve.mjs';
-import { imageData } from '../social/model.mjs';
+import { articleImageData } from '../social/model.mjs';
 import { resolveArticleAuthor } from '../utils/article-author';
 import { THEME } from '@anglefeint/site-config/theme';
 import {
@@ -91,13 +91,13 @@ const messages = getMessages(resolvedLocale);
 const shareImage = await resolveSocialImage({
   override: ogImage,
   enabled: THEME.SOCIAL_IMAGE.ENABLED,
-  data: imageData(
+  data: articleImageData({
     title,
-    articleAuthor,
-    SITE_TITLE,
-    resolvedLocale,
-    THEME.FOOTER?.SHOW_CREDITS ?? true
-  ),
+    author: articleAuthor,
+    site: SITE_TITLE,
+    locale: resolvedLocale,
+    showCredits: THEME.FOOTER?.SHOW_CREDITS ?? true,
+  }),
   fallback: heroImage,
   publicDir,
   custom,

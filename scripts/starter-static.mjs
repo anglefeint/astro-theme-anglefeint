@@ -19,11 +19,11 @@ import { checkStarterGuidance } from './check-starter-guidance.mjs';
 
 export async function checkStarterStatic({ root = process.cwd(), snapshot, targetSnapshot } = {}) {
   root = path.resolve(root);
-  const source = async (file) => {
+  async function source(file) {
     const bytes = snapshot ? snapshot.read(file) : await readFile(path.join(root, file));
     assert(bytes !== null, `Missing starter source: ${file}`);
     return bytes;
-  };
+  }
   const [main, theme] = await Promise.all(
     ['package.json', 'packages/theme/package.json'].map(source)
   );
@@ -49,20 +49,24 @@ export async function checkStarterStatic({ root = process.cwd(), snapshot, targe
         !(file.startsWith(STARTER_CONTENT_ROOT + '/') && file.endsWith('.md') && !content.has(file))
     )
   );
-  for (const file of files.keys()) delivered.add(file);
-  const relative = (file) => path.relative(root, file).split(path.sep).join('/');
-  const read = async (file, encoding) => {
+  for (const file of files.keys()) {
+    delivered.add(file);
+  }
+  function relative(file) {
+    return path.relative(root, file).split(path.sep).join('/');
+  }
+  async function read(file, encoding) {
     const bytes = files.get(relative(file));
     assert(bytes, `Missing distributed file: ${relative(file)}`);
     return encoding ? bytes.toString(encoding) : bytes;
-  };
-  const exists = async (file) => {
+  }
+  async function exists(file) {
     const target = relative(file);
     assert(
       delivered.has(target) || [...delivered].some((p) => p.startsWith(target + '/')),
       `Not distributed: ${target}`
     );
-  };
+  }
   await checkReadmeLinks(
     root,
     STARTER_MANAGED_FILES.filter((p) => /^README.*\.md$/.test(p)),
@@ -75,10 +79,11 @@ export async function checkStarterStatic({ root = process.cwd(), snapshot, targe
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href)
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   checkStarterStatic()
     .then((result) => console.log('[starter-static]', result))
     .catch((error) => {
       console.error(error.message);
       process.exitCode = 1;
     });
+}

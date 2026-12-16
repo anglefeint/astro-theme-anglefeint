@@ -22,7 +22,9 @@ test(
         assert(aboutMD.includes('language: "' + locale + '"'));
         assert(!aboutMD.includes('modalContent') && !aboutMD.includes('hacker-runtime-config'));
         const feed = await fixture.read(`${locale}/fragments/index.md`);
-        for (const id of ['First001', 'Second02', 'Third003']) assert(feed.includes(`## ${id}`));
+        for (const id of ['First001', 'Second02', 'Third003']) {
+          assert(feed.includes(`## ${id}`));
+        }
         assert.equal(feed.match(/## First001/g).length, 1);
         const page2 = parse(await fixture.read(`${locale}/fragments/2/index.html`));
         assert(

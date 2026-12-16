@@ -27,12 +27,16 @@ async function fixture(t, [name, version, lock]) {
     anglefeint: { projectSchema: 1 },
     packageManager: name + '@' + version,
   };
-  const file = (f) => path.join(root, f);
-  const put = async (f, v) => {
+  function file(f) {
+    return path.join(root, f);
+  }
+  async function put(f, v) {
     await mkdir(path.dirname(file(f)), { recursive: true });
     await writeFile(file(f), v);
-  };
-  const get = (f) => readFile(file(f), 'utf8');
+  }
+  function get(f) {
+    return readFile(file(f), 'utf8');
+  }
   const theme = 'node_modules/' + PACKAGE + '/package.json';
   const initial = {
     'package.json': JSON.stringify(pkg),
@@ -43,11 +47,13 @@ async function fixture(t, [name, version, lock]) {
     [theme]: JSON.stringify({ version: from }),
     'node_modules/astro/package.json': JSON.stringify({ version: astro }),
   };
-  for (const [f, v] of Object.entries(initial)) await put(f, v);
-  const executeCommand = async (binary, args) => {
+  for (const [f, v] of Object.entries(initial)) {
+    await put(f, v);
+  }
+  async function executeCommand(binary, args) {
     assert.equal(binary, name);
     return args[0] === 'config' ? 'node-modules' : version;
-  };
+  }
   return { root, pkg, get, put, theme, initial, executeCommand };
 }
 for (const config of configs) {
@@ -58,7 +64,7 @@ for (const config of configs) {
         const { root, theme, get, put, initial, pkg, executeCommand } = await fixture(t, config);
         const lines = [],
           calls = [];
-        const run = async (args, cwd, env) => {
+        async function run(args, cwd, env) {
           calls.push(args);
           assert.equal(cwd, root);
           if (args.includes('view') || args.includes('info')) {
@@ -70,24 +76,30 @@ for (const config of configs) {
           if (args[0] === 'run') {
             assert.equal(args[1], 'doctor');
             assert.ok(env.ANGLEFEINT_UPGRADE_ID);
-            if (mode === 'doctor' || mode === 'restore') throw new Error('doctor failed');
+            if (mode === 'doctor' || mode === 'restore') {
+              throw new Error('doctor failed');
+            }
           } else if (args.includes(PACKAGE + '@' + to)) {
             assert.ok(args.includes('--ignore-scripts') || args.includes('--mode=skip-build'));
             await put(lock, 'changed');
             await put('package.json', JSON.stringify({ ...pkg, dependencies: { [PACKAGE]: to } }));
             await put(theme, JSON.stringify({ version: to }));
-            if (mode === 'install') throw new Error('installation failed');
+            if (mode === 'install') {
+              throw new Error('installation failed');
+            }
           } else {
             assert.equal(args[0], restore);
             assert.ok(
               args.includes('--frozen-lockfile') || args.includes('--immutable') || args[0] === 'ci'
             );
             assert.equal(await get(lock), initial[lock]);
-            if (mode === 'restore') throw new Error('offline');
+            if (mode === 'restore') {
+              throw new Error('offline');
+            }
             await put(theme, initial[theme]);
           }
           return '';
-        };
+        }
         const attempt = upgradeProject({
           root,
           run,
@@ -110,11 +122,17 @@ for (const config of configs) {
           if (mode === 'check') {
             assert.equal(calls.length, 1);
             await assert.rejects(readdir(path.join(root, '.anglefeint')), { code: 'ENOENT' });
-          } else assert.deepEqual(calls.at(-1), ['run', 'doctor']);
+          } else {
+            assert.deepEqual(calls.at(-1), ['run', 'doctor']);
+          }
         }
         for (const [file, data] of Object.entries(initial)) {
-          if (mode === 'success' && ['package.json', lock, theme].includes(file)) continue;
-          if (mode === 'restore' && file === theme) continue;
+          if (mode === 'success' && ['package.json', lock, theme].includes(file)) {
+            continue;
+          }
+          if (mode === 'restore' && file === theme) {
+            continue;
+          }
           assert.equal(await get(file), data, file);
         }
       });

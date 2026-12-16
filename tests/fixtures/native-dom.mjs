@@ -16,8 +16,11 @@ export class DomNode extends globalThis.EventTarget {
       remove: (...names) => names.forEach((n) => classes.delete(n)),
       contains: (n) => classes.has(n),
       toggle: (n, on) => {
-        if (on ?? !classes.has(n)) classes.add(n);
-        else classes.delete(n);
+        if (on ?? !classes.has(n)) {
+          classes.add(n);
+        } else {
+          classes.delete(n);
+        }
       },
       [Symbol.iterator]: () => classes.values(),
     };
@@ -41,7 +44,9 @@ export class DomNode extends globalThis.EventTarget {
     this.dataset = {};
     this.paused = true;
     this.ended = false;
-    this.playCount = this.pauseCount = this.loadCount = 0;
+    this.loadCount = 0;
+    this.pauseCount = 0;
+    this.playCount = 0;
   }
   get textContent() {
     return this._text + this.children.map((n) => n.textContent).join('');
@@ -66,8 +71,9 @@ export class DomNode extends globalThis.EventTarget {
     this.append(...nodes);
   }
   remove() {
-    if (this.parentNode)
+    if (this.parentNode) {
       this.parentNode.children = this.parentNode.children.filter((n) => n !== this);
+    }
     this.parentNode = undefined;
   }
   insertAdjacentElement(_where, node) {
@@ -86,8 +92,11 @@ export class DomNode extends globalThis.EventTarget {
     return this.attrs.has(key);
   }
   toggleAttribute(key, on) {
-    if (on) this.setAttribute(key, '');
-    else this.removeAttribute(key);
+    if (on) {
+      this.setAttribute(key, '');
+    } else {
+      this.removeAttribute(key);
+    }
   }
   get src() {
     return this.getAttribute('src') || '';
@@ -101,7 +110,9 @@ export class DomNode extends globalThis.EventTarget {
       : this.tagName === selector.toUpperCase();
   }
   closest(selector) {
-    if (selector.split(',').some((part) => this.matches(part.trim()))) return this;
+    if (selector.split(',').some((part) => this.matches(part.trim()))) {
+      return this;
+    }
     return this.parentNode?.closest(selector) ?? null;
   }
   querySelectorAll(selector) {
@@ -165,6 +176,47 @@ export function nativeEnvironment(t) {
     return serial;
   };
   window.clearTimeout = (id) => timers.delete(id);
+  installGlobals(window, document, observers);
+  t.after(() => {
+    cleanup.forEach((fn) => fn());
+    for (const [name, value] of saved) {
+      if (value) {
+        Object.defineProperty(globalThis, name, value);
+      } else {
+        delete globalThis[name];
+      }
+    }
+  });
+  return {
+    window,
+    document,
+    frames,
+    timers,
+    observers,
+    cleanup,
+    node: (tag) => document.createElement(tag),
+    flush() {
+      const pending = [...frames.values()];
+      frames.clear();
+      pending.forEach((fn) => fn());
+    },
+    timer(delay) {
+      const entry = [...timers].find(([, v]) => delay === undefined || v.delay === delay);
+      if (!entry) {
+        throw new Error('Missing timer ' + delay);
+      }
+      timers.delete(entry[0]);
+      entry[1].fn();
+    },
+    event(target, name, extra = {}) {
+      const event = Object.assign(new globalThis.Event(name, { cancelable: true }), extra);
+      target.dispatchEvent(event);
+      return event;
+    },
+  };
+}
+
+function installGlobals(window, document, observers) {
   Object.assign(globalThis, {
     window,
     document,
@@ -192,35 +244,4 @@ export function nativeEnvironment(t) {
       }
     },
   });
-  t.after(() => {
-    cleanup.forEach((fn) => fn());
-    for (const [name, value] of saved)
-      if (value) Object.defineProperty(globalThis, name, value);
-      else delete globalThis[name];
-  });
-  return {
-    window,
-    document,
-    frames,
-    timers,
-    observers,
-    cleanup,
-    node: (tag) => document.createElement(tag),
-    flush() {
-      const pending = [...frames.values()];
-      frames.clear();
-      pending.forEach((fn) => fn());
-    },
-    timer(delay) {
-      const entry = [...timers].find(([, v]) => delay === undefined || v.delay === delay);
-      if (!entry) throw new Error('Missing timer ' + delay);
-      timers.delete(entry[0]);
-      entry[1].fn();
-    },
-    event(target, name, extra = {}) {
-      const event = Object.assign(new globalThis.Event(name, { cancelable: true }), extra);
-      target.dispatchEvent(event);
-      return event;
-    },
-  };
 }

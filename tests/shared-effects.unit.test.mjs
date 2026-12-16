@@ -56,8 +56,11 @@ function fixture(t) {
   t.after(() => {
     cleanup.forEach((fn) => fn());
     for (const [name, descriptor] of saved) {
-      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
-      else delete globalThis[name];
+      if (descriptor) {
+        Object.defineProperty(globalThis, name, descriptor);
+      } else {
+        delete globalThis[name];
+      }
     }
   });
   const viewport = new Node(),
@@ -76,8 +79,8 @@ function fixture(t) {
   viewport.clearInterval = (id) => intervals.delete(id);
   motion.matches = false;
   page.hidden = false;
-  const observer = (collection) =>
-    class {
+  function observer(collection) {
+    return class {
       constructor(callback) {
         this.callback = callback;
         collection.push(this);
@@ -87,6 +90,7 @@ function fixture(t) {
         this.disconnected = true;
       }
     };
+  }
   Object.assign(globalThis, {
     window: viewport,
     document: page,
@@ -105,8 +109,9 @@ function fixture(t) {
     cleanup,
   };
 }
-const emit = (target, name, values = {}) =>
-  target.dispatchEvent(Object.assign(new globalThis.Event(name), values));
+function emit(target, name, values = {}) {
+  return target.dispatchEvent(Object.assign(new globalThis.Event(name), values));
+}
 
 test('frame task coalesces requests and rejects a stale callback after disposal', (t) => {
   const f = fixture(t);

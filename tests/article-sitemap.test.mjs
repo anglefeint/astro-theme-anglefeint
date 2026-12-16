@@ -6,9 +6,11 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import articleSitemap, { articleLastmod } from '../scripts/article-sitemap.mjs';
 
-const article = (updated = '') => `<meta property="og:type" content="article">
+function article(updated = '') {
+  return `<meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-01-02T00:00:00Z">
 ${updated ? `<meta content="${updated}" property="article:modified_time">` : ''}`;
+}
 
 test('article sitemap uses updated date, then publication date; other pages get no date', () => {
   assert.equal(articleLastmod(article('2026-03-04T12:00:00Z')), '2026-03-04T12:00:00.000Z');

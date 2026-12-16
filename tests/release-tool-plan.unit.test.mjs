@@ -11,13 +11,13 @@ import {
 } from '../scripts/release-tool-plan.mjs';
 import { createNpmOperations } from '../scripts/npm-release-tools.mjs';
 
-function fixture(opts = {}, registryOverrides = {}) {
+function fixture(opts = {}, registryOverrides = {}, versions = {}) {
   const commands = [],
     captures = [],
     stages = [],
     records = [];
   let audits = 0;
-  const pkg = { name: '@anglefeint/astro-theme', version: '0.33.1' };
+  const pkg = { name: '@anglefeint/astro-theme', version: versions.local ?? '0.33.1' };
   const operations = createNpmOperations(opts, {
     pkg,
     npmEnv: {},
@@ -34,16 +34,20 @@ function fixture(opts = {}, registryOverrides = {}) {
     audit: () => audits++,
     capture: (command, args) => {
       captures.push(args);
-      if (command === 'git') return 'a'.repeat(40);
-      if (!args.includes('--json')) return '0.33.0';
+      if (command === 'git') {
+        return 'a'.repeat(40);
+      }
+      if (!args.includes('--json')) {
+        return versions.latest ?? '0.33.0';
+      }
       const dist = { integrity: 'sha512-test', shasum: 'b'.repeat(40) };
-      return JSON.stringify(
-        args[0] === 'view'
-          ? args[2] === 'version'
-            ? pkg.version
-            : { ...pkg, gitHead: 'a'.repeat(40), dist, ...registryOverrides }
-          : [{ ...pkg, ...dist }]
-      );
+      if (args[0] !== 'view') {
+        return JSON.stringify([{ ...pkg, ...dist }]);
+      }
+      if (args[2] === 'version') {
+        return JSON.stringify(pkg.version);
+      }
+      return JSON.stringify({ ...pkg, gitHead: 'a'.repeat(40), dist, ...registryOverrides });
     },
   });
   return {
@@ -89,7 +93,9 @@ test('selected checks run once before upload regardless of target order; failure
   await assert.rejects(
     executeNpmToolPlan(['npm-delivery', 'types-check', 'types-check'], async (name) => {
       calls.push(name);
-      if (name === 'types-check') throw Error('types failed');
+      if (name === 'types-check') {
+        throw Error('types failed');
+      }
     }),
     /types failed/
   );
@@ -103,8 +109,9 @@ test('selected checks run once before upload regardless of target order; failure
 test('independent adapters do not invoke check/doctor or rebuild About output', async () => {
   const files = ['tests/release-tool-plan.unit.test.mjs'];
   const f = fixture({ testFiles: files });
-  for (const n of ['docs-check', 'types-check', 'unit-tests', 'build', 'about-output-check'])
+  for (const n of ['docs-check', 'types-check', 'unit-tests', 'build', 'about-output-check']) {
     await f.operations[n]();
+  }
   assert.deepEqual(f.commands[0], ['npm', 'run', 'check:docs']);
   assert.deepEqual(f.commands[1], ['npm', 'run', 'check:types']);
   assert.deepEqual(f.commands[2], [
@@ -119,8 +126,9 @@ test('independent adapters do not invoke check/doctor or rebuild About output', 
 
 test('installation levels stay explicit, audited and mutually exclusive', async () => {
   const f = fixture();
-  for (const n of ['installed-check', 'installed-build', 'installed-matrix'])
+  for (const n of ['installed-check', 'installed-build', 'installed-matrix']) {
     await f.operations[n]();
+  }
   assert.deepEqual(
     f.commands.map((c) => c.slice(3)),
     [
@@ -154,8 +162,9 @@ test('full checks require real prior consent and focused tests require safe expl
     'consumer-pnpm',
     'consumer-upgrade',
     'local-upgrade',
-  ])
+  ]) {
     assert.equal(deliveryTools[n].requiresUserConfirmation, true, n);
+  }
 });
 
 test('CLI rejects unconfirmed aggregate before session, network or publication effects', () => {
@@ -179,7 +188,9 @@ test('unknown tools/cycles fail before effects, and source validation does not p
   assert.throws(() => planNpmTools([]), /Select/);
   assert.throws(() => planNpmTools(['a'], { a: { needs: ['b'] }, b: { needs: ['a'] } }), /Cyclic/);
   const done = [];
-  for (let i = 0; i < 2; i++) await executeNpmToolPlan(['docs-check'], async (n) => done.push(n));
+  for (let i = 0; i < 2; i++) {
+    await executeNpmToolPlan(['docs-check'], async (n) => done.push(n));
+  }
   assert.deepEqual(done, ['docs-check', 'docs-check']);
 });
 
@@ -216,4 +227,27 @@ test('list/plan are read-only and show consent, while pre-push full trigger is a
   assert.ok(deliveryTools['announcement-delivery'].command.includes('release:flow -- announce'));
   assert.match(readFileSync('.husky/pre-commit', 'utf8'), /npm exec lint-staged/);
   assert.match(readFileSync('.husky/pre-commit', 'utf8'), /npm run check:docs/);
+});
+
+test('registry check orders prereleases and ignores build metadata without uploading', async () => {
+  for (const [local, latest, newer] of [
+    ['1.1.0-alpha', '1.0.9', true],
+    ['1.0.0', '1.0.0-rc.2', true],
+    ['1.0.0-rc.10', '1.0.0-rc.2', true],
+    ['1.0.0-rc.1', '1.0.0-rc', true],
+    ['1.0.0-alpha', '1.0.0-9', true],
+    ['1.0.0-rc', '1.0.0', false],
+    ['1.0.0-rc.2', '1.0.0-rc.10', false],
+    ['1.0.0+a', '1.0.0+b', false],
+    ['1.0.0-rc', '1.0.0-rc.1', false],
+  ]) {
+    const f = fixture({}, {}, { local, latest });
+    const check = f.operations['registry-check'];
+    if (newer) {
+      await check();
+    } else {
+      await assert.rejects(check(), /not newer/);
+    }
+    assert.deepEqual(f.commands, []);
+  }
 });

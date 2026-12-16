@@ -33,25 +33,11 @@ test('all 62 public entries and every declared reading stage localize in nine la
     );
     for (const original of records.filter((r) => ids.has(r.recordId))) {
       const display = localized.find((r) => r.recordId === original.recordId);
-      assert.equal(display.originalTitle, original.title);
-      assert.equal(display.sourceUrl, original.sourceUrl);
-      assert.deepEqual(display.continuity, original.continuity);
-      if (locale === 'en') assert.equal(display.title, original.title);
-      else {
-        assert.ok(display.title.includes(original.translations[locale].title));
-        if (original.titleDisplay === 'original-first')
-          assert.ok(display.title.includes(original.shortTitle || original.title));
-        else assert.equal(display.title, original.translations[locale].title);
-      }
-      assert.ok(display.title?.trim());
-      assert.ok(recordText(display).includes(original.title));
+      assertLocalizedRecord(original, display, locale);
     }
     for (const topic of topics) {
       const display = localizedTopics.find((t) => t.id === topic.id);
-      if (locale !== 'en') assert.ok(topic.translations[locale].title);
-      for (const view of topic.views)
-        for (const stage of view.stages || [])
-          if (locale !== 'en') assert.ok(topic.translations[locale].stageTitles[stage.title]);
+      assertTopicTranslations(topic, locale);
       const map = atlasContext(
         publicRecords,
         localizedTopics,
@@ -120,3 +106,33 @@ test('title conventions keep recognizable originals, established translations an
   assert.equal(display.title, 'The Perceptron（感知机）');
   assert.equal(display.originalTitle, longTitle.title);
 });
+
+function assertLocalizedRecord(original, display, locale) {
+  assert.equal(display.originalTitle, original.title);
+  assert.equal(display.sourceUrl, original.sourceUrl);
+  assert.deepEqual(display.continuity, original.continuity);
+  if (locale === 'en') {
+    assert.equal(display.title, original.title);
+  } else {
+    assert.ok(display.title.includes(original.translations[locale].title));
+    if (original.titleDisplay === 'original-first') {
+      assert.ok(display.title.includes(original.shortTitle || original.title));
+    } else {
+      assert.equal(display.title, original.translations[locale].title);
+    }
+  }
+  assert.ok(display.title?.trim());
+  assert.ok(recordText(display).includes(original.title));
+}
+
+function assertTopicTranslations(topic, locale) {
+  if (locale === 'en') {
+    return;
+  }
+  assert.ok(topic.translations[locale].title);
+  for (const view of topic.views) {
+    for (const stage of view.stages || []) {
+      assert.ok(topic.translations[locale].stageTitles[stage.title]);
+    }
+  }
+}

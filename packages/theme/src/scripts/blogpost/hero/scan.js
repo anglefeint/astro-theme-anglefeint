@@ -10,7 +10,9 @@ export async function loadEdge(image) {
       edge.fetchPriority = 'low';
       edge.src = url;
       await edge.decode();
-      if (current === (image.currentSrc || image.src)) return edge.src;
+      if (current === (image.currentSrc || image.src)) {
+        return edge.src;
+      }
     }
   } catch {
     // Use the tinted grid if the matching outline is unavailable.

@@ -9,7 +9,9 @@ export function resolveSiteIcons({ publicDir, base = '/', fallback }) {
       try {
         exists = statSync(path.join(publicDir, name)).isFile();
       } catch (error) {
-        if (!['ENOENT', 'ENOTDIR'].includes(error.code)) throw error;
+        if (!['ENOENT', 'ENOTDIR'].includes(error.code)) {
+          throw error;
+        }
       }
       return [name, exists ? `${base.replace(/\/?$/, '/')}${name}` : bundledURL];
     })

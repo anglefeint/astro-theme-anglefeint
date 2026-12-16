@@ -57,7 +57,7 @@ async function fixture(t) {
     repo: 'git@github.com:anglefeint/astro-theme-anglefeint.git',
   };
   const calls = [];
-  const capture = async (command, args) => {
+  async function capture(command, args) {
     calls.push([command, ...args]);
     if (command === 'npm') {
       assert.equal(args[0], 'view');
@@ -82,44 +82,56 @@ async function fixture(t) {
       });
     }
     assert.equal(command, 'git');
-    switch (args[0]) {
-      case 'branch':
-        return state.branch;
-      case 'status':
-        return state.dirty;
-      case 'rev-parse':
-        return state.main;
-      case 'remote':
-        return state.repo;
-      case 'merge-base':
-        if (!state.ancestor) throw new Error('Source is not an ancestor');
-        return '';
-      case 'ls-remote':
-        return (
-          `${state.remoteMain ?? state.main}\trefs/heads/main\n${state.starter}\trefs/heads/starter\n` +
-          (state.tag
-            ? `${'e'.repeat(40)}\trefs/tags/v${version}\n${state.tagSource}\trefs/tags/v${version}^{}\n`
-            : '')
-        );
-      case 'show': {
-        if (args[1] === `${source}:packages/theme/package.json`)
-          return JSON.stringify({ name, version });
-        if (args[1] === `${starter}:package.json`)
-          return JSON.stringify({ dependencies: { [name]: `^${version}` } });
-        if (args[1] === `${starter}:package-lock.json`)
-          return JSON.stringify({
-            packages: {
-              '': { dependencies: { [name]: state.lockRange } },
-              [`node_modules/${name}`]: { version: state.lockVersion, integrity: state.integrity },
-            },
-          });
-        throw new Error('Unexpected source read');
-      }
-      default:
-        throw new Error('Mutation or unexpected command: ' + args.join(' '));
-    }
-  };
+    return gitResponse(args, state);
+  }
   return { root, state, calls, capture, now: () => '2026-11-13T00:00:00Z' };
+}
+
+function gitResponse(args, state) {
+  switch (args[0]) {
+    case 'branch':
+      return state.branch;
+    case 'status':
+      return state.dirty;
+    case 'rev-parse':
+      return state.main;
+    case 'remote':
+      return state.repo;
+    case 'merge-base':
+      if (!state.ancestor) {
+        throw new Error('Source is not an ancestor');
+      }
+      return '';
+    case 'ls-remote':
+      return (
+        `${state.remoteMain ?? state.main}\trefs/heads/main\n${state.starter}\trefs/heads/starter\n` +
+        (state.tag
+          ? `${'e'.repeat(40)}\trefs/tags/v${version}\n${state.tagSource}\trefs/tags/v${version}^{}\n`
+          : '')
+      );
+    case 'show':
+      return committedFile(args[1], state);
+    default:
+      throw new Error('Mutation or unexpected command: ' + args.join(' '));
+  }
+}
+
+function committedFile(file, state) {
+  if (file === `${source}:packages/theme/package.json`) {
+    return JSON.stringify({ name, version });
+  }
+  if (file === `${starter}:package.json`) {
+    return JSON.stringify({ dependencies: { [name]: `^${version}` } });
+  }
+  if (file === `${starter}:package-lock.json`) {
+    return JSON.stringify({
+      packages: {
+        '': { dependencies: { [name]: state.lockRange } },
+        [`node_modules/${name}`]: { version: state.lockVersion, integrity: state.integrity },
+      },
+    });
+  }
+  throw new Error('Unexpected source read');
 }
 
 test('closeout arguments are explicit, stable-only and cannot select mutation commands', () => {
@@ -141,8 +153,9 @@ test('closeout arguments are explicit, stable-only and cannot select mutation co
     ['verify', '--publish'],
     ['prepare', '--version', '0.36.0-beta.1', '--source', source, '--starter', starter],
     ['prepare', '--version', '../x', '--source', source, '--starter', starter],
-  ])
+  ]) {
     assert.throws(() => parseCloseoutArgs(args));
+  }
 });
 
 test('origin and Markdown links resolve within the actual GitHub repository, leaving code intact', () => {

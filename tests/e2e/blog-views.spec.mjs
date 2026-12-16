@@ -1,6 +1,11 @@
 /* global window, getComputedStyle */
 import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 import { URL } from 'node:url';
+
+const { blogPageSize } = JSON.parse(
+  await readFile(new URL('./.generated-smoke-config.json', import.meta.url), 'utf8')
+);
 
 test.use({ screenshot: 'off' });
 
@@ -81,10 +86,11 @@ test('list ranges and row numbers continue on the next static page', async ({ pa
   await page.locator('[data-blog-view="list"]').click();
   await expect(page.locator('.blog-view-toolbar')).toBeVisible();
   const firstCount = await page.locator('.blog-cards > li').count();
-  expect(firstCount).toBe(10);
-  expect((firstCount - 1) % 3).toBe(0);
   const total = (await page.locator('.archive-count').innerText()).split('/').at(-1).trim();
-  if (Number(total) <= firstCount) return;
+  expect(firstCount).toBe(Math.min(blogPageSize, Number(total)));
+  if (Number(total) <= firstCount) {
+    return;
+  }
   await page.goto('/en/blog/2/');
   await expect(page.locator('.archive-index').first()).toHaveText(
     String(firstCount + 1).padStart(2, '0')

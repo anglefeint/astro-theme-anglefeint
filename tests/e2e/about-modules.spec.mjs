@@ -6,8 +6,9 @@ test('decoder reveal works independently when terminal Canvas initialization thr
   await page.addInitScript(() => {
     const original = globalThis.HTMLCanvasElement.prototype.getContext;
     globalThis.HTMLCanvasElement.prototype.getContext = function (...args) {
-      if (this.classList.contains('hacker-bg-canvas'))
+      if (this.classList.contains('hacker-bg-canvas')) {
         throw new Error('injected background failure');
+      }
       return original.apply(this, args);
     };
   });

@@ -104,11 +104,15 @@ test('document loader restricts origin, caps content, caches four files and rele
   };
   try {
     const loader = createTerminalLoader();
-    const file = (n) => ({ path: `/file${n}`, url: `/en/terminal/${n}.json` });
+    function file(n) {
+      return { path: `/file${n}`, url: `/en/terminal/${n}.json` };
+    }
     assert.equal(await loader.read(file(0)), 'text');
     await loader.read(file(0));
     assert.equal(requests, 1);
-    for (let i = 1; i <= 4; i++) await loader.read(file(i));
+    for (let i = 1; i <= 4; i++) {
+      await loader.read(file(i));
+    }
     await loader.read(file(0));
     assert.equal(requests, 6);
     await assert.rejects(loader.read({ path: '/evil', url: 'https://elsewhere.test/doc.json' }));
@@ -117,8 +121,11 @@ test('document loader restricts origin, caps content, caches four files and rele
     await assert.rejects(loader.read(file(0)), /disposed/u);
   } finally {
     globalThis.fetch = oldFetch;
-    if (oldLocation) Object.defineProperty(globalThis, 'location', oldLocation);
-    else delete globalThis.location;
+    if (oldLocation) {
+      Object.defineProperty(globalThis, 'location', oldLocation);
+    } else {
+      delete globalThis.location;
+    }
   }
 });
 

@@ -4,12 +4,16 @@ let cleanup;
 export function initDecoderPage() {
   cleanup?.();
   const root = document.querySelector('[data-decoder-page]');
-  if (!root) return;
+  if (!root) {
+    return;
+  }
   const data = JSON.parse(document.getElementById('decoder-page-labels').textContent);
   const clock = createDecoderClock();
   const controller = createDecoderController(root, data.decoder, clock, data.page);
   controller.start();
-  const onPageHide = () => cleanup?.();
+  function onPageHide() {
+    return cleanup?.();
+  }
   cleanup = () => {
     window.removeEventListener('pagehide', onPageHide);
     document.removeEventListener('astro:before-swap', onPageHide);

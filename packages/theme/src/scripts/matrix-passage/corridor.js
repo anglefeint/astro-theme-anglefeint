@@ -4,7 +4,7 @@ import { fastUnit } from '../../utils/random/index.js';
 export function buildDoorHall(shell, walls, road, { top, floor, half, doorTop }) {
   const straight = 14;
   const length = straight + half * 2;
-  const wallFace = (side, x, y0, y1, z0, z1, shade) => {
+  function wallFace({ side, x }, [y0, y1], [z0, z1], shade) {
     const points = [
       [side * x, y0, z0],
       [side * x, y0, z1],
@@ -17,18 +17,61 @@ export function buildDoorHall(shell, walls, road, { top, floor, half, doorTop })
       shade,
       points.map(([, y, z]) => [z / 2.4, (y - top) / (floor - top)])
     );
-  };
+  }
+  buildSideDoors(shell, wallFace, { half, doorTop, floor, top });
+  // The right wall ends before the back wall: a real elbow, not a painted opening.
+  wallFace({ side: -1, x: half + 0.06 }, [top, floor], [-length, -straight], 0.75);
+  function crossFace(material, [x0, x1], [y0, y1], { z, shade }) {
+    const points = [
+      [x0, y0, z],
+      [x1, y0, z],
+      [x1, y1, z],
+      [x0, y1, z],
+    ];
+    walls.face(
+      material,
+      points,
+      shade,
+      points.map(([x, y]) => [x / 2.4, (y - top) / (floor - top)])
+    );
+  }
+  const branchEnd = 7;
+  crossFace(1, [-half, branchEnd], [top, floor], { z: -length, shade: 0.85 });
+  crossFace(3, [half, branchEnd], [top, floor], { z: -straight, shade: 0.75 });
+  wallFace({ side: 1, x: branchEnd }, [top, floor], [-length, -straight], 0.5);
+  // Two closed doors beyond the elbow use only flat panels and narrow trim.
+  for (const x of [2.3, 5.1]) {
+    crossFace(0, [x, x + 1.2], [doorTop, floor - 0.07], { z: -length + 0.025, shade: 0.12 });
+    for (const edge of [x, x + 1.2]) {
+      shell.box(
+        8,
+        edge,
+        (doorTop + floor) / 2,
+        -length + 0.05,
+        0.045,
+        floor - doorTop,
+        0.045,
+        0.65
+      );
+    }
+    shell.box(8, x + 0.6, doorTop, -length + 0.05, 1.25, 0.045, 0.045, 0.65);
+    shell.box(8, x + 0.95, 0.05, -length + 0.1, 0.26, 0.045, 0.065, 1.1);
+  }
+  buildHallSurfaces(shell, road, { half, top, floor, straight, length, branchEnd });
+}
+
+function buildSideDoors(shell, wallFace, { half, doorTop, floor, top }) {
   for (const side of [-1, 1]) {
     // Segment the depth fog as well as the perspective texture interpolation.
     for (let bay = 0; bay < 4; bay++) {
       const start = -bay * 3.5;
       const a = start - 1,
         b = start - 2.25;
-      wallFace(side, half + 0.06, top, floor, start - 3.5, start, 0.75);
+      wallFace({ side, x: half + 0.06 }, [top, floor], [start - 3.5, start], 0.75);
       // A dark uninterrupted leaf sits behind the trim, above a narrow threshold gap.
-      wallFace(side, half + 0.025, doorTop, floor - 0.07, b, a, 0.12);
-      const trim = (y0, y1, z0, z1) =>
-        shell.face(
+      wallFace({ side, x: half + 0.025 }, [doorTop, floor - 0.07], [b, a], 0.12);
+      function trim(y0, y1, z0, z1) {
+        return shell.face(
           8,
           [
             [side * (half - 0.025), y0, z0],
@@ -44,54 +87,22 @@ export function buildDoorHall(shell, walls, road, { top, floor, half, doorTop })
             [0.1, 0.1],
           ]
         );
-      for (const z of [a, b]) trim(doorTop, floor, z - 0.025, z + 0.025);
-      trim(doorTop - 0.045, doorTop + 0.015, b, a);
-      if (bay < 4) {
-        for (const z of [a, b])
-          shell.box(2, side * half, (doorTop + floor) / 2, z, 0.09, floor - doorTop, 0.065, 1.45);
-        shell.box(2, side * half, doorTop, (a + b) / 2, 0.09, 0.08, a - b + 0.065, 1.45);
-        shell.box(8, side * (half - 0.045), 0.05, a - 0.19, 0.06, 0.17, 0.08, 0.9);
-        shell.box(8, side * (half - 0.1), 0.05, a - 0.3, 0.065, 0.045, 0.3, 1.2);
       }
+      for (const z of [a, b]) {
+        trim(doorTop, floor, z - 0.025, z + 0.025);
+      }
+      trim(doorTop - 0.045, doorTop + 0.015, b, a);
+      for (const z of [a, b]) {
+        shell.box(2, side * half, (doorTop + floor) / 2, z, 0.09, floor - doorTop, 0.065, 1.45);
+      }
+      shell.box(2, side * half, doorTop, (a + b) / 2, 0.09, 0.08, a - b + 0.065, 1.45);
+      shell.box(8, side * (half - 0.045), 0.05, a - 0.19, 0.06, 0.17, 0.08, 0.9);
+      shell.box(8, side * (half - 0.1), 0.05, a - 0.3, 0.065, 0.045, 0.3, 1.2);
     }
   }
-  // The right wall ends before the back wall: a real elbow, not a painted opening.
-  wallFace(-1, half + 0.06, top, floor, -length, -straight, 0.75);
-  const crossFace = (material, x0, x1, y0, y1, z, shade) => {
-    const points = [
-      [x0, y0, z],
-      [x1, y0, z],
-      [x1, y1, z],
-      [x0, y1, z],
-    ];
-    walls.face(
-      material,
-      points,
-      shade,
-      points.map(([x, y]) => [x / 2.4, (y - top) / (floor - top)])
-    );
-  };
-  const branchEnd = 7;
-  crossFace(1, -half, branchEnd, top, floor, -length, 0.85);
-  crossFace(3, half, branchEnd, top, floor, -straight, 0.75);
-  wallFace(1, branchEnd, top, floor, -length, -straight, 0.5);
-  // Two closed doors beyond the elbow use only flat panels and narrow trim.
-  for (const x of [2.3, 5.1]) {
-    crossFace(0, x, x + 1.2, doorTop, floor - 0.07, -length + 0.025, 0.12);
-    for (const edge of [x, x + 1.2])
-      shell.box(
-        8,
-        edge,
-        (doorTop + floor) / 2,
-        -length + 0.05,
-        0.045,
-        floor - doorTop,
-        0.045,
-        0.65
-      );
-    shell.box(8, x + 0.6, doorTop, -length + 0.05, 1.25, 0.045, 0.045, 0.65);
-    shell.box(8, x + 0.95, 0.05, -length + 0.1, 0.26, 0.045, 0.065, 1.1);
-  }
+}
+
+function buildHallSurfaces(shell, road, { half, top, floor, straight, length, branchEnd }) {
   for (const [geometry, material, y, shade] of [
     [road, 6, floor, 1],
     [shell, 7, top, 0.85],
@@ -131,22 +142,23 @@ export function buildDoorHall(shell, walls, road, { top, floor, half, doorTop })
   }
 }
 
-export function buildCorridor(
-  geometry,
-  dimensions,
-  random = fastUnit,
-  walls = geometry,
-  road = geometry
-) {
+export function buildCorridor(geometry, dimensions, random = fastUnit, ...surfaces) {
+  const [walls = geometry, road = geometry] = surfaces;
+  buildWalls(walls, dimensions, random);
+  buildCorridorSurfaces(geometry, road, dimensions);
+}
+
+function buildWalls(walls, dimensions, random) {
   const { top, floor, half, end } = dimensions;
   // World-scaled UVs keep glyph size consistent across irregular wall panels.
-  const face = (material, points, shade = 1) =>
-    walls.face(
+  function face(material, points, shade = 1) {
+    return walls.face(
       material,
       points,
       shade,
       points.map(([x, y, z]) => [(z + Math.abs(x) - half) / 2.4, (y - top) / (floor - top)])
     );
+  }
   for (const side of [-1, 1]) {
     let z = 0,
       previous = half;
@@ -193,7 +205,7 @@ export function buildCorridor(
       ],
       1.08
     );
-    for (const edge of [depth, depth + width])
+    for (const edge of [depth, depth + width]) {
       face(
         tile,
         [
@@ -204,8 +216,11 @@ export function buildCorridor(
         ],
         0.7
       );
+    }
   }
+}
 
+function buildCorridorSurfaces(geometry, road, { top, floor, end }) {
   for (let z = 0; z < end; z += 1.5) {
     const next = Math.min(end, z + 1.5);
     road.face(

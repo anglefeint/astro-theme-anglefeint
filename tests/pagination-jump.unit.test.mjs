@@ -40,8 +40,11 @@ function fixture(t, enter = true) {
   bindPaginationJump(form);
   t.after(() => {
     for (const [key, descriptor] of saved) {
-      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else delete globalThis[key];
+      if (descriptor) {
+        Object.defineProperty(globalThis, key, descriptor);
+      } else {
+        delete globalThis[key];
+      }
     }
   });
   return {

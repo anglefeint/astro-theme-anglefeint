@@ -25,13 +25,31 @@ main push and one canonical npm upload/download verification under one shared lo
 announce uses reviewed closeout notes, never uploads npm, and never moves an existing tag.
 --execute selects mutations; it does not grant user authorization or browser consent.`;
 
+const sourceOptions = ['version', 'message-file', 'check', 'test'];
+const announcementOptions = ['receipt'];
+
 export function parseFlowArgs(args) {
-  if (args.length === 1 && ['--help', '-h'].includes(args[0])) return { help: true };
+  if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
+    return { help: true };
+  }
   const [mode, ...rest] = args;
-  if (!['prepare', 'source', 'announce'].includes(mode)) throw new Error(usage);
+  if (!['prepare', 'source', 'announce'].includes(mode)) {
+    throw new Error(usage);
+  }
+
+  const options = readFlowOptions(mode, rest);
+  if (mode === 'announce') {
+    assert.ok(options.receipt, 'A reviewed closeout receipt is required.');
+  } else {
+    validateSourceOptions(options);
+  }
+  return options;
+}
+
+function readFlowOptions(mode, rest) {
   const options = { mode, checks: [], testFiles: [], execute: false };
   const seen = new Set();
-  const allowed = mode !== 'announce' ? ['version', 'message-file', 'check', 'test'] : ['receipt'];
+  const allowed = mode === 'announce' ? announcementOptions : sourceOptions;
   for (let i = 0; i < rest.length; i++) {
     const flag = rest[i];
     if (flag === '--execute' && !seen.has(flag)) {
@@ -47,30 +65,36 @@ export function parseFlowArgs(args) {
       !value ||
       value.startsWith('--') ||
       (seen.has(flag) && !['check', 'test'].includes(key))
-    )
+    ) {
       throw new Error('Unknown, missing or duplicate release-flow argument.');
-    seen.add(flag);
-    if (key === 'check') options.checks.push(value);
-    else if (key === 'test') options.testFiles.push(value);
-    else options[key] = value;
-  }
-  if (mode !== 'announce') {
-    assert(!(mode === 'prepare' && options.execute), 'prepare never accepts --execute.');
-    assert.match(options.version ?? '', /^\d+\.\d+\.\d+$/);
-    assert.ok(options['message-file'], 'A reviewed commit message file is required.');
-    assert.ok(options.checks.length, 'Select necessary technical checks explicitly.');
-    for (const name of options.checks) {
-      const tool = npmReleaseTools[name];
-      assert.ok(
-        tool &&
-          !tool.requiresUserConfirmation &&
-          (tool.script || ['unit-tests', 'installed-check', 'installed-build'].includes(name)),
-        'Only independent non-exceptional technical checks belong in --check.'
-      );
     }
-    validateToolSelection(planNpmTools(options.checks), { testFiles: options.testFiles });
-  } else assert.ok(options.receipt, 'A reviewed closeout receipt is required.');
+    seen.add(flag);
+    if (key === 'check') {
+      options.checks.push(value);
+    } else if (key === 'test') {
+      options.testFiles.push(value);
+    } else {
+      options[key] = value;
+    }
+  }
   return options;
+}
+
+function validateSourceOptions(options) {
+  assert(!(options.mode === 'prepare' && options.execute), 'prepare never accepts --execute.');
+  assert.match(options.version ?? '', /^\d+\.\d+\.\d+$/);
+  assert.ok(options['message-file'], 'A reviewed commit message file is required.');
+  assert.ok(options.checks.length, 'Select necessary technical checks explicitly.');
+  for (const name of options.checks) {
+    const tool = npmReleaseTools[name];
+    assert.ok(
+      tool &&
+        !tool.requiresUserConfirmation &&
+        (tool.script || ['unit-tests', 'installed-check', 'installed-build'].includes(name)),
+      'Only independent non-exceptional technical checks belong in --check.'
+    );
+  }
+  validateToolSelection(planNpmTools(options.checks), { testFiles: options.testFiles });
 }
 
 async function cleanMain(capture, staged = false) {
@@ -88,7 +112,9 @@ async function cleanMain(capture, staged = false) {
           .every((line) => line[0] !== ' ' && line[0] !== '?' && line[1] === ' '),
       'Stage all reviewed changes first; unstaged/untracked changes block source handoff.'
     );
-  } else assert.equal(status, '', 'Source must be clean before pushing/publishing.');
+  } else {
+    assert.equal(status, '', 'Source must be clean before pushing/publishing.');
+  }
 }
 
 async function messageFile(root, name) {
@@ -122,11 +148,11 @@ export async function runSourceFlow(
 ) {
   assert.notEqual(env.HUSKY, '0', 'Commit hooks must remain enabled.');
   const file = await messageFile(root, options['message-file']);
-  const requireVersion = async () => {
+  async function requireVersion() {
     const pkg = JSON.parse(await readFile(path.join(root, 'packages/theme/package.json'), 'utf8'));
     assert.equal(pkg.name, '@anglefeint/astro-theme');
     assert.equal(pkg.version, options.version, 'Prepare version/docs before source handoff.');
-  };
+  }
   const tree = await session.stage('Validate reviewed staged source', async () => {
     await cleanMain(capture, true);
     await requireVersion();
@@ -201,12 +227,13 @@ export async function runAnnouncementFlow(
   const { receipt, identity, notesFile } = prepared;
   const tag = `v${receipt.version}`;
   const local = (await capture('git', ['tag', '--list', tag])).trim();
-  if (local)
+  if (local) {
     assert.equal(
       (await capture('git', ['rev-parse', `${tag}^{}`])).trim(),
       receipt.source,
       'Existing local tag points elsewhere; never move it.'
     );
+  }
   let existing = false;
   try {
     await capture('gh', [
@@ -220,12 +247,15 @@ export async function runAnnouncementFlow(
     ]);
     existing = true;
   } catch (error) {
-    if (!(error.code === 1 && /^release not found\s*$/i.test(error.stderr?.trim() ?? '')))
+    if (!(error.code === 1 && /^release not found\s*$/i.test(error.stderr?.trim() ?? ''))) {
       throw error;
+    }
   }
   if (!existing) {
     if (!identity.tagSource) {
-      if (!local) await session.run('git', ['tag', tag, receipt.source]);
+      if (!local) {
+        await session.run('git', ['tag', tag, receipt.source]);
+      }
       await session.run('git', ['push', 'origin', `refs/tags/${tag}`]);
     }
     await session.run('gh', [
@@ -246,9 +276,24 @@ export async function runAnnouncementFlow(
   );
 }
 
+async function capture(command, argv) {
+  if (command === 'npm' && !process.env.npm_execpath) {
+    throw new Error('Run through npm run release:flow.');
+  }
+  return (
+    await exec(
+      command === 'npm' ? process.execPath : command,
+      command === 'npm' ? [process.env.npm_execpath, ...argv] : argv,
+      { cwd: process.cwd(), maxBuffer: 8 * 1024 * 1024 }
+    )
+  ).stdout;
+}
+
 async function main(args) {
   const options = parseFlowArgs(args);
-  if (options.help) return console.log(usage);
+  if (options.help) {
+    return console.log(usage);
+  }
   if (options.mode === 'prepare') {
     const session = await createMaintainerSession('release preparation');
     try {
@@ -298,19 +343,10 @@ async function main(args) {
       2
     )
   );
-  if (!options.execute) return;
+  if (!options.execute) {
+    return;
+  }
   const session = await createMaintainerSession('release flow: ' + options.mode);
-  const capture = async (command, argv) => {
-    if (command === 'npm' && !process.env.npm_execpath)
-      throw new Error('Run through npm run release:flow.');
-    return (
-      await exec(
-        command === 'npm' ? process.execPath : command,
-        command === 'npm' ? [process.env.npm_execpath, ...argv] : argv,
-        { cwd: process.cwd(), maxBuffer: 8 * 1024 * 1024 }
-      )
-    ).stdout;
-  };
   try {
     const result = await (options.mode === 'source' ? runSourceFlow : runAnnouncementFlow)(
       options,
@@ -324,8 +360,9 @@ async function main(args) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href)
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main(process.argv.slice(2)).catch((error) => {
     console.error(error.message);
     process.exitCode = 1;
   });
+}

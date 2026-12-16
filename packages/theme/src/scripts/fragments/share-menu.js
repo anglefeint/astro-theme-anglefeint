@@ -16,7 +16,9 @@ export function decorateFragmentShareMenu(panel, links, targets) {
   panel.append(createFragmentShareFrame(doc));
   links.forEach((link, index) => {
     const icon = icons[targets[index].id];
-    if (!icon) return;
+    if (!icon) {
+      return;
+    }
     const svg = doc.createElementNS(namespace, 'svg');
     svg.setAttribute('viewBox', icon.viewBox || '0 0 24 24');
     svg.setAttribute('width', '18');

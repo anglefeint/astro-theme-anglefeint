@@ -13,21 +13,25 @@ function mountOutline(nav, scope) {
   const position = document.createElement('span');
   title.append(position);
   nav.prepend(title);
-  const number = (n) => String(n).padStart(2, '0');
+  function number(n) {
+    return String(n).padStart(2, '0');
+  }
   let current;
   let frame;
-  const update = () => {
+  function update() {
     frame = undefined;
     const line = window.innerHeight * 0.32;
     const index = headings.findLastIndex((h) => h && h.getBoundingClientRect().top <= line);
-    if (index === current) return;
+    if (index === current) {
+      return;
+    }
     links[current]?.removeAttribute('aria-current');
     current = index;
     links[current]?.setAttribute('aria-current', 'location');
     const chapter = index < 0 ? 0 : chapters.findIndex((item) => item.contains(links[index])) + 1;
     position.textContent = number(chapter) + ' / ' + number(chapters.length);
     title.style.setProperty('--section-progress', (chapter / chapters.length) * 100 + '%');
-  };
+  }
   update();
   const selected = links[current];
   nav.scrollTop = selected
@@ -36,9 +40,9 @@ function mountOutline(nav, scope) {
       nav.scrollTop -
       nav.clientHeight * 0.42
     : 0;
-  const schedule = () => {
+  function schedule() {
     frame ??= scope.requestAnimationFrame(update);
-  };
+  }
   scope.listen(window, 'scroll', schedule, { passive: true });
   scope.listen(window, 'resize', schedule);
   scope.add(() => {
@@ -55,15 +59,21 @@ export function bindOutline(toc, active) {
     toc.open = previous;
   });
   let timer;
-  const close = () => {
-    if (!toc.open) return;
-    if (toc.contains(document.activeElement)) summary.focus({ preventScroll: true });
+  function close() {
+    if (!toc.open) {
+      return;
+    }
+    if (toc.contains(document.activeElement)) {
+      summary.focus({ preventScroll: true });
+    }
     toc.open = false;
-  };
-  const reset = () => {
+  }
+  function reset() {
     active.clearTimeout(timer);
-    if (toc.open) timer = active.setTimeout(close, 6000);
-  };
+    if (toc.open) {
+      timer = active.setTimeout(close, 6000);
+    }
+  }
   const nav = toc.querySelector('nav');
   let outline;
   active.add(() => outline?.dispose());
@@ -76,15 +86,22 @@ export function bindOutline(toc, active) {
     reset();
   });
   active.listen(nav, 'scroll', reset, { passive: true });
-  for (const event of ['pointermove', 'pointerup', 'focusin', 'keydown'])
+  for (const event of ['pointermove', 'pointerup', 'focusin', 'keydown']) {
     active.listen(toc, event, reset);
+  }
   active.listen(toc, 'click', (event) => {
-    if (event.target.closest('a')) close();
+    if (event.target.closest('a')) {
+      close();
+    }
   });
   active.listen(document, 'pointerdown', (event) => {
-    if (!toc.contains(event.target)) close();
+    if (!toc.contains(event.target)) {
+      close();
+    }
   });
   active.listen(document, 'keydown', (event) => {
-    if (event.key === 'Escape') close();
+    if (event.key === 'Escape') {
+      close();
+    }
   });
 }

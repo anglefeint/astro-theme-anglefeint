@@ -8,11 +8,14 @@
     hostname === '::1' ||
     hostname === '0.0.0.0' ||
     /^127\./.test(hostname)
-  )
+  ) {
     return;
+  }
 
   const id = document.currentScript?.dataset.gaId;
-  if (!id || window.__anglefeintGa4Initialized) return;
+  if (!id || window.__anglefeintGa4Initialized) {
+    return;
+  }
   window.__anglefeintGa4Initialized = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag =

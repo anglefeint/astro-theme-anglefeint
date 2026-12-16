@@ -94,7 +94,9 @@ export async function loadDefaultCovers(defaultCoversRoot) {
 }
 
 export function pickDefaultCover(defaultCovers, chooseIndex = randomIndex) {
-  if (defaultCovers.length === 0) return '';
+  if (defaultCovers.length === 0) {
+    return '';
+  }
   return defaultCovers[chooseIndex(defaultCovers.length)];
 }
 

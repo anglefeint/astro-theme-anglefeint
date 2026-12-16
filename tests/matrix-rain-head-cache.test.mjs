@@ -1,3 +1,4 @@
+import { settle, fixture } from './fixtures/matrix-rain/cache.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHeadGlyphAtlas } from '../packages/theme/src/effects/matrix-rain/head-glyph-atlas.js';
@@ -6,86 +7,6 @@ import { createGlyphPhases } from '../packages/theme/src/effects/matrix-rain/gly
 
 const style = { font: '22px monospace', color: 'rgba(216, 255, 229, 1)', glow: 8 };
 const grid = { xStep: 17, xOffset: 0, yStep: 13 };
-const settle = async () => {
-  for (let i = 0; i < 8; i++) await Promise.resolve();
-};
-function fixture() {
-  const canvases = [],
-    paints = [],
-    copies = [],
-    tasks = new Map(),
-    listeners = new Map();
-  let next = 0,
-    closed = 0;
-  const f = {
-    canvases,
-    paints,
-    copies,
-    tasks,
-    listeners,
-    createCanvas() {
-      const ctx = {
-        measureText: () => ({
-          actualBoundingBoxLeft: 2,
-          actualBoundingBoxRight: 15,
-          actualBoundingBoxAscent: 20,
-          actualBoundingBoxDescent: 4,
-        }),
-        setTransform(...args) {
-          this.transform = args;
-        },
-        clearRect() {},
-        drawImage() {},
-        fillText(...args) {
-          paints.push({
-            args,
-            font: this.font,
-            color: this.fillStyle,
-            glow: this.shadowBlur,
-            transform: this.transform,
-          });
-        },
-      };
-      const canvas = { width: 300, height: 150, getContext: () => ctx };
-      canvases.push(canvas);
-      return canvas;
-    },
-    createBitmap: async () => ({
-      close() {
-        closed++;
-      },
-    }),
-    fonts: {
-      ready: Promise.resolve(),
-      load: async () => [],
-      addEventListener: (name, fn) => listeners.set(name, fn),
-      removeEventListener: (name) => listeners.delete(name),
-    },
-    target: { drawImage: (...args) => copies.push(args) },
-    schedule: (run) => {
-      tasks.set(++next, run);
-      return next;
-    },
-    cancel: (id) => tasks.delete(id),
-    async one() {
-      const [id, run] = tasks.entries().next().value;
-      tasks.delete(id);
-      await run();
-      await settle();
-    },
-    async drain() {
-      let count = 0;
-      while (tasks.size) {
-        assert(count++ < 100);
-        await f.one();
-      }
-    },
-    get closed() {
-      return closed;
-    },
-  };
-  return f;
-}
 function cacheFor(f, characters = 'AB') {
   return createHeadGlyphCache({ characters, fontFamily: 'monospace', ...f });
 }
@@ -130,15 +51,22 @@ test('quarter-pixel phases cover exact positive and negative grid baselines with
   for (const dpr of [1.25, 1.5, 1.75]) {
     const f = fixture(),
       atlas = createHeadGlyphAtlas({ characters: 'A', ...style, dpr, pixelGrid: grid, ...f });
-    for (let x = 0; x < 4; x++)
-      for (let y = -4; y < 4; y++) atlas.draw(f.target, 'A', x * 17, y * 13);
-    while (atlas.pending) await atlas.prepareBatch();
-    for (let x = 0; x < 4; x++)
+    for (let x = 0; x < 4; x++) {
+      for (let y = -4; y < 4; y++) {
+        atlas.draw(f.target, 'A', x * 17, y * 13);
+      }
+    }
+    while (atlas.pending) {
+      await atlas.prepareBatch();
+    }
+    for (let x = 0; x < 4; x++) {
       for (let y = -4; y < 4; y++) {
         assert.equal(atlas.draw(f.target, 'A', x * 17, y * 13), true);
         const copy = f.copies.at(-1),
           paint = f.paints.find((p) => {
-            const fraction = (n) => (((Math.round(n * 4) % 4) + 4) % 4) / 4;
+            function fraction(n) {
+              return (((Math.round(n * 4) % 4) + 4) % 4) / 4;
+            }
             const fx = fraction(p.args[1] * dpr),
               fy = fraction(p.args[2] * dpr);
             return fx === (((x * 17 * dpr) % 1) + 1) % 1 && fy === (((y * 13 * dpr) % 1) + 1) % 1;
@@ -151,6 +79,7 @@ test('quarter-pixel phases cover exact positive and negative grid baselines with
         assert(Math.abs(copy[5] * dpr + left + fx - x * 17 * dpr) < 1e-9);
         assert(Math.abs(copy[6] * dpr + top + fy - y * 13 * dpr) < 1e-9);
       }
+    }
     assert.equal(f.paints.length, createGlyphPhases(dpr, grid).length);
     atlas.dispose();
   }
@@ -165,10 +94,14 @@ test('each asynchronous batch is bounded and duplicate in-flight requests do not
     });
   const chars = 'ABCDEFGHIJKLMNOPQRST',
     atlas = createHeadGlyphAtlas({ characters: chars, ...style, dpr: 1, ...f });
-  for (const c of chars) atlas.draw(f.target, c, 0, 0);
+  for (const c of chars) {
+    atlas.draw(f.target, c, 0, 0);
+  }
   const work = atlas.prepareBatch();
   assert.equal(f.paints.length, 8);
-  for (const c of chars.slice(0, 8)) atlas.draw(f.target, c, 0, 0);
+  for (const c of chars.slice(0, 8)) {
+    atlas.draw(f.target, c, 0, 0);
+  }
   await atlas.prepareBatch();
   assert.equal(f.paints.length, 8);
   resolve({ close() {} });
@@ -178,8 +111,9 @@ test('each asynchronous batch is bounded and duplicate in-flight requests do not
 
 test('unsupported DPR/grid, missing bitmap support and oversize allocations use native fallback', () => {
   const f = fixture();
-  for (const dpr of [0, 1.1, 1.25, 1.5, 3, NaN])
+  for (const dpr of [0, 1.1, 1.25, 1.5, 3, NaN]) {
     assert.equal(createHeadGlyphAtlas({ characters: 'A', ...style, dpr, ...f }), undefined);
+  }
   assert.equal(f.canvases.length, 0);
   assert.equal(
     createHeadGlyphAtlas({ characters: 'A', ...style, dpr: 2, ...f, createBitmap: undefined }),

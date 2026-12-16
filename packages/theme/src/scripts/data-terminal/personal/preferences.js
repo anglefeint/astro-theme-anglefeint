@@ -15,7 +15,10 @@ export function readPreferences(storage) {
 export function writePreferences(value, storage) {
   try {
     const target = storage || globalThis.localStorage;
-    target?.setItem(KEY, JSON.stringify({ expanded: !!value.expanded, view: value.view || '' }));
+    target?.setItem(
+      KEY,
+      JSON.stringify({ expanded: Boolean(value.expanded), view: value.view || '' })
+    );
   } catch {
     /* UI persistence is optional; personal data uses IndexedDB separately. */
   }

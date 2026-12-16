@@ -24,26 +24,7 @@ test('card tones retain alpha/source pixels, dark black and distinct hover color
 });
 
 test('prepared card pair reuses/repairs bytes, preserves article sources, responsive sizing and cache boundaries', async (t) => {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-card-tones-'));
-  t.after(() => rm(root, { recursive: true, force: true }));
-  const originals = path.join(root, 'src/assets/blog/covers/originals'),
-    posts = path.join(root, 'src/content/blog/en');
-  await mkdir(originals, { recursive: true });
-  await mkdir(posts, { recursive: true });
-  const original = path.join(originals, 'a.png'),
-    article = path.join(posts, 'a.md');
-  await sharp({ create: { width: 500, height: 250, channels: 3, background: '#426587' } })
-    .png()
-    .toFile(original);
-  await writeFile(article, "---\nheroImage: '../../../assets/blog/covers/originals/a.png'\n---\n");
-  await sharp({ create: { width: 100, height: 50, channels: 4, background: '#42658780' } })
-    .png()
-    .toFile(path.join(originals, 'alpha.png'));
-  const alphaArticle = path.join(posts, 'alpha.md');
-  await writeFile(
-    alphaArticle,
-    "---\nheroImage: '../../../assets/blog/covers/originals/alpha.png'\n---\n"
-  );
+  const { root, article, alphaArticle, original } = await createCards(t);
   const state = await prepareCovers({ root });
   const manifest = path.join(root, 'src/assets/blog/covers/manifest.json'),
     before = await readFile(manifest),
@@ -105,3 +86,27 @@ test('prepared card pair reuses/repairs bytes, preserves article sources, respon
   await symlink(outside, record.directory);
   await assert.rejects(prepareCardTones(state), /escapes project/);
 });
+
+async function createCards(t) {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-card-tones-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const originals = path.join(root, 'src/assets/blog/covers/originals'),
+    posts = path.join(root, 'src/content/blog/en');
+  await mkdir(originals, { recursive: true });
+  await mkdir(posts, { recursive: true });
+  const original = path.join(originals, 'a.png'),
+    article = path.join(posts, 'a.md');
+  await sharp({ create: { width: 500, height: 250, channels: 3, background: '#426587' } })
+    .png()
+    .toFile(original);
+  await writeFile(article, "---\nheroImage: '../../../assets/blog/covers/originals/a.png'\n---\n");
+  await sharp({ create: { width: 100, height: 50, channels: 4, background: '#42658780' } })
+    .png()
+    .toFile(path.join(originals, 'alpha.png'));
+  const alphaArticle = path.join(posts, 'alpha.md');
+  await writeFile(
+    alphaArticle,
+    "---\nheroImage: '../../../assets/blog/covers/originals/alpha.png'\n---\n"
+  );
+  return { root, article, alphaArticle, original };
+}

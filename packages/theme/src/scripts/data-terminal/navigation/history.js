@@ -2,17 +2,21 @@ import { parseRoute } from './parse.js';
 import { navigationUrl } from './serialize.js';
 
 export function createNavigation({ base, signal, restore }) {
-  const read = () => {
+  function read() {
     const route = parseRoute(new URL(location.href), base);
     // Search spans collections. Only this history entry knows the original shell directory.
     const origin = window.history.state?.dlBeforeSearch;
-    if (route.query && origin) return { ...route, category: origin.category, cwd: origin.cwd };
+    if (route.query && origin) {
+      return { ...route, category: origin.category, cwd: origin.cwd };
+    }
     return route;
-  };
+  }
   let last = location.href;
   // A traversal can deliver both events. pushState itself delivers neither.
   function onChange() {
-    if (last === location.href) return;
+    if (last === location.href) {
+      return;
+    }
     last = location.href;
     restore(read(), window.history.state?.dlBeforeSearch);
   }

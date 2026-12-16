@@ -38,18 +38,25 @@ export async function renderCustomImage(input) {
   }
   for (const quality of [85, 80, 74, 65, 50, 35]) {
     const jpeg = await canvas.clone().jpeg({ quality, mozjpeg: true }).toBuffer();
-    if (jpeg.length <= 500_000 || quality === 35) return jpeg;
+    if (jpeg.length <= 500_000 || quality === 35) {
+      return jpeg;
+    }
   }
 }
 
 async function writeCard(file, input) {
   const existing = await stat(file).catch((error) => {
-    if (error.code !== 'ENOENT') throw error;
+    if (error.code !== 'ENOENT') {
+      throw error;
+    }
   });
-  if (existing?.size) return;
+  if (existing?.size) {
+    return;
+  }
   const jpeg = await renderCustomImage(input);
-  if (jpeg.length > 500_000)
+  if (jpeg.length > 500_000) {
     console.warn('[ogImage] Optimized JPEG exceeds 500 KB: ' + path.basename(file));
+  }
   await mkdir(path.dirname(file), { recursive: true });
   const temp = file + '.' + randomUUID();
   try {
@@ -63,11 +70,12 @@ async function writeCard(file, input) {
 export async function prepareCustomImage(input, cacheDir, base) {
   const key = createHash('sha256').update(recipe).update(input).digest('hex').slice(0, 24);
   const file = path.join(cacheDir, key + '.jpg');
-  if (!pending.has(file))
+  if (!pending.has(file)) {
     pending.set(
       file,
       writeCard(file, input).finally(() => pending.delete(file))
     );
+  }
   await pending.get(file);
   return {
     src: base.replace(/\/$/, '') + '/_social/custom/' + key + '.jpg',
@@ -86,8 +94,9 @@ export async function readLocalImage(root, file) {
     relative === '..' ||
     relative.startsWith('..' + path.sep) ||
     path.isAbsolute(relative)
-  )
+  ) {
     throw new Error('[ogImage] Image must stay inside ' + root);
+  }
   return readFile(actual);
 }
 
@@ -96,6 +105,8 @@ export async function readLocalImage(root, file) {
 export async function entryImageBytes(root, filePath) {
   const file = path.resolve(root, filePath);
   const { ogImage } = frontmatter((await readLocalImage(root, file)).toString('utf8'), file);
-  if (typeof ogImage !== 'string' || !ogImage || /^(?:\/|[a-z][a-z\d+.-]*:)/i.test(ogImage)) return;
+  if (typeof ogImage !== 'string' || !ogImage || /^(?:\/|[a-z][a-z\d+.-]*:)/i.test(ogImage)) {
+    return;
+  }
   return readLocalImage(root, path.resolve(path.dirname(file), ogImage));
 }

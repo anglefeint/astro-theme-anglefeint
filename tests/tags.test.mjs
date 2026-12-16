@@ -34,7 +34,9 @@ test('tag routes stay stable and distinct across case, punctuation, Unicode and 
   const slugs = labels.map(tagSlug);
   assert.equal(new Set(slugs.map((s) => s.toLowerCase())).size, labels.length);
   assert.equal(tagSlug(' astro '), 'astro');
-  for (const slug of slugs) assert.match(slug, /^[a-z0-9~-]+$/);
+  for (const slug of slugs) {
+    assert.match(slug, /^[a-z0-9~-]+$/);
+  }
   assert.deepEqual(labels.map(tagSlug), slugs);
   assert.notEqual(tagSlug('con'), 'con');
   assert.ok(tagSlug('中文'.repeat(100)).length < 100);

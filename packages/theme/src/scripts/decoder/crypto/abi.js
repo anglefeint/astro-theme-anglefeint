@@ -11,17 +11,26 @@ const methods = {
 };
 export function decodeTokenCall(input) {
   const hex = input.trim().replace(/^0x/, '');
-  if (!/^(?:[\da-f]{2})+$/i.test(hex)) fail('invalid');
+  if (!/^(?:[\da-f]{2})+$/i.test(hex)) {
+    fail('invalid');
+  }
   const method = methods[hex.slice(0, 8).toLowerCase()];
-  if (!method) fail('unsupported');
-  if (hex.length !== 8 + method.fields.length * 64) fail('length');
+  if (!method) {
+    fail('unsupported');
+  }
+  if (hex.length !== 8 + method.fields.length * 64) {
+    fail('length');
+  }
   decodeHexBytes(hex); // Same byte-validation primitive as the text codecs.
   const args = {};
   method.fields.forEach((field, index) => {
     const word = hex.slice(8 + index * 64, 8 + (index + 1) * 64);
-    if (field === 'rawAmount') args[field] = BigInt('0x' + word).toString();
-    else {
-      if (!/^0{24}/.test(word)) fail('invalid');
+    if (field === 'rawAmount') {
+      args[field] = BigInt('0x' + word).toString();
+    } else {
+      if (!/^0{24}/.test(word)) {
+        fail('invalid');
+      }
       args[field] = word.slice(24).toLowerCase();
     }
   });

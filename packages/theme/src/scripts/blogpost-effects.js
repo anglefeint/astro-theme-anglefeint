@@ -13,7 +13,9 @@ let disposePost;
 export function initBlogpostEffects() {
   disposePost?.();
   const scope = createEffectScope('article');
-  const mount = (label, init) => mountOptionalEffect(scope, label, init);
+  function mount(label, init) {
+    return mountOptionalEffect(scope, label, init);
+  }
   mount('mobile tools', initMobileTools);
   mount('article chrome', initArticleChrome);
   mount('code copy', initCodeCopy);
@@ -22,14 +24,18 @@ export function initBlogpostEffects() {
   mount('reading progress', initReadProgress);
   mount('motion', initArticleMotion);
   mount('decorations', initArticleDecorations);
-  const dispose = () => {
+  function dispose() {
     scope.dispose();
-    if (disposePost === dispose) disposePost = undefined;
-  };
+    if (disposePost === dispose) {
+      disposePost = undefined;
+    }
+  }
   disposePost = dispose;
   // Keep a cached document alive; its modules already pause on visibility changes.
   scope.listen(window, 'pagehide', (event) => {
-    if (!event.persisted) dispose();
+    if (!event.persisted) {
+      dispose();
+    }
   });
   scope.listen(document, 'astro:before-swap', dispose);
   return dispose;

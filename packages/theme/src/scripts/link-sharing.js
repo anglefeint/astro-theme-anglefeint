@@ -16,12 +16,12 @@ export function shareLinkOrFallback(data, { navigator, fallback }) {
 
 // Ordinary links need no platform SDK, clipboard access or browser share API.
 export function createShareTargets({ title, url }, labels, platforms = DEFAULT_SHARE_PLATFORMS) {
-  const intent = (base) => {
+  function intent(base) {
     const target = new URL(base);
     target.searchParams.set('url', url);
     target.searchParams.set('text', title);
     return target.href;
-  };
+  }
   const targets = {
     x: {
       id: 'x',

@@ -89,8 +89,9 @@ test('unit formatting retains uint256 precision and rejects invalid decimals', (
   assert.equal(formatUnits('1000001', '6'), '1.000001');
   assert.equal(formatUnits('0', '18'), '0');
   assert.equal(formatUnits('9007199254740993', '0'), '9007199254740993');
-  for (const precision of ['-1', '1.2', '256', '1e2', ''])
+  for (const precision of ['-1', '1.2', '256', '1e2', '']) {
     assert.throws(() => formatUnits('1', precision), /decimals/);
+  }
 });
 test('pipeline branches truncate stale steps and enforce count and memory budgets', () => {
   const pipeline = createPipeline({ maxSteps: 2, maxCodeUnits: 20 });
@@ -110,8 +111,9 @@ test('address examples follow Bitcoin network selection and accept uppercase hex
   for (const network of ['mainnet', 'testnet', 'regtest']) {
     const source = cryptoExample('address', 'btc', network);
     assert.doesNotThrow(() => runCrypto(source, { task: 'address', chain: 'btc', network }));
-    if (network !== 'mainnet')
+    if (network !== 'mainnet') {
       assert.throws(() => inspectBitcoin(source, 'mainnet'), /wrongNetwork/);
+    }
   }
   const address = '0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed';
   assert.equal(inspectEvm('0X' + address.slice(2)).address, address);

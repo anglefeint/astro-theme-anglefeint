@@ -83,6 +83,35 @@ Source switches control inclusion across the header, DL Data terminal and WebMCP
 
 Run `npm run build` after edits. Development reads the last build’s index. Deploy `pagefind/` with the matching HTML.
 
+## Text headers and AI diagnostics
+
+From 0.48.2, these optional fields belong in the existing `site` object. The example shows defaults. Deploy the complete build including `dist/_headers`. Set `hosting.utf8` to false if the host manages all text encodings. Terminal noindex stays active. Custom Content-Type settings and removals take priority.
+
+```ts
+hosting: { utf8: true },
+aiDiagnostics: { samplePerLocale: 1, timeoutMs: 10000 },
+```
+
+Check the local build first. The default samples one document per language. Use `--full` for all indexed documents.
+
+```bash
+npm run build
+npx @anglefeint/astro-theme@0.48.2 doctor ai
+npx @anglefeint/astro-theme@0.48.2 doctor ai --json
+npx @anglefeint/astro-theme@0.48.2 doctor ai --full --json
+```
+
+Run the following commands only when you want to send requests to the deployed site.
+
+```bash
+npx @anglefeint/astro-theme@0.48.2 doctor ai --live
+npx @anglefeint/astro-theme@0.48.2 doctor ai --live --full --json
+```
+
+Local checks read `dist/_headers` and cannot confirm that the host applies the rules. Only `--live` requests the configured production origin (`PUBLIC_SITE_URL` overrides `site.url`). Requests run sequentially without cookies or JavaScript. Redirects, cross-origin requests and resources over 16 MiB are rejected. Set `site.aiDiagnostics.maxRequests` to override the limits of 150 resources per sample or 3,000 per full run. Use positive integers for all limits.
+
+The checks cover discovery links, robots and Sitemap, RSS, ARD skills, WebMCP assets, language and canonical links, Markdown and full-text consistency. WebMCP tool execution and commercial search indexing remain unverified. Errors set exit code 1. Warnings appear in the report without failing the command. Live requests may appear in server logs.
+
 ## WebMCP and Agent Resource Discovery (ARD)
 
 Add these fields to the existing `site` object in `src/settings/site.ts` or inline in `src/site.config.ts`. Each switch defaults to off when omitted. The demo and new starters explicitly enable both.

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { verificationReporter } from '../scripts/verify-published-package.mjs';
 import { parseVerifyArgs, verifyRelease } from '../scripts/verify-release.mjs';
 
 test('read-only recovery requires an exact version and rejects mutation/duplicate arguments', () => {
@@ -12,8 +13,9 @@ test('read-only recovery requires an exact version and rejects mutation/duplicat
     ['--skip-checks'],
     ['--version', '0.32.0', '--tag', 'latest', '--tag', 'beta'],
     ['--version', '0.32.0', '--source', 'a'.repeat(41)],
-  ])
+  ]) {
     assert.throws(() => parseVerifyArgs(args));
+  }
 });
 
 const metadata = {
@@ -28,8 +30,12 @@ function fixture({ visible = metadata.version, pack = {}, meta = {} } = {}) {
     calls,
     capture: async (args) => {
       calls.push(args);
-      if (args[0] === 'view' && args[2] === 'version') return JSON.stringify(visible);
-      if (args[0] === 'view') return JSON.stringify({ ...metadata, ...meta });
+      if (args[0] === 'view' && args[2] === 'version') {
+        return JSON.stringify(visible);
+      }
+      if (args[0] === 'view') {
+        return JSON.stringify({ ...metadata, ...meta });
+      }
       assert.equal(args[0], 'pack');
       return JSON.stringify([
         { name: metadata.name, version: metadata.version, ...metadata.dist, ...pack },
@@ -138,11 +144,14 @@ test('auth, integrity, malformed output and unknown failures stop immediately at
       await assert.rejects(
         verifyRelease(options, {
           capture: async (args) => {
-            const current =
-              args[0] === 'pack' ? 'download' : args[2] === 'version' ? 'tag' : 'metadata';
+            const current = verificationStage(args);
             if (current === stage) {
-              if (code === 'INVALID_JSON') return '{broken';
-              if (code === 'UNKNOWN_ERROR') throw new Error('unexpected failure');
+              if (code === 'INVALID_JSON') {
+                return '{broken';
+              }
+              if (code === 'UNKNOWN_ERROR') {
+                throw new Error('unexpected failure');
+              }
               // Match npm CLI stderr, including execFile's numeric exit code.
               throw Object.assign(new Error('npm failed'), {
                 code: 1,
@@ -249,3 +258,44 @@ test('diagnostics redact credentials and are bounded without hiding code/stage',
   assert(!/secret|private|\n/.test(logs[0]));
   assert(logs[0].length < 520);
 });
+
+test('recovery validates optional identity fields and preserves a custom tag', () => {
+  const version = '1.2.3-rc.1+local';
+  const args = ['--version', version, '--tag', 'next'];
+  assert.deepEqual(parseVerifyArgs([...args, '--source', 'f'.repeat(64)]), {
+    version,
+    tag: 'next',
+    source: 'f'.repeat(64),
+  });
+  for (const invalid of [
+    ['--tag', '-bad'],
+    ['--shasum', 'abc'],
+    ['--integrity', 'bad'],
+    ['--source'],
+  ]) {
+    assert.throws(() => parseVerifyArgs(['--version', version, ...invalid]), /Invalid|Missing/);
+  }
+});
+
+test('verification evidence appends failures and accumulates wait time in seconds', () => {
+  const record = {};
+  const reporter = verificationReporter(record);
+  assert.deepEqual(record, {});
+  const retry = { stage: 'tag', action: 'retry' };
+  const stop = { stage: 'metadata', action: 'stop' };
+  reporter.onFailure(retry);
+  reporter.onWait(1250);
+  reporter.onWait(500);
+  reporter.onFailure(stop);
+  assert.deepEqual(record, {
+    verificationFailures: [retry, stop],
+    explicitWaitSeconds: 1.75,
+  });
+});
+
+function verificationStage(args) {
+  if (args[0] === 'pack') {
+    return 'download';
+  }
+  return args[2] === 'version' ? 'tag' : 'metadata';
+}

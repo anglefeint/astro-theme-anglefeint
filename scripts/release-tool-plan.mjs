@@ -133,27 +133,42 @@ export const deliveryTools = {
 };
 
 export function planNpmTools(targets, tools = npmReleaseTools) {
-  if (!targets.length) throw new Error('Select at least one tool; no default publishing action.');
+  if (!targets.length) {
+    throw new Error('Select at least one tool; no default publishing action.');
+  }
   const visiting = new Set();
   const complete = new Set();
   const ordered = [];
   function visit(name) {
-    if (!Object.hasOwn(tools, name)) throw new Error(`Unknown release tool: ${name}`);
-    if (visiting.has(name)) throw new Error(`Cyclic tool dependency: ${name}`);
-    if (complete.has(name)) return;
+    if (!Object.hasOwn(tools, name)) {
+      throw new Error(`Unknown release tool: ${name}`);
+    }
+    if (visiting.has(name)) {
+      throw new Error(`Cyclic tool dependency: ${name}`);
+    }
+    if (complete.has(name)) {
+      return;
+    }
     visiting.add(name);
-    for (const dependency of tools[name].needs) visit(dependency);
+    for (const dependency of tools[name].needs) {
+      visit(dependency);
+    }
     visiting.delete(name);
     complete.add(name);
     ordered.push(name);
   }
-  for (const target of targets) visit(target);
+  for (const target of targets) {
+    visit(target);
+  }
   const groups = new Set();
   for (const name of ordered) {
     const group = tools[name].exclusiveGroup;
-    if (group && groups.has(group))
+    if (group && groups.has(group)) {
       throw new Error('Choose one installed validation level, not multiple installations.');
-    if (group) groups.add(group);
+    }
+    if (group) {
+      groups.add(group);
+    }
   }
   // All explicitly selected validation must finish before an upload, even when
   // npm-delivery was listed first. Preserve order within each group.
@@ -165,31 +180,39 @@ export function planNpmTools(targets, tools = npmReleaseTools) {
 
 export function validateToolSelection(plan, options = {}) {
   const optional = plan.filter((name) => npmReleaseTools[name].requiresUserConfirmation);
-  if (optional.length && !options.confirmed)
+  if (optional.length && !options.confirmed) {
     throw new Error(
       'User confirmation required before running: ' +
         optional.join(', ') +
         '. Explain why, scope and expected cost; --confirmed only records approval already received.'
     );
+  }
   const files = options.testFiles ?? [];
-  if (plan.includes('unit-tests') && !files.length)
+  if (plan.includes('unit-tests') && !files.length) {
     throw new Error(
       'unit-tests requires explicit --test tests/<name>.test.mjs; no implicit full suite.'
     );
-  if (!plan.includes('unit-tests') && files.length) throw new Error('--test requires unit-tests.');
-  for (const file of files)
+  }
+  if (!plan.includes('unit-tests') && files.length) {
+    throw new Error('--test requires unit-tests.');
+  }
+  for (const file of files) {
     if (
       !file.startsWith('tests/') ||
       !file.endsWith('.test.mjs') ||
       file.includes('\\') ||
       file.split('/').includes('..')
-    )
+    ) {
       throw new Error('Use a literal repository test path: ' + file);
+    }
+  }
 }
 
 export async function executeNpmToolPlan(targets, execute) {
   // Resolve the entire plan before any side effect, including unknown-name failures.
   const plan = planNpmTools(targets);
-  for (const name of plan) await execute(name);
+  for (const name of plan) {
+    await execute(name);
+  }
   return plan;
 }

@@ -2,8 +2,12 @@ import { fastUnit } from '../../utils/random/index.js';
 // Explicit root and optional random source; no rain or route dependency.
 const instances = new WeakMap();
 export function mountCyberDust(root, { random = fastUnit } = {}) {
-  if (!(root instanceof HTMLElement)) return;
-  if (instances.has(root)) return instances.get(root);
+  if (!(root instanceof HTMLElement)) {
+    return;
+  }
+  if (instances.has(root)) {
+    return instances.get(root);
+  }
   const particles = [];
   const dustCount = 22;
 
@@ -22,17 +26,23 @@ export function mountCyberDust(root, { random = fastUnit } = {}) {
   }
 
   let disposed = false;
-  const resume = () => {
-    if (!disposed) root.removeAttribute('data-dust-paused');
-  };
+  function resume() {
+    if (!disposed) {
+      root.removeAttribute('data-dust-paused');
+    }
+  }
   const controller = {
     start: resume,
     resume,
     pause() {
-      if (!disposed) root.setAttribute('data-dust-paused', '');
+      if (!disposed) {
+        root.setAttribute('data-dust-paused', '');
+      }
     },
     dispose() {
-      if (disposed) return;
+      if (disposed) {
+        return;
+      }
       disposed = true;
       particles.forEach((drop) => drop.remove());
       particles.length = 0;

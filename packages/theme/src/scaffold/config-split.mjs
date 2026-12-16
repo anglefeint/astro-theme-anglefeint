@@ -16,8 +16,9 @@ export async function splitConfig({
   root = path.resolve(root);
   const entry = path.join(root, 'src/site.config.ts');
   const source = await readFile(entry, 'utf8');
-  if ((await lstat(entry)).isSymbolicLink())
+  if ((await lstat(entry)).isSymbolicLink()) {
     throw new Error('The configuration entry must not be a symlink.');
+  }
   let ts;
   try {
     ts = createRequire(path.join(root, 'package.json'))('typescript');
@@ -41,8 +42,9 @@ export async function splitConfig({
     load,
     command: 'config split',
     verify(before, after) {
-      if (!isDeepStrictEqual(before, after))
+      if (!isDeepStrictEqual(before, after)) {
         throw new Error('Resolved configuration changed; migration rejected.');
+      }
     },
   });
 }

@@ -6,7 +6,9 @@ export function bindBackToTop(button, { viewport = window, page = document } = {
   let previousVisible;
   function update() {
     const visible = (viewport.scrollY || page.documentElement.scrollTop) > 400;
-    if (visible === previousVisible) return;
+    if (visible === previousVisible) {
+      return;
+    }
     previousVisible = visible;
     button.classList.toggle('visible', visible);
     button.setAttribute('aria-hidden', String(!visible));
@@ -31,9 +33,13 @@ let cleanup;
 export function initBackToTop() {
   cleanup?.();
   const buttons = document.querySelectorAll('[data-back-to-top]');
-  if (!buttons.length) return;
+  if (!buttons.length) {
+    return;
+  }
   const scope = createEffectScope('back-to-top-page');
-  for (const button of buttons) scope.add(bindBackToTop(button));
+  for (const button of buttons) {
+    scope.add(bindBackToTop(button));
+  }
   scope.listen(window, 'pagehide', scope.dispose, { once: true });
   cleanup = scope.dispose;
   return cleanup;

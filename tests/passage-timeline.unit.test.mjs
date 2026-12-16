@@ -90,12 +90,13 @@ test('compact corridor excludes hidden world geometry and uses a bounded quality
     samplePassage(1 / 5.5 + 0.000001).angle < 0,
     'the courtyard must become drawable as soon as the door starts opening'
   );
-  const vertices = (scene) =>
-    scene.groups.reduce(
+  function vertices(scene) {
+    return scene.groups.reduce(
       (sum, group) =>
         sum + group.batches.reduce((n, batch) => n + batch.length / ((group.stride ?? 24) / 4), 0),
       0
     );
+  }
   assert(vertices(corridor) < vertices(full) / 2);
   assert(vertices(corridor) < 7500, 'rear hall must stay within the compact geometry budget');
   const rearWall = corridor.groups.find((group) => group.id === 'walls');

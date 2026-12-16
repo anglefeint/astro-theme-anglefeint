@@ -21,8 +21,9 @@ for (const [locale, labels] of Object.entries(footerLabels)) {
       for (const suffix of ['', 'blog/', 'about/', 'blog/welcome-to-anglefeint/']) {
         await page.goto(`/${locale}/${suffix}`);
         const footer = page.locator('footer');
-        for (const label of labels)
+        for (const label of labels) {
           await expect(footer.locator('.footer-credits')).toContainText(label);
+        }
         await expect(footer.locator('.footer-tagline')).toHaveCount(0);
         const copyright = await footer.locator('.footer-copyright').boundingBox();
         const credits = await footer.locator('.footer-credits').boundingBox();

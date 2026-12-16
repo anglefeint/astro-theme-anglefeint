@@ -54,8 +54,9 @@ test('article and deferred embeds share configuration without changing article m
     'theme',
     'reactionsEnabled',
     'inputPosition',
-  ])
+  ]) {
     assert.equal(article[key], deferred[key]);
+  }
   assert.deepEqual(source, saved);
   assert.throws(() => giscusConfig({ ...source, REPO: '' }, 'en', true), /theme.comments.repo/);
 });

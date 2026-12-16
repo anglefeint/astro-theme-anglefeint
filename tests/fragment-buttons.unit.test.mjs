@@ -21,10 +21,14 @@ test('Fragment content-button rules cannot style shared copy/share or pagination
       .filter((value) => !value.includes('::'))
       .map((value) => value.replaceAll(':focus-visible', '').replaceAll(':hover', ''))
       .join(',');
-    if (!selector) return;
+    if (!selector) {
+      return;
+    }
     for (const node of doc.querySelectorAll(selector)) {
       const id = node.getAttribute('id');
-      if (owners.has(id)) owners.get(id).push(rule.selector);
+      if (owners.has(id)) {
+        owners.get(id).push(rule.selector);
+      }
     }
   });
   assert.deepEqual(owners.get('copy'), []);

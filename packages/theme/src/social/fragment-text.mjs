@@ -20,7 +20,9 @@ export function boundedExcerpt(value) {
   for (const { segment } of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(
     value
   )) {
-    if (chars.length === 160) return chars.slice(0, 159).join('').trimEnd() + '…';
+    if (chars.length === 160) {
+      return chars.slice(0, 159).join('').trimEnd() + '…';
+    }
     chars.push(segment);
   }
   return value;

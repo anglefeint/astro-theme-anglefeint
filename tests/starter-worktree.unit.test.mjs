@@ -17,7 +17,9 @@ const exec = promisify(execFile);
 async function commitFixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-starter-commit-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const git = async (...args) => (await exec('git', args, { cwd: root })).stdout;
+  async function git(...args) {
+    return (await exec('git', args, { cwd: root })).stdout;
+  }
   await git('init', '-b', 'starter');
   await git('config', 'core.autocrlf', 'false');
   await git('config', 'user.name', 'Fixture');
@@ -66,7 +68,9 @@ test('unmanaged staged changes block starter commit', async (t) => {
 
 test('real isolated worktree preserves main branch, dependencies and hook behavior', async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-worktree-'));
-  const git = async (cwd, ...args) => (await exec('git', args, { cwd })).stdout;
+  async function git(cwd, ...args) {
+    return (await exec('git', args, { cwd })).stdout;
+  }
   let directory;
   t.after(async () => {
     if (directory) {

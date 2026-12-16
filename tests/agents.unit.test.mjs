@@ -72,8 +72,9 @@ test('registration is lazy, bounded and limited to public article IDs', async ()
   await registerTools(host, tools);
   assert.equal(registered.length, 4);
   assert.equal(reads, 0);
-  const run = async (name, args) =>
-    JSON.parse(await tools.find((t) => t.name === name).execute(args));
+  async function run(name, args) {
+    return JSON.parse(await tools.find((t) => t.name === name).execute(args));
+  }
   assert.equal((await run('search_site', { query: '你好' })).items[0].kind, 'fragment');
   assert.equal((await run('list_fragments')).total, 1);
   const {
@@ -116,8 +117,9 @@ test('DL Data navigation accepts only active public records and preserves direct
     navigate: (path) => routes.push(path),
   });
   assert.equal(loads, 0);
-  const run = async (name, args) =>
-    JSON.parse(await tools.find((t) => t.name === name).execute(args));
+  async function run(name, args) {
+    return JSON.parse(await tools.find((t) => t.name === name).execute(args));
+  }
   assert.equal((await run('list_collections')).items[0].count, 2);
   assert.deepEqual(
     tools.filter((t) => t.name.startsWith('search')).map((t) => t.name),
@@ -127,8 +129,9 @@ test('DL Data navigation accepts only active public records and preserves direct
   assert.deepEqual((await run('get_relations', { id: 'AF-2' })).items, [
     { from: 'AF-1', to: 'AF-2', type: 'cites', label: 'Alpha' },
   ]);
-  for (const id of ['U-personal', 'AF-3', '../other', 'https://other.invalid/'])
+  for (const id of ['U-personal', 'AF-3', '../other', 'https://other.invalid/']) {
     await assert.rejects(run('open_record', { id }));
+  }
   await run('open_record', { id: 'AF-2' });
   assert.deepEqual(routes, ['/zh/dldata/AF-2/']);
   assert.equal(loads, 1);
@@ -137,7 +140,9 @@ test('DL Data navigation accepts only active public records and preserves direct
 test('static exports honor subpaths, locale, noindex, toggles, repeated builds and file ownership', async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), 'agents-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  const read = (file) => readFile(path.join(dir, file), 'utf8');
+  function read(file) {
+    return readFile(path.join(dir, file), 'utf8');
+  }
   const options = {
     dir,
     base: '/project/',
@@ -209,12 +214,13 @@ test('browser registration supports both API locations and shares a lazy locale 
         return globalThis.Response.json([]);
       },
     };
-    if (target !== 'unsupported')
+    if (target !== 'unsupported') {
       browser[target].modelContext = {
         registerTool(tool) {
           tools.set(tool.name, tool);
         },
       };
+    }
     await mount(config, browser);
     assert.equal(calls.length, 0);
     if (target === 'unsupported') {
@@ -230,7 +236,9 @@ test('browser registration supports both API locations and shares a lazy locale 
 });
 
 test('ARD destinations and tool names follow localized exports, search, Fragments and DL Data', async () => {
-  const publicURL = (file) => 'https://example.org/site/' + file;
+  function publicURL(file) {
+    return 'https://example.org/site/' + file;
+  }
   const posts = [
     { kind: 'article', markdownURL: publicURL('zh/blog/a/index.md'), title: 'Title' },
     {
@@ -311,8 +319,9 @@ test('all public tools describe their arguments and distinguish Markdown offsets
   for (const tool of tools) {
     for (const [name, rule] of Object.entries(tool.inputSchema.properties)) {
       assert.ok(rule.description?.trim(), tool.name + '.' + name);
-      if (name === 'offset')
+      if (name === 'offset') {
         assert.match(rule.description, tool.name === 'get_article' ? /Markdown/ : /results/);
+      }
     }
   }
 });
@@ -343,8 +352,9 @@ test('search_site pages Pagefind ranks before fetching details and keeps public 
     ],
     readMarkdown: async (id) => id,
   });
-  const run = async (name, args) =>
-    JSON.parse(await tools.find((t) => t.name === name).execute(args));
+  async function run(name, args) {
+    return JSON.parse(await tools.find((t) => t.name === name).execute(args));
+  }
   const result = await run('search_site', { query: 'body only', offset: 1, limit: 2 });
   assert.equal(result.total, 3);
   assert.deepEqual(reads, ['dldata/AF-000001', 'blog/start-here']);

@@ -7,7 +7,7 @@ import { createJiti } from 'jiti';
 const jiti = createJiti(import.meta.url, {
   alias: { '@anglefeint/site-i18n/config': path.resolve('src/i18n/config.ts') },
 });
-const { buildHeadLocaleState, buildJsonLdSchemas } = await jiti.import(
+const { buildHeadLocaleState, buildJsonLdSchemas, serializeJsonLd } = await jiti.import(
   '../packages/theme/src/utils/head.ts'
 );
 const { ENABLED_LOCALES, DEFAULT_LOCALE } = await jiti.import('../src/i18n/config.ts');
@@ -62,4 +62,11 @@ test('default translation supplies x-default; omitted SEO map preserves legacy b
   const legacy = buildHeadLocaleState(href, origin, { [DEFAULT_LOCALE]: '/legacy-menu/' });
   assert.equal(legacy.alternatePaths.length, ENABLED_LOCALES.length);
   assert.equal(legacy.xDefaultHref, new URL('/legacy-menu/', origin).href);
+});
+
+test('JSON-LD embedded in a script element preserves literal localized text', () => {
+  const schema = { headline: '中文 </script><b> & "é"', tags: ['<', '日本語'] };
+  const json = serializeJsonLd(schema);
+  assert.ok(!json.includes('<'));
+  assert.deepEqual(JSON.parse(json), schema);
 });

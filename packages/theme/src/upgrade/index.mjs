@@ -22,7 +22,9 @@ export async function upgradeProject({
   await guard(root);
   const pkg = await inspectIntegrationProject(root);
   const manager = await packageManager(root, pkg, { run, executeCommand });
-  const guide = (from, to) => showUpgradeGuide(from, to, log, manager);
+  function guide(from, to) {
+    return showUpgradeGuide(from, to, log, manager);
+  }
   const versions = await preflight(root, manager, target, guide);
   const { from, to } = versions;
   log(
@@ -37,8 +39,9 @@ export async function upgradeProject({
   try {
     await manager.installExact(PACKAGE, to);
     const updated = await inspectIntegrationProject(root);
-    if (updated.dependencies[PACKAGE] !== to || (await installed(root)) !== to)
+    if (updated.dependencies[PACKAGE] !== to || (await installed(root)) !== to) {
       throw new Error('Installed theme does not match ' + to);
+    }
     await manager.runScript('doctor', { ANGLEFEINT_UPGRADE_ID: state.id });
   } catch (error) {
     const warning =

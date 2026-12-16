@@ -6,12 +6,18 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import ts from 'typescript';
 import { STARTER_CONTENT_LOCALES } from '../scripts/starter-manifest.mjs';
 
-const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8');
+function read(path) {
+  return readFile(new URL('../' + path, import.meta.url), 'utf8');
+}
 function blocks(markdown) {
   const output = [];
   function visit(node) {
-    if (node.type === 'code') output.push(node);
-    for (const child of node.children ?? []) visit(child);
+    if (node.type === 'code') {
+      output.push(node);
+    }
+    for (const child of node.children ?? []) {
+      visit(child);
+    }
   }
   visit(fromMarkdown(markdown));
   return output;
@@ -109,8 +115,9 @@ test('reference placeholders and localized TypeScript examples remain usable', a
       /^(starter-guide|config-).*\.md$/.test(name)
     )) {
       const text = await read(base + name);
-      if (locale !== 'zh')
+      if (locale !== 'zh') {
         assert.doesNotMatch(text, /<(?:语言|语言代码|代码)>/, `${locale}/${name}`);
+      }
       for (const block of blocks(text).filter((block) => block.lang === 'ts')) {
         // Tutorials contain both complete programs and fields to merge into
         // defineThemeConfig. Accept either form, without executing examples.

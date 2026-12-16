@@ -8,6 +8,7 @@ export default function machineReadable({
   description,
   aiReadableContent,
   agents,
+  hosting,
   locales,
 } = {}) {
   let config;
@@ -27,6 +28,7 @@ export default function machineReadable({
           description,
           aiReadableContent,
           agents,
+          hosting,
           locales,
           manifestPath: path.join(fileURLToPath(config.cacheDir), 'machine-readable.json'),
         });

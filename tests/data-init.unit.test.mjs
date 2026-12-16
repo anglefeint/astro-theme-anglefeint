@@ -10,11 +10,14 @@ import { initData } from '../packages/theme/src/scaffold/data-init.mjs';
 import { loadProjectModule } from '../packages/theme/src/scaffold/project-config.mjs';
 
 const cli = path.resolve('packages/theme/src/cli.mjs');
-const run = (cwd, ...args) =>
-  promisify(execFile)(process.execPath, [cli, 'data', 'init', ...args], { cwd });
-const config = (body) => `import { defineThemeConfig } from '@anglefeint/astro-theme/config';
+function run(cwd, ...args) {
+  return promisify(execFile)(process.execPath, [cli, 'data', 'init', ...args], { cwd });
+}
+function config(body) {
+  return `import { defineThemeConfig } from '@anglefeint/astro-theme/config';
 export const THEME_CONFIG=defineThemeConfig({site:{title:'Personal'},${body}});
 `;
+}
 async function fixture(t, body = '') {
   const root = await mkdtemp(path.join(tmpdir(), 'data init '));
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -49,11 +52,12 @@ test('CLI previews and seeds a single-file site once, with identical starter dat
   assert.equal(data.topics[0].records.length, 11);
   assert.equal(data.defaultTopic, data.topics[0].id);
   const folder = path.join(root, 'src/settings/dl-data');
-  for (const name of await readdir(folder))
+  for (const name of await readdir(folder)) {
     assert.deepEqual(
       await readFile(path.join(folder, name)),
       await readFile(path.join('src/settings/dl-data', name))
     );
+  }
   const file = path.join(folder, 'cyberpunk.json');
   await writeFile(file, '{"personal":true}');
   assert.match((await run(root)).stdout, /Nothing changed/);

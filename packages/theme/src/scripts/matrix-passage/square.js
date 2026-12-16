@@ -4,7 +4,7 @@ export function buildSquare({ face }, dimensions, { halfWidth = 60, depth = 100 
     squareEnd = end + depth;
   for (let z = end; z < squareEnd; z += 2.5) {
     const next = Math.min(squareEnd, z + 2.5);
-    for (let x = -squareHalf; x < squareHalf; x += 3)
+    for (let x = -squareHalf; x < squareHalf; x += 3) {
       face(
         6,
         [
@@ -15,5 +15,6 @@ export function buildSquare({ face }, dimensions, { halfWidth = 60, depth = 100 
         ],
         1.4
       );
+    }
   }
 }

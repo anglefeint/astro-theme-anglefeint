@@ -1,3 +1,4 @@
+import { injectFailure, readNetworkGeometry } from './decoder-network.mjs';
 /* global window, document */
 import { test, expect } from '@playwright/test';
 import { URL } from 'node:url';
@@ -7,20 +8,14 @@ const input = '[name="decoder-input"]',
 
 for (const phase of ['initialization', 'animation']) {
   test(`decoder remains usable when SVG background fails during ${phase}`, async ({ page }) => {
-    const injectFailure = () => {
-      const original = window.SVGElement.prototype.setAttribute;
-      window.SVGElement.prototype.setAttribute = function (name, value) {
-        if (name === 'cx' && this.closest('[data-network-background]')) {
-          window.SVGElement.prototype.setAttribute = original;
-          throw new Error('Injected decorative SVG failure');
-        }
-        return original.call(this, name, value);
-      };
-    };
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    if (phase === 'initialization') await page.addInitScript(injectFailure);
+    if (phase === 'initialization') {
+      await page.addInitScript(injectFailure);
+    }
     await open(page);
-    if (phase === 'animation') await page.evaluate(injectFailure);
+    if (phase === 'animation') {
+      await page.evaluate(injectFailure);
+    }
     await expect(page.locator('[data-network-background]')).toHaveAttribute('data-paused', 'true');
     await page.locator('[name="decoder-format"]').selectOption('base64');
     await page.locator(input).fill('SGVsbG8=');
@@ -70,12 +65,9 @@ test('SVG network signals move along existing edges and stop for reduced motion 
   // Emulated media changes can stop the frame guard before a MediaQueryList
   // change notification updates its diagnostic flag. Verify rendered motion
   // directly, including edges/signals, rather than treating that flag as proof.
-  const geometry = () =>
-    network.evaluate((svg) =>
-      Array.from(svg.querySelectorAll('circle, line'), (element) =>
-        ['cx', 'cy', 'x1', 'y1', 'x2', 'y2', 'opacity'].map((name) => element.getAttribute(name))
-      )
-    );
+  function geometry() {
+    return network.evaluate(readNetworkGeometry);
+  }
   // Let any already-requested frame observe the new preference.
   await page.evaluate(
     () =>
@@ -175,11 +167,12 @@ test('localized static pages expose canonical, reciprocal languages and an indep
     await page.locator('[data-decoder-example]').click();
     await run(page);
     expect(JSON.parse(await page.locator(output).textContent()).type).toBe('P2PKH');
-    if (locale === 'zh')
+    if (locale === 'zh') {
       await page.screenshot({
         path: 'acceptance-results/decoder-page-mobile-zh.png',
         fullPage: true,
       });
+    }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
     ).toBe(true);
@@ -218,10 +211,12 @@ test('crypto loads only on demand and completes local call/address workflows', a
       ['fetch', 'xhr'].includes(request.resourceType()) &&
       new URL(request.url()).origin !==
         new URL(process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:4321').origin
-    )
+    ) {
       external.push(request.url());
-    if (request.resourceType() === 'script' && /crypto|addresses/.test(request.url()))
+    }
+    if (request.resourceType() === 'script' && /crypto|addresses/.test(request.url())) {
       chunks.push(request.url());
+    }
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page);
@@ -380,8 +375,9 @@ test('shared numeric reveal receives the host palette in the lab and About modal
     window.CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
       if (/^\d$/.test(text)) {
         window.numericColors.push(this.fillStyle);
-        if (this.canvas.closest('.hacker-decoder-output'))
+        if (this.canvas.closest('.hacker-decoder-output')) {
           window.numericAlphas.push(this.globalAlpha);
+        }
       }
       return draw.call(this, text, ...args);
     };
@@ -391,14 +387,17 @@ test('shared numeric reveal receives the host palette in the lab and About modal
     ['/en/about/', '#efbd66', '#ffda93'],
   ]) {
     await page.goto(path);
-    if (path.includes('about')) await page.locator('[data-modal="decryptor"]').click();
+    if (path.includes('about')) {
+      await page.locator('[data-modal="decryptor"]').click();
+    }
     await page.locator(input).fill('SGVsbG8=');
     await page.locator('.hacker-decoder-submit').click();
     await expect.poll(() => page.evaluate(() => window.numericColors)).toContain(color);
     await expect.poll(() => page.evaluate(() => window.numericColors)).toContain(highlight);
     await expect(page.locator(output)).toHaveAttribute('data-decoder-state', 'done');
     await expect(page.locator(output)).toHaveText('Hello');
-    if (path.includes('decoder'))
+    if (path.includes('decoder')) {
       expect(await page.evaluate(() => [...new Set(window.numericAlphas)])).toEqual([1]);
+    }
   }
 });

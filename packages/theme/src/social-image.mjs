@@ -41,19 +41,23 @@ export default function socialImage() {
                       (file) =>
                         importer?.split('?')[0].replaceAll('\\', '/') === file.replaceAll('\\', '/')
                     )
-                  )
+                  ) {
                     return { id: renderer, external: true };
+                  }
                   // The custom-card modules also import native Sharp. Resolve them
                   // from this package rather than the consumer's prerender directory.
                   if (
                     (id === './inspect.mjs' || id === './custom.mjs') &&
                     importer?.split('?')[0].replaceAll('\\', '/') === resolver.replaceAll('\\', '/')
-                  )
+                  ) {
                     return {
                       id: new URL('./social/' + id.slice(2), import.meta.url).href,
                       external: true,
                     };
-                  if (id === 'virtual:anglefeint-social') return '\0' + id;
+                  }
+                  if (id === 'virtual:anglefeint-social') {
+                    return '\0' + id;
+                  }
                 },
                 load(id) {
                   if (id === '\0virtual:anglefeint-social') {

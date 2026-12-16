@@ -21,7 +21,7 @@ function fixture(reducedMotion = false, minimumDuration = 1000) {
     },
     cancel: (id) => scheduled.delete(id),
   });
-  const advance = (ms) => {
+  function advance(ms) {
     const end = time + ms;
     while (time < end) {
       time = Math.min(end, time + 10);
@@ -29,7 +29,7 @@ function fixture(reducedMotion = false, minimumDuration = 1000) {
       scheduled.clear();
       callbacks.forEach((fn) => fn());
     }
-  };
+  }
   return { meter, detail, activity, progress, advance, scheduled };
 }
 test('a cached document completes its sweep at one second before revealing content', async () => {
@@ -102,8 +102,12 @@ test('retry, failure and close cancel a pending reveal and clear old animation c
     assert.equal(await done, false);
     f.advance(2000);
     assert.ok(f.meter.value < 100);
-    if (action === 'failed') assert.equal(f.meter.value, 0);
-    if (action === 'reset') assert.ok(f.meter.value > 0);
+    if (action === 'failed') {
+      assert.equal(f.meter.value, 0);
+    }
+    if (action === 'reset') {
+      assert.ok(f.meter.value > 0);
+    }
     assert.equal(f.progress.receive(4096, 4096), action === 'reset' ? 'processing' : undefined);
   }
 });

@@ -122,7 +122,9 @@ test('record selection, back restoration, window operations and help stay connec
   assert.equal(s.prompt, '/dldata/networks $ ');
   await s.sync({ ...f.state(), category: 'ai', cwd: '/dldata/ai' });
   assert.equal(s.prompt, '/dldata/ai $ ');
-  for (const cmd of ['open', 'close', 'minimize', 'maximize', 'restore']) await s.execute(cmd);
+  for (const cmd of ['open', 'close', 'minimize', 'maximize', 'restore']) {
+    await s.execute(cmd);
+  }
   assert.deepEqual(f.windowCalls, ['reveal', 'open', 'close', 'minimize', 'maximize', 'restore']);
   const help = (await s.execute('help')).lines.join('\n');
   for (const command of [
@@ -137,8 +139,9 @@ test('record selection, back restoration, window operations and help stay connec
     'maximize',
     'restore',
     'random',
-  ])
+  ]) {
     assert.ok(help.includes(command));
+  }
 });
 
 test('shared topic files are aliases of one canonical record, while personal files live under /home/user', async () => {

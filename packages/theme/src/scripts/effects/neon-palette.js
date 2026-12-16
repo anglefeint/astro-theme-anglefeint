@@ -4,7 +4,9 @@ export const NEON_COLOR_COUNT = 11;
 /** @param {Element} element @param {number} variant */
 export function applyNeonVariant(element, variant) {
   for (const name of Array.from(element.classList)) {
-    if (/^neon-v\d+$/.test(name)) element.classList.remove(name);
+    if (/^neon-v\d+$/.test(name)) {
+      element.classList.remove(name);
+    }
   }
   element.classList.add(`neon-v${variant}`);
 }

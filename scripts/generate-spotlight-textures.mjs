@@ -13,7 +13,7 @@ const css = await readFile(
 );
 const stops = parseSpotlightGradient(css);
 await mkdir(directory, { recursive: true });
-for (const side of ['left', 'right'])
+for (const side of ['left', 'right']) {
   for (const width of [2048, 4096]) {
     const pixels = rasterizeSpotlight(spotlightBeamGeometry(side), stops, width);
     const bytes = await sharp(pixels.data, { raw: pixels }).png({ compressionLevel: 9 }).toBuffer();
@@ -21,3 +21,4 @@ for (const side of ['left', 'right'])
     await writeFile(path.join(directory, file), bytes);
     console.log(`${file}: ${width}x${pixels.height}, ${bytes.length} bytes`);
   }
+}

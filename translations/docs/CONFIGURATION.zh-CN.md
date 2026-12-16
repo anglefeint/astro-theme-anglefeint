@@ -74,6 +74,35 @@ starter 分发中性的设置文件，不复制 demo 的评论配置、歌单、
 
 修改后运行 `npm run build`。开发服务读取最近一次构建的索引。部署时请一起上传同一版本的 HTML 和 `pagefind/`。
 
+## 文本响应头与 AI 可读性诊断
+
+从 0.48.2 起，以下可选字段放在已有的 `site` 对象中。示例为默认值。部署完整构建产物，包括 `dist/_headers`。若平台统一管理编码，可将 `hosting.utf8` 设为 false。终端 noindex 规则仍然生效。用户自行设置或移除的 Content-Type 优先。
+
+```ts
+hosting: { utf8: true },
+aiDiagnostics: { samplePerLocale: 1, timeoutMs: 10000 },
+```
+
+以下命令检查本地构建产物。默认每种语言抽查一份文档，使用 `--full` 检查索引中的全部文档。
+
+```bash
+npm run build
+npx @anglefeint/astro-theme@0.48.2 doctor ai
+npx @anglefeint/astro-theme@0.48.2 doctor ai --json
+npx @anglefeint/astro-theme@0.48.2 doctor ai --full --json
+```
+
+仅在需要向已部署站点发送请求时运行以下命令。
+
+```bash
+npx @anglefeint/astro-theme@0.48.2 doctor ai --live
+npx @anglefeint/astro-theme@0.48.2 doctor ai --live --full --json
+```
+
+本地诊断读取 `dist/_headers`，无法确认托管平台是否应用规则。只有 `--live` 才会访问配置的生产站点，`PUBLIC_SITE_URL` 优先于 `site.url`。请求逐个执行，不发送 Cookie，不执行网页脚本，拒绝重定向、跨站请求及超过 16 MiB 的资源。抽样和全量模式默认最多读取 150 和 3,000 个资源，可通过 `site.aiDiagnostics.maxRequests` 覆盖。各项限制均使用正整数。
+
+诊断覆盖发现链接、robots 与 Sitemap、RSS、ARD 技能、WebMCP 静态资源、语言和原文链接、Markdown 与全文一致性。无法据此确认浏览器工具实际运行情况或商业搜索平台收录状态。错误返回退出码 1，警告只写入报告。线上请求可能出现在服务器日志中。
+
 ## WebMCP 与智能体资源发现（ARD）
 
 在 `src/settings/site.ts` 或旧版 `src/site.config.ts` 的现有 `site` 对象中添加以下字段。两项可独立开关，省略时默认关闭。Demo 和新 Starter 显式开启两项。

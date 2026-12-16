@@ -66,19 +66,21 @@ test('search indexes only opted-in articles, supports empty and disabled sites',
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-search-'));
   assert.equal(path.dirname(root), os.tmpdir());
   assert.ok(path.basename(root).startsWith('anglefeint-search-'));
-  const build = (folder, enabled = true) =>
-    search({ enabled }).hooks['astro:build:done']({
+  function build(folder, enabled = true) {
+    return search({ enabled }).hooks['astro:build:done']({
       dir: pathToFileURL(`${folder}${path.sep}`),
       logger: { info() {} },
     });
+  }
   try {
     for (const [name, html] of Object.entries({
       'article.html':
         '<html lang="zh"><div data-anglefeint-search><h1 data-pagefind-body>中文标题</h1><p data-pagefind-body>正文关键词</p><aside>decoration</aside></div></html>',
       'hidden.html': '<html lang="en"><h1 data-pagefind-body>Excluded article</h1></html>',
       'index.html': '<html lang="en"><h1>Home page</h1></html>',
-    }))
+    })) {
       await writeFile(path.join(root, name), html);
+    }
     await build(root);
     const manifest = JSON.parse(
       await readFile(path.join(root, 'pagefind/anglefeint.json'), 'utf8')
@@ -126,18 +128,20 @@ test('site lookup accepts text, slugs, paths, hashes and terminal aliases', () =
     ['#files/topic?record=AF-000001', 'AF-000001'],
     ['AF-000001.url', 'AF-000001'],
     ['AF-00071.url', 'AF-00071'],
-  ])
+  ]) {
     assert.equal(lookupKey(input), key);
+  }
 });
 
 test('terminal uses ranked site results, restores a selected file, completes and reads it without modifying the collection', async () => {
   const records = [{ recordId: 'AF-000001', category: 'ai', title: 'AI', tags: [], related: [] }];
-  const hit = (url) =>
-    siteFile(
+  function hit(url) {
+    return siteFile(
       { url, meta: { title: 'Guide' }, content: 'Example body' },
       records,
       'https://example.org'
     );
+  }
   const files = [
     hit('/en/fragments/Ab12CD34/'),
     hit('/en/blog/start-here/'),

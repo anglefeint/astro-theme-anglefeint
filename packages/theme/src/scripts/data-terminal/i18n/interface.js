@@ -17,8 +17,9 @@ const rows = {
 export const interfaceLocales = Object.fromEntries(
   Object.entries(rows).map(([locale, row]) => {
     const values = row.split('|');
-    if (values.length !== interfaceKeys.length)
+    if (values.length !== interfaceKeys.length) {
       throw new Error(`Invalid DL Data locale: ${locale}`);
+    }
     return [locale, Object.fromEntries(interfaceKeys.map((key, i) => [key, values[i]]))];
   })
 );

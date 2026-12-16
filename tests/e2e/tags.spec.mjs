@@ -20,8 +20,9 @@ for (const width of [1440, 390]) {
     await expect(cards).toHaveCount(6);
     for (const href of await cards.evaluateAll((items) =>
       items.map((item) => item.getAttribute('href'))
-    ))
+    )) {
       expect(href).toMatch(/^\/zh\/blog\//);
+    }
     await cards.first().click();
     await expect(
       page.locator('.article-tags a[rel="tag"]').filter({ hasText: 'anglefeint' })

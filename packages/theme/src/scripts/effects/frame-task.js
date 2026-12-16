@@ -4,14 +4,20 @@ export function createFrameTask(callback, viewport = window) {
     disposed = false;
   return {
     schedule() {
-      if (disposed || frame) return;
+      if (disposed || frame) {
+        return;
+      }
       frame = viewport.requestAnimationFrame(() => {
         frame = 0;
-        if (!disposed) callback();
+        if (!disposed) {
+          callback();
+        }
       });
     },
     dispose() {
-      if (disposed) return;
+      if (disposed) {
+        return;
+      }
       disposed = true;
       viewport.cancelAnimationFrame(frame);
       frame = 0;

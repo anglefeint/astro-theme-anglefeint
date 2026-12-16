@@ -21,8 +21,12 @@ test('Fragments menu skin selectors never match the ordinary article surface or 
       )
       .join(',');
     const matches = dom.querySelectorAll(selector);
-    for (const node of matches) assert.ok(!node.id.startsWith('article'), selector);
-    if (matches.length) matchedFragmentRules++;
+    for (const node of matches) {
+      assert.ok(!node.id.startsWith('article'), selector);
+    }
+    if (matches.length) {
+      matchedFragmentRules++;
+    }
   });
   assert.ok(matchedFragmentRules > 0, 'the skin must actually match Fragment menu markup');
 });
@@ -37,7 +41,9 @@ test('Fragments hover decorations retain their generated, positioned, initially 
     const selector = `.link-share-menu[data-skin='fragments'] > a::${pseudo}`;
     const declarations = new Map();
     ast.walkRules((rule) => {
-      if (rule.parent.type !== 'root' || !rule.selectors.includes(selector)) return;
+      if (rule.parent.type !== 'root' || !rule.selectors.includes(selector)) {
+        return;
+      }
       rule.walkDecls((decl) => declarations.set(decl.prop, decl.value));
     });
     assert.equal(declarations.get('content'), "''", `${pseudo} must generate a box`);

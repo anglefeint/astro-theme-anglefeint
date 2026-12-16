@@ -6,10 +6,16 @@ export function createGlyphBounds(characters) {
   return {
     clear: () => cache.clear(),
     measure(ctx, font) {
-      if (cache.has(font)) return cache.get(font);
-      if (typeof ctx.measureText !== 'function') return null;
+      if (cache.has(font)) {
+        return cache.get(font);
+      }
+      if (typeof ctx.measureText !== 'function') {
+        return null;
+      }
       const previousFont = ctx.font;
-      if (previousFont !== font) ctx.font = font;
+      if (previousFont !== font) {
+        ctx.font = font;
+      }
       try {
         const bounds = { left: 0, right: 0, top: 0, bottom: 0 };
         for (const char of new Set(characters)) {
@@ -24,21 +30,31 @@ export function createGlyphBounds(characters) {
             cache.set(font, null);
             return null;
           }
-          for (const [index, key] of ['left', 'right', 'top', 'bottom'].entries())
+          for (const [index, key] of ['left', 'right', 'top', 'bottom'].entries()) {
             bounds[key] = Math.max(bounds[key], values[index]);
+          }
         }
         cache.set(font, bounds);
         return bounds;
       } finally {
-        if (ctx.font !== previousFont) ctx.font = previousFont;
+        if (ctx.font !== previousFont) {
+          ctx.font = previousFont;
+        }
       }
     },
   };
 }
 
 /** Retain all ink and the same conservative head-shadow margin used by the atlas. */
-export function glyphIntersectsViewport(bounds, x, y, width, height, glow, dpr) {
-  if (!bounds) return true;
+export function glyphIntersectsViewport(bounds, x, y, ...viewport) {
+  const [width, height, glow, dpr] = viewport;
+  return headVisible(bounds, { x, glow }, y, { width, height, dpr });
+}
+
+export function headVisible(bounds, { x, glow }, y, { width, height, dpr }) {
+  if (!bounds) {
+    return true;
+  }
   const padding = glyphPadding(glow) / dpr;
   return (
     x + bounds.right + padding >= 0 &&

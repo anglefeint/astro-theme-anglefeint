@@ -15,9 +15,12 @@ const topic = {
   title: 'AI',
   recordIds: works.map((r) => r.recordId),
 };
-const leaf = (id) => ({ id, recordId: id });
-const flatten = (nodes) =>
-  nodes.flatMap((node) => (node.record ? [node.record.recordId] : flatten(node.children)));
+function leaf(id) {
+  return { id, recordId: id };
+}
+function flatten(nodes) {
+  return nodes.flatMap((node) => (node.record ? [node.record.recordId] : flatten(node.children)));
+}
 
 test('defineThemeConfig merges a partial terminal config without mutating default settings', async () => {
   const { defineThemeConfig } = await loadProjectModule(
@@ -51,11 +54,12 @@ test('site settings preserve defaults, accept personal paths and reject unsafe l
     './src/**/*.md',
     'src\\dldata',
     '',
-  ])
+  ]) {
     assert.throws(
       () => normalizeDataTerminal({ content: { records } }),
       /project-relative directory/
     );
+  }
   assert.throws(() => normalizeDataTerminal({ enabled: 'true' }), /enabled/);
   assert.throws(() => normalizeDataTerminal({ menu: {} }), /array/);
 });
@@ -88,8 +92,9 @@ test('recursive menus reorder references without copying works or changing Atlas
 });
 
 test('invalid references, duplicated works and menu/Atlas discrepancies fail explicitly', () => {
-  const resolve = (children) =>
-    resolveDataMenu([{ id: 'ai', topicId: topic.id, children }], [topic], works);
+  function resolve(children) {
+    return resolveDataMenu([{ id: 'ai', topicId: topic.id, children }], [topic], works);
+  }
   assert.throws(() => resolve([leaf('AF-999999')]), /record leaf/);
   assert.throws(() => resolve([leaf('AF-000001')]), /same works/);
   assert.throws(
@@ -112,7 +117,9 @@ test('invalid references, duplicated works and menu/Atlas discrepancies fail exp
     /cannot also be a section/
   );
   let deep = leaf('AF-000001');
-  for (let i = 0; i < 34; i++) deep = { id: `depth-${i}`, title: 'Nested', children: [deep] };
+  for (let i = 0; i < 34; i++) {
+    deep = { id: `depth-${i}`, title: 'Nested', children: [deep] };
+  }
   assert.throws(() => resolve([deep, leaf('AF-000002')]), /nesting/);
 });
 
@@ -140,11 +147,12 @@ test('configured demo menu and each localized Atlas contain exactly the same can
     for (const node of tree) {
       const expected = localized.find((topic) => topic.category === node.category);
       assert.deepEqual(flatten([node]), expected.recordIds);
-      for (const section of expected.sections || [])
+      for (const section of expected.sections || []) {
         assert.equal(
           node.children.find((child) => child.sectionNodeId === section.nodeId).title,
           `${section.number} / ${expected.translations[locale].sectionTitles[section.id]}`
         );
+      }
     }
   }
 });

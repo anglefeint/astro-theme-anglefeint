@@ -19,14 +19,14 @@ function fixture(t, reduced = false) {
   };
   const document = Object.assign(new globalThis.EventTarget(), { hidden: false });
   Object.assign(globalThis, { window: viewport, document });
-  const element = () => {
+  function element() {
     const attributes = new Map();
     return {
       getAttribute: (name) => attributes.get(name) ?? null,
       setAttribute: (name, value) => attributes.set(name, value),
       removeAttribute: (name) => attributes.delete(name),
     };
-  };
+  }
   const layer = element(),
     spotlight = element(),
     host = element();
@@ -54,15 +54,18 @@ function fixture(t, reduced = false) {
   t.after(() => {
     dispose();
     for (const [key, descriptor] of saved) {
-      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else delete globalThis[key];
+      if (descriptor) {
+        Object.defineProperty(globalThis, key, descriptor);
+      } else {
+        delete globalThis[key];
+      }
     }
   });
-  const pageEvent = (type, persisted) => {
+  function pageEvent(type, persisted) {
     const event = new globalThis.Event(type);
     Object.assign(event, { persisted });
     viewport.dispatchEvent(event);
-  };
+  }
   return {
     document,
     media,

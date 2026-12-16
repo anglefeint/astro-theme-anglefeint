@@ -55,8 +55,9 @@ for (const filePath of aboutPages) {
   }
 
   // Terminal paths are data, never navigation targets (including custom cwd).
-  for (const value of virtualPathUrls(html, runtimeConfig.terminal))
+  for (const value of virtualPathUrls(html, runtimeConfig.terminal)) {
     errors.push(`${filePath}: virtual terminal path emitted as a URL: ${value}`);
+  }
 
   const modalContent = runtimeConfig?.modalContent;
   const requiredModalKeys = ['ai', 'decryptor', 'help', 'all-scripts'];
@@ -72,8 +73,9 @@ for (const filePath of aboutPages) {
     (!html.includes('id="about-guide"') ||
       !html.includes('data-modal="keyboard"') ||
       modalContent.keyboard?.type !== 'keyboard')
-  )
+  ) {
     errors.push(`${filePath}: missing About guide or standalone keyboard.`);
+  }
 
   const aiBody = modalContent.ai?.body;
   if (typeof aiBody !== 'string' || aiBody.trim().length === 0) {

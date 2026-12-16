@@ -40,7 +40,7 @@ test('baked light alpha retains finite geometry without a second runtime clip', 
   }
 });
 test('both density variants ship as transparent lossless PNGs with the original beam aspect', async () => {
-  for (const side of ['left', 'right'])
+  for (const side of ['left', 'right']) {
     for (const width of [2048, 4096]) {
       const asset = new URL(
         `../packages/theme/src/assets/theme/spotlight/beam-${side}-${width}.png`,
@@ -53,4 +53,5 @@ test('both density variants ship as transparent lossless PNGs with the original 
       assert.equal(metadata.hasAlpha, true);
       assert.equal(metadata.format, 'png');
     }
+  }
 });

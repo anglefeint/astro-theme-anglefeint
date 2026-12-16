@@ -30,7 +30,9 @@ export function parseSpotlightGradient(css) {
 }
 
 export function sampleSpotlight(stops, degrees) {
-  if (degrees <= stops[0].degrees || degrees >= stops.at(-1).degrees) return [0, 0, 0, 0];
+  if (degrees <= stops[0].degrees || degrees >= stops.at(-1).degrees) {
+    return [0, 0, 0, 0];
+  }
   const end = stops.findIndex((s) => s.degrees >= degrees);
   const a = stops[end - 1],
     b = stops[end];
@@ -48,9 +50,13 @@ function inside(points, x, y) {
     const a = points[i],
       b = points[(i + 1) % points.length];
     const cross = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
-    if (Math.abs(cross) < 1e-12) continue;
+    if (Math.abs(cross) < 1e-12) {
+      continue;
+    }
     const next = Math.sign(cross);
-    if (sign && next !== sign) return false;
+    if (sign && next !== sign) {
+      return false;
+    }
     sign = next;
   }
   return true;
@@ -65,22 +71,35 @@ export function rasterizeSpotlight(geometry, stops, width) {
     [0.25, 0.75],
     [0.75, 0.75],
   ];
-  for (let py = 0; py < height; py++)
-    for (let px = 0; px < width; px++) {
-      const sum = [0, 0, 0, 0];
-      for (const [ox, oy] of offsets) {
-        const x = ((px + ox) / width) * geometry.width;
-        const y = geometry.top + ((py + oy) / height) * geometry.height;
-        if (!inside(geometry.points, x, y)) continue;
-        const rgba = sampleSpotlight(stops, (Math.atan2(x, -y) * 180) / Math.PI);
-        for (let i = 0; i < 3; i++) sum[i] += rgba[i] * rgba[3];
-        sum[3] += rgba[3];
+  function samplePixel(px, py) {
+    const sum = [0, 0, 0, 0];
+    for (const [ox, oy] of offsets) {
+      const x = ((px + ox) / width) * geometry.width;
+      const y = geometry.top + ((py + oy) / height) * geometry.height;
+      if (!inside(geometry.points, x, y)) {
+        continue;
       }
-      const i = (py * width + px) * 4;
-      if (sum[3]) {
-        for (let c = 0; c < 3; c++) data[i + c] = Math.round(sum[c] / sum[3]);
-        data[i + 3] = Math.round((sum[3] / offsets.length) * 255);
+      const rgba = sampleSpotlight(stops, (Math.atan2(x, -y) * 180) / Math.PI);
+      for (let i = 0; i < 3; i++) {
+        sum[i] += rgba[i] * rgba[3];
       }
+      sum[3] += rgba[3];
     }
+    return sum;
+  }
+  for (let py = 0; py < height; py++) {
+    for (let px = 0; px < width; px++) {
+      const sum = samplePixel(px, py);
+      const i = (py * width + px) * 4;
+      if (!sum[3]) {
+        continue;
+      }
+
+      for (let c = 0; c < 3; c++) {
+        data[i + c] = Math.round(sum[c] / sum[3]);
+      }
+      data[i + 3] = Math.round((sum[3] / offsets.length) * 255);
+    }
+  }
   return { data, width, height, channels: 4 };
 }

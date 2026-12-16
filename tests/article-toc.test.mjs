@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArticleToc } from '../packages/theme/src/utils/article-toc.ts';
 
-const heading = (depth, text, slug = text) => ({ depth, text, slug });
+function heading(depth, text, slug = text) {
+  return { depth, text, slug };
+}
 
 test('article contents preserve multilingual text and distinct compiler-generated anchors', () => {
   const headings = [

@@ -6,29 +6,8 @@ import { createSourceTabs } from '../packages/theme/src/scripts/data-terminal/ta
 import { createReaderProgress } from '../packages/theme/src/scripts/data-terminal/reader-progress.js';
 
 test('each source keeps a visible independent window, frame, position and minimize state', async (t) => {
-  const f = nativeEnvironment(t),
-    root = f.node('main'),
-    bar = f.node('div'),
-    abort = new globalThis.AbortController();
-  const records = [1, 2].map((n) => ({
-    recordId: `AF-00000${n}`,
-    title: `Source ${n}`,
-    sourceUrl: `https://source.test/${n}`,
-  }));
-  let empty = 0;
-  const tabs = createSourceTabs({
-    root,
-    bar,
-    template: sourceWindowTemplate(f),
-    signal: abort.signal,
-    labels: { closeTab: 'Close' },
-    onActivate: (id) => tabs.open(records.find((r) => r.recordId === id)),
-    onEmpty: () => empty++,
-  });
-  f.cleanup.push(() => {
-    tabs.dispose();
-    abort.abort();
-  });
+  const setup = mountTabs(t);
+  const { f, root, bar, records, tabs } = setup;
   assert.equal(root.children.length, 0);
   assert.equal(tabs.open({ ...records[0], openMode: 'external' }), undefined);
   assert.equal(tabs.size, 0);
@@ -54,7 +33,9 @@ test('each source keeps a visible independent window, frame, position and minimi
   let writes = 0;
   const original = first.setAttribute.bind(first);
   first.setAttribute = (key, value) => {
-    if (key === 'src') writes++;
+    if (key === 'src') {
+      writes++;
+    }
     original(key, value);
   };
   tabs.open(records[0]);
@@ -84,7 +65,7 @@ test('each source keeps a visible independent window, frame, position and minimi
   assert.equal(reopened.style.getPropertyValue('--dt-window-x'), '288px');
   tabs.close(records[0].recordId);
   tabs.close(records[1].recordId);
-  assert.equal(empty, 1);
+  assert.equal(setup.empty, 1);
   assert.equal(second.src, 'about:blank');
   assert.equal(root.children.length, 0);
   assert.ok(bar.hidden);
@@ -150,7 +131,9 @@ test('cascade resets after the last window closes, while partial closes and exis
     tabs.dispose();
     abort.abort();
   });
-  const x = (id) => tabs.getWindow(id).style.getPropertyValue('--dt-window-x');
+  function x(id) {
+    return tabs.getWindow(id).style.getPropertyValue('--dt-window-x');
+  }
   tabs.open(records[0]);
   assert.equal(x('A'), '');
   tabs.open(records[1]);
@@ -180,11 +163,11 @@ test('PDF windows use native viewing and keep the original source link', (t) => 
     root = f.node('main'),
     abort = new globalThis.AbortController();
   const template = sourceWindowTemplate(f);
-  const createViewer = () => {
+  function createViewer() {
     const viewer = template.content.firstElementChild.cloneNode(true);
     viewer.querySelector('[data-source-frame]').setAttribute('sandbox', 'allow-scripts');
     return viewer;
-  };
+  }
   const tabs = createSourceTabs({
     root,
     template,
@@ -221,6 +204,48 @@ test('PDF windows use native viewing and keep the original source link', (t) => 
 });
 
 test('local readers keep the zeroed waiting screen through blank iframe loads and ignore stale ready callbacks', async (t) => {
+  const { tabs, waiting, durations, resolveModule, moduleReady, mounts } = mountReaderTabs(t);
+  const record = {
+    recordId: 'AF-000001',
+    title: 'PDF',
+    reader: 'pdf',
+    openMode: 'iframe',
+    sourceUrl: 'https://example.test/document.pdf',
+  };
+  const frame = tabs.open(record);
+  assert.deepEqual(durations, [1000]);
+  frame.dispatchEvent(new globalThis.Event('load'));
+  assert.equal(waiting[0].hidden, false);
+  assert.equal(waiting[0].children[0].value, 0);
+  resolveModule({ mountReader: (options) => mounts.push(options) });
+  await moduleReady;
+  await Promise.resolve();
+  assert.equal(mounts.length, 1);
+  mounts[0].onReady();
+  assert.equal(waiting[0].hidden, true);
+  tabs.close(record.recordId);
+  tabs.open(record);
+  await Promise.resolve();
+  assert.equal(mounts[0].signal.aborted, true);
+  mounts[0].onReady();
+  assert.equal(waiting[1].hidden, false);
+  assert.equal(waiting[1].children[0].value, 0);
+  mounts[1].onReady();
+  assert.equal(waiting[1].hidden, true);
+  assert.deepEqual(durations, [1000, 500]);
+  tabs.close(record.recordId);
+  const changed = { ...record, previewUrl: 'https://example.test/new-edition.pdf' };
+  tabs.open(changed);
+  await Promise.resolve();
+  assert.equal(durations.at(-1), 1000);
+  tabs.close(record.recordId);
+  mounts.at(-1).onReady(); // Closed before loading: this source is still unseen.
+  tabs.open(changed);
+  await Promise.resolve();
+  assert.equal(durations.at(-1), 1000);
+});
+
+function mountReaderTabs(t) {
   const f = nativeEnvironment(t),
     root = f.node('main'),
     bar = f.node('div'),
@@ -265,42 +290,41 @@ test('local readers keep the zeroed waiting screen through blank iframe loads an
     tabs.dispose();
     abort.abort();
   });
-  const record = {
-    recordId: 'AF-000001',
-    title: 'PDF',
-    reader: 'pdf',
-    openMode: 'iframe',
-    sourceUrl: 'https://example.test/document.pdf',
+  return { tabs, waiting, durations, resolveModule, moduleReady, mounts };
+}
+
+function mountTabs(t) {
+  const f = nativeEnvironment(t),
+    root = f.node('main'),
+    bar = f.node('div'),
+    abort = new globalThis.AbortController();
+  const records = [1, 2].map((n) => ({
+    recordId: `AF-00000${n}`,
+    title: `Source ${n}`,
+    sourceUrl: `https://source.test/${n}`,
+  }));
+  let empty = 0;
+  const tabs = createSourceTabs({
+    root,
+    bar,
+    template: sourceWindowTemplate(f),
+    signal: abort.signal,
+    labels: { closeTab: 'Close' },
+    onActivate: (id) => tabs.open(records.find((r) => r.recordId === id)),
+    onEmpty: () => empty++,
+  });
+  f.cleanup.push(() => {
+    tabs.dispose();
+    abort.abort();
+  });
+  return {
+    f,
+    root,
+    bar,
+    records,
+    tabs,
+    get empty() {
+      return empty;
+    },
   };
-  const frame = tabs.open(record);
-  assert.deepEqual(durations, [1000]);
-  frame.dispatchEvent(new globalThis.Event('load'));
-  assert.equal(waiting[0].hidden, false);
-  assert.equal(waiting[0].children[0].value, 0);
-  resolveModule({ mountReader: (options) => mounts.push(options) });
-  await moduleReady;
-  await Promise.resolve();
-  assert.equal(mounts.length, 1);
-  mounts[0].onReady();
-  assert.equal(waiting[0].hidden, true);
-  tabs.close(record.recordId);
-  tabs.open(record);
-  await Promise.resolve();
-  assert.equal(mounts[0].signal.aborted, true);
-  mounts[0].onReady();
-  assert.equal(waiting[1].hidden, false);
-  assert.equal(waiting[1].children[0].value, 0);
-  mounts[1].onReady();
-  assert.equal(waiting[1].hidden, true);
-  assert.deepEqual(durations, [1000, 500]);
-  tabs.close(record.recordId);
-  const changed = { ...record, previewUrl: 'https://example.test/new-edition.pdf' };
-  tabs.open(changed);
-  await Promise.resolve();
-  assert.equal(durations.at(-1), 1000);
-  tabs.close(record.recordId);
-  mounts.at(-1).onReady(); // Closed before loading: this source is still unseen.
-  tabs.open(changed);
-  await Promise.resolve();
-  assert.equal(durations.at(-1), 1000);
-});
+}

@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
-import { access, mkdir, writeFile } from 'node:fs/promises';
-import { constants } from 'node:fs';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   buildNewPageTemplate,
@@ -13,14 +12,16 @@ import {
 
 const PAGES_ROOT = path.resolve(process.cwd(), 'src/pages/[lang]');
 
-async function exists(filePath) {
-  try {
-    await access(filePath, constants.F_OK);
-    return true;
-  } catch {
-    return false;
-  }
-}
+const reservedRoots = new Set([
+  'index',
+  'about',
+  'blog',
+  'tags',
+  'decoder',
+  'dldata',
+  'terminal',
+  'rss',
+]);
 
 async function main() {
   const rawArgs = process.argv.slice(2);
@@ -42,21 +43,7 @@ async function main() {
     );
     process.exit(1);
   }
-  if (
-    ['index', 'about', 'blog', 'tags', 'decoder', 'dldata', 'terminal', 'rss'].includes(
-      slug.split('/')[0]
-    )
-  ) {
-    throw new Error(
-      'This path is reserved for a package-owned standard page. Choose a custom page path.'
-    );
-  }
-  if (slug.split('/')[0] === 'fragments') {
-    const { loadProjectModule } = await import('./scaffold/project-config.mjs');
-    const { THEME_CONFIG } = await loadProjectModule(path.resolve('src/site.config.ts'));
-    if (THEME_CONFIG.theme?.fragments?.enabled)
-      throw new Error('fragments is enabled and owns this route. Choose another custom page path.');
-  }
+  await checkRoute(slug.split('/')[0]);
   if (!isValidNewPageTheme(theme)) {
     console.error('Invalid theme. Use one of: base, cyber, ai, hacker, matrix.');
     process.exit(1);
@@ -64,18 +51,35 @@ async function main() {
 
   const targetPath = path.join(PAGES_ROOT, `${slug}.astro`);
 
-  if (await exists(targetPath)) {
+  await mkdir(path.dirname(targetPath), { recursive: true });
+  try {
+    await writeFile(targetPath, buildNewPageTemplate({ slug, theme }), { flag: 'wx' });
+  } catch (error) {
+    if (error.code !== 'EEXIST') {
+      throw error;
+    }
     console.error(`File already exists: ${targetPath}`);
     process.exit(1);
   }
 
-  const targetDir = path.dirname(targetPath);
-  await mkdir(targetDir, { recursive: true });
-  await writeFile(targetPath, buildNewPageTemplate({ slug, theme }), 'utf8');
-
   console.log(`Created page: ${targetPath}`);
   console.log(`Theme: ${theme}`);
   console.log('This route is generated for all locales via getStaticPaths().');
+}
+
+async function checkRoute(section) {
+  if (reservedRoots.has(section)) {
+    throw new Error(
+      'This path is reserved for a package-owned standard page. Choose a custom page path.'
+    );
+  }
+  if (section === 'fragments') {
+    const { loadProjectModule } = await import('./scaffold/project-config.mjs');
+    const { THEME_CONFIG } = await loadProjectModule(path.resolve('src/site.config.ts'));
+    if (THEME_CONFIG.theme?.fragments?.enabled) {
+      throw new Error('fragments is enabled and owns this route. Choose another custom page path.');
+    }
+  }
 }
 
 main().catch((error) => {

@@ -3,17 +3,21 @@ import { Buffer } from 'node:buffer';
 import path from 'node:path';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
-const check = (result) => {
-  if (result.errors?.length) throw new Error(result.errors.join('\n'));
+function check(result) {
+  if (result.errors?.length) {
+    throw new Error(result.errors.join('\n'));
+  }
   return result;
-};
+}
 
 export async function writeSearchIndex(index, outputPath) {
   // Pagefind 1.5.2's native writeFiles can return before Tokio flushes its files.
   // Transfer the completed bytes instead, and own the awaited write boundary.
   const { files } = check(await index.getFiles());
   const entryFile = files.find((file) => file.path === 'pagefind-entry.json');
-  if (!entryFile) throw new Error('Pagefind did not return pagefind-entry.json.');
+  if (!entryFile) {
+    throw new Error('Pagefind did not return pagefind-entry.json.');
+  }
   const entry = JSON.parse(Buffer.from(entryFile.content).toString('utf8'));
   // addDirectory.page_count counts scanned files, including excluded pages.
   const languages = Object.keys(entry.languages);
@@ -41,21 +45,17 @@ export default function search({ enabled = true } = {}) {
       },
       // Serve only the last local Pagefind build in dev. Never index unpublished dev pages.
       'astro:server:setup': ({ server }) => {
-        if (!enabled) return;
+        if (!enabled) {
+          return;
+        }
         server.middlewares.use('/pagefind', async (req, res, next) => {
           const file = req.url.split('?')[0];
-          if (!/^\/(?:[\w-]+\/)?[\w.-]+\.(?:js|json|pf_\w+|wasm|pagefind)$/.test(file))
+          if (!/^\/(?:[\w-]+\/)?[\w.-]+\.(?:js|json|pf_\w+|wasm|pagefind)$/.test(file)) {
             return next();
+          }
           try {
             const bytes = await readFile(new URL('pagefind' + file, outDir));
-            res.setHeader(
-              'Content-Type',
-              file.endsWith('.js')
-                ? 'text/javascript'
-                : file.endsWith('.json')
-                  ? 'application/json'
-                  : 'application/octet-stream'
-            );
+            res.setHeader('Content-Type', searchContentType(file));
             res.end(bytes);
           } catch {
             next();
@@ -63,7 +63,9 @@ export default function search({ enabled = true } = {}) {
         });
       },
       'astro:build:done': async ({ dir, logger }) => {
-        if (!enabled) return;
+        if (!enabled) {
+          return;
+        }
         const pagefind = await import('pagefind');
         let index;
         try {
@@ -72,16 +74,30 @@ export default function search({ enabled = true } = {}) {
               rootSelector: '[data-anglefeint-search]',
             })
           ));
-          if (!index) throw new Error('Pagefind did not create an index.');
+          if (!index) {
+            throw new Error('Pagefind did not create an index.');
+          }
           check(await index.addDirectory({ path: fileURLToPath(dir) }));
           const outputPath = path.join(fileURLToPath(dir), 'pagefind');
           const count = await writeSearchIndex(index, outputPath);
           logger.info(`Indexed ${count} documents for search.`);
         } finally {
-          if (index) await index.deleteIndex();
+          if (index) {
+            await index.deleteIndex();
+          }
           await pagefind.close();
         }
       },
     },
   };
+}
+
+function searchContentType(file) {
+  if (file.endsWith('.js')) {
+    return 'text/javascript';
+  }
+  if (file.endsWith('.json')) {
+    return 'application/json';
+  }
+  return 'application/octet-stream';
 }

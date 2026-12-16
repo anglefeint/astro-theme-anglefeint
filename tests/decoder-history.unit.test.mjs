@@ -36,10 +36,10 @@ function fixture() {
   });
   return { root, records, calls, events };
 }
-const toggle = (details, open) => {
+function toggle(details, open) {
   details.open = open;
   details.dispatchEvent(new globalThis.Event('toggle'));
-};
+}
 test('history materializes exact result text and steps only once on first open', () => {
   const f = fixture();
   assert.equal(f.root.children.length, 2);

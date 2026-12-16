@@ -10,6 +10,10 @@ depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
 
 # Upgrading Anglefeint
 
+## 0.48.2 — Hosting and AI diagnostics
+
+Rebuild and deploy all of `dist/`. Existing site settings and `npm run doctor` keep working. Check custom header rules for conflicting charsets. Set `site.hosting.utf8` to false to manage encoding at the host. Use [AI diagnostics](docs/CONFIGURATION.md#text-headers-and-ai-diagnostics) after building. The upgrade never initiates a live crawl.
+
 ## 0.48.1 — UTF-8 for text exports
 
 After upgrading, rebuild and deploy the entire `dist/` directory, including `_headers`. No site configuration or content migration is needed. Existing rules that set or remove `Content-Type` take precedence. Check those rules in `public/_headers` if text still looks garbled.

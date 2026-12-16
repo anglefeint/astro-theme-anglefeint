@@ -25,39 +25,14 @@ test('signal dismissal stays local while other widgets are used, with header tra
         }
       },
     });
-    const root = new DomTarget();
-    const closeButton = new DomTarget();
-    let closeFocusCount = 0;
-    closeButton.focus = () => closeFocusCount++;
+    const { root, closeButton, positions, focus } = createSignal(DomTarget);
     const disclosure = root;
-    root.open = true;
-    root.matches = (selector) => selector === 'details';
-    let focusCount = 0;
-    const trigger = { focus: () => focusCount++ };
-    const positions = new Map();
-    const panel = {
-      style: {
-        setProperty: (key, value) => positions.set(key, value),
-        removeProperty: (key) => positions.delete(key),
-      },
-    };
-    root.closest = () => ({ querySelector: () => panel });
-    root.querySelector = (selector) =>
-      selector === 'details'
-        ? null
-        : selector === 'summary'
-          ? trigger
-          : selector === '[data-fragment-signal-close]'
-            ? closeButton
-            : null;
-    root.style = { setProperty: (key, value) => positions.set(key, value) };
-    root.contains = (target) => target === root || target === closeButton;
     let headerBottom = 56;
     const dispose = initFragmentSignal(root, {
       getBoundingClientRect: () => ({ bottom: headerBottom }),
     });
     root.dispatchEvent(new globalThis.Event('toggle'));
-    assert.equal(closeFocusCount, 1, 'opening moves focus off the covered trigger');
+    assert.equal(focus.close, 1, 'opening moves focus off the covered trigger');
     assert.equal(positions.get('--fragment-signal-top'), '68px');
     headerBottom = 120;
     observer.callback();
@@ -65,23 +40,25 @@ test('signal dismissal stays local while other widgets are used, with header tra
     assert.equal(positions.get('--home-panel-top'), '132px');
 
     // Player OPEN/CLOSE/QUEUE events must not dismiss the signal window.
-    for (let i = 0; i < 3; i++) document.dispatchEvent(new globalThis.Event('click'));
+    for (let i = 0; i < 3; i++) {
+      document.dispatchEvent(new globalThis.Event('click'));
+    }
     assert.equal(disclosure.open, true);
-    const escape = () => {
+    function escape() {
       const event = new globalThis.Event('keydown');
       Object.defineProperty(event, 'key', { value: 'Escape' });
       return event;
-    };
+    }
     document.dispatchEvent(escape());
     assert.equal(disclosure.open, true);
     root.dispatchEvent(escape());
     assert.equal(disclosure.open, false);
-    assert.equal(focusCount, 1);
+    assert.equal(focus.trigger, 1);
 
     disclosure.open = true;
     closeButton.dispatchEvent(new globalThis.Event('click'));
     assert.equal(disclosure.open, false);
-    assert.equal(focusCount, 2);
+    assert.equal(focus.trigger, 2);
     dispose();
     assert.equal(observer.disconnected, true);
     disclosure.open = true;
@@ -90,8 +67,11 @@ test('signal dismissal stays local while other widgets are used, with header tra
     assert.equal(disclosure.open, true);
   } finally {
     for (const [key, descriptor] of saved) {
-      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else delete globalThis[key];
+      if (descriptor) {
+        Object.defineProperty(globalThis, key, descriptor);
+      } else {
+        delete globalThis[key];
+      }
     }
   }
 });
@@ -150,8 +130,52 @@ test('eligible reaction decodes after loading and only enables hover after readi
     assert.equal(root.dataset.avatarReady, undefined);
   } finally {
     for (const [key, descriptor] of saved) {
-      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else delete globalThis[key];
+      if (descriptor) {
+        Object.defineProperty(globalThis, key, descriptor);
+      } else {
+        delete globalThis[key];
+      }
     }
   }
 });
+
+function createSignal(DomTarget) {
+  const root = new DomTarget();
+  const closeButton = new DomTarget();
+  let closeFocusCount = 0;
+  closeButton.focus = () => closeFocusCount++;
+
+  root.open = true;
+  root.matches = (selector) => selector === 'details';
+  let focusCount = 0;
+  const trigger = { focus: () => focusCount++ };
+  const positions = new Map();
+  const panel = {
+    style: {
+      setProperty: (key, value) => positions.set(key, value),
+      removeProperty: (key) => positions.delete(key),
+    },
+  };
+  root.closest = () => ({ querySelector: () => panel });
+  root.querySelector = (selector) => {
+    if (selector === 'summary') {
+      return trigger;
+    }
+    return selector === '[data-fragment-signal-close]' ? closeButton : null;
+  };
+  root.style = { setProperty: (key, value) => positions.set(key, value) };
+  root.contains = (target) => target === root || target === closeButton;
+  return {
+    root,
+    closeButton,
+    positions,
+    focus: {
+      get trigger() {
+        return focusCount;
+      },
+      get close() {
+        return closeFocusCount;
+      },
+    },
+  };
+}

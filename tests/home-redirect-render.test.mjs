@@ -11,7 +11,7 @@ const run = promisify(execFile);
 function head(html) {
   const metas = new Map();
   const canonicals = [];
-  const visit = (node) => {
+  function visit(node) {
     const a = Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]));
     if (node.tagName === 'meta') {
       const key = a.property ?? a.name ?? a['http-equiv'];
@@ -20,9 +20,13 @@ function head(html) {
       }
       metas.set(key, a.content);
     }
-    if (node.tagName === 'link' && a.rel === 'canonical') canonicals.push(a.href);
-    for (const child of node.childNodes ?? []) visit(child);
-  };
+    if (node.tagName === 'link' && a.rel === 'canonical') {
+      canonicals.push(a.href);
+    }
+    for (const child of node.childNodes ?? []) {
+      visit(child);
+    }
+  }
   visit(parse(html));
   return { metas, canonicals };
 }
@@ -33,25 +37,7 @@ test(
   async () => {
     const root = await mkdtemp(path.resolve('acceptance-results/home-redirect-'));
     try {
-      await cp('tests/fixtures/integration-starter-v1', root, { recursive: true });
-      const configPath = path.join(root, 'astro.config.mjs');
-      await writeFile(
-        configPath,
-        (await readFile(configPath, 'utf8')).replace(
-          'defineConfig({',
-          "defineConfig({ cacheDir: './.cache/astro', vite: { cacheDir: './.cache/vite' },"
-        )
-      );
-      await symlink(
-        path.resolve('node_modules'),
-        path.join(root, 'node_modules'),
-        process.platform === 'win32' ? 'junction' : 'dir'
-      );
-      await mkdir(path.join(root, 'public'), { recursive: true });
-      await writeFile(
-        path.join(root, 'public/share.svg'),
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"/>'
-      );
+      await prepareSite(root);
       for (const mode of ['always', 'never']) {
         const config = {
           site: {
@@ -123,3 +109,25 @@ test(
     }
   }
 );
+
+async function prepareSite(root) {
+  await cp('tests/fixtures/integration-starter-v1', root, { recursive: true });
+  const configPath = path.join(root, 'astro.config.mjs');
+  await writeFile(
+    configPath,
+    (await readFile(configPath, 'utf8')).replace(
+      'defineConfig({',
+      "defineConfig({ cacheDir: './.cache/astro', vite: { cacheDir: './.cache/vite' },"
+    )
+  );
+  await symlink(
+    path.resolve('node_modules'),
+    path.join(root, 'node_modules'),
+    process.platform === 'win32' ? 'junction' : 'dir'
+  );
+  await mkdir(path.join(root, 'public'), { recursive: true });
+  await writeFile(
+    path.join(root, 'public/share.svg'),
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"/>'
+  );
+}

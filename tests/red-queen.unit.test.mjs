@@ -23,7 +23,9 @@ function setup(t, options = {}) {
   f.cleanup.push(dispose);
   return { ...f, root, stage, toggle, dispose };
 }
-const settle = () => Promise.resolve();
+function settle() {
+  return Promise.resolve();
+}
 test('reduced motion and idle mount create no native media, requests or timers', (t) => {
   const f = setup(t, { reducedMotion: true, autoPlay: true });
   assert.ok(f.root.hidden);
@@ -137,4 +139,40 @@ test('combined source uses one native video with no playlist swap, then the fina
   assert.equal(f.stage.children.length, 0);
   assert.equal(f.timers.size, 0);
   assert.equal(video.src, '');
+});
+
+function pendingResume(f) {
+  f.event(f.toggle, 'click');
+  const video = f.stage.querySelector('video');
+  f.event(video, 'loadeddata');
+  f.document.hidden = true;
+  f.event(f.document, 'visibilitychange');
+  const request = Promise.withResolvers();
+  video.play = () => request.promise;
+  f.document.hidden = false;
+  f.event(f.document, 'visibilitychange');
+  return request;
+}
+
+test('a rejected resume cannot stop a replacement video', async (t) => {
+  const f = setup(t);
+  const request = pendingResume(f);
+  f.event(f.toggle, 'click');
+  const replacement = f.stage.querySelector('video');
+  f.event(replacement, 'loadeddata');
+  request.reject(new Error('old resume interrupted'));
+  await settle();
+  assert.equal(f.toggle.getAttribute('aria-expanded'), 'true');
+  assert.equal(f.stage.querySelector('video'), replacement);
+  assert.equal(replacement.paused, false);
+});
+
+test('a rejected resume of the current video leaves replay available', async (t) => {
+  const f = setup(t);
+  const request = pendingResume(f);
+  request.reject(new Error('resume failed'));
+  await settle();
+  assert.equal(f.stage.children.length, 0);
+  assert.equal(f.toggle.disabled, false);
+  assert.equal(f.toggle.getAttribute('aria-expanded'), 'false');
 });

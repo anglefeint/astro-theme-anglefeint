@@ -89,19 +89,37 @@ const KEY_ROWS = [
 ];
 
 function keyLabel(key) {
-  if (key === 'Space') return '&nbsp;';
-  if (key === 'ShiftRight') return 'Shift';
-  if (key === 'CtrlRight') return 'Ctrl';
-  if (key === 'AltRight') return 'Alt';
-  if (key === 'Backspace') return 'Back ⌫';
+  if (key === 'Space') {
+    return '&nbsp;';
+  }
+  if (key === 'ShiftRight') {
+    return 'Shift';
+  }
+  if (key === 'CtrlRight') {
+    return 'Ctrl';
+  }
+  if (key === 'AltRight') {
+    return 'Alt';
+  }
+  if (key === 'Backspace') {
+    return 'Back ⌫';
+  }
   return key;
 }
 
 function keyData(key) {
-  if (key === 'ShiftRight') return 'Shift';
-  if (key === 'CtrlRight') return 'Ctrl';
-  if (key === 'AltRight') return 'Alt';
-  if (key === 'Backspace') return 'Backspace';
+  if (key === 'ShiftRight') {
+    return 'Shift';
+  }
+  if (key === 'CtrlRight') {
+    return 'Ctrl';
+  }
+  if (key === 'AltRight') {
+    return 'Alt';
+  }
+  if (key === 'Backspace') {
+    return 'Backspace';
+  }
   return key;
 }
 
@@ -114,9 +132,15 @@ function buildKeyboardHtml() {
     row.forEach((key) => {
       const code = CODE_MAP[key] || key;
       let cls = 'hacker-vkey';
-      if (key === 'Tab' || key === 'CapsLock' || key === 'Enter') cls += ' wide';
-      if (key === 'Space') cls += ' space';
-      if (key === 'Backspace') cls += ' acc backspace';
+      if (key === 'Tab' || key === 'CapsLock' || key === 'Enter') {
+        cls += ' wide';
+      }
+      if (key === 'Space') {
+        cls += ' space';
+      }
+      if (key === 'Backspace') {
+        cls += ' acc backspace';
+      }
       const dataKey = keyData(key).replace("'", "\\'");
 
       html +=
@@ -160,15 +184,18 @@ function highlightKey(modalBody, code, lifetime) {
 
   let el = modalBody.querySelector(`.hacker-vkey[data-code="${normalizedCode}"]`);
   if (!el) {
-    if (normalizedCode === 'ShiftRight')
+    if (normalizedCode === 'ShiftRight') {
       el = modalBody.querySelector('.hacker-vkey[data-code="ShiftLeft"]');
-    else if (normalizedCode === 'ControlRight')
+    } else if (normalizedCode === 'ControlRight') {
       el = modalBody.querySelector('.hacker-vkey[data-code="ControlLeft"]');
-    else if (normalizedCode === 'AltRight')
+    } else if (normalizedCode === 'AltRight') {
       el = modalBody.querySelector('.hacker-vkey[data-code="AltLeft"]');
+    }
   }
 
-  if (!el) return;
+  if (!el) {
+    return;
+  }
   el.classList.add('highlight');
   lifetime.timeout(() => {
     el.classList.remove('highlight');
@@ -188,44 +215,57 @@ export function mountKeyboard(modalOverlay, modalBody, runtimeConfig) {
   modalBody.querySelector('[data-prefix]').textContent = typedPrefix;
   modalBody.querySelector('[data-suffix]').textContent = typedSuffix;
 
-  const updateCount = () => {
+  function updateCount() {
     const charEl = modalBody.querySelector('#keyboard-char-count');
-    if (charEl) charEl.textContent = String(characterCount);
-  };
+    if (charEl) {
+      charEl.textContent = String(characterCount);
+    }
+  }
 
-  const onKeyClick = (keyEl) => {
+  function onKeyClick(keyEl) {
     const code = keyEl.getAttribute('data-code');
-    if (code) highlightKey(modalBody, code, lifetime);
+    if (code) {
+      highlightKey(modalBody, code, lifetime);
+    }
 
     const key = keyEl.getAttribute('data-key');
-    if (!key) return;
+    if (!key) {
+      return;
+    }
     if (!NAV_KEYS.has(key) || key === 'Space') {
       characterCount += 1;
       updateCount();
     }
-  };
+  }
 
   modalBody.querySelectorAll('.hacker-vkey').forEach((keyEl) => {
     keyEl.addEventListener('click', () => onKeyClick(keyEl), { signal: lifetime.signal });
   });
   updateCount();
 
-  const onKeyDown = (event) => {
+  function onKeyDown(event) {
     if (
       !modalOverlay.classList.contains('open') ||
       modalBody.hidden ||
       !modalBody.classList.contains('hacker-modal-keyboard')
-    )
+    ) {
       return;
-    if (event.key === 'Escape' || event.key === 'Tab') return;
-    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('button, a')) return;
+    }
+    if (event.key === 'Escape' || event.key === 'Tab') {
+      return;
+    }
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('button, a')) {
+      return;
+    }
 
     event.preventDefault();
     highlightKey(modalBody, event.code, lifetime);
-    if (event.key.length !== 1) return;
+    if (event.key.length !== 1) {
+      return;
+    }
     characterCount += 1;
     updateCount();
-  };
+  }
 
   document.addEventListener('keydown', onKeyDown, { signal: lifetime.signal });
   return () => {

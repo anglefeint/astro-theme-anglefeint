@@ -1,6 +1,8 @@
 /** Shared presentation data only; callers own layout sizes and loading priority. */
 export function responsiveImage(image, withEdges = false) {
-  if (!image?.variants.length) return;
+  if (!image?.variants.length) {
+    return;
+  }
   const fallback = image.variants.find((variant) => variant.width >= 640) ?? image.variants.at(-1);
   return {
     ...(withEdges

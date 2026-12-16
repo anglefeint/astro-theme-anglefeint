@@ -47,7 +47,10 @@ export function passageCamera({ distance, eyeY, pitch, yaw = 0 }, aspect) {
 }
 
 // A screen ray must pass through the corridor's far opening to request a return.
-export function passageReturnHit(state, dimensions, aspect, u, v) {
+export function passageReturnHit(state, dimensions, aspect, ...pointer) {
+  return hitTestReturn(state, dimensions, aspect, pointer);
+}
+function hitTestReturn(state, dimensions, aspect, [u, v]) {
   const f = 1 / Math.tan((65 * Math.PI) / 360);
   const x = ((u * 2 - 1) * aspect) / f,
     y = (1 - v * 2) / f;
@@ -58,7 +61,9 @@ export function passageReturnHit(state, dimensions, aspect, u, v) {
   const depth = s * y + c;
   const dx = cy * x + sy * depth,
     dz = -sy * x + cy * depth;
-  if (dz >= -0.0001) return false;
+  if (dz >= -0.0001) {
+    return false;
+  }
   const t = -state.distance / dz;
   const worldY = state.eyeY + (-c * y + s) * t;
   return (
@@ -71,10 +76,11 @@ export function passageReturnHit(state, dimensions, aspect, u, v) {
 // Project the actual closed door plane into normalized screen coordinates.
 export function passageDoorRegion(state, dimensions, aspect) {
   const { view, projection } = passageCamera(state, aspect);
-  const transform = (matrix, vector) =>
-    Array.from({ length: 4 }, (_, row) =>
+  function transform(matrix, vector) {
+    return Array.from({ length: 4 }, (_, row) =>
       vector.reduce((sum, value, column) => sum + matrix[column * 4 + row] * value, 0)
     );
+  }
   const { doorHalf, doorTop, floor, end } = dimensions;
   const points = [
     [-doorHalf, doorTop],

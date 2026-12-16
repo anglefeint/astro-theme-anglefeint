@@ -6,10 +6,18 @@ test.use({
   reducedMotion: 'reduce',
   viewport: { width: 1440, height: 720 },
 });
-const panel = (page) => page.locator('#about-reading-window');
-const button = (page, action) => page.locator(`[data-about-action="${action}"]`);
-const dock = (page) => page.locator('[data-about-restore]');
-const opener = (page) => page.locator('[data-about-open]');
+function panel(page) {
+  return page.locator('#about-reading-window');
+}
+function button(page, action) {
+  return page.locator(`[data-about-action="${action}"]`);
+}
+function dock(page) {
+  return page.locator('[data-about-restore]');
+}
+function opener(page) {
+  return page.locator('[data-about-open]');
+}
 async function command(page, value) {
   await page.mouse.click(80, 280);
   const input = page.locator('.terminal-backdrop__input');
@@ -66,12 +74,15 @@ test('closed window reopens from top About navigation and the compact toolbar en
 }) => {
   await page.goto('/en/about/');
   await button(page, 'close').click();
-  await page.locator('header a[href="/en/about/"]').click();
+  await page.locator('header a[href="/en/about/"]:visible').click();
   await expect(panel(page)).toBeVisible();
   await expect(opener(page)).toBeHidden();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/zh/about/');
   await button(page, 'close').click();
+  const launcher = page.locator('.about-launcher');
+  await expect(launcher).toBeFocused();
+  await launcher.click();
   await expect(opener(page)).toBeVisible();
   await expect(dock(page)).toBeHidden();
   await opener(page).click();
@@ -84,7 +95,7 @@ test('green control enters real fullscreen, native exit restores layout, and rel
   await page.goto('/en/about/');
   await button(page, 'maximize').click();
   await expect
-    .poll(() => page.evaluate(() => !!globalThis.document.fullscreenElement))
+    .poll(() => page.evaluate(() => Boolean(globalThis.document.fullscreenElement)))
     .toBeTruthy();
   await expect(button(page, 'maximize')).toHaveAttribute('aria-pressed', 'true');
   await expect
@@ -104,21 +115,29 @@ test('green control enters real fullscreen, native exit restores layout, and rel
   await panel(page).evaluate((el) => el.scrollTo(0, 100));
   await expect.poll(() => panel(page).evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
   await page.keyboard.press('Escape');
-  await expect.poll(() => page.evaluate(() => !!globalThis.document.fullscreenElement)).toBeFalsy();
+  await expect
+    .poll(() => page.evaluate(() => Boolean(globalThis.document.fullscreenElement)))
+    .toBeFalsy();
   await expect(button(page, 'maximize')).toHaveAttribute('aria-pressed', 'false');
   await button(page, 'maximize').click();
   await expect
-    .poll(() => page.evaluate(() => !!globalThis.document.fullscreenElement))
+    .poll(() => page.evaluate(() => Boolean(globalThis.document.fullscreenElement)))
     .toBeTruthy();
   await button(page, 'maximize').click();
-  await expect.poll(() => page.evaluate(() => !!globalThis.document.fullscreenElement)).toBeFalsy();
+  await expect
+    .poll(() => page.evaluate(() => Boolean(globalThis.document.fullscreenElement)))
+    .toBeFalsy();
   await button(page, 'maximize').click();
   await page.reload();
-  await expect.poll(() => page.evaluate(() => !!globalThis.document.fullscreenElement)).toBeFalsy();
+  await expect
+    .poll(() => page.evaluate(() => Boolean(globalThis.document.fullscreenElement)))
+    .toBeFalsy();
   await expect(button(page, 'maximize')).toHaveAttribute('aria-pressed', 'false');
   await button(page, 'maximize').click();
   await button(page, 'minimize').click();
-  await expect.poll(() => page.evaluate(() => !!globalThis.document.fullscreenElement)).toBeFalsy();
+  await expect
+    .poll(() => page.evaluate(() => Boolean(globalThis.document.fullscreenElement)))
+    .toBeFalsy();
   await page.locator('.frontier-dropdown summary').click();
   await page.locator('.frontier-contact').click();
   await expect(panel(page)).toBeVisible();
@@ -144,17 +163,19 @@ test('terminal commands share window state and retain filesystem commands and co
   await expect(panel(page)).toBeVisible();
   await command(page, 'maximize');
   await expect
-    .poll(() => page.evaluate(() => !!globalThis.document.fullscreenElement))
+    .poll(() => page.evaluate(() => Boolean(globalThis.document.fullscreenElement)))
     .toBeTruthy();
   await expect(button(page, 'maximize')).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
-  await expect.poll(() => page.evaluate(() => !!globalThis.document.fullscreenElement)).toBeFalsy();
+  await expect
+    .poll(() => page.evaluate(() => Boolean(globalThis.document.fullscreenElement)))
+    .toBeFalsy();
   await command(page, 'restore');
   await expect(button(page, 'maximize')).toHaveAttribute('aria-pressed', 'false');
   await command(page, 'help');
   await expect(page.locator('.terminal-backdrop__log')).toContainText('minimize');
   await command(page, 'ls');
-  await expect(page.locator('.terminal-backdrop__log')).toContainText('about.md');
+  await expect(page.locator('.terminal-backdrop__content')).toContainText('about.md');
   const input = page.locator('.terminal-backdrop__input');
   await input.fill('vi about.m');
   await input.press('Tab');
@@ -174,7 +195,9 @@ test('panel fullscreen scrolls independently and exit restores the original page
   await panel(page).evaluate((el) => el.scrollTo(0, el.scrollHeight));
   await expect.poll(() => panel(page).evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
   await page.evaluate(() => globalThis.document.exitFullscreen());
-  await expect.poll(() => page.evaluate(() => !!globalThis.document.fullscreenElement)).toBeFalsy();
+  await expect
+    .poll(() => page.evaluate(() => Boolean(globalThis.document.fullscreenElement)))
+    .toBeFalsy();
   await expect.poll(() => page.evaluate(() => globalThis.scrollY)).toBe(350);
 });
 
@@ -215,7 +238,8 @@ test('storage failures do not break controls and no-JavaScript content stays rea
     const fallback = await context.newPage();
     await fallback.goto(`${test.info().project.use.baseURL}/zh/about/`);
     await expect(panel(fallback)).toBeVisible();
-    await expect(fallback.locator('.about-window-bar')).toBeHidden();
+    await expect(fallback.locator('.about-window-bar')).toBeVisible();
+    await expect(fallback.locator('.about-window-bar button:disabled')).toHaveCount(3);
     await expect(fallback.locator('#contact')).toBeVisible();
   } finally {
     await context.close();

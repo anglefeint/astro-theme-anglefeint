@@ -9,20 +9,26 @@ export function watchSourceFrame({
   schedule = window.setTimeout.bind(window),
   unschedule = window.clearTimeout.bind(window),
 }) {
-  if (signal.aborted) return;
+  if (signal.aborted) {
+    return;
+  }
   let settled = false;
-  const finish = (callback) => {
-    if (settled || signal.aborted) return;
+  function finish(callback) {
+    if (settled || signal.aborted) {
+      return;
+    }
     settled = true;
     unschedule(timer);
     callback();
-  };
+  }
   const timer = schedule(() => finish(onFailure), timeout);
   frame.addEventListener(
     'load',
     () => {
       try {
-        if (frame.contentDocument?.URL === 'about:blank') return;
+        if (frame.contentDocument?.URL === 'about:blank') {
+          return;
+        }
       } catch {
         // An inaccessible cross-origin document is expected, not an error signal.
       }

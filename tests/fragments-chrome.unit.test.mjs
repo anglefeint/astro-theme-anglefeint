@@ -10,21 +10,6 @@ test('fragment chrome resizes, replaces observers and cleans up across page life
   const window = new EventTarget();
   const document = new EventTarget();
   const { flushFrames } = installFrameQueue(window);
-  const style = () => ({
-    values: new Map(),
-    getPropertyValue(name) {
-      return this.values.get(name) || '';
-    },
-    getPropertyPriority() {
-      return '';
-    },
-    setProperty(name, value) {
-      this.values.set(name, value);
-    },
-    removeProperty(name) {
-      this.values.delete(name);
-    },
-  });
   let headerHeight = 80;
   let titleHeight = 64;
   let present = true;
@@ -32,8 +17,12 @@ test('fragment chrome resizes, replaces observers and cleans up across page life
   const header = { getBoundingClientRect: () => ({ height: headerHeight }) };
   const feed = { style: style(), querySelector: () => heading };
   document.body = { style: style() };
-  document.querySelector = (selector) =>
-    present ? (selector === '[data-fragments]' ? feed : header) : null;
+  document.querySelector = (selector) => {
+    if (!present) {
+      return null;
+    }
+    return selector === '[data-fragments]' ? feed : header;
+  };
   const observers = [];
   class Observer {
     constructor(callback) {
@@ -85,8 +74,29 @@ test('fragment chrome resizes, replaces observers and cleans up across page life
   } finally {
     document.dispatchEvent(new Event('astro:before-swap'));
     names.forEach((name, index) => {
-      if (previous[index]) Object.defineProperty(globalThis, name, previous[index]);
-      else delete globalThis[name];
+      if (previous[index]) {
+        Object.defineProperty(globalThis, name, previous[index]);
+      } else {
+        delete globalThis[name];
+      }
     });
   }
 });
+
+function style() {
+  return {
+    values: new Map(),
+    getPropertyValue(name) {
+      return this.values.get(name) || '';
+    },
+    getPropertyPriority() {
+      return '';
+    },
+    setProperty(name, value) {
+      this.values.set(name, value);
+    },
+    removeProperty(name) {
+      this.values.delete(name);
+    },
+  };
+}

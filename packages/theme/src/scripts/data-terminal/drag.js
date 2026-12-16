@@ -7,9 +7,13 @@ export function createWindowDrag({
   viewport = window,
   topBoundary = () => root.querySelector('.dt-header')?.getBoundingClientRect().bottom || 0,
 }) {
-  let position, drag;
-  const allowed = () =>
-    !root.hasAttribute('data-source-minimized') && !root.hasAttribute('data-source-maximized');
+  let position;
+  const pointer = { drag: undefined };
+  function allowed() {
+    return (
+      !root.hasAttribute('data-source-minimized') && !root.hasAttribute('data-source-maximized')
+    );
+  }
   function place(x, y) {
     const rect = viewer.getBoundingClientRect();
     const top = Math.max(8, topBoundary() + 8);
@@ -24,49 +28,36 @@ export function createWindowDrag({
     viewer.setAttribute('data-positioned', '');
   }
   function cancel() {
-    const pointer = drag?.id;
-    drag = undefined;
+    const id = pointer.drag?.id;
+    pointer.drag = undefined;
     viewer?.removeAttribute('data-dragging');
-    if (pointer !== undefined && handle?.hasPointerCapture?.(pointer))
-      handle.releasePointerCapture(pointer);
+    if (id !== undefined && handle?.hasPointerCapture?.(id)) {
+      handle.releasePointerCapture(id);
+    }
   }
-  const on = (node, name, handler) => node?.addEventListener(name, handler, { signal });
-  on(handle, 'pointerdown', (event) => {
-    if (event.button !== 0 || !allowed() || event.target.closest('button,a,input,textarea,select'))
-      return;
-    const rect = viewer.getBoundingClientRect();
-    drag = {
-      id: event.pointerId,
-      x: rect.left,
-      y: rect.top,
-      pointerX: event.clientX,
-      pointerY: event.clientY,
-    };
-    viewer.setAttribute('data-dragging', '');
-    handle.focus({ preventScroll: true });
-    handle.setPointerCapture?.(event.pointerId);
-    event.preventDefault();
-  });
-  on(handle, 'pointermove', (event) => {
-    if (!drag || drag.id !== event.pointerId) return;
-    place(drag.x + event.clientX - drag.pointerX, drag.y + event.clientY - drag.pointerY);
-  });
-  on(handle, 'pointerup', cancel);
-  on(handle, 'pointercancel', cancel);
-  on(handle, 'lostpointercapture', cancel);
+  function on(node, name, handler) {
+    return node?.addEventListener(name, handler, { signal });
+  }
+  bindPointerDrag(on, { handle, viewer }, { allowed, place, cancel }, pointer);
   on(handle, 'keydown', (event) => {
-    if (event.target !== handle || !allowed()) return;
+    if (event.target !== handle || !allowed()) {
+      return;
+    }
     const delta = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[
       event.key
     ];
-    if (!delta) return;
+    if (!delta) {
+      return;
+    }
     event.preventDefault();
     const rect = viewer.getBoundingClientRect(),
       step = event.shiftKey ? 50 : 10;
     place(rect.left + delta[0] * step, rect.top + delta[1] * step);
   });
   function clamp() {
-    if (position && !viewer.hidden && allowed()) place(position.x, position.y);
+    if (position && !viewer.hidden && allowed()) {
+      place(position.x, position.y);
+    }
   }
   on(viewport, 'resize', clamp);
   signal.addEventListener('abort', cancel, { once: true });
@@ -81,4 +72,38 @@ export function createWindowDrag({
       viewer?.style.removeProperty('--dt-window-y');
     },
   };
+}
+
+function bindPointerDrag(on, { handle, viewer }, { allowed, place, cancel }, pointer) {
+  on(handle, 'pointerdown', (event) => {
+    if (
+      event.button !== 0 ||
+      !allowed() ||
+      event.target.closest('button,a,input,textarea,select')
+    ) {
+      return;
+    }
+    const rect = viewer.getBoundingClientRect();
+    pointer.drag = {
+      id: event.pointerId,
+      x: rect.left,
+      y: rect.top,
+      pointerX: event.clientX,
+      pointerY: event.clientY,
+    };
+    viewer.setAttribute('data-dragging', '');
+    handle.focus({ preventScroll: true });
+    handle.setPointerCapture?.(event.pointerId);
+    event.preventDefault();
+  });
+  on(handle, 'pointermove', (event) => {
+    const { drag } = pointer;
+    if (!drag || drag.id !== event.pointerId) {
+      return;
+    }
+    place(drag.x + event.clientX - drag.pointerX, drag.y + event.clientY - drag.pointerY);
+  });
+  on(handle, 'pointerup', cancel);
+  on(handle, 'pointercancel', cancel);
+  on(handle, 'lostpointercapture', cancel);
 }

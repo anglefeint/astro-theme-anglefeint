@@ -6,21 +6,17 @@ import { createTerminal } from '../terminal/controller.js';
 // About owns activation/layout policy; terminal rendering is page-independent.
 export function initTerminalBackground(runtimeConfig, prefersReducedMotion, aboutWindow) {
   const root = document.querySelector('.hacker-bg-terminal, .hacker-bg-canvas');
-  if (!root) return () => {};
+  if (!root) {
+    return () => {};
+  }
   const listeners = new AbortController();
-  const lines = runtimeConfig.effects?.backgroundLines;
+  const backgroundLines = runtimeConfig.effects?.backgroundLines;
+  const lines = Array.isArray(backgroundLines) ? backgroundLines : [];
   const config = runtimeConfig.terminal;
   const loader = createTerminalLoader({ signal: listeners.signal });
   let terminal;
   let reading = false;
-  const session = config
-    ? createTerminalSession({
-        filesystem: createFilesystem(config.entries),
-        cwd: config.cwd,
-        labels: config.labels,
-        readFile: (file) => loader.read(file),
-      })
-    : null;
+  const session = createSession(config, loader);
   terminal = createTerminal({
     root,
     inputElement: document.querySelector('.terminal-backdrop__input'),
@@ -32,12 +28,7 @@ export function initTerminalBackground(runtimeConfig, prefersReducedMotion, abou
       root.closest('.terminal-backdrop')?.classList.toggle('terminal-backdrop--reading', reading);
       position();
     },
-    onComplete: session
-      ? (input) => {
-          const completed = aboutWindow?.complete(input);
-          return completed && completed !== input ? completed : session.complete(input);
-        }
-      : undefined,
+    ...sessionHandlers(session, aboutWindow, listeners.signal),
     acceptsWheel: (event) =>
       !(
         event.target instanceof Element &&
@@ -45,33 +36,26 @@ export function initTerminalBackground(runtimeConfig, prefersReducedMotion, abou
           '.about-shell,header,footer,.hacker-modal-overlay,.music-deck,.hacker-sidebar,button,a,input,textarea'
         )
       ),
-    onCommand: session
-      ? async (input) => {
-          const windowResult = await aboutWindow?.command(input);
-          if (windowResult) return { ...windowResult, prompt: session.prompt };
-          const result = await session.execute(input);
-          if (input.trim() === 'help')
-            result.lines.push('open · close · minimize · maximize · restore');
-          if (listeners.signal.aborted) return;
-          return { ...result, prompt: session.prompt };
-        }
-      : undefined,
-    lines: session ? [config.labels.hint] : Array.isArray(lines) ? lines : [],
+    lines: session ? [config.labels.hint] : lines,
     reducedMotion: prefersReducedMotion,
     signal: listeners.signal,
   });
-  const position = () => {
+  function position() {
     const header = document.querySelector('header');
     terminal.scheduleResize({
       y: reading ? 32 : Math.max(80, (header?.getBoundingClientRect().bottom || 56) + 26),
     });
-  };
+  }
   position();
   // Startup uses the exact same JSON-backed command engine as user input.
-  if (session) void terminal.run('pwd');
+  if (session) {
+    void terminal.run('pwd');
+  }
   const header = document.querySelector('header');
   const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(position) : null;
-  if (header) observer?.observe(header);
+  if (header) {
+    observer?.observe(header);
+  }
   window.addEventListener('resize', position, { signal: listeners.signal, passive: true });
   document.addEventListener(
     'click',
@@ -90,5 +74,42 @@ export function initTerminalBackground(runtimeConfig, prefersReducedMotion, abou
     observer?.disconnect();
     loader.dispose();
     terminal.dispose();
+  };
+}
+
+function createSession(config, loader) {
+  return config
+    ? createTerminalSession({
+        filesystem: createFilesystem(config.entries),
+        cwd: config.cwd,
+        labels: config.labels,
+        readFile: (file) => loader.read(file),
+      })
+    : null;
+}
+
+function sessionHandlers(session, aboutWindow, signal) {
+  if (!session) {
+    return { onComplete: undefined, onCommand: undefined };
+  }
+  return {
+    onComplete(input) {
+      const completed = aboutWindow?.complete(input);
+      return completed && completed !== input ? completed : session.complete(input);
+    },
+    async onCommand(input) {
+      const windowResult = await aboutWindow?.command(input);
+      if (windowResult) {
+        return { ...windowResult, prompt: session.prompt };
+      }
+      const result = await session.execute(input);
+      if (input.trim() === 'help') {
+        result.lines.push('open · close · minimize · maximize · restore');
+      }
+      if (signal.aborted) {
+        return;
+      }
+      return { ...result, prompt: session.prompt };
+    },
   };
 }

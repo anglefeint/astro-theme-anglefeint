@@ -9,13 +9,14 @@ const jiti = createJiti(import.meta.url, {
 const { resolveArticleLocaleHrefs } = await jiti.import(
   '../packages/theme/src/utils/article-locales.ts'
 );
-const resolve = (pathname, ids, extra = {}) =>
-  resolveArticleLocaleHrefs({
+function resolve(pathname, ids, extra = {}) {
+  return resolveArticleLocaleHrefs({
     pathname,
     locale: 'zh',
     loadPosts: async () => ids.map((id) => ({ id })),
     ...extra,
   });
+}
 
 test('standard articles automatically include only existing enabled translations', async () => {
   assert.deepEqual(

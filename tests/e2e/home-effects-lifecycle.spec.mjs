@@ -20,7 +20,9 @@ test('terminal retains one paused preview, reuses it and releases idle GPU resou
     ]) {
       const original = WebGLRenderingContext.prototype[name];
       WebGLRenderingContext.prototype[name] = function (...args) {
-        if (this.canvas.closest('.home-signal-monitor')) window.signalStats[counter]++;
+        if (this.canvas.closest('.home-signal-monitor')) {
+          window.signalStats[counter]++;
+        }
         return original.apply(this, args);
       };
     }
@@ -86,6 +88,21 @@ test('terminal retains one paused preview, reuses it and releases idle GPU resou
   await expect(panel.locator('canvas')).toHaveCount(0);
 });
 
+test('keyboard activation keeps the preview open through internal focus changes', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1764, height: 1000 });
+  await page.goto(`/${defaultLocale}/`);
+  const panel = page.locator('.home-signal-monitor');
+  await panel.locator('.home-signal-enter').press('Enter');
+  await expect(panel.locator('.home-signal-scroll')).toBeFocused();
+  await expect(panel).toHaveAttribute('data-preview', '');
+  await panel.locator('.passage-door-hit').focus();
+  await expect(panel.locator('.home-signal-viewport')).not.toHaveAttribute('inert', '');
+  await page.locator('.home-post-record a').first().focus();
+  await expect(panel).not.toHaveAttribute('data-preview', '');
+});
+
 test('terminal door hit area continues the shared passage without restarting WebGL', async ({
   page,
 }) => {
@@ -94,7 +111,9 @@ test('terminal door hit area continues the shared passage without restarting Web
     window.doorPrograms = 0;
     const create = WebGLRenderingContext.prototype.createProgram;
     WebGLRenderingContext.prototype.createProgram = function (...args) {
-      if (this.canvas.closest('.home-signal-monitor')) window.doorPrograms++;
+      if (this.canvas.closest('.home-signal-monitor')) {
+        window.doorPrograms++;
+      }
       return create.apply(this, args);
     };
   });
@@ -115,7 +134,9 @@ test('terminal door hit area continues the shared passage without restarting Web
   expect(await page.evaluate(() => window.doorPrograms)).toBe(programs);
   const passage = panel.locator('.passage-inline');
   await expect(passage).toHaveAttribute('data-view', 'oracle', { timeout: 7000 });
-  for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press('ArrowRight');
+  }
   await expect.poll(() => page.evaluate(() => window.passageView?.[0])).toBeLessThan(-0.99);
   await page.keyboard.press('Home');
   await expect.poll(() => page.evaluate(() => window.passageView?.[0])).toBeGreaterThan(0.99);
@@ -168,7 +189,9 @@ test.beforeEach(async ({ page }) => {
     const uniformMatrix = WebGLRenderingContext.prototype.uniformMatrix4fv;
     WebGLRenderingContext.prototype.getUniformLocation = function (...args) {
       const location = uniformLocation.apply(this, args);
-      if (location) locations.set(location, args[1]);
+      if (location) {
+        locations.set(location, args[1]);
+      }
       return location;
     };
     WebGLRenderingContext.prototype.uniformMatrix4fv = function (...args) {
@@ -203,7 +226,9 @@ test.beforeEach(async ({ page }) => {
       cancel(id);
     };
     CanvasRenderingContext2D.prototype.fillRect = function (...args) {
-      if (this.canvas.id === 'matrix-bg' && current) rain = current;
+      if (this.canvas.id === 'matrix-bg' && current) {
+        rain = current;
+      }
       return fill.apply(this, args);
     };
     window.homeRainPending = () =>
@@ -213,13 +238,17 @@ test.beforeEach(async ({ page }) => {
 
 test('homepage keeps one rain loop and pauses for page lifecycle events', async ({ page }) => {
   await page.goto(`/${defaultLocale}/`);
-  const pending = () => page.evaluate(() => window.homeRainPending());
+  function pending() {
+    return page.evaluate(() => window.homeRainPending());
+  }
   await expect.poll(pending).toBe(1);
   const modes = await page
     .locator('[data-decode]')
     .evaluateAll((rows) => rows.map((row) => row.dataset.decode));
   await page.evaluate(() => {
-    for (let i = 0; i < 10; i++) document.dispatchEvent(new Event('visibilitychange'));
+    for (let i = 0; i < 10; i++) {
+      document.dispatchEvent(new Event('visibilitychange'));
+    }
   });
   await expect.poll(pending).toBe(1);
   await page.evaluate(() =>
@@ -250,7 +279,9 @@ test('live reduced-motion changes pause and restart rain without duplicating loo
   page,
 }) => {
   await page.goto(`/${defaultLocale}/`);
-  const pending = () => page.evaluate(() => window.homeRainPending());
+  function pending() {
+    return page.evaluate(() => window.homeRainPending());
+  }
   await expect.poll(pending).toBe(1);
   for (let i = 0; i < 3; i++) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -275,7 +306,9 @@ test('repair frees mirror textures and keeps the repaired state on a cached retu
     ]) {
       const original = WebGLRenderingContext.prototype[method];
       WebGLRenderingContext.prototype[method] = function (...args) {
-        if (this.canvas.classList.contains('home-mirror')) window.mirrorResources[counter]++;
+        if (this.canvas.classList.contains('home-mirror')) {
+          window.mirrorResources[counter]++;
+        }
         return original.apply(this, args);
       };
     }

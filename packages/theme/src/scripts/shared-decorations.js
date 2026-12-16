@@ -6,12 +6,16 @@ let cleanup;
 export function initSharedDecorations() {
   cleanup?.();
   const nodes = document.querySelectorAll('[data-effect-cursor]');
-  if (!nodes.length) return;
+  if (!nodes.length) {
+    return;
+  }
   const scope = createEffectScope('shared decorations');
   const visibility = mountAnimationVisibility(nodes);
   scope.add(() => visibility.dispose());
   scope.listen(window, 'pagehide', (event) => {
-    if (!event.persisted) scope.dispose();
+    if (!event.persisted) {
+      scope.dispose();
+    }
   });
   scope.listen(document, 'astro:before-swap', scope.dispose);
   cleanup = scope.dispose;

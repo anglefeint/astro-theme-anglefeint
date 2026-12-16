@@ -45,7 +45,9 @@ const records = [
     downloadUrl: 'https://www.rfc-editor.org/rfc/rfc1436.txt',
   },
 ];
-const command = (state, input, random) => runCommand(records, state, input, random);
+function command(state, input, random) {
+  return runCommand(records, state, input, random);
+}
 
 test('record selection and directory filtering do not mutate inputs', () => {
   const initial = initialState(records);
@@ -63,7 +65,9 @@ test('record selection and directory filtering do not mutate inputs', () => {
 
 test('DL Data exports searchable text and never matches a query independently', () => {
   const text = recordText(records[0]);
-  for (const field of ['AF-000001', 'Turing', 'learning', '学习']) assert.ok(text.includes(field));
+  for (const field of ['AF-000001', 'Turing', 'learning', '学习']) {
+    assert.ok(text.includes(field));
+  }
   const state = { mode: 'search', query: 'Turing' };
   assert.deepEqual(visibleRecords(records, state), []);
   assert.deepEqual(visibleRecords(records, { ...state, searchResults: [records[2], records[0]] }), [
@@ -142,7 +146,9 @@ test('curated seed records have unique permanent IDs, real source links and cons
     if (record.translations?.zh) {
       const { title, summary } = record.translations.zh;
       assert.ok(title?.trim() || summary?.trim());
-      if (summary !== undefined) assert.ok(summary.trim());
+      if (summary !== undefined) {
+        assert.ok(summary.trim());
+      }
     }
   }
 });

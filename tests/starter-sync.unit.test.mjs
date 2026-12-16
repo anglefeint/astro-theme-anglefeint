@@ -30,8 +30,9 @@ test('starter cleanup keeps onboarding and removes extra posts on native paths',
   try {
     const dir = path.join(root, 'src/content/blog/en');
     await mkdir(dir, { recursive: true });
-    for (const file of ['welcome-to-anglefeint.md', 'extra.md', 'asset.txt'])
+    for (const file of ['welcome-to-anglefeint.md', 'extra.md', 'asset.txt']) {
       await writeFile(path.join(dir, file), file);
+    }
     assert.deepEqual(await cleanupUnexpectedStarterContent(root), ['src/content/blog/en/extra.md']);
     assert.equal(
       await readFile(path.join(dir, 'welcome-to-anglefeint.md'), 'utf8'),
@@ -75,14 +76,19 @@ function fixture({
       auditDependencies: async (cwd) => {
         assert.equal(cwd, directory);
         calls.push('dependency audit');
-        if (failAudit) throw new Error('audit failed');
+        if (failAudit) {
+          throw new Error('audit failed');
+        }
       },
       run: async (cmd, args, { cwd }) => {
         assert.equal(cwd, directory);
         calls.push([cmd, ...args].join(' '));
-        if (failPush && cmd === 'git' && args[0] === 'push') throw new Error('push failed');
-        if (failCheck && cmd === 'npm' && args.join(' ') === 'run check')
+        if (failPush && cmd === 'git' && args[0] === 'push') {
+          throw new Error('push failed');
+        }
+        if (failCheck && cmd === 'npm' && args.join(' ') === 'run check') {
           throw new Error('check failed');
+        }
       },
       expectedStarterThemeRange: async () => '^0.2.12',
       cleanupGeneratedArtifacts: async () => [],
@@ -222,4 +228,31 @@ test('source ref drift blocks commit and push without deleting failure evidence'
   assert.equal(committed, false);
   assert(!f.calls.includes('remove isolated worktree'));
   assert(!f.calls.some((call) => call.startsWith('git push')));
+});
+
+test('snapshot drift reports extra Markdown before package and lock changes', async () => {
+  const { collectDrift } = await import('../tools/maintainer/sync-starter.mjs');
+  const common = Buffer.from('same');
+  const source = {
+    read(file) {
+      if (file === 'packages/theme/package.json') {
+        return Buffer.from('{"version":"1.2.3"}');
+      }
+      return common;
+    },
+  };
+  const extra = 'src/content/blog/en/extra.md';
+  const destination = {
+    files: new Map([
+      [extra, common],
+      ['src/content/blog/en/asset.txt', common],
+    ]),
+    read(file) {
+      if (['package.json', 'package-lock.json'].includes(file)) {
+        return null;
+      }
+      return common;
+    },
+  };
+  assert.deepEqual(collectDrift(source, destination), [extra, 'package.json', 'package-lock.json']);
 });

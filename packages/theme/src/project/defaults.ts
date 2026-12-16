@@ -670,6 +670,8 @@ export function defineThemeConfig(config: ThemeConfigInput): ThemeConfig {
     if (typeof merged.site[key]?.enabled !== 'boolean')
       throw new Error(`site.${key}.enabled must be a boolean`);
   }
+  if (merged.site.hosting?.utf8 !== undefined && typeof merged.site.hosting.utf8 !== 'boolean')
+    throw new Error('site.hosting.utf8 must be a boolean');
   validateBlogPageSize(merged.theme.blogPageSize);
   merged.theme = {
     ...merged.theme,

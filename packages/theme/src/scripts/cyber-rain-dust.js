@@ -10,28 +10,34 @@ export function initCyberRainAndDust() {
   const rainRoot = document.querySelector('[data-cyber-rain]');
   const dustRoot = document.querySelector('[data-cyber-dust]');
   const root = rainRoot ?? dustRoot;
-  if (root && root === mountedRoot) return disposeAtmosphere;
+  if (root && root === mountedRoot) {
+    return disposeAtmosphere;
+  }
   disposeAtmosphere?.();
-  if (!(rainRoot instanceof HTMLElement) && !(dustRoot instanceof HTMLElement)) return;
+  if (!(rainRoot instanceof HTMLElement) && !(dustRoot instanceof HTMLElement)) {
+    return;
+  }
 
-  const hash = (value) => {
+  function hash(value) {
     let h = 2166136261;
     for (let i = 0; i < value.length; i += 1) {
       h ^= value.charCodeAt(i);
       h = Math.imul(h, 16777619);
     }
     return h >>> 0;
-  };
+  }
 
   const seed = (Date.now() ^ Math.floor(performance.now() * 1000) ^ hash(location.pathname)) >>> 0;
   const rand = createXorshift(seed);
 
   const controllers = [];
   try {
-    if (rainRoot instanceof HTMLElement)
+    if (rainRoot instanceof HTMLElement) {
       controllers.push(mountCyberRain(rainRoot, { random: rand }));
-    if (dustRoot instanceof HTMLElement)
+    }
+    if (dustRoot instanceof HTMLElement) {
       controllers.push(mountCyberDust(dustRoot, { random: rand }));
+    }
     const dispose = bindCyberAtmosphere({
       controllers,
       layers: [...document.querySelectorAll('[data-cyber-layer]')],

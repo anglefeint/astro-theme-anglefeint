@@ -4,66 +4,12 @@ import { readFile } from 'node:fs/promises';
 import { URL } from 'node:url';
 import vm from 'node:vm';
 
-const source = await readFile(
-  new URL('../packages/theme/src/scripts/home-mirror.js', import.meta.url),
-  'utf8'
-);
+import * as shaders from '../packages/theme/src/scripts/home-mirror-shaders.js';
+const source = (
+  await readFile(new URL('../packages/theme/src/scripts/home-mirror.js', import.meta.url), 'utf8')
+).replace(/^import .*home-mirror-shaders\.js';/m, '');
 function fixture() {
-  const calls = {
-    viewport: [],
-    copy: [],
-    texImage2D: [],
-    texSubImage2D: [],
-    uniform4f: [],
-    uniform2fv: [],
-    uniform1f: [],
-    drawArrays: [],
-    deleteTexture: [],
-    deleteBuffer: [],
-    deleteProgram: [],
-    deleteShader: [],
-  };
-  const target = () => {
-    const listeners = new Map();
-    return {
-      addEventListener(name, fn) {
-        const group = listeners.get(name) ?? new Set();
-        group.add(fn);
-        listeners.set(name, group);
-      },
-      removeEventListener(name, fn) {
-        listeners.get(name)?.delete(fn);
-      },
-      emit(name, event = {}) {
-        listeners.get(name)?.forEach((fn) => fn(event));
-      },
-    };
-  };
-  const gl = {
-    createProgram: () => ({}),
-    createShader: () => ({}),
-    createBuffer: () => ({}),
-    createTexture: () => ({}),
-    shaderSource() {},
-    compileShader() {},
-    attachShader() {},
-    linkProgram() {},
-    useProgram() {},
-    bindBuffer() {},
-    bufferData() {},
-    enableVertexAttribArray() {},
-    vertexAttribPointer() {},
-    bindTexture() {},
-    texParameteri() {},
-    uniform2f() {},
-    getShaderParameter: () => true,
-    getProgramParameter: () => true,
-    getAttribLocation: () => 0,
-    getUniformLocation: (_, name) => name,
-  };
-  for (const name of Object.keys(calls))
-    if (name !== 'copy') gl[name] = (...args) => calls[name].push(args);
-  gl.uniform2fv = (name, value) => calls.uniform2fv.push([name, Array.from(value)]);
+  const { gl, calls } = recordWebGL();
   const surface = Object.assign(target(), { hidden: false, disabled: false });
   const stateWrites = [],
     opacityWrites = [];
@@ -71,56 +17,7 @@ function fixture() {
     color = 'rgba(96, 255, 128, 0.4)',
     now = 100,
     disposed = 0;
-  class Canvas {
-    backingWidth = 300;
-    backingHeight = 150;
-    writes = { width: 0, height: 0 };
-    dataset = new Proxy(
-      {},
-      {
-        set(object, key, value) {
-          if (key === 'state') stateWrites.push(value);
-          object[key] = value;
-          return true;
-        },
-      }
-    );
-    style = new Proxy(
-      { opacity: '' },
-      {
-        set(object, key, value) {
-          if (key === 'opacity') opacityWrites.push(value);
-          object[key] = value;
-          return true;
-        },
-      }
-    );
-    get width() {
-      return this.backingWidth;
-    }
-    set width(value) {
-      this.writes.width++;
-      this.backingWidth = value;
-    }
-    get height() {
-      return this.backingHeight;
-    }
-    set height(value) {
-      this.writes.height++;
-      this.backingHeight = value;
-    }
-    getBoundingClientRect() {
-      return { ...rect, right: rect.left + rect.width, bottom: rect.top + rect.height };
-    }
-    closest(selector) {
-      return selector === '.home-mirror-surface' ? surface : {};
-    }
-    getContext(kind) {
-      return kind === 'webgl'
-        ? gl
-        : { clearRect() {}, drawImage: (...args) => calls.copy.push(args) };
-    }
-  }
+  const Canvas = createCanvas({ surface, gl, calls }, { stateWrites, opacityWrites }, () => rect);
   const canvas = new Canvas(),
     sample = new Canvas();
   const document = Object.assign(target(), {
@@ -130,6 +27,7 @@ function fixture() {
   });
   const window = target();
   const sandbox = vm.createContext({
+    ...shaders,
     document,
     window,
     HTMLCanvasElement: Canvas,
@@ -217,11 +115,13 @@ test('only changed backing dimensions reset and actual DPR changes still realloc
 
 test('unchanged DOM states are not rewritten and pointer uniforms still follow movement', () => {
   const f = fixture();
-  for (let i = 0; i < 10; i++)
+  for (let i = 0; i < 10; i++) {
     f.document.emit('pointermove', { clientX: 0, clientY: 0, pointerType: 'mouse' });
+  }
   assert.deepEqual(f.stateWrites, ['cracked']);
-  for (let i = 0; i < 10; i++)
+  for (let i = 0; i < 10; i++) {
     f.document.emit('pointermove', { clientX: 230, clientY: 210, pointerType: 'mouse' });
+  }
   assert.deepEqual(f.stateWrites, ['cracked', 'liquid']);
   f.step(200);
   f.step(240);
@@ -255,3 +155,145 @@ test('repair fade and idempotent cleanup retain their original timing', () => {
   assert.equal(f.calls.deleteTexture.length, 1);
   assert.equal(f.calls.deleteShader.length, 2);
 });
+
+test('pausing twice during repair excludes the full pause from elapsed time', () => {
+  const f = fixture();
+  f.surface.emit('click');
+  f.step(525);
+  f.control.pause();
+  const frames = f.calls.drawArrays.length;
+  f.step(1025);
+  f.control.pause();
+  f.step(1525);
+  assert.equal(f.calls.drawArrays.length, frames);
+  f.control.resume();
+  assert.equal(f.canvas.style.opacity, '0.5');
+  f.step(1950);
+  assert.equal(f.canvas.dataset.state, 'repaired');
+  assert.equal(f.disposed, 1);
+});
+
+function target() {
+  const listeners = new Map();
+  return {
+    addEventListener(name, fn) {
+      const group = listeners.get(name) ?? new Set();
+      group.add(fn);
+      listeners.set(name, group);
+    },
+    removeEventListener(name, fn) {
+      listeners.get(name)?.delete(fn);
+    },
+    emit(name, event = {}) {
+      listeners.get(name)?.forEach((fn) => fn(event));
+    },
+  };
+}
+
+function recordWebGL() {
+  const calls = {
+    viewport: [],
+    copy: [],
+    texImage2D: [],
+    texSubImage2D: [],
+    uniform4f: [],
+    uniform2fv: [],
+    uniform1f: [],
+    drawArrays: [],
+    deleteTexture: [],
+    deleteBuffer: [],
+    deleteProgram: [],
+    deleteShader: [],
+  };
+  const gl = {
+    createProgram: () => ({}),
+    createShader: () => ({}),
+    createBuffer: () => ({}),
+    createTexture: () => ({}),
+    shaderSource() {},
+    compileShader() {},
+    attachShader() {},
+    linkProgram() {},
+    useProgram() {},
+    bindBuffer() {},
+    bufferData() {},
+    enableVertexAttribArray() {},
+    vertexAttribPointer() {},
+    bindTexture() {},
+    texParameteri() {},
+    uniform2f() {},
+    uniform2fv(name, value) {
+      calls.uniform2fv.push([name, Array.from(value)]);
+    },
+    getShaderParameter: () => true,
+    getProgramParameter: () => true,
+    getAttribLocation: () => 0,
+    getUniformLocation: (_, name) => name,
+  };
+  for (const name of Object.keys(calls)) {
+    if (name !== 'copy' && name !== 'uniform2fv') {
+      gl[name] = (...args) => calls[name].push(args);
+    }
+  }
+  return { gl, calls };
+}
+function createCanvas({ surface, gl, calls }, { stateWrites, opacityWrites }, getRect) {
+  return class Canvas {
+    backingWidth = 300;
+    backingHeight = 150;
+    writes = { width: 0, height: 0 };
+    dataset = new Proxy(
+      {},
+      {
+        set(object, key, value) {
+          if (key === 'state') {
+            stateWrites.push(value);
+          }
+          object[key] = value;
+          return true;
+        },
+      }
+    );
+    style = new Proxy(
+      { opacity: '' },
+      {
+        set(object, key, value) {
+          if (key === 'opacity') {
+            opacityWrites.push(value);
+          }
+          object[key] = value;
+          return true;
+        },
+      }
+    );
+    get width() {
+      return this.backingWidth;
+    }
+    set width(value) {
+      this.writes.width++;
+      this.backingWidth = value;
+    }
+    get height() {
+      return this.backingHeight;
+    }
+    set height(value) {
+      this.writes.height++;
+      this.backingHeight = value;
+    }
+    getBoundingClientRect() {
+      return {
+        ...getRect(),
+        right: getRect().left + getRect().width,
+        bottom: getRect().top + getRect().height,
+      };
+    }
+    closest(selector) {
+      return selector === '.home-mirror-surface' ? surface : {};
+    }
+    getContext(kind) {
+      return kind === 'webgl'
+        ? gl
+        : { clearRect() {}, drawImage: (...args) => calls.copy.push(args) };
+    }
+  };
+}

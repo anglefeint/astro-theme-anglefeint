@@ -1,46 +1,37 @@
 export function buildDoorFrame({ face }, dimensions, surround) {
-  let surfaceFace = surround?.face ?? face;
+  const { rectangle: panel } = createFrameFaces(dimensions.end, surround?.face ?? face);
   const { floor, half, end, doorTop, doorHalf } = dimensions;
   const outerTop = doorTop - 0.15;
   const front = end - 0.06,
     back = end + 0.15;
-  const wallFace = (material, points, shade = 1) =>
-    surfaceFace(
-      material,
-      points,
-      shade,
-      points.map(([x, y, z]) => [(x + z - end) / 1.6, y / 3.25])
-    );
-  const rectangle = (material, left, right, top, bottom, z, shade) =>
-    wallFace(
-      material,
-      [
-        [left, top, z],
-        [right, top, z],
-        [right, bottom, z],
-        [left, bottom, z],
-      ],
-      shade
-    );
+  const { wallFace, rectangle } = createFrameFaces(end, face);
 
   // Partition the opaque wall around the OUTER frame, so no wall lies under its face.
-  rectangle(1, -20, -half, -20, 20, end, 0.9);
-  rectangle(1, half, 20, -20, 20, end, 0.9);
-  rectangle(4, -half, half, -20, outerTop, end, 0.9);
-  rectangle(4, -half, half, floor, 20, end, 0.9);
-  surfaceFace = face;
+  panel(1, [-20, -half], [-20, 20], { z: end, shade: 0.9 });
+  panel(1, [half, 20], [-20, 20], { z: end, shade: 0.9 });
+  panel(4, [-half, half], [-20, outerTop], { z: end, shade: 0.9 });
+  panel(4, [-half, half], [floor, 20], { z: end, shade: 0.9 });
 
   // A continuous three-sided frame, with separate front/back faces and real reveals.
   for (const depth of [front, back]) {
-    rectangle(2, -half, half, outerTop, doorTop, depth, depth === front ? 1.8 : 1.0);
-    rectangle(1, -half, -doorHalf, doorTop, floor, depth, depth === front ? 1.6 : 0.9);
-    rectangle(1, doorHalf, half, doorTop, floor, depth, depth === front ? 1.6 : 0.9);
+    rectangle(2, [-half, half], [outerTop, doorTop], {
+      z: depth,
+      shade: depth === front ? 1.8 : 1.0,
+    });
+    rectangle(1, [-half, -doorHalf], [doorTop, floor], {
+      z: depth,
+      shade: depth === front ? 1.6 : 0.9,
+    });
+    rectangle(1, [doorHalf, half], [doorTop, floor], {
+      z: depth,
+      shade: depth === front ? 1.6 : 0.9,
+    });
   }
   for (const side of [-1, 1]) {
     for (const [x, shade] of [
       [side * doorHalf, 1.1],
       [side * half, 0.75],
-    ])
+    ]) {
       wallFace(
         1,
         [
@@ -51,6 +42,7 @@ export function buildDoorFrame({ face }, dimensions, surround) {
         ],
         shade
       );
+    }
     const x = side * half;
     wallFace(
       2,
@@ -66,7 +58,7 @@ export function buildDoorFrame({ face }, dimensions, surround) {
   for (const [y, shade] of [
     [doorTop, 1.15],
     [outerTop, 0.75],
-  ])
+  ]) {
     wallFace(
       2,
       [
@@ -77,6 +69,7 @@ export function buildDoorFrame({ face }, dimensions, surround) {
       ],
       shade
     );
+  }
 }
 export function buildDoor({ face, coupling, curveTube }, dimensions) {
   const { floor, end, doorTop, doorHalf } = dimensions;
@@ -102,7 +95,7 @@ export function buildDoor({ face, coupling, curveTube }, dimensions) {
     ],
     0.85
   );
-  for (const side of [-1, 1])
+  for (const side of [-1, 1]) {
     face(
       1,
       [
@@ -113,6 +106,7 @@ export function buildDoor({ face, coupling, curveTube }, dimensions) {
       ],
       1.4
     );
+  }
   face(
     1,
     [
@@ -139,4 +133,28 @@ export function buildDoor({ face, coupling, curveTube }, dimensions) {
   coupling(8, [doorHalf - 0.22, handleY, front - 0.14], [0.085, 0.085, 0.075]);
 
   return { hinge: -doorHalf, depth: end };
+}
+
+function createFrameFaces(end, face) {
+  function wallFace(material, points, shade = 1) {
+    return face(
+      material,
+      points,
+      shade,
+      points.map(([x, y, z]) => [(x + z - end) / 1.6, y / 3.25])
+    );
+  }
+  function rectangle(material, [left, right], [top, bottom], { z, shade }) {
+    return wallFace(
+      material,
+      [
+        [left, top, z],
+        [right, top, z],
+        [right, bottom, z],
+        [left, bottom, z],
+      ],
+      shade
+    );
+  }
+  return { wallFace, rectangle };
 }

@@ -62,11 +62,12 @@ test('identical command inputs still execute twice; evidence is not a reusable p
     await writeFile(path.join(root, 'count'), '');
     const session = await createMaintainerSession('no reuse fixture', { root });
     try {
-      for (let index = 0; index < 2; index++)
+      for (let index = 0; index < 2; index++) {
         await session.run(process.execPath, [
           '-e',
           'require("node:fs").appendFileSync("count", "x")',
         ]);
+      }
     } finally {
       await session.close();
     }

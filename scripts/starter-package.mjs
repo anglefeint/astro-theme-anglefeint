@@ -25,8 +25,11 @@ export function buildStarterPackage(source, previous, themeRange) {
   const runtimeOverrides = Object.fromEntries(
     Object.entries(source.overrides ?? {}).filter(([key]) => ['fflate', 'css-what'].includes(key))
   );
-  if (Object.keys(runtimeOverrides).length) result.overrides = runtimeOverrides;
-  else delete result.overrides;
+  if (Object.keys(runtimeOverrides).length) {
+    result.overrides = runtimeOverrides;
+  } else {
+    delete result.overrides;
+  }
   result.devDependencies = Object.fromEntries(
     ['@astrojs/check', 'typescript'].map((name) => [name, source.devDependencies[name]])
   );
@@ -45,8 +48,11 @@ export function starterPackageDrift(source, actual, themeRange) {
     'workspaces',
     'lint-staged',
   ].filter((key) => {
-    const sorted = (value) =>
-      value && Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)));
+    function sorted(value) {
+      return (
+        value && Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)))
+      );
+    }
     return JSON.stringify(sorted(expected[key])) !== JSON.stringify(sorted(actual[key]));
   });
 }

@@ -24,8 +24,9 @@ export function paintEdges(ctx, edges, time, reduced) {
     const { from, to, distance, path } = edges[i];
     const pulse = reduced ? 0.2 : 0.18 + 0.06 * Math.sin(time * 0.9 + i);
     ctx.strokeStyle = edgeTone((1 - distance) * pulse);
-    if (path) ctx.stroke(path);
-    else {
+    if (path) {
+      ctx.stroke(path);
+    } else {
       ctx.beginPath();
       ctx.moveTo(from.x, from.y);
       ctx.lineTo(to.x, to.y);

@@ -17,7 +17,9 @@ test('portrait card keeps the top and bottom markers and fills its sides', async
   const { format, width, height } = await sharp(output).metadata();
   assert.deepEqual([format, width, height], ['jpeg', 1200, 630]);
   const pixels = await sharp(output).raw().toBuffer();
-  const at = (x, y, c) => pixels[(y * width + x) * 3 + c];
+  function at(x, y, c) {
+    return pixels[(y * width + x) * 3 + c];
+  }
   assert.ok(at(600, 8, 0) > 220 && at(600, 621, 2) > 220);
   assert.ok(at(20, 315, 1) > 40 && at(20, 315, 1) < at(600, 315, 1));
 });
@@ -43,14 +45,17 @@ test('explicit public, relative and site images share cached JPEGs even without 
     enabled: false,
   };
   const original = path.join(root, 'image.png');
-  const make = (background) =>
-    sharp({ create: { width: 800, height: 400, channels: 3, background } })
+  function make(background) {
+    return sharp({ create: { width: 800, height: 400, channels: 3, background } })
       .png()
       .toBuffer();
+  }
   const input = await make('red');
   await writeFile(original, input);
   await writeFile(path.join(root, 'post.md'), '---\nogImage: ./image.png\n---\nText');
-  const resolve = (override) => resolveSocialImage({ ...options, override });
+  function resolve(override) {
+    return resolveSocialImage({ ...options, override });
+  }
   const [site, entry] = await Promise.all([
     resolve('/image.png'),
     resolveSocialImage({

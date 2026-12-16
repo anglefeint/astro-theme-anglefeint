@@ -4,17 +4,20 @@ import { writeFile } from 'node:fs/promises';
 import { format } from 'prettier';
 import { fileURLToPath } from 'node:url';
 
-const asset = (suffix) =>
-  fileURLToPath(
+function asset(suffix) {
+  return fileURLToPath(
     new URL('../packages/theme/src/assets/theme/avatars/matrix-typist' + suffix, import.meta.url)
   );
+}
 const gif = sharp(asset('.gif'), { animated: true });
 const { width, pages, delay } = await gif.metadata();
 const pixels = await gif.ensureAlpha().raw().toBuffer();
 // Keep edges, alpha and fine colour detail. Rounding in RGB bounds the error to
 // two levels per channel and avoids the chroma subsampling of lossy WebP.
 for (let i = 0; i < pixels.length; i++) {
-  if (i % 4 !== 3) pixels[i] = Math.round(pixels[i] / 5) * 5;
+  if (i % 4 !== 3) {
+    pixels[i] = Math.round(pixels[i] / 5) * 5;
+  }
 }
 const lossless = { lossless: true, effort: 6 };
 // Keep a single frame map across DPR changes. Only merge poses identical at BOTH sizes.
@@ -29,7 +32,9 @@ const frames = [];
 const duration = delay.reduce((sum, ms) => sum + ms, 0);
 let elapsed = 0;
 for (let i = 0; i < pages; i++) {
-  const slice = (buffer, side) => buffer.subarray(i * side ** 2 * 4, (i + 1) * side ** 2 * 4);
+  function slice(buffer, side) {
+    return buffer.subarray(i * side ** 2 * 4, (i + 1) * side ** 2 * 4);
+  }
   const low = slice(small, size);
   const high = slice(pixels, width);
   let pose = frames.find((frame) => frame.low.equals(low) && frame.high.equals(high));

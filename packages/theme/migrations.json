@@ -144,6 +144,16 @@
           "args": ["build"]
         }
       ]
+    },
+    "0.48.2": {
+      "title": "UTF-8 hosting headers and AI diagnostics",
+      "summary": "Rebuild and deploy dist/ including _headers. Existing custom Content-Type rules take priority. Run the local diagnostic after building. Only use --live with the site owner's permission.",
+      "details": [
+        { "command": "run", "args": ["build"] },
+        { "command": "theme", "args": ["doctor", "ai", "--json"] },
+        "Optional deployed-site sample:",
+        { "command": "theme", "args": ["doctor", "ai", "--live"] }
+      ]
     }
   }
 }

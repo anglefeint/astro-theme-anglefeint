@@ -1,3 +1,4 @@
+import { statusArgs, parseGitStatus, changedPaths } from './git-status.mjs';
 // One reviewed preparation bundle. Observational only: never stages or grants approval.
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -10,34 +11,21 @@ import { planNpmTools } from './release-tool-plan.mjs';
 
 const exec = promisify(execFile);
 
+// First match wins. Starter templates must precede the general scripts rule.
+const scopeGroups = [
+  [/^packages\/theme\/src\//, 'package-runtime'],
+  [/^tests\//, 'tests'],
+  [/^src\/content\//, 'demo-content'],
+  [/^scripts\/starter-templates\//, 'starter-templates'],
+  [/^(?:scripts|tools)\//, 'maintainer-tools'],
+  [/^(?:docs\/|README|CHANGELOG|UPGRADING|AGENTS|CLAUDE)/, 'documentation'],
+  [/^(?:package(?:-lock)?\.json|packages\/theme\/package\.json)$/, 'package-metadata'],
+];
+
 export function parseScope(status) {
-  const records = status.split('\0');
-  const files = [];
-  for (let i = 0; i < records.length; i++) {
-    const record = records[i];
-    if (!record) continue;
-    assert(record.length > 3 && record[2] === ' ', 'Malformed Git status');
-    const item = { status: record.slice(0, 2), path: record.slice(3) };
-    if (/[RC]/.test(item.status)) {
-      assert(records[i + 1], 'Missing rename source');
-      item.previousPath = records[++i];
-    }
-    item.group = /^packages\/theme\/src\//.test(item.path)
-      ? 'package-runtime'
-      : /^tests\//.test(item.path)
-        ? 'tests'
-        : /^src\/content\//.test(item.path)
-          ? 'demo-content'
-          : /^scripts\/starter-templates\//.test(item.path)
-            ? 'starter-templates'
-            : /^(?:scripts|tools)\//.test(item.path)
-              ? 'maintainer-tools'
-              : /^(?:docs\/|README|CHANGELOG|UPGRADING|AGENTS|CLAUDE)/.test(item.path)
-                ? 'documentation'
-                : /^(?:package(?:-lock)?\.json|packages\/theme\/package\.json)$/.test(item.path)
-                  ? 'package-metadata'
-                  : 'review-other';
-    files.push(item);
+  const files = parseGitStatus(status);
+  for (const item of files) {
+    item.group = scopeGroups.find(([pattern]) => pattern.test(item.path))?.[1] ?? 'review-other';
   }
   return files;
 }
@@ -52,44 +40,22 @@ export async function prepareRelease(
   const [branch, head, status] = await Promise.all([
     capture(['branch', '--show-current']),
     capture(['rev-parse', 'HEAD']),
-    capture(['status', '--porcelain=v1', '-z', '--untracked-files=all']),
+    capture(statusArgs),
   ]);
   assert.equal(branch.trim(), 'main', 'Prepare the release on main.');
-  const pkg = JSON.parse(await readFile(path.join(root, 'packages/theme/package.json'), 'utf8'));
-  assert.equal(pkg.version, options.version, 'Prepare the intended package version first.');
-  const lock = JSON.parse(await readFile(path.join(root, 'package-lock.json'), 'utf8'));
-  assert.equal(
-    lock.packages?.['packages/theme']?.version,
-    options.version,
-    'Package lock version mismatch.'
-  );
-  const changelog = await readFile(path.join(root, 'CHANGELOG.md'), 'utf8');
-  assert(changelog.includes(`## [${options.version}]`), 'Prepare the versioned changelog first.');
-  const ledger = `docs/releases/${options.version}.md`;
-  await readFile(path.join(root, ledger));
-  const message = await realpath(path.resolve(root, options['message-file']));
-  const relative = path.relative(root, message);
-  assert(
-    relative &&
-      !relative.startsWith('..') &&
-      !path.isAbsolute(relative) &&
-      !relative.startsWith('.git' + path.sep),
-    'Message file must be inside the workspace.'
-  );
-  const text = await readFile(message, 'utf8');
-  assert(text.trim() && !text.includes('\0'), 'Invalid commit message.');
+  const ledger = await checkReleaseFiles(root, options.version);
+  const text = await readMessage(root, options['message-file']);
   const staticResult = await staticCheck({ root });
   const files = parseScope(status);
   const counts = {};
-  for (const file of files) counts[file.group] = (counts[file.group] ?? 0) + 1;
+  for (const file of files) {
+    counts[file.group] = (counts[file.group] ?? 0) + 1;
+  }
   const evidence = path.join(root, 'acceptance-results');
   await capture(['check-ignore', '--no-index', path.join(evidence, 'release-prepare-probe')]);
   await mkdir(evidence, { recursive: true });
   const directory = await mkdtemp(path.join(evidence, 'release-prepare-'));
-  const docInputs = files.flatMap((file) => [
-    file.path,
-    ...(file.previousPath ? [file.previousPath] : []),
-  ]);
+  const docInputs = changedPaths(files);
   const inputFile = path.join(directory, 'doc-inputs.json');
   await writeFile(inputFile, JSON.stringify(docInputs, null, 2) + '\n');
   suggestDocs ??= async () =>
@@ -140,4 +106,35 @@ export async function prepareRelease(
     writeFile(path.join(directory, 'doc-suggestions.txt'), suggestions),
   ]);
   return { directory, counts, reviewOther: report.reviewOther, sourceArgs: commandArgs };
+}
+
+async function checkReleaseFiles(root, version) {
+  const pkg = JSON.parse(await readFile(path.join(root, 'packages/theme/package.json'), 'utf8'));
+  assert.equal(pkg.version, version, 'Prepare the intended package version first.');
+  const lock = JSON.parse(await readFile(path.join(root, 'package-lock.json'), 'utf8'));
+  assert.equal(
+    lock.packages?.['packages/theme']?.version,
+    version,
+    'Package lock version mismatch.'
+  );
+  const changelog = await readFile(path.join(root, 'CHANGELOG.md'), 'utf8');
+  assert(changelog.includes(`## [${version}]`), 'Prepare the versioned changelog first.');
+  const ledger = `docs/releases/${version}.md`;
+  await readFile(path.join(root, ledger));
+  return ledger;
+}
+
+async function readMessage(root, filename) {
+  const message = await realpath(path.resolve(root, filename));
+  const relative = path.relative(root, message);
+  assert(
+    relative &&
+      !relative.startsWith('..') &&
+      !path.isAbsolute(relative) &&
+      !relative.startsWith('.git' + path.sep),
+    'Message file must be inside the workspace.'
+  );
+  const text = await readFile(message, 'utf8');
+  assert(text.trim() && !text.includes('\0'), 'Invalid commit message.');
+  return text;
 }

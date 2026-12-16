@@ -50,9 +50,12 @@ async function fixture(t, content = source) {
   await writeFile(path.join(root, 'src/personal.txt'), 'Must survive migration.');
   return root;
 }
-const readEntry = (root) => readFile(path.join(root, 'src/site.config.ts'), 'utf8');
-const loadConfig = async (root) =>
-  (await loadProjectModule(path.join(root, 'src/site.config.ts'))).THEME_CONFIG;
+function readEntry(root) {
+  return readFile(path.join(root, 'src/site.config.ts'), 'utf8');
+}
+async function loadConfig(root) {
+  return (await loadProjectModule(path.join(root, 'src/site.config.ts'))).THEME_CONFIG;
+}
 
 test('CLI exposes the command, previews without writes and rejects unknown flags', async (t) => {
   const root = await fixture(t);

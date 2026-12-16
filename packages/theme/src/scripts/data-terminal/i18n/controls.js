@@ -18,7 +18,9 @@ const rows = {
 export const controlLocales = Object.fromEntries(
   Object.entries(rows).map(([locale, row]) => {
     const values = row.split('|');
-    if (values.length !== keys.length) throw new Error(`Invalid DL Data controls: ${locale}`);
+    if (values.length !== keys.length) {
+      throw new Error(`Invalid DL Data controls: ${locale}`);
+    }
     return [locale, Object.fromEntries(keys.map((key, i) => [key, values[i]]))];
   })
 );
@@ -42,7 +44,9 @@ const readers = {
 export const readerLocales = Object.fromEntries(
   Object.entries(readers).map(([locale, row]) => {
     const values = row.split('|');
-    if (values.length !== readerKeys.length) throw new Error(`Invalid DL Data reader: ${locale}`);
+    if (values.length !== readerKeys.length) {
+      throw new Error(`Invalid DL Data reader: ${locale}`);
+    }
     return [locale, Object.fromEntries(readerKeys.map((key, i) => [key, values[i]]))];
   })
 );
@@ -58,5 +62,6 @@ const processingLabels = {
   'pt-br': 'Preparando documento…',
   ru: 'Подготовка документа…',
 };
-for (const [locale, text] of Object.entries(processingLabels))
+for (const [locale, text] of Object.entries(processingLabels)) {
   readerLocales[locale].processing = text;
+}

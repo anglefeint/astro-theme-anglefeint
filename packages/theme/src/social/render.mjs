@@ -8,10 +8,12 @@ const require = createRequire(import.meta.url);
 let font;
 let background;
 let fragmentBackground;
-const div = (children, style) => ({
-  type: 'div',
-  props: { children, style: { display: 'flex', ...style } },
-});
+function div(children, style) {
+  return {
+    type: 'div',
+    props: { children, style: { display: 'flex', ...style } },
+  };
+}
 
 function shorten(text, limit) {
   const chars = Array.from(
@@ -24,19 +26,8 @@ function shorten(text, limit) {
 export function socialTemplate({ title, author, site, showCredits = true }) {
   const displayTitle = shorten(title, 120);
   const length = Array.from(displayTitle).length;
-  const fontSize = length > 65 ? 44 : length > 35 ? 56 : 70;
-  // Estimate visual width rather than character count: CJK glyphs take more
-  // space than Latin letters. Keep the artwork vivid below the reading area.
-  const units = Array.from(displayTitle).reduce(
-    (sum, char) =>
-      sum +
-      (/\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Hangul}/u.test(char)
-        ? 1
-        : 0.6),
-    0
-  );
-  const rows = Math.max(1, Math.ceil((units * fontSize) / 1020));
-  const fadeStart = Math.min(77, Math.ceil(((129 + rows * fontSize * 1.32) / HEIGHT) * 100));
+  const fontSize = titleFontSize(length);
+  const fadeStart = titleFadeStart(displayTitle, fontSize);
   return div(
     [
       div('', {
@@ -112,14 +103,15 @@ export async function renderSocialImage(data) {
     require.resolve('@anglefeint/astro-theme/assets/theme/social/NotoSansCJKsc-Regular.otf')
   );
   const fragment = data.kind === 'fragment';
-  if (fragment)
+  if (fragment) {
     fragmentBackground ??= readFile(
       require.resolve('@anglefeint/astro-theme/assets/theme/social/fragment-space-v12.webp')
     );
-  else
+  } else {
     background ??= readFile(
       require.resolve('@anglefeint/astro-theme/assets/theme/social/network-core.webp')
     );
+  }
   const svg = await satori(fragment ? fragmentTemplate(data) : socialTemplate(data), {
     width: WIDTH,
     height: HEIGHT,
@@ -128,7 +120,9 @@ export async function renderSocialImage(data) {
   const result = sharp(await (fragment ? fragmentBackground : background)).composite([
     { input: Buffer.from(svg) },
   ]);
-  if (fragment) return result.jpeg({ quality: 88, chromaSubsampling: '4:4:4' }).toBuffer();
+  if (fragment) {
+    return result.jpeg({ quality: 88, chromaSubsampling: '4:4:4' }).toBuffer();
+  }
   return result.png({ compressionLevel: 7, adaptiveFiltering: true }).toBuffer();
 }
 
@@ -136,10 +130,10 @@ export async function renderSocialImage(data) {
 export function fragmentTemplate({ title, text, author, site, label, date, showCredits = true }) {
   const main = title || text;
   const length = Array.from(main).length;
-  const size = length <= 14 ? 68 : length <= 34 ? 56 : 48;
+  const size = fragmentFontSize(length);
   const excerpt = title ? text : '';
-  const lines = (value, fontSize, count, color) =>
-    div(value, {
+  function lines(value, fontSize, count, color) {
+    return div(value, {
       display: 'block',
       width: 640,
       fontSize,
@@ -149,6 +143,7 @@ export function fragmentTemplate({ title, text, author, site, label, date, showC
       wordBreak: 'break-word',
       whiteSpace: 'pre-wrap',
     });
+  }
   return div(
     [
       div(shorten(site, 22) + '   /   ' + shorten(label, 10), { fontSize: 24, color: '#91e5ff' }),
@@ -183,4 +178,33 @@ export function fragmentTemplate({ title, text, author, site, label, date, showC
       backgroundImage: 'linear-gradient(90deg, #04091c99 0%, #04091c88 52%, #04091c00 73%)',
     }
   );
+}
+
+function titleFontSize(length) {
+  if (length > 65) {
+    return 44;
+  }
+  return length > 35 ? 56 : 70;
+}
+
+function fragmentFontSize(length) {
+  if (length <= 14) {
+    return 68;
+  }
+  return length <= 34 ? 56 : 48;
+}
+
+function titleFadeStart(displayTitle, fontSize) {
+  // Estimate visual width rather than character count: CJK glyphs take more
+  // space than Latin letters. Keep the artwork vivid below the reading area.
+  const units = Array.from(displayTitle).reduce(
+    (sum, char) =>
+      sum +
+      (/\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Hangul}/u.test(char)
+        ? 1
+        : 0.6),
+    0
+  );
+  const rows = Math.max(1, Math.ceil((units * fontSize) / 1020));
+  return Math.min(77, Math.ceil(((129 + rows * fontSize * 1.32) / HEIGHT) * 100));
 }

@@ -41,8 +41,9 @@ test('About exports public bio/contact and the reachable text popup, without run
     'Public popup text',
     'Public AI',
     'https://example.com/project/zh/contact/',
-  ])
+  ]) {
     assert(result.markdown.includes(value));
+  }
   for (const value of [
     'INTERNAL PATH',
     'PRIVATE CONFIG',
@@ -50,8 +51,9 @@ test('About exports public bio/contact and the reachable text popup, without run
     'CHROME',
     'CURSOR',
     'Regenerate',
-  ])
+  ]) {
     assert(!result.markdown.includes(value));
+  }
   const unreachable = about('en').replace('data-modal="ai"', 'data-tool="ai"');
   assert(!extractPage(unreachable, 'https://example.com').markdown.includes('Public popup text'));
   assert.equal(extractPage(about('en', { robots: 'noindex' }), 'https://example.com'), null);
@@ -75,11 +77,13 @@ test('nine languages merge paginated Fragments once, link to stable IDs and shar
     title: 'Site',
     aiReadableContent: { notes: 'Public site notes' },
   };
-  const put = async (file, text) => {
+  async function put(file, text) {
     await mkdir(path.dirname(path.join(dir, file)), { recursive: true });
     await writeFile(path.join(dir, file), text);
-  };
-  const read = (file) => readFile(path.join(dir, file), 'utf8');
+  }
+  function read(file) {
+    return readFile(path.join(dir, file), 'utf8');
+  }
   try {
     for (const locale of locales) {
       await put(`${locale}/about/index.html`, about(locale));
@@ -94,32 +98,7 @@ test('nine languages merge paginated Fragments once, link to stable IDs and shar
     }
     const result = await generateMachineReadable(options);
     assert.deepEqual(result, { articles: 0, fragments: 18, about: 9, locales: 9, files: 37 });
-    for (const locale of locales) {
-      const md = await read(`${locale}/fragments/index.md`);
-      assert(md.indexOf('## Second02') < md.indexOf('## First001'));
-      assert(md.includes(`https://example.com/project/${locale}/fragments/#First001`));
-      assert(md.includes('Published: 2026-11-11T00:00:00Z'));
-      assert(md.includes('https://example.com/source/'));
-      for (const excluded of ['Comments', 'Pagination', 'PRIVATE COMMENT', 'LOCAL DATE'])
-        assert(!md.includes(excluded));
-      const index = await read(`${locale}/llms.txt`);
-      assert(index.includes('## Fragments') && index.includes('## About'));
-      assert(index.includes(`/project/${locale}/about/index.md`));
-      assert(!index.includes('## Articles'));
-      const full = await read(`${locale}/llms-full.txt`);
-      assert.equal(full.match(/Public site notes/g).length, 1);
-      assert(full.includes('Public bio') && full.includes('## First001'));
-      for (const suffix of ['', '/2'])
-        assert(
-          (await read(`${locale}/fragments${suffix}/index.html`)).includes(
-            `href="https://example.com/project/${locale}/fragments/index.md"`
-          )
-        );
-      assert.equal(
-        (await read(`${locale}/about/index.html`)).match(/data-anglefeint-machine=/g).length,
-        2
-      );
-    }
+    await verifyPageExports(read);
     // Repartitioning leaves the aggregate URL and ID links unchanged.
     await put(
       'en/fragments/index.html',
@@ -139,7 +118,9 @@ test('nine languages merge paginated Fragments once, link to stable IDs and shar
       feed('en', 1, fragment('en', 'Second02', '2026-11-12T00:00:00Z'))
     );
     await put('en/about/index.html', about('en', { robots: 'noindex' }));
-    for (const locale of locales.slice(1)) await rm(path.join(dir, locale), { recursive: true });
+    for (const locale of locales.slice(1)) {
+      await rm(path.join(dir, locale), { recursive: true });
+    }
     await generateMachineReadable(options);
     assert(!(await read('en/fragments/index.md')).includes('First001'));
     assert(!(await read('en/about/index.html')).includes('data-anglefeint-machine='));
@@ -169,10 +150,10 @@ test('pagination cannot export a missing/noindex root, duplicate IDs fail, and c
     site: 'https://example.com',
     manifestPath: path.join(root, 'manifest.json'),
   };
-  const put = async (file, text) => {
+  async function put(file, text) {
     await mkdir(path.dirname(path.join(dir, file)), { recursive: true });
     await writeFile(path.join(dir, file), text);
-  };
+  }
   try {
     await put(
       'en/fragments/index.html',
@@ -191,3 +172,34 @@ test('pagination cannot export a missing/noindex root, duplicate IDs fail, and c
     await rm(root, { recursive: true, force: true });
   }
 });
+
+async function verifyPageExports(read) {
+  for (const locale of locales) {
+    const md = await read(`${locale}/fragments/index.md`);
+    assert(md.indexOf('## Second02') < md.indexOf('## First001'));
+    assert(md.includes(`https://example.com/project/${locale}/fragments/#First001`));
+    assert(md.includes('Published: 2026-11-11T00:00:00Z'));
+    assert(md.includes('https://example.com/source/'));
+    for (const excluded of ['Comments', 'Pagination', 'PRIVATE COMMENT', 'LOCAL DATE']) {
+      assert(!md.includes(excluded));
+    }
+    const index = await read(`${locale}/llms.txt`);
+    assert(index.includes('## Fragments') && index.includes('## About'));
+    assert(index.includes(`/project/${locale}/about/index.md`));
+    assert(!index.includes('## Articles'));
+    const full = await read(`${locale}/llms-full.txt`);
+    assert.equal(full.match(/Public site notes/g).length, 1);
+    assert(full.includes('Public bio') && full.includes('## First001'));
+    for (const suffix of ['', '/2']) {
+      assert(
+        (await read(`${locale}/fragments${suffix}/index.html`)).includes(
+          `href="https://example.com/project/${locale}/fragments/index.md"`
+        )
+      );
+    }
+    assert.equal(
+      (await read(`${locale}/about/index.html`)).match(/data-anglefeint-machine=/g).length,
+      2
+    );
+  }
+}

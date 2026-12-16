@@ -24,7 +24,9 @@ function memoryStore() {
   return {
     read: async () => globalThis.structuredClone(value),
     write: async (next) => {
-      if (fail) throw new Error('quota');
+      if (fail) {
+        throw new Error('quota');
+      }
       value = globalThis.structuredClone(next);
     },
     close: async () => {},
@@ -190,13 +192,17 @@ function indexedFixture() {
         pending++;
         const req = {};
         globalThis.queueMicrotask(() => {
-          if (aborted) return;
+          if (aborted) {
+            return;
+          }
           req.result = read();
           req.onsuccess?.();
           pending--;
           globalThis.queueMicrotask(() => {
             if (!pending && !aborted) {
-              if (mode === 'readwrite') saved = draft;
+              if (mode === 'readwrite') {
+                saved = draft;
+              }
               tx.oncomplete?.();
             }
           });
@@ -244,7 +250,9 @@ test('import picker activates immediately, validates before saving, and export i
       node.remove = () => {
         node.removed = true;
       };
-      if (tag === 'input') input = node;
+      if (tag === 'input') {
+        input = node;
+      }
       return node;
     },
   };
@@ -276,7 +284,9 @@ test('import picker activates immediately, validates before saving, and export i
   const json = exportKnowledge(publicData, data);
   input.files = [{ size: json.length, text: async () => json }];
   input.dispatchEvent(new globalThis.Event('change'));
-  for (let i = 0; i < 15; i++) await Promise.resolve();
+  for (let i = 0; i < 15; i++) {
+    await Promise.resolve();
+  }
   assert.equal(store.value.records[0].title, 'Imported');
   assert.ok(input.removed);
   assert.match(reports.at(-1), /imported/);
@@ -287,4 +297,83 @@ test('import picker activates immediately, validates before saving, and export i
   assert.equal(snapshot.public.records[0].recordId, 'AF-000001');
   assert.equal(snapshot.personal.records[0].recordId, 'U-DOC');
   abort.abort();
+});
+
+test('a blocked open that succeeds after retry releases only the abandoned database', async () => {
+  const { store, blocked, opens } = await retryBlockedOpen();
+  let closed = 0;
+  blocked.result = {
+    close() {
+      closed++;
+    },
+  };
+  blocked.onsuccess();
+  assert.equal(closed, 1);
+  await store.read();
+  assert.equal(opens(), 2);
+  await store.close();
+});
+
+test('a late error from a blocked open cannot evict a retry', async () => {
+  const { store, blocked, opens } = await retryBlockedOpen();
+  blocked.onerror();
+  await store.read();
+  assert.equal(opens(), 2);
+  await store.close();
+});
+
+test('a synchronous IndexedDB open error does not poison later reads', async () => {
+  const indexed = indexedFixture();
+  let opens = 0;
+  const store = createPersonalStore({
+    open() {
+      if (++opens === 1) {
+        throw new Error('temporarily unavailable');
+      }
+      return indexed.open();
+    },
+  });
+  await assert.rejects(store.read(), /temporarily unavailable/);
+  assert.equal(await store.read(), undefined);
+  await store.close();
+});
+
+async function retryBlockedOpen() {
+  const indexed = indexedFixture();
+  const blocked = {};
+  let opens = 0;
+  const store = createPersonalStore({
+    open() {
+      opens++;
+      return opens === 1 ? blocked : indexed.open();
+    },
+  });
+  const first = store.read();
+  blocked.onblocked();
+  await assert.rejects(first, /blocked by another tab/);
+  await store.read();
+  return { store, blocked, opens: () => opens };
+}
+
+test('an old version change cannot discard the connection opened during close', async () => {
+  const requests = [];
+  const store = createPersonalStore({
+    open() {
+      const request = indexedFixture().open();
+      requests.push(request);
+      return request;
+    },
+  });
+  await store.read();
+  const closing = store.close();
+  await store.read();
+  await closing;
+  assert.equal(requests.length, 2);
+  requests[0].result.onversionchange();
+  await store.read();
+  assert.equal(requests.length, 2);
+  requests[1].result.onversionchange();
+  await store.read();
+  assert.equal(requests.length, 3);
+  await store.close();
 });

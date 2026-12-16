@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+import {
+  sha,
+  usage,
+  parseCloseoutArgs,
+  validateIdentity,
+  repositoryFromOrigin,
+} from './lib/closeout-options.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -14,62 +21,7 @@ import { createMaintainerSession } from './maintainer-session.mjs';
 
 const exec = promisify(execFile);
 const packageName = '@anglefeint/astro-theme';
-const sha = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i;
-const versionPattern = /^\d+\.\d+\.\d+$/;
-const usage = `Usage: npm run release:closeout -- prepare --version <version> --source <sha> --starter <sha> [--session acceptance-results/<session>/summary.json ...]
-       npm run release:closeout -- verify --receipt acceptance-results/<closeout>/receipt.json
-Prepare collects fresh identities and writes announcement notes plus an observational receipt.
-Verify reads back the source tag, remote branches and GitHub Release body.
-Stable releases only. Neither mode publishes, commits, pushes, installs, downloads npm tarballs or runs validation suites.
-Run the selected technical checks and canonical npm download verifier first; receipts never skip gates.`;
-
-export function parseCloseoutArgs(argv) {
-  if (argv.length === 1 && ['--help', '-h'].includes(argv[0])) return { help: true };
-  const [mode, ...args] = argv;
-  if (!['prepare', 'verify'].includes(mode)) throw new Error('Choose prepare or verify.');
-  const result = { mode, sessions: [] };
-  const allowed = new Set(
-    mode === 'prepare' ? ['version', 'source', 'starter', 'session'] : ['receipt']
-  );
-  for (let i = 0; i < args.length; i += 2) {
-    const key = args[i].slice(2);
-    if (!args[i].startsWith('--') || !allowed.has(key) || (key !== 'session' && key in result))
-      throw new Error('Unknown or duplicate closeout argument.');
-    const value = args[i + 1];
-    if (!value || value.startsWith('--')) throw new Error(`Missing --${key} value.`);
-    if (key === 'session') result.sessions.push(value);
-    else result[key] = value;
-  }
-  if (mode === 'prepare') validateIdentity(result);
-  else if (!result.receipt) throw new Error('verify requires --receipt.');
-  return result;
-}
-
-function validateIdentity({ version, source, starter }) {
-  if (!versionPattern.test(version ?? '') || !sha.test(source ?? '') || !sha.test(starter ?? ''))
-    throw new Error('An exact version, npm source SHA and delivered starter SHA are required.');
-}
-
-export function repositoryFromOrigin(origin) {
-  const normalized = origin.startsWith('git@')
-    ? origin.replace(/^git@([^:]+):/, 'https://$1/')
-    : origin;
-  const url = new URL(normalized);
-  if (
-    !['https:', 'ssh:'].includes(url.protocol) ||
-    url.password ||
-    (url.username && url.username !== 'git')
-  )
-    throw new Error('Use a credential-free GitHub origin URL.');
-  const parts = url.pathname
-    .replace(/\.git\/?$/, '')
-    .split('/')
-    .filter(Boolean);
-  if (parts.length !== 2 || parts.some((part) => !/^[\w.-]+$/.test(part)) || url.search || url.hash)
-    throw new Error('Cannot resolve GitHub repository from origin.');
-  return { url: `https://${url.host}/${parts.join('/')}`, gh: `${url.host}/${parts.join('/')}` };
-}
-
+export { parseCloseoutArgs, repositoryFromOrigin };
 function isInside(parent, target) {
   const rel = path.relative(parent, target);
   return Boolean(rel) && rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel);
@@ -78,16 +30,18 @@ function isInside(parent, target) {
 async function evidenceParent(root) {
   await mkdir(path.join(root, 'acceptance-results'), { recursive: true });
   const parent = await realpath(path.join(root, 'acceptance-results'));
-  if (!isInside(await realpath(root), parent))
+  if (!isInside(await realpath(root), parent)) {
     throw new Error('acceptance-results must resolve inside the workspace.');
+  }
   return parent;
 }
 
 async function evidenceFile(root, file) {
   const parent = await evidenceParent(root);
   const target = await realpath(path.resolve(root, file));
-  if (!isInside(parent, target))
+  if (!isInside(parent, target)) {
     throw new Error('Evidence files must stay inside acceptance-results.');
+  }
   return target;
 }
 
@@ -107,8 +61,9 @@ export function announcementBody(markdown, repository, version) {
       const raw = body.slice(node.position.start.offset, node.position.end.offset);
       const from = node.type === 'definition' ? raw.indexOf(':') + 1 : raw.lastIndexOf('](') + 2;
       const offset = raw.indexOf(node.url, from);
-      if (offset < from)
+      if (offset < from) {
         throw new Error('Normalize relative Markdown link syntax before closeout.');
+      }
       const url = new URL(node.url, `https://relative.invalid/docs/releases/${version}.md`);
       edits.push({
         start: node.position.start.offset + offset,
@@ -116,21 +71,27 @@ export function announcementBody(markdown, repository, version) {
         text: `${repository.url}/blob/main${url.pathname}${url.search}${url.hash}`,
       });
     }
-    for (const child of node.children ?? []) visit(child);
+    for (const child of node.children ?? []) {
+      visit(child);
+    }
   }
   visit(fromMarkdown(body));
   let result = body;
-  for (const edit of edits.sort((a, b) => b.start - a.start))
+  for (const edit of edits.sort((a, b) => b.start - a.start)) {
     result = result.slice(0, edit.start) + edit.text + result.slice(edit.start + edit.length);
-  if (collectLinks(result).some((url) => !/^(?:[a-z][a-z\d+.-]*:|#|\/\/)/i.test(url)))
+  }
+  if (collectLinks(result).some((url) => !/^(?:[a-z][a-z\d+.-]*:|#|\/\/)/i.test(url))) {
     throw new Error('Use absolute URLs for HTML links in release notes.');
+  }
   return result;
 }
 
 async function settledReads(reads) {
   const results = await Promise.allSettled(reads);
   const failed = results.find((result) => result.status === 'rejected');
-  if (failed) throw failed.reason;
+  if (failed) {
+    throw failed.reason;
+  }
   return results.map((result) => result.value);
 }
 
@@ -170,6 +131,23 @@ async function readIdentities(options, capture) {
     '',
     'Commit/push source and any meaningful document corrections before closeout.'
   );
+  const { refs, tagSource } = validateRemoteRefs(refsText, main.trim(), options);
+  const registry = validatePackageIdentity(options, {
+    sourceText,
+    starterText,
+    lockText,
+    registryText,
+  });
+  return {
+    main: main.trim(),
+    repository: repositoryFromOrigin(origin.trim()),
+    refs,
+    tagSource,
+    registry,
+  };
+}
+
+function validateRemoteRefs(refsText, main, { version, starter, source }) {
   const refs = Object.fromEntries(
     refsText
       .trim()
@@ -181,11 +159,19 @@ async function readIdentities(options, capture) {
         return [ref, commit];
       })
   );
-  assert.equal(refs['refs/heads/main'], main.trim(), 'Remote main does not match local HEAD.');
+  assert.equal(refs['refs/heads/main'], main, 'Remote main does not match local HEAD.');
   assert.equal(refs['refs/heads/starter'], starter, 'Remote starter does not match delivered SHA.');
   const tagSource = refs[`refs/tags/v${version}^{}`] ?? refs[`refs/tags/v${version}`];
-  if (tagSource)
+  if (tagSource) {
     assert.equal(tagSource, source, 'An existing source tag points elsewhere; never move it.');
+  }
+  return { refs, tagSource };
+}
+
+function validatePackageIdentity(
+  { version, source },
+  { sourceText, starterText, lockText, registryText }
+) {
   const sourcePackage = JSON.parse(sourceText);
   assert.equal(sourcePackage.name, packageName);
   assert.equal(sourcePackage.version, version, 'Source package version mismatch.');
@@ -212,16 +198,10 @@ async function readIdentities(options, capture) {
   assert.match(registry.dist?.integrity ?? '', /^sha(?:256|384|512)-[A-Za-z0-9+/]+={0,2}$/);
   assert.equal(installed?.integrity, registry.dist.integrity, 'Starter lock integrity mismatch.');
   return {
-    main: main.trim(),
-    repository: repositoryFromOrigin(origin.trim()),
-    refs,
-    tagSource,
-    registry: {
-      name: registry.name,
-      version,
-      gitHead: registry.gitHead,
-      dist: { shasum: registry.dist.shasum, integrity: registry.dist.integrity },
-    },
+    name: registry.name,
+    version,
+    gitHead: registry.gitHead,
+    dist: { shasum: registry.dist.shasum, integrity: registry.dist.integrity },
   };
 }
 
@@ -248,11 +228,12 @@ export async function prepareCloseout(
         'commandSeconds',
         'explicitWaitSeconds',
         'betweenStagesSeconds',
-      ])
+      ]) {
         assert.ok(
           Number.isFinite(summary.timing[key]) && summary.timing[key] >= 0,
           'Invalid session timing.'
         );
+      }
     }
     sessions.push({
       timing: summary.timing ?? null,
@@ -266,8 +247,9 @@ export async function prepareCloseout(
   let notes = announcementBody(markdown, identity.repository, version);
   notes += `\n\n## Observed delivery identities\n\n- npm: ${packageName}@${version}\n- Exact npm source / v${version} tag target: ${source}\n- Main: ${identity.main}\n- Delivered starter: ${starter} (range ^${version}, lock ${version})\n- SHA1: ${identity.registry.dist.shasum}\n- Integrity: ${identity.registry.dist.integrity}\n- Observed at: ${observedAt}\n`;
   const starterTemplate = `${new URL(identity.repository.url).pathname.slice(1)}#starter`;
-  if (!notes.includes(`--template ${starterTemplate}`))
+  if (!notes.includes(`--template ${starterTemplate}`)) {
     notes += `\nCreate a consumer from the generated starter, not the GitHub source archive:\n\n\x60\x60\x60bash\nnpm create astro@latest -- --template ${starterTemplate}\n\x60\x60\x60\n`;
+  }
   if (sessions.length) {
     notes +=
       '\nSession timings supplied by the operator (observational; failures remain recorded):\n\n| Evidence | Wall s | Command s | Explicit wait s | Between stages s | Passed | Failed |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n';
@@ -380,14 +362,17 @@ export async function verifyCloseout(
 
 async function main(argv) {
   const options = parseCloseoutArgs(argv);
-  if (options.help) return console.log(usage);
+  if (options.help) {
+    return console.log(usage);
+  }
   const root = process.cwd();
   const session = await createMaintainerSession('release closeout: ' + options.mode);
   try {
-    const capture = async (command, args) => {
+    async function capture(command, args) {
       const npm = command === 'npm';
-      if (npm && !process.env.npm_execpath)
+      if (npm && !process.env.npm_execpath) {
         throw new Error('Run through npm run release:closeout.');
+      }
       return (
         await exec(
           npm ? process.execPath : command,
@@ -395,22 +380,24 @@ async function main(argv) {
           { cwd: root, maxBuffer: 8 * 1024 * 1024 }
         )
       ).stdout;
-    };
+    }
     const result = await session.stage('Collect fresh closeout identities: ' + options.mode, () =>
       (options.mode === 'prepare' ? prepareCloseout : verifyCloseout)(options, { root, capture })
     );
     console.log(`[release:closeout] ${result.receipt.status}; files: ${result.output}`);
-    if (options.mode === 'prepare')
+    if (options.mode === 'prepare') {
       console.log(
         'Review notes.md, then plan npm run release:flow -- announce --receipt <receipt.json>; add --execute for an authorized announcement. Manual tag/Release commands must finish with closeout verify.'
       );
+    }
   } finally {
     await session.close();
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href)
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main(process.argv.slice(2)).catch((error) => {
     console.error(error.message);
     process.exitCode = 1;
   });
+}

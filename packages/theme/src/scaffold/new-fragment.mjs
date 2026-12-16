@@ -1,7 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { loadProjectLocales } from './project-config.mjs';
-import { resolveLocales } from './shared.mjs';
+import { publishingLocales } from './shared.mjs';
 import { chooseFragmentId, collectFragmentIds } from './fragment-id.mjs';
 
 export async function newFragment(args, root = process.cwd()) {
@@ -11,15 +10,10 @@ export async function newFragment(args, root = process.cwd()) {
     );
     return [];
   }
-  if (args.length && (args.length !== 2 || args[0] !== '--locales' || !args[1]))
+  if (args.length && (args.length !== 2 || args[0] !== '--locales' || !args[1])) {
     throw new Error('Usage: astro-theme new-fragment [--locales en,zh]');
-  const cliLocales = args[1] ?? '';
-  const envLocales = process.env.ANGLEFEINT_LOCALES ?? '';
-  const locales = resolveLocales({
-    cliLocales,
-    envLocales,
-    defaultLocales: cliLocales || envLocales ? [] : await loadProjectLocales(root),
-  });
+  }
+  const locales = await publishingLocales(root, args[1], process.env.ANGLEFEINT_LOCALES);
   const id = chooseFragmentId(await collectFragmentIds(root));
   const now = new Date().toISOString();
   const files = [];

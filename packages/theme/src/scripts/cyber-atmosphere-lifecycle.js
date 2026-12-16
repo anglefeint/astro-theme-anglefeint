@@ -21,25 +21,35 @@ export function bindCyberAtmosphere({
   scope.add(() => controllers.forEach((controller) => controller.dispose()));
   scope.add(() =>
     attributes.forEach(([node, name], index) => {
-      if (previous[index] === null) node.removeAttribute(name);
-      else node.setAttribute(name, previous[index]);
+      if (previous[index] === null) {
+        node.removeAttribute(name);
+      } else {
+        node.setAttribute(name, previous[index]);
+      }
     })
   );
-  const sync = () => {
-    const paused = suspended || document.hidden || !!preference?.matches;
+  function sync() {
+    const paused = suspended || document.hidden || Boolean(preference?.matches);
     controllers.forEach((controller) => (paused ? controller.pause() : controller.resume()));
     attributes.forEach(([node, name]) => {
-      if (paused) node.setAttribute(name, '');
-      else node.removeAttribute(name);
+      if (paused) {
+        node.setAttribute(name, '');
+      } else {
+        node.removeAttribute(name);
+      }
     });
-  };
+  }
   scope.listen(document, 'visibilitychange', sync);
-  if (preference) scope.listen(preference, 'change', sync);
+  if (preference) {
+    scope.listen(preference, 'change', sync);
+  }
   scope.listen(window, 'pagehide', (event) => {
     if (event.persisted) {
       suspended = true;
       sync();
-    } else scope.dispose();
+    } else {
+      scope.dispose();
+    }
   });
   scope.listen(window, 'pageshow', () => {
     suspended = false;

@@ -19,6 +19,11 @@ export function socialPath(data, base = '/') {
   return `${base.replace(/\/$/, '')}/_social/${socialKey(data)}.${data.kind === 'fragment' ? 'jpg' : 'png'}`;
 }
 
-export function imageData(title, author, site, locale, showCredits = true) {
+export function imageData(title, author, site, ...settings) {
+  const [locale, showCredits = true] = settings;
+  return articleImageData({ title, author, site, locale, showCredits });
+}
+
+export function articleImageData({ title, author, site, locale, showCredits = true }) {
   return { title, author, site, locale, showCredits };
 }

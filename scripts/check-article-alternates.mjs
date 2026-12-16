@@ -5,9 +5,12 @@ import { parse } from 'parse5';
 
 const languageTags = { en: 'en', zh: 'zh-CN', ja: 'ja', ko: 'ko', es: 'es' };
 const ogTags = { en: 'en_US', zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR', es: 'es_ES' };
-const walk = (node) => [node, ...(node.childNodes ?? []).flatMap(walk)];
-const attrs = (node) =>
-  Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]));
+function walk(node) {
+  return [node, ...(node.childNodes ?? []).flatMap(walk)];
+}
+function attrs(node) {
+  return Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]));
+}
 
 export const articleAlternateFixtures = [
   ['seo-zh-only', ['zh']],
@@ -35,11 +38,14 @@ export async function checkArticleAlternates(project, defaultLocale) {
         languageTags[code],
         `${origin}/${code}/blog/${slug}/`,
       ]);
-      if (locales.includes(defaultLocale))
+      if (locales.includes(defaultLocale)) {
         expected.push(['x-default', `${origin}/${defaultLocale}/blog/${slug}/`]);
+      }
       const actual = alternates.map((link) => [link.hreflang, link.href]).sort();
       assert.deepEqual(actual, expected.sort(), `${locale}/${slug}: only real translations`);
-      if (expectedLinks) assert.deepEqual(actual, expectedLinks, `${slug}: reciprocal links`);
+      if (expectedLinks) {
+        assert.deepEqual(actual, expectedLinks, `${slug}: reciprocal links`);
+      }
       expectedLinks = actual;
       const og = nodes
         .filter((node) => node.tagName === 'meta')

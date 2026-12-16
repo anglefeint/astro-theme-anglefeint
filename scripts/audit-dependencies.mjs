@@ -21,13 +21,8 @@ export function inspectAudit(report) {
 }
 
 export function auditDependencies(root = process.cwd(), env = process.env) {
-  const args = ['audit', '--json', '--prefer-online'];
-  const command = env.npm_execpath
-    ? [process.execPath, [env.npm_execpath, ...args]]
-    : process.platform === 'win32'
-      ? ['cmd.exe', ['/d', '/s', '/c', 'npm', ...args]]
-      : ['npm', args];
-  const result = spawnSync(command[0], command[1], {
+  const [executable, args] = auditCommand(env);
+  const result = spawnSync(executable, args, {
     cwd: root,
     env,
     encoding: 'utf8',
@@ -42,6 +37,17 @@ export function auditDependencies(root = process.cwd(), env = process.env) {
   assert.equal(result.status, 0, 'npm audit failed without findings');
   console.log('[audit] 0 known vulnerabilities.');
   return report;
+}
+
+function auditCommand(env) {
+  const args = ['audit', '--json', '--prefer-online'];
+  if (env.npm_execpath) {
+    return [process.execPath, [env.npm_execpath, ...args]];
+  }
+  if (process.platform === 'win32') {
+    return ['cmd.exe', ['/d', '/s', '/c', 'npm', ...args]];
+  }
+  return ['npm', args];
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

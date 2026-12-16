@@ -3,16 +3,18 @@ export const classic = {
   lockfile: 'yarn.lock',
 
   async metadata(spec, invoke) {
-    const inspect = async (query) => {
+    async function inspect(query) {
       const output = await invoke(['info', query, '--json']);
       const packet = output
         .trim()
         .split(/\r?\n/)
         .map((line) => JSON.parse(line))
         .find((entry) => entry.type === 'inspect');
-      if (!packet) throw new Error('Yarn Classic returned no package metadata.');
+      if (!packet) {
+        throw new Error('Yarn Classic returned no package metadata.');
+      }
       return packet.data;
-    };
+    }
     const result = await inspect(spec);
     // Classic returns the dist-tag literally as version when given a tag.
     const tag = spec.slice(spec.lastIndexOf('@') + 1);

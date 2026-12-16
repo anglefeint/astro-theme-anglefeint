@@ -2,8 +2,12 @@ import { environmentLayers } from './layers.js';
 import './environment.css';
 const instances = new WeakMap();
 export function mountCyberEnvironment(root, { sizing = 'container' } = {}) {
-  if (!(root instanceof HTMLElement)) return;
-  if (instances.has(root)) return instances.get(root);
+  if (!(root instanceof HTMLElement)) {
+    return;
+  }
+  if (instances.has(root)) {
+    return instances.get(root);
+  }
   const layers = environmentLayers.map(([layer, className]) => {
     const element = document.createElement('div');
     element.className = className;
@@ -14,18 +18,23 @@ export function mountCyberEnvironment(root, { sizing = 'container' } = {}) {
     return element;
   });
   let disposed = false;
-  const resume = () => {
-    if (!disposed) layers.forEach((element) => element.removeAttribute('data-environment-paused'));
-  };
+  function resume() {
+    if (!disposed) {
+      layers.forEach((element) => element.removeAttribute('data-environment-paused'));
+    }
+  }
   const controller = {
     start: resume,
     resume,
     pause() {
-      if (!disposed)
+      if (!disposed) {
         layers.forEach((element) => element.setAttribute('data-environment-paused', ''));
+      }
     },
     dispose() {
-      if (disposed) return;
+      if (disposed) {
+        return;
+      }
       disposed = true;
       layers.forEach((element) => element.remove());
       instances.delete(root);

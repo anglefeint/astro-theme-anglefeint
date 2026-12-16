@@ -20,7 +20,9 @@ const intros = {
 export function initHeroSignal(reduced) {
   const shell = document.querySelector('.hero-shell');
   const image = shell?.querySelector('.hero-base-image');
-  if (!image || reduced || !image.animate) return;
+  if (!image || reduced || !image.animate) {
+    return;
+  }
   const scope = createEffectScope('hero-signal');
   const outline = shell.querySelector('.hero-outline');
   const beam = shell.querySelector('.hero-beam');
@@ -29,79 +31,146 @@ export function initHeroSignal(reduced) {
   let pending = true;
   let visible = !window.IntersectionObserver;
   let revision = 0;
-  let cleanup, resolveReplay;
-  const animations = new Set();
-  const settleReplay = () => {
-    resolveReplay?.();
-    resolveReplay = undefined;
-  };
-  const finish = () => {
-    cleanup?.();
-    cleanup = undefined;
-    outline.style.backgroundImage = '';
-    settleReplay();
-  };
-  const stop = () => {
+  const playback = createPlayback({ stack, beam, outline });
+  function stop() {
     revision++;
-    for (const animation of animations) animation.cancel();
-    animations.clear();
-    finish();
-  };
-  const animate = (target, frames, duration, delay = 0, easing = 'linear') => {
-    const animation = target.animate(frames, { duration, delay, easing, fill: 'backwards' });
-    animations.add(animation);
-    animation.onfinish = animation.oncancel = () => {
-      if (animations.delete(animation) && !animations.size) finish();
-    };
-  };
-  const canPlay = () => visible && !document.hidden && image.naturalWidth > 0;
-  const play = async () => {
-    if (!pending || !canPlay()) return;
+    playback.cancel();
+  }
+  function canPlay() {
+    return !scope.disposed && visible && !document.hidden && image.naturalWidth > 0;
+  }
+  async function play() {
+    if (!pending || !canPlay()) {
+      return;
+    }
     intro ??= intros[nextInSession('article-hero', Object.keys(intros))];
     pending = false;
     const ticket = revision;
     if (intro.needsEdge && image.dataset.edgeSources) {
       const url = await loadEdge(image);
-      if (ticket !== revision) return;
-      if (!canPlay()) {
-        pending = true;
-        settleReplay();
+      if (ticket !== revision) {
         return;
       }
-      if (url) outline.style.backgroundImage = 'url(' + JSON.stringify(url) + ')';
+      if (!canPlay()) {
+        pending = true;
+        playback.settleReplay();
+        return;
+      }
+      if (url) {
+        outline.style.backgroundImage = 'url(' + JSON.stringify(url) + ')';
+      }
     }
-    cleanup = intro.run({ stack, beam, outline, animate });
-  };
-  const sync = () => {
+    playback.start(intro);
+  }
+  function sync() {
     // A queued or paused cover must not lock the article controls offscreen.
-    if (!canPlay()) settleReplay();
-    for (const animation of animations) {
-      if (animation.playState === 'finished') continue;
-      if (!visible || document.hidden) animation.pause();
-      else if (animation.playState === 'paused') animation.play();
+    if (!canPlay()) {
+      playback.settleReplay();
     }
+    playback.sync(visible && !document.hidden);
     void play();
-  };
-  const replay = () => {
+  }
+  function replay() {
+    if (scope.disposed) {
+      return;
+    }
     stop();
     pending = true;
-    if (!canPlay()) return;
-    return new Promise((resolve) => {
-      resolveReplay = resolve;
-      void play();
-    });
+    if (!canPlay()) {
+      return;
+    }
+    return playback.replay(play);
+  }
+  observeHero(
+    scope,
+    { image, stack },
+    {
+      play,
+      inView(value) {
+        visible = value;
+        sync();
+      },
+      sync,
+    }
+  );
+  scope.add(stop);
+  sync();
+  return { replay, dispose: scope.dispose };
+}
+
+function createPlayback({ stack, beam, outline }) {
+  let cleanup, resolveReplay;
+
+  function settleReplay() {
+    resolveReplay?.();
+    resolveReplay = undefined;
+  }
+  function finish() {
+    cleanup?.();
+    cleanup = undefined;
+    outline.style.backgroundImage = '';
+    settleReplay();
+  }
+
+  const animations = new Set();
+  function animate(target, frames, duration, ...timing) {
+    const [delay = 0, easing = 'linear'] = timing;
+    track(target.animate(frames, { duration, delay, easing, fill: 'backwards' }));
+  }
+  function track(animation) {
+    animations.add(animation);
+    function completeAnimation() {
+      if (animations.delete(animation) && !animations.size) {
+        finish();
+      }
+    }
+    animation.oncancel = completeAnimation;
+    animation.onfinish = completeAnimation;
+  }
+
+  function cancel() {
+    for (const animation of animations) {
+      animation.cancel();
+    }
+    animations.clear();
+    finish();
+  }
+  function sync(active) {
+    for (const animation of animations) {
+      if (animation.playState === 'finished') {
+        continue;
+      }
+      if (!active) {
+        animation.pause();
+      } else if (animation.playState === 'paused') {
+        animation.play();
+      }
+    }
+  }
+  return {
+    cancel,
+    sync,
+    settleReplay,
+    start(intro) {
+      cleanup = intro.run({ stack, beam, outline, animate });
+    },
+    replay(play) {
+      return new Promise((resolve) => {
+        resolveReplay = resolve;
+        void play();
+      });
+    },
   };
+}
+
+function observeHero(scope, { image, stack }, { play, inView, sync }) {
   scope.listen(image, 'load', play);
   scope.listen(document, 'visibilitychange', sync);
   if (window.IntersectionObserver) {
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
+      inView(entry.isIntersecting);
     });
     observer.observe(stack);
     scope.add(() => observer.disconnect());
   }
-  scope.add(stop);
-  sync();
-  return { replay, dispose: scope.dispose };
 }

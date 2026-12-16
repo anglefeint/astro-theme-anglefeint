@@ -2,16 +2,18 @@
 export function createDecoderClock() {
   let frame = 0,
     callback;
-  const tick = (now) => {
+  function tick(now) {
     frame = 0;
     callback?.(now);
-    if (callback && !frame) frame = requestAnimationFrame(tick);
-  };
-  const stop = () => {
+    if (callback && !frame) {
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function stop() {
     callback = undefined;
     cancelAnimationFrame(frame);
     frame = 0;
-  };
+  }
   return {
     enabled: true,
     subscribeFrame(next) {
@@ -19,7 +21,9 @@ export function createDecoderClock() {
       callback = next;
       frame = requestAnimationFrame(tick);
       return () => {
-        if (callback === next) stop();
+        if (callback === next) {
+          stop();
+        }
       };
     },
     dispose: stop,

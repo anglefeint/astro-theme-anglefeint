@@ -15,9 +15,25 @@ export function normalizeDataTerminal(input = {}) {
     },
     menu: input.menu ?? [],
   };
-  if (typeof config.enabled !== 'boolean' || typeof config.defaultTopic !== 'string')
+  if (typeof config.enabled !== 'boolean' || typeof config.defaultTopic !== 'string') {
     throw new Error('Invalid theme.dlData enabled/defaultTopic settings.');
-  for (const [name, path] of Object.entries(config.content)) {
+  }
+
+  validateContent(config.content);
+
+  if (!Array.isArray(config.menu)) {
+    throw new Error('theme.dlData.menu must be an array.');
+  }
+
+  if (config.topics !== undefined) {
+    applyTopics(config);
+  }
+
+  return config;
+}
+
+function validateContent(content) {
+  for (const [name, path] of Object.entries(content)) {
     if (
       typeof path !== 'string' ||
       !path.trim() ||
@@ -25,24 +41,29 @@ export function normalizeDataTerminal(input = {}) {
       path.includes('\\') ||
       path.split('/').some((segment) => segment === '..') ||
       /[:*?#[\]{}]/.test(path)
-    )
+    ) {
       throw new Error(`theme.dlData.content.${name} must be a project-relative directory.`);
-  }
-  if (!Array.isArray(config.menu)) throw new Error('theme.dlData.menu must be an array.');
-  if (config.topics !== undefined) {
-    if (!Array.isArray(config.topics)) throw new Error('theme.dlData.topics must be an array.');
-    for (const topic of config.topics) {
-      if (!topic?.id || !topic.title?.trim() || !Array.isArray(topic.records))
-        throw new Error('Each DL Data topic needs an id, title and records array.');
     }
-    config.menu = config.topics
-      .filter((topic) => topic.records.length)
-      .map(({ id, children }) => ({
-        id,
-        topicId: id,
-        children,
-      }));
-    if (!config.defaultTopic) config.defaultTopic = config.menu[0]?.id ?? '';
   }
-  return config;
+}
+
+function applyTopics(config) {
+  if (!Array.isArray(config.topics)) {
+    throw new Error('theme.dlData.topics must be an array.');
+  }
+  for (const topic of config.topics) {
+    if (!topic?.id || !topic.title?.trim() || !Array.isArray(topic.records)) {
+      throw new Error('Each DL Data topic needs an id, title and records array.');
+    }
+  }
+  config.menu = config.topics
+    .filter((topic) => topic.records.length)
+    .map(({ id, children }) => ({
+      id,
+      topicId: id,
+      children,
+    }));
+  if (!config.defaultTopic) {
+    config.defaultTopic = config.menu[0]?.id ?? '';
+  }
 }

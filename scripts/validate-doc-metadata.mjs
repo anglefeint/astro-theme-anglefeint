@@ -1,12 +1,11 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import matter from './parse-frontmatter.mjs';
-import { metadataStringIssues } from './doc-metadata-fields.mjs';
+import { listDocuments, resolveDocMetadata } from './doc-discovery.mjs';
+import { metadataArrayIssues, metadataStringIssues } from './doc-metadata-fields.mjs';
 
 const ROOT = process.cwd();
 const REQUIRED_FIELDS = ['doc_id', 'doc_role', 'doc_scope', 'update_triggers'];
-const ARRAY_FIELDS = ['doc_scope', 'update_triggers', 'audience', 'depends_on', 'sync_targets'];
 const ALLOWED_DOC_ROLES = new Set([
   'adapter-entry',
   'contributor-guide',
@@ -87,121 +86,143 @@ const ALLOWED_UPDATE_TRIGGERS = new Set([
 ]);
 const ALLOWED_AUDIENCES = new Set(['agent', 'maintainer', 'user']);
 
-const EXCLUDE_PREFIXES = [
-  'acceptance-results/',
-  'src/content/blog/',
-  'src/content/fragments/',
-  'src/content/dl-data/',
-  'public/images/',
-  '.cursor/workflows/',
-  '.cursor/skills/',
-  '.git/',
-  'node_modules/',
-  'dist/',
-];
+const issueTitles = {
+  missingMetadata: 'Missing metadata',
+  parseErrors: 'Frontmatter parse errors',
+  missingFields: 'Missing required fields',
+  wrongTypeFields: 'Wrong field format',
+  duplicateDocIds: 'Duplicate doc_id values',
+  invalidFieldValues: 'Invalid metadata values',
+  invalidRelations: 'Invalid metadata relations',
+  branchPolicyIssues: 'Branch policy issues',
+};
+function main() {
+  const files = listDocuments(ROOT);
 
-const EXCLUDE_FILES = new Set([]);
-const SIDECAR_ELIGIBLE_DOCS = new Set([
-  'README.md',
-  'README.zh-CN.md',
-  'README.ja.md',
-  'README.es.md',
-  'README.ko.md',
-  'README.pt-BR.md',
-  'README.de.md',
-  'README.ru.md',
-  'README.zh-Hant.md',
-  'packages/theme/README.md',
-]);
+  const issues = Object.fromEntries(Object.keys(issueTitles).map((key) => [key, []]));
+  const docIdToFile = new Map();
+  for (const file of files) {
+    checkDocument(file, docIdToFile, issues);
+  }
+  const branch = getBranchName();
+  issues.branchPolicyIssues = validateReadmeBranchPolicy(files, branch);
+  if (!Object.values(issues).some((items) => items.length)) {
+    console.log(`Doc metadata validation passed on branch '${branch}'.`);
+    console.log(`Scanned ${files.length} markdown files.`);
+    return;
+  }
 
-function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
-    if (name === 'node_modules') continue;
-    const abs = join(dir, name);
-    const rel = relative(ROOT, abs).replaceAll('\\', '/');
-    if (EXCLUDE_PREFIXES.some((prefix) => rel.startsWith(prefix))) continue;
-    const st = statSync(abs);
-    if (st.isDirectory()) {
-      walk(abs, out);
+  console.error(`Doc metadata validation failed on branch '${branch}'.`);
+
+  for (const [key, title] of Object.entries(issueTitles)) {
+    if (!issues[key].length) {
       continue;
     }
-    if (!rel.endsWith('.md') && !rel.endsWith('.mdc')) continue;
-    if (EXCLUDE_FILES.has(rel)) continue;
-    out.push(rel);
-  }
-  return out;
-}
-
-function parseDocFrontmatter(file, text) {
-  try {
-    const parsed = matter(text);
-    if (!parsed.matter || Object.keys(parsed.data).length === 0) {
-      return { ok: false, reason: 'missing-frontmatter' };
+    console.error('\n' + title + ':');
+    for (const item of issues[key]) {
+      console.error('- ' + item);
     }
-    return { ok: true, data: parsed.data };
-  } catch (error) {
-    return {
-      ok: false,
-      reason: 'parse-error',
-      error: error instanceof Error ? error.message : String(error),
-      file,
-    };
   }
+  process.exit(1);
 }
 
-function getSidecarPath(file) {
-  if (!SIDECAR_ELIGIBLE_DOCS.has(file)) return null;
-  return file.replace(/\.md$/u, '.meta.yaml');
-}
-
-function parseSidecarMetadata(file) {
-  const sidecarPath = getSidecarPath(file);
-  if (!sidecarPath || !existsSync(join(ROOT, sidecarPath))) {
-    return { ok: false, reason: 'missing-sidecar' };
-  }
-
-  try {
-    const sidecarText = readFileSync(sidecarPath, 'utf8');
-    const parsed = matter(`---\n${sidecarText}\n---`);
-    if (!parsed.data || Object.keys(parsed.data).length === 0) {
-      return { ok: false, reason: 'empty-sidecar', file: sidecarPath };
+function checkDocument(file, docIdToFile, issues) {
+  const { missingMetadata, parseErrors, wrongTypeFields, duplicateDocIds } = issues;
+  const metadata = resolveDocMetadata(ROOT, file);
+  if (!metadata.ok) {
+    if (metadata.reason === 'missing-metadata') {
+      missingMetadata.push(file);
+    } else {
+      parseErrors.push(`${file}: ${metadata.error ?? metadata.reason}`);
     }
-    return { ok: true, data: parsed.data, source: sidecarPath };
-  } catch (error) {
-    return {
-      ok: false,
-      reason: 'sidecar-parse-error',
-      error: error instanceof Error ? error.message : String(error),
-      file: sidecarPath,
-    };
+    return;
+  }
+  const parsed = metadata.data;
+  if (!parsed || typeof parsed !== 'object') {
+    missingMetadata.push(file);
+    return;
+  }
+
+  const docId = parsed.doc_id;
+  wrongTypeFields.push(...metadataStringIssues(parsed).map((issue) => `${file}: ${issue}`));
+  if (typeof docId === 'string' && docId.trim() !== '') {
+    const existingFile = docIdToFile.get(docId);
+    if (existingFile && existingFile !== file) {
+      duplicateDocIds.push(`${file}: duplicate doc_id '${docId}' already used by ${existingFile}`);
+    } else {
+      docIdToFile.set(docId, file);
+    }
+  }
+
+  checkFields(file, parsed, issues);
+  checkValues(file, parsed, issues.invalidFieldValues);
+  checkRelations(file, parsed, issues.invalidRelations);
+}
+function checkFields(file, parsed, { missingFields, wrongTypeFields }) {
+  for (const field of REQUIRED_FIELDS) {
+    if (!(field in parsed) || parsed[field] === '' || parsed[field] === undefined) {
+      missingFields.push(`${file}: missing field '${field}'`);
+    }
+  }
+  wrongTypeFields.push(...metadataArrayIssues(parsed).map((issue) => file + ': ' + issue));
+  if (parsed.source_of_truth !== undefined && typeof parsed.source_of_truth !== 'boolean') {
+    wrongTypeFields.push(
+      `${file}: field 'source_of_truth' should be a boolean, got '${typeof parsed.source_of_truth}'`
+    );
   }
 }
-
-function resolveDocMetadata(file, text) {
-  const parsedFrontmatter = parseDocFrontmatter(file, text);
-  if (parsedFrontmatter.ok) {
-    return { ok: true, data: parsedFrontmatter.data, source: 'frontmatter' };
+function checkValues(file, parsed, invalidFieldValues) {
+  if (
+    parsed.doc_role !== undefined &&
+    typeof parsed.doc_role === 'string' &&
+    !ALLOWED_DOC_ROLES.has(parsed.doc_role)
+  ) {
+    invalidFieldValues.push(`${file}: invalid doc_role '${parsed.doc_role}'`);
   }
 
-  if (parsedFrontmatter.reason !== 'missing-frontmatter') {
-    return parsedFrontmatter;
+  for (const [key, allowed] of [
+    ['doc_scope', ALLOWED_DOC_SCOPES],
+    ['update_triggers', ALLOWED_UPDATE_TRIGGERS],
+    ['audience', ALLOWED_AUDIENCES],
+  ]) {
+    if (!Array.isArray(parsed[key])) {
+      continue;
+    }
+    for (const value of parsed[key]) {
+      if (!allowed.has(value)) {
+        invalidFieldValues.push(`${file}: invalid ${key} value '${String(value)}'`);
+      }
+    }
   }
-
-  const parsedSidecar = parseSidecarMetadata(file);
-  if (parsedSidecar.ok) {
-    return parsedSidecar;
+}
+function checkRelations(file, parsed, invalidRelations) {
+  for (const relationField of ['depends_on', 'sync_targets']) {
+    const values = parsed[relationField];
+    if (!Array.isArray(values)) {
+      continue;
+    }
+    for (const value of values) {
+      if (typeof value !== 'string' || value.trim() === '') {
+        invalidRelations.push(
+          `${file}: field '${relationField}' contains non-string relation value`
+        );
+        continue;
+      }
+      const target = value.replaceAll('\\', '/');
+      if (!existsSync(join(ROOT, target))) {
+        invalidRelations.push(
+          `${file}: field '${relationField}' references missing path '${value}'`
+        );
+      }
+    }
   }
-
-  if (parsedSidecar.reason === 'sidecar-parse-error' || parsedSidecar.reason === 'empty-sidecar') {
-    return parsedSidecar;
-  }
-
-  return { ok: false, reason: 'missing-metadata' };
 }
 
 function getBranchName() {
   const r = spawnSync('git', ['branch', '--show-current'], { encoding: 'utf8' });
-  if (r.status !== 0) return 'unknown';
+  if (r.status !== 0) {
+    return 'unknown';
+  }
   return r.stdout.trim() || 'unknown';
 }
 
@@ -244,172 +265,6 @@ function validateReadmeBranchPolicy(files, branch) {
     }
   }
   return issues;
-}
-
-function main() {
-  const files = walk(ROOT).sort();
-  const missingMetadata = [];
-  const parseErrors = [];
-  const missingFields = [];
-  const wrongTypeFields = [];
-  const duplicateDocIds = [];
-  const invalidFieldValues = [];
-  const invalidRelations = [];
-  const docIdToFile = new Map();
-
-  for (const file of files) {
-    const text = readFileSync(file, 'utf8');
-    const metadata = resolveDocMetadata(file, text);
-    if (!metadata.ok) {
-      if (metadata.reason === 'missing-metadata') {
-        missingMetadata.push(file);
-      } else {
-        parseErrors.push(`${file}: ${metadata.error}`);
-      }
-      continue;
-    }
-    const parsed = metadata.data;
-    if (!parsed || typeof parsed !== 'object') {
-      missingMetadata.push(file);
-      continue;
-    }
-
-    const docId = parsed.doc_id;
-    wrongTypeFields.push(...metadataStringIssues(parsed).map((issue) => `${file}: ${issue}`));
-    if (typeof docId === 'string' && docId.trim() !== '') {
-      const existingFile = docIdToFile.get(docId);
-      if (existingFile && existingFile !== file) {
-        duplicateDocIds.push(
-          `${file}: duplicate doc_id '${docId}' already used by ${existingFile}`
-        );
-      } else {
-        docIdToFile.set(docId, file);
-      }
-    }
-
-    for (const field of REQUIRED_FIELDS) {
-      if (!(field in parsed) || parsed[field] === '' || parsed[field] === undefined) {
-        missingFields.push(`${file}: missing field '${field}'`);
-      }
-    }
-    for (const field of ARRAY_FIELDS) {
-      const value = parsed[field];
-      if (value !== undefined && !Array.isArray(value)) {
-        wrongTypeFields.push(`${file}: field '${field}' should be an array, got '${typeof value}'`);
-      }
-    }
-
-    if (parsed.source_of_truth !== undefined && typeof parsed.source_of_truth !== 'boolean') {
-      wrongTypeFields.push(
-        `${file}: field 'source_of_truth' should be a boolean, got '${typeof parsed.source_of_truth}'`
-      );
-    }
-
-    if (
-      parsed.doc_role !== undefined &&
-      typeof parsed.doc_role === 'string' &&
-      !ALLOWED_DOC_ROLES.has(parsed.doc_role)
-    ) {
-      invalidFieldValues.push(`${file}: invalid doc_role '${parsed.doc_role}'`);
-    }
-
-    if (Array.isArray(parsed.doc_scope)) {
-      for (const value of parsed.doc_scope) {
-        if (typeof value !== 'string' || !ALLOWED_DOC_SCOPES.has(value)) {
-          invalidFieldValues.push(`${file}: invalid doc_scope value '${String(value)}'`);
-        }
-      }
-    }
-
-    if (Array.isArray(parsed.update_triggers)) {
-      for (const value of parsed.update_triggers) {
-        if (typeof value !== 'string' || !ALLOWED_UPDATE_TRIGGERS.has(value)) {
-          invalidFieldValues.push(`${file}: invalid update_triggers value '${String(value)}'`);
-        }
-      }
-    }
-
-    if (Array.isArray(parsed.audience)) {
-      for (const value of parsed.audience) {
-        if (typeof value !== 'string' || !ALLOWED_AUDIENCES.has(value)) {
-          invalidFieldValues.push(`${file}: invalid audience value '${String(value)}'`);
-        }
-      }
-    }
-
-    for (const relationField of ['depends_on', 'sync_targets']) {
-      const values = parsed[relationField];
-      if (!Array.isArray(values)) continue;
-      for (const value of values) {
-        if (typeof value !== 'string' || value.trim() === '') {
-          invalidRelations.push(
-            `${file}: field '${relationField}' contains non-string relation value`
-          );
-          continue;
-        }
-        const target = value.replaceAll('\\', '/');
-        if (!existsSync(join(ROOT, target))) {
-          invalidRelations.push(
-            `${file}: field '${relationField}' references missing path '${value}'`
-          );
-        }
-      }
-    }
-  }
-
-  const branch = getBranchName();
-  const branchPolicyIssues = validateReadmeBranchPolicy(files, branch);
-
-  const hasError =
-    missingMetadata.length > 0 ||
-    parseErrors.length > 0 ||
-    missingFields.length > 0 ||
-    wrongTypeFields.length > 0 ||
-    duplicateDocIds.length > 0 ||
-    invalidFieldValues.length > 0 ||
-    invalidRelations.length > 0 ||
-    branchPolicyIssues.length > 0;
-
-  if (!hasError) {
-    console.log(`Doc metadata validation passed on branch '${branch}'.`);
-    console.log(`Scanned ${files.length} markdown files.`);
-    return;
-  }
-
-  console.error(`Doc metadata validation failed on branch '${branch}'.`);
-  if (missingMetadata.length) {
-    console.error('\nMissing metadata:');
-    for (const item of missingMetadata) console.error(`- ${item}`);
-  }
-  if (parseErrors.length) {
-    console.error('\nFrontmatter parse errors:');
-    for (const item of parseErrors) console.error(`- ${item}`);
-  }
-  if (missingFields.length) {
-    console.error('\nMissing required fields:');
-    for (const item of missingFields) console.error(`- ${item}`);
-  }
-  if (wrongTypeFields.length) {
-    console.error('\nWrong field format:');
-    for (const item of wrongTypeFields) console.error(`- ${item}`);
-  }
-  if (duplicateDocIds.length) {
-    console.error('\nDuplicate doc_id values:');
-    for (const item of duplicateDocIds) console.error(`- ${item}`);
-  }
-  if (invalidFieldValues.length) {
-    console.error('\nInvalid metadata values:');
-    for (const item of invalidFieldValues) console.error(`- ${item}`);
-  }
-  if (invalidRelations.length) {
-    console.error('\nInvalid metadata relations:');
-    for (const item of invalidRelations) console.error(`- ${item}`);
-  }
-  if (branchPolicyIssues.length) {
-    console.error('\nBranch policy issues:');
-    for (const item of branchPolicyIssues) console.error(`- ${item}`);
-  }
-  process.exit(1);
 }
 
 main();

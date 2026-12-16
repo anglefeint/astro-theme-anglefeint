@@ -24,7 +24,9 @@ async function main() {
       targetText = '';
     }
 
-    if (sourceText === targetText) continue;
+    if (sourceText === targetText) {
+      continue;
+    }
     changed.push(targetRel);
     if (!check) {
       await mkdir(path.dirname(targetPath), { recursive: true });
@@ -39,7 +41,9 @@ async function main() {
 
   if (check) {
     console.error('Adapter files are out of sync:');
-    for (const file of changed) console.error(`- ${file}`);
+    for (const file of changed) {
+      console.error(`- ${file}`);
+    }
     console.error(
       '\nThese files are generated from scripts/adapter-templates/* and should not be edited directly.'
     );
@@ -48,7 +52,9 @@ async function main() {
   }
 
   console.log('Updated adapter files:');
-  for (const file of changed) console.log(`- ${file}`);
+  for (const file of changed) {
+    console.log(`- ${file}`);
+  }
   console.log(
     '\nNote: these target files are generated from scripts/adapter-templates/*; local edits to them will be overwritten.'
   );

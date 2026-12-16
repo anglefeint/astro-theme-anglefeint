@@ -8,7 +8,9 @@ export function initFragmentsChrome() {
   const feed = document.querySelector('[data-fragments]');
   const heading = feed?.querySelector('.fragments-heading');
   const header = document.querySelector('body > header');
-  if (!feed || !heading || !header) return;
+  if (!feed || !heading || !header) {
+    return;
+  }
   const scope = createEffectScope('fragments-chrome');
   scope.add(
     bindCssMeasurements([

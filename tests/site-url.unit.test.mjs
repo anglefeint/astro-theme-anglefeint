@@ -50,8 +50,11 @@ test('site origin follows dotenv mode and process override without mutating the 
       'https://hosting.example'
     );
   } finally {
-    if (previous === undefined) delete process.env.PUBLIC_SITE_URL;
-    else process.env.PUBLIC_SITE_URL = previous;
+    if (previous === undefined) {
+      delete process.env.PUBLIC_SITE_URL;
+    } else {
+      process.env.PUBLIC_SITE_URL = previous;
+    }
     await rm(directory, { recursive: true, force: true });
   }
 });

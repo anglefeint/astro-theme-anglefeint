@@ -252,9 +252,11 @@ for (const [index, locale] of [
       `/${locale}/decoder/`
     );
     await expect(page.locator('.hacker-modal-body .decoder-full-link')).toHaveCount(0);
-    if (locale === 'en')
+    if (locale === 'en') {
       await expect(page.locator('.decoder-full-link')).toContainText('DECODER LAB');
-    else await expect(page.locator('.decoder-full-link')).not.toContainText('DECODER LAB');
+    } else {
+      await expect(page.locator('.decoder-full-link')).not.toContainText('DECODER LAB');
+    }
     await page.locator('[name="decoder-format"]').selectOption('url');
     await page.locator('[data-decoder-example]').click();
     await page.locator('.hacker-decoder-submit').click();
@@ -266,10 +268,11 @@ for (const [index, locale] of [
       await expect(page.locator(output)).not.toBeEmpty();
       if (kind === 'jwt') {
         await expect(page.locator('.hacker-decoder-status')).not.toHaveText(/undefined/);
-        if (locale !== 'en')
+        if (locale !== 'en') {
           await expect(page.locator('.hacker-decoder-status')).not.toContainText(
             'Signature not verified'
           );
+        }
       }
     }
     expect(
@@ -299,8 +302,11 @@ test('shared About window controls collapse, expand, restore and close every too
     const trigger = page.locator(`[data-modal="${id}"]`);
     await expect(trigger).toHaveCount(1);
     await trigger.click();
-    if (id === 'decryptor') await expect(page.locator('[data-decoder-entry]')).toBeVisible();
-    else await expect(page.locator('[data-decoder-entry]')).toBeHidden();
+    if (id === 'decryptor') {
+      await expect(page.locator('[data-decoder-entry]')).toBeVisible();
+    } else {
+      await expect(page.locator('[data-decoder-entry]')).toBeHidden();
+    }
     if (id === 'all-scripts') {
       await expect(page.locator('#hacker-modal-body .hacker-script-folder').first()).toBeVisible();
       await expect(

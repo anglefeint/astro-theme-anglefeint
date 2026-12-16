@@ -1,7 +1,7 @@
 import { fastUnit } from '../utils/random/index.js';
 import { createMaterials, resolvePassageQuality } from './matrix-passage/materials.js';
 import { createPassageScene } from './matrix-passage/scene.js';
-import { createPassageRenderer } from './matrix-passage/renderer.js';
+import { mountRenderer } from './matrix-passage/renderer.js';
 import { samplePassage, PASSAGE_DURATION_MS } from './matrix-passage/timeline.js';
 import { PASSAGE_PALETTES } from './matrix-passage/palettes.js';
 import { passageDoorRegion, passageReturnHit } from './matrix-passage/camera.js';
@@ -12,19 +12,18 @@ export function createMatrixCorridor(canvas, palette = 'matrix', viewport, mode 
     ? resolvePassageQuality(width, viewport.height, devicePixelRatio || 1)
     : undefined;
   const scene = createPassageScene(fastUnit, { mode, quality });
-  const render = createPassageRenderer(
-    canvas,
-    scene,
-    createMaterials(width, fastUnit, quality),
-    PASSAGE_PALETTES[palette] ?? PASSAGE_PALETTES.matrix,
-    viewport
-  );
-  const cameraState = (progress, look = {}) => {
+  const render = mountRenderer(canvas, scene, {
+    materials: createMaterials(width, fastUnit, quality),
+    palette: PASSAGE_PALETTES[palette] ?? PASSAGE_PALETTES.matrix,
+    viewport,
+  });
+  function cameraState(progress, look = {}) {
     const state = samplePassage(progress, scene.dimensions.end, scene.dimensions.floor);
     return { ...state, yaw: look.yaw ?? 0, pitch: state.pitch + (look.pitch ?? 0) };
-  };
-  const draw = (progress, elapsed = (progress * PASSAGE_DURATION_MS) / 1000, look) =>
-    render({ ...cameraState(progress, look), elapsed });
+  }
+  function draw(progress, elapsed = (progress * PASSAGE_DURATION_MS) / 1000, look) {
+    return render({ ...cameraState(progress, look), elapsed });
+  }
   draw.returnHit = (progress, look, u, v) =>
     passageReturnHit(
       cameraState(progress, look),
@@ -36,7 +35,9 @@ export function createMatrixCorridor(canvas, palette = 'matrix', viewport, mode 
   draw.dispose = render.dispose;
   let revealed = mode !== 'corridor';
   draw.reveal = () => {
-    if (revealed) return;
+    if (revealed) {
+      return;
+    }
     const courtyard = createPassageScene(fastUnit, { mode: 'oracle', quality });
     render.addGroups(courtyard.groups);
     revealed = true;

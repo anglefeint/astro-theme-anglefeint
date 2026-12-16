@@ -21,20 +21,31 @@ async function main() {
   const targets = [],
     options = { testFiles: [] };
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--confirmed') options.confirmed = true;
-    else if (args[i] === '--test') {
+    if (args[i] === '--confirmed') {
+      options.confirmed = true;
+    } else if (args[i] === '--test') {
       const file = args[++i];
-      if (!file || file.startsWith('--')) throw new Error('Missing --test path');
+      if (!file || file.startsWith('--')) {
+        throw new Error('Missing --test path');
+      }
       options.testFiles.push(file);
-    } else targets.push(args[i]);
+    } else {
+      targets.push(args[i]);
+    }
   }
-  if (!action || ['--help', '-h'].includes(action)) return console.log(usage);
+  if (!action || ['--help', '-h'].includes(action)) {
+    return console.log(usage);
+  }
   if (action === 'list') {
-    if (args.length) throw new Error('list takes no arguments.');
+    if (args.length) {
+      throw new Error('list takes no arguments.');
+    }
     console.log(JSON.stringify({ tools: npmReleaseTools, standalone: deliveryTools }, null, 2));
     return;
   }
-  if (!['plan', 'run'].includes(action)) throw new Error(`Unknown action: ${action}`);
+  if (!['plan', 'run'].includes(action)) {
+    throw new Error(`Unknown action: ${action}`);
+  }
   const plan = planNpmTools(targets);
   console.log(
     JSON.stringify(

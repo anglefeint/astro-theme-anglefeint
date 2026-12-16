@@ -11,7 +11,7 @@ import SiteIcons from './SiteIcons.astro';
 import { THEME_CONFIG } from '@anglefeint/user-config';
 import { custom, publicDir } from 'virtual:anglefeint-social';
 import { resolveSocialImage } from '../social/resolve.mjs';
-import { buildHeadLocaleState, buildJsonLdSchemas } from '../utils/head';
+import { buildHeadLocaleState, buildJsonLdSchemas, serializeJsonLd } from '../utils/head';
 import { SITE_AUTHOR, SITE_TITLE, SITE_URL } from '@anglefeint/site-config/site';
 import { localePath, getLocaleHreflang, type Locale } from '@anglefeint/site-i18n/config';
 import { THEME } from '@anglefeint/site-config/theme';
@@ -92,7 +92,6 @@ const jsonLdSchemas = buildJsonLdSchemas({
   tags,
   schema,
 });
-const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 ---
 
 <!-- Global Metadata -->

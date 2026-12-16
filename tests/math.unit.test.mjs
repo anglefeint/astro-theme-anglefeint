@@ -5,10 +5,12 @@ import { markdownToHtml, mdxToJs } from 'satteri';
 import markdown from '../packages/theme/src/markdown.mjs';
 import { hasMathMarkup } from '../packages/theme/src/utils/math-markup.ts';
 
-const options = (enabled = true) => ({
-  ...markdown({ enabled }).options,
-  fileURL: new URL('./math-test.md', import.meta.url),
-});
+function options(enabled = true) {
+  return {
+    ...markdown({ enabled }).options,
+    fileURL: new URL('./math-test.md', import.meta.url),
+  };
+}
 
 test('math renders inline and display expressions with accessible output', async () => {
   const { html } = await markdownToHtml(

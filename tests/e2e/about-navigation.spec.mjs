@@ -73,7 +73,9 @@ test('About border runner never creates horizontal scrolling and retains short-s
     const measurements = await page.locator('.about-navigation').evaluate((rail) => {
       const runner = rail.querySelector('.about-toc-runner');
       const orbit = runner.getAnimations()[0];
-      if (!orbit) throw new Error('Expected the border runner animation to be enabled');
+      if (!orbit) {
+        throw new Error('Expected the border runner animation to be enabled');
+      }
       orbit.pause();
       let maxHorizontalOverflow = 0;
       for (let time = 0; time <= 6000; time += 50) {

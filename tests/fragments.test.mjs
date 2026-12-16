@@ -29,8 +29,9 @@ test('fragments defaults preserve old projects; bounds and stable discussion IDs
     comments: { enabled: false },
   });
   assert.equal(defineThemeConfig({}).theme.fragments.enabled, false);
-  for (const pageSize of [0, -1, 101, 1.5, NaN])
+  for (const pageSize of [0, -1, 101, 1.5, NaN]) {
     assert.throws(() => fragmentSettings({ pageSize }));
+  }
   const entries = ['en/a', 'zh/a', 'en/nested/b'].map((id, index) => ({
     id,
     data: { id: index === 2 ? 'Other002' : 'Same0001', pubDate: new Date(`2026-11-${10 + index}`) },
@@ -45,7 +46,9 @@ test('fragments defaults preserve old projects; bounds and stable discussion IDs
   );
   assert.notEqual(fragmentTerm('Other002'), fragmentTerm('Same0001'));
   assert.throws(() => fragmentsForLocale([...entries, entries[0]], 'en'), /duplicate/);
-  for (const id of ['', '../a', 'with space', 'a/b']) assert.throws(() => fragmentTerm(id));
+  for (const id of ['', '../a', 'with space', 'a/b']) {
+    assert.throws(() => fragmentTerm(id));
+  }
 });
 
 test('fragment CLI defaults to all enabled locales with shared identity and preserves user files', async () => {
@@ -80,8 +83,11 @@ test('fragment CLI defaults to all enabled locales with shared identity and pres
     await assert.rejects(newFragment(['--locales', ', ,'], root), /Locales list is empty/);
     await assert.rejects(newFragment(['--unknown'], root), /Usage/);
   } finally {
-    if (previousLocales === undefined) delete process.env.ANGLEFEINT_LOCALES;
-    else process.env.ANGLEFEINT_LOCALES = previousLocales;
+    if (previousLocales === undefined) {
+      delete process.env.ANGLEFEINT_LOCALES;
+    } else {
+      process.env.ANGLEFEINT_LOCALES = previousLocales;
+    }
     await rm(root, { recursive: true, force: true });
   }
 });
@@ -156,8 +162,11 @@ test('fragment overrides match new-post precedence, normalize and bypass broken 
     await assert.rejects(newFragment([], root), /Cannot load locales/);
     await assert.rejects(newFragment(['--locales', '../fr'], root), /Invalid locale/);
   } finally {
-    if (previousLocales === undefined) delete process.env.ANGLEFEINT_LOCALES;
-    else process.env.ANGLEFEINT_LOCALES = previousLocales;
+    if (previousLocales === undefined) {
+      delete process.env.ANGLEFEINT_LOCALES;
+    } else {
+      process.env.ANGLEFEINT_LOCALES = previousLocales;
+    }
     await rm(root, { recursive: true, force: true });
   }
 });

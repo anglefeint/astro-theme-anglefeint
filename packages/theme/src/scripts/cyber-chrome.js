@@ -6,7 +6,9 @@ export function initCyberChrome() {
   cleanup?.();
   const main = document.querySelector('main.cyber-content');
   const header = document.querySelector('body > header');
-  if (!main || !header) return;
+  if (!main || !header) {
+    return;
+  }
   const scope = createEffectScope('cyber-chrome');
   scope.add(
     bindCssMeasurements([{ source: header, target: document.body, property: '--cyber-nav-height' }])

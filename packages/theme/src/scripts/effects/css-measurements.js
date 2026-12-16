@@ -8,18 +8,23 @@ export function bindCssMeasurements(bindings) {
     value: target.style.getPropertyValue(property),
     priority: target.style.getPropertyPriority(property),
   }));
-  const update = () => {
+  function update() {
     const rects = new Map();
     for (const { source, target, property, dimension = 'height' } of bindings) {
-      if (!rects.has(source)) rects.set(source, source.getBoundingClientRect());
+      if (!rects.has(source)) {
+        rects.set(source, source.getBoundingClientRect());
+      }
       const value = `${rects.get(source)[dimension]}px`;
-      if (target.style.getPropertyValue(property) !== value)
+      if (target.style.getPropertyValue(property) !== value) {
         target.style.setProperty(property, value);
+      }
     }
-  };
+  }
   const task = createFrameTask(update);
   const observer = new ResizeObserver(() => task.schedule());
-  for (const source of new Set(bindings.map((binding) => binding.source))) observer.observe(source);
+  for (const source of new Set(bindings.map((binding) => binding.source))) {
+    observer.observe(source);
+  }
   scope.listen(window, 'resize', () => task.schedule(), { passive: true });
   scope.listen(window, 'pageshow', () => task.schedule());
   scope.add(() => {
@@ -27,8 +32,11 @@ export function bindCssMeasurements(bindings) {
     observer.disconnect();
     bindings.forEach(({ target, property }, index) => {
       const { value, priority } = previous[index];
-      if (value) target.style.setProperty(property, value, priority);
-      else target.style.removeProperty(property);
+      if (value) {
+        target.style.setProperty(property, value, priority);
+      } else {
+        target.style.removeProperty(property);
+      }
     });
   });
   update();

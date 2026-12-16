@@ -10,12 +10,15 @@ export function summarizeMaintainerTiming(started, ended, stages) {
     end = started,
     overlaps = false;
   for (const [a, b] of intervals) {
-    if (a < end) overlaps = true;
+    if (a < end) {
+      overlaps = true;
+    }
     covered += Math.max(0, b - Math.max(end, a));
     end = Math.max(end, b);
   }
-  const sum = (key) =>
-    Number(stages.reduce((total, stage) => total + (stage[key] ?? 0), 0).toFixed(3));
+  function sum(key) {
+    return Number(stages.reduce((total, stage) => total + (stage[key] ?? 0), 0).toFixed(3));
+  }
   const wallSeconds = (ended - started) / 1000;
   return {
     wallSeconds: Number(wallSeconds.toFixed(3)),

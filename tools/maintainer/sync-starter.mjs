@@ -1,74 +1,58 @@
 /* global console, process */
+import { parseArgs, validateSyncBranches } from './starter-options.mjs';
 import { execFile } from 'node:child_process';
-import { access, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, realpath, writeFile } from 'node:fs/promises';
 import os from 'node:os';
-import { constants } from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import {
   REQUIRED_STARTER_MANAGED_FILES,
   STARTER_MANAGED_FILES as MANAGED_FILES,
-  STARTER_CONTENT_MANAGED_FILES,
-  STARTER_CONTENT_ROOT,
   STARTER_OBSOLETE_FILES,
-  starterSourcePath,
   STARTER_COVER_ROOT,
   starterCoverFiles,
 } from '../../scripts/starter-manifest.mjs';
 
-import { buildStarterPackage, starterPackageDrift } from '../../scripts/starter-package.mjs';
-import { readGitSnapshot } from '../../scripts/git-snapshot.mjs';
+import { buildStarterPackage } from '../../scripts/starter-package.mjs';
+
+import {
+  STARTER_PACKAGE_JSON,
+  STARTER_PACKAGE_LOCK,
+  STARTER_SYNC_FILES,
+  loadStarterSnapshots,
+  collectDrift,
+  snapshotJson,
+  themeRange,
+} from './starter-snapshots.mjs';
 import { checkStarterStatic } from '../../scripts/starter-static.mjs';
 import { auditDependencies } from '../../scripts/audit-dependencies.mjs';
 import { createMaintainerSession } from '../../scripts/maintainer-session.mjs';
+import {
+  cleanupGeneratedArtifacts,
+  cleanupUnexpectedStarterContent,
+  cleanupObsoleteStarterFiles,
+  writeManagedFilesFromRef,
+} from './starter-files.mjs';
+
+export { cleanupUnexpectedStarterContent };
+export {
+  readFromGitOrNullBuffer,
+  loadStarterSnapshots,
+  collectDrift,
+} from './starter-snapshots.mjs';
+
 let session;
 
 const execFileAsync = promisify(execFile);
 
-const STARTER_PACKAGE_JSON = 'package.json';
-const STARTER_PACKAGE_LOCK = 'package-lock.json';
-const THEME_PACKAGE_JSON = 'packages/theme/package.json';
-const STARTER_SYNC_FILES = [STARTER_PACKAGE_JSON, STARTER_PACKAGE_LOCK];
-const GENERATED_ARTIFACT_PATTERNS = [/^anglefeint-astro-theme-.*\.tgz$/];
-const STARTER_CONTENT_MANAGED_SET = new Set(STARTER_CONTENT_MANAGED_FILES);
-
-export function parseArgs(argv) {
-  const result = {
-    checkOnly: false,
-    push: false,
-    allowAnyBranch: false,
-    allowDirty: false,
-    from: 'main',
-    target: 'starter',
-    help: false,
-  };
-  for (const arg of argv) {
-    if (['--help', '-h'].includes(arg)) result.help = true;
-    else if (arg === '--check') result.checkOnly = true;
-    else if (arg === '--push') result.push = true;
-    else if (arg === '--allow-any-branch') result.allowAnyBranch = true;
-    else if (arg === '--allow-dirty') result.allowDirty = true;
-    else if (arg.startsWith('--from=') && arg.length > 7) result.from = arg.slice(7);
-    else if (arg.startsWith('--target=') && arg.length > 9) result.target = arg.slice(9);
-    else throw new Error('Unknown starter-sync argument: ' + arg);
-  }
-  return result;
-}
-
-export function validateSyncBranches(sourceRef, targetBranch) {
-  const normalize = (ref) => ref.replace(/^refs\/(?:heads|remotes)\//, '').replace(/^origin\//, '');
-  if (normalize(targetBranch) === 'main' || normalize(sourceRef) === normalize(targetBranch)) {
-    throw new Error(
-      '[maintainer:sync-starter] target must be a distribution branch distinct from the source, never main.'
-    );
-  }
-}
-
+export { parseArgs, validateSyncBranches };
 function validateManagedCoverage() {
   const managed = new Set(MANAGED_FILES);
   const missing = REQUIRED_STARTER_MANAGED_FILES.filter((relPath) => !managed.has(relPath));
-  if (missing.length === 0) return;
+  if (missing.length === 0) {
+    return;
+  }
 
   throw new Error(
     `[maintainer:sync-starter] MANAGED_FILES is missing starter-required file(s):\n- ${missing.join('\n- ')}`
@@ -76,15 +60,21 @@ function validateManagedCoverage() {
 }
 
 async function run(command, args, options = {}) {
-  if (session) return session.run(command, args, options);
+  if (session) {
+    return session.run(command, args, options);
+  }
   const { cwd } = options;
   const [executable, finalArgs] = resolveCommand(command, args);
   const { stdout, stderr } = await execFileAsync(executable, finalArgs, {
     cwd,
     maxBuffer: 20 * 1024 * 1024,
   });
-  if (stdout.trim()) process.stdout.write(stdout);
-  if (stderr.trim()) process.stderr.write(stderr);
+  if (stdout.trim()) {
+    process.stdout.write(stdout);
+  }
+  if (stderr.trim()) {
+    process.stderr.write(stderr);
+  }
 }
 
 async function runSilent(command, args, options = {}) {
@@ -118,7 +108,9 @@ async function hasRef(ref) {
 async function resolveRefCandidates(name) {
   const candidates = [name, `origin/${name}`];
   for (const candidate of candidates) {
-    if (await hasRef(candidate)) return candidate;
+    if (await hasRef(candidate)) {
+      return candidate;
+    }
   }
   throw new Error(`[maintainer:sync-starter] cannot resolve ref "${name}".`);
 }
@@ -138,122 +130,15 @@ async function gitStatusPorcelain() {
 }
 
 async function ensureCleanWorktree(allowDirty) {
-  if (allowDirty) return;
+  if (allowDirty) {
+    return;
+  }
   const dirty = await gitStatusPorcelain();
   if (dirty) {
     throw new Error(
       '[maintainer:sync-starter] working tree is dirty. Commit/stash first, or pass --allow-dirty.'
     );
   }
-}
-
-export async function readFromGitOrNullBuffer(ref, filePath) {
-  return (await readGitSnapshot(process.cwd(), ref, [filePath])).read(filePath);
-}
-
-export async function loadStarterSnapshots({
-  root = process.cwd(),
-  from = 'main',
-  target = 'starter',
-} = {}) {
-  const sourcePaths = [
-    ...new Set([...MANAGED_FILES.map(starterSourcePath), STARTER_PACKAGE_JSON, THEME_PACKAGE_JSON]),
-  ];
-  const targetPaths = [...new Set([...MANAGED_FILES, ...STARTER_SYNC_FILES])];
-  const source = await readGitSnapshot(root, from, sourcePaths);
-  const destination = await readGitSnapshot(root, target, targetPaths);
-  return { source, destination };
-}
-
-function json(snapshot, file) {
-  const bytes = snapshot.read(file);
-  if (bytes === null) return null;
-  return JSON.parse(bytes.toString('utf8'));
-}
-
-function themeRange(snapshot) {
-  const pkg = json(snapshot, THEME_PACKAGE_JSON);
-  if (!pkg || !/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(pkg.version))
-    throw new Error('Invalid source theme version.');
-  return '^' + pkg.version;
-}
-
-async function fileExists(filePath) {
-  try {
-    await access(filePath, constants.F_OK);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-async function listRepoRootEntries(repoRoot) {
-  try {
-    const { readdir } = await import('node:fs/promises');
-    return await readdir(repoRoot);
-  } catch {
-    return [];
-  }
-}
-
-async function listLocalFiles(rootPath, baseRoot = rootPath) {
-  const { readdir } = await import('node:fs/promises');
-  if (!(await fileExists(rootPath))) return [];
-
-  const entries = await readdir(rootPath, { withFileTypes: true });
-  const files = [];
-
-  for (const entry of entries) {
-    const fullPath = path.join(rootPath, entry.name);
-    if (entry.isDirectory()) {
-      files.push(...(await listLocalFiles(fullPath, baseRoot)));
-      continue;
-    }
-    files.push(path.relative(baseRoot, fullPath).split(path.sep).join('/'));
-  }
-
-  return files;
-}
-
-async function cleanupGeneratedArtifacts(repoRoot) {
-  const removed = [];
-  for (const entry of await listRepoRootEntries(repoRoot)) {
-    if (!GENERATED_ARTIFACT_PATTERNS.some((pattern) => pattern.test(entry))) continue;
-    await rm(path.join(repoRoot, entry), { force: true, recursive: true });
-    removed.push(entry);
-  }
-  return removed;
-}
-
-export function collectDrift(source, destination) {
-  const changed = [];
-  for (const file of MANAGED_FILES) {
-    const a = source.read(starterSourcePath(file)),
-      b = destination.read(file);
-    if (a === null || b === null || !a.equals(b)) changed.push(file);
-  }
-  for (const file of STARTER_OBSOLETE_FILES) if (destination.files.has(file)) changed.push(file);
-  for (const file of destination.files.keys())
-    if (
-      file.startsWith(STARTER_CONTENT_ROOT + '/') &&
-      file.endsWith('.md') &&
-      !STARTER_CONTENT_MANAGED_SET.has(file)
-    )
-      changed.push(file);
-  const range = themeRange(source);
-  const pkg = json(destination, STARTER_PACKAGE_JSON);
-  if (
-    !pkg ||
-    starterPackageDrift(json(source, STARTER_PACKAGE_JSON), pkg, range).length ||
-    pkg.dependencies?.['@anglefeint/astro-theme'] !== range
-  )
-    changed.push(STARTER_PACKAGE_JSON);
-  const lock = json(destination, STARTER_PACKAGE_LOCK);
-  const version =
-    lock?.packages?.['node_modules/@anglefeint/astro-theme']?.version ??
-    lock?.dependencies?.['@anglefeint/astro-theme']?.version;
-  if (version !== range.slice(1)) changed.push(STARTER_PACKAGE_LOCK);
-  return [...new Set(changed)];
 }
 
 export async function preflightStarter({
@@ -272,51 +157,10 @@ export async function preflightStarter({
   };
 }
 
-async function writeManagedFilesFromRef(source, repoRoot) {
-  const changed = [];
-  for (const file of MANAGED_FILES) {
-    const bytes = source.read(starterSourcePath(file));
-    if (bytes === null) throw new Error('Missing managed source: ' + file);
-    const target = path.join(repoRoot, file);
-    const existing = (await fileExists(target)) ? await readFile(target) : null;
-    if (existing !== null && existing.equals(bytes)) continue;
-    await mkdir(path.dirname(target), { recursive: true });
-    await writeFile(target, bytes);
-    changed.push(file);
-  }
-  return changed;
-}
-
-async function cleanupObsoleteStarterFiles(repoRoot) {
-  const removed = [];
-  for (const relPath of STARTER_OBSOLETE_FILES) {
-    const fullPath = path.join(repoRoot, relPath);
-    if (!(await fileExists(fullPath))) continue;
-    await rm(fullPath, { force: true });
-    removed.push(relPath);
-  }
-  return removed;
-}
-
-export async function cleanupUnexpectedStarterContent(repoRoot) {
-  const contentRoot = path.join(repoRoot, STARTER_CONTENT_ROOT);
-  const files = await listLocalFiles(contentRoot, repoRoot);
-  const removed = [];
-
-  for (const relPath of files) {
-    if (!relPath.startsWith(`${STARTER_CONTENT_ROOT}/`) || !relPath.endsWith('.md')) continue;
-    if (STARTER_CONTENT_MANAGED_SET.has(relPath)) continue;
-    await rm(path.join(repoRoot, relPath), { force: true });
-    removed.push(relPath);
-  }
-
-  return removed;
-}
-
 async function sanitizeStarterPackageJson(repoRoot, sourceRef, expectedRange) {
   const pkgPath = path.join(repoRoot, 'package.json');
   const raw = await readFile(pkgPath, 'utf8');
-  const source = json(sourceRef, STARTER_PACKAGE_JSON);
+  const source = snapshotJson(sourceRef, STARTER_PACKAGE_JSON);
   const pkg = buildStarterPackage(source, JSON.parse(raw), expectedRange);
   const next = `${JSON.stringify(pkg, null, 2)}\n`;
   if (next !== raw) {
@@ -355,7 +199,9 @@ export async function commitStarterIfNeeded(sourceRef, changedFiles, repoRoot) {
       JSON.parse(await readFile(path.join(repoRoot, STARTER_COVER_ROOT, 'manifest.json'), 'utf8'))
     );
   } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
+    if (error.code !== 'ENOENT') {
+      throw error;
+    }
   }
   const staged = [
     ...new Set([...MANAGED_FILES, ...STARTER_SYNC_FILES, ...changedFiles, ...covers]),
@@ -370,8 +216,9 @@ export async function commitStarterIfNeeded(sourceRef, changedFiles, repoRoot) {
   ).stdout
     .split('\0')
     .filter(Boolean);
-  if (indexed.some((file) => !permitted.has(file)))
+  if (indexed.some((file) => !permitted.has(file))) {
     throw new Error('Unmanaged staged content blocks starter commit.');
+  }
   const tree = (await runSilent('git', ['write-tree'], { cwd: repoRoot })).stdout.trim();
   await run('git', ['commit', '-m', 'chore(starter): sync managed files from ' + sourceRef], {
     cwd: repoRoot,
@@ -382,10 +229,11 @@ export async function commitStarterIfNeeded(sourceRef, changedFiles, repoRoot) {
   const remaining = (
     await runSilent('git', ['status', '--porcelain'], { cwd: repoRoot })
   ).stdout.trim();
-  if (committed !== tree || remaining)
+  if (committed !== tree || remaining) {
     throw new Error(
       'Starter commit hooks changed tested files or left uncommitted content; inspect the retained worktree before pushing.'
     );
+  }
   return true;
 }
 
@@ -396,8 +244,9 @@ export async function createStarterWorktree(root, branch, expectedCommit) {
   );
   await run('git', ['worktree', 'add', '--', directory, branch], { cwd: root });
   const actual = (await runSilent('git', ['rev-parse', 'HEAD'], { cwd: directory })).stdout.trim();
-  if (actual !== expectedCommit)
+  if (actual !== expectedCommit) {
     throw new Error('Starter branch changed before worktree creation: ' + directory);
+  }
   return directory;
 }
 
@@ -407,18 +256,22 @@ export async function removeStarterWorktree(root, directory) {
   if (
     path.dirname(actual) !== temporary ||
     !path.basename(actual).startsWith('anglefeint-starter-worktree-')
-  )
+  ) {
     throw new Error('Unsafe starter worktree cleanup path.');
-  const normalize = (p) =>
-    process.platform === 'win32' ? path.resolve(p).toLowerCase() : path.resolve(p);
+  }
+
+  function normalize(p) {
+    return process.platform === 'win32' ? path.resolve(p).toLowerCase() : path.resolve(p);
+  }
   const registered = (
     await runSilent('git', ['worktree', 'list', '--porcelain', '-z'], { cwd: root })
   ).stdout
     .split('\0')
     .filter((line) => line.startsWith('worktree '))
     .map((line) => normalize(line.slice(9)));
-  if (!registered.includes(normalize(actual)))
+  if (!registered.includes(normalize(actual))) {
     throw new Error('Starter worktree is not registered to this repository.');
+  }
   // No force: retain unexpected files or a dirty worktree for inspection.
   await run('git', ['worktree', 'remove', '--', actual], { cwd: root });
 }
@@ -433,7 +286,9 @@ export function starterOperations(root) {
       const actual = (
         await runSilent('git', ['rev-parse', '--verify', ref + '^{commit}'], { cwd: root })
       ).stdout.trim();
-      if (actual !== commit) throw new Error('Source ref changed during starter delivery.');
+      if (actual !== commit) {
+        throw new Error('Source ref changed during starter delivery.');
+      }
     },
     auditDependencies: (cwd) =>
       session
@@ -455,8 +310,9 @@ export async function syncStarter(
   operations = starterOperations(root)
 ) {
   validateSyncBranches(sourceRef, targetBranch);
-  if (!allowAnyBranch && originalBranch !== sourceRef.replace(/^origin\//, ''))
+  if (!allowAnyBranch && originalBranch !== sourceRef.replace(/^origin\//, '')) {
     throw new Error('Run starter sync on its source branch.');
+  }
   const { source, destination } = await operations.snapshots({
     root,
     from: sourceRef,
@@ -473,10 +329,12 @@ export async function syncStarter(
       ...(await operations.cleanupObsoleteStarterFiles(directory)),
       ...(await operations.cleanupUnexpectedStarterContent(directory)),
     ];
-    if (await operations.sanitizeStarterPackageJson(directory, source, range))
+    if (await operations.sanitizeStarterPackageJson(directory, source, range)) {
       changed.push(STARTER_PACKAGE_JSON);
-    if (await operations.syncStarterThemeDependency(directory, range))
+    }
+    if (await operations.syncStarterThemeDependency(directory, range)) {
       changed.push(STARTER_PACKAGE_JSON);
+    }
     await operations.run('npm', ['update', '--prefer-online'], { cwd: directory });
     await operations.auditDependencies(directory);
     await operations.run('npm', ['run', 'check'], { cwd: directory });
@@ -533,7 +391,9 @@ async function runMain() {
     console.error(
       `[maintainer:sync-starter] starter drift detected (${drift.length} file(s)) against ${sourceRef}:`
     );
-    for (const relPath of drift) console.error(`- ${relPath}`);
+    for (const relPath of drift) {
+      console.error(`- ${relPath}`);
+    }
     // Preserve the failing check result while allowing main's finally to release the lock.
     process.exitCode = 1;
     return;
@@ -555,7 +415,7 @@ async function runMain() {
   console.log('[maintainer:sync-starter] sync + validation complete.');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href)
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch((error) => {
     console.error(error.message || error);
     console.error(
@@ -563,3 +423,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     );
     process.exit(1);
   });
+}

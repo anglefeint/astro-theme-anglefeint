@@ -11,30 +11,10 @@ function fixture(t) {
     timers = new Map(),
     progressWrites = [],
     messages = [];
-  let next = 0,
-    heightReads = 0,
+  let heightReads = 0,
     scrollHeight = 2000,
     disconnected = 0;
-  const viewport = Object.assign(new globalThis.EventTarget(), {
-    scrollY: 0,
-    innerHeight: 1000,
-    requestAnimationFrame(fn) {
-      const id = ++next;
-      frames.set(id, fn);
-      return id;
-    },
-    cancelAnimationFrame(id) {
-      frames.delete(id);
-    },
-    setTimeout(fn) {
-      const id = ++next;
-      timers.set(id, fn);
-      return id;
-    },
-    clearTimeout(id) {
-      timers.delete(id);
-    },
-  });
+  const viewport = createViewport(frames, timers);
   const root = {
     scrollTop: 0,
     get scrollHeight() {
@@ -71,8 +51,11 @@ function fixture(t) {
   t.after(() => {
     dispose();
     for (const [key, descriptor] of saved) {
-      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else delete globalThis[key];
+      if (descriptor) {
+        Object.defineProperty(globalThis, key, descriptor);
+      } else {
+        delete globalThis[key];
+      }
     }
   });
   return {
@@ -158,3 +141,27 @@ test('disposal cancels pending progress, toast timers and size observation', (t)
   f.flush();
   assert.equal(f.reads(), reads);
 });
+
+function createViewport(frames, timers) {
+  let next = 0;
+  return Object.assign(new globalThis.EventTarget(), {
+    scrollY: 0,
+    innerHeight: 1000,
+    requestAnimationFrame(fn) {
+      const id = ++next;
+      frames.set(id, fn);
+      return id;
+    },
+    cancelAnimationFrame(id) {
+      frames.delete(id);
+    },
+    setTimeout(fn) {
+      const id = ++next;
+      timers.set(id, fn);
+      return id;
+    },
+    clearTimeout(id) {
+      timers.delete(id);
+    },
+  });
+}

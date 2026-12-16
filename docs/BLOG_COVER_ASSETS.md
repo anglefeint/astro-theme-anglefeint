@@ -8,6 +8,8 @@ source_of_truth: true
 depends_on:
   [
     packages/theme/src/covers/prepare.mjs,
+    packages/theme/src/covers/sources.mjs,
+    packages/theme/src/covers/cache.mjs,
     packages/theme/src/covers/integration.mjs,
     packages/theme/src/covers/card-tones.mjs,
     packages/theme/src/covers/project.mjs,
@@ -77,14 +79,17 @@ Feed math CSS is included only if enabled and the current page's rendered cards 
 
 The image integration owns preparation, its cached manifest snapshot, the virtual-module adapter and Markdown processor configuration. The root integration only supplies the existing mathematics and Fragments enabled flags; it does not store image data or broker callbacks between modules. A snapshot updates once per preparation, rather than rebuilding all image data for every Markdown document.
 
-| Module                                          | Responsibility                                          | Dependency boundary                                                         |
-| ----------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `covers/project.mjs`                            | Read the feature flag for CLI preparation               | Project-config loading stays outside the source collector/encoder           |
-| `covers/fragment-sources.mjs`                   | Extract source references and resolve local paths       | Preparation/source inspection; no Satteri compiler or page renderer         |
-| `covers/fragment-markdown.mjs`                  | Adapt source references to stable Markdown markers      | Public Satteri plugin API; no image encoding or final page rendering        |
-| `covers/fragment-render.mjs`                    | Turn markers into final image HTML                      | HTML and supplied manifest only; no filesystem, Markdown parser or compiler |
-| `covers/responsive.mjs` and `covers/types.d.ts` | Shared image selection/srcset and manifest types        | No page markup, route queries or encoding; callers retain layout/priority   |
-| `covers/integration.mjs`                        | Coordinate the above at Astro/Vite lifecycle boundaries | State stays private; pages consume virtual data and rendering helpers       |
+| Module                                          | Responsibility                                                      | Dependency boundary                                                         |
+| ----------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `covers/sources.mjs`                            | Discover project images and resolve article and Fragment references | The collector reads source files without creating variants                  |
+| `covers/prepare.mjs`                            | Validate and prepare persistent variants                            | Keeps the CLI and integration entry points stable                           |
+| `covers/cache.mjs`                              | Check and write disposable edge and tone caches                     | Persistent manifests remain in the preparation module                       |
+| `covers/project.mjs`                            | Read the feature flag for CLI preparation                           | Project-config loading stays outside the source collector/encoder           |
+| `covers/fragment-sources.mjs`                   | Extract source references and resolve local paths                   | Preparation/source inspection; no Satteri compiler or page renderer         |
+| `covers/fragment-markdown.mjs`                  | Adapt source references to stable Markdown markers                  | Public Satteri plugin API; no image encoding or final page rendering        |
+| `covers/fragment-render.mjs`                    | Turn markers into final image HTML                                  | HTML and supplied manifest only; no filesystem, Markdown parser or compiler |
+| `covers/responsive.mjs` and `covers/types.d.ts` | Shared image selection/srcset and manifest types                    | No page markup, route queries or encoding; callers retain layout/priority   |
+| `covers/integration.mjs`                        | Coordinate the above at Astro/Vite lifecycle boundaries             | State stays private; pages consume virtual data and rendering helpers       |
 
 `utils/blog-cover.ts` remains the collection-filePath adapter for BlogCards/BlogPost and delegates selection to the same responsive helper. Feed priority remains in `utils/fragment-html.ts`; thumbnail sizes remain in FragmentSignal. These policies differ by context and do not belong in the encoder. The shared image store/encoder and its persisted-file contract remain unchanged.
 
@@ -118,7 +123,7 @@ Read-only diagnosis: `npx @anglefeint/astro-theme prepare-covers --check`. A che
 
 | Responsibility                                           | Source                                                                                                                             | Checks                                                                         |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Inventory, recipe, reuse and strict read-only validation | `packages/theme/src/covers/prepare.mjs`                                                                                            | `tests/blog-covers.unit.test.mjs`                                              |
+| Inventory, recipe, reuse and strict read-only validation | `packages/theme/src/covers/sources.mjs`, `packages/theme/src/covers/prepare.mjs`                                                   | `tests/blog-covers.unit.test.mjs`                                              |
 | Dev hook, virtual data, static asset copy                | `packages/theme/src/covers/integration.mjs`                                                                                        | unit hooks, watcher disposal and isolated static build                         |
 | Native image selection, dimensions and base URLs         | `packages/theme/src/utils/blog-cover.ts`, `components/BlogCards.astro`, `layouts/BlogPost.astro`, `scripts/blogpost/hero/index.js` | `tests/blog-covers-render.test.mjs`, `tests/article-hero-signal.unit.test.mjs` |
 | Fragment source/compiler/HTML boundaries                 | `packages/theme/src/covers/fragment-sources.mjs`, `fragment-markdown.mjs`, `fragment-render.mjs`, `utils/fragment-html.ts`         | `tests/fragment-images.unit.test.mjs`, `tests/fragment-images-render.test.mjs` |

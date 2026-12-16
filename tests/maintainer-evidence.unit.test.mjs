@@ -10,7 +10,9 @@ import { captureMaintainerEvidence } from '../scripts/maintainer-evidence.mjs';
 test('Git evidence distinguishes tracked edits, staged changes and untracked contents', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'anglefeint-evidence-git-'));
   const exec = promisify(execFile);
-  const git = (...args) => exec('git', args, { cwd: root });
+  function git(...args) {
+    return exec('git', args, { cwd: root });
+  }
   try {
     await git('init', '--quiet');
     await writeFile(path.join(root, 'source.js'), 'first');
@@ -28,7 +30,9 @@ test('Git evidence distinguishes tracked edits, staged changes and untracked con
       '-m',
       'fixture'
     );
-    const capture = () => captureMaintainerEvidence(root, { env: {} });
+    function capture() {
+      return captureMaintainerEvidence(root, { env: {} });
+    }
     const clean = await capture();
     assert.equal(clean.git.available, true);
     await writeFile(path.join(root, 'source.js'), 'second');
@@ -70,8 +74,9 @@ test('observational evidence detects input, environment and artifact changes wit
     assert.equal(first.artifacts.dist.sha256, same.artifacts.dist.sha256);
     assert.equal(first.artifacts.dist.entries, 18);
     const serialized = JSON.stringify(first);
-    for (const secret of ['dotenv-secret', 'private-site-value', 'auth-secret', 'NPM_TOKEN'])
+    for (const secret of ['dotenv-secret', 'private-site-value', 'auth-secret', 'NPM_TOKEN']) {
       assert.equal(serialized.includes(secret), false);
+    }
     await writeFile(path.join(root, 'package-lock.json'), 'second');
     const lock = await captureMaintainerEvidence(root, { env });
     assert.notEqual(first.inputsSha256, lock.inputsSha256);

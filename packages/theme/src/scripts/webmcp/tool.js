@@ -24,7 +24,7 @@ export function page(items, { offset = 0, limit = 10 }) {
 }
 
 // Validate at the execution boundary as well as describing arguments to the browser.
-export function tool(name, description, properties, required, run, readOnly = true) {
+export function tool({ name, description, properties, required, run, readOnly = true }) {
   return {
     name,
     description,
@@ -36,17 +36,21 @@ export function tool(name, description, properties, required, run, readOnly = tr
         typeof args !== 'object' ||
         Array.isArray(args) ||
         required.some((key) => !Object.hasOwn(args, key))
-      )
+      ) {
         throw new TypeError('Missing tool arguments');
+      }
       for (const [key, value] of Object.entries(args)) {
-        if (!Object.hasOwn(properties, key)) throw new TypeError('Unknown argument');
+        if (!Object.hasOwn(properties, key)) {
+          throw new TypeError('Unknown argument');
+        }
         const rule = properties[key];
         if (
           rule.type === 'string'
             ? typeof value !== 'string' || !value.trim() || value.length > rule.maxLength
             : !Number.isSafeInteger(value) || value < rule.minimum || value > rule.maximum
-        )
+        ) {
           throw new TypeError('Invalid ' + key);
+        }
       }
       return JSON.stringify(await run(args));
     },

@@ -16,14 +16,17 @@ export function createTitleReveal(target, prefersReducedMotion) {
       document.hidden ||
       !resolvedTitle ||
       typeof Intl.Segmenter !== 'function'
-    )
+    ) {
       return;
+    }
     const glyphs = Array.from(
       new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(resolvedTitle),
       (part) => part.segment
     );
     // Long customized labels stay immediate; keep the accessible name stable.
-    if (glyphs.length > 64) return;
+    if (glyphs.length > 64) {
+      return;
+    }
     const label = document.createElement('span');
     label.className = 'hacker-title-source';
     label.textContent = resolvedTitle;

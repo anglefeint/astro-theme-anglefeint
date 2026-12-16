@@ -2,7 +2,9 @@ const pending = new Map();
 
 // Keep successful styles for later activations; failed requests can be retried.
 export function loadStylesheet(href) {
-  if (pending.has(href)) return pending.get(href);
+  if (pending.has(href)) {
+    return pending.get(href);
+  }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = href;

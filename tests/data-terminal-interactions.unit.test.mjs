@@ -8,8 +8,9 @@ import { getDataLabels } from '../packages/theme/src/scripts/data-terminal/label
 import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
 function event(host, type, props = {}) {
   const value = new globalThis.Event(type, { cancelable: true });
-  for (const [key, item] of Object.entries(props))
+  for (const [key, item] of Object.entries(props)) {
     Object.defineProperty(value, key, { value: item });
+  }
   host.dispatchEvent(value);
   return value;
 }
@@ -139,10 +140,14 @@ test('map zoom buttons scale scroll bounds, preserve the centre and fit the whol
   assert.equal(viewport.scrollTop, 0);
   event(reset, 'click');
   assert.equal(canvas.style.transform, 'scale(1)');
-  for (let i = 0; i < 30; i++) event(plus, 'click');
+  for (let i = 0; i < 30; i++) {
+    event(plus, 'click');
+  }
   assert.equal(reset.textContent, '200%');
   assert.equal(plus.disabled, true);
-  for (let i = 0; i < 40; i++) event(minus, 'click');
+  for (let i = 0; i < 40; i++) {
+    event(minus, 'click');
+  }
   assert.equal(reset.textContent, '5%');
   assert.equal(minus.disabled, true);
   abort.abort();

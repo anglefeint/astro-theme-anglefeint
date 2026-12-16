@@ -6,7 +6,9 @@ const output = '.hacker-decoder-output';
 const status = '.hacker-decoder-status';
 const input = '[name="decoder-input"]';
 const utf8 = '你好 🐇\nA+B / café';
-const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+function encode(value) {
+  return Buffer.from(JSON.stringify(value)).toString('base64url');
+}
 const jwt = `${encode({ alg: 'none' })}.${encode({ sub: '你好', admin: false })}.`;
 const cases = [
   [
@@ -129,7 +131,9 @@ test('each address ecosystem and Bitcoin network has a valid matching Example', 
   for (const chain of ['evm', 'hyperevm', 'tron', 'btc']) {
     await page.locator('[name="decoder-chain"]').selectOption(chain);
     for (const network of chain === 'btc' ? ['mainnet', 'testnet', 'regtest'] : ['mainnet']) {
-      if (chain === 'btc') await page.locator('[name="decoder-network"]').selectOption(network);
+      if (chain === 'btc') {
+        await page.locator('[name="decoder-network"]').selectOption(network);
+      }
       await page.locator('[data-decoder-example]').click();
       await expect(page.locator(input)).not.toHaveValue('');
       await page.locator('.hacker-decoder-submit').click();

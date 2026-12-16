@@ -9,7 +9,9 @@ const exec = promisify(execFile);
 export function parseTree(buffer) {
   const files = new Map();
   for (const record of buffer.toString('utf8').split('\0')) {
-    if (!record) continue;
+    if (!record) {
+      continue;
+    }
     const tab = record.indexOf('\t');
     assert(tab > 0, 'Malformed Git tree record');
     const [mode, type, oid] = record.slice(0, tab).split(' ');
@@ -39,7 +41,9 @@ export function parseBlobs(buffer, ids) {
 }
 
 async function batch(root, ids) {
-  if (!ids.length) return Buffer.alloc(0);
+  if (!ids.length) {
+    return Buffer.alloc(0);
+  }
   return new Promise((resolve, reject) => {
     const child = spawn('git', ['cat-file', '--batch'], { cwd: root, windowsHide: true });
     const chunks = [],
@@ -48,15 +52,20 @@ async function batch(root, ids) {
     child.on('error', reject);
     child.stdout.on('data', (chunk) => {
       size += chunk.length;
-      if (size > 128 * 1024 * 1024) child.kill();
-      else chunks.push(chunk);
+      if (size > 128 * 1024 * 1024) {
+        child.kill();
+      } else {
+        chunks.push(chunk);
+      }
     });
     child.stderr.on('data', (chunk) => errors.push(chunk));
     child.stdin.on('error', reject);
     child.on('close', (code) => {
-      if (code !== 0 || size > 128 * 1024 * 1024)
+      if (code !== 0 || size > 128 * 1024 * 1024) {
         reject(new Error(`Git batch failed: ${Buffer.concat(errors).toString('utf8')}`));
-      else resolve(Buffer.concat(chunks));
+      } else {
+        resolve(Buffer.concat(chunks));
+      }
     });
     child.stdin.end(ids.join('\n') + '\n');
   });
@@ -75,7 +84,9 @@ export async function readGitSnapshot(root, ref, paths = [], { capture, readBatc
   const ids = new Set();
   for (const file of requested) {
     const entry = files.get(file);
-    if (!entry) continue;
+    if (!entry) {
+      continue;
+    }
     assert(
       entry.type === 'blob' && entry.mode !== '120000',
       `Unsupported managed Git file: ${file}`

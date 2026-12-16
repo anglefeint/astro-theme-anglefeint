@@ -40,8 +40,11 @@ test('blank frame loads keep waiting; a real source load completes once and canc
 test('timeout and error each stop waiting once; late load cannot falsely finish a failed source', () => {
   for (const fail of ['timeout', 'error']) {
     const f = fixture();
-    if (fail === 'timeout') f.timeout();
-    else f.frame.dispatchEvent(new globalThis.Event('error'));
+    if (fail === 'timeout') {
+      f.timeout();
+    } else {
+      f.frame.dispatchEvent(new globalThis.Event('error'));
+    }
     f.frame.dispatchEvent(new globalThis.Event('load'));
     f.timeout();
     assert.deepEqual(f.counts(), [0, 1]);

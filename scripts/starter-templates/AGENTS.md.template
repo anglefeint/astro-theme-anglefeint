@@ -44,6 +44,8 @@ Builds generate llms indexes and article Markdown automatically. Do not add a co
 
 The theme package owns standard routes, configuration defaults/types, i18n, effects and build integrations. Do not copy those implementations into this project or edit node_modules. Use src/site.config.ts and its personal src/settings modules, custom CSS and new custom pages for personal changes. Standard Home, Blog, Tags, About, Decoder, RSS and terminal paths are reserved; choose other paths for custom pages. Public configuration comes from @anglefeint/astro-theme/config.
 
+For 0.48.2 or later, inspect built files locally with `npx @anglefeint/astro-theme@0.48.2 doctor ai --json`. Add `--full` for all indexed documents. Only add `--live` if the owner requests a deployed-site check. Report static WebMCP checks separately from tool execution or actual search indexing. Deploy the generated `_headers` with the site.
+
 When upgrading, read the version notes in the CLI output and summarize relevant choices in the owner's language. From 0.44.1, consult `node_modules/@anglefeint/astro-theme/migrations.json` and the adjacent README if you missed the output. Use `npm run upgrade -- --check` for a read-only check. The guide selects notes by version alone. Check the owner’s settings before recommending changes. An upgrade request alone does not authorize optional changes.
 
 - `npx @anglefeint/astro-theme@latest config split --dry-run` previews moving supported inline settings into `src/settings/`. Keeping a single file is supported.

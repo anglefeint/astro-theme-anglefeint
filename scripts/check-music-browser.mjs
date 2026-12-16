@@ -1,5 +1,6 @@
 // Isolated real-Astro fixture: never edits the demo configuration or ships test audio.
 import assert from 'node:assert/strict';
+import { checkInitialState } from './lib/music-initial-state.mjs';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { build, preview } from 'astro';
@@ -12,7 +13,9 @@ const fixture = await mkdtemp(path.join(results, 'music-browser-'));
 const pages = path.join(fixture, 'src/pages');
 await mkdir(pages, { recursive: true });
 await mkdir(path.join(fixture, 'public/music'), { recursive: true });
-const source = (file) => path.relative(pages, path.join(root, file)).replaceAll('\\', '/');
+function source(file) {
+  return path.relative(pages, path.join(root, file)).replaceAll('\\', '/');
+}
 await writeFile(path.join(fixture, 'package.json'), '{"type":"module"}');
 await writeFile(
   path.join(pages, '[slug].astro'),
@@ -50,8 +53,9 @@ wav.writeUInt16LE(2, 32);
 wav.writeUInt16LE(16, 34);
 wav.write('data', 36);
 wav.writeUInt32LE(samples * 2, 40);
-for (let i = 0; i < samples; i++)
+for (let i = 0; i < samples; i++) {
   wav.writeInt16LE(Math.round(100 * Math.sin((i * 2 * Math.PI * 220) / 8000)), 44 + i * 2);
+}
 await writeFile(path.join(fixture, 'public/music/tone.wav'), wav);
 const config = {
   root: fixture,
@@ -98,49 +102,7 @@ try {
       ['collapsed', true],
       ['expanded', false],
     ]) {
-      const explicit = await browser.newContext({ viewport: { width, height: 900 } });
-      await explicit.addInitScript((savedCollapsed) => {
-        sessionStorage.setItem(
-          'anglefeint-music-v1',
-          JSON.stringify({
-            src: '/music/tone.wav',
-            collapsed: savedCollapsed,
-            shouldResume: false,
-          })
-        );
-      }, !collapsed);
-      const tab = await explicit.newPage();
-      await tab.goto(`${baseURL}/${route}/`);
-      await tab.waitForFunction(() => !document.querySelector('[data-action="expand"]').disabled);
-      assert.equal(
-        await tab.locator('[data-music-deck]').getAttribute('data-collapsed'),
-        String(collapsed)
-      );
-      assert.equal(
-        await tab.locator('[data-action="expand"]').getAttribute('aria-expanded'),
-        String(!collapsed)
-      );
-      if (!collapsed) {
-        await tab.setViewportSize({ width: width === 390 ? 1440 : 390, height: 900 });
-        assert.equal(
-          await tab.locator('[data-music-deck]').getAttribute('data-collapsed'),
-          'false'
-        );
-        await tab.evaluate(() => {
-          window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
-          window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
-        });
-        assert.equal(
-          await tab.locator('[data-music-deck]').getAttribute('data-collapsed'),
-          'false'
-        );
-      }
-      await tab.locator('[data-action="expand"]').click();
-      assert.equal(
-        await tab.locator('[data-music-deck]').getAttribute('data-collapsed'),
-        String(!collapsed)
-      );
-      await explicit.close();
+      await checkInitialState(browser, baseURL, { route, collapsed, width });
     }
   }
   checks.push(
@@ -164,20 +126,25 @@ try {
       return audio;
     };
   });
-  const go = (slug) => page.goto(`${baseURL}/${slug}/`);
-  const ready = () =>
-    page.waitForFunction(
+  function go(slug) {
+    return page.goto(`${baseURL}/${slug}/`);
+  }
+  function ready() {
+    return page.waitForFunction(
       () =>
         document.querySelector('[data-music-deck]')?.dataset.ready === 'true' &&
         !document.querySelector('[data-action="play"]').disabled
     );
-  const status = (value) =>
-    page.waitForFunction(
+  }
+  function status(value) {
+    return page.waitForFunction(
       (value) => document.querySelector('[data-music-deck]')?.dataset.status === value,
       value
     );
-  const saved = () =>
-    page.evaluate(() => JSON.parse(sessionStorage.getItem('anglefeint-music-v1')));
+  }
+  function saved() {
+    return page.evaluate(() => JSON.parse(sessionStorage.getItem('anglefeint-music-v1')));
+  }
   await go('en');
   await ready();
   assert.equal(await page.evaluate(() => window['__audioRequests']), 0);
@@ -413,6 +380,9 @@ try {
   await server?.stop();
   assert.equal(path.dirname(fixture), results);
   assert.ok(path.basename(fixture).startsWith('music-browser-'));
-  if (success) await rm(fixture, { recursive: true, force: true });
-  else console.error(`Failed fixture retained: ${fixture}`);
+  if (success) {
+    await rm(fixture, { recursive: true, force: true });
+  } else {
+    console.error(`Failed fixture retained: ${fixture}`);
+  }
 }

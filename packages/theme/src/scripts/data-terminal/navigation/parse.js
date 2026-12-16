@@ -16,7 +16,9 @@ export function parseRoute(url, base) {
   const split = hash.indexOf('?');
   const [name, segment, extra] = (split < 0 ? hash : hash.slice(0, split)).split('/');
   const fallback = { pane: pathId ? 'files' : 'directory', currentId: pathId };
-  if (!panes.has(name) || extra !== undefined) return fallback;
+  if (!panes.has(name) || extra !== undefined) {
+    return fallback;
+  }
   const params = new URLSearchParams(split < 0 ? '' : hash.slice(split + 1));
   try {
     return {
@@ -38,26 +40,13 @@ export function resolveRoute(
   { records, topics, knowledge, initialId, defaultCategory, siteSearch }
 ) {
   const state = initialState(records, route.currentId || initialId);
-  if (!route.currentId) state.category = defaultCategory ?? topics[0]?.category ?? state.category;
-  const category = route.category;
-  if (
-    category !== undefined &&
-    (category === '' ||
-      category === 'user-' ||
-      topics.some((t) => t.category === category) ||
-      records.some((r) => r.category === category))
-  )
-    state.category = category;
-  if (route.cwd === '/') state.category = '';
-  state.cwd =
-    route.cwd === '/'
-      ? '/'
-      : route.cwd === '/home' && state.category === 'user-'
-        ? '/home'
-        : directoryPath(state.category);
+
+  resolveDirectory(state, route, { records, topics, defaultCategory });
   state.atlasView = route.atlasView || '';
   state.nodeId = route.nodeId || '';
-  if (state.nodeId) state.recordFilter = recordsForNode(records, knowledge, state.nodeId);
+  if (state.nodeId) {
+    state.recordFilter = recordsForNode(records, knowledge, state.nodeId);
+  }
   if (route.query && siteSearch) {
     state.mode = 'search';
     state.query = route.query;
@@ -65,7 +54,35 @@ export function resolveRoute(
     state.currentId = route.currentId || '';
   }
   const matches = visibleRecords(records, state);
-  if (!matches.some((r) => r.recordId === state.currentId))
+  if (!matches.some((r) => r.recordId === state.currentId)) {
     state.currentId = matches[0]?.recordId || '';
+  }
   return state;
+}
+
+function resolveDirectory(state, route, { records, topics, defaultCategory }) {
+  if (!route.currentId) {
+    state.category = defaultCategory ?? topics[0]?.category ?? state.category;
+  }
+  const category = route.category;
+  if (
+    category !== undefined &&
+    (category === '' ||
+      category === 'user-' ||
+      topics.some((t) => t.category === category) ||
+      records.some((r) => r.category === category))
+  ) {
+    state.category = category;
+  }
+
+  if (route.cwd === '/') {
+    state.category = '';
+    state.cwd = '/';
+    return;
+  }
+  if (route.cwd === '/home' && state.category === 'user-') {
+    state.cwd = '/home';
+    return;
+  }
+  state.cwd = directoryPath(state.category);
 }

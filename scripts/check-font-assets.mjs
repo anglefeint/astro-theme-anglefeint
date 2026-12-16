@@ -14,7 +14,9 @@ const missing = required.filter((rel) => !existsSync(path.join(process.cwd(), re
 
 if (missing.length > 0) {
   console.error('Missing required font assets:');
-  for (const rel of missing) console.error(`- ${rel}`);
+  for (const rel of missing) {
+    console.error(`- ${rel}`);
+  }
   console.error(
     '\nFix: restore the package-owned font assets; consumer public/fonts is not the theme runtime source.'
   );

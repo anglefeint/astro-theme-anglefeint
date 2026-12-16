@@ -17,12 +17,12 @@ test('pointer glow takes the latest sample once per frame and stops on abort', (
       frames.delete(key);
     },
   });
-  const flush = () => {
+  function flush() {
     assert.equal(frames.size, 1);
     const fn = frames.get(id);
     frames.clear();
     fn();
-  };
+  }
   const glow = {
     classList: new Set(),
     style: {
@@ -33,7 +33,9 @@ test('pointer glow takes the latest sample once per frame and stops on abort', (
   };
   const controller = new globalThis.AbortController();
   const move = mountHomeGlow(glow, controller.signal, viewport);
-  for (let i = 1; i <= 100; i++) move({ clientX: i, clientY: 200 });
+  for (let i = 1; i <= 100; i++) {
+    move({ clientX: i, clientY: 200 });
+  }
   flush();
   assert.deepEqual(writes, ['translate3d(100px, 200px, 0) scale(' + 225 / 384 + ')']);
   viewport.innerWidth = 600;

@@ -31,20 +31,12 @@ test('real starter doctor executes Astro check and build exactly once; a failed 
       path.join(root, 'src/site.config.ts'),
       'export const THEME_CONFIG = { theme: { enableAboutPage: false } };'
     );
-    const npmCli = path.join(root, 'npm-cli.js');
-    await writeFile(
-      npmCli,
-      `const fs = require('node:fs');
-const args = process.argv.slice(2).join(' ');
-fs.appendFileSync('calls', args + '\\n');
-if (args === 'run build' && process.env.DOCTOR_BUILD_FAIL) process.exit(7);
-`
-    );
+    const npmCli = await createNpmFixture(root);
     const env = { ...process.env, npm_execpath: npmCli, DOCTOR_BUILD_FAIL: '' };
     await exec(process.execPath, [cli, 'doctor'], { cwd: root, env });
     assert.equal(
       await readFile(path.join(root, 'calls'), 'utf8'),
-      'exec -- astro check\nrun build\n'
+      '--version\nexec --offline -- astro check\nrun build\n'
     );
     await assert.rejects(
       exec(process.execPath, [cli, 'doctor'], {
@@ -80,11 +72,7 @@ test('local and CI doctor prepare persistent covers; explicit check stays read-o
     await sharp({ create: { width: 400, height: 200, channels: 3, background: 'green' } })
       .png()
       .toFile(path.join(root, 'src/assets/blog/default-covers/cover.png'));
-    const npmCli = path.join(root, 'npm-cli.js');
-    await writeFile(
-      npmCli,
-      "require('node:fs').appendFileSync('calls', process.argv.slice(2).join(' ')+'\\n');"
-    );
+    const npmCli = await createNpmFixture(root);
     await exec(process.execPath, [cli, 'doctor'], {
       cwd: root,
       env: { ...process.env, CI: '', npm_execpath: npmCli },
@@ -110,7 +98,7 @@ test('local and CI doctor prepare persistent covers; explicit check stays read-o
     assert.ok((await readFile(image)).length > 0);
     assert.equal(
       await readFile(path.join(root, 'calls'), 'utf8'),
-      'exec -- astro check\nrun build\n'
+      '--version\nexec --offline -- astro check\nrun build\n'
     );
     await exec(process.execPath, [cli, 'prepare-covers', '--check'], {
       cwd: root,
@@ -121,3 +109,17 @@ test('local and CI doctor prepare persistent covers; explicit check stays read-o
     await rm(root, { recursive: true, force: true });
   }
 });
+
+async function createNpmFixture(root) {
+  const file = path.join(root, 'npm-cli.js');
+  await writeFile(
+    file,
+    `const fs = require('node:fs');
+const args = process.argv.slice(2).join(' ');
+fs.appendFileSync('calls', args + '\\n');
+if (args === '--version') console.log('11.0.0');
+if (args === 'run build' && process.env.DOCTOR_BUILD_FAIL) process.exit(7);
+`
+  );
+  return file;
+}

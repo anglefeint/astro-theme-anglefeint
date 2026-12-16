@@ -7,106 +7,20 @@ import { initAboutLauncher } from '../packages/theme/src/scripts/about/launcher.
 import { initAboutWindow } from '../packages/theme/src/scripts/about/window.js';
 import { loadStylesheet } from '../packages/theme/src/scripts/effects/stylesheet.js';
 
-class Node extends globalThis.EventTarget {
-  constructor() {
-    super();
-    this.attrs = new Map();
-    this.classes = new Set();
-    this.classList = {
-      add: (...names) => names.forEach((name) => this.classes.add(name)),
-      remove: (...names) => names.forEach((name) => this.classes.delete(name)),
-      contains: (name) => this.classes.has(name),
-      toggle: (name, on) => (on ? this.classes.add(name) : this.classes.delete(name)),
-    };
-    this.style = {};
-    this.dataset = {};
-    this.children = [];
-    this.one = new Map();
-    this.many = new Map();
-    this.textContent = '';
-    this.hidden = false;
-    this.inert = false;
-  }
-  querySelector(selector) {
-    return this.one.get(selector) || null;
-  }
-  querySelectorAll(selector) {
-    return this.many.get(selector) || [];
-  }
-  getAttribute(name) {
-    return this.attrs.get(name) ?? null;
-  }
-  setAttribute(name, value) {
-    this.attrs.set(name, String(value));
-  }
-  removeAttribute(name) {
-    this.attrs.delete(name);
-  }
-  toggleAttribute(name, on) {
-    if (on) this.setAttribute(name, '');
-    else this.removeAttribute(name);
-  }
-  append(...nodes) {
-    this.children.push(...nodes);
-  }
-  replaceChildren(...nodes) {
-    this.children = nodes;
-  }
-  focus() {
-    this.focused = true;
-  }
-  click() {
-    this.dispatchEvent(new globalThis.Event('click'));
-  }
-}
-
-function environment(t) {
-  const doc = new Node();
-  doc.body = new Node();
-  doc.head = new Node();
-  doc.createElement = () => new Node();
-  const ids = new Map();
-  doc.getElementById = (id) => ids.get(id) || null;
-  const win = new Node();
-  win.clearTimeout = globalThis.clearTimeout;
-  win.scrollY = 0;
-  const originals = new Map();
-  const cleanup = [];
-  const install = (name, value) => {
-    originals.set(name, Object.getOwnPropertyDescriptor(globalThis, name));
-    Object.defineProperty(globalThis, name, { configurable: true, writable: true, value });
-  };
-  install('document', doc);
-  install('window', win);
-  install('HTMLElement', Node);
-  install('requestAnimationFrame', () => 1);
-  install('cancelAnimationFrame', () => {});
-  win.setTimeout = globalThis.setTimeout;
-  win.requestAnimationFrame = globalThis.requestAnimationFrame;
-  win.cancelAnimationFrame = globalThis.cancelAnimationFrame;
-  install('matchMedia', () => ({ matches: true }));
-  install('location', { pathname: '/en/about/', hash: '' });
-  install('localStorage', { getItem: () => null, setItem() {} });
-  t.after(() => {
-    cleanup.forEach((dispose) => dispose());
-    originals.forEach((descriptor, name) => {
-      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
-      else delete globalThis[name];
-    });
-  });
-  return { doc, win, ids, install, cleanup };
-}
-const deferred = () => {
+import { Node, environment } from './fixtures/about-environment.mjs';
+function deferred() {
   let resolve, reject;
   const promise = new Promise((yes, no) => {
     resolve = yes;
     reject = no;
   });
   return { promise, resolve, reject };
-};
-const flush = async () => {
-  for (let i = 0; i < 8; i++) await Promise.resolve();
-};
+}
+async function flush() {
+  for (let i = 0; i < 8; i++) {
+    await Promise.resolve();
+  }
+}
 
 function modalFixture(t, load) {
   const env = environment(t);
@@ -138,7 +52,9 @@ function modalFixture(t, load) {
     load
   );
   env.cleanup.push(dispose);
-  const close = () => env.win.dispatchEvent(new globalThis.Event('pagehide'));
+  function close() {
+    return env.win.dispatchEvent(new globalThis.Event('pagehide'));
+  }
   return { ...env, overlay, body, button, other, close, dispose };
 }
 
@@ -188,7 +104,9 @@ test('decoder failure is readable and reopening retries; successful controllers 
     starts = 0,
     stops = 0;
   const f = modalFixture(t, async () => {
-    if (++loads === 1) throw new Error('offline');
+    if (++loads === 1) {
+      throw new Error('offline');
+    }
     return {
       createDecoderController: () => {
         creates++;
@@ -259,7 +177,9 @@ test('Oracle retries a failed request and restores page interaction on close', a
     plays = 0,
     stops = 0;
   const dispose = initOracle(async () => {
-    if (++loads === 1) throw new Error('offline');
+    if (++loads === 1) {
+      throw new Error('offline');
+    }
     return {
       prepareFont: async () => {},
       randomPassagePalette: () => 'green',
@@ -318,7 +238,7 @@ test('heading typing keeps full localized sizing text and only animates an aria-
   reduced();
 });
 
-test('window controls enable after binding and disable on disposal without hiding the bar', (t) => {
+test('window controls enable after binding and disable on disposal without hiding the bar', async (t) => {
   const { doc } = environment(t);
   const panel = new Node(),
     bar = new Node(),
@@ -339,6 +259,18 @@ test('window controls enable after binding and disable on disposal without hidin
   doc.one.set('[data-about-restore]', dock);
   doc.one.set('[data-about-open]', opener);
   const controller = initAboutWindow();
+  assert.equal(controller.complete('min'), 'minimize');
+  assert.deepEqual(await controller.command('maximize'), { lines: ['maximize → F11'] });
+  await controller.command('minimize');
+  assert.equal(dock.hidden, false);
+  assert.equal(panel.inert, true);
+  await controller.command('restore');
+  assert.equal(panel.inert, false);
+  await controller.command('close');
+  assert.equal(panel.hidden, true);
+  assert.equal(opener.hidden, false);
+  await controller.command('open');
+  assert.equal(panel.hidden, false);
   assert.ok(controls.every((button) => !button.disabled));
   assert.equal(bar.hidden, false);
   controller.dispose();
@@ -392,8 +324,8 @@ test('mobile launcher separates taps and drags, docks and releases the desktop s
   button.style.setProperty = (key, value) => (button.style[key] = value);
   button.style.removeProperty = (key) => delete button.style[key];
   button.setPointerCapture = (id) => assert.equal(id, 1);
-  const send = (type, clientX = 350, clientY = 520) =>
-    button.dispatchEvent(
+  function send(type, clientX = 350, clientY = 520) {
+    return button.dispatchEvent(
       Object.assign(new globalThis.Event(type, { cancelable: true }), {
         pointerId: 1,
         isPrimary: true,
@@ -403,6 +335,7 @@ test('mobile launcher separates taps and drags, docks and releases the desktop s
         detail: 1,
       })
     );
+  }
   const dispose = initAboutLauncher();
   assert.equal(tools.getAttribute('popover'), 'auto');
   send('pointerdown');

@@ -22,8 +22,11 @@ function fixture(t) {
   const dispose = mountPointerGlow(glow, { target });
   t.after(() => {
     dispose();
-    if (saved) Object.defineProperty(globalThis, 'window', saved);
-    else delete globalThis.window;
+    if (saved) {
+      Object.defineProperty(globalThis, 'window', saved);
+    } else {
+      delete globalThis.window;
+    }
   });
   return {
     target,

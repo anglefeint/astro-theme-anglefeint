@@ -89,7 +89,9 @@ test('integration registers the existing standard routes and rejects copied rout
       injected.map((route) => route.pattern),
       STANDARD_ROUTES.map(([pattern]) => pattern)
     );
-    for (const route of injected) assert((await readFile(route.entrypoint)).length);
+    for (const route of injected) {
+      assert((await readFile(route.entrypoint)).length);
+    }
     await writeFile(path.join(root, 'src/pages/index.astro'), '<p>custom home</p>');
     await assert.rejects(
       integration.hooks['astro:config:setup']({ config, injectRoute() {}, updateConfig() {} }),
@@ -154,9 +156,11 @@ test('upgrader skips intermediate versions, preserves user files and runs doctor
   const { root, files } = await fixture();
   const calls = [];
   try {
-    const run = async (args) => {
+    async function run(args) {
       calls.push(args);
-      if (args[0] === 'view') return JSON.stringify(metadata);
+      if (args[0] === 'view') {
+        return JSON.stringify(metadata);
+      }
       if (args[0] === 'install') {
         const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
         pkg.dependencies['@anglefeint/astro-theme'] = metadata.version;
@@ -167,14 +171,15 @@ test('upgrader skips intermediate versions, preserves user files and runs doctor
         await writeFile(path.join(root, 'package.json'), JSON.stringify(pkg));
       }
       return '';
-    };
+    }
     const result = await upgradeProject({ root, run, log() {} });
     assert.equal(result.version, '0.29.0');
     assert.deepEqual(calls.at(-1), ['run', 'doctor']);
     assert(calls.some((args) => args[1] === '@anglefeint/astro-theme@0.29.0'));
     for (const [name, value] of Object.entries(files)) {
-      if (name === 'package.json' || name === 'node_modules/@anglefeint/astro-theme/package.json')
+      if (name === 'package.json' || name === 'node_modules/@anglefeint/astro-theme/package.json') {
         continue;
+      }
       assert.equal(await readFile(path.join(root, name), 'utf8'), value, name);
     }
     assert.equal(
@@ -196,18 +201,24 @@ test('failed doctor restores dependency files and reinstalls previous dependenci
         log() {},
         run: async (args) => {
           calls.push(args);
-          if (args[0] === 'view') return JSON.stringify(metadata);
-          if (args[0] === 'install')
+          if (args[0] === 'view') {
+            return JSON.stringify(metadata);
+          }
+          if (args[0] === 'install') {
             await writeFile(path.join(root, 'package-lock.json'), 'new lock');
-          if (args[0] === 'run') throw new Error('build failure');
+          }
+          if (args[0] === 'run') {
+            throw new Error('build failure');
+          }
           return '';
         },
       }),
       /previous dependencies restored[\s\S]*Do not deploy dist/
     );
     assert.deepEqual(calls.at(-1), ['ci', '--ignore-scripts']);
-    for (const [name, value] of Object.entries(files))
+    for (const [name, value] of Object.entries(files)) {
       assert.equal(await readFile(path.join(root, name), 'utf8'), value, name);
+    }
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -216,7 +227,9 @@ test('failed doctor restores dependency files and reinstalls previous dependenci
 test('dry run is read-only and unsupported target/schema/host requirements stop before writes', async () => {
   const { root, files } = await fixture();
   try {
-    const run = async () => JSON.stringify(metadata);
+    async function run() {
+      return JSON.stringify(metadata);
+    }
     await upgradeProject({ root, check: true, run, log() {} });
     await assert.rejects(readdir(path.join(root, '.anglefeint')), { code: 'ENOENT' });
     for (const targetMetadata of [
@@ -224,10 +237,11 @@ test('dry run is read-only and unsupported target/schema/host requirements stop 
       { ...metadata, peerDependencies: { astro: '^99.0.0' } },
       { ...metadata, engines: { node: '>=99' } },
       { ...metadata, version: '0.26.0' },
-    ])
+    ]) {
       await assert.rejects(
         upgradeProject({ root, run: async () => JSON.stringify(targetMetadata), log() {} })
       );
+    }
     await assert.rejects(upgradeProject({ root, target: 'latest && echo bad', run }));
     await writeFile(path.join(root, 'pnpm-lock.yaml'), 'owned');
     await assert.rejects(upgradeProject({ root, run }), /Conflicting lockfiles/);
@@ -250,14 +264,14 @@ test('an incompatible Astro host sees the applicable prerequisite before any ins
   const { root } = await fixture();
   try {
     const lines = [];
-    const run = async (args) => {
+    async function run(args) {
       assert.equal(args[0], 'view');
       return JSON.stringify({
         ...metadata,
         version: '0.37.0',
         peerDependencies: { astro: '^7.4.7' },
       });
-    };
+    }
     await assert.rejects(
       upgradeProject({ root, run, log: (line) => lines.push(line) }),
       /requires Astro/
@@ -277,28 +291,11 @@ test('upgrade guide uses only the open-closed version range and pins full comman
     const inline = 'export default { theme: {} };';
     await writeFile(config, inline);
     await writeFile(path.join(root, 'AGENTS.md'), 'Personal rules');
-    const report = async (from, version, check = true) => {
-      await writeFile(installed, JSON.stringify({ version: from }));
-      const lines = [];
-      await upgradeProject({
-        root,
-        check,
-        log: (line) => lines.push(line),
-        run: async (args) => {
-          if (args[0] === 'view') return JSON.stringify({ ...metadata, version });
-          assert.equal(check, false);
-          if (args[0] === 'install') {
-            await writeFile(installed, JSON.stringify({ version }));
-            const pkg = JSON.parse(files['package.json']);
-            pkg.dependencies['@anglefeint/astro-theme'] = version;
-            await writeFile(path.join(root, 'package.json'), JSON.stringify(pkg));
-          }
-          return '';
-        },
-      });
-      return lines.filter((line) => line.startsWith('[')).join('\n');
-    };
-    const versions = (text) => [...text.matchAll(/^\[([\d.]+)\]/gm)].map((match) => match[1]);
+    const report = createUpgradeReporter(root, installed, files);
+    const diagnostics = await report('0.48.1', '0.48.2');
+    assert.deepEqual(versions(diagnostics), ['0.48.2']);
+    assert.ok(diagnostics.includes('npx @anglefeint/astro-theme@0.48.2 doctor ai --json'));
+    assert.ok(diagnostics.includes('npx @anglefeint/astro-theme@0.48.2 doctor ai --live'));
     const sharedSearch = await report('0.47.0', '0.48.0');
     assert.deepEqual(versions(sharedSearch), ['0.48.0']);
     assert.match(sharedSearch, /search_site/);
@@ -322,8 +319,9 @@ test('upgrade guide uses only the open-closed version range and pins full comman
     await mkdir(dir);
     const modular = "import { theme } from './settings/theme';";
     await writeFile(config, modular);
-    for (const name of ['cyberpunk', 'cypherpunk', 'communist-espionage'])
+    for (const name of ['cyberpunk', 'cypherpunk', 'communist-espionage']) {
       await writeFile(path.join(dir, name + '.json'), '{}');
+    }
     assert.equal(await report('0.42.0', '0.45.0'), preview);
     assert.equal(await report('0.42.0', '0.45.0', false), preview);
 
@@ -363,3 +361,33 @@ test('upgrade guide uses only the open-closed version range and pins full comman
     await rm(root, { recursive: true, force: true });
   }
 });
+
+function createUpgradeReporter(root, installed, files) {
+  return async function report(from, version, check = true) {
+    await writeFile(installed, JSON.stringify({ version: from }));
+    const lines = [];
+    await upgradeProject({
+      root,
+      check,
+      log: (line) => lines.push(line),
+      run: async (args) => {
+        if (args[0] === 'view') {
+          return JSON.stringify({ ...metadata, version });
+        }
+        assert.equal(check, false);
+        if (args[0] === 'install') {
+          await writeFile(installed, JSON.stringify({ version }));
+          const pkg = JSON.parse(files['package.json']);
+          pkg.dependencies['@anglefeint/astro-theme'] = version;
+          await writeFile(path.join(root, 'package.json'), JSON.stringify(pkg));
+        }
+        return '';
+      },
+    });
+    return lines.filter((line) => line.startsWith('[')).join('\n');
+  };
+}
+
+function versions(text) {
+  return [...text.matchAll(/^\[([\d.]+)\]/gm)].map((match) => match[1]);
+}

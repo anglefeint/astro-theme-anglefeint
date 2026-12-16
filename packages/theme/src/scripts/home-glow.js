@@ -2,7 +2,9 @@ import { createFrameTask } from './effects/frame-task.js';
 
 // Match the original CSS circle: transparent at 45% of the farthest corner.
 export function mountHomeGlow(glow, signal, viewport = window) {
-  if (!glow) return;
+  if (!glow) {
+    return;
+  }
   let x,
     y,
     active = false;
@@ -20,13 +22,17 @@ export function mountHomeGlow(glow, signal, viewport = window) {
   viewport.addEventListener(
     'resize',
     () => {
-      if (x !== undefined) task.schedule();
+      if (x !== undefined) {
+        task.schedule();
+      }
     },
     { signal }
   );
   signal.addEventListener('abort', task.dispose, { once: true });
   return (event) => {
-    if (x === event.clientX && y === event.clientY) return;
+    if (x === event.clientX && y === event.clientY) {
+      return;
+    }
     x = event.clientX;
     y = event.clientY;
     task.schedule();

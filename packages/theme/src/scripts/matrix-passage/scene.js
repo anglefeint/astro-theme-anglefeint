@@ -10,7 +10,9 @@ import { buildAttachments } from './attachments.js';
 import { createWallSignals, createDoorSignals } from './wall-signals.js';
 
 export function createPassageScene(random = fastUnit, { mode = 'full', quality } = {}) {
-  const geometry = () => createGeometry(9, undefined, quality);
+  function geometry() {
+    return createGeometry(9, undefined, quality);
+  }
   const dimensions = { top: -1.9, floor: 1.35, half: 1.05, end: 6, doorTop: -1.5, doorHalf: 0.93 };
   const environment = geometry();
   const corridorWalls = geometry();

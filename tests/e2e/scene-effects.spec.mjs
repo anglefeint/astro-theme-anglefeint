@@ -27,23 +27,29 @@ for (const width of [1280, 390]) {
   });
 }
 
-for (const [route, left, right, opacity] of [
-  ['blog', '12s', '24s', '1'],
-  ['tags', '18s', '30s', '0.42'],
-]) {
-  test(`${route} keeps its viewport spotlight and scene timing`, async ({ page }) => {
-    await page.goto(`/en/${route}/`);
-    const light = page.locator('[data-cyber-spotlight]');
-    await expect(light).toHaveCSS('position', 'fixed');
-    await expect(light).toHaveCSS('z-index', '5');
-    await expect(light).toHaveCSS('opacity', opacity);
-    await expect(light.locator('.cyber-spotlight-tl')).toHaveCSS('animation-duration', left);
-    await expect(light.locator('.cyber-spotlight-tr')).toHaveCSS('animation-duration', right);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(light.locator('.cyber-spotlight-tl')).toHaveCSS('animation-name', 'none');
-    await expect(light.locator('.cyber-spotlight-tr')).toHaveCSS('animation-name', 'none');
-  });
-}
+test('About mounts the viewport searchlights on demand and releases them on toggle', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/en/about/');
+  const toggle = page.locator('[data-about-spotlight-toggle]');
+  const light = page.locator('[data-cyber-spotlight]');
+  await expect(light).toHaveCount(0);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(light).toHaveCount(1);
+  await expect(light).toHaveCSS('position', 'fixed');
+  await expect(light).toHaveCSS('z-index', '5');
+  await expect(light).toHaveCSS('opacity', '1');
+  await expect(light.locator('.cyber-spotlight-tl')).toHaveCSS('animation-duration', '12s');
+  await expect(light.locator('.cyber-spotlight-tr')).toHaveCSS('animation-duration', '24s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(light.locator('.cyber-spotlight-tl')).toHaveCSS('animation-name', 'none');
+  await expect(light.locator('.cyber-spotlight-tr')).toHaveCSS('animation-name', 'none');
+  await toggle.click();
+  await expect(light).toHaveCount(0);
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+});
 
 for (const width of [1280, 390]) {
   for (const route of ['blog', 'tags']) {
@@ -52,6 +58,7 @@ for (const width of [1280, 390]) {
     }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/en/${route}/`);
+      await expect(page.locator('[data-cyber-spotlight]')).toHaveCount(0);
       const rain = page.locator('[data-cyber-rain]');
       await expect(rain.locator('.cyber-rain-drop')).toHaveCount(48);
       await expect(page.locator('[data-cyber-dust]')).toHaveCount(0);

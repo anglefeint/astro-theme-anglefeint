@@ -1,6 +1,6 @@
 export function readAboutRuntimeConfig() {
-  var runtimeConfig = {};
-  var runtimeConfigEl = document.getElementById('hacker-runtime-config');
+  let runtimeConfig = {};
+  const runtimeConfigEl = document.getElementById('hacker-runtime-config');
   if (runtimeConfigEl && runtimeConfigEl.textContent) {
     try {
       runtimeConfig = JSON.parse(runtimeConfigEl.textContent);
@@ -13,7 +13,9 @@ export function readAboutRuntimeConfig() {
 
 export function isReducedMotion() {
   try {
-    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    return Boolean(
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
   } catch (_e) {
     return false;
   }

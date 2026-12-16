@@ -14,8 +14,11 @@ function storage(t, value) {
   const old = Object.getOwnPropertyDescriptor(globalThis, 'sessionStorage');
   Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value });
   t.after(() => {
-    if (old) Object.defineProperty(globalThis, 'sessionStorage', old);
-    else delete globalThis.sessionStorage;
+    if (old) {
+      Object.defineProperty(globalThis, 'sessionStorage', old);
+    } else {
+      delete globalThis.sessionStorage;
+    }
   });
 }
 
@@ -44,7 +47,9 @@ test('session rounds survive module reload, reject broken queues and keep unrela
   const picks = [first, ...Array.from({ length: 79 }, () => afterReload('cover', ids, random))];
   for (let i = 0; i < picks.length; i += 4) {
     assert.deepEqual(new Set(picks.slice(i, i + 4)), new Set(ids));
-    if (i) assert.notEqual(picks[i], picks[i - 1]);
+    if (i) {
+      assert.notEqual(picks[i], picks[i - 1]);
+    }
   }
   const key = [...data.keys()][0];
   data.set(key, '{');

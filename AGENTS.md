@@ -56,6 +56,10 @@ When asked to make the theme cooler, strengthen these identities and their cinem
 
 Before changing signature effects, identify the intended visual gain, compare against the existing effect in motion, and explain any tradeoff that reduces its presence. Do not introduce feature/configuration complexity merely to make the theme seem more capable. Keep setup simple and defaults expressive.
 
+## Code conventions
+
+Before writing or reviewing JavaScript, TypeScript or Astro scripts, follow the [module and function conventions](CONTRIBUTING.md#module-and-function-conventions). Apply them within the scope of the task. For JS/MJS, use [read-only module review](CONTRIBUTING.md#lint-and-review) to identify issues in changed code. Follow [local reasoning and size guidance](CONTRIBUTING.md#local-reasoning-and-size). Split by independently testable responsibility and keep state ownership clear. Avoid unrelated rewrites to satisfy numeric thresholds.
+
 ## Integration architecture (0.27.0)
 
 Standard routes and default configuration/i18n/build logic are package-owned under `packages/theme/src/routes`, `project` and `integration.mjs`. The starter is thin; do not add copied standard-page or adapter implementations to consumer projects. User articles/fragments, site-config values, music/images, custom pages and hosting settings must survive upgrades. The package's upgrade command supports standalone schema-1 projects with npm, pnpm, Yarn 1, Yarn 4 node_modules or Bun (text lockfile, Node runtime) and refuses old copied skeletons; those require a fresh-starter migration. Existing root config/i18n adapters are maintainer diagnostic fixtures, not shipped runtime ownership. Actual delivery status and verification belong in docs/releases/0.27.0.md.
@@ -89,6 +93,8 @@ Implemented behavior is defined by code. Documentation records it; when they dis
 6. `src/site.config.ts` (single composition entry) and the task-relevant `src/settings/` module
 
 ## Document Map
+
+- [Modular refactoring plan](docs/REFACTORING.md) — resume the current step, revise it as evidence changes and follow the document sync workflow.
 
 - `docs/AI_WORKFLOW.md`
   - Canonical AI workflow
@@ -128,6 +134,7 @@ npm run check:starter-static
 npm run check:workspace-link
 npm run check:integration
 npm run lint
+npm run lint:review
 npm run e2e:install
 npm run e2e
 npm run release:verify -- --help

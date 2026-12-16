@@ -34,13 +34,13 @@ function setup(t) {
   f.document.body.append(button);
   const menu = createShareMenu();
   f.cleanup.push(menu.dispose);
-  const event = (name, target, extra = {}) => {
+  function event(name, target, extra = {}) {
     const e = new globalThis.Event(name, { cancelable: true });
     Object.defineProperty(e, 'target', { value: target });
     Object.assign(e, extra);
     f.document.dispatchEvent(e);
     return e;
-  };
+  }
   return { ...f, button, menu, event };
 }
 
@@ -94,8 +94,11 @@ test('keyboard, external focus, outside click, resize and scroll close the menu 
   assert.equal(f.document.body.children.length, 1);
   for (const type of ['click', 'focusin', 'scroll', 'resize']) {
     f.menu.open(f.button, data, labels);
-    if (type === 'resize') f.window.dispatchEvent(new globalThis.Event(type));
-    else f.event(type, f.document.body);
+    if (type === 'resize') {
+      f.window.dispatchEvent(new globalThis.Event(type));
+    } else {
+      f.event(type, f.document.body);
+    }
     assert.equal(f.document.body.children.length, 1, type);
   }
   f.menu.open(f.button, data, labels);

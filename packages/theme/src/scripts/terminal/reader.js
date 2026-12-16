@@ -11,7 +11,9 @@ export function createTerminalReader(file, labels = {}) {
       this.top = Math.max(0, Math.min(maximum, this.top + amount));
     },
     execute(command) {
-      if ([':q', ':q!', 'q'].includes(command.trim())) return { exit: true };
+      if ([':q', ':q!', 'q'].includes(command.trim())) {
+        return { exit: true };
+      }
       this.status = this.hint;
       return { exit: false };
     },

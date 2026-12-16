@@ -53,6 +53,8 @@ Set the canvas size through CSS (for example `width: 100%; height: 240px`). Defa
 
 The renderer caches rounded column positions, layer font strings and resting colors by layer/trail length when resized. Each painted frame sets the fixed shadow color once and changes font only between layers. Native fallback changes shadow blur only for column heads and their reset; ready cached heads need no live shadow. Mouse-driven glyph wake has been removed: there are no pointer-distance, wake-decay or dynamic wake-color calculations. The optional `onPointerMove` callback still supplies host chrome feedback; the homepage mirror's independent hover/liquid behavior remains unchanged. Density, speed, trail length, head glow, DPR, FPS and drawing order are unchanged.
 
+The atlas measures the grid once and tracks readiness per glyph and pixel phase. The demand queue paints up to eight entries per batch, copies ready pixels and closes the temporary bitmap even if disposal interrupts preparation.
+
 Head rendering separates the renderer, `glyph-phases.js` (pure physical-pixel grid planning), `head-glyph-atlas.js` (pixels and bounded glyph demand), and `head-glyph-cache.js` (font readiness, scheduling and lifecycle). The renderer supplies each layer's integer CSS grid. DPR 1/2 use integral phases; 1.25/1.5/1.75 cache the exact grid phases without rounding positions or interpolating integer-phase glyphs. Other DPR values and off-grid coordinates retain native heads. Tails, mirror sampling/shader formulas, motion, density, FPS and the 80ms time cap are unchanged.
 
 Each current layer retains at most one atlas capped at 4,194,304 pixels and a small eight-cell scratch canvas. Only glyph/phase combinations actually requested by visible heads enter the bounded demand set. An asynchronous batch paints at most eight glyphs on scratch, resolves them through `createImageBitmap`, copies the bitmap into atlas cells, and closes it. Unready heads retain native text/glow. The cache rotates between pending layers and yields a frame before scheduling another idle batch; it does not pre-rasterize every combination in one task or accumulate an entire atlas of deferred shadows. Missing bitmap support, context/metrics/allocation failures and oversized layers retain native rendering. No readback, historical DPR cache or public configuration is added.
@@ -65,7 +67,7 @@ Targeted local Firefox checks for the batched implementation compared 33 glyph/p
 
 本地 Firefox 对 33 组字形／相位做离屏像素对照，新增位图和合成后的最大通道差为 5/255，不宣称逐像素一致；DPR 1.25 的 32px 层因超预算保留直绘。分数 DPR 的两轮逆序 60Hz 滚动对照显示稳定回调耗时和长间隔减少；冷启动在缓存就绪前仍有字体及原生绘制开销，不能保证所有浏览器／GPU 同样表现，也不能据此确认另一位读者机器的卡顿原因。
 
-`tests/matrix-rain-render-equivalence.test.mjs` compares effective paint commands to the frozen pre-optimization renderer with its wake disabled through the coarse-pointer path. Both versions receive identical seeded randomness, timestamps, mouse movement, resize and lifecycle events; the current renderer must retain the unlit reference appearance on fine and coarse pointers. This checks drawing commands, not browser pixels or GPU performance. `tests/e2e/home-interaction.spec.mjs` records the browser contract for continued chrome feedback without glyph wake; it is not part of default technical validation.
+`tests/matrix-rain-render-equivalence.test.mjs` runs the current renderer with and without pointer input. It compares drawing commands, random calls, backing size and notifications throughout each sequence. Every 60th comparison starting with the initial frame also contributes to a stored digest for each of four viewport cases. Separate checks cover clipping and work per frame. This checks drawing commands, not browser pixels or GPU performance. `tests/e2e/home-interaction.spec.mjs` records the browser contract for continued chrome feedback without glyph wake; it is not part of default technical validation.
 
 The deterministic draw trace exercises the native fallback when the fixture has no FontFaceSet. `tests/matrix-rain-head-cache.test.mjs` separately checks atlas placement/reuse and font, scale, pause, stale-task and disposal boundaries. Targeted Firefox pixel/performance checks require the validation-policy consent; they do not imply the browser regression suite ran.
 
@@ -83,7 +85,7 @@ On a metric-cache miss, the bounds helper selects the supplied font explicitly a
 
 针对性测试覆盖字符范围并集、边缘／发光、DPR 和缺少度量回退；主动裁剪对照保持可见绘制顺序、随机调用及 resize 前后的共用帧通知。600 次模拟时钟下文字提交从 724,577 次降至 567,927 次，该计数不是浏览器耗时或像素完全一致证明。经用户明确授权的本地 Firefox 无头 ABBA 对照见审计记录，不作为百倍提速或移动端结论。
 
-The controller exposes `start()`, `resume()`, `pause()`, `dispose()` and `subscribeFrame(callback)`. Subscription returns an unsubscribe function. The homepage mirror still draws from the rain's existing frame callback; extraction adds no animation loop. Disposal cancels the renderer's frame, removes its listeners/observer, clears subscriptions and releases canvas backing dimensions.
+The controller exposes `start()`, `resume()`, `pause()`, `dispose()` and `subscribeFrame(callback)`. Subscription returns an unsubscribe function. A subscriber may pause and resume during delivery. The pending frame ID prevents the outer draw from scheduling a second loop. The homepage mirror still draws from the rain's existing frame callback; extraction adds no animation loop. Disposal cancels the renderer's frame, removes its listeners/observer, clears subscriptions and releases canvas backing dimensions.
 
 ## Signal loading
 
@@ -164,7 +166,9 @@ Font/alignment/shadow-color state is prepared per activation rather than per fra
 
 字体、对齐及固定阴影颜色按激活准备，不再每帧／每粒子重写；重复三角计算复用，四种轨迹及绘制顺序保持。完成、离开、暂停只清除一次脏像素并回到 SVG，保留当前小画布和粒子数据供下次复用；普通页面重绘不会重新采样或启动动画。resize 的 reset 停止当前动画，下次检查实际尺寸／DPR 并重缩放，path 未变就不重采样。退出清零 backing 并释放粒子、上下文引用、监听及待执行帧，迟到回调无效；缓存量不随触发次数增长。
 
-`tests/white-rabbit.unit.test.mjs` compares effective paint commands and seeded random calls against `tests/fixtures/white-rabbit/baseline.js` for all four modes, replay, path changes and resize/DPR. It also checks nine unused mounts, 100 replays, focus/pause/reset/disposal, touch/reduced motion, hidden/zero-sized hosts, unavailable contexts and sampler transform restoration. These are command/lifecycle checks, not screenshot or pixel-equality claims. User-approved Firefox timing observations and their limits are in [the audit](CODE_DOC_AUDIT.md#2026-12-07-white-rabbit-demand-initialization-and-replay-reuse).
+The rabbit surface owns the canvas context, sampled silhouette and backing dimensions. Trigger listeners control activation independently of frame scheduling.
+
+`tests/white-rabbit.unit.test.mjs` checks seeded drawing digests and random call counts for all four modes, replay, path changes and resize/DPR. It also checks nine unused mounts, 100 replays, focus/pause/reset/disposal, touch/reduced motion, hidden/zero-sized hosts, unavailable contexts and sampler transform restoration. These are command/lifecycle checks, not screenshot or pixel-equality claims. User-approved Firefox timing observations and their limits are in [the audit](CODE_DOC_AUDIT.md#2026-12-07-white-rabbit-demand-initialization-and-replay-reuse).
 
 白兔针对性测试对照冻结的原实现，检查四种模式、重复触发、换 path、resize／DPR 的有效绘制指令及随机序列，并覆盖九个未使用实例、100 次重播、焦点／暂停／重置／退出、触摸／减少动态、隐藏／零尺寸、上下文不可用及采样变换恢复。这些不是截图或像素完全一致证明；经用户确认的 Firefox 计时和限制见审计记录。
 
@@ -243,7 +247,11 @@ The component owns gradient glow, haze, vignette, stripes, noise, hex grid, twel
 
 独立配色模块在加载时一次计算原亮度／饱和度意图，绘制器沿用透明度、几何、时序与信号策略，移除 CSS 整画布调色。先调各图元与合成后截断在交叉处可能不同，不宣称逐像素一致；不增加配置或动画循环。
 
+In `ai-network.js`, the surface owns canvas sizing and graph reuse. The mount owns the frame loop and visibility listeners. Resize callbacks check disposal before touching the canvas so a late notification cannot restore a released backing buffer. Only layout size changes rebuild the seeded graph. Frame rendering reuses the graph for points, edges and signals. See `tests/ai-network-resize.unit.test.mjs`.
+
 ## SVG network backdrop
+
+The SVG renderer reuses nodes while grid dimensions and signal density are unchanged. Widths up to 720 CSS pixels allow three signals and larger widths allow seven. `tests/network-backdrop.unit.test.mjs` covers this boundary, reuse and pending resize cancellation.
 
 `effects/network-backdrop/NetworkBackdrop.astro` owns the separate sparse peer-to-peer SVG network used by Decoder Lab. Default container sizing fills a positioned parent; set `sizing="viewport"` for a fixed backdrop. Give a custom parent explicit dimensions and `isolation: isolate` to contain its negative background layer. Its static SVG fallback, mint palette variables, graph density bands, 20fps geometry updates, signal paths and reduced-motion behavior are retained. It is not the article Canvas network.
 
@@ -272,6 +280,8 @@ import RedQueen from '@anglefeint/astro-theme/effects/red-queen/RedQueen.astro';
 ```
 
 The component includes the monitor shell, native media stage, badge/dot, loading state and replay button. Prefer MP4/WebM sources: browser media playback owns decoding, timing and buffering. The optional second source adds a playlist item. The component retains its `source`/`secondarySource` API; non-video sources use a browser image fallback with a 1400ms display window rather than manual ImageDecoder/GIF decoding. This fallback does not promise frame-accurate timing for arbitrary animated images.
+
+The mounted player owns visibility and replay. A failed visibility resume collapses the monitor only if the same video is still current. A late failure from a replaced video leaves the new playback running. Each replay has a disposable playlist scope. Each item owns its native element, readiness timeout and release, so replacement can discard pending work without remounting the monitor.
 
 `mountRedQueen(root, { reducedMotion, autoPlay = false })` returns an idempotent disposer and reuses an already mounted root. Article placement is still controlled by `blogpost/red-queen-tv.js` and `(width > 1300px)`; inline placement has no article breakpoint. Autoplay uses a cancellable 2s timer from mount, independent of document/window load; manual replay starts directly and cancels that timer. The monitor expands and native playback starts on loadeddata (or image load), with no oval boot placeholder or extra warmup; videos play once and hold 360ms/500ms before advancing, then collapse after 260ms. Visibility pauses native video and defers pending transitions. Teardown removes sources, calls native load/reset, aborts listeners and clears timers. Errors/timeouts return an enabled replay button. Reduced motion hides the monitor before any media is created. No Canvas, ImageDecoder pool, stage resize observer, JS frame loop or hidden polling loop remains.
 
@@ -361,6 +371,8 @@ The JavaScript renderers/initializers have colocated `.d.ts` interfaces for opti
 
 ## Shared numeric reveal glyph atlas
 
-`numeric-reveal.js` preserves the existing result DOM and owns animation/clock/visibility cleanup. Its private sibling `numeric-glyph-atlas.js` owns a per-play Canvas containing 0–9 in the resolved normal/highlight colors at the existing DPR. Frames retain digit changes, alpha, positions and phosphor trails, replacing repeated text rasterization calls with image blits. It adds no global cache or permanent loop. Missing atlas support retains native text painting. Both display and atlas backing stores are zeroed on finish/disposal. About and Decoder Lab share this renderer while retaining separate host lifecycles.
+`tests/numeric-reveal.unit.test.mjs` checks seeded digit drawing and compares atlas output with direct painting. Numeric reveal, Matrix rain and White Rabbit share `tests/fixtures/paint-digest.mjs`. It rounds numbers to six decimal places and hashes the ordered commands with SHA-256. For future optimizations, run the tests against the current checkout before editing. If a digest changes, compare the command streams for the same seed and frame sequence. Update only the affected expectation after reviewing and documenting an intentional difference. Keep the independent behavior and resource assertions. No historical renderer copy is required.
+
+`numeric-reveal.js` separates DOM preparation and restoration, digit painting and finish listeners. Each playback owns its frame subscription and releases its canvas and glyph atlas on completion or cancellation. Its private sibling `numeric-glyph-atlas.js` owns a per-play Canvas containing 0–9 in the resolved normal/highlight colors at the existing DPR. Frames retain digit changes, alpha, positions and phosphor trails, replacing repeated text rasterization calls with image blits. It adds no global cache or permanent loop. Missing atlas support retains native text painting. Both display and atlas backing stores are zeroed on finish/disposal. About and Decoder Lab share this renderer while retaining separate host lifecycles.
 
 数字揭示模块保留原结果 DOM，并负责动画、时钟、可见性与清理；旁侧私有字形模块仅负责每次播放的两色 0–9 图集，以原 DPR 预绘制。逐帧保留数字变化、透明度、位置和残影，改用贴图绘制；没有全局缓存或常驻循环，图集不可用时保留原生文字绘制。结束／销毁清空显示和图集缓冲；About 与 Decoder Lab 共用渲染器，各自管理宿主生命周期。

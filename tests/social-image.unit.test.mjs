@@ -28,8 +28,9 @@ test('credits follow the existing switch without baking branding into the backgr
   const hiddenPng = await renderSocialImage(hidden);
   assert.notDeepEqual(visiblePng, hiddenPng);
   // The shared artwork and article text stay unchanged outside the footer.
-  const aboveFooter = (png) =>
-    sharp(png).extract({ left: 0, top: 0, width: 1200, height: 490 }).raw().toBuffer();
+  function aboveFooter(png) {
+    return sharp(png).extract({ left: 0, top: 0, width: 1200, height: 490 }).raw().toBuffer();
+  }
   assert.deepEqual(await aboveFooter(visiblePng), await aboveFooter(hiddenPng));
 });
 
@@ -43,11 +44,12 @@ test('custom images take priority, disabled mode keeps the hero, missing files f
       'relative.png',
       '//example.com/share.png',
       'http://example.com/share.png',
-    ])
+    ]) {
       await assert.rejects(
         resolveSocialImage({ ...options, override }),
         /public-root path or HTTPS/
       );
+    }
     const custom = { src: '/custom.png', width: 1200, height: 630 };
     assert.equal(await resolveSocialImage({ ...options, override: custom }), custom);
     assert.deepEqual(
@@ -55,10 +57,11 @@ test('custom images take priority, disabled mode keeps the hero, missing files f
       { src: 'https://example.com/share.png' }
     );
     assert.match((await resolveSocialImage({ ...options, enabled: true })).src, /^\/_social\//);
-    const png = (background) =>
-      sharp({ create: { width: 1000, height: 520, channels: 3, background } })
+    function png(background) {
+      return sharp({ create: { width: 1000, height: 520, channels: 3, background } })
         .png()
         .toBuffer();
+    }
     await writeFile(path.join(publicDir, 'cover.png'), await png('blue'));
     const first = await resolveSocialImage({ ...options, override: '/cover.png', base: '/sub/' });
     assert.match(first.src, /^\/sub\/cover.png\?v=/);
@@ -134,8 +137,9 @@ test('fragment JPEGs have independent URLs and bounded text layouts', async () =
     text: '正文'.repeat(65),
   };
   assert.notEqual(socialKey(note), socialKey(data));
-  for (const key of ['text', 'date', 'label'])
+  for (const key of ['text', 'date', 'label']) {
     assert.notEqual(socialKey(note), socialKey({ ...note, [key]: 'changed' }));
+  }
   assert.match(socialPath(note, '/sub/'), /^\/sub\/_social\/[a-f0-9]{24}\.jpg$/);
   const untitled = { ...note, title: '', showCredits: false };
   const template = JSON.stringify(fragmentTemplate(untitled));
@@ -152,7 +156,9 @@ test('custom card diagnostics are advisory, de-duplicated and independent of URL
   checkShareImage(unsupported, 5_000_000);
   assert.equal(warnings.mock.callCount(), 4);
   const messages = warnings.mock.calls.map((c) => c.arguments[0]).join('\n');
-  for (const part of ['5 MB', '300×157', 'crop', 'svg']) assert.ok(messages.includes(part));
+  for (const part of ['5 MB', '300×157', 'crop', 'svg']) {
+    assert.ok(messages.includes(part));
+  }
   checkShareImage({ src: '/wide', width: 1200, height: 630, format: 'jpeg' }, 1_001_000);
   assert.match(warnings.mock.calls.at(-1).arguments[0], /1 MB/);
   assert.equal(imageType('jpg'), 'image/jpeg');

@@ -4,14 +4,17 @@ import { execute } from './execute.mjs';
 export async function packageManager(root, pkg, options = {}) {
   const { adapter, version } = await detect(root, pkg, options);
   const { name, lockfile } = adapter;
-  const invoke = (args, env) =>
-    options.run ? options.run(args, root, env) : execute(name, args, root, env);
+  function invoke(args, env) {
+    return options.run ? options.run(args, root, env) : execute(name, args, root, env);
+  }
   return {
     name,
     version,
     lockfile,
     async metadata(spec) {
-      if (adapter.metadata) return adapter.metadata(spec, invoke);
+      if (adapter.metadata) {
+        return adapter.metadata(spec, invoke);
+      }
       return JSON.parse(await invoke(adapter.view(spec)));
     },
     installExact: (pkg, v) => invoke(adapter.install(pkg + '@' + v)),

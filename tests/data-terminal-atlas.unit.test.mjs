@@ -93,7 +93,9 @@ test('lineage declarations cover the topic once without adding or duplicating no
     ],
   };
   validateAtlas([topic], records);
-  const malformed = (stages) => [{ ...topic, views: [{ ...topic.views[0], stages }] }];
+  function malformed(stages) {
+    return [{ ...topic, views: [{ ...topic.views[0], stages }] }];
+  }
   assert.throws(
     () =>
       validateAtlas(malformed([{ title: 'Duplicate', recordIds: ['A', 'B', 'B', 'C'] }]), records),

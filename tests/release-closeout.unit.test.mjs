@@ -71,9 +71,15 @@ test('registry verification retries visibility and download without publishing',
     ...options,
     capture: async (args) => {
       calls.push(args);
-      if (calls.length === 1) return JSON.stringify('0.2.11');
-      if (args[0] === 'view') return JSON.stringify(args[2] === 'version' ? '0.2.12' : metadata);
-      if (++packs === 1) throw Object.assign(new Error('tarball not ready'), { code: 'E404' });
+      if (calls.length === 1) {
+        return JSON.stringify('0.2.11');
+      }
+      if (args[0] === 'view') {
+        return JSON.stringify(args[2] === 'version' ? '0.2.12' : metadata);
+      }
+      if (++packs === 1) {
+        throw Object.assign(new Error('tarball not ready'), { code: 'E404' });
+      }
       return JSON.stringify([artifact]);
     },
   });
@@ -115,13 +121,10 @@ test('registry custom tags and downloaded identity are checked', async () => {
       attempts: 1,
       capture: async (args) => {
         calls.push(args);
-        return JSON.stringify(
-          args[0] === 'view'
-            ? args[2] === 'version'
-              ? '0.2.12'
-              : metadata
-            : [{ ...artifact, version: '0.2.11' }]
-        );
+        if (args[0] === 'view') {
+          return JSON.stringify(args[2] === 'version' ? '0.2.12' : metadata);
+        }
+        return JSON.stringify([{ ...artifact, version: '0.2.11' }]);
       },
     }),
     /Registry verification stop/

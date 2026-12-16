@@ -13,7 +13,9 @@ test('visual policy supports fixed/sequential modes and samples anew for every r
   assert.equal(selectVisualVariant({ count: 9, mode: 'sequential', index: 10 }), 2);
   assert.equal(selectVisualVariant({ count: NaN, random: () => 0.5 }), 1);
   let calls = 0;
-  const random = () => [0, 0.99, 0.3][calls++];
+  function random() {
+    return [0, 0.99, 0.3][calls++];
+  }
   assert.deepEqual(
     Array.from({ length: 3 }, () => selectVisualVariant({ count: 9, random })),
     [1, 9, 3]
@@ -75,13 +77,13 @@ class Element {
 }
 
 test('tags resample on a new document and do not recolor repeatedly within one visit', () => {
-  const makePage = () => {
+  function makePage() {
     const nav = new Element();
     const link = new Element('neon-v2 unrelated');
     link.setAttribute('href', '/en/tags/example/');
     nav.nodes['a[rel="tag"]'] = [link];
     return { root: { querySelectorAll: () => [nav] }, link };
-  };
+  }
   const first = makePage(),
     reload = makePage();
   initTagColors(first.root, () => 0);
@@ -98,8 +100,9 @@ test('pagination shares fresh choices while preserving modes, current state and 
   const keys = ['HTMLElement', 'HTMLFormElement', 'HTMLInputElement', 'window'];
   const previous = keys.map((key) => Object.getOwnPropertyDescriptor(globalThis, key));
   const destinations = [];
-  for (const key of keys.slice(0, 3))
+  for (const key of keys.slice(0, 3)) {
     Object.defineProperty(globalThis, key, { configurable: true, value: Element });
+  }
   Object.defineProperty(globalThis, 'window', {
     configurable: true,
     value: { location: { assign: (url) => destinations.push(url) } },
@@ -161,8 +164,11 @@ test('pagination shares fresh choices while preserving modes, current state and 
     assert.equal(item.className, original);
   } finally {
     keys.forEach((key, i) => {
-      if (previous[i]) Object.defineProperty(globalThis, key, previous[i]);
-      else delete globalThis[key];
+      if (previous[i]) {
+        Object.defineProperty(globalThis, key, previous[i]);
+      } else {
+        delete globalThis[key];
+      }
     });
   }
 });
@@ -178,7 +184,9 @@ test('all selectable neon variants have one complete shared token set', async ()
     palettes.map((m) => Number(m[1])),
     Array.from({ length: NEON_COLOR_COUNT }, (_, i) => i + 1)
   );
-  for (const [, , body] of palettes)
-    for (const token of ['accent', 'border', 'bg', 'glow'])
+  for (const [, , body] of palettes) {
+    for (const token of ['accent', 'border', 'bg', 'glow']) {
       assert(body.includes(`--neon-${token}:`));
+    }
+  }
 });

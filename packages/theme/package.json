@@ -1,6 +1,6 @@
 {
   "name": "@anglefeint/astro-theme",
-  "version": "0.48.1",
+  "version": "0.48.2",
   "type": "module",
   "description": "Anglefeint core theme package for Astro",
   "keywords": [
@@ -40,6 +40,8 @@
     "src/machine-readable.mjs",
     "src/machine-readable.d.mts",
     "src/machine",
+    "src/hosting",
+    "src/diagnostics",
     "src/social-image.mjs",
     "src/social-image.d.mts",
     "src/social",

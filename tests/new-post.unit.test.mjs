@@ -35,10 +35,10 @@ test('pickDefaultCover samples a fresh index and supports empty libraries', () =
     '/tmp/covers/matrix-01.webp',
   ];
   let calls = 0;
-  const randomIndex = (size) => {
+  function randomIndex(size) {
     assert.equal(size, 3);
     return calls++;
-  };
+  }
   assert.equal(pickDefaultCover(covers, randomIndex), covers[0]);
   assert.equal(pickDefaultCover(covers, randomIndex), covers[1]);
   assert.equal(

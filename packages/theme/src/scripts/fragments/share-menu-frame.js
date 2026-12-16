@@ -55,16 +55,41 @@ const inner = innerContour.map(([x, y], index) => [
   outer[index][0] + (x - outer[index][0]) * 1.18,
   outer[index][1] + (y - outer[index][1]) * 1.18,
 ]);
-const contour = (points) => `M${points.map((point) => point.join(' ')).join('L')}Z`;
 export const FRAGMENT_SHARE_OUTLINE = `polygon(${outer.map(([x, y]) => `${x}% ${y}%`).join(',')})`;
 
-// Bevel bands interpolate inside the armor, never offset outside its silhouette.
-const inset = (amount) =>
-  outer.map(([x, y], index) => [
-    x + (inner[index][0] - x) * amount,
-    y + (inner[index][1] - y) * amount,
-  ]);
-const band = (from, to) => contour(inset(from)) + contour(inset(to));
+const gradients = [
+  [
+    'metal',
+    [
+      ['0%', 'lit'],
+      ['32%', 'body'],
+      ['57%', 'shade'],
+      ['77%', 'body'],
+      ['100%', 'shade'],
+    ],
+  ],
+  [
+    'bronze',
+    [
+      ['0%', 'gold-lit'],
+      ['28%', 'gold-body'],
+      ['72%', 'gold-shade'],
+      ['100%', 'shade'],
+    ],
+  ],
+  [
+    'glint',
+    [
+      ['0%', 'glint'],
+      ['18%', 'muted'],
+      ['30%', 'absent'],
+      ['65%', 'absent'],
+      ['76%', 'muted'],
+      ['85%', 'absent'],
+      ['100%', 'muted'],
+    ],
+  ],
+];
 
 export function createFragmentShareFrame(doc) {
   const svg = doc.createElementNS(namespace, 'svg');
@@ -74,9 +99,26 @@ export function createFragmentShareFrame(doc) {
     preserveAspectRatio: 'none',
     'aria-hidden': 'true',
     focusable: 'false',
-  }))
+  })) {
     svg.setAttribute(name, value);
+  }
   const clipId = `fragment-share-armor-${++frameSerial}`;
+  svg.append(createDefinitions(doc, svg, clipId));
+  const surface = doc.createElementNS(namespace, 'g');
+  surface.setAttribute('clip-path', `url(#${clipId})`);
+  svg.append(surface);
+  for (const [kind, d] of framePaths()) {
+    const path = doc.createElementNS(namespace, 'path');
+    path.setAttribute('class', `fragment-share-menu__${kind}`);
+    path.setAttribute('d', d);
+    path.setAttribute('fill-rule', 'evenodd');
+    path.setAttribute('vector-effect', 'non-scaling-stroke');
+    surface.append(path);
+  }
+  return svg;
+}
+
+function createDefinitions(doc, svg, clipId) {
   const defs = doc.createElementNS(namespace, 'defs');
   const clip = doc.createElementNS(namespace, 'clipPath');
   clip.setAttribute('id', clipId);
@@ -86,39 +128,7 @@ export function createFragmentShareFrame(doc) {
   mask.setAttribute('clip-rule', 'evenodd');
   clip.append(mask);
   defs.append(clip);
-  for (const [name, stops] of [
-    [
-      'metal',
-      [
-        ['0%', 'lit'],
-        ['32%', 'body'],
-        ['57%', 'shade'],
-        ['77%', 'body'],
-        ['100%', 'shade'],
-      ],
-    ],
-    [
-      'bronze',
-      [
-        ['0%', 'gold-lit'],
-        ['28%', 'gold-body'],
-        ['72%', 'gold-shade'],
-        ['100%', 'shade'],
-      ],
-    ],
-    [
-      'glint',
-      [
-        ['0%', 'glint'],
-        ['18%', 'muted'],
-        ['30%', 'absent'],
-        ['65%', 'absent'],
-        ['76%', 'muted'],
-        ['85%', 'absent'],
-        ['100%', 'muted'],
-      ],
-    ],
-  ]) {
+  for (const [name, stops] of gradients) {
     const gradient = doc.createElementNS(namespace, 'linearGradient');
     gradient.setAttribute('id', `${clipId}-${name}`);
     gradient.setAttribute('x1', '0%');
@@ -134,11 +144,11 @@ export function createFragmentShareFrame(doc) {
     defs.append(gradient);
     svg.style.setProperty(`--fragment-share-${name}`, `url(#${clipId}-${name})`);
   }
-  svg.append(defs);
-  const surface = doc.createElementNS(namespace, 'g');
-  surface.setAttribute('clip-path', `url(#${clipId})`);
-  svg.append(surface);
-  for (const [kind, d] of [
+  return defs;
+}
+
+function framePaths() {
+  return [
     ['armor', contour(outer) + contour(inner)],
     ['bevel-light', band(0.13, 0.28)],
     ['groove', band(0.38, 0.53)],
@@ -172,13 +182,21 @@ export function createFragmentShareFrame(doc) {
       'sigils',
       'M1.5 36 2.7 39 1.7 42 2.5 45 1.5 48M98.5 52 97.3 55 98.3 58 97.5 61 98.5 64M43 2.4 45 1.6 50 1.6 52 2.4M48 97.6 50 98.4 55 98.4 57 97.6',
     ],
-  ]) {
-    const path = doc.createElementNS(namespace, 'path');
-    path.setAttribute('class', `fragment-share-menu__${kind}`);
-    path.setAttribute('d', d);
-    path.setAttribute('fill-rule', 'evenodd');
-    path.setAttribute('vector-effect', 'non-scaling-stroke');
-    surface.append(path);
-  }
-  return svg;
+  ];
+}
+
+function contour(points) {
+  return `M${points.map((point) => point.join(' ')).join('L')}Z`;
+}
+
+// Bevel bands interpolate inside the armor, never offset outside its silhouette.
+function inset(amount) {
+  return outer.map(([x, y], index) => [
+    x + (inner[index][0] - x) * amount,
+    y + (inner[index][1] - y) * amount,
+  ]);
+}
+
+function band(from, to) {
+  return contour(inset(from)) + contour(inset(to));
 }

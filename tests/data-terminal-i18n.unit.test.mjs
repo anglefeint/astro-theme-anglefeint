@@ -23,9 +23,12 @@ test('all supported DL Data locales cover interface, reader and window controls'
     );
     assert.deepEqual(Object.keys(readerLocales[locale]), Object.keys(readerLocales.en));
     assert.deepEqual(Object.keys(controlLocales[locale]), Object.keys(controlLocales.en));
-    if (!['en', 'zh'].includes(locale))
+    if (!['en', 'zh'].includes(locale)) {
       assert.deepEqual(Object.keys(interfaceLocales[locale]), interfaceKeys);
-    if (locale !== 'en') assert.notEqual(labels.externalTitle, getDataLabels('en').externalTitle);
+    }
+    if (locale !== 'en') {
+      assert.notEqual(labels.externalTitle, getDataLabels('en').externalTitle);
+    }
   }
   assert.equal(getDataLabels('ZH-HANT').fileBrowser, '檔案');
   assert.equal(getDataLabels('unknown').reader.next, 'Next page');

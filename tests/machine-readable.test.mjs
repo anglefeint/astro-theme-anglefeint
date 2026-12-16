@@ -23,13 +23,15 @@ test('machine content exports only public metadata and article body, independent
   assert.match(post.markdown, /author: "Public alias"/);
   assert.match(post.markdown, /published: "2026-01-02/);
   assert.match(post.markdown, /Public content/);
-  for (const excluded of ['PRIVATE CHROME', 'latency', 'CURSOR', 'Related content'])
+  for (const excluded of ['PRIVATE CHROME', 'latency', 'CURSOR', 'Related content']) {
     assert(!post.markdown.includes(excluded));
+  }
 });
 
 test('machine content excludes noindex, unmarked pages and off-site canonical mirrors', () => {
-  for (const robots of ['noindex, follow', 'NONE', 'index, noindex'])
+  for (const robots of ['noindex, follow', 'NONE', 'index, noindex']) {
     assert.equal(extractArticle(page({ robots }), 'https://example.com'), null);
+  }
   assert.equal(extractArticle(page({ marked: false }), 'https://example.com'), null);
   assert.equal(
     extractArticle(page({ url: 'https://other.example/blog/' }), 'https://example.com'),
@@ -53,8 +55,9 @@ test('Markdown preserves rendered MDX prose, GFM tables, code, math and independ
   assert.match(markdown, /\| Name \| Value \|/);
   assert.match(markdown, /\$x\^2\$/);
   assert.match(markdown, /\$\$\ny=2\n\$\$/);
-  for (const excluded of ['javascript:', 'Copy code', 'secret()', 'VISUAL DUPLICATE'])
+  for (const excluded of ['javascript:', 'Copy code', 'secret()', 'VISUAL DUPLICATE']) {
     assert(!markdown.includes(excluded));
+  }
 });
 
 test('build exports nine languages, base paths and nested slugs, with real discovery links', async () => {
@@ -121,23 +124,7 @@ test('build exports nine languages, base paths and nested slugs, with real disco
       ).length,
       2
     );
-    // Disabled/deleted languages and newly noindex articles lose only owned outputs.
-    for (const locale of locales.slice(1))
-      await rm(path.join(dir, locale, 'blog'), { recursive: true });
-    await writeFile(path.join(dir, 'en/blog/nested/hello/index.html'), page({ robots: 'noindex' }));
-    assert.deepEqual(await generateMachineReadable(options), {
-      articles: 0,
-      fragments: 0,
-      about: 0,
-      locales: 0,
-      files: 1,
-    });
-    for (const locale of locales) {
-      await assert.rejects(access(path.join(dir, locale, 'llms.txt')));
-      await assert.rejects(access(path.join(dir, locale, 'llms-full.txt')));
-    }
-    await assert.rejects(access(path.join(dir, 'en/blog/nested/hello/index.md')));
-    assert.match(await readFile(path.join(dir, 'llms.txt'), 'utf8'), /No public content/);
+    await verifyStaleCleanup(dir, locales, options);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -186,7 +173,9 @@ test('site context reaches every export, with field-wise locale fallback and exp
         ja: { aiReadableContent: { notes: '' } },
       },
     });
-    const read = (file) => readFile(path.join(dir, file), 'utf8');
+    function read(file) {
+      return readFile(path.join(dir, file), 'utf8');
+    }
     assert.match(await read('llms.txt'), /Global policy/);
     assert.match(await read('llms.txt'), /https:\/\/example.com\/project\/about\//);
     assert.match(await read('llms.txt'), /https:\/\/example.com\/copyright\//);
@@ -241,7 +230,7 @@ test('site context validates destinations and leaves fenced examples and inline 
 });
 
 test('export headers preserve custom rules, removals and nested slugs across builds', async (t) => {
-  const { writeExportHeaders } = await import('../packages/theme/src/machine/headers.mjs');
+  const { writeExportHeaders } = await import('../packages/theme/src/hosting/index.mjs');
   const dir = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-headers-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const filename = path.join(dir, '_headers');
@@ -272,3 +261,24 @@ test('export headers preserve custom rules, removals and nested slugs across bui
   await writeExportHeaders(dir, files);
   assert.equal(await readFile(filename, 'utf8'), first);
 });
+
+async function verifyStaleCleanup(dir, locales, options) {
+  // Disabled/deleted languages and newly noindex articles lose only owned outputs.
+  for (const locale of locales.slice(1)) {
+    await rm(path.join(dir, locale, 'blog'), { recursive: true });
+  }
+  await writeFile(path.join(dir, 'en/blog/nested/hello/index.html'), page({ robots: 'noindex' }));
+  assert.deepEqual(await generateMachineReadable(options), {
+    articles: 0,
+    fragments: 0,
+    about: 0,
+    locales: 0,
+    files: 1,
+  });
+  for (const locale of locales) {
+    await assert.rejects(access(path.join(dir, locale, 'llms.txt')));
+    await assert.rejects(access(path.join(dir, locale, 'llms-full.txt')));
+  }
+  await assert.rejects(access(path.join(dir, 'en/blog/nested/hello/index.md')));
+  assert.match(await readFile(path.join(dir, 'llms.txt'), 'utf8'), /No public content/);
+}

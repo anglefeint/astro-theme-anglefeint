@@ -9,7 +9,9 @@ export function createArd({ root, title, webMcp = false, search = true, routes =
   const entries = [];
   for (const module of [blog, fragments, dlData]) {
     const destinations = routes[module.id] ?? [];
-    if (!destinations.length) continue;
+    if (!destinations.length) {
+      continue;
+    }
     const tools = webMcp ? module.tools(search) : [];
     const skillPath = `_agents/${module.id}/SKILL.md`;
     const metadata = {};

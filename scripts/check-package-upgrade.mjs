@@ -1,3 +1,4 @@
+import { buildFutureTheme, createFixtureRegistry } from './lib/future-theme.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -32,7 +33,11 @@ const scenarios = [];
 const results = [];
 async function npm(args, cwd = project, extraEnv = {}) {
   const env = { ...process.env, NODE_PATH: '', NODE_OPTIONS: '', ...extraEnv };
-  for (const key of Object.keys(env)) if (key.startsWith('PUBLIC_SITE_')) delete env[key];
+  for (const key of Object.keys(env)) {
+    if (key.startsWith('PUBLIC_SITE_')) {
+      delete env[key];
+    }
+  }
   try {
     const result = await exec(process.execPath, [npmCli, ...args], {
       cwd,
@@ -59,7 +64,9 @@ async function hashes() {
       recursive: true,
       withFileTypes: true,
     })) {
-      if (entry.isFile()) names.push(path.join(entry.parentPath, entry.name));
+      if (entry.isFile()) {
+        names.push(path.join(entry.parentPath, entry.name));
+      }
     }
   }
   names.push(
@@ -88,8 +95,9 @@ try {
   });
   const baselineIndex = process.argv.indexOf('--baseline');
   const baselineVersion = baselineIndex >= 0 ? process.argv[baselineIndex + 1] : undefined;
-  if (baselineIndex >= 0 && !/^\d+\.\d+\.\d+$/.test(baselineVersion ?? ''))
+  if (baselineIndex >= 0 && !/^\d+\.\d+\.\d+$/.test(baselineVersion ?? '')) {
     throw new Error('--baseline requires an exact published x.y.z version.');
+  }
   const baseline = JSON.parse(
     await npm(
       [
@@ -147,114 +155,9 @@ export const THEME_CONFIG = defineThemeConfig({
   await assert.rejects(readFile(path.join(project, 'dist/en/code-lab/index.html')), {
     code: 'ENOENT',
   });
-  // An isolated future package adds a menu/button/page; no production feature is added.
-  const future = path.join(temp, 'future-theme');
-  await mkdir(future);
-  await cp(path.join(root, 'packages/theme/src'), path.join(future, 'src'), { recursive: true });
-  await cp(path.join(root, 'packages/theme/tsconfig.json'), path.join(future, 'tsconfig.json'));
-  const futureManifest = JSON.parse(
-    await readFile(path.join(root, 'packages/theme/package.json'), 'utf8')
-  );
-  const [major, minor] = futureManifest.version.split('.').map(Number);
-  futureManifest.version = `${major}.${minor + 2}.0`;
-  await writeFile(path.join(future, 'package.json'), JSON.stringify(futureManifest));
-  const integration = path.join(future, 'src/integration.mjs');
-  await writeFile(
-    integration,
-    (await readFile(integration, 'utf8')).replace(
-      'export const STANDARD_ROUTES = [',
-      "export const STANDARD_ROUTES = [\n  ['/[lang]/code-lab', '[lang]/code-lab.astro'],"
-    )
-  );
-  for (const [template, destination] of [
-    ['page.astro', 'routes/[lang]/code-lab.astro'],
-    ['component.astro', 'components/CodeLab.astro'],
-    ['code-lab.ts', 'utils/code-lab.ts'],
-  ])
-    await cp(
-      path.join(root, `tests/fixtures/future-code-lab/${template}.template`),
-      path.join(future, 'src', destination)
-    );
-  for (const [relative, from, to] of [
-    [
-      'project/schema.ts',
-      'enableDecoderPage: boolean;',
-      'enableDecoderPage: boolean;\n    enableCodeLab: boolean;',
-    ],
-    [
-      'project/defaults.ts',
-      'enableDecoderPage: true,',
-      'enableDecoderPage: true,\n    enableCodeLab: true,',
-    ],
-    ['project/defaults.ts', 'blogPageSize: 10,', 'blogPageSize: 11,'],
-  ]) {
-    const filename = path.join(future, 'src', relative);
-    const original = await readFile(filename, 'utf8');
-    assert(original.includes(from), `Future fixture patch missing: ${from}`);
-    await writeFile(filename, original.replace(from, to));
-  }
-  const header = path.join(future, 'src/components/shared/CommonHeader.astro');
-  await writeFile(
-    header,
-    (await readFile(header, 'utf8'))
-      .replace(
-        'const frontierItems = [',
-        "const frontierItems = [\n  ...(THEME_CONFIG.theme.enableCodeLab ? [{ label: 'Code Lab', href: alternatePathForLocale(locale, '/code-lab/') }] : []),"
-      )
-      .replace(
-        "import FrontierMenu from './FrontierMenu.astro';",
-        "import FrontierMenu from './FrontierMenu.astro';\nimport { THEME_CONFIG } from '@anglefeint/user-config';"
-      )
-  );
-  const nextPack = JSON.parse(await npm(['pack', '--json', '--pack-destination', temp], future));
-  const archive = await readFile(path.join(temp, nextPack[0].filename));
-  const integrity = 'sha512-' + createHash('sha512').update(archive).digest('base64');
-  server = createServer(async (req, res) => {
-    try {
-      if (req.url === '/theme.tgz') {
-        res.writeHead(200, { 'Content-Type': 'application/octet-stream' });
-        res.end(archive);
-        return;
-      }
-      if (decodeURIComponent(req.url.split('?')[0]).startsWith('/@anglefeint/astro-theme')) {
-        const address = server.address();
-        const version = {
-          ...futureManifest,
-          dist: { tarball: `http://127.0.0.1:${address.port}/theme.tgz`, integrity },
-        };
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(
-          JSON.stringify({
-            name: futureManifest.name,
-            'dist-tags': { latest: version.version },
-            versions: { [version.version]: version },
-          })
-        );
-        return;
-      }
-      // Dependency requests retain npm's normal upstream; only our unpublished fixture is local.
-      const upstream = await fetch(`https://registry.npmjs.org${req.url}`, {
-        method: req.method,
-        ...(req.method === 'POST'
-          ? {
-              body: await new Promise((resolve) => {
-                const chunks = [];
-                req.on('data', (c) => chunks.push(c));
-                req.on('end', () => resolve(Buffer.concat(chunks)));
-              }),
-              headers: req.headers,
-            }
-          : {}),
-      });
-      res.writeHead(upstream.status, {
-        'Content-Type': upstream.headers.get('content-type') ?? 'application/json',
-      });
-      res.end(Buffer.from(await upstream.arrayBuffer()));
-    } catch (error) {
-      res.writeHead(500);
-      res.end(String(error));
-    }
-  });
+  const futureTheme = await buildFutureTheme(root, temp, npm);
+  const { futureManifest } = futureTheme;
+  server = createFixtureRegistry(futureTheme);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const registry = `http://127.0.0.1:${server.address().port}`;
   console.log(
@@ -349,11 +252,12 @@ export const THEME_CONFIG = defineThemeConfig({
     await readFile(path.join(project, 'dist/_headers'), 'utf8'),
     /X-Robots-Tag: noindex/
   );
-  for (const locale of ['en', 'ja', 'de', 'es', 'ko', 'pt-br', 'ru', 'zh-hant'])
+  for (const locale of ['en', 'ja', 'de', 'es', 'ko', 'pt-br', 'ru', 'zh-hant']) {
     assert.match(
       await readFile(path.join(project, `dist/${locale}/code-lab/index.html`), 'utf8'),
       /Format JSON/
     );
+  }
   await assert.rejects(readFile(path.join(project, 'dist/zh/code-lab/index.html')), {
     code: 'ENOENT',
   });
@@ -385,7 +289,9 @@ export const THEME_CONFIG = defineThemeConfig({
       });
       res.end(body);
     } catch {
-      if (!res.headersSent) res.writeHead(404);
+      if (!res.headersSent) {
+        res.writeHead(404);
+      }
       res.end();
     }
   });
@@ -472,13 +378,20 @@ export const THEME_CONFIG = defineThemeConfig({
     'Real one-command upgrade passed: localized Code Lab menu/page/component/client interaction delivered; all user files unchanged.'
   );
 } finally {
-  if (server) await new Promise((resolve) => server.close(resolve));
-  if (previewServer) await new Promise((resolve) => previewServer.close(resolve));
+  if (server) {
+    await new Promise((resolve) => server.close(resolve));
+  }
+  if (previewServer) {
+    await new Promise((resolve) => previewServer.close(resolve));
+  }
   await writeFile(
     path.join(evidence, 'report.json'),
     JSON.stringify({ passed, results, scenarios, preservation, temporary: temp }, null, 2)
   );
   console.log(`Upgrade evidence: ${evidence}`);
-  if (passed) await rm(temp, { recursive: true, force: true });
-  else console.log(`Failed fixture retained: ${temp}`);
+  if (passed) {
+    await rm(temp, { recursive: true, force: true });
+  } else {
+    console.log(`Failed fixture retained: ${temp}`);
+  }
 }

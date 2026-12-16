@@ -8,11 +8,12 @@ import { resolveSocialLinks } from '../packages/theme/src/utils/social-links.ts'
 import { SOCIAL_ICON_PATHS } from '../packages/theme/src/utils/social-icons.ts';
 
 test('social rel is opt-in, normalized and cannot remove new-window protections', () => {
-  const resolve = (rel, icon = 'mastodon') =>
-    resolveSocialLinks(
+  function resolve(rel, icon = 'mastodon') {
+    return resolveSocialLinks(
       [{ href: 'https://example.com/profile', label: 'Profile', icon, rel }],
       pathToFileURL('/unused')
     )[0].rel;
+  }
   assert.equal(resolve(undefined), 'noopener noreferrer');
   assert.equal(resolve(''), 'noopener noreferrer');
   assert.equal(resolve(' \t\n'), 'noopener noreferrer');
@@ -62,14 +63,16 @@ test('custom social images use publicDir and base, override built-ins, and rejec
   const dir = mkdtempSync(join(tmpdir(), 'anglefeint-social-'));
   try {
     mkdirSync(join(dir, 'icons'));
-    for (const file of ['community.svg', 'image.png', 'image.webp', '空 格.svg'])
+    for (const file of ['community.svg', 'image.png', 'image.webp', '空 格.svg']) {
       writeFileSync(join(dir, 'icons', file), 'fixture');
-    const resolve = (iconSrc, base = '/') =>
-      resolveSocialLinks(
+    }
+    function resolve(iconSrc, base = '/') {
+      return resolveSocialLinks(
         [{ label: 'Community', href: 'https://example.com', icon: 'github', iconSrc }],
         pathToFileURL(dir),
         base
       )[0];
+    }
     assert.equal(resolve('/icons/community.svg', '/blog/').iconSrc, '/blog/icons/community.svg');
     assert.equal(resolve('/icons/image.png').iconSrc, '/icons/image.png');
     assert.equal(resolve('/icons/image.webp').iconSrc, '/icons/image.webp');

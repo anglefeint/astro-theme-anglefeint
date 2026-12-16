@@ -128,13 +128,14 @@ test('fragment images persist, rewrite Markdown/reference/HTML and refresh from 
   await mkdir(dir, { recursive: true });
   await mkdir(publicDir, { recursive: true });
   const imageFile = path.join(publicDir, 'photo space.png');
-  const create = async (background) =>
-    writeFile(
+  async function create(background) {
+    return writeFile(
       imageFile,
       await sharp({ create: { width: 1600, height: 900, channels: 3, background } })
         .png()
         .toBuffer()
     );
+  }
   await create('#176a4c');
   await writeFile(path.join(dir, 'local.png'), await readFile(imageFile));
   await writeFile(

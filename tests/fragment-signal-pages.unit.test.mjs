@@ -7,22 +7,26 @@ import {
   validateSignalPage,
 } from '../packages/theme/src/scripts/fragment-signal-pages.js';
 
-const payload = (page, totalCount = 13) => ({
-  version: 1,
-  page,
-  totalCount,
-  totalPages: Math.ceil(totalCount / 6),
-  entries: Array.from({ length: Math.min(6, totalCount - (page - 1) * 6) }, (_, i) => ({
-    href: `/en/fragments/Test${String((page - 1) * 6 + i).padStart(4, '0')}/`,
-    date: '2026-11-13T00:00:00Z',
-    preview: { text: '<b>literal excerpt</b>', code: '<script>literal code</script>' },
-  })),
-});
-const options = (page) => ({
-  page,
-  totalCount: 13,
-  archiveURL: new URL('https://example.com/en/fragments/'),
-});
+function payload(page, totalCount = 13) {
+  return {
+    version: 1,
+    page,
+    totalCount,
+    totalPages: Math.ceil(totalCount / 6),
+    entries: Array.from({ length: Math.min(6, totalCount - (page - 1) * 6) }, (_, i) => ({
+      href: `/en/fragments/Test${String((page - 1) * 6 + i).padStart(4, '0')}/`,
+      date: '2026-11-13T00:00:00Z',
+      preview: { text: '<b>literal excerpt</b>', code: '<script>literal code</script>' },
+    })),
+  };
+}
+function options(page) {
+  return {
+    page,
+    totalCount: 13,
+    archiveURL: new URL('https://example.com/en/fragments/'),
+  };
+}
 
 test('preview pages reject mismatched deployments, external destinations and unsafe media', () => {
   assert.equal(validateSignalPage(payload(2), options(2)).length, 6);
@@ -66,7 +70,9 @@ class Node extends globalThis.EventTarget {
     return node;
   }
 }
-const flush = () => new Promise((resolve) => setImmediate(resolve));
+function flush() {
+  return new Promise((resolve) => setImmediate(resolve));
+}
 function setup(fetch, totalCount = 13) {
   const old = ['window', 'document', 'fetch'].map((key) => [
     key,
@@ -103,8 +109,11 @@ function setup(fetch, totalCount = 13) {
     restore: () => {
       dispose();
       for (const [key, descriptor] of old) {
-        if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-        else delete globalThis[key];
+        if (descriptor) {
+          Object.defineProperty(globalThis, key, descriptor);
+        } else {
+          delete globalThis[key];
+        }
       }
     },
   };
@@ -115,7 +124,9 @@ test('pager loads on demand, preserves content on failure, retries, clamps jumps
     fail = false;
   const f = setup(async (url) => {
     requests++;
-    if (fail) throw new Error('offline');
+    if (fail) {
+      throw new Error('offline');
+    }
     return { ok: true, json: async () => payload(Number(url.pathname.match(/(\d+)\.json$/)[1])) };
   });
   try {
@@ -123,10 +134,10 @@ test('pager loads on demand, preserves content on failure, retries, clamps jumps
       input = n['[data-signal-page]'],
       next = n['[data-signal-next]'],
       prev = n['[data-signal-prev]'];
-    const jump = (value) => {
+    function jump(value) {
       input.value = value;
       n['[data-signal-pager]'].dispatchEvent(new globalThis.Event('submit', { cancelable: true }));
-    };
+    }
     assert.equal(requests, 0);
     assert.equal(prev.disabled, true);
     next.dispatchEvent(new globalThis.Event('click'));
@@ -182,10 +193,10 @@ test('obsolete preview response cannot replace a later page selection', async ()
   try {
     const n = f.nodes,
       input = n['[data-signal-page]'];
-    const jump = (value) => {
+    function jump(value) {
       input.value = value;
       n['[data-signal-pager]'].dispatchEvent(new globalThis.Event('submit', { cancelable: true }));
-    };
+    }
     jump('3');
     jump('2');
     assert.equal(pending.get(3).signal.aborted, true);

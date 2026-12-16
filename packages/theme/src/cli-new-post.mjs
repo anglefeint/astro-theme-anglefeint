@@ -7,11 +7,10 @@ import {
   loadDefaultCovers,
   parseNewPostArgs,
   pickDefaultCover,
-  resolveLocales,
   usageNewPost,
   validatePostSlug,
 } from './scaffold/new-post.mjs';
-import { loadProjectLocales } from './scaffold/project-config.mjs';
+import { publishingLocales, normalizePathForFrontmatter } from './scaffold/shared.mjs';
 
 async function main() {
   const rawArgs = process.argv.slice(2);
@@ -20,21 +19,38 @@ async function main() {
     return;
   }
   const { slug, locales: cliLocales } = parseNewPostArgs(process.argv);
-  if (!slug) throw new Error(usageNewPost());
+  if (!slug) {
+    throw new Error(usageNewPost());
+  }
   if (!validatePostSlug(slug)) {
     throw new Error('Invalid slug. Use lowercase letters, numbers, and hyphens only.');
   }
 
-  const envLocales = process.env.ANGLEFEINT_LOCALES ?? '';
-  const locales = resolveLocales({
+  const locales = await publishingLocales(
+    process.cwd(),
     cliLocales,
-    envLocales,
-    defaultLocales: cliLocales || envLocales ? [] : await loadProjectLocales(process.cwd()),
-  });
+    process.env.ANGLEFEINT_LOCALES
+  );
   const contentRoot = path.resolve('src/content/blog');
   const defaultCovers = await loadDefaultCovers(path.resolve('src/assets/blog/default-covers'));
   const selectedCover = pickDefaultCover(defaultCovers);
   const pubDate = new Date().toISOString().slice(0, 10);
+  const { created, skipped } = await createPosts({
+    locales,
+    slug,
+    pubDate,
+    selectedCover,
+    contentRoot,
+  });
+  if (created.length) {
+    console.log(`Created files:\n${created.map((file) => `- ${file}`).join('\n')}`);
+  }
+  if (skipped.length) {
+    console.log(`Skipped existing files:\n${skipped.map((file) => `- ${file}`).join('\n')}`);
+  }
+}
+
+async function createPosts({ locales, slug, pubDate, selectedCover, contentRoot }) {
   const created = [];
   const skipped = [];
 
@@ -43,7 +59,7 @@ async function main() {
     const filePath = path.join(localeDir, `${slug}.md`);
     await mkdir(localeDir, { recursive: true });
     const heroImage = selectedCover
-      ? path.relative(localeDir, selectedCover).split(path.sep).join('/')
+      ? normalizePathForFrontmatter(path.relative(localeDir, selectedCover))
       : '';
     try {
       await writeFile(filePath, buildNewPostTemplate(locale, slug, pubDate, heroImage), {
@@ -52,14 +68,13 @@ async function main() {
       });
       created.push(filePath);
     } catch (error) {
-      if (error.code !== 'EEXIST') throw error;
+      if (error.code !== 'EEXIST') {
+        throw error;
+      }
       skipped.push(filePath);
     }
   }
-  if (created.length)
-    console.log(`Created files:\n${created.map((file) => `- ${file}`).join('\n')}`);
-  if (skipped.length)
-    console.log(`Skipped existing files:\n${skipped.map((file) => `- ${file}`).join('\n')}`);
+  return { created, skipped };
 }
 
 main().catch((error) => {

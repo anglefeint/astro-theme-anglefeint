@@ -19,10 +19,19 @@ import {
   runCommand,
 } from '../packages/theme/src/scripts/data-terminal/model.js';
 import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
-test('the five public collections expose scoped, canonical works and evidenced navigation', async () => {
-  const { topics, records: raw, knowledge } = await demoDlData();
+
+// Load the demo config once. Each case gets independent records and graph data.
+let demo;
+async function collectionData() {
+  demo ??= demoDlData();
+  const { topics, records: raw, knowledge } = globalThis.structuredClone(await demo);
   validateKnowledge(raw, knowledge.entities, knowledge.relations, topics);
   const records = decorateRecords(raw, topics, knowledge);
+  return { raw, records, topics, knowledge };
+}
+
+test('AI and cryptography listings agree with all three atlas views', async () => {
+  const { records, topics, knowledge } = await collectionData();
   const approved = [
     'AF-000001',
     'AF-000019',
@@ -77,17 +86,6 @@ test('the five public collections expose scoped, canonical works and evidenced n
       cryptoIds
     );
   }
-  const shell = createDataTerminalSession({
-    records,
-    topics,
-    labels: {},
-    getState: () => ({ category: 'ai-and-computing' }),
-    onState() {},
-  });
-  assert.deepEqual(
-    (await shell.execute('ls')).lines.map((line) => line.replace(/\.url$/, '')).sort(),
-    [...approved].sort()
-  );
   assert.notEqual(initialState(records, 'AF-000033').category, 'ai-and-computing');
   for (const view of ['connections', 'structure', 'chronology']) {
     const projected = atlasContext(
@@ -101,7 +99,37 @@ test('the five public collections expose scoped, canonical works and evidenced n
       approved
     );
   }
+  await assertShellListings(records, topics, approved);
+});
 
+async function assertShellListings(records, topics, approved) {
+  const shell = createDataTerminalSession({
+    records,
+    topics,
+    labels: {},
+    getState: () => ({ category: 'ai-and-computing' }),
+    onState() {},
+  });
+  assert.deepEqual(
+    (await shell.execute('ls')).lines.map((line) => line.replace(/\.url$/, '')).sort(),
+    [...approved].sort()
+  );
+  await shell.execute('cd /dldata');
+  assert.equal(shell.completion('open ').candidates.length, 62);
+  const rootListing = (await shell.execute('ls')).lines.join(' ');
+  assert.match(rootListing, /ai-and-computing/);
+  assert.match(rootListing, /cryptography/);
+  assert.match(rootListing, /cyberpunk/);
+  assert.match(rootListing, /secret-war/);
+  assert.match(rootListing, /resident-evil/);
+  assert.doesNotMatch(
+    rootListing,
+    /datasets|internet-archaeology|science-and-mathematics|history-and-geopolitics/
+  );
+}
+
+test('universe sections preserve continuity labels and chapter membership', async () => {
+  const { records, topics, knowledge } = await collectionData();
   const universe = topics.find((topic) => topic.category === 'resident-evil');
   assert.equal(universe.kind, 'universe');
   assert.equal(universe.collection, '005');
@@ -158,9 +186,13 @@ test('the five public collections expose scoped, canonical works and evidenced n
   assert.ok(
     recordText(universeRecords.find((r) => r.title === 'Apache Hive')).includes('Real World')
   );
-  for (const section of universe.sections)
+  for (const section of universe.sections) {
     assert.deepEqual(recordsForNode(records, knowledge, section.nodeId), section.recordIds);
+  }
+});
 
+test('secret war chapter filters retain the full atlas and groups', async () => {
+  const { records, topics, knowledge } = await collectionData();
   const secret = topics.find((topic) => topic.category === 'secret-war');
   assert.equal(secret.sections.length, 6);
   assert.equal(secret.title, 'Communist Espionage');
@@ -171,8 +203,9 @@ test('the five public collections expose scoped, canonical works and evidenced n
     'AF-000089',
     'AF-000090',
   ]);
-  for (const section of secret.sections)
+  for (const section of secret.sections) {
     assert.deepEqual(recordsForNode(records, knowledge, section.nodeId), section.recordIds);
+  }
   assert.equal(secret.recordIds.length, 18);
   assert.deepEqual(secret.sections.find((section) => section.id === 'war-never-ended').recordIds, [
     'AF-000083',
@@ -216,6 +249,10 @@ test('the five public collections expose scoped, canonical works and evidenced n
   assert.equal(filteredSecret.nodes.length, 18);
   assert.deepEqual(filteredSecret.groups, secretMap.groups);
   assert.equal(records.find((record) => record.recordId === 'AF-000080').published, '1996-08');
+});
+
+test('cyberpunk works have canonical IDs and evidenced relationships', async () => {
+  const { records, topics, knowledge } = await collectionData();
   const cyberpunk = topics.find((topic) => topic.category === 'cyberpunk');
   const cyberIds = [
     'AF-000071',
@@ -241,22 +278,18 @@ test('the five public collections expose scoped, canonical works and evidenced n
       .filter((edge) => cyberIds.includes(edge.from) && cyberIds.includes(edge.to))
       .every((edge) => edge.type !== 'influenced')
   );
+});
+
+test('random selection stays in the active collection', async () => {
+  const { records } = await collectionData();
   for (let i = 0; i <= 10; i++) {
     const picked = runCommand(records, { currentId: 'AF-000001' }, 'random', () => i / 10);
     assert.ok(activeRecords(records).some((record) => record.recordId === picked.state.currentId));
   }
-  await shell.execute('cd /dldata');
-  assert.equal(shell.completion('open ').candidates.length, 62);
-  const rootListing = (await shell.execute('ls')).lines.join(' ');
-  assert.match(rootListing, /ai-and-computing/);
-  assert.match(rootListing, /cryptography/);
-  assert.match(rootListing, /cyberpunk/);
-  assert.match(rootListing, /secret-war/);
-  assert.match(rootListing, /resident-evil/);
-  assert.doesNotMatch(
-    rootListing,
-    /datasets|internet-archaeology|science-and-mathematics|history-and-geopolitics/
-  );
+});
+
+test('atlas filtering and citations preserve source evidence and exclude unlisted works', async () => {
+  const { raw, records, topics, knowledge } = await collectionData();
   validateAtlas(topics, records);
   assert.equal(topics.find((topic) => topic.category === 'cryptography').views[0].type, 'timeline');
   assert.ok(records.length >= 60);
@@ -290,6 +323,18 @@ test('the five public collections expose scoped, canonical works and evidenced n
   );
   assert.equal(context.view.type, 'graph');
   assert.equal(context.view.layout, 'lineage');
+  assert.ok(!context.nodes.some((node) => node.recordId === 'AF-000049'));
+  assert.ok(!bitcoin.nodes.some((node) => node.recordId === 'AF-000049'));
+  assert.ok(!context.nodes.some((node) => node.recordId === 'AF-000004'));
+  assert.ok(!bitcoin.nodes.some((node) => node.recordId === 'AF-000004'));
+  for (const record of raw.filter((record) => record.verified)) {
+    assert.ok(record.edition);
+    assert.ok(record.verificationSources.length);
+  }
+});
+
+test('each collection keeps navigation and edges scoped to its listing', async () => {
+  const { records, topics, knowledge } = await collectionData();
   for (const category of [
     'ai-and-computing',
     'cryptography',
@@ -325,15 +370,8 @@ test('the five public collections expose scoped, canonical works and evidenced n
       )
     );
   }
-  assert.ok(!context.nodes.some((node) => node.recordId === 'AF-000049'));
-  assert.ok(!bitcoin.nodes.some((node) => node.recordId === 'AF-000049'));
-  assert.ok(!context.nodes.some((node) => node.recordId === 'AF-000004'));
-  assert.ok(!bitcoin.nodes.some((node) => node.recordId === 'AF-000004'));
-  for (const record of raw.filter((record) => record.verified)) {
-    assert.ok(record.edition);
-    assert.ok(record.verificationSources.length);
-  }
 });
+
 test('semantic validation rejects missing evidence, false curation claims, dangling identities and classification cycles', () => {
   const entities = [
     { id: 'a', kind: 'concept' },

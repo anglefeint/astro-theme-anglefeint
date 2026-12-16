@@ -5,7 +5,9 @@ import { RAIN_PROFILES } from './rain-profiles.js';
 export const WALL_SIGNAL_COUNT = 16;
 
 function rainRandom(value) {
-  const fract = (n) => n - Math.floor(n);
+  function fract(n) {
+    return n - Math.floor(n);
+  }
   const p = [0.1031, 0.103, 0.0973].map((n) => fract(value * n));
   const dot = p[0] * (p[1] + 33.33) + p[1] * (p[2] + 33.33) + p[2] * (p[0] + 33.33);
   return fract((p[0] + dot + p[1] + dot) * (p[2] + dot));

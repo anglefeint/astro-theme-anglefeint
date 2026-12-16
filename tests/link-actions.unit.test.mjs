@@ -17,7 +17,9 @@ class Node extends EventTarget {
   }
   removeAttribute(key) {
     this.attrs.delete(key);
-    if (key === 'data-copied') delete this.dataset.copied;
+    if (key === 'data-copied') {
+      delete this.dataset.copied;
+    }
   }
   replaceChildren() {
     this.children = [];
@@ -33,91 +35,20 @@ class Node extends EventTarget {
     this.selected = true;
   }
 }
-const tick = () => new Promise((resolve) => setImmediate(resolve));
+function tick() {
+  return new Promise((resolve) => setImmediate(resolve));
+}
 
 test('shared link actions keep sharing visible with menu fallback, cancellation, failure and cleanup', async () => {
   const names = ['window', 'document', 'navigator'];
   const previous = names.map((name) => Object.getOwnPropertyDescriptor(globalThis, name));
-  const window = new EventTarget();
-  window.location = {
-    href: 'https://example.org/zh/fragments/3/?_fragment_jump=Stable01#Other001',
-  };
-  window.setTimeout = setTimeout;
-  window.clearTimeout = clearTimeout;
-  const document = new EventTarget();
-  const root = new Node();
-  const labels = {
-    copy: 'Copy',
-    share: 'Share',
-    copied: 'Copied',
-    failed: 'Manual copy',
-    shareFailed: 'Share failed',
-  };
-  root.dataset = {
-    href: '/zh/fragments/#Stable01',
-    title: 'Fragment title',
-    labels: JSON.stringify(labels),
-    feedbackId: 'test-feedback',
-    sharePlatforms: JSON.stringify(['email', 'x']),
-    shareMenuSkin: 'fragments',
-  };
-  const nodes = Object.fromEntries(
-    ['copy', 'share', 'status', 'feedback'].map((key) => [key, new Node()])
-  );
-  root.querySelector = (selector) => nodes[selector.replace('[data-link-', '').replace(']', '')];
-  document.getElementById = (id) => (id === 'test-feedback' ? nodes.feedback : null);
-  document.querySelectorAll = () => [root];
-  document.createElement = () => new Node();
-  const copied = [],
-    shared = [],
-    menus = [];
-  const init = () =>
-    initLinkActions({
-      createMenu: () => ({
-        open: (...args) => {
-          menus.push(args);
-        },
-        close() {},
-        dispose() {},
-      }),
-    });
-  const navigator = { clipboard: { writeText: async (value) => copied.push(value) } };
-  for (const [name, value] of Object.entries({ window, document, navigator }))
+  const { window, document, navigator, root, nodes, labels, copied, shared, menus, init } =
+    createLinkFixture();
+  for (const [name, value] of Object.entries({ window, document, navigator })) {
     Object.defineProperty(globalThis, name, { configurable: true, value });
+  }
   try {
-    init();
-    assert.equal(nodes.copy.hidden, false);
-    assert.equal(nodes.share.hidden, false);
-    nodes.share.dispatchEvent(new Event('click'));
-    await tick();
-    assert.equal(copied.length, 0, 'unsupported sharing opens choices instead of copying');
-    assert.equal(menus.length, 1);
-    assert.equal(menus[0][0], nodes.share);
-    assert.deepEqual(menus[0][3], ['email', 'x']);
-    assert.equal(typeof menus[0][4], 'function');
-    assert.deepEqual(menus[0][1], {
-      title: 'Fragment title',
-      url: 'https://example.org/zh/fragments/#Stable01',
-    });
-    nodes.copy.dispatchEvent(new Event('click'));
-    await tick();
-    assert.deepEqual(copied, ['https://example.org/zh/fragments/#Stable01']);
-    assert.equal(nodes.copy.dataset.copied, '');
-    navigator.share = async (data) => shared.push(data);
-    navigator.canShare = () => true;
-    init();
-    assert.equal(nodes.share.hidden, false);
-    nodes.share.dispatchEvent(new Event('click'));
-    await tick();
-    assert.deepEqual(shared, [{ title: 'Fragment title', url: copied[0] }]);
-    navigator.share = async () => {
-      throw Object.assign(new Error(), { name: 'AbortError' });
-    };
-    nodes.share.dispatchEvent(new Event('click'));
-    await tick();
-    assert.equal(nodes.status.textContent, '');
-    assert.equal(nodes.feedback.hidden, true);
-    assert.equal(copied.length, 1, 'cancelling native sharing does not copy');
+    await verifySharing({ init, nodes, menus, copied, navigator, shared });
     navigator.share = async () => {
       throw new Error('Unavailable');
     };
@@ -256,3 +187,88 @@ test('article spacing follows wrapped header height and disposes its observer', 
     );
   }
 });
+
+function createLinkFixture() {
+  const window = new EventTarget();
+  window.location = {
+    href: 'https://example.org/zh/fragments/3/?_fragment_jump=Stable01#Other001',
+  };
+  window.setTimeout = setTimeout;
+  window.clearTimeout = clearTimeout;
+  const document = new EventTarget();
+  const root = new Node();
+  const labels = {
+    copy: 'Copy',
+    share: 'Share',
+    copied: 'Copied',
+    failed: 'Manual copy',
+    shareFailed: 'Share failed',
+  };
+  root.dataset = {
+    href: '/zh/fragments/#Stable01',
+    title: 'Fragment title',
+    labels: JSON.stringify(labels),
+    feedbackId: 'test-feedback',
+    sharePlatforms: JSON.stringify(['email', 'x']),
+    shareMenuSkin: 'fragments',
+  };
+  const nodes = Object.fromEntries(
+    ['copy', 'share', 'status', 'feedback'].map((key) => [key, new Node()])
+  );
+  root.querySelector = (selector) => nodes[selector.replace('[data-link-', '').replace(']', '')];
+  document.getElementById = (id) => (id === 'test-feedback' ? nodes.feedback : null);
+  document.querySelectorAll = () => [root];
+  document.createElement = () => new Node();
+  const copied = [],
+    shared = [],
+    menus = [];
+  function init() {
+    return initLinkActions({
+      createMenu: () => ({
+        open: (...args) => {
+          menus.push(args);
+        },
+        close() {},
+        dispose() {},
+      }),
+    });
+  }
+  const navigator = { clipboard: { writeText: async (value) => copied.push(value) } };
+  return { window, document, navigator, root, nodes, labels, copied, shared, menus, init };
+}
+
+async function verifySharing({ init, nodes, menus, copied, navigator, shared }) {
+  init();
+  assert.equal(nodes.copy.hidden, false);
+  assert.equal(nodes.share.hidden, false);
+  nodes.share.dispatchEvent(new Event('click'));
+  await tick();
+  assert.equal(copied.length, 0, 'unsupported sharing opens choices instead of copying');
+  assert.equal(menus.length, 1);
+  assert.equal(menus[0][0], nodes.share);
+  assert.deepEqual(menus[0][3], ['email', 'x']);
+  assert.equal(typeof menus[0][4], 'function');
+  assert.deepEqual(menus[0][1], {
+    title: 'Fragment title',
+    url: 'https://example.org/zh/fragments/#Stable01',
+  });
+  nodes.copy.dispatchEvent(new Event('click'));
+  await tick();
+  assert.deepEqual(copied, ['https://example.org/zh/fragments/#Stable01']);
+  assert.equal(nodes.copy.dataset.copied, '');
+  navigator.share = async (data) => shared.push(data);
+  navigator.canShare = () => true;
+  init();
+  assert.equal(nodes.share.hidden, false);
+  nodes.share.dispatchEvent(new Event('click'));
+  await tick();
+  assert.deepEqual(shared, [{ title: 'Fragment title', url: copied[0] }]);
+  navigator.share = async () => {
+    throw Object.assign(new Error(), { name: 'AbortError' });
+  };
+  nodes.share.dispatchEvent(new Event('click'));
+  await tick();
+  assert.equal(nodes.status.textContent, '');
+  assert.equal(nodes.feedback.hidden, true);
+  assert.equal(copied.length, 1, 'cancelling native sharing does not copy');
+}

@@ -2,16 +2,20 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { summarizeMaintainerTiming } from '../scripts/maintainer-timing.mjs';
 
-const stamp = (ms) => new Date(ms).toISOString();
+function stamp(ms) {
+  return new Date(ms).toISOString();
+}
 test('timing separates wall coverage, operations, commands, explicit wait and coordination', () => {
-  const stage = (start, end) => ({
-    startedAt: stamp(start),
-    endedAt: stamp(end),
-    operationSeconds: 0.015,
-    commandSeconds: 0.01,
-    explicitWaitSeconds: 0.002,
-    evidenceSeconds: 0.005,
-  });
+  function stage(start, end) {
+    return {
+      startedAt: stamp(start),
+      endedAt: stamp(end),
+      operationSeconds: 0.015,
+      commandSeconds: 0.01,
+      explicitWaitSeconds: 0.002,
+      evidenceSeconds: 0.005,
+    };
+  }
   const result = summarizeMaintainerTiming(0, 100, [stage(10, 30), stage(40, 60)]);
   assert.deepEqual(result, {
     wallSeconds: 0.1,

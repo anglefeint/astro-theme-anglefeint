@@ -5,8 +5,12 @@ const instances = new WeakMap();
 // Homepage policy: shuffled modes, article/archive triggers and one resize listener.
 export function initHomeRabbitDecode() {
   const root = document.querySelector('.home-post-list');
-  if (!root) return;
-  if (instances.has(root)) return instances.get(root);
+  if (!root) {
+    return;
+  }
+  if (instances.has(root)) {
+    return instances.get(root);
+  }
   const listeners = new AbortController();
   const rows = [
     ...document.querySelectorAll(
@@ -23,9 +27,11 @@ export function initHomeRabbitDecode() {
     })
     .filter(Boolean);
   let disposed = false;
-  const resume = () => {
-    if (!disposed) controls.forEach((control) => control.resume());
-  };
+  function resume() {
+    if (!disposed) {
+      controls.forEach((control) => control.resume());
+    }
+  }
   const controller = {
     start: resume,
     resume,
@@ -33,7 +39,9 @@ export function initHomeRabbitDecode() {
       controls.forEach((control) => control.pause());
     },
     dispose() {
-      if (disposed) return;
+      if (disposed) {
+        return;
+      }
       disposed = true;
       listeners.abort();
       controls.forEach((control) => control.dispose());

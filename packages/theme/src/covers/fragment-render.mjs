@@ -6,11 +6,15 @@ export function rewriteFragmentImages(html, data) {
   for (const image of root.querySelectorAll('img')) {
     const record = data.sources[image.getAttribute('data-fragment-image')];
     image.removeAttribute('data-fragment-image');
-    if (!record) continue;
-    if (!record.variants.length && !image.getAttribute('src').startsWith('/')) continue;
+    if (!record) {
+      continue;
+    }
+    if (!record.variants.length && !image.getAttribute('src').startsWith('/')) {
+      continue;
+    }
     const width = Number(image.getAttribute('width')),
       height = Number(image.getAttribute('height'));
-    if (!image.hasAttribute('width'))
+    if (!image.hasAttribute('width')) {
       image.setAttribute(
         'width',
         String(
@@ -19,7 +23,8 @@ export function rewriteFragmentImages(html, data) {
             : record.width
         )
       );
-    if (!image.hasAttribute('height'))
+    }
+    if (!image.hasAttribute('height')) {
       image.setAttribute(
         'height',
         String(
@@ -28,6 +33,7 @@ export function rewriteFragmentImages(html, data) {
             : record.height
         )
       );
+    }
     const responsive = responsiveImage(record);
     if (responsive) {
       image.setAttribute('src', responsive.src);
@@ -36,7 +42,9 @@ export function rewriteFragmentImages(html, data) {
     } else if (data.base !== '/' && !image.getAttribute('src').startsWith(data.base)) {
       image.setAttribute('src', data.base.replace(/\/$/, '') + image.getAttribute('src'));
     }
-    if (!image.hasAttribute('loading')) image.setAttribute('loading', 'lazy');
+    if (!image.hasAttribute('loading')) {
+      image.setAttribute('loading', 'lazy');
+    }
     image.setAttribute('decoding', 'async');
   }
   return root.toString();

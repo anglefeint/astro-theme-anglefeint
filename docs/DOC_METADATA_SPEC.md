@@ -381,4 +381,4 @@ machine_summary: Canonical agent workflow. Read before code changes, releases, o
 
 If these documents drift, this file is the canonical metadata reference.
 
-Content Markdown in `src/content/fragments/`, like `src/content/blog/`, is application data and excluded from documentation metadata enforcement. Instructional blog guides still require semantic review across demo and starter sources.
+Both documentation tools use `scripts/doc-discovery.mjs` to exclude application data in `src/content/blog/`, `src/content/fragments/` and `src/content/dl-data/` from metadata discovery. Instructional blog guides still require semantic review across demo and starter sources.

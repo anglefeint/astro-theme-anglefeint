@@ -7,7 +7,9 @@ export function randomIndex(count, random = randomUnit) {
 }
 
 export function pickOther(items, previous, random = randomUnit) {
-  if (items.length < 2) return items[0];
+  if (items.length < 2) {
+    return items[0];
+  }
   const skip = items.indexOf(previous);
   const i = randomIndex(items.length - (skip < 0 ? 0 : 1), random);
   return items[skip >= 0 && i >= skip ? i + 1 : i];
@@ -37,7 +39,11 @@ export function selectVisualVariant({
   random = randomUnit,
 }) {
   const total = Number.isFinite(count) ? Math.max(1, Math.trunc(count)) : 1;
-  if (mode === 'fixed') return Math.min(total, Math.max(1, Math.trunc(fixed) || 1));
-  if (mode === 'sequential') return (Math.max(0, Math.trunc(index) || 0) % total) + 1;
+  if (mode === 'fixed') {
+    return Math.min(total, Math.max(1, Math.trunc(fixed) || 1));
+  }
+  if (mode === 'sequential') {
+    return (Math.max(0, Math.trunc(index) || 0) % total) + 1;
+  }
   return randomIndex(total, random) + 1;
 }

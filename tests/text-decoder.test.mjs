@@ -87,12 +87,16 @@ test('Unicode escapes decode without executing code and validate surrogate pairs
 test('JWT decodes objects without treating a signature as verified', () => {
   const header = { alg: 'HS256', typ: 'JWT' };
   const payload = { sub: '你好', admin: false };
-  const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+  function encode(value) {
+    return Buffer.from(JSON.stringify(value)).toString('base64url');
+  }
   const token = `${encode(header)}.${encode(payload)}.unverified`;
   assert.deepEqual(JSON.parse(decodeText(token).text), { header, payload });
   assert.equal(decodeText(token).format, 'jwt');
   let nested = { text: 'deep' };
-  for (let i = 0; i < 100; i++) nested = { child: nested };
+  for (let i = 0; i < 100; i++) {
+    nested = { child: nested };
+  }
   const deepResult = decodeText(`${encode(header)}.${encode(nested)}.x`, 'jwt').text;
   assert.ok(deepResult.length < 2000, 'deep nesting must not expand into excessive indentation');
   assert.deepEqual(JSON.parse(deepResult).payload, nested);

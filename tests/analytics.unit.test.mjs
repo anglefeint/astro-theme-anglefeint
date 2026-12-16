@@ -9,7 +9,7 @@ const source = readFileSync(
   new URL('../packages/theme/src/scripts/google-analytics.js', import.meta.url),
   'utf8'
 );
-const fixture = (hostname, id = 'G-TEST123456') => {
+function fixture(hostname, id = 'G-TEST123456') {
   const scripts = [];
   const context = vm.createContext({
     window: { location: { hostname } },
@@ -20,10 +20,12 @@ const fixture = (hostname, id = 'G-TEST123456') => {
     },
   });
   return { context, scripts, run: () => vm.runInContext(source, context) };
-};
+}
 
 test('GA4 accepts only a measurement ID or an empty/omitted setting', () => {
-  for (const value of ['', '  ', undefined]) assert.equal(normalizeGoogleAnalyticsId(value), '');
+  for (const value of ['', '  ', undefined]) {
+    assert.equal(normalizeGoogleAnalyticsId(value), '');
+  }
   assert.equal(normalizeGoogleAnalyticsId(' G-ABC123 '), 'G-ABC123');
   for (const value of [null, 123, false, '123456', 'GTM-123', 'UA-123', 'G-', 'G-ABC<script>']) {
     assert.throws(() => normalizeGoogleAnalyticsId(value), /analytics.googleAnalyticsId/);

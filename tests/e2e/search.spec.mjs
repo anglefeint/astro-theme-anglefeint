@@ -8,7 +8,9 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     const requests = [];
     page.on('request', (request) => {
-      if (request.url().includes('/pagefind/')) requests.push(request.url());
+      if (request.url().includes('/pagefind/')) {
+        requests.push(request.url());
+      }
     });
     await page.goto('/zh/blog/');
     expect(requests).toHaveLength(0);

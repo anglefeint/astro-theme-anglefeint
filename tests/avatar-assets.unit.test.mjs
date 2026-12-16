@@ -4,11 +4,14 @@ import test from 'node:test';
 import { fileURLToPath, URL } from 'node:url';
 import sharp from 'sharp';
 
-const asset = (suffix) =>
-  fileURLToPath(
+function asset(suffix) {
+  return fileURLToPath(
     new URL('../packages/theme/src/assets/theme/avatars/matrix-typist' + suffix, import.meta.url)
   );
-const pixels = (image) => image.ensureAlpha().raw().toBuffer();
+}
+function pixels(image) {
+  return image.ensureAlpha().raw().toBuffer();
+}
 
 test('hover keeps all 16 full-resolution poses, including the alpha channel', async () => {
   const sprite = sharp(asset('-hover-strip.webp'));
@@ -33,15 +36,7 @@ test('both idle sizes retain every frame, loop and original delay without soften
     const reference = await pixels(
       width === 128 ? source.clone() : source.clone().resize({ width, kernel: 'nearest' })
     );
-    assert.equal(output.length, reference.length);
-    for (let i = 0; i < output.length; i += 4) {
-      if (output[i + 3] !== reference[i + 3]) assert.fail('Alpha changed at pixel ' + i / 4);
-      if (!reference[i + 3]) continue;
-      for (let j = i; j < i + 3; j++) {
-        if (Math.abs(output[j] - reference[j]) > (width === 128 ? 2 : 0))
-          assert.fail('Color changed beyond tolerance at pixel ' + i / 4);
-      }
-    }
+    assertFramePixels(output, reference, width === 128 ? 2 : 0);
   }
 });
 
@@ -89,3 +84,20 @@ test('idle strips reconstruct the published animation at both densities with the
     assert.equal(time, 8660);
   }
 });
+
+function assertFramePixels(output, reference, tolerance) {
+  assert.equal(output.length, reference.length);
+  for (let i = 0; i < output.length; i += 4) {
+    if (output[i + 3] !== reference[i + 3]) {
+      assert.fail('Alpha changed at pixel ' + i / 4);
+    }
+    if (!reference[i + 3]) {
+      continue;
+    }
+    for (let j = i; j < i + 3; j++) {
+      if (Math.abs(output[j] - reference[j]) > tolerance) {
+        assert.fail('Color changed beyond tolerance at pixel ' + i / 4);
+      }
+    }
+  }
+}

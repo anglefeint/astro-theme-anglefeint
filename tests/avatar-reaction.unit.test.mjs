@@ -46,11 +46,11 @@ async function fixture(run, options = {}) {
     animations.push(animation);
     return animation;
   };
-  const event = (name) => {
+  function event(name) {
     const event = new globalThis.Event(name);
     Object.defineProperty(event, 'pointerType', { value: 'mouse' });
     trigger.dispatchEvent(event);
-  };
+  }
   const dispose = initAvatarReaction(root, trigger, image);
   try {
     await Promise.resolve();
@@ -68,8 +68,11 @@ async function fixture(run, options = {}) {
     });
   } finally {
     dispose();
-    if (original) Object.defineProperty(globalThis, 'window', original);
-    else delete globalThis.window;
+    if (original) {
+      Object.defineProperty(globalThis, 'window', original);
+    } else {
+      delete globalThis.window;
+    }
   }
 }
 
@@ -193,7 +196,9 @@ test('media changes, source changes and disposal invalidate pending decoding', a
           motion.dispatchEvent(new globalThis.Event('change'));
         } else if (invalidation === 'source') {
           image.currentSrc = 'data:image/svg+xml,fallback';
-        } else dispose();
+        } else {
+          dispose();
+        }
         finish();
         await Promise.resolve();
         await Promise.resolve();

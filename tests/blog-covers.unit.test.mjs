@@ -172,11 +172,12 @@ test('normal build prepares missing derivatives, reuses valid assets and copies 
   const output = path.join(f.root, 'dist');
   await mkdir(output);
   await integration.hooks['astro:build:done']({ dir: pathToFileURL(output + '/') });
-  for (const item of coverFiles(prepared))
+  for (const item of coverFiles(prepared)) {
     assert.deepEqual(
       await readFile(path.join(output, '_blog-covers', item.file)),
       await readFile(path.join(prepared.generated, item.file))
     );
+  }
   await writeFile(path.join(output, '_blog-covers', coverFiles(prepared)[0].file), 'user content');
   await assert.rejects(
     integration.hooks['astro:build:done']({ dir: pathToFileURL(output + '/') }),
@@ -191,10 +192,14 @@ test('build repairs corrupt and stale derivatives; sync validates without writin
     srcDir: pathToFileURL(path.join(f.root, 'src') + '/'),
     base: '/',
   };
-  const setup = (command) => ({ config, command, updateConfig() {}, logger: { info() {} } });
+  function setup(command) {
+    return { config, command, updateConfig() {}, logger: { info() {} } };
+  }
   await assert.rejects(blogCovers().hooks['astro:config:setup'](setup('sync')), /Missing, stale/);
   await assert.rejects(readFile(f.manifest), { code: 'ENOENT' });
-  const build = () => blogCovers().hooks['astro:config:setup'](setup('build'));
+  function build() {
+    return blogCovers().hooks['astro:config:setup'](setup('build'));
+  }
   await build();
   const original = await readFile(f.original);
   let prepared = await prepareCovers({ ...f, check: true });

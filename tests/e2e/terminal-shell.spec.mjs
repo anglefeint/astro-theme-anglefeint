@@ -9,7 +9,9 @@ async function command(page, value) {
   await page.keyboard.type(value);
   await page.keyboard.press('Enter');
 }
-const rows = (page) => page.locator('.terminal-backdrop__content').innerText();
+function rows(page) {
+  return page.locator('.terminal-backdrop__content').innerText();
+}
 
 test('JSON terminal lists, navigates, reads and clears with command history and path completion', async ({
   page,
@@ -56,7 +58,9 @@ test('article content is lazy, local, cached and read in the original native ter
 }) => {
   const documents = [];
   page.on('request', (request) => {
-    if (request.url().includes('/terminal/')) documents.push(request.url());
+    if (request.url().includes('/terminal/')) {
+      documents.push(request.url());
+    }
   });
   await openTerminal(page, 'zh');
   expect(documents).toHaveLength(0);

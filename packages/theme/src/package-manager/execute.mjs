@@ -12,8 +12,9 @@ export async function execute(binary, args, cwd, extraEnv = {}) {
     argv = [process.env.npm_execpath, ...args];
   } else if (process.platform === 'win32' && binary !== 'bun') {
     // Windows package manager shims are .cmd files. Never pass shell syntax to cmd.
-    if (![binary, ...args].every((arg) => /^[\w@./:+-]+$/.test(arg)))
+    if (![binary, ...args].every((arg) => /^[\w@./:+-]+$/.test(arg))) {
       throw new Error('Unsafe argument for Windows command shim.');
+    }
     command = 'cmd.exe';
     argv = ['/d', '/s', '/c', binary, ...args];
   }
@@ -25,14 +26,16 @@ export async function execute(binary, args, cwd, extraEnv = {}) {
     });
     return stdout;
   } catch (error) {
-    if (error.code === 'ENOENT')
+    if (error.code === 'ENOENT') {
       throw new Error(
         'Cannot find ' + binary + ' on PATH. Install the project’s package manager first.',
         { cause: error }
       );
+    }
     // Several CLIs (notably Yarn 4) report errors only on stdout.
-    if (!error.stderr && error.stdout)
+    if (!error.stderr && error.stdout) {
       throw new Error(error.message + '\n' + error.stdout.slice(-1800), { cause: error });
+    }
     throw error;
   }
 }

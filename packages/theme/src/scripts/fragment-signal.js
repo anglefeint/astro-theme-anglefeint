@@ -10,7 +10,9 @@ const instances = new WeakMap();
  * @param {Element | null} header
  */
 export function initFragmentSignal(root, header = null) {
-  if (instances.has(root)) return instances.get(root);
+  if (instances.has(root)) {
+    return instances.get(root);
+  }
   const disclosure = /** @type {HTMLDetailsElement | null} */ (
     root.matches?.('details') ? root : root.querySelector('details')
   );
@@ -18,7 +20,9 @@ export function initFragmentSignal(root, header = null) {
   const closeButton = /** @type {HTMLButtonElement | null} */ (
     root.querySelector('[data-fragment-signal-close]')
   );
-  if (!disclosure || !trigger || !closeButton) return;
+  if (!disclosure || !trigger || !closeButton) {
+    return;
+  }
   const scope = createEffectScope('fragment signal');
   scope.add(initFragmentSignalPages(root));
   const reaction = /** @type {HTMLImageElement | null} */ (
@@ -28,23 +32,29 @@ export function initFragmentSignal(root, header = null) {
     scope.add(initAvatarReaction(root, trigger, reaction));
   }
   const panel = root.closest?.('body.page-home')?.querySelector('main');
-  const position = () => {
+  function position() {
     if (header) {
       const top = `${Math.max(0, Math.ceil(header.getBoundingClientRect().bottom)) + 12}px`;
       root.style.setProperty('--fragment-signal-top', top);
       panel?.style.setProperty('--home-panel-top', top);
     }
-  };
-  const close = (restoreFocus = false) => {
+  }
+  function close(restoreFocus = false) {
     disclosure.open = false;
-    if (restoreFocus) trigger.focus();
-  };
+    if (restoreFocus) {
+      trigger.focus();
+    }
+  }
   scope.listen(disclosure, 'toggle', () => {
-    if (disclosure.open) closeButton.focus();
+    if (disclosure.open) {
+      closeButton.focus();
+    }
   });
   scope.listen(closeButton, 'click', () => close(true));
   scope.listen(root, 'keydown', (event) => {
-    if (event.key === 'Escape' && disclosure.open) close(true);
+    if (event.key === 'Escape' && disclosure.open) {
+      close(true);
+    }
   });
   scope.listen(window, 'resize', position);
   scope.listen(window, 'pageshow', position);
@@ -53,13 +63,15 @@ export function initFragmentSignal(root, header = null) {
     observer.observe(header);
     scope.add(() => observer.disconnect());
   }
-  const dispose = () => {
+  function dispose() {
     scope.dispose();
     panel?.style.removeProperty('--home-panel-top');
     instances.delete(root);
-  };
+  }
   scope.listen(window, 'pagehide', (event) => {
-    if (!event.persisted) dispose();
+    if (!event.persisted) {
+      dispose();
+    }
   });
   scope.listen(document, 'astro:before-swap', dispose);
   position();

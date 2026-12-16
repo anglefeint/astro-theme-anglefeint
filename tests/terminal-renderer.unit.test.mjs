@@ -4,22 +4,7 @@ import { nativeEnvironment, DomNode } from './fixtures/native-dom.mjs';
 import { createTerminalRenderer } from '../packages/theme/src/scripts/terminal/renderer.js';
 
 test('input updates reuse one measurement, skip unchanged writes and remeasure wrapping on each draw', (t) => {
-  const f = nativeEnvironment(t),
-    root = f.node('div');
-  const view = createTerminalRenderer(root, {
-    fontSize: 14,
-    lineHeight: 21,
-    fontFamily: 'monospace',
-    padding: { x: 24, y: 22 },
-    colors: { text: '#aaa' },
-    reducedMotion: false,
-  });
-  f.cleanup.push(view.dispose);
-  const history = root.querySelector('.terminal-output__history'),
-    text = root.querySelector('.terminal-output__input');
-  const cursor = root.querySelector('.terminal-output__cursor'),
-    heading = root.querySelector('.terminal-output__heading'),
-    footer = root.querySelector('.terminal-output__footer');
+  const { history, text, cursor, heading, footer, view } = mountTerminal(t);
   let reads = 0,
     rebuilds = 0,
     textWrites = 0,
@@ -78,7 +63,9 @@ test('input updates reuse one measurement, skip unchanged writes and remeasure w
   const state = { lines: ['one', 'two'], prompt: '$ ', input: '', cursor: true };
   view.draw(state);
   const first = { textWrites, hiddenWrites, scrollWrites };
-  for (let i = 0; i < 10; i++) assert.equal(view.draw(state), 18);
+  for (let i = 0; i < 10; i++) {
+    assert.equal(view.draw(state), 18);
+  }
   assert.deepEqual({ textWrites, hiddenWrites, scrollWrites }, first);
   assert.equal(reads, 22, 'one height and viewport read per update');
   assert.equal(rebuilds, 1);
@@ -92,3 +79,23 @@ test('input updates reuse one measurement, skip unchanged writes and remeasure w
   view.draw(state);
   assert.equal(rebuilds, 2);
 });
+
+function mountTerminal(t) {
+  const f = nativeEnvironment(t),
+    root = f.node('div');
+  const view = createTerminalRenderer(root, {
+    fontSize: 14,
+    lineHeight: 21,
+    fontFamily: 'monospace',
+    padding: { x: 24, y: 22 },
+    colors: { text: '#aaa' },
+    reducedMotion: false,
+  });
+  f.cleanup.push(view.dispose);
+  const history = root.querySelector('.terminal-output__history'),
+    text = root.querySelector('.terminal-output__input');
+  const cursor = root.querySelector('.terminal-output__cursor'),
+    heading = root.querySelector('.terminal-output__heading'),
+    footer = root.querySelector('.terminal-output__footer');
+  return { history, text, cursor, heading, footer, view };
+}

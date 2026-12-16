@@ -6,18 +6,6 @@ test('searchlights allocate only on demand, cancel on close and reset on disposa
   let clones = 0,
     cancelled = 0;
   const children = new Set();
-  class Events {
-    handlers = new Map();
-    addEventListener(name, fn) {
-      this.handlers.set(name, fn);
-    }
-    removeEventListener(name, fn) {
-      if (this.handlers.get(name) === fn) this.handlers.delete(name);
-    }
-    emit(name) {
-      this.handlers.get(name)?.();
-    }
-  }
   const button = new Events();
   const attributes = new Map();
   button.setAttribute = (name, value) => attributes.set(name, value);
@@ -84,3 +72,18 @@ test('searchlights allocate only on demand, cancel on close and reset on disposa
   assert.equal(button.hidden, true);
   assert.equal(attributes.get('aria-pressed'), 'false');
 });
+
+class Events {
+  handlers = new Map();
+  addEventListener(name, fn) {
+    this.handlers.set(name, fn);
+  }
+  removeEventListener(name, fn) {
+    if (this.handlers.get(name) === fn) {
+      this.handlers.delete(name);
+    }
+  }
+  emit(name) {
+    this.handlers.get(name)?.();
+  }
+}

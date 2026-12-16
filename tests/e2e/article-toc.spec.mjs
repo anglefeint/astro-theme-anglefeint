@@ -67,11 +67,13 @@ for (const width of [1440, 1360, 1280, 390]) {
     // The existing article panel animates continuously; keyboard activation is stable.
     await links.first().press('Enter');
     expect(new URL(page.url()).hash).toBe(href);
-    if (width <= 720) await expect(toc).not.toHaveAttribute('open', '');
-    else
+    if (width <= 720) {
+      await expect(toc).not.toHaveAttribute('open', '');
+    } else {
       expect(await toc.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(
         true
       );
+    }
     await page.goto('/zh/blog/');
     await expect(page.locator('.ai-article-toc')).toHaveCount(0);
     await page.goto('/zh/about/');

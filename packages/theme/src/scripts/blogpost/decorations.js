@@ -19,8 +19,11 @@ export function initArticleDecorations() {
     events.abort();
     visibility.dispose();
     if (thinking) {
-      if (previous === null) thinking.removeAttribute('data-thinking-done');
-      else thinking.setAttribute('data-thinking-done', previous);
+      if (previous === null) {
+        thinking.removeAttribute('data-thinking-done');
+      } else {
+        thinking.setAttribute('data-thinking-done', previous);
+      }
     }
   };
 }

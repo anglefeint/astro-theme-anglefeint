@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 /** Build-time only: never import this module into a browser script. */
 function mathPlugin() {
-  const render = (node, context) => {
+  function render(node, context) {
     let html;
     try {
       html = katex.renderToString(node.value, {
@@ -28,13 +28,15 @@ function mathPlugin() {
       raw: `<${tag} class="anglefeint-math anglefeint-math-${kind}" data-pagefind-ignore>${html}</${tag}>`,
       mdxExpressions: false,
     });
-  };
+  }
   return defineMdastPlugin({ name: 'anglefeint-math', math: render, inlineMath: render });
 }
 
 /** Shared by Astro Markdown and MDX. Math is enabled unless explicitly disabled. */
 export default function markdown({ enabled = true, fragmentImages } = {}) {
-  if (typeof enabled !== 'boolean') throw new TypeError('theme.math.enabled must be a boolean.');
+  if (typeof enabled !== 'boolean') {
+    throw new TypeError('theme.math.enabled must be a boolean.');
+  }
   return satteri({
     features: { math: enabled },
     mdastPlugins: [...(enabled ? [mathPlugin()] : []), ...(fragmentImages ? [fragmentImages] : [])],

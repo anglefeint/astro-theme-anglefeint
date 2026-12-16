@@ -1,12 +1,35 @@
 import { createLifetime } from './lifetime.js';
 export function initAboutInteractions(prefersReducedMotion) {
   const lifetime = createLifetime();
+
+  bindGlow(lifetime, prefersReducedMotion);
+  const titles = document.querySelectorAll('.about-section-title:not([data-static-title])');
+
+  bindTitles(titles, lifetime, prefersReducedMotion);
+  const regen = document.querySelector('.hacker-regenerate');
+  const article = document.querySelector('.about-shell');
+  const scan = document.querySelector('.hacker-load-scan');
+
+  bindRegeneration({ regen, article, scan }, lifetime, prefersReducedMotion);
+  return () => {
+    lifetime.dispose();
+    titles.forEach((el) => {
+      el.textContent = el.getAttribute('data-full-text') || el.textContent;
+    });
+    article?.classList.remove('hacker-flash');
+    if (regen) {
+      regen.disabled = false;
+    }
+  };
+}
+
+function bindGlow(lifetime, prefersReducedMotion) {
   const { signal } = lifetime;
-  var glow = document.querySelector('.hacker-mouse-glow');
+  const glow = document.querySelector('.hacker-mouse-glow');
   if (glow && !prefersReducedMotion) {
-    var glowRaf;
-    var mx = 0;
-    var my = 0;
+    let glowRaf;
+    let mx = 0;
+    let my = 0;
     document.addEventListener(
       'mousemove',
       function (e) {
@@ -23,8 +46,9 @@ export function initAboutInteractions(prefersReducedMotion) {
       { signal }
     );
   }
+}
 
-  var titles = document.querySelectorAll('.about-section-title:not([data-static-title])');
+function bindTitles(titles, lifetime, prefersReducedMotion) {
   if (!prefersReducedMotion && window.IntersectionObserver && titles.length) {
     const overlays = new Map();
     titles.forEach((el) => {
@@ -45,17 +69,12 @@ export function initAboutInteractions(prefersReducedMotion) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-          const text = entry.target.getAttribute('data-full-text') || '';
-          const typing = overlays.get(entry.target);
-          let i = 0;
-          function type() {
-            typing.textContent = text.slice(0, ++i);
-            if (i < text.length) lifetime.timeout(type, 32);
-            else entry.target.textContent = text;
+          if (!entry.isIntersecting) {
+            return;
           }
-          type();
+          observer.unobserve(entry.target);
+
+          typeTitle(entry.target, overlays.get(entry.target), lifetime);
         });
       },
       { rootMargin: '0px 0px -40px 0px', threshold: 0.1 }
@@ -63,10 +82,25 @@ export function initAboutInteractions(prefersReducedMotion) {
     lifetime.observe(observer);
     titles.forEach((el) => observer.observe(el));
   }
+}
 
-  var regen = document.querySelector('.hacker-regenerate');
-  var article = document.querySelector('.about-shell');
-  var scan = document.querySelector('.hacker-load-scan');
+function typeTitle(target, typing, lifetime) {
+  const text = target.getAttribute('data-full-text') || '';
+
+  let i = 0;
+  function type() {
+    typing.textContent = text.slice(0, ++i);
+    if (i < text.length) {
+      lifetime.timeout(type, 32);
+    } else {
+      target.textContent = text;
+    }
+  }
+  type();
+}
+
+function bindRegeneration({ regen, article, scan }, lifetime, prefersReducedMotion) {
+  const { signal } = lifetime;
   if (regen && article) {
     regen.addEventListener(
       'click',
@@ -96,12 +130,4 @@ export function initAboutInteractions(prefersReducedMotion) {
       { signal }
     );
   }
-  return () => {
-    lifetime.dispose();
-    titles.forEach((el) => {
-      el.textContent = el.getAttribute('data-full-text') || el.textContent;
-    });
-    article?.classList.remove('hacker-flash');
-    if (regen) regen.disabled = false;
-  };
 }

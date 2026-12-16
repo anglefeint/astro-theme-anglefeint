@@ -13,12 +13,16 @@ export function initNetworkBackgrounds() {
       console.warn('Network background unavailable.', error);
     }
   }
-  if (!stops.length) return;
-  const dispose = () => {
+  if (!stops.length) {
+    return;
+  }
+  function dispose() {
     window.removeEventListener('pagehide', dispose);
     stops.forEach((stop) => stop());
-    if (currentCleanup === dispose) currentCleanup = undefined;
-  };
+    if (currentCleanup === dispose) {
+      currentCleanup = undefined;
+    }
+  }
   currentCleanup = dispose;
   window.addEventListener('pagehide', dispose, { once: true });
 }

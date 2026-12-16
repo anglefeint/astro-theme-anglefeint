@@ -1,34 +1,16 @@
-/* global window, document, CanvasRenderingContext2D, getComputedStyle, DOMMatrixReadOnly */
+import { checkRain, checkDust } from './cyber-weather.mjs';
+/* global window, document, CanvasRenderingContext2D, getComputedStyle */
 import { test, expect } from '@playwright/test';
-import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { URL } from 'node:url';
+import { startFixtureServer } from './fixture-server.mjs';
 
 let server, origin;
 test.beforeAll(async () => {
-  const { directory } = JSON.parse(
-    await readFile('tests/e2e/.generated-fragments-config.json', 'utf8')
-  );
-  server = createServer(async (request, response) => {
-    try {
-      let url = new URL(request.url, 'http://localhost').pathname;
-      if (url.endsWith('/')) url += 'index.html';
-      response.setHeader(
-        'Content-Type',
-        { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }[path.extname(url)] ??
-          'application/octet-stream'
-      );
-      response.end(await readFile(path.join(directory, url)));
-    } catch {
-      response.writeHead(404).end();
-    }
-  });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  origin = `http://127.0.0.1:${server.address().port}`;
+  ({ server, origin } = await startFixtureServer());
 });
 test.afterAll(async () => {
-  if (server) await new Promise((resolve) => server.close(resolve));
+  if (server) {
+    await new Promise((resolve) => server.close(resolve));
+  }
 });
 
 test('independent rain canvases resize, pause, dispose and remount without homepage hooks', async ({
@@ -39,10 +21,10 @@ test('independent rain canvases resize, pause, dispose and remount without homep
   const first = page.locator('#first'),
     second = page.locator('#second');
   await expect.poll(() => first.evaluate((canvas) => canvas.width)).toBe(320);
-  const opaquePixels = (canvas) => {
+  function opaquePixels(canvas) {
     const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
     return data.filter((_, index) => index % 4 === 3 && data[index] > 0).length;
-  };
+  }
   await expect.poll(() => first.evaluate(opaquePixels)).toBeGreaterThan(0);
   await expect.poll(() => second.evaluate(opaquePixels)).toBeGreaterThan(0);
   await first.evaluate((canvas) => {
@@ -153,7 +135,9 @@ test('rabbit effects bind arbitrary triggers, stop while idle and dispose indepe
     window.rabbitDraws = 0;
     const fillText = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (...args) {
-      if (this.canvas.closest('[data-white-rabbit]')) window.rabbitDraws++;
+      if (this.canvas.closest('[data-white-rabbit]')) {
+        window.rabbitDraws++;
+      }
       return fillText.apply(this, args);
     };
   });
@@ -200,121 +184,11 @@ test('rabbit effects bind arbitrary triggers, stop while idle and dispose indepe
 test('CSS rain mounts without dust, follows host height and cleans up only its own drops', async ({
   page,
 }) => {
-  await page.goto(`${origin}/effects-test/`);
-  await page.waitForFunction(() => window.effectFixture);
-  const first = page.locator('#rain-first [data-cyber-rain]');
-  const second = page.locator('#rain-second [data-cyber-rain]');
-  for (const rain of [first, second]) {
-    await expect(rain.locator('.cyber-rain-drop')).toHaveCount(48);
-    await expect(rain).toHaveCSS('pointer-events', 'none');
-    for (const type of ['normal', 'thin', 'fog', 'skew']) {
-      await expect(rain.locator(`.cyber-rain-drop--${type}`)).toHaveCount(12);
-    }
-  }
-  // Rain initialization itself needs no paired dust root.
-  await expect(page.locator('#rain-first [data-cyber-dust]')).toHaveCount(0);
-  expect(
-    await first.locator('.cyber-rain-drop').evaluateAll((drops) =>
-      drops.every((drop) => {
-        const left = parseFloat(drop.style.left),
-          delay = parseFloat(drop.style.animationDelay);
-        const duration = parseFloat(drop.style.animationDuration),
-          opacity = Number(drop.style.opacity);
-        return (
-          left >= 0 &&
-          left <= 100 &&
-          delay >= -5 &&
-          delay <= 1 &&
-          duration >= 3.3 &&
-          duration <= 5 &&
-          opacity >= 0.12 &&
-          opacity <= 0.45
-        );
-      })
-    )
-  ).toBe(true);
-  const midpoint = async (drop) =>
-    drop.evaluate((el) => {
-      const animation = el.getAnimations()[0];
-      animation.effect.updateTiming({ delay: 0, duration: 1000, iterations: 1 });
-      animation.pause();
-      animation.currentTime = 500;
-      return new DOMMatrixReadOnly(getComputedStyle(el).transform).m42;
-    });
-  expect(await midpoint(first.locator('.cyber-rain-drop--normal').first())).toBeCloseTo(90, 1);
-  expect(await midpoint(second.locator('.cyber-rain-drop--normal').first())).toBeCloseTo(60, 1);
-  await page.locator('#rain-first').evaluate((el) => {
-    el.style.height = '240px';
-  });
-  expect(await midpoint(first.locator('.cyber-rain-drop--normal').first())).toBeCloseTo(120, 1);
-  await page.evaluate(() => window.effectFixture.rain[0].pause());
-  await expect(first.locator('.cyber-rain-drop--thin').first()).toHaveCSS(
-    'animation-play-state',
-    'paused'
-  );
-  await expect(second.locator('.cyber-rain-drop--thin').first()).toHaveCSS(
-    'animation-play-state',
-    'running'
-  );
-  await page.evaluate(() => window.effectFixture.rain[0].resume());
-  await expect(first.locator('.cyber-rain-drop--thin').first()).toHaveCSS(
-    'animation-play-state',
-    'running'
-  );
-  expect(
-    await page.evaluate(
-      () =>
-        window.effectFixture.mountCyberRain(
-          document.querySelector('#rain-first [data-cyber-rain]')
-        ) === window.effectFixture.rain[0]
-    )
-  ).toBe(true);
-  await first.evaluate((el) => {
-    el.append(document.createElement('span'));
-  });
-  await page.evaluate(() => window.effectFixture.rain[0].dispose());
-  await expect(first.locator('.cyber-rain-drop')).toHaveCount(0);
-  await expect(first.locator('span')).toHaveCount(1);
-  await expect(second.locator('.cyber-rain-drop')).toHaveCount(48);
-  await page.evaluate(() =>
-    window.effectFixture.mountCyberRain(document.querySelector('#rain-first [data-cyber-rain]'))
-  );
-  await expect(first.locator('.cyber-rain-drop')).toHaveCount(48);
-  await page.setViewportSize({ width: 390, height: 800 });
-  await expect(first.locator('.cyber-rain-drop:visible')).toHaveCount(24);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(first).toBeHidden();
-  await expect(second).toBeHidden();
+  await checkRain(page, origin);
 });
 
 test('dust has independent CSS animation, lifecycle and mobile thinning', async ({ page }) => {
-  await page.goto(`${origin}/effects-test/`);
-  await page.waitForFunction(() => window.effectFixture);
-  const first = page.locator('#dust-first [data-cyber-dust]');
-  const second = page.locator('#dust-second [data-cyber-dust]');
-  await expect(first.locator('.cyber-dust-particle')).toHaveCount(22);
-  await expect(second.locator('.cyber-dust-particle')).toHaveCount(22);
-  await expect(first).toHaveCSS('position', 'absolute');
-  await expect(first.locator('.cyber-dust-particle').first()).toHaveCSS(
-    'animation-name',
-    'cyber-dust-float'
-  );
-  await page.evaluate(() => window.effectFixture.dust[0].pause());
-  await expect(first.locator('.cyber-dust-particle').first()).toHaveCSS(
-    'animation-play-state',
-    'paused'
-  );
-  await expect(second.locator('.cyber-dust-particle').first()).toHaveCSS(
-    'animation-play-state',
-    'running'
-  );
-  await page.evaluate(() => window.effectFixture.dust[0].dispose());
-  await expect(first.locator('.cyber-dust-particle')).toHaveCount(0);
-  await expect(second.locator('.cyber-dust-particle')).toHaveCount(22);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(second.locator('.cyber-dust-particle:visible')).toHaveCount(11);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(second).toBeHidden();
+  await checkDust(page, origin);
 });
 
 test('article and SVG backdrops resize independent containers and release their resources', async ({

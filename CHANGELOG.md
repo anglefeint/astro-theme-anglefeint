@@ -13,6 +13,16 @@ depends_on:
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+## [0.48.2] - 2026-12-16
+
+- Make DL Data personal exports wait for pending edits, prevent empty backups after a failed read and keep large valid exports importable.
+- Keep the Home passage open when keyboard focus moves inside it. Prevent duplicate rain animation loops and late canvas updates after disposal.
+- Fix Red Queen replay stopping when an earlier video fails to resume after returning to the article.
+- Extend UTF-8 response headers to HTML, RSS, sitemaps and robots.txt on compatible hosts. [Rebuild and redeploy](UPGRADING.md#0482--hosting-and-ai-diagnostics) to apply them.
+- Add [`doctor ai`](docs/CONFIGURATION.md#text-headers-and-ai-diagnostics) for local checks of discovery links, multilingual exports and encoding. Deployed-site checks require `--live`.
+
 ## [0.48.1] - 2026-12-16
 
 - Fix garbled multilingual text and punctuation in Markdown, Agent Skills and `llms` indexes on hosts that apply `_headers`. [Rebuild and redeploy](UPGRADING.md#0481--utf-8-for-text-exports) to apply the new response headers.

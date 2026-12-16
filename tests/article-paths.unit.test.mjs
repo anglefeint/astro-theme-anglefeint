@@ -12,10 +12,12 @@ const options = {
   menuPath: (locale, path) => `/${locale}${path}`,
   seoPath: (locale, path) => `/${locale}${path}`,
 };
-const post = (id, day = 1) => ({
-  id,
-  data: { pubDate: new Date(`2026-11-${String(day).padStart(2, '0')}`) },
-});
+function post(id, day = 1) {
+  return {
+    id,
+    data: { pubDate: new Date(`2026-11-${String(day).padStart(2, '0')}`) },
+  };
+}
 
 test('indexed paths preserve previous ordering, ties, related posts and menu/SEO distinctions', () => {
   const posts = [
@@ -30,18 +32,7 @@ test('indexed paths preserve previous ordering, ties, related posts and menu/SEO
   ];
   const order = posts.map((p) => p.id);
   const actual = buildArticlePaths(posts, options);
-  const expected = options.locales.flatMap((locale) => {
-    const local = posts
-      .filter((p) => p.id.startsWith(locale + '/'))
-      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-    return local.map((p) => ({
-      id: p.id,
-      related: local
-        .filter((candidate) => candidate.id !== p.id)
-        .slice(0, 3)
-        .map((candidate) => candidate.id),
-    }));
-  });
+  const expected = options.locales.flatMap((locale) => expectedArticles(posts, locale));
   assert.deepEqual(
     actual.map(({ props }) => ({ id: props.post.id, related: props.related.map((p) => p.id) })),
     expected
@@ -156,3 +147,16 @@ test('the actual standard route precomputes maps alongside related posts', async
   assert.deepEqual(paths[0].props.seoLocaleHrefs, { en: '/en/blog/note/', zh: '/zh/blog/note/' });
   assert.equal(paths[0].props.localeHrefs.ja, '/ja/blog/');
 });
+
+function expectedArticles(posts, locale) {
+  const local = posts
+    .filter((p) => p.id.startsWith(locale + '/'))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return local.map((p) => ({
+    id: p.id,
+    related: local
+      .filter((candidate) => candidate.id !== p.id)
+      .slice(0, 3)
+      .map((candidate) => candidate.id),
+  }));
+}

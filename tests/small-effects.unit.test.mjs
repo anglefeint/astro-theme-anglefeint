@@ -9,7 +9,7 @@ function node() {
   const attributes = new Map();
   const target = new globalThis.EventTarget();
   const properties = { textContent: '', hidden: false, value: '', max: '', disabled: false };
-  for (const key of Object.keys(properties))
+  for (const key of Object.keys(properties)) {
     Object.defineProperty(target, key, {
       configurable: true,
       get: () => properties[key],
@@ -18,6 +18,7 @@ function node() {
         properties[key] = value;
       },
     });
+  }
   return Object.assign(target, {
     dataset: {},
     style: {
@@ -39,14 +40,17 @@ function node() {
 
 test('deck view skips identical writes, defers hidden details and refreshes them on expansion', () => {
   const nodes = new Map();
-  const get = (key) => {
-    if (!nodes.has(key)) nodes.set(key, node());
+  function get(key) {
+    if (!nodes.has(key)) {
+      nodes.set(key, node());
+    }
     return nodes.get(key);
-  };
+  }
   const root = node();
   root.querySelector = get;
-  for (const action of ['play', 'expand'])
+  for (const action of ['play', 'expand']) {
     get(`[data-action="${action}"]`).querySelector = () => get(`${action}-label`);
+  }
   const track = node();
   track.dataset.track = '1';
   const details = node();
@@ -68,8 +72,9 @@ test('deck view skips identical writes, defers hidden details and refreshes them
     }
   );
   const state = { trackIndex: 0, status: 'playing', currentTime: 1, duration: 100, volume: 0.5 };
-  const writes = () =>
-    [root, details, track, ...nodes.values()].reduce((sum, el) => sum + el.writes(), 0);
+  function writes() {
+    return [root, details, track, ...nodes.values()].reduce((sum, el) => sum + el.writes(), 0);
+  }
   view.render(state, false);
   const before = writes();
   view.render({ ...state }, false);
@@ -101,8 +106,11 @@ function environment(t) {
   t.after(() => {
     cleanups.forEach((fn) => fn());
     for (const [key, descriptor] of saved) {
-      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else delete globalThis[key];
+      if (descriptor) {
+        Object.defineProperty(globalThis, key, descriptor);
+      } else {
+        delete globalThis[key];
+      }
     }
   });
   const frames = new Map();
@@ -166,10 +174,10 @@ test('About scroll coalesces, handles resize and thresholds, and cancels work on
   };
   const dispose = initAboutReadingUi({}, false);
   env.cleanups.push(dispose);
-  const scroll = (y) => {
+  function scroll(y) {
     globalThis.window.scrollY = y;
     globalThis.window.dispatchEvent(new globalThis.Event('scroll'));
-  };
+  }
   scroll(10);
   scroll(500);
   scroll(950);
@@ -215,14 +223,15 @@ test('matrix reflection measures once per frame using the latest pointer and can
   };
   const effect = mount(root);
   env.cleanups.push(() => effect.destroy());
-  const move = (x) =>
-    root.dispatchEvent(
+  function move(x) {
+    return root.dispatchEvent(
       Object.assign(new globalThis.Event('pointermove'), {
         clientX: x,
         clientY: 100,
         pointerType: 'mouse',
       })
     );
+  }
   move(10);
   move(40);
   move(200);
@@ -246,23 +255,7 @@ test('matrix reflection measures once per frame using the latest pointer and can
 test('deck controller refreshes the view on expand and BFCache restoration', async (t) => {
   const env = environment(t);
   const { mountMusicDeck } = await import('../packages/theme/src/scripts/music/deck.js');
-  const nodes = new Map();
-  const get = (key) => {
-    if (!nodes.has(key)) nodes.set(key, node());
-    return nodes.get(key);
-  };
-  const root = node();
-  root.querySelector = get;
-  const buttons = ['play', 'expand', 'mute'].map((action) => {
-    const button = get(`[data-action="${action}"]`);
-    button.dataset.action = action;
-    button.querySelector = () => get(`${action}-label`);
-    button.closest = () => button;
-    return button;
-  });
-  const detail = node();
-  root.querySelectorAll = (selector) =>
-    selector === 'button' ? buttons : selector === '[data-track]' ? [] : [detail];
+  const { root, buttons, get, detail } = createDeckNodes();
   const narrow = Object.assign(new globalThis.EventTarget(), { matches: false });
   globalThis.window.matchMedia = () => narrow;
   const tracks = [
@@ -270,7 +263,9 @@ test('deck controller refreshes the view on expand and BFCache restoration', asy
     { src: '/two.mp3', title: 'Two', artist: 'B' },
   ];
   // Data modules exercise the same three dynamic-import boundaries used by emitted assets.
-  const dataModule = (source) => `data:text/javascript,${encodeURIComponent(source)}`;
+  function dataModule(source) {
+    return `data:text/javascript,${encodeURIComponent(source)}`;
+  }
   Object.assign(root.dataset, {
     core: dataModule(`export function createPlayer() {
       let listener;
@@ -320,3 +315,30 @@ test('deck controller refreshes the view on expand and BFCache restoration', asy
   assert.equal(get('[data-action="mute"]').getAttribute('aria-pressed'), 'true');
   assert.equal(root.getAttribute('data-collapsed'), 'false');
 });
+
+function createDeckNodes() {
+  const nodes = new Map();
+  function get(key) {
+    if (!nodes.has(key)) {
+      nodes.set(key, node());
+    }
+    return nodes.get(key);
+  }
+  const root = node();
+  root.querySelector = get;
+  const buttons = ['play', 'expand', 'mute'].map((action) => {
+    const button = get(`[data-action="${action}"]`);
+    button.dataset.action = action;
+    button.querySelector = () => get(`${action}-label`);
+    button.closest = () => button;
+    return button;
+  });
+  const detail = node();
+  root.querySelectorAll = (selector) => {
+    if (selector === 'button') {
+      return buttons;
+    }
+    return selector === '[data-track]' ? [] : [detail];
+  };
+  return { root, buttons, get, detail };
+}

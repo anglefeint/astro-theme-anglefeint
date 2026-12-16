@@ -36,8 +36,9 @@ export const STARTER_SOURCE_OVERRIDES = {
   ),
 };
 
-export const starterSourcePath = (destination) =>
-  STARTER_SOURCE_OVERRIDES[destination] ?? destination;
+export function starterSourcePath(destination) {
+  return STARTER_SOURCE_OVERRIDES[destination] ?? destination;
+}
 
 export const ADAPTER_TEMPLATE_MAP = [
   ['scripts/adapter-templates/src/config/site.ts', 'src/config/site.ts'],
@@ -60,13 +61,15 @@ export const STARTER_CONTENT_ROOT = 'src/content/blog';
 // Never copied wholesale from main or overwritten by the consumer upgrader.
 export const STARTER_COVER_ROOT = 'src/assets/blog/covers';
 export function starterCoverFiles(manifest) {
-  if (manifest?.schema !== 1 || !manifest.sources)
+  if (manifest?.schema !== 1 || !manifest.sources) {
     throw new Error('Invalid generated starter cover manifest.');
+  }
   const names = Object.values(manifest.sources).flatMap((source) =>
     source.variants.map((variant) => variant.file)
   );
-  if (names.some((name) => !/^[a-z0-9-]+-\d+w\.webp$/.test(name)))
+  if (names.some((name) => !/^[a-z0-9-]+-\d+w\.webp$/.test(name))) {
     throw new Error('Unsafe generated starter cover filename.');
+  }
   return [
     `${STARTER_COVER_ROOT}/manifest.json`,
     ...new Set(names.map((name) => `${STARTER_COVER_ROOT}/generated/${name}`)),

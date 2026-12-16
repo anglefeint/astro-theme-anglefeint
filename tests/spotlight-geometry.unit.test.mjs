@@ -18,7 +18,7 @@ for (const side of ['left', 'right']) {
     const limits = side === 'left' ? [122, 139] : [213, 230];
     // Points on both sides of the angular and square boundaries distinguish a
     // finite original beam from a longer replacement wedge.
-    for (let x = -1.15; x <= 1.15; x += 0.025)
+    for (let x = -1.15; x <= 1.15; x += 0.025) {
       for (let y = -0.15; y <= 1.15; y += 0.025) {
         const degrees = ((Math.atan2(x, -y) * 180) / Math.PI + 360) % 360;
         const original =
@@ -29,10 +29,13 @@ for (const side of ['left', 'right']) {
           degrees <= limits[1];
         const local = [x * Math.cos(a) + y * Math.sin(a), -x * Math.sin(a) + y * Math.cos(a)];
         // Avoid the undefined direction of the shared origin itself.
-        if (Math.hypot(x, y) < 1e-8) continue;
+        if (Math.hypot(x, y) < 1e-8) {
+          continue;
+        }
         assert.equal(insidePolygon(local, g.points), original, `${x},${y}`);
       }
-    for (const sweep of [-60, -50, 0, 50, 60])
+    }
+    for (const sweep of [-60, -50, 0, 50, 60]) {
       for (const [x, y] of g.points) {
         const theta = ((g.angle + sweep) * Math.PI) / 180;
         const world = [
@@ -45,5 +48,6 @@ for (const side of ['left', 'right']) {
         assert.ok(Math.abs(world[0] - (originalX * Math.cos(s) - originalY * Math.sin(s))) < 1e-9);
         assert.ok(Math.abs(world[1] - (originalX * Math.sin(s) + originalY * Math.cos(s))) < 1e-9);
       }
+    }
   });
 }

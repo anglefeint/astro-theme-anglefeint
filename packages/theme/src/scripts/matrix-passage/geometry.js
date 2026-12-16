@@ -3,8 +3,7 @@ export function createGeometry(materialCount = 9, transform = (point) => point, 
   const steps = quality?.curveSteps ?? 10;
   const sides = quality?.tubeSides ?? 8;
   const batches = Array.from({ length: materialCount }, () => []);
-  const meshBatches = batches;
-  const face = (
+  function face(
     texture,
     points,
     shade = 1,
@@ -14,21 +13,31 @@ export function createGeometry(materialCount = 9, transform = (point) => point, 
       [1, 1],
       [0, 1],
     ]
-  ) => {
-    for (const index of [0, 1, 2, 0, 2, 3])
-      meshBatches[texture].push(...transform(points[index]), ...coords[index], shade);
-  };
+  ) {
+    for (const index of [0, 1, 2, 0, 2, 3]) {
+      batches[texture].push(...transform(points[index]), ...coords[index], shade);
+    }
+  }
 
-  const normalize = (vector) => {
-    const length = Math.hypot(...vector);
-    return vector.map((v) => v / length);
+  return {
+    batches,
+    face,
+    curveTube: createTubeWriter(face, steps, sides),
+    coupling: createCouplingWriter(face),
+    box: createBoxWriter(face),
   };
-  const cross = (a, b) => [
-    a[1] * b[2] - a[2] * b[1],
-    a[2] * b[0] - a[0] * b[2],
-    a[0] * b[1] - a[1] * b[0],
-  ];
-  const curveTube = (texture, controls, radius) => {
+}
+
+function normalize(vector) {
+  const length = Math.hypot(...vector);
+  return vector.map((v) => v / length);
+}
+function cross(a, b) {
+  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+}
+
+function createTubeWriter(face, steps, sides) {
+  return function curveTube(texture, controls, radius) {
     // Catmull-Rom interpolation preserves slack bends instead of angular pipe elbows.
     const points = [];
     for (let segment = 0; segment < controls.length - 1; segment++) {
@@ -67,7 +76,7 @@ export function createGeometry(materialCount = 9, transform = (point) => point, 
         )
       );
     });
-    for (let i = 1; i < rings.length; i++)
+    for (let i = 1; i < rings.length; i++) {
       for (let side = 0; side < sides; side++) {
         const next = (side + 1) % sides,
           y0 = 0.1 + (0.8 * (i - 1)) / (rings.length - 1),
@@ -84,14 +93,20 @@ export function createGeometry(materialCount = 9, transform = (point) => point, 
           ]
         );
       }
+    }
   };
-  const coupling = (texture, center, radius, light = 1.2) => {
-    const point = (latitude, longitude) => [
-      center[0] + radius[0] * Math.sin(latitude) * Math.cos(longitude),
-      center[1] + radius[1] * Math.cos(latitude),
-      center[2] + radius[2] * Math.sin(latitude) * Math.sin(longitude),
-    ];
-    for (let row = 0; row < 6; row++)
+}
+
+function createCouplingWriter(face) {
+  return function coupling(texture, center, radius, light = 1.2) {
+    function point(latitude, longitude) {
+      return [
+        center[0] + radius[0] * Math.sin(latitude) * Math.cos(longitude),
+        center[1] + radius[1] * Math.cos(latitude),
+        center[2] + radius[2] * Math.sin(latitude) * Math.sin(longitude),
+      ];
+    }
+    for (let row = 0; row < 6; row++) {
       for (let col = 0; col < 8; col++) {
         const a = (row * Math.PI) / 6,
           b = ((row + 1) * Math.PI) / 6,
@@ -104,9 +119,17 @@ export function createGeometry(materialCount = 9, transform = (point) => point, 
           [(col + 1) / 8, row / 6],
         ]);
       }
+    }
   };
+}
 
-  const box = (texture, x, y, z, sx, sy, sz, light = 1.2) => {
+function createBoxWriter(face) {
+  // Keep the positional mesh writer used by custom scene builders.
+  return function box(texture, ...dimensions) {
+    const [x, y, z, sx, sy, sz, light] = dimensions;
+    writeBox(texture, [x, y, z], [sx, sy, sz], light);
+  };
+  function writeBox(texture, [x, y, z], [sx, sy, sz], light = 1.2) {
     const l = x - sx / 2,
       r = x + sx / 2,
       t = y - sy / 2,
@@ -173,7 +196,5 @@ export function createGeometry(materialCount = 9, transform = (point) => point, 
       ],
       light * 0.6
     );
-  };
-
-  return { batches, face, curveTube, coupling, box };
+  }
 }

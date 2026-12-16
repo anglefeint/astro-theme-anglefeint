@@ -30,76 +30,43 @@ async function fixture(
     calls = [],
     active = new Map();
   let next = 0;
-  const schedule = (fn, delay) => {
+  function schedule(fn, delay) {
     const id = ++next;
     tasks.set(id, fn);
     scheduled.push(delay);
     return id;
-  };
+  }
   window.setTimeout = schedule;
   window.clearTimeout = (id) => tasks.delete(id);
   if (idle) {
     window.requestIdleCallback = (fn, options) => {
-      if (idleError) throw new Error('idle scheduling failed');
+      if (idleError) {
+        throw new Error('idle scheduling failed');
+      }
       return schedule(fn, options.timeout);
     };
     window.cancelIdleCallback = window.clearTimeout;
   }
-  const init = (name) => (reduced) => {
-    calls.push([name, reduced]);
-    assert.equal(active.has(name), false, name + ' must dispose before replacement');
-    active.set(name, reduced);
-    return () => active.delete(name);
-  };
-  const imports = {
-    createEffectScope,
-    mountOptionalEffect,
-    window,
-    document,
-    initHeroSignal: (reduced) => ({ dispose: init('hero')(reduced) }),
-    initPostInteractions: init('interactions'),
-    initNetworkCanvas: init('network'),
-    initRedQueenTv: init('tv'),
-  };
-  const motionSource = await readFile(
-    new URL('../packages/theme/src/scripts/blogpost/motion.js', import.meta.url),
-    'utf8'
-  );
-  const initArticleMotion = vm.runInNewContext(
-    motionSource.replace(/^import .*;\r?\n/gm, '').replace('export function', 'function') +
-      '\ninitArticleMotion;',
-    imports
-  );
-  const source = await readFile(
-    new URL('../packages/theme/src/scripts/blogpost-effects.js', import.meta.url),
-    'utf8'
-  );
-  const initBlogpostEffects = vm.runInNewContext(
-    source.replace(/^import .*;\r?\n/gm, '').replace('export function', 'function') +
-      '\ninitBlogpostEffects;',
-    {
-      ...imports,
-      initArticleMotion,
-      initMobileTools: init('dock'),
-      initArticleChrome: init('chrome'),
-      initCodeCopy: init('copy'),
-      initSectionLinks: init('sections'),
-      initImagePreview: init('images'),
-      initReadProgress: init('progress'),
-      initArticleDecorations: init('decorations'),
-    }
-  );
-  const flush = () => {
+  function init(name) {
+    return (reduced) => {
+      calls.push([name, reduced]);
+      assert.equal(active.has(name), false, name + ' must dispose before replacement');
+      active.set(name, reduced);
+      return () => active.delete(name);
+    };
+  }
+  const initBlogpostEffects = await loadEffects(window, document, init);
+  function flush() {
     while (tasks.size) {
       const [id, fn] = tasks.entries().next().value;
       tasks.delete(id);
       fn();
     }
-  };
-  const change = (value) => {
+  }
+  function change(value) {
     media.matches = value;
     media.dispatchEvent(new globalThis.Event('change'));
-  };
+  }
   dispose = initBlogpostEffects();
   return { window, document, media, calls, active, tasks, scheduled, flush, change, dispose };
 }
@@ -108,18 +75,22 @@ test('live motion changes replace only animation resources and preserve deferred
   const f = await fixture(t);
   f.flush();
   assert.deepEqual(f.scheduled, [1200, 2200]);
-  for (const name of ['hero', 'network', 'tv', 'interactions'])
+  for (const name of ['hero', 'network', 'tv', 'interactions']) {
     assert.equal(f.active.get(name), false);
+  }
   f.change(true);
   f.flush();
-  for (const name of ['hero', 'network', 'tv', 'interactions'])
+  for (const name of ['hero', 'network', 'tv', 'interactions']) {
     assert.equal(f.active.get(name), true);
+  }
   f.change(false);
   f.flush();
-  for (const name of ['copy', 'sections', 'images', 'progress', 'decorations'])
+  for (const name of ['copy', 'sections', 'images', 'progress', 'decorations']) {
     assert.equal(f.calls.filter(([n]) => n === name).length, 1);
-  for (const name of ['hero', 'network', 'tv', 'interactions'])
+  }
+  for (const name of ['hero', 'network', 'tv', 'interactions']) {
     assert.equal(f.active.get(name), false);
+  }
   const count = f.calls.length;
   f.change(false);
   assert.equal(f.calls.length, count, 'duplicate change events do not remount');
@@ -197,3 +168,45 @@ test('failed motion startup releases its listener/resources without removing rea
   f.dispose();
   assert.equal(f.active.size, 0);
 });
+
+async function loadEffects(window, document, init) {
+  const imports = {
+    createEffectScope,
+    mountOptionalEffect,
+    window,
+    document,
+    initHeroSignal: (reduced) => ({ dispose: init('hero')(reduced) }),
+    initPostInteractions: init('interactions'),
+    initNetworkCanvas: init('network'),
+    initRedQueenTv: init('tv'),
+  };
+  const motionSource = await readFile(
+    new URL('../packages/theme/src/scripts/blogpost/motion.js', import.meta.url),
+    'utf8'
+  );
+  const initArticleMotion = vm.runInNewContext(
+    motionSource.replace(/^import .*;\r?\n/gm, '').replace('export function', 'function') +
+      '\ninitArticleMotion;',
+    imports
+  );
+  const source = await readFile(
+    new URL('../packages/theme/src/scripts/blogpost-effects.js', import.meta.url),
+    'utf8'
+  );
+  const initBlogpostEffects = vm.runInNewContext(
+    source.replace(/^import .*;\r?\n/gm, '').replace('export function', 'function') +
+      '\ninitBlogpostEffects;',
+    {
+      ...imports,
+      initArticleMotion,
+      initMobileTools: init('dock'),
+      initArticleChrome: init('chrome'),
+      initCodeCopy: init('copy'),
+      initSectionLinks: init('sections'),
+      initImagePreview: init('images'),
+      initReadProgress: init('progress'),
+      initArticleDecorations: init('decorations'),
+    }
+  );
+  return initBlogpostEffects;
+}

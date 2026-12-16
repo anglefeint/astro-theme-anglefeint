@@ -5,6 +5,68 @@ export function createExternalConfirmation({
   signal,
   open = (url) => window.open(url, '_blank', 'noopener,noreferrer'),
 }) {
+  const { dialog, url, cancel, confirm } = createDialog(labels);
+  root.append(dialog);
+  let pending, previousFocus;
+  function close() {
+    pending = undefined;
+    if (dialog.open && dialog.close) {
+      dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+    previousFocus?.focus?.({ preventScroll: true });
+  }
+  cancel.addEventListener('click', close, { signal });
+  dialog.addEventListener(
+    'cancel',
+    (event) => {
+      event.preventDefault();
+      close();
+    },
+    { signal }
+  );
+  confirm.addEventListener(
+    'click',
+    () => {
+      if (!pending) {
+        return;
+      }
+      const href = pending;
+      close();
+      open(href);
+    },
+    { signal }
+  );
+  signal.addEventListener(
+    'abort',
+    () => {
+      pending = undefined;
+      dialog.remove();
+    },
+    { once: true }
+  );
+  return {
+    request(href) {
+      if (signal.aborted) {
+        return;
+      }
+      previousFocus = document.activeElement;
+      pending = href;
+      url.textContent = href;
+      if (!dialog.open) {
+        if (dialog.showModal) {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      }
+      cancel.focus();
+    },
+  };
+}
+
+function createDialog(labels) {
   const dialog = document.createElement('dialog');
   dialog.className = 'dt-external-confirm';
   dialog.dataset.externalConfirm = '';
@@ -29,52 +91,5 @@ export function createExternalConfirmation({
   confirm.dataset.confirmExternal = '';
   actions.append(cancel, confirm);
   dialog.append(title, description, url, actions);
-  root.append(dialog);
-  let pending, previousFocus;
-  function close() {
-    pending = undefined;
-    if (dialog.open && dialog.close) dialog.close();
-    else dialog.removeAttribute('open');
-    previousFocus?.focus?.({ preventScroll: true });
-  }
-  cancel.addEventListener('click', close, { signal });
-  dialog.addEventListener(
-    'cancel',
-    (event) => {
-      event.preventDefault();
-      close();
-    },
-    { signal }
-  );
-  confirm.addEventListener(
-    'click',
-    () => {
-      if (!pending) return;
-      const href = pending;
-      close();
-      open(href);
-    },
-    { signal }
-  );
-  signal.addEventListener(
-    'abort',
-    () => {
-      pending = undefined;
-      dialog.remove();
-    },
-    { once: true }
-  );
-  return {
-    request(href) {
-      if (signal.aborted) return;
-      previousFocus = document.activeElement;
-      pending = href;
-      url.textContent = href;
-      if (!dialog.open) {
-        if (dialog.showModal) dialog.showModal();
-        else dialog.setAttribute('open', '');
-      }
-      cancel.focus();
-    },
-  };
+  return { dialog, url, cancel, confirm };
 }

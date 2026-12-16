@@ -6,8 +6,9 @@ import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 
 const ffmpeg = process.env.FFMPEG;
-if (!ffmpeg)
+if (!ffmpeg) {
   throw new Error('Set FFMPEG to a local executable; no project dependency is installed.');
+}
 const media = path.resolve('packages/theme/src/assets/theme');
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'anglefeint-media-'));
 try {
@@ -15,11 +16,13 @@ try {
   for (const name of ['theme-redqueen1.webp', 'theme-redqueen2.gif']) {
     const source = path.join(media, 'red-queen', name);
     const metadata = await sharp(source, { animated: true }).metadata();
-    if (!metadata.delay?.length || !metadata.delay.every((delay) => delay === metadata.delay[0]))
+    if (!metadata.delay?.length || !metadata.delay.every((delay) => delay === metadata.delay[0])) {
       throw new Error('Variable frame delays require a new explicit encoding recipe.');
+    }
     const height = metadata.pageHeight;
-    if (metadata.width % 2 || height % 2)
+    if (metadata.width % 2 || height % 2) {
       throw new Error('Native video recipe requires even dimensions.');
+    }
     const raw = path.join(temporary, name + '.rgba');
     const pixels = await sharp(source, { animated: true }).ensureAlpha().raw().toBuffer();
     await fs.writeFile(raw, pixels);
@@ -84,7 +87,9 @@ try {
       .extract({ left: 0, top: 0, width, height })
       .raw()
       .toBuffer();
-    if (frame.length !== width * height * 4) throw new Error('Unexpected combined frame size');
+    if (frame.length !== width * height * 4) {
+      throw new Error('Unexpected combined frame size');
+    }
     frames.push(frame);
   }
   const combined = path.join(temporary, 'red-queen-combined.rgba');

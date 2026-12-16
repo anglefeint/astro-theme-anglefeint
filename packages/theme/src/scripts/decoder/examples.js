@@ -10,11 +10,14 @@ export const textExamples = {
 
 export function cryptoExample(task, chain, network = 'mainnet') {
   if (task === 'address') {
-    if (chain === 'btc')
+    if (chain === 'btc') {
       return network === 'mainnet'
         ? '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa'
         : 'mpXwg4jMtRhuSpVq4xS3HFHmCmWp9NyGKt';
-    if (chain === 'tron') return 'T9yD14Nj9j7xAB4dbGeiX9h8unkKLxmGkn';
+    }
+    if (chain === 'tron') {
+      return 'T9yD14Nj9j7xAB4dbGeiX9h8unkKLxmGkn';
+    }
     return '0x0000000000000000000000000000000000000001';
   }
   return '0xa9059cbb' + '1'.padStart(64, '0') + 'f4240'.padStart(64, '0');

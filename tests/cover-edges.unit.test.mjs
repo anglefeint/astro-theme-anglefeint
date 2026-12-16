@@ -11,12 +11,16 @@ test('edge pixels retain the original Sobel palette, threshold and transparent b
   const width = 5,
     height = 5,
     data = new Uint8ClampedArray(width * height * 4);
-  for (let y = 0; y < height; y++)
+  for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
-      data[i] = data[i + 1] = data[i + 2] = x > 2 ? 255 : 0;
+      const intensity = x > 2 ? 255 : 0;
+      data[i + 2] = intensity;
+      data[i + 1] = intensity;
+      data[i] = intensity;
       data[i + 3] = 255;
     }
+  }
   const edge = edgePixels(data, width, height);
   assert.deepEqual([...edge.slice(0, width * 4)], Array(width * 4).fill(0));
   const at = (2 * width + 2) * 4;

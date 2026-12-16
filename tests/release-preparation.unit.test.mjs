@@ -31,9 +31,12 @@ test('scope handles literal names, staged renames and unknown review groups', ()
 test('prepare writes one ignored review bundle without staging, publishing or changing source', async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-prepare-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const git = async (...args) => (await exec('git', args, { cwd: root })).stdout;
-  for (const dir of ['packages/theme', 'docs/releases', 'acceptance-results'])
+  async function git(...args) {
+    return (await exec('git', args, { cwd: root })).stdout;
+  }
+  for (const dir of ['packages/theme', 'docs/releases', 'acceptance-results']) {
     await mkdir(path.join(root, dir), { recursive: true });
+  }
   await writeFile(path.join(root, '.gitignore'), 'acceptance-results/\n');
   await writeFile(path.join(root, 'packages/theme/package.json'), '{"version":"1.2.3"}');
   await writeFile(
@@ -123,11 +126,12 @@ test('documentation inputs bypass shell length limits and preserve literal names
   ];
   await writeFile(inputFile, JSON.stringify(inputs));
   const helper = fileURLToPath(new URL('../scripts/suggest-doc-updates.mjs', import.meta.url));
-  const run = () =>
-    exec(process.execPath, [helper, '--files-from', inputFile, '--json'], {
+  function run() {
+    return exec(process.execPath, [helper, '--files-from', inputFile, '--json'], {
       cwd: root,
       maxBuffer: 4 * 1024 * 1024,
     });
+  }
   const result = JSON.parse((await run()).stdout);
   assert.deepEqual(result.changedFiles, inputs);
   await writeFile(inputFile, '[]');
@@ -138,4 +142,25 @@ test('documentation inputs bypass shell length limits and preserve literal names
   );
   await writeFile(inputFile, '{}');
   await assert.rejects(run(), /JSON string array/);
+});
+
+test('scope gives starter templates priority over scripts and preserves every group', () => {
+  const cases = [
+    ['packages/theme/src/index.mjs', 'package-runtime'],
+    ['tests/example.mjs', 'tests'],
+    ['src/content/blog/en/post.md', 'demo-content'],
+    ['scripts/starter-templates/README.md.template', 'starter-templates'],
+    ['scripts/check.mjs', 'maintainer-tools'],
+    ['tools/example.mjs', 'maintainer-tools'],
+    ['README.zh-CN.md', 'documentation'],
+    ['docs/example.md', 'documentation'],
+    ['packages/theme/package.json', 'package-metadata'],
+    ['package-lock.json', 'package-metadata'],
+    ['package.json.bak', 'review-other'],
+  ];
+  const status = cases.map(([file]) => ' M ' + file + '\0').join('');
+  assert.deepEqual(
+    parseScope(status).map(({ path, group }) => [path, group]),
+    cases
+  );
 });

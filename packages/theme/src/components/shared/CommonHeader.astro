@@ -106,17 +106,13 @@ const frontierItems = [
 ];
 const currentSubpath = stripLocaleFromPath(Astro.url.pathname, locale);
 const homeHref = props.homeHref ?? alternatePathForLocale(locale, '/');
-const buildLocaleHref = (targetLocale: Locale) => {
-  // Language switcher: preserve current route when switching locales.
-  // Only fall back for About when the feature is disabled.
-  const sectionSubpath =
-    currentSubpath.startsWith('/about') && !showAbout ? '/' : currentSubpath || '/';
-  return alternatePathForLocale(targetLocale, sectionSubpath);
-};
+// Preserve the current route unless About is disabled. Explicit translations win.
+const sectionSubpath =
+  currentSubpath.startsWith('/about') && !showAbout ? '/' : currentSubpath || '/';
 const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
   locale: targetLocale,
   label: ENABLED_LOCALE_LABELS[targetLocale],
-  href: props.localeHrefs?.[targetLocale] ?? buildLocaleHref(targetLocale),
+  href: props.localeHrefs?.[targetLocale] ?? alternatePathForLocale(targetLocale, sectionSubpath),
 }));
 ---
 

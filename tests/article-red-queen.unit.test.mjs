@@ -36,10 +36,10 @@ async function fixture({ wide = false, reduced = false, rootPresent = true } = {
     source.replace(/^import .*;\r?\n/gm, '').replace(/export /g, '') + '\ninitRedQueenTv(reduced);',
     context
   );
-  const change = (matches) => {
+  function change(matches) {
     media.matches = matches;
     media.dispatchEvent(new globalThis.Event('change'));
-  };
+  }
   return { mounts, media, viewport, change, dispose };
 }
 

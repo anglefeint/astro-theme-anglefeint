@@ -71,6 +71,7 @@ Before editing code, read in this order:
 
 ### 1. Analyze First
 
+- For code changes, review the [module and function conventions](../CONTRIBUTING.md#module-and-function-conventions) before editing and check them again when reviewing the diff. For JS/MJS, use `npm run lint:review -- <path>` for [read-only findings](../CONTRIBUTING.md#lint-and-review) in the affected module. Use `npm run lint:review -- --files <path>` to locate large functions and complex branches before planning a split.
 - Confirm the actual source files involved.
 - Check whether the requested behavior is package-owned (`packages/theme/src/**`) or starter/app-owned (`src/**`).
 - Prefer config-driven changes over hard-coded behavior.

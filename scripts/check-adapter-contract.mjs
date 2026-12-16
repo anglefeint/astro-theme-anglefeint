@@ -20,6 +20,86 @@ const REQUIRED_TSCONFIG_PATHS = [
   '@anglefeint/theme-default-i18n',
 ];
 
+// Only copied adapters expose these exports.
+const smokeChecks = [
+  ['defaultLocaleMatches', 'i18n default locale wiring is inconsistent.'],
+  ['enabledLocalesValid', 'enabled locales are not derived from config.'],
+  ['enabledLocaleLabelsValid', 'enabled locale labels are not exposed correctly.'],
+  ['siteAdapterValid', 'src/config/site.ts does not map THEME_CONFIG correctly.'],
+  ['aboutAdapterValid', 'src/config/about.ts does not expose a valid about selector.'],
+  ['themeAdapterValid', 'src/config/theme.ts does not map theme settings correctly.'],
+  ['socialAdapterValid', 'src/config/social.ts does not expose social links correctly.'],
+  ['configIndexValid', 'src/config/index.ts re-exports are incomplete.'],
+];
+
+async function main() {
+  const cwd = process.cwd();
+  const tsconfig = JSON.parse(await readFile(path.join(cwd, 'tsconfig.json'), 'utf8'));
+  const issues =
+    tsconfig.extends === '@anglefeint/astro-theme/tsconfig'
+      ? await checkPackageIntegration(cwd)
+      : await checkCopiedAdapters(cwd, tsconfig);
+  if (issues.length > 0) {
+    console.error('Adapter contract check failed:');
+    for (const issue of issues) {
+      console.error(`- ${issue}`);
+    }
+    process.exit(1);
+  }
+
+  console.log('Adapter contract check passed.');
+}
+
+async function checkPackageIntegration(cwd) {
+  const { loadProjectModule } = await import('../packages/theme/src/scaffold/project-config.mjs');
+  const { default: config } = await loadProjectModule(path.join(cwd, 'astro.config.mjs'));
+  const integrations = config.integrations?.flat(Infinity) ?? [];
+  if (!integrations.some((integration) => integration?.name === 'anglefeint-project')) {
+    return ['astro.config.mjs must register the anglefeint-project integration.'];
+  }
+  return [];
+}
+
+async function checkCopiedAdapters(cwd, tsconfig) {
+  const issues = await checkAdapterFiles(cwd, tsconfig);
+  const smoke = await runAdapterSmokeCheck(cwd);
+  for (const [key, message] of smokeChecks) {
+    if (!smoke[key]) {
+      issues.push('Adapter smoke check failed: ' + message);
+    }
+  }
+  return issues;
+}
+
+async function checkAdapterFiles(cwd, tsconfig) {
+  const issues = [];
+  for (const rel of REQUIRED_ADAPTER_TARGET_FILES) {
+    const exists = await fileExists(path.join(cwd, rel));
+    if (!exists) {
+      issues.push(`Missing required adapter file: ${rel}`);
+    }
+  }
+
+  const astroConfig = await readFile(path.join(cwd, 'astro.config.mjs'), 'utf8');
+  checkAliases(astroConfig, tsconfig, issues);
+  return issues;
+}
+
+function checkAliases(astroConfig, tsconfig, issues) {
+  for (const alias of REQUIRED_VITE_ALIASES) {
+    if (!astroConfig.includes(`'${alias}'`) && !astroConfig.includes(`"${alias}"`)) {
+      issues.push(`astro.config.mjs is missing vite alias: ${alias}`);
+    }
+  }
+
+  const paths = tsconfig?.compilerOptions?.paths ?? {};
+  for (const key of REQUIRED_TSCONFIG_PATHS) {
+    if (!(key in paths)) {
+      issues.push(`tsconfig.json is missing compilerOptions.paths entry: ${key}`);
+    }
+  }
+}
+
 async function fileExists(filePath) {
   try {
     await access(filePath, constants.F_OK);
@@ -104,73 +184,6 @@ async function runAdapterSmokeCheck(cwd) {
   );
 
   return JSON.parse(stdout);
-}
-
-async function main() {
-  const issues = [];
-  const cwd = process.cwd();
-
-  for (const rel of REQUIRED_ADAPTER_TARGET_FILES) {
-    const exists = await fileExists(path.join(cwd, rel));
-    if (!exists) issues.push(`Missing required adapter file: ${rel}`);
-  }
-
-  const astroConfig = await readFile(path.join(cwd, 'astro.config.mjs'), 'utf8');
-  for (const alias of REQUIRED_VITE_ALIASES) {
-    if (!astroConfig.includes(`'${alias}'`) && !astroConfig.includes(`"${alias}"`)) {
-      issues.push(`astro.config.mjs is missing vite alias: ${alias}`);
-    }
-  }
-
-  const tsconfigText = await readFile(path.join(cwd, 'tsconfig.json'), 'utf8');
-  const tsconfig = JSON.parse(tsconfigText);
-  const paths = tsconfig?.compilerOptions?.paths ?? {};
-  for (const key of REQUIRED_TSCONFIG_PATHS) {
-    if (!(key in paths))
-      issues.push(`tsconfig.json is missing compilerOptions.paths entry: ${key}`);
-  }
-
-  const smoke = await runAdapterSmokeCheck(cwd);
-  if (!smoke.defaultLocaleMatches) {
-    issues.push('Adapter smoke check failed: i18n default locale wiring is inconsistent.');
-  }
-  if (!smoke.enabledLocalesValid) {
-    issues.push('Adapter smoke check failed: enabled locales are not derived from config.');
-  }
-  if (!smoke.enabledLocaleLabelsValid) {
-    issues.push('Adapter smoke check failed: enabled locale labels are not exposed correctly.');
-  }
-  if (!smoke.siteAdapterValid) {
-    issues.push(
-      'Adapter smoke check failed: src/config/site.ts does not map THEME_CONFIG correctly.'
-    );
-  }
-  if (!smoke.aboutAdapterValid) {
-    issues.push(
-      'Adapter smoke check failed: src/config/about.ts does not expose a valid about selector.'
-    );
-  }
-  if (!smoke.themeAdapterValid) {
-    issues.push(
-      'Adapter smoke check failed: src/config/theme.ts does not map theme settings correctly.'
-    );
-  }
-  if (!smoke.socialAdapterValid) {
-    issues.push(
-      'Adapter smoke check failed: src/config/social.ts does not expose social links correctly.'
-    );
-  }
-  if (!smoke.configIndexValid) {
-    issues.push('Adapter smoke check failed: src/config/index.ts re-exports are incomplete.');
-  }
-
-  if (issues.length > 0) {
-    console.error('Adapter contract check failed:');
-    for (const issue of issues) console.error(`- ${issue}`);
-    process.exit(1);
-  }
-
-  console.log('Adapter contract check passed.');
 }
 
 main().catch((error) => {

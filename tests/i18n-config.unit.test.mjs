@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeI18nConfig } from '../src/site.config.runtime.ts';
-import { stripLocaleFromPath } from '../src/i18n/runtime.ts';
+import { createJiti } from 'jiti';
+
+const jiti = createJiti(import.meta.url);
+const { normalizeI18nConfig } = await jiti.import('../src/site.config.runtime.ts');
+const { stripLocaleFromPath } = await jiti.import('../src/i18n/runtime.ts');
 
 test('normalizeI18nConfig derives locale metadata from a single registry', () => {
   const normalized = normalizeI18nConfig({

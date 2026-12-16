@@ -13,8 +13,12 @@ const instances = new WeakMap();
 // Page lifecycle belongs here; renderers own only their local resources.
 export function initHomeEffects() {
   const canvas = document.getElementById('matrix-bg');
-  if (!(canvas instanceof HTMLCanvasElement)) return;
-  if (instances.has(canvas)) return instances.get(canvas);
+  if (!(canvas instanceof HTMLCanvasElement)) {
+    return;
+  }
+  if (instances.has(canvas)) {
+    return instances.get(canvas);
+  }
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
   mountHiddenSignals(document.querySelectorAll('[data-hidden-signal]'), {
@@ -22,38 +26,27 @@ export function initHomeEffects() {
   });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const scope = createEffectScope('home');
-  const mount = (label, init) => {
-    let control;
-    mountOptionalEffect(scope, label, () => {
-      control = init();
-      return () => control?.dispose();
-    });
-    return control;
-  };
-  const border = mount('border signal', initHomeBorderSignal);
-  const rain = mount('matrix', () => initHomeMatrix(listeners.signal));
-  let detachMirror;
-  const mirror = mount('mirror', () =>
-    createHomeMirror(canvas, { onDispose: () => detachMirror?.() })
+  const { border, rain, mirror, rabbits, preview, controls } = mountControls(
+    scope,
+    canvas,
+    listeners.signal
   );
-  mountOptionalEffect(scope, 'mirror frame subscription', () => {
-    if (mirror && rain) detachMirror = rain.subscribeFrame(mirror.draw);
-    return () => detachMirror?.();
-  });
-  const rabbits = mount('rabbit', initHomeRabbitDecode);
-  const preview = mount('signal preview', () => initSignalPreview(listeners.signal));
-  const controls = [rain, mirror, rabbits, preview, border].filter(Boolean);
   let frozen = false,
     disposed = false;
-  const sync = () => {
-    if (disposed) return;
+  function sync() {
+    if (disposed) {
+      return;
+    }
     canvas.style.display = reduced.matches ? 'none' : '';
     if (frozen || document.hidden) {
       controls.forEach((control) => control.pause());
       return;
     }
-    if (reduced.matches) border?.pause();
-    else border?.resume();
+    if (reduced.matches) {
+      border?.pause();
+    } else {
+      border?.resume();
+    }
     mirror?.resume();
     rabbits?.resume();
     preview?.resume();
@@ -62,21 +55,23 @@ export function initHomeEffects() {
     } else {
       rain?.resume();
     }
-  };
-  const pause = () => {
+  }
+  function pause() {
     frozen = true;
     controls.forEach((control) => control.pause());
-  };
-  const resume = () => {
+  }
+  function resume() {
     frozen = false;
     sync();
-  };
+  }
   const controller = {
     start: resume,
     resume,
     pause,
     dispose() {
-      if (disposed) return;
+      if (disposed) {
+        return;
+      }
       disposed = true;
       listeners.abort();
       scope.dispose();
@@ -95,4 +90,31 @@ export function initHomeEffects() {
   window.addEventListener('pageshow', resume, options);
   resume();
   return controller;
+}
+
+function mountControls(scope, canvas, signal) {
+  function mount(label, init) {
+    let control;
+    mountOptionalEffect(scope, label, () => {
+      control = init();
+      return () => control?.dispose();
+    });
+    return control;
+  }
+  const border = mount('border signal', initHomeBorderSignal);
+  const rain = mount('matrix', () => initHomeMatrix(signal));
+  let detachMirror;
+  const mirror = mount('mirror', () =>
+    createHomeMirror(canvas, { onDispose: () => detachMirror?.() })
+  );
+  mountOptionalEffect(scope, 'mirror frame subscription', () => {
+    if (mirror && rain) {
+      detachMirror = rain.subscribeFrame(mirror.draw);
+    }
+    return () => detachMirror?.();
+  });
+  const rabbits = mount('rabbit', initHomeRabbitDecode);
+  const preview = mount('signal preview', () => initSignalPreview(signal));
+  const controls = [rain, mirror, rabbits, preview, border].filter(Boolean);
+  return { border, rain, mirror, rabbits, preview, controls };
 }

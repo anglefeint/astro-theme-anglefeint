@@ -1,70 +1,26 @@
-/* global document, Event, window, navigator, MessageEvent, parent */
+import {
+  providerHTML,
+  stub,
+  checkRetry,
+  checkReducedMotion,
+  checkLateReady,
+  checkStaleReply,
+  checkClientFailure,
+} from './fragment-comments.mjs';
+/* global document, Event, window, navigator, parent */
 import { test, expect } from '@playwright/test';
-import { URL } from 'node:url';
-import { createServer } from 'node:http';
+import { startFixtureServer } from './fixture-server.mjs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-// Minimal provider contract stub; production loads the unmodified remote client.js.
-const clientStub = `const s=document.currentScript,d=s.dataset,f=document.createElement('iframe');
-f.className='giscus-frame giscus-frame--loading';f.title='Comments';
-f.src='https://giscus.app/'+d.lang+'/widget?'+new URLSearchParams({term:d.term,strict:d.strict,emitMetadata:d.emitMetadata});
-f.addEventListener('load',()=>f.classList.remove('giscus-frame--loading'));
-document.querySelector('.giscus').append(f);`;
-function providerHTML(initial = 'ready', holdUpdates = false) {
-  return `<!doctype html><body><p>Giscus fixture</p><script>
-let term=new URLSearchParams(location.search).get('term');document.body.dataset.term=term;
-const report=()=>parent.postMessage({giscus:{discussion:{title:term}}},'*');
-addEventListener('load',()=>{${initial === 'ready' ? 'report();' : initial ? `parent.postMessage({giscus:{error:${JSON.stringify(initial)}}},'*');` : ''}});
-addEventListener('message',e=>{const c=e.data?.giscus?.setConfig;if(!c)return;
-term=c.term;document.body.dataset.term=term;${holdUpdates ? '' : 'report();'}});
-</script>`;
-}
-async function stub(page, provider = () => providerHTML()) {
-  const counts = { clients: 0, frames: 0 };
-  await page.route('https://giscus.app/**', async (route) => {
-    if (new URL(route.request().url()).pathname === '/client.js') {
-      counts.clients++;
-      await route.fulfill({
-        contentType: 'application/javascript',
-        headers: { 'access-control-allow-origin': '*' },
-        body: clientStub,
-      });
-    } else {
-      counts.frames++;
-      await route.fulfill({ contentType: 'text/html', body: provider(counts.frames) });
-    }
-  });
-  return counts;
-}
 let directory, server, origin;
 test.beforeAll(async () => {
-  ({ directory } = JSON.parse(
-    await readFile('tests/e2e/.generated-fragments-config.json', 'utf8')
-  ));
-  server = createServer(async (request, response) => {
-    try {
-      let url = new URL(request.url, 'http://localhost').pathname;
-      if (url.endsWith('/')) url += 'index.html';
-      const mime = {
-        '.html': 'text/html',
-        '.js': 'text/javascript',
-        '.css': 'text/css',
-        '.json': 'application/json',
-        '.svg': 'image/svg+xml',
-      };
-      response.setHeader('Content-Type', mime[path.extname(url)] ?? 'application/octet-stream');
-      response.end(await readFile(path.join(directory, url)));
-    } catch {
-      response.writeHead(404);
-      response.end();
-    }
-  });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  origin = `http://127.0.0.1:${server.address().port}`;
+  ({ server, origin, directory } = await startFixtureServer());
 });
 test.afterAll(async () => {
-  if (server) await new Promise((resolve) => server.close(resolve));
+  if (server) {
+    await new Promise((resolve) => server.close(resolve));
+  }
 });
 
 for (const width of [1280, 390]) {
@@ -111,7 +67,9 @@ test('fragment dates open the dedicated page and copy its URL without fetching a
   });
   const indexes = [];
   page.on('request', (request) => {
-    if (request.url().includes('/fragments/index/')) indexes.push(request.url());
+    if (request.url().includes('/fragments/index/')) {
+      indexes.push(request.url());
+    }
   });
   await page.goto(`${origin}/zh/fragments/2/`);
   const date = page.locator('[data-fragment-link]');
@@ -131,7 +89,9 @@ test('a stable root link locates a fragment across pages, then handles another h
 }) => {
   const indexes = [];
   page.on('request', (request) => {
-    if (request.url().includes('/fragments/index/')) indexes.push(request.url());
+    if (request.url().includes('/fragments/index/')) {
+      indexes.push(request.url());
+    }
   });
   await page.goto(`${origin}/en/fragments/#First001`);
   await expect(page).toHaveURL(`${origin}/en/fragments/2/#First001`);
@@ -149,7 +109,9 @@ test('an on-page hash needs no index and a missing ID reports a localized messag
 }) => {
   const indexes = [];
   page.on('request', (request) => {
-    if (request.url().includes('/fragments/index/')) indexes.push(request.url());
+    if (request.url().includes('/fragments/index/')) {
+      indexes.push(request.url());
+    }
   });
   await page.goto(`${origin}/zh/fragments/#Third003`);
   await expect(page.locator('[data-fragment-id="Third003"]')).toBeFocused();
@@ -180,9 +142,18 @@ test('clipboard rejection exposes a selectable canonical link', async ({ page })
   const input = page.locator('[data-fragment-copy-feedback] input');
   await expect(input).toBeFocused();
   await expect(input).toHaveValue(`${origin}/en/fragments/First001/`);
-  expect(await input.evaluate((node) => node.selectionEnd - node.selectionStart)).toBe(
-    (await input.inputValue()).length
-  );
+  expect(
+    await input.evaluate((node) => {
+      if (
+        !(node instanceof window.HTMLInputElement) ||
+        node.selectionStart === null ||
+        node.selectionEnd === null
+      ) {
+        throw new Error('Expected a selectable input');
+      }
+      return node.selectionEnd - node.selectionStart;
+    })
+  ).toBe((await input.inputValue()).length);
 });
 
 for (const mode of ['network', 'invalid', 'same-page']) {
@@ -239,13 +210,14 @@ test('a late index response cannot navigate an obsolete hash', async ({ page }) 
 
 test('a stale destination cannot bounce between pages, even without storage', async ({ page }) => {
   await page.addInitScript(() => {
-    for (const name of ['localStorage', 'sessionStorage'])
+    for (const name of ['localStorage', 'sessionStorage']) {
       Object.defineProperty(window, name, {
         configurable: true,
         get() {
           throw new Error('Storage blocked');
         },
       });
+    }
   });
   let indexes = 0;
   await page.route('**/fragments/index/*.json', async (route) => {
@@ -397,56 +369,13 @@ for (const width of [1280, 390]) {
 }
 
 test('silent remote load times out; retry reuses the same iframe and client', async ({ page }) => {
-  await page.clock.install();
-  const counts = await stub(page, (n) => providerHTML(n === 1 ? null : 'ready'));
-  await page.goto(`${origin}/zh/fragments/`);
-  await page.locator('[data-fragment-comments]').first().click();
-  const dialog = page.locator('[data-fragment-dialog]'),
-    frame = page.locator('iframe.giscus-frame');
-  await expect(frame).not.toHaveClass(/--loading/);
-  await frame.evaluate((el) => {
-    el.dataset.retained = 'yes';
-  });
-  await expect(dialog).toHaveAttribute('data-comment-state', 'loading');
-  await expect(dialog.locator('[data-fragment-status]')).toContainText('正在加载');
-  await page.evaluate(() =>
-    window.dispatchEvent(
-      new MessageEvent('message', {
-        origin: 'https://giscus.app',
-        source: window,
-        data: { giscus: { discussion: { title: 'fragment/Third003' } } },
-      })
-    )
-  );
-  await expect(dialog).toHaveAttribute('data-comment-state', 'loading');
-  await page.clock.fastForward(15001);
-  await expect(dialog).toHaveAttribute('data-comment-state', 'failed');
-  await expect(dialog.locator('[data-fragment-status]')).toContainText('网络');
-  await expect(dialog.locator('[data-fragment-status]')).toHaveCSS('clip-path', 'none');
-  await dialog.locator('[data-fragment-retry]').click();
-  await expect(dialog).toHaveAttribute('data-comment-state', 'ready');
-  await expect(frame).toHaveAttribute('data-retained', 'yes');
-  expect(counts).toEqual({ clients: 1, frames: 2 });
+  await checkRetry(page, origin);
 });
 
 test('reduced motion keeps the connection signal static while waiting for comments', async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await stub(page, () => providerHTML(null));
-  await page.goto(`${origin}/en/fragments/`);
-  await page.locator('[data-fragment-comments]').first().click();
-  const dialog = page.locator('[data-fragment-dialog]');
-  await expect(dialog).toHaveAttribute('data-comment-state', 'loading');
-  await expect(dialog.locator('.fragment-connection')).toHaveAttribute('aria-hidden', 'true');
-  await expect(dialog.locator('.protoss-loading')).toBeVisible();
-  await expect(dialog.locator('.warp-flow')).toHaveCount(2);
-  for (const part of await dialog.locator('.warp-flow').all())
-    await expect(part).toHaveCSS('animation-name', 'none');
-  await expect(dialog.locator('[data-fragment-status]')).toContainText('Loading');
-  await expect(dialog.locator('[data-fragment-status]')).toHaveCSS('clip-path', 'inset(50%)');
-  await page.keyboard.press('Escape');
-  await expect(dialog).not.toBeVisible();
+  await checkReducedMotion(page, origin);
 });
 
 for (const error of ['Bad credentials', 'Discussion not found']) {
@@ -467,77 +396,17 @@ for (const error of ['Bad credentials', 'Discussion not found']) {
 test('closing while loading keeps the instance and caches a late ready response', async ({
   page,
 }) => {
-  await page.clock.install();
-  const counts = await stub(page, () => providerHTML(null));
-  await page.goto(`${origin}/en/fragments/`);
-  const button = page.locator('[data-fragment-comments]').first(),
-    dialog = page.locator('[data-fragment-dialog]');
-  await button.click();
-  await expect(page.locator('iframe.giscus-frame')).not.toHaveClass(/--loading/);
-  await page.keyboard.press('Escape');
-  await page.clock.fastForward(20000);
-  await expect(dialog).not.toHaveAttribute('data-comment-state');
-  await expect(dialog.locator('[data-fragment-status]')).toBeEmpty();
-  await page
-    .frameLocator('iframe.giscus-frame')
-    .locator('body')
-    .evaluate(() =>
-      parent.postMessage({ giscus: { discussion: { title: 'fragment/Third003' } } }, '*')
-    );
-  await button.click();
-  await expect(dialog).toHaveAttribute('data-comment-state', 'ready');
-  expect(counts).toEqual({ clients: 1, frames: 1 });
+  await checkLateReady(page, origin);
 });
 
 test('a late old response cannot reveal the old discussion under a new summary', async ({
   page,
 }) => {
-  const counts = await stub(page, () => providerHTML(null, true));
-  await page.goto(`${origin}/en/fragments/`);
-  const buttons = page.locator('[data-fragment-comments]'),
-    dialog = page.locator('[data-fragment-dialog]');
-  const remote = page.frameLocator('iframe.giscus-frame').locator('body');
-  await buttons.first().click();
-  await expect(page.locator('iframe.giscus-frame')).not.toHaveClass(/--loading/);
-  await page.keyboard.press('Escape');
-  await buttons.nth(1).click();
-  await remote.evaluate(() =>
-    parent.postMessage({ giscus: { discussion: { title: 'fragment/Third003' } } }, '*')
-  );
-  await expect(remote).toHaveAttribute('data-term', 'fragment/Second02');
-  await remote.evaluate(() =>
-    parent.postMessage({ giscus: { discussion: { title: 'fragment/Third003' } } }, '*')
-  );
-  await expect(dialog).toHaveAttribute('data-comment-state', 'loading');
-  await expect(dialog.locator('[data-fragment-summary]')).toContainText('Second02 body');
-  await remote.evaluate(() =>
-    parent.postMessage({ giscus: { discussion: { title: 'fragment/Second02' } } }, '*')
-  );
-  await expect(dialog).toHaveAttribute('data-comment-state', 'ready');
-  expect(counts).toEqual({ clients: 1, frames: 1 });
+  await checkStaleReply(page, origin);
 });
 
 test('a failed client download can be retried without creating multiple instances', async ({
   page,
 }) => {
-  let clients = 0;
-  await page.route('https://giscus.app/**', async (route) => {
-    if (new URL(route.request().url()).pathname === '/client.js') {
-      if (++clients === 1) await route.abort();
-      else
-        await route.fulfill({
-          contentType: 'application/javascript',
-          headers: { 'access-control-allow-origin': '*' },
-          body: clientStub,
-        });
-    } else await route.fulfill({ contentType: 'text/html', body: providerHTML() });
-  });
-  await page.goto(`${origin}/en/fragments/`);
-  await page.locator('[data-fragment-comments]').first().click();
-  const dialog = page.locator('[data-fragment-dialog]');
-  await expect(dialog).toHaveAttribute('data-comment-state', 'failed');
-  await dialog.locator('[data-fragment-retry]').click();
-  await expect(dialog).toHaveAttribute('data-comment-state', 'ready');
-  await expect(page.locator('iframe.giscus-frame')).toHaveCount(1);
-  expect(clients).toBe(2);
+  await checkClientFailure(page, origin);
 });

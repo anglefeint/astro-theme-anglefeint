@@ -3,7 +3,9 @@ import { mountMusicDeck } from './deck.js';
 // One bundled entry; the audio engine and optional visual remain independent modules.
 export function initMusicDeck() {
   const root = document.querySelector('[data-music-deck]');
-  if (!root || root.dataset.ready) return;
+  if (!root || root.dataset.ready) {
+    return;
+  }
   root.dataset.ready = 'true';
   document.addEventListener(
     'astro:before-swap',

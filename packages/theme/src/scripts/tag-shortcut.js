@@ -5,28 +5,40 @@ const instances = new WeakMap();
 
 // Choose a stationary accent once per mount; no colour clock or visibility owner.
 export function mountTagShortcut(link) {
-  if (instances.has(link)) return instances.get(link);
+  if (instances.has(link)) {
+    return instances.get(link);
+  }
   const events = new AbortController();
   const previousReady = link.getAttribute('data-color-ready');
   const previousColors = [...link.classList].filter((name) => /^neon-v\d+$/.test(name));
   link.setAttribute('data-color-ready', '');
   applyNeonVariant(link, selectVisualVariant({ count: NEON_COLOR_COUNT }));
   let disposed = false;
-  const dispose = () => {
-    if (disposed) return;
+  function dispose() {
+    if (disposed) {
+      return;
+    }
     disposed = true;
     events.abort();
-    for (const name of [...link.classList])
-      if (/^neon-v\d+$/.test(name)) link.classList.remove(name);
+    for (const name of [...link.classList]) {
+      if (/^neon-v\d+$/.test(name)) {
+        link.classList.remove(name);
+      }
+    }
     link.classList.add(...previousColors);
-    if (previousReady === null) link.removeAttribute('data-color-ready');
-    else link.setAttribute('data-color-ready', previousReady);
+    if (previousReady === null) {
+      link.removeAttribute('data-color-ready');
+    } else {
+      link.setAttribute('data-color-ready', previousReady);
+    }
     instances.delete(link);
-  };
+  }
   window.addEventListener(
     'pagehide',
     (event) => {
-      if (!event.persisted) dispose();
+      if (!event.persisted) {
+        dispose();
+      }
     },
     { signal: events.signal }
   );

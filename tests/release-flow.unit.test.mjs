@@ -11,9 +11,8 @@ import { executeNpmOperations, runNpmTools } from '../scripts/npm-release-tools.
 import { planNpmTools } from '../scripts/release-tool-plan.mjs';
 import { createMaintainerSession } from '../scripts/maintainer-session.mjs';
 
-const exec = promisify(execFile),
-  source = 'a'.repeat(40),
-  tree = 'b'.repeat(40);
+import { announcementFixture, source, tree } from './fixtures/announcement.mjs';
+const exec = promisify(execFile);
 async function directory(t) {
   const root = await realpath(await mkdtemp(path.join(os.tmpdir(), 'anglefeint-release-flow-')));
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -29,8 +28,9 @@ async function directory(t) {
   );
   return root;
 }
-const options = () =>
-  parseFlowArgs([
+
+function options() {
+  return parseFlowArgs([
     'source',
     '--version',
     '1.0.0',
@@ -40,6 +40,7 @@ const options = () =>
     'docs-check',
     '--execute',
   ]);
+}
 
 async function sourceFixture(t, fail) {
   const root = await directory(t),
@@ -51,25 +52,39 @@ async function sourceFixture(t, fail) {
       return action({});
     },
     run: async (command, args) => {
+      assert.equal(command, 'git');
       calls.push(args[0]);
-      if (fail === args[0]) throw new Error(fail);
+      if (fail === args[0]) {
+        throw new Error(fail);
+      }
       if (args[0] === 'commit') {
         state.committed = true;
         state.dirty = '';
-        if (fail === 'hook-change') state.tree = 'c'.repeat(40);
+        if (fail === 'hook-change') {
+          state.tree = 'c'.repeat(40);
+        }
       }
     },
   };
-  const capture = async (_command, args) => {
-    if (args[0] === 'branch') return 'main\n';
-    if (args[0] === 'status') return state.dirty;
-    if (args[0] === 'write-tree' || args[1] === 'HEAD^{tree}') return state.tree;
-    if (args[0] === 'rev-parse') return source;
-    if (args[0] === 'ls-remote')
+  async function capture(_command, args) {
+    if (args[0] === 'branch') {
+      return 'main\n';
+    }
+    if (args[0] === 'status') {
+      return state.dirty;
+    }
+    if (args[0] === 'write-tree' || args[1] === 'HEAD^{tree}') {
+      return state.tree;
+    }
+    if (args[0] === 'rev-parse') {
+      return source;
+    }
+    if (args[0] === 'ls-remote') {
       return `${fail === 'remote-drift' ? tree : source}\trefs/heads/main\n`;
+    }
     throw new Error('Unexpected capture: ' + args);
-  };
-  const runNpm = async (targets, _opts, context) => {
+  }
+  async function runNpm(targets, _opts, context) {
     assert.equal(context.session, session, 'reuse the owning lock/session');
     const plan = planNpmTools(targets);
     const operations = Object.fromEntries(
@@ -77,23 +92,33 @@ async function sourceFixture(t, fail) {
         name,
         async () => {
           calls.push(name);
-          if (fail === name) throw new Error(name);
-          if (name === 'npm-auth' && fail === 'staged-change') state.tree = 'c'.repeat(40);
-          if (name === 'npm-upload') assert.equal(state.committed, true);
+          if (fail === name) {
+            throw new Error(name);
+          }
+          if (name === 'npm-auth' && fail === 'staged-change') {
+            state.tree = 'c'.repeat(40);
+          }
+          if (name === 'npm-upload') {
+            assert.equal(state.committed, true);
+          }
         },
       ])
     );
     await executeNpmOperations(plan, operations, context.beforeUpload);
-  };
-  const preflight = async () => {
+  }
+  async function preflight() {
     calls.push('preflight');
-    if (fail === 'preflight') throw new Error('preflight failed');
+    if (fail === 'preflight') {
+      throw new Error('preflight failed');
+    }
     return { drift: ['package.json'] };
-  };
-  const staticCheck = async () => {
+  }
+  async function staticCheck() {
     calls.push('starter-static');
-    if (fail === 'starter-static') throw new Error('static distribution failed');
-  };
+    if (fail === 'starter-static') {
+      throw new Error('static distribution failed');
+    }
+  }
   return { root, session, capture, runNpm, preflight, staticCheck, calls, state, env: {} };
 }
 
@@ -103,7 +128,7 @@ test('plan defaults are non-mutating and checks/messages remain explicit', () =>
     () => parseFlowArgs(['source', '--version', '1.0.0', '--message-file', 'message.txt']),
     /Select necessary/
   );
-  for (const check of ['npm-delivery', 'source-check', 'installed-matrix'])
+  for (const check of ['npm-delivery', 'source-check', 'installed-matrix']) {
     assert.throws(
       () =>
         parseFlowArgs([
@@ -117,6 +142,7 @@ test('plan defaults are non-mutating and checks/messages remain explicit', () =>
         ]),
       /Only independent/
     );
+  }
   assert.throws(() => parseFlowArgs(['announce', '--receipt', 'r', '--skip-checks']), /argument/);
 });
 test('source checks and npm prerequisites precede commit/hooks/preflight/push and one upload', async (t) => {
@@ -130,8 +156,9 @@ test('source checks and npm prerequisites precede commit/hooks/preflight/push an
     ['preflight', 'push'],
     ['push', 'npm-upload'],
     ['npm-upload', 'npm-delivery'],
-  ])
+  ]) {
     assert(f.calls.indexOf(a) < f.calls.indexOf(b), `${a} before ${b}`);
+  }
   assert.equal(f.calls.filter((call) => call === 'npm-upload').length, 1);
 });
 for (const failure of [
@@ -150,8 +177,9 @@ for (const failure of [
     const f = await sourceFixture(t, failure);
     await assert.rejects(runSourceFlow(options(), f));
     assert(!f.calls.includes('npm-upload'));
-    if (['docs-check', 'audit-main', 'npm-auth', 'staged-change'].includes(failure))
+    if (['docs-check', 'audit-main', 'npm-auth', 'staged-change'].includes(failure)) {
       assert(!f.calls.includes('commit'));
+    }
   });
 }
 test('an accepted upload with failed verification is not uploaded twice', async (t) => {
@@ -177,7 +205,9 @@ test('unstaged source and disabled hooks block handoff', async (t) => {
 
 test('real local commit executes its hook without nested locks; npm and push are mocked', async (t) => {
   const root = await directory(t);
-  const git = async (...args) => (await exec('git', args, { cwd: root })).stdout;
+  async function git(...args) {
+    return (await exec('git', args, { cwd: root })).stdout;
+  }
   await git('init', '-b', 'main');
   await git('config', 'user.name', 'Fixture');
   await git('config', 'user.email', 'fixture@example.invalid');
@@ -220,43 +250,6 @@ test('real local commit executes its hook without nested locks; npm and push are
   assert.equal(uploads, 1);
 });
 
-function announcementFixture({
-  tag = false,
-  local = false,
-  localWrong = false,
-  existing = false,
-  lookupError,
-  verifyError,
-} = {}) {
-  const calls = [];
-  return {
-    calls,
-    session: {
-      stage: async (_label, action) => action({}),
-      run: async (cmd, args) => calls.push([cmd, ...args]),
-    },
-    check: async () => ({
-      receipt: { version: '1.0.0', source },
-      identity: {
-        tagSource: tag ? source : undefined,
-        repository: { gh: 'github.com/owner/repo' },
-      },
-      notesFile: 'reviewed.md',
-    }),
-    capture: async (cmd, args) => {
-      if (cmd === 'git')
-        return args[0] === 'tag' ? (local ? 'v1.0.0' : '') : localWrong ? tree : source;
-      if (lookupError) throw lookupError;
-      if (existing) return '{}';
-      throw Object.assign(new Error('missing'), { code: 1, stderr: 'release not found\n' });
-    },
-    verify: async () => {
-      calls.push(['verify']);
-      if (verifyError) throw verifyError;
-      return { receipt: { status: 'identity-verified' } };
-    },
-  };
-}
 test('announcement composes tag, push, reviewed file publication and exact readback', async () => {
   const f = announcementFixture();
   await runAnnouncementFlow({ receipt: 'r' }, f);
@@ -279,7 +272,9 @@ test('failed tag push stops Release creation and final readback', async () => {
   const f = announcementFixture();
   const run = f.session.run;
   f.session.run = async (command, args) => {
-    if (command === 'git' && args[0] === 'push') throw new Error('push failed');
+    if (command === 'git' && args[0] === 'push') {
+      throw new Error('push failed');
+    }
     return run(command, args);
   };
   await assert.rejects(runAnnouncementFlow({}, f), /push failed/);
@@ -344,4 +339,28 @@ test('CLI plan creates no session and performs no effects', async () => {
   const value = JSON.parse(result.stdout);
   assert.equal(value.executes, false);
   assert.equal(value.publishesNpm, false);
+});
+
+test('flow options allow repeated selections but reject duplicate controls and mixed modes', () => {
+  const sourceArgs = [
+    '--version',
+    '1.0.0',
+    '--message-file',
+    'message.txt',
+    '--check',
+    'docs-check',
+  ];
+  const plan = parseFlowArgs(['source', ...sourceArgs, '--check', 'lint']);
+  assert.deepEqual(plan.checks, ['docs-check', 'lint']);
+  assert.equal(plan.execute, false);
+  for (const args of [
+    ['prepare', ...sourceArgs, '--execute'],
+    ['source', ...sourceArgs, '--execute', '--execute'],
+    ['source', ...sourceArgs, '--version', '1.0.1'],
+    ['source', ...sourceArgs, '--test', '--execute'],
+    ['announce', '--receipt', 'reviewed.json', '--check', 'lint'],
+    ['announce', '--receipt', 'reviewed.json', '--receipt', 'other.json'],
+  ]) {
+    assert.throws(() => parseFlowArgs(args), /argument|never accepts/);
+  }
 });

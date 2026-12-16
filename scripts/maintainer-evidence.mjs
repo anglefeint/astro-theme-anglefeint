@@ -7,17 +7,25 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 
 const exec = promisify(execFile);
-const digest = (value) => createHash('sha256').update(value).digest('hex');
+function digest(value) {
+  return createHash('sha256').update(value).digest('hex');
+}
 
 async function fileHash(filename) {
   try {
     const stat = await lstat(filename);
-    if (stat.isSymbolicLink()) return { kind: 'symlink', sha256: digest(await readlink(filename)) };
+    if (stat.isSymbolicLink()) {
+      return { kind: 'symlink', sha256: digest(await readlink(filename)) };
+    }
     const hash = createHash('sha256');
-    for await (const chunk of createReadStream(filename)) hash.update(chunk);
+    for await (const chunk of createReadStream(filename)) {
+      hash.update(chunk);
+    }
     return { kind: 'file', sha256: hash.digest('hex') };
   } catch (error) {
-    if (error.code === 'ENOENT') return { kind: 'missing' };
+    if (error.code === 'ENOENT') {
+      return { kind: 'missing' };
+    }
     throw error;
   }
 }
@@ -25,38 +33,50 @@ async function fileHash(filename) {
 async function treeHash(root) {
   const entries = [];
   async function walk(directory, relative = '') {
-    for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) =>
-      a.name < b.name ? -1 : a.name > b.name ? 1 : 0
-    )) {
+    const children = await readdir(directory, { withFileTypes: true });
+    children.sort((a, b) => compareNames(a.name, b.name));
+    for (const entry of children) {
       const name = path.posix.join(relative, entry.name);
       const filename = path.join(directory, entry.name);
-      if (entry.isDirectory()) await walk(filename, name);
-      else entries.push([name, filename]);
+      if (entry.isDirectory()) {
+        await walk(filename, name);
+      } else {
+        entries.push([name, filename]);
+      }
     }
   }
   const stat = await lstat(root).catch((error) => {
-    if (error.code !== 'ENOENT') throw error;
+    if (error.code !== 'ENOENT') {
+      throw error;
+    }
   });
-  if (!stat) return { kind: 'missing' };
-  if (!stat.isDirectory() || stat.isSymbolicLink()) return fileHash(root);
+  if (!stat) {
+    return { kind: 'missing' };
+  }
+  if (!stat.isDirectory() || stat.isSymbolicLink()) {
+    return fileHash(root);
+  }
   await walk(root);
   // Bound concurrent file reads; retain sorted entry order for a deterministic hash.
   for (let offset = 0; offset < entries.length; offset += 8) {
     const batch = entries.slice(offset, offset + 8);
     const hashes = await Promise.all(batch.map(([, filename]) => fileHash(filename)));
-    for (let index = 0; index < batch.length; index++) entries[offset + index][1] = hashes[index];
+    for (let index = 0; index < batch.length; index++) {
+      entries[offset + index][1] = hashes[index];
+    }
   }
   return { kind: 'tree', entries: entries.length, sha256: digest(JSON.stringify(entries)) };
 }
 
 async function gitEvidence(root) {
-  const git = async (...args) =>
-    (
+  async function git(...args) {
+    return (
       await exec('git', ['--no-optional-locks', ...args], {
         cwd: root,
         maxBuffer: 40 * 1024 * 1024,
       })
     ).stdout;
+  }
   try {
     const head = (await git('rev-parse', 'HEAD')).trim();
     const tree = (await git('rev-parse', 'HEAD^{tree}')).trim();
@@ -67,7 +87,9 @@ async function gitEvidence(root) {
       .filter(Boolean)
       .sort();
     const files = [];
-    for (const file of untracked) files.push([file, await fileHash(path.join(root, file))]);
+    for (const file of untracked) {
+      files.push([file, await fileHash(path.join(root, file))]);
+    }
     return {
       available: true,
       head,
@@ -95,14 +117,16 @@ export async function captureMaintainerEvidence(
       'packages/theme/package.json',
       'node_modules/.package-lock.json',
       'node_modules/.pnpm/lock.yaml',
-    ])
+    ]) {
       inputs[file] = await fileHash(path.join(root, file));
+    }
     // Hash dotenv contents without recording values, including ignored root dotenv files.
     for (const file of (await readdir(root))
       .filter((name) => name === '.env' || name.startsWith('.env.'))
       .sort()) {
-      if ((await lstat(path.join(root, file))).isFile())
+      if ((await lstat(path.join(root, file))).isFile()) {
         inputs[file] = await fileHash(path.join(root, file));
+      }
     }
     const environment = Object.entries(env)
       .filter(
@@ -121,16 +145,8 @@ export async function captureMaintainerEvidence(
             'npm_config_production',
           ].includes(name)
       )
-      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-    const tools = {};
-    for (const name of ['astro', 'typescript', '@playwright/test']) {
-      const file = path.join(root, 'node_modules', name, 'package.json');
-      try {
-        tools[name] = JSON.parse(await readFile(file, 'utf8')).version;
-      } catch (error) {
-        if (error.code !== 'ENOENT') throw error;
-      }
-    }
+      .sort(([a], [b]) => compareNames(a, b));
+    const tools = await readToolVersions(root);
     const result = {
       schema: 1,
       observationalOnly: true,
@@ -149,7 +165,9 @@ export async function captureMaintainerEvidence(
         valuesSha256: digest(JSON.stringify(environment)),
       },
     };
-    if (artifacts) result.artifacts = { dist: await treeHash(path.join(root, 'dist')) };
+    if (artifacts) {
+      result.artifacts = { dist: await treeHash(path.join(root, 'dist')) };
+    }
     return result;
   } catch (error) {
     // Reporting must not replace, skip or change the original command's outcome.
@@ -160,4 +178,26 @@ export async function captureMaintainerEvidence(
       errorCode: error.code ?? 'EVIDENCE_UNAVAILABLE',
     };
   }
+}
+
+function compareNames(a, b) {
+  if (a === b) {
+    return 0;
+  }
+  return a < b ? -1 : 1;
+}
+
+async function readToolVersions(root) {
+  const tools = {};
+  for (const name of ['astro', 'typescript', '@playwright/test']) {
+    const file = path.join(root, 'node_modules', name, 'package.json');
+    try {
+      tools[name] = JSON.parse(await readFile(file, 'utf8')).version;
+    } catch (error) {
+      if (error.code !== 'ENOENT') {
+        throw error;
+      }
+    }
+  }
+  return tools;
 }

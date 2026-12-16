@@ -7,7 +7,9 @@ export function mountAtlasPan(viewport, { signal, label }) {
   viewport.addEventListener(
     'pointerdown',
     (event) => {
-      if (event.button !== 0 || event.isPrimary === false) return;
+      if (event.button !== 0 || event.isPrimary === false) {
+        return;
+      }
       suppressClick = false;
       drag = {
         id: event.pointerId,
@@ -23,10 +25,14 @@ export function mountAtlasPan(viewport, { signal, label }) {
   viewport.addEventListener(
     'pointermove',
     (event) => {
-      if (!drag || drag.id !== event.pointerId) return;
+      if (!drag || drag.id !== event.pointerId) {
+        return;
+      }
       const x = event.clientX - drag.x,
         y = event.clientY - drag.y;
-      if (!drag.moved && Math.hypot(x, y) < 5) return;
+      if (!drag.moved && Math.hypot(x, y) < 5) {
+        return;
+      }
       if (!drag.moved) {
         drag.moved = true;
         viewport.setPointerCapture?.(drag.id);
@@ -38,41 +44,51 @@ export function mountAtlasPan(viewport, { signal, label }) {
     },
     { signal }
   );
-  const finish = (event) => {
-    if (!drag || drag.id !== event.pointerId) return;
+  function finish(event) {
+    if (!drag || drag.id !== event.pointerId) {
+      return;
+    }
     suppressClick = drag.moved && event.type !== 'pointercancel';
     const id = drag.id;
     drag = undefined;
     viewport.removeAttribute('data-panning');
-    if (viewport.hasPointerCapture?.(id)) viewport.releasePointerCapture(id);
-  };
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    if (viewport.hasPointerCapture?.(id)) {
+      viewport.releasePointerCapture(id);
+    }
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
     viewport.addEventListener(type, finish, { signal });
+  }
   viewport.addEventListener(
     'click',
     (event) => {
-      if (!suppressClick) return;
+      if (!suppressClick) {
+        return;
+      }
       suppressClick = false;
       event.preventDefault();
       event.stopPropagation();
     },
     { signal, capture: true }
   );
-  viewport.addEventListener(
-    'keydown',
-    (event) => {
-      if (event.target !== viewport) return;
-      const moves = {
-        ArrowLeft: [-60, 0],
-        ArrowRight: [60, 0],
-        ArrowUp: [0, -60],
-        ArrowDown: [0, 60],
-      };
-      if (!moves[event.key]) return;
-      event.preventDefault();
-      viewport.scrollLeft = (viewport.scrollLeft || 0) + moves[event.key][0];
-      viewport.scrollTop += moves[event.key][1];
-    },
-    { signal }
-  );
+  viewport.addEventListener('keydown', moveWithKeyboard, { signal });
+}
+
+function moveWithKeyboard(event) {
+  const viewport = event.currentTarget;
+  if (event.target !== viewport) {
+    return;
+  }
+  const moves = {
+    ArrowLeft: [-60, 0],
+    ArrowRight: [60, 0],
+    ArrowUp: [0, -60],
+    ArrowDown: [0, 60],
+  };
+  if (!moves[event.key]) {
+    return;
+  }
+  event.preventDefault();
+  viewport.scrollLeft = (viewport.scrollLeft || 0) + moves[event.key][0];
+  viewport.scrollTop += moves[event.key][1];
 }

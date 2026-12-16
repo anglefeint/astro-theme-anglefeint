@@ -15,53 +15,10 @@ async function fixture(t, { reduced = false, observeResize = true } = {}) {
   const saved = Object.getOwnPropertyDescriptor(globalThis, 'window');
   const frames = new Map();
   let next = 0,
-    writes = 0,
     graphDistances = 0,
-    transforms = 0,
-    clears = 0,
     disconnected = 0,
     observedResize;
-  const ctx = {
-    setTransform() {
-      transforms++;
-    },
-    clearRect() {
-      clears++;
-    },
-    beginPath() {},
-    moveTo() {},
-    lineTo() {},
-    stroke() {},
-    arc() {},
-    fill() {},
-  };
-  class Canvas {
-    clientWidth = 640;
-    clientHeight = 360;
-    _width = 300;
-    _height = 150;
-    get width() {
-      return this._width;
-    }
-    set width(value) {
-      this._width = value;
-      writes++;
-    }
-    get height() {
-      return this._height;
-    }
-    set height(value) {
-      this._height = value;
-      writes++;
-    }
-    getContext() {
-      return ctx;
-    }
-    getBoundingClientRect() {
-      assert.fail('animated visual bounds must not drive layout sizing');
-    }
-  }
-  const canvas = new Canvas();
+  const { canvas, Canvas, counts } = createCanvas();
   const viewport = Object.assign(new globalThis.EventTarget(), {
     devicePixelRatio: 1,
     requestAnimationFrame(fn) {
@@ -75,47 +32,25 @@ async function fixture(t, { reduced = false, observeResize = true } = {}) {
   });
   const document = Object.assign(new globalThis.EventTarget(), { hidden: false });
   globalThis.window = viewport;
-  const math = Object.create(Math);
-  math.sqrt = (value) => {
-    graphDistances++;
-    return Math.sqrt(value);
+  const observer = {
+    resize: (fn) => {
+      observedResize = fn;
+    },
+    disconnect: () => disconnected++,
   };
-  const source = await readFile(
-    new URL('../packages/theme/src/effects/ai-background/ai-network.js', import.meta.url),
-    'utf8'
-  );
-  const mount = vm.runInNewContext(
-    source.replace(/^import .*;\r?\n/gm, '').replace('export function', 'function') +
-      '\nmountAiNetwork;',
-    {
-      createEffectScope,
-      palette,
-      HTMLCanvasElement: Canvas,
-      window: viewport,
-      document,
-      Math: math,
-      createLcg,
-      prepareEdge,
-      paintEdges,
-      performance: { now: () => 1000 },
-      ResizeObserver: class {
-        constructor(fn) {
-          observedResize = fn;
-        }
-        observe(target) {
-          assert.equal(target, canvas);
-        }
-        disconnect() {
-          disconnected++;
-        }
-      },
-    }
+  const mount = await loadNetwork(
+    { Canvas, canvas, viewport, document },
+    observer,
+    () => graphDistances++
   );
   const dispose = mount(canvas, { reducedMotion: reduced, observeResize });
   t.after(() => {
     dispose();
-    if (saved) Object.defineProperty(globalThis, 'window', saved);
-    else delete globalThis.window;
+    if (saved) {
+      Object.defineProperty(globalThis, 'window', saved);
+    } else {
+      delete globalThis.window;
+    }
   });
   return {
     canvas,
@@ -134,7 +69,7 @@ async function fixture(t, { reduced = false, observeResize = true } = {}) {
       frames.delete(id);
       fn(time);
     },
-    stats: () => ({ writes, graphDistances, transforms, clears, disconnected }),
+    stats: () => ({ ...counts, graphDistances, disconnected }),
   };
 }
 
@@ -242,7 +177,106 @@ test('a static edge reuses its path while its pulse continues', () => {
     assert.equal(strokes[0][0], strokes[1][0]);
     assert.notEqual(strokes[0][1], strokes[1][1]);
   } finally {
-    if (saved) Object.defineProperty(globalThis, 'Path2D', saved);
-    else delete globalThis.Path2D;
+    if (saved) {
+      Object.defineProperty(globalThis, 'Path2D', saved);
+    } else {
+      delete globalThis.Path2D;
+    }
   }
+});
+
+function createCanvas() {
+  const counts = { writes: 0, transforms: 0, clears: 0 };
+  const ctx = {
+    setTransform() {
+      counts.transforms++;
+    },
+    clearRect() {
+      counts.clears++;
+    },
+    beginPath() {},
+    moveTo() {},
+    lineTo() {},
+    stroke() {},
+    arc() {},
+    fill() {},
+  };
+  class Canvas {
+    clientWidth = 640;
+    clientHeight = 360;
+    _width = 300;
+    _height = 150;
+    get width() {
+      return this._width;
+    }
+    set width(value) {
+      this._width = value;
+      counts.writes++;
+    }
+    get height() {
+      return this._height;
+    }
+    set height(value) {
+      this._height = value;
+      counts.writes++;
+    }
+    getContext() {
+      return ctx;
+    }
+    getBoundingClientRect() {
+      assert.fail('animated visual bounds must not drive layout sizing');
+    }
+  }
+  const canvas = new Canvas();
+  return { canvas, Canvas, counts };
+}
+
+async function loadNetwork({ Canvas, canvas, viewport, document }, observer, countDistance) {
+  const math = Object.create(Math);
+  math.sqrt = (value) => {
+    countDistance();
+    return Math.sqrt(value);
+  };
+  const source = await readFile(
+    new URL('../packages/theme/src/effects/ai-background/ai-network.js', import.meta.url),
+    'utf8'
+  );
+  const mount = vm.runInNewContext(
+    source.replace(/^import .*;\r?\n/gm, '').replace('export function', 'function') +
+      '\nmountAiNetwork;',
+    {
+      createEffectScope,
+      palette,
+      HTMLCanvasElement: Canvas,
+      window: viewport,
+      document,
+      Math: math,
+      createLcg,
+      prepareEdge,
+      paintEdges,
+      performance: { now: () => 1000 },
+      ResizeObserver: class {
+        constructor(fn) {
+          observer.resize(fn);
+        }
+        observe(target) {
+          assert.equal(target, canvas);
+        }
+        disconnect() {
+          observer.disconnect();
+        }
+      },
+    }
+  );
+  return mount;
+}
+
+test('a late resize callback cannot rebuild a disposed network', async (t) => {
+  const f = await fixture(t, { reduced: true });
+  f.dispose();
+  const before = f.stats();
+  f.canvas.clientWidth = 800;
+  f.observe();
+  assert.equal(f.canvas.width, 0);
+  assert.deepEqual(f.stats(), before);
 });

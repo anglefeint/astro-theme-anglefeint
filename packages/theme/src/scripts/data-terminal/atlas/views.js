@@ -7,53 +7,10 @@ function graph(context, { element, button, labels }) {
   const positions = new Map();
   const lineage = context.view.layout === 'lineage';
   const width = lineage ? 640 : 960;
-  let height = 600;
-  if (lineage) {
-    canvas.classList.add('dt-atlas-lineage');
-    const works = new Map(context.nodes.map((record) => [record.recordId, record]));
-    let top = 0;
-    const stages = [...context.view.stages];
-    const extras = context.nodes.filter(
-      (record) => !stages.some((stage) => stage.recordIds.includes(record.recordId))
-    );
-    if (extras.length)
-      stages.push({ title: labels.local, recordIds: extras.map((record) => record.recordId) });
-    for (const stage of stages) {
-      const records = stage.recordIds.map((id) => works.get(id)).filter(Boolean);
-      if (!records.length) continue;
-      const heading = element('div', stage.title, 'dt-atlas-stage dt-lineage-stage');
-      heading.style.top = `${top + 12}px`;
-      canvas.append(heading);
-      records.forEach((record, index) => {
-        const alone = records.length % 2 === 1 && index === records.length - 1;
-        positions.set(record.recordId, {
-          x: alone ? 500 : index % 2 === 0 ? 250 : 750,
-          y: top + 94 + Math.floor(index / 2) * 120,
-        });
-      });
-      top += 62 + Math.ceil(records.length / 2) * 120;
-    }
-    height = Math.max(600, top);
-  } else {
-    const columns = 3,
-      columnHeights = [0, 0, 0];
-    for (const [index, group] of context.groups.entries()) {
-      const column = index % columns,
-        x = 166 + column * 334,
-        top = columnHeights[column];
-      if (group.title) {
-        const heading = element('div', group.title, 'dt-atlas-stage');
-        heading.style.left = `${x / 10}%`;
-        heading.style.top = `${top + 12}px`;
-        canvas.append(heading);
-      }
-      group.records.forEach((record, row) =>
-        positions.set(record.recordId, { x, y: top + 84 + row * 100 })
-      );
-      columnHeights[column] += 54 + group.records.length * 100;
-    }
-    height = Math.max(600, ...columnHeights);
-  }
+
+  const height = lineage
+    ? layoutLineage(context, canvas, positions, { element, labels })
+    : layoutGroups(context, canvas, positions, element);
   const viewport = element('div', undefined, 'dt-atlas-graph-viewport');
   canvas.style.height = `${height}px`;
   canvas.dataset.mapHeight = String(height);
@@ -63,6 +20,72 @@ function graph(context, { element, button, labels }) {
   svg.setAttribute('viewBox', `0 0 1000 ${height}`);
   svg.setAttribute('preserveAspectRatio', 'none');
   svg.setAttribute('aria-hidden', 'true');
+
+  const arrowId = appendMarker(svg);
+  canvas.append(svg);
+  appendNodes(context, { button, element, labels }, canvas, { positions, height });
+  appendEdges(context.edges, svg, { positions, lineage, width, arrowId }, labels);
+  if (!context.nodes.length) {
+    canvas.append(element('p', labels.empty));
+  }
+  const space = element('div', undefined, 'dt-atlas-zoom-space');
+  space.append(canvas);
+  viewport.append(space);
+  return viewport;
+}
+
+function layoutLineage(context, canvas, positions, { element, labels }) {
+  canvas.classList.add('dt-atlas-lineage');
+  const works = new Map(context.nodes.map((record) => [record.recordId, record]));
+  let top = 0;
+  const stages = [...context.view.stages];
+  const extras = context.nodes.filter(
+    (record) => !stages.some((stage) => stage.recordIds.includes(record.recordId))
+  );
+  if (extras.length) {
+    stages.push({ title: labels.local, recordIds: extras.map((record) => record.recordId) });
+  }
+  for (const stage of stages) {
+    const records = stage.recordIds.map((id) => works.get(id)).filter(Boolean);
+    if (!records.length) {
+      continue;
+    }
+    const heading = element('div', stage.title, 'dt-atlas-stage dt-lineage-stage');
+    heading.style.top = `${top + 12}px`;
+    canvas.append(heading);
+    records.forEach((record, index) => {
+      const alone = records.length % 2 === 1 && index === records.length - 1;
+      positions.set(record.recordId, {
+        x: alone ? 500 : 250 + (index % 2) * 500,
+        y: top + 94 + Math.floor(index / 2) * 120,
+      });
+    });
+    top += 62 + Math.ceil(records.length / 2) * 120;
+  }
+  return Math.max(600, top);
+}
+function layoutGroups(context, canvas, positions, element) {
+  const columns = 3,
+    columnHeights = [0, 0, 0];
+  for (const [index, group] of context.groups.entries()) {
+    const column = index % columns,
+      x = 166 + column * 334,
+      top = columnHeights[column];
+    if (group.title) {
+      const heading = element('div', group.title, 'dt-atlas-stage');
+      heading.style.left = `${x / 10}%`;
+      heading.style.top = `${top + 12}px`;
+      canvas.append(heading);
+    }
+    group.records.forEach((record, row) =>
+      positions.set(record.recordId, { x, y: top + 84 + row * 100 })
+    );
+    columnHeights[column] += 54 + group.records.length * 100;
+  }
+  return Math.max(600, ...columnHeights);
+}
+
+function appendMarker(svg) {
   const arrowId = `dt-atlas-arrow-${++arrowSerial}`;
   const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
   const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
@@ -74,15 +97,19 @@ function graph(context, { element, button, labels }) {
     markerWidth: 6,
     markerHeight: 6,
     orient: 'auto-start-reverse',
-  }))
+  })) {
     marker.setAttribute(key, String(value));
+  }
   const tip = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   tip.setAttribute('d', 'M0 0 L10 5 L0 10 z');
   tip.setAttribute('fill', '#83efc0');
   marker.append(tip);
   defs.append(marker);
   svg.append(defs);
-  canvas.append(svg);
+
+  return arrowId;
+}
+function appendNodes(context, { button, element, labels }, canvas, { positions, height }) {
   context.nodes.forEach((record) => {
     const { x, y } = positions.get(record.recordId);
     const node = button('', 'atlas-select', record.recordId);
@@ -101,13 +128,18 @@ function graph(context, { element, button, labels }) {
     );
     canvas.append(node);
   });
-  for (const edge of context.edges) {
+}
+function appendEdges(edges, svg, { positions, lineage, width, arrowId }, labels) {
+  for (const edge of edges) {
     const from = positions.get(edge.from),
       to = positions.get(edge.to);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    for (const [key, value] of Object.entries({ x1: from.x, y1: from.y, x2: to.x, y2: to.y }))
+    for (const [key, value] of Object.entries({ x1: from.x, y1: from.y, x2: to.x, y2: to.y })) {
       line.setAttribute(key, String(value));
-    if (!edge.curated || edge.type === 'cites') line.setAttribute('stroke-dasharray', '4 5');
+    }
+    if (!edge.curated || edge.type === 'cites') {
+      line.setAttribute('stroke-dasharray', '4 5');
+    }
     if (edge.type) {
       const dx = to.x - from.x,
         dy = to.y - from.y;
@@ -124,19 +156,17 @@ function graph(context, { element, button, labels }) {
       line.setAttribute('marker-end', `url(#${arrowId})`);
     }
     const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-    title.textContent = edge.type
-      ? `${edge.type} (${edge.basis})`
-      : edge.curated
-        ? labels.explicitRelation
-        : `${labels.sharedTags}: ${edge.tags.join(', ')}`;
+
+    if (edge.type) {
+      title.textContent = `${edge.type} (${edge.basis})`;
+    } else if (edge.curated) {
+      title.textContent = labels.explicitRelation;
+    } else {
+      title.textContent = `${labels.sharedTags}: ${edge.tags.join(', ')}`;
+    }
     line.append(title);
     svg.append(line);
   }
-  if (!context.nodes.length) canvas.append(element('p', labels.empty));
-  const space = element('div', undefined, 'dt-atlas-zoom-space');
-  space.append(canvas);
-  viewport.append(space);
-  return viewport;
 }
 function timeline(context, { element, button, labels }) {
   const list = element('ol', undefined, 'dt-atlas-timeline');
@@ -155,7 +185,9 @@ function timeline(context, { element, button, labels }) {
     row.append(link);
     list.append(row);
   }
-  if (!context.timeline.length) list.append(element('li', labels.noDates));
+  if (!context.timeline.length) {
+    list.append(element('li', labels.noDates));
+  }
   return list;
 }
 function tree(context, { element, button, labels }) {
@@ -164,7 +196,7 @@ function tree(context, { element, button, labels }) {
     const section = element('details');
     section.open = true;
     section.append(element('summary', group.title || labels.all));
-    if (group.period || group.description)
+    if (group.period || group.description) {
       section.append(
         element(
           'p',
@@ -172,11 +204,12 @@ function tree(context, { element, button, labels }) {
           'dt-collection-description'
         )
       );
+    }
     const list = element('ul');
     for (const record of group.records) {
       const row = element('li');
       const control = button(record.title, 'atlas-select', record.recordId);
-      if (record.continuity?.length)
+      if (record.continuity?.length) {
         control.append(
           element(
             'small',
@@ -184,6 +217,7 @@ function tree(context, { element, button, labels }) {
             'dt-continuity'
           )
         );
+      }
       control.setAttribute('aria-pressed', String(record.recordId === context.current?.recordId));
       control.title = `${record.originalTitle || record.title} · ${record.recordId} · ${record.author || ''}`;
       row.append(control);

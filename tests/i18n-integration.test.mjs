@@ -36,9 +36,78 @@ test('single-source i18n config drives enabled locales, routing mode, and scaffo
       'utf8'
     );
 
+    await writeFile(path.join(tempRoot, 'src/site.config.ts'), siteConfig, 'utf8');
     await writeFile(
-      path.join(tempRoot, 'src/site.config.ts'),
-      `import { deepMerge } from '@anglefeint/astro-theme/utils/merge';
+      path.join(tempRoot, 'src/site.config.runtime.ts'),
+      `export { normalizeI18nConfig } from './site.config.ts';
+`,
+      'utf8'
+    );
+    await writeFile(
+      path.join(tempRoot, 'src/site.config.defaults.ts'),
+      `export { DEFAULT_ABOUT_CONFIG } from './site.config.ts';
+`,
+      'utf8'
+    );
+    await writeFile(
+      path.join(tempRoot, 'src/site.config.schema.ts'),
+      `export type AboutConfig = typeof import('./site.config.ts').DEFAULT_ABOUT_CONFIG;
+`,
+      'utf8'
+    );
+
+    await runNode([syncAdapters], tempRoot);
+    await writeFile(path.join(tempRoot, 'src/i18n/messages.ts'), messageConfig, 'utf8');
+    await writeFile(path.join(tempRoot, 'src/config/site.ts'), siteAdapter, 'utf8');
+    await runNode([cliNewPost, 'integration-post'], tempRoot);
+
+    const runtime = await import(pathToFileURL(path.join(tempRoot, 'src/i18n/runtime.ts')).href);
+    const messages = await import(pathToFileURL(path.join(tempRoot, 'src/i18n/messages.ts')).href);
+    const site = await import(pathToFileURL(path.join(tempRoot, 'src/config/site.ts')).href);
+    const about = await import(pathToFileURL(path.join(tempRoot, 'src/config/about.ts')).href);
+
+    assert.deepEqual(runtime.ENABLED_LOCALES, ['en', 'pt-BR']);
+    assert.equal(runtime.DEFAULT_LOCALE, 'en');
+    assert.equal(runtime.DEFAULT_LOCALE_PREFIX_MODE, 'always');
+    assert.equal(runtime.getLocaleLabel('pt-BR'), 'Português (Brasil)');
+    assert.equal(runtime.getLocaleHreflang('pt-BR'), 'pt-BR');
+    assert.equal(runtime.getLocaleOgLocale('pt-BR'), 'pt_BR');
+    assert.equal(runtime.getDefaultLocaleHomePath(), '/en/');
+    assert.equal(runtime.shouldRedirectRootToDefaultLocale(), true);
+    assert.equal(runtime.shouldRedirectLocalizedDefaultLocaleHome('en'), false);
+    assert.equal(runtime.shouldRedirectLocalizedDefaultLocaleHome('pt-BR'), false);
+    assert.equal(runtime.alternatePathForLocale('en', '/'), '/en/');
+    assert.equal(runtime.alternatePathForLocale('pt-BR', '/'), '/pt-BR/');
+    assert.equal(
+      runtime.localePath('pt-BR', '/blog/integration-post/'),
+      '/pt-BR/blog/integration-post/'
+    );
+
+    assert.equal(messages.getMessages('pt-BR').nav.home, 'Inicio');
+    assert.equal(messages.getMessages('pt-BR').langLabel, 'Idioma');
+    assert.equal(site.getSiteHero('pt-BR'), 'Ola mundo em portugues');
+    assert.equal(about.getAboutConfig('en').metaLine, '');
+    assert.equal(about.getAboutConfig('pt-BR').metaLine, '$ perfil inicializado | modo: builder');
+
+    const enPost = await readFile(
+      path.join(tempRoot, 'src/content/blog/en/integration-post.md'),
+      'utf8'
+    );
+    const ptBrPost = await readFile(
+      path.join(tempRoot, 'src/content/blog/pt-BR/integration-post.md'),
+      'utf8'
+    );
+    const disabledLocalePath = path.join(tempRoot, 'src/content/blog/ja/integration-post.md');
+    assert.match(enPost, /^title: '.+'/m);
+    assert.match(ptBrPost, /^title: '.+'/m);
+    assert.doesNotMatch(ptBrPost, /undefined/);
+    await assert.rejects(() => readFile(disabledLocalePath, 'utf8'), /ENOENT/);
+  } finally {
+    await rm(tempRoot, { recursive: true, force: true });
+  }
+});
+
+const siteConfig = `import { deepMerge } from '@anglefeint/astro-theme/utils/merge';
 
 export const DEFAULT_ABOUT_CONFIG = {
   metaLine: '$ profile booted | mode: builder',
@@ -149,32 +218,9 @@ export const THEME_CONFIG = defineThemeConfig({
   },
   social: { links: [] }
 });
-`,
-      'utf8'
-    );
-    await writeFile(
-      path.join(tempRoot, 'src/site.config.runtime.ts'),
-      `export { normalizeI18nConfig } from './site.config.ts';
-`,
-      'utf8'
-    );
-    await writeFile(
-      path.join(tempRoot, 'src/site.config.defaults.ts'),
-      `export { DEFAULT_ABOUT_CONFIG } from './site.config.ts';
-`,
-      'utf8'
-    );
-    await writeFile(
-      path.join(tempRoot, 'src/site.config.schema.ts'),
-      `export type AboutConfig = typeof import('./site.config.ts').DEFAULT_ABOUT_CONFIG;
-`,
-      'utf8'
-    );
+`;
 
-    await runNode([syncAdapters], tempRoot);
-    await writeFile(
-      path.join(tempRoot, 'src/i18n/messages.ts'),
-      `import { deepMerge } from '@anglefeint/astro-theme/utils/merge';
+const messageConfig = `import { deepMerge } from '@anglefeint/astro-theme/utils/merge';
 import { getLocaleConfig, getLocaleResolutionChain, type Locale } from './runtime.ts';
 
 const DEFAULT_MESSAGES = {
@@ -214,12 +260,9 @@ export function getMessages(locale: Locale) {
 
   return resolved;
 }
-`,
-      'utf8'
-    );
-    await writeFile(
-      path.join(tempRoot, 'src/config/site.ts'),
-      `import { THEME_CONFIG } from '../site.config.ts';
+`;
+
+const siteAdapter = `import { THEME_CONFIG } from '../site.config.ts';
       import { getLocaleConfig, getLocaleResolutionChain, ENABLED_LOCALES, type Locale } from '../i18n/config.ts';
 
 export const SITE_TITLE = THEME_CONFIG.site.title;
@@ -236,53 +279,4 @@ export function getSiteHero(locale: Locale): string | undefined {
   return undefined;
 }
 
-`,
-      'utf8'
-    );
-    await runNode([cliNewPost, 'integration-post'], tempRoot);
-
-    const runtime = await import(pathToFileURL(path.join(tempRoot, 'src/i18n/runtime.ts')).href);
-    const messages = await import(pathToFileURL(path.join(tempRoot, 'src/i18n/messages.ts')).href);
-    const site = await import(pathToFileURL(path.join(tempRoot, 'src/config/site.ts')).href);
-    const about = await import(pathToFileURL(path.join(tempRoot, 'src/config/about.ts')).href);
-
-    assert.deepEqual(runtime.ENABLED_LOCALES, ['en', 'pt-BR']);
-    assert.equal(runtime.DEFAULT_LOCALE, 'en');
-    assert.equal(runtime.DEFAULT_LOCALE_PREFIX_MODE, 'always');
-    assert.equal(runtime.getLocaleLabel('pt-BR'), 'Português (Brasil)');
-    assert.equal(runtime.getLocaleHreflang('pt-BR'), 'pt-BR');
-    assert.equal(runtime.getLocaleOgLocale('pt-BR'), 'pt_BR');
-    assert.equal(runtime.getDefaultLocaleHomePath(), '/en/');
-    assert.equal(runtime.shouldRedirectRootToDefaultLocale(), true);
-    assert.equal(runtime.shouldRedirectLocalizedDefaultLocaleHome('en'), false);
-    assert.equal(runtime.shouldRedirectLocalizedDefaultLocaleHome('pt-BR'), false);
-    assert.equal(runtime.alternatePathForLocale('en', '/'), '/en/');
-    assert.equal(runtime.alternatePathForLocale('pt-BR', '/'), '/pt-BR/');
-    assert.equal(
-      runtime.localePath('pt-BR', '/blog/integration-post/'),
-      '/pt-BR/blog/integration-post/'
-    );
-
-    assert.equal(messages.getMessages('pt-BR').nav.home, 'Inicio');
-    assert.equal(messages.getMessages('pt-BR').langLabel, 'Idioma');
-    assert.equal(site.getSiteHero('pt-BR'), 'Ola mundo em portugues');
-    assert.equal(about.getAboutConfig('en').metaLine, '');
-    assert.equal(about.getAboutConfig('pt-BR').metaLine, '$ perfil inicializado | modo: builder');
-
-    const enPost = await readFile(
-      path.join(tempRoot, 'src/content/blog/en/integration-post.md'),
-      'utf8'
-    );
-    const ptBrPost = await readFile(
-      path.join(tempRoot, 'src/content/blog/pt-BR/integration-post.md'),
-      'utf8'
-    );
-    const disabledLocalePath = path.join(tempRoot, 'src/content/blog/ja/integration-post.md');
-    assert.match(enPost, /^title: '.+'/m);
-    assert.match(ptBrPost, /^title: '.+'/m);
-    assert.doesNotMatch(ptBrPost, /undefined/);
-    await assert.rejects(() => readFile(disabledLocalePath, 'utf8'), /ENOENT/);
-  } finally {
-    await rm(tempRoot, { recursive: true, force: true });
-  }
-});
+`;

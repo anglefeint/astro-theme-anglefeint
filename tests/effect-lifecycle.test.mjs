@@ -46,3 +46,26 @@ test('disposal cancels deferred work and removes listeners', async () => {
     globalThis.window = previous;
   }
 });
+
+test('idle work cannot interrupt disposal without a matching cancellation API', (t) => {
+  const previous = globalThis.window;
+  t.after(() => {
+    globalThis.window = previous;
+  });
+  let run;
+  globalThis.window = {
+    requestIdleCallback(callback) {
+      run = callback;
+      return 1;
+    },
+  };
+  const scope = createEffectScope('partial idle support');
+  let cleaned = false;
+  scope.add(() => {
+    cleaned = true;
+  });
+  scope.requestIdleCallback(() => assert.fail('late idle callback'));
+  scope.dispose();
+  assert.ok(cleaned);
+  run();
+});

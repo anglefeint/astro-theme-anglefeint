@@ -1,17 +1,16 @@
-import { createHash, randomUUID } from 'node:crypto';
-import { mkdir, readFile, realpath, writeFile, rename } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { coverFiles } from './prepare.mjs';
-
+import { articleVariants } from './prepare.mjs';
+import { digest, openCache } from './cache.mjs';
 // Static Sobel work belongs to build preparation, not every visitor's Canvas.
 export function edgePixels(data, width, height) {
   const result = new Uint8ClampedArray(data.length);
-  const lum = (x, y) => {
+  function lum(x, y) {
     const i = (y * width + x) * 4;
     return data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
-  };
-  for (let y = 1; y < height - 1; y++)
+  }
+  for (let y = 1; y < height - 1; y++) {
     for (let x = 1; x < width - 1; x++) {
       const a = lum(x - 1, y - 1),
         b = lum(x, y - 1),
@@ -30,55 +29,22 @@ export function edgePixels(data, width, height) {
       result[at + 2] = mag;
       result[at + 3] = mag > 20 ? Math.min(255, mag * 1.5) : 0;
     }
+  }
   return result;
 }
-const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
 export async function prepareCoverEdges(state) {
-  const directory = path.join(state.root, '.astro/anglefeint-cover-edges');
-  await mkdir(directory, { recursive: true });
-  const actual = await realpath(directory),
-    relative = path.relative(state.root, actual);
-  if (!relative || relative.startsWith('..') || path.isAbsolute(relative))
-    throw new Error('[covers] Edge cache escapes project.');
-  const readCache = async (file) => {
-    const resolved = await realpath(file);
-    const relative = path.relative(actual, resolved);
-    if (!relative || relative.startsWith('..') || path.isAbsolute(relative))
-      throw new Error('[covers] Edge file escapes cache.');
-    return readFile(resolved);
-  };
-  const writeCache = async (file, bytes) => {
-    const temporary = file + '.tmp-' + randomUUID();
-    await writeFile(temporary, bytes, { flag: 'wx' });
-    await rename(temporary, file);
-  };
-  let previous = {};
-  try {
-    previous = JSON.parse(await readCache(path.join(actual, 'manifest.json')));
-  } catch {
-    /* rebuild disposable cache */
-  }
+  const cache = await openCache(state.root, 'anglefeint-cover-edges', 'Edge');
   const records = {};
-  const postKeys = new Set(Object.values(state.posts));
-  const used = new Set(
-    [...postKeys].flatMap((key) => state.manifest.sources[key]?.variants?.map((v) => v.file) ?? [])
-  );
-  for (const variant of coverFiles(state).filter((v) => used.has(v.file))) {
+  for (const variant of articleVariants(state)) {
     const filename = `${path.basename(variant.file, '.webp')}.edge-v1.webp`;
-    const target = path.join(actual, filename);
-    let record = previous[variant.file];
-    let valid = record?.file === filename && record?.input === variant.sha256;
-    if (valid) {
-      try {
-        valid = digest(await readCache(target)) === record.sha256;
-      } catch {
-        valid = false;
-      }
-    }
-    if (!valid) {
+
+    let record = cache.previous[variant.file];
+    if (!(await cache.valid(record, filename, variant.sha256))) {
       const bytes = await readFile(path.join(state.generated, variant.file));
-      if (digest(bytes) !== variant.sha256)
+      if (digest(bytes) !== variant.sha256) {
         throw new Error('[covers] Cover changed before edge preparation.');
+      }
       const { data, info } = await sharp(bytes)
         .resize({ width: Math.max(2, Math.round(variant.width / 2)) })
         .ensureAlpha()
@@ -89,7 +55,7 @@ export async function prepareCoverEdges(state) {
       })
         .webp({ lossless: true })
         .toBuffer();
-      await writeCache(target, output);
+      await cache.write(filename, output);
       record = {
         file: filename,
         input: variant.sha256,
@@ -100,9 +66,12 @@ export async function prepareCoverEdges(state) {
     }
     records[variant.file] = record;
   }
-  if (JSON.stringify(previous) !== JSON.stringify(records))
-    await writeCache(path.join(actual, 'manifest.json'), JSON.stringify(records));
-  state.edgeFiles = Object.values(records).map((record) => ({ ...record, directory: actual }));
+
+  await cache.save(records);
+  state.edgeFiles = Object.values(records).map((record) => ({
+    ...record,
+    directory: cache.directory,
+  }));
   state.edges = records;
   return state;
 }

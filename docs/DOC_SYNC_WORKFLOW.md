@@ -113,13 +113,15 @@ Fallback when `doc_purpose` is missing:
 
 ## Exclusions (by pattern, not by fixed filename list)
 
+Both commands use `scripts/doc-discovery.mjs` for directory traversal, frontmatter and eligible README sidecars. Invalid array fields appear in the suggestion report under `metadataErrors` and fail the metadata check. Other documents remain available for routing.
+
 Documentation discovery skips `node_modules` directories at every depth, including nested workspace dependencies. Dependency READMEs are not repository-owned documentation.
 
 Both `suggest:docs` and `check:docs` also skip the repository-root `acceptance-results/` tree. It contains local acceptance reports, logs and release drafts; keep those artifacts for traceability without treating them as maintained documentation. This is an explicit directory exclusion, not general `.gitignore` support.
 
 Exclude these from strict metadata enforcement unless explicitly requested:
 
-- content markdown used as data (`src/content/blog/` and `src/content/fragments/`)
+- content markdown used as data (`src/content/blog/`, `src/content/fragments/` and `src/content/dl-data/`)
 - asset helper markdown (for example image folder readmes)
 - tool-owned workflow prompt markdown that is not a canonical repository doc
 
@@ -145,7 +147,7 @@ For package releases, decide whether existing users need a migration, an optiona
    - optional explicit paths:
      - `npm run suggest:docs -- src/site.config.ts docs/ARCHITECTURE.md`
    - For large explicit sets, `npm run suggest:docs -- --files-from acceptance-results/doc-inputs.json` reads a JSON string array without shell-length limits; an explicit empty array stays empty. Release preparation writes this input file and collects the output automatically.
-   - Default input is the current Git working tree, not the conversation or commit history. For already committed work, inspect a deliberately chosen commit range and pass its changed paths explicitly. A clean worktree does not mean historical changes have been documented.
+   - Default input is the current Git working tree. `scripts/git-status.mjs` shares NUL-delimited status parsing with release preparation. It lists individual untracked files and keeps destination and source paths for renames and copies. Literal arrows, newlines and non-ASCII names remain part of the filename. For already committed work, inspect a deliberately chosen commit range and pass its changed paths explicitly. A clean worktree does not mean historical changes have been documented.
 2. The helper will:
    - discover maintained markdown files
    - read metadata from frontmatter or approved sidecars

@@ -1,5 +1,7 @@
 // Particle and glyph loops need cheap samples, not a new typed array per frame.
-export const fastUnit = () => Math.random();
+export function fastUnit() {
+  return Math.random();
+}
 
 /** A fresh sample per call; no route, label, saved state or build-time seed. */
 export function randomUnit() {

@@ -37,6 +37,8 @@ Listing/planning never publishes. Running without a publishing target cannot upl
 
 ## Independent technical tools
 
+Entry scripts own execution and cleanup. Under `scripts/lib/`, `template-output.mjs` checks generated files, `template-pages.mjs` contains browser steps, `installed-settings.mjs` builds installed-project settings and `future-theme.mjs` prepares upgrade fixtures. Closeout arguments live in `scripts/lib/closeout-options.mjs`. Starter synchronization parses and validates branches in `tools/maintainer/starter-options.mjs`. Browser checks still require explicit consent.
+
 | Tool                                                | Work                                                                                       |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | docs-check                                          | Document metadata only.                                                                    |
@@ -52,6 +54,8 @@ Listing/planning never publishes. Running without a publishing target cannot upl
 | installed-build                                     | Same isolated validation plus one default configuration build.                             |
 | installed-matrix                                    | Fourteen configuration builds; exceptional, confirmation required.                         |
 | source-check                                        | Legacy complete main aggregate; exceptional, confirmation required.                        |
+
+The independent `pack-cli-check` writes the archive and npm cache to a private temporary directory. It removes that directory on success and on command or inspection failure before returning the exit status. Existing workspace archives are untouched.
 
 Choose exactly one installed validation level; combining levels is rejected before execution to prevent duplicate installations. Focused unit paths must exist. No pre-push full check remains. Pre-commit staged lint/format and metadata checks remain. Root check/doctor aliases remain explicit convenience commands subject to the confirmation policy; publication never invokes them implicitly.
 
@@ -70,7 +74,7 @@ Before an authorized release, choose necessary technical validation and preview 
 
 The compatibility release:npm entry uses the same mechanics, retaining tag/dry-run/skip-pack/skip-registry-check diagnostics; --skip-checks is deprecated because no full check runs implicitly. Diagnostic omissions still require explanation. Publishing continues from packages/theme, not the preparation tarball. No single-artifact handoff is claimed.
 
-Publication and recovery share tag/exact-version metadata/downloaded-hash validation. Normal upload records HEAD before publication and verifies registry gitHead. Recovery accepts recorded optional expected identities rather than assuming the current checkout is the published source. Each failure is saved in session summary.json as verificationFailures and reports stage/code/reason and retry/stop/exhausted; only recognized propagation/network/rate-limit/server failures retry. Identity/authentication/integrity/malformed/unknown errors stop immediately. Attempts (12), interval (10 seconds) and per-fetch timeout (15 seconds) remain unchanged. See [registry recovery](PACKAGE_RELEASE.md#registry-availability-and-recovery) for the full contract.
+Publication and recovery share `scripts/verify-published-package.mjs`. It validates the tag, exact-version metadata and downloaded archive in order. Both callers use `verificationReporter` to append failures and accumulate wait time in the current stage. The read-only entry validates its identity arguments separately and restricts npm operations to `view` and `pack`. Normal upload records HEAD before publication and verifies registry gitHead. Recovery accepts recorded optional expected identities rather than assuming the current checkout is the published source. Each failure is saved in session summary.json as verificationFailures and reports stage/code/reason and retry/stop/exhausted; only recognized propagation/network/rate-limit/server failures retry. Identity/authentication/integrity/malformed/unknown errors stop immediately. Attempts (12), interval (10 seconds) and per-fetch timeout (15 seconds) remain unchanged. See [registry recovery](PACKAGE_RELEASE.md#registry-availability-and-recovery) for the full contract.
 
 ## Consent and other capabilities
 
@@ -93,6 +97,8 @@ Prepare the candidate version, lockfile version, changelog, version ledger and c
 ```bash
 npm run release:flow -- prepare --version 0.37.0 --message-file acceptance-results/commit-message.txt --check unit-tests --test tests/example.unit.test.mjs --check lint
 ```
+
+The status parser in `scripts/git-status.mjs` supplies literal paths to release preparation and documentation suggestions. In `scripts/release-preparation.mjs`, the first matching scope rule classifies the destination path. Starter templates take priority over general maintainer scripts. Rename sources remain available for review. File classification is separate from version checks and commit-message loading.
 
 Replace the example version/test with actual inputs. `prepare` accepts the source flow's check arguments but rejects `--execute`. It verifies the local version/lock/changelog/ledger and virtual starter distribution, collects NUL-safe staged/unstaged/untracked scope (including rename sources), runs documentation suggestions and writes `scope.json`, `doc-inputs.json`, `doc-suggestions.txt`, `commit-message.txt` and structured `plan.json` arguments into an ignored `acceptance-results/release-prepare-*` directory. Documentation inputs use the helper's JSON `--files-from` interface so large path lists and literal names do not depend on shell command length or comma splitting. Review every group, especially `review-other`, and the actual diff before staging explicit paths. Preparation does not edit source/version/docs, stage files, query npm, install, commit, push or publish. Its report grants no approval and cannot skip later fresh checks. It deliberately does not invent release prose or infer whether a file is authorized.
 
@@ -128,6 +134,8 @@ The parent maintainer session serializes delivery under its existing lock. Start
 Delivery registers a unique `anglefeint-starter-worktree-*` checkout under the operating system temporary directory (outside the source tree) of the existing starter branch. All file generation, dependency updates, blocking audit, doctor/build, staging, normal commit and optional push use that directory. Main's branch, node_modules, dev servers and build output are untouched. Source-ref drift or hook-modified/uncommitted tested files stops push. Only manifest-owned paths/dependencies/derived covers are staged. Success removes the clean generated worktree without force; failure retains it and reports its path. A branch already checked out elsewhere is refused by Git. Inspect and resolve a retained worktree before retrying; do not reset main or reinstall its dependencies as recovery. See [failure recovery](MAINTAINER_WORKFLOW.md#failure-recovery).
 
 ### Batched stable-release closeout
+
+In `scripts/release-closeout.mjs`, `readIdentities` collects the reads together and checks the checkout. `validateRemoteRefs` compares main, starter and the optional source tag. `validatePackageIdentity` checks the two manifests, starter lock and registry response. Tests in `tests/release-closeout-tool.unit.test.mjs` simulate these reads locally and reject unexpected commands.
 
 Prepare user-facing changes, migration notes and the version ledger before freezing the source. After the selected checks, npm download verification and starter delivery, use the maintainer-only closeout tool instead of assembling temporary identity/announcement scripts:
 

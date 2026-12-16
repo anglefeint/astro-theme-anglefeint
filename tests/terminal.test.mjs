@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { nativeEnvironment } from './fixtures/native-dom.mjs';
 import { createTerminal } from '../packages/theme/src/scripts/terminal/controller.js';
 
-const key = (f, value, extra = {}) => f.event(f.document, 'keydown', { key: value, ...extra });
+function key(f, value, extra = {}) {
+  return f.event(f.document, 'keydown', { key: value, ...extra });
+}
 
 test('native terminal preserves independent input, limits, history and completion without acquiring Canvas', async (t) => {
   const f = nativeEnvironment(t),
@@ -87,10 +89,12 @@ test('reader footer counts content rather than viewport whitespace and updates o
   const content = root.querySelector('.terminal-output__reader-text');
   const footer = root.querySelector('.terminal-output__footer');
   content.scrollHeight = 42;
-  history.scrollHeight = history.clientHeight = 126;
+  history.clientHeight = 126;
+  history.scrollHeight = 126;
   terminal.resize();
   assert.ok(footer.textContent.startsWith('1–2 / 2'));
-  content.scrollHeight = history.scrollHeight = 504;
+  history.scrollHeight = 504;
+  content.scrollHeight = 504;
   history.scrollTop = 210;
   f.event(history, 'scroll');
   assert.ok(footer.textContent.startsWith('11–16 / 24'));
@@ -168,7 +172,9 @@ test('wheel interception exists only for focused, scrollable transcript mode and
     return add(type, fn, options);
   };
   f.document.removeEventListener = (type, fn, options) => {
-    if (type === 'wheel') active.delete(fn);
+    if (type === 'wheel') {
+      active.delete(fn);
+    }
     return remove(type, fn, options);
   };
   let accept = true;
@@ -215,4 +221,28 @@ test('wheel interception exists only for focused, scrollable transcript mode and
   terminal.setFocused(true);
   terminal.dispose();
   assert.equal(active.size, 0);
+});
+
+test('late completion cannot replace newer input or revive a disposed terminal', async (t) => {
+  const f = nativeEnvironment(t);
+  const root = f.node('div');
+  const pending = [];
+  const terminal = createTerminal({
+    root,
+    onComplete() {
+      return new Promise((resolve) => pending.push(resolve));
+    },
+  });
+  f.cleanup.push(terminal.dispose);
+  terminal.setInput('a');
+  key(f, 'Tab');
+  key(f, 'b');
+  pending.shift()('old');
+  await Promise.resolve();
+  assert.equal(root.querySelector('.terminal-output__input').textContent, '~ $ ab');
+  key(f, 'Tab');
+  terminal.dispose();
+  pending.shift()('stale');
+  await Promise.resolve();
+  assert.equal(root.children.length, 0);
 });

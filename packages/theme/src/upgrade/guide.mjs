@@ -6,7 +6,9 @@ export function showUpgradeGuide(current, target, log, manager) {
   const versions = Object.keys(migrations.releases)
     .filter((version) => semver.gt(version, current) && semver.lte(version, target))
     .sort(semver.compare);
-  if (!versions.length) return;
+  if (!versions.length) {
+    return;
+  }
 
   const lines = [];
   for (const version of versions) {

@@ -29,10 +29,16 @@ const canonRows = {
  */
 export function recordDisplayTitle(record, locale) {
   const translated = record.translations?.[locale]?.title?.trim();
-  if (locale === 'en' || !translated) return record.title;
-  if (record.titleDisplay !== 'original-first') return translated;
+  if (locale === 'en' || !translated) {
+    return record.title;
+  }
+  if (record.titleDisplay !== 'original-first') {
+    return translated;
+  }
   const original = record.shortTitle || record.title;
-  if (original.trim().toLowerCase() === translated.toLowerCase()) return original;
+  if (original.trim().toLowerCase() === translated.toLowerCase()) {
+    return original;
+  }
   return ['zh', 'zh-hant', 'ja'].includes(locale)
     ? `${original}（${translated}）`
     : `${original} (${translated})`;
@@ -69,8 +75,12 @@ export function localizeKnowledge(knowledge, topics, locale) {
   /** @type {Map<string, string>} */
   const headings = new Map();
   for (const topic of topics) {
-    if (topic.rootId && topic.title) headings.set(topic.rootId, topic.title);
-    for (const section of topic.sections || []) headings.set(section.nodeId, section.title);
+    if (topic.rootId && topic.title) {
+      headings.set(topic.rootId, topic.title);
+    }
+    for (const section of topic.sections || []) {
+      headings.set(section.nodeId, section.title);
+    }
   }
   return {
     ...knowledge,

@@ -62,7 +62,7 @@ About 不從某篇 Markdown 文章讀取內文。內容寫在 `src/site.config.t
 | `sidebar.dlData`     | string | `"DL Data"`                        | 生效；側欄 DL Data 按鈕及無障礙名稱；改名不改變功能                              | `"資料面板"`       |
 | `sidebar.ai`         | string | `"AI"`                             | 生效；側欄 AI 按鈕及無障礙名稱                                                   | `"我的工具棧"`     |
 | `sidebar.decryptor`  | string | `"Decryptor"`                      | 生效；側欄解碼器入口；不是工具內部按鈕文字                                       | `"解碼工具"`       |
-| `sidebar.help`       | string | `"Help"`                           | 網站功能指南 | `"網站功能指南"` |
+| `sidebar.help`       | string | `"Help"`                           | 網站功能指南                                                                     | `"網站功能指南"`   |
 | `sidebar.allScripts` | string | `"All Scripts"`                    | 生效；側欄目前語言文章目錄入口                                                   | `"全部文章"`       |
 | `scriptsPath`        | string | `"/root/bash/scripts"`             | 生效；文章目錄顯示路徑、虛擬檔案前綴及終端機初始目錄；不是伺服器或本機磁磁碟路徑 | `"/home/me/notes"` |
 
@@ -97,7 +97,7 @@ About 不從某篇 Markdown 文章讀取內文。內容寫在 `src/site.config.t
 | `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                             | 目前未使用；不會改變目前解碼器                                              | `"當前口令"`                                |
 | `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                      | 目前未使用；不會改變目前解碼器                                              | `"主密鑰"`                                  |
 | `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                   | 目前未使用；不會改變目前解碼器                                              | `"暫存密鑰"`                                |
-| `modals.help.title`                       | string   | `"Help"`                                            | 指南標題 | `"網站功能指南"` |
+| `modals.help.title`                       | string   | `"Help"`                                            | 指南標題                                                                    | `"網站功能指南"`                            |
 | `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                            | 條件生效；鍵盤統計區標題；空字串回退英文內建值                              | `"輸入統計"`                                |
 | `modals.help.typedPrefix`                 | string   | `"You typed:"`                                      | 條件生效；輸入計數前綴；空字串回退英文內建值                                | `"已輸入："`                                |
 | `modals.help.typedSuffix`                 | string   | `"characters"`                                      | 條件生效；輸入計數後綴；空字串回退英文內建值                                | `"個字元"`                                  |

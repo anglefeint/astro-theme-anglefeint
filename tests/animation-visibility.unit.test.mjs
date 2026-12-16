@@ -32,24 +32,7 @@ class Node extends globalThis.EventTarget {
   }
 }
 function fixture(t) {
-  const keys = [
-    'window',
-    'document',
-    'IntersectionObserver',
-    'MutationObserver',
-    'setTimeout',
-    'clearTimeout',
-    'performance',
-  ];
-  const saved = keys.map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
-  const cleanups = [];
-  t.after(() => {
-    cleanups.forEach((fn) => fn());
-    for (const [key, descriptor] of saved) {
-      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else delete globalThis[key];
-    }
-  });
+  const cleanups = trackEnvironment(t);
   const document = new Node(),
     window = new Node(),
     motion = new Node();
@@ -115,7 +98,9 @@ function fixture(t) {
     },
   };
 }
-const event = (node, name) => node.dispatchEvent(new globalThis.Event(name));
+function event(node, name) {
+  return node.dispatchEvent(new globalThis.Event(name));
+}
 
 test('local CSS clocks pause offscreen, hidden, frozen and reduced; restore attributes on teardown', (t) => {
   const f = fixture(t),
@@ -156,10 +141,11 @@ test('thinking fade completion stops child pulses without accepting bubbled puls
   f.document.querySelector = () => thinking;
   const dispose = initArticleDecorations();
   f.cleanups.push(dispose);
-  const end = (name) =>
-    thinking.dispatchEvent(
+  function end(name) {
+    return thinking.dispatchEvent(
       Object.assign(new globalThis.Event('animationend'), { animationName: name })
     );
+  }
   end('ai-dot-pulse');
   assert.ok(!thinking.hasAttribute('data-thinking-done'));
   end('ai-thinking-fade');
@@ -212,3 +198,28 @@ test('About observes only the remaining directory animation and cleans up pause 
   assert.ok(f.observers[0].disconnected);
   assert.ok(!toc.hasAttribute('data-motion-paused'));
 });
+
+function trackEnvironment(t) {
+  const keys = [
+    'window',
+    'document',
+    'IntersectionObserver',
+    'MutationObserver',
+    'setTimeout',
+    'clearTimeout',
+    'performance',
+  ];
+  const saved = keys.map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
+  const cleanups = [];
+  t.after(() => {
+    cleanups.forEach((fn) => fn());
+    for (const [key, descriptor] of saved) {
+      if (descriptor) {
+        Object.defineProperty(globalThis, key, descriptor);
+      } else {
+        delete globalThis[key];
+      }
+    }
+  });
+  return cleanups;
+}

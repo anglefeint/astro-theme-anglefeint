@@ -141,3 +141,8 @@ export function buildJsonLdSchemas({
   const extraSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   return [websiteSchema, personSchema, articleSchema, ...extraSchemas].filter(Boolean);
 }
+
+// Escape the HTML script boundary without changing the parsed structured data.
+export function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}

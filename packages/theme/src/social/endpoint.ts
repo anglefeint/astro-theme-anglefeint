@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { THEME } from '@anglefeint/site-config/theme';
 import { SITE_AUTHOR, SITE_TITLE } from '@anglefeint/site-config/site';
 import { ENABLED_LOCALES } from '@anglefeint/site-i18n/config';
-import { imageData, socialKey } from './model.mjs';
+import { articleImageData, socialKey } from './model.mjs';
 import { renderSocialImage } from './render.mjs';
 import { resolveArticleAuthor } from '../utils/article-author';
 
@@ -15,13 +15,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
   for (const post of posts) {
     const locale = post.id.split('/')[0];
     if (!ENABLED_LOCALES.includes(locale) || post.data.ogImage) continue;
-    const data = imageData(
-      post.data.title,
-      resolveArticleAuthor(post.data.author, SITE_AUTHOR),
-      SITE_TITLE,
+    const data = articleImageData({
+      title: post.data.title,
+      author: resolveArticleAuthor(post.data.author, SITE_AUTHOR),
+      site: SITE_TITLE,
       locale,
-      THEME.FOOTER?.SHOW_CREDITS ?? true
-    );
+      showCredits: THEME.FOOTER?.SHOW_CREDITS ?? true,
+    });
     const key = socialKey(data);
     paths.set(key, { params: { key }, props: { data } });
   }

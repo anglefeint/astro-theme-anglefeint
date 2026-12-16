@@ -9,22 +9,30 @@ export function initArticleMotion() {
   const scope = createEffectScope('article-motion-preference');
   const preference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   let motion, reduced;
-  const sync = () => {
-    const next = !!preference?.matches;
-    if (scope.disposed || (motion && next === reduced)) return;
+  function sync() {
+    const next = Boolean(preference?.matches);
+    if (scope.disposed || (motion && next === reduced)) {
+      return;
+    }
     motion?.dispose();
     reduced = next;
     const group = createEffectScope('article-motion');
     motion = group;
-    const mount = (label, init) => mountOptionalEffect(group, label, () => init(next));
+    function mount(label, init) {
+      return mountOptionalEffect(group, label, () => init(next));
+    }
     let hero;
     mount('hero', (reduced) => {
       hero = initHeroSignal(reduced);
       return hero?.dispose;
     });
     mount('interactions', (reduced) => initPostInteractions(reduced, hero?.replay));
-    const startNetwork = () => mount('network', initNetworkCanvas);
-    const startTv = () => mount('red queen', initRedQueenTv);
+    function startNetwork() {
+      return mount('network', initNetworkCanvas);
+    }
+    function startTv() {
+      return mount('red queen', initRedQueenTv);
+    }
     if (typeof window.requestIdleCallback === 'function') {
       group.requestIdleCallback(
         () => {
@@ -35,16 +43,21 @@ export function initArticleMotion() {
       );
     } else {
       group.setTimeout(startTv, 460);
-      const afterLoad = () => {
+      function afterLoad() {
         group.setTimeout(startNetwork, 120);
-      };
-      if (document.readyState === 'complete') afterLoad();
-      else group.listen(window, 'load', afterLoad, { once: true });
+      }
+      if (document.readyState === 'complete') {
+        afterLoad();
+      } else {
+        group.listen(window, 'load', afterLoad, { once: true });
+      }
     }
-  };
+  }
   scope.add(() => motion?.dispose());
   try {
-    if (preference) scope.listen(preference, 'change', sync);
+    if (preference) {
+      scope.listen(preference, 'change', sync);
+    }
     // A cached page may miss preference events while its document is frozen.
     scope.listen(window, 'pageshow', sync);
     sync();

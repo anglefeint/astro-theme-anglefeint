@@ -9,7 +9,9 @@ export async function checkStarterGuidance(
   root,
   { read: readSource = readFile, exists = access } = {}
 ) {
-  const read = (file) => readSource(path.join(root, file), 'utf8');
+  function read(file) {
+    return readSource(path.join(root, file), 'utf8');
+  }
   const pkg = JSON.parse(await read('package.json'));
   const files = ['AGENTS.md', 'CLAUDE.md', '.cursor/rules/00-repo.mdc'];
   const guide = await read('AGENTS.md');
@@ -44,5 +46,7 @@ export async function checkStarterGuidance(
       await exists(path.join(root, target));
     }
   }
-  for (const name of readmes) assert.ok((await read(`${name}.md`)).includes('AGENTS.md'));
+  for (const name of readmes) {
+    assert.ok((await read(`${name}.md`)).includes('AGENTS.md'));
+  }
 }

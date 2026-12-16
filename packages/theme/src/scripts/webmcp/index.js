@@ -11,7 +11,9 @@ export function createTools(options) {
 
 const registered = new WeakSet();
 export async function registerTools(context, tools) {
-  if (!context?.registerTool || registered.has(context)) return;
+  if (!context?.registerTool || registered.has(context)) {
+    return;
+  }
   registered.add(context);
   for (const definition of tools) {
     try {
@@ -27,19 +29,25 @@ export function mount({ index, kinds, dlData, search, searchBundle }, browser = 
   const context = document.modelContext?.registerTool
     ? document.modelContext
     : navigator.modelContext;
-  if (!context?.registerTool) return;
-  const sameSite = (path) => {
+  if (!context?.registerTool) {
+    return;
+  }
+  function sameSite(path) {
     const url = new URL(path, location.origin);
-    if (url.origin !== location.origin) throw new Error('Expected a same-origin resource');
+    if (url.origin !== location.origin) {
+      throw new Error('Expected a same-origin resource');
+    }
     return url;
-  };
+  }
   async function read(path) {
     const response = await browser.fetch(sameSite(path), {
       credentials: 'omit',
       redirect: 'error',
       referrerPolicy: 'no-referrer',
     });
-    if (!response.ok) throw new Error('Public resource unavailable');
+    if (!response.ok) {
+      throw new Error('Public resource unavailable');
+    }
     return response;
   }
   let pending;

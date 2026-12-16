@@ -12,6 +12,10 @@ depends_on: [docs/DOC_SYNC_WORKFLOW.md, docs/ARCHITECTURE.md, docs/VISUAL_SYSTEM
 
 # 代码与文档核对记录：2026-09-14
 
+## 2026-12-16 Rendering test references
+
+The December 7 entries describe the comparisons used at that time. Step 72 replaced the three historical implementations with [checks of current drawing commands](REUSABLE_EFFECTS.md) and independent behavior assertions. The timing observations below remain historical.
+
 ## 2026-12-13 DL Data topics and optional import
 
 Reviewed DL Data across `2e1efa45..4102823b` (0.42.0 to 0.43.0) and the subsequent working tree. The initial combined path list contained 389 entries, including removed source paths and new CLI files. Unrelated untracked Fragment artwork was excluded. The helper selected 131 documents directly and no additional dependencies. This review covers the current DL Data changes, not a release or a re-audit of every historical feature.

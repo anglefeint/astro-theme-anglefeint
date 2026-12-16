@@ -7,8 +7,9 @@ export function dataLocaleHref(targetHref, currentHref) {
     target.origin !== current.origin ||
     !target.pathname.includes(marker) ||
     !current.pathname.includes(marker)
-  )
+  ) {
     return target.href;
+  }
   target.pathname = target.pathname.split(marker)[0] + marker + current.pathname.split(marker)[1];
   target.search = '';
   target.hash = current.hash;
@@ -16,7 +17,9 @@ export function dataLocaleHref(targetHref, currentHref) {
 }
 // The visible glass is the maximized window's boundary, including shared chrome.
 export function screenInsets(rect, width, height) {
-  const clamp = (value, maximum) => Math.max(0, Math.min(value, maximum));
+  function clamp(value, maximum) {
+    return Math.max(0, Math.min(value, maximum));
+  }
   return {
     top: Math.ceil(clamp(rect.top + 2, height)),
     right: Math.ceil(clamp(width - rect.right + 2, width)),
@@ -25,13 +28,19 @@ export function screenInsets(rect, width, height) {
   };
 }
 export function mountDataChrome(root, location) {
-  if (!root || root.dataset.languageReady) return;
+  if (!root || root.dataset.languageReady) {
+    return;
+  }
   root.dataset.languageReady = 'true';
-  const sync = (event) => {
+  function sync(event) {
     const select = event.target.closest?.('.lang-select');
-    if (!select) return;
-    for (const option of select.options) option.value = dataLocaleHref(option.value, location.href);
-  };
+    if (!select) {
+      return;
+    }
+    for (const option of select.options) {
+      option.value = dataLocaleHref(option.value, location.href);
+    }
+  }
   root.addEventListener('focusin', sync);
   root.addEventListener('pointerdown', sync);
   root.addEventListener('change', sync, true);
@@ -41,16 +50,19 @@ export function mountDataChrome(root, location) {
   const system = doc.querySelector('[data-terminal]');
   const titleBar = system?.querySelector('.dt-header');
   const functionBar = system?.querySelector('.dt-function-bar');
-  const size = () => {
-    if (!system || !titleBar) return;
+  function size() {
+    if (!system || !titleBar) {
+      return;
+    }
     if (glass) {
       const insets = screenInsets(
         glass.getBoundingClientRect(),
         viewport.innerWidth,
         viewport.innerHeight
       );
-      for (const [edge, value] of Object.entries(insets))
+      for (const [edge, value] of Object.entries(insets)) {
         system.style.setProperty(`--dt-screen-${edge}`, `${value}px`);
+      }
     }
     system.style.setProperty(
       '--dt-site-header-height',
@@ -64,11 +76,14 @@ export function mountDataChrome(root, location) {
       '--dt-safe-bottom',
       `${Math.ceil(functionBar?.getBoundingClientRect().height || 0) + 16}px`
     );
-  };
+  }
   size();
   const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(size);
-  for (const element of [root, titleBar, functionBar, glass])
-    if (element) observer?.observe(element);
+  for (const element of [root, titleBar, functionBar, glass]) {
+    if (element) {
+      observer?.observe(element);
+    }
+  }
   viewport?.addEventListener('scroll', size, { passive: true });
   viewport?.addEventListener('resize', size);
   doc.addEventListener(

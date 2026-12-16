@@ -1,18 +1,30 @@
 import path from 'node:path';
 
-// Shared new-post/new-fragment locale normalization; callers resolve precedence
-// before loading project configuration so explicit overrides need no config.
+// Explicit overrides must also work in a project with an unreadable configuration.
+export async function publishingLocales(root, cliLocales, envLocales) {
+  if (cliLocales || envLocales) {
+    return resolveLocales({ cliLocales, envLocales });
+  }
+  const { loadProjectLocales } = await import('./project-config.mjs');
+  return loadProjectLocales(root);
+}
 export function resolveLocales({ cliLocales, envLocales, defaultLocales }) {
   const raw = cliLocales || envLocales || '';
-  if (!raw) return [...defaultLocales];
+  if (!raw) {
+    return [...defaultLocales];
+  }
   const parsed = raw
     .split(',')
     .map((locale) => locale.trim())
     .filter(Boolean)
     .map((locale) => locale.toLowerCase());
-  if (parsed.length === 0) throw new Error('Locales list is empty. Example: --locales en,fr');
+  if (parsed.length === 0) {
+    throw new Error('Locales list is empty. Example: --locales en,fr');
+  }
   const invalid = parsed.find((locale) => !/^[a-z]{2,3}(?:-[a-z0-9]+)?$/.test(locale));
-  if (invalid) throw new Error(`Invalid locale "${invalid}".`);
+  if (invalid) {
+    throw new Error(`Invalid locale "${invalid}".`);
+  }
   return [...new Set(parsed)];
 }
 
@@ -29,10 +41,14 @@ export function validatePostSlug(slug) {
 }
 
 export function validatePageSlug(slug) {
-  if (!slug) return false;
-  if (slug.startsWith('/') || slug.endsWith('/')) return false;
+  if (!slug) {
+    return false;
+  }
+  if (slug.startsWith('/') || slug.endsWith('/')) {
+    return false;
+  }
   const parts = slug.split('/');
-  return parts.every((part) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(part));
+  return parts.every(validatePostSlug);
 }
 
 export function hashString(input) {

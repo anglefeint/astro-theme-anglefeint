@@ -1,4 +1,5 @@
 /* global EventTarget, Event, Blob, Response, fetch */
+import { getEventListeners } from 'node:events';
 import { setImmediate } from 'node:timers';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,12 +7,16 @@ import { createPlayer as createCorePlayer } from '../packages/theme/src/scripts/
 import { readMusicState, writeMusicState } from '../packages/theme/src/scripts/music/storage.js';
 import { normalizeMusic } from '../packages/theme/src/utils/music.ts';
 
-const createPlayer = (
+function createPlayer(
   tracks,
   createAudio,
   fetchAudio = async () => ({ ok: true, blob: async () => new Blob(['audio']) })
-) => createCorePlayer(tracks, createAudio, fetchAudio);
-const settle = () => new Promise((resolve) => setImmediate(resolve));
+) {
+  return createCorePlayer(tracks, createAudio, fetchAudio);
+}
+function settle() {
+  return new Promise((resolve) => setImmediate(resolve));
+}
 
 class AudioStub extends EventTarget {
   currentTime = 0;
@@ -227,9 +232,9 @@ test('music configuration and storage handle disabled, malformed and denied inpu
     () => normalizeMusic({ enabled: true, tracks: [{ title: 'A', src: 'javascript:alert(1)' }] }),
     /src/
   );
-  const denied = () => {
+  function denied() {
     throw new Error('denied');
-  };
+  }
   assert.equal(readMusicState(denied), null);
   assert.doesNotThrow(() => writeMusicState(denied, {}));
   assert.equal(
@@ -275,4 +280,20 @@ test('session resume defaults off and only accepts boolean true', () => {
     assert.equal(value.shouldResume, expected);
     assert.equal(value.time, 12);
   }
+});
+
+test('audio event handlers survive pause and detach on replacement or destruction', async () => {
+  const first = new AudioStub();
+  const second = new AudioStub();
+  const instances = [first, second];
+  const player = createPlayer(tracks, () => instances.shift());
+  await player.play();
+  player.pause();
+  assert.equal(getEventListeners(first, 'ended').length, 1);
+  player.selectTrack(1);
+  assert.equal(getEventListeners(first, 'ended').length, 0);
+  await player.play();
+  assert.equal(getEventListeners(second, 'timeupdate').length, 1);
+  player.destroy();
+  assert.equal(getEventListeners(second, 'timeupdate').length, 0);
 });

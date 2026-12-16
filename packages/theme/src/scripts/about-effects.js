@@ -18,16 +18,24 @@ export function initAboutEffects() {
   const reduced = isReducedMotion();
   const decoderClock = createDecoderClock();
   const scope = createEffectScope('about');
-  const mount = (label, init) => mountOptionalEffect(scope, label, init);
+
+  function mount(label, init) {
+    return mountOptionalEffect(scope, label, init);
+  }
   const listeners = new AbortController();
   let disposed = false;
-  const dispose = () => {
-    if (disposed) return;
+
+  function dispose() {
+    if (disposed) {
+      return;
+    }
     disposed = true;
     listeners.abort();
     scope.dispose();
-    if (disposeAbout === dispose) disposeAbout = undefined;
-  };
+    if (disposeAbout === dispose) {
+      disposeAbout = undefined;
+    }
+  }
   disposeAbout = dispose;
   scope.add(() => decoderClock.dispose());
   const aboutWindow = initAboutWindow();
@@ -48,5 +56,7 @@ export function initAboutEffects() {
 }
 // A bfcache restoration does not execute the page script again.
 window.addEventListener('pageshow', (event) => {
-  if (event.persisted && document.querySelector('.about-shell')) initAboutEffects();
+  if (event.persisted && document.querySelector('.about-shell')) {
+    initAboutEffects();
+  }
 });
