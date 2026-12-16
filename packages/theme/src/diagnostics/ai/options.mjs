@@ -14,16 +14,21 @@ export function diagnosticLimits(settings, full) {
 }
 
 export async function projectOptions(root, args) {
-  const { THEME_CONFIG: config } = await loadProjectModule(path.join(root, 'src/site.config.ts'));
-  const { site, i18n } = config;
+  const project = await loadProjectModule(path.join(root, 'src/site.config.ts'));
+  const { site, theme, i18n: raw } = project.THEME_CONFIG;
+  const i18n = project.normalizeI18nConfig?.(raw) ?? raw;
   return {
     site: resolveSiteUrl(site.url, root),
     dir: path.join(root, 'dist'),
+    defaultLocale: i18n.defaultLocale,
+    prefixMode: i18n.routing?.defaultLocalePrefix,
+    search: theme?.search?.enabled,
+    fragments: theme?.fragments?.enabled === true,
     locales: Object.keys(i18n.locales).filter(
       (code) => code === i18n.defaultLocale || i18n.locales[code].meta?.enabled !== false
     ),
     languages: Object.fromEntries(
-      Object.entries(i18n.locales).map(([code, entry]) => [code, entry.meta?.hreflang ?? code])
+      Object.entries(i18n.locales).map(([code, entry]) => [code, entry.meta?.hreflang || code])
     ),
     ard: site.ard?.enabled,
     web: site.webMcp?.enabled,

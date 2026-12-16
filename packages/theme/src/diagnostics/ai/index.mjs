@@ -1,3 +1,5 @@
+import { parse } from 'node-html-parser';
+import { homeUrl } from './home.mjs';
 import { createReader } from './transport.mjs';
 import { createReport, printReport } from './report.mjs';
 import { discover, sitemap } from './discovery.mjs';
@@ -11,6 +13,10 @@ export async function diagnose({
   dir,
   locales = [],
   languages = {},
+  defaultLocale,
+  prefixMode = 'always',
+  search = true,
+  fragments = true,
   ard = false,
   web = false,
   live = false,
@@ -21,9 +27,22 @@ export async function diagnose({
   const options = { site, dir, ard, web, live, full, ...limits };
   const report = createReport(options);
   const read = await createReader(options, report);
-  const context = { ...options, languages, report, read, alternates: new Map() };
+  const context = {
+    ...options,
+    languages,
+    defaultLocale,
+    prefixMode,
+    search,
+    fragments,
+    report,
+    read,
+    alternates: new Map(),
+    clients: new Set(),
+  };
   context.urls = await report.try('/robots.txt', () => sitemap(context));
-  const skillLinks = await report.try('/', () => discover(context));
+  const home = homeUrl(context, defaultLocale);
+  context.defaultPage = await report.try(home, async () => parse(await read(home, 'html')));
+  const skillLinks = await report.try(home, () => discover(context, home));
 
   await inspectIndexes(context, locales, skillLinks);
   return report;

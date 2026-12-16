@@ -1,5 +1,6 @@
+import { excludesIndexing } from './response.mjs';
 import { parse } from 'node-html-parser';
-import { links, webMcp } from './discovery.mjs';
+import { homeUrl, inspectHome } from './home.mjs';
 
 export async function inspectLocale(context, locale, index) {
   const { read, report, full, samplePerLocale, site } = context;
@@ -10,8 +11,7 @@ export async function inspectLocale(context, locale, index) {
 
   const docs = documentLinks(text, site);
   const bundle = await readBundle(read, report, index, text);
-  const home = new URL('./', index).href;
-  await report.try(home, () => inspectHome(context, home));
+  await report.try(homeUrl(context, locale), () => inspectHome(context, locale, docs));
   const selected = full ? docs : docs.slice(0, samplePerLocale);
   for (const link of new Set(selected)) {
     if (report.requests >= context.maxRequests) {
@@ -24,13 +24,18 @@ export async function inspectLocale(context, locale, index) {
 }
 
 function documentLinks(text, site) {
-  const docs = links(
-    text
-      .split('\n## Optional\n')[0]
-      .split(/\n## (?:Articles|Fragments|About)\n/)
-      .slice(1)
-      .join('\n')
-  ).filter((url) => url.endsWith('.md'));
+  // Only generated list destinations are documents. Descriptions may contain other links.
+  const optional = text.lastIndexOf('\n## Optional\n');
+  const sections = optional < 0 ? text : text.slice(0, optional);
+  const docs = [];
+  for (const section of sections.split(/^## /m)) {
+    if (!/^(?:Articles|Fragments|About)\n/.test(section)) {
+      continue;
+    }
+    for (const match of section.matchAll(/^- \[.*?\]\((https?:\/\/\S+?\.md)\)(?:: |$)/gm)) {
+      docs.push(match[1]);
+    }
+  }
   if (docs.some((url) => new URL(url).origin !== new URL(site).origin)) {
     throw new Error('Foreign origin in document index');
   }
@@ -42,33 +47,18 @@ function documentLinks(text, site) {
 }
 
 async function readBundle(read, report, index, text) {
-  const optionalLinks = links(text.split('\n## Optional\n')[1] ?? '');
-  const bundleLink = optionalLinks.find((url) => url.endsWith('/llms-full.txt'));
+  const optional = text.split('\n## Optional\n').at(-1);
+  const bundleLink = optional.match(/^- \[Full text\]\((\S+)\)/m)?.[1];
   if (!bundleLink) {
     report.error(index, 'Missing full-text link');
     return;
   }
 
+  if (bundleLink !== new URL('llms-full.txt', index).href) {
+    report.error(index, 'Unexpected full-text link');
+    return;
+  }
   return report.try(bundleLink, () => read(bundleLink, 'txt'));
-}
-
-async function inspectHome(context, home) {
-  const { read, report } = context;
-  const page = parse(await read(home, 'html'));
-  const feed = attribute(page, 'link[type="application/rss+xml"]');
-  if (!feed) {
-    report.error(home, 'Missing RSS discovery link');
-  } else {
-    await report.try(feed, () => inspectFeed(read, feed));
-  }
-  await webMcp(context, page);
-}
-
-async function inspectFeed(read, feed) {
-  const xml = await read(feed, 'rss');
-  if (!/<rss\b/i.test(xml) || !/<channel\b/i.test(xml)) {
-    throw new Error('Invalid RSS');
-  }
 }
 
 async function inspectDocument(context, link, locale, bundle) {
@@ -76,12 +66,12 @@ async function inspectDocument(context, link, locale, bundle) {
   const tag = language(context.languages[locale] ?? locale);
   const md = await read(link, 'md');
 
-  const fields = parseMarkdown(md, locale);
+  const original = md.split('\n\n---\n\n<!-- Site-provided context;')[0].trim();
+  const fields = parseMarkdown(original, locale);
   const { url } = fields;
   if (new URL(url).origin !== new URL(context.site).origin) {
     throw new Error('Foreign canonical origin');
   }
-  const original = md.split('\n\n---\n\n<!-- Site-provided context;')[0].trim();
   if (bundle && !bundle.includes(original)) {
     report.error(link, 'Content missing or different in full-text bundle');
   }
@@ -123,12 +113,17 @@ function parseMarkdown(md, locale) {
   return fields;
 }
 
-function checkPage(html, { url, author }, { link, tag }, report) {
+function checkPage(html, { url, author, language: locale }, { link, tag }, report) {
   if (attribute(html, 'link[rel=canonical]') !== url) {
     report.error(url, 'Canonical URL mismatch');
   }
   if (attribute(html, 'link[type="text/markdown"]') !== link) {
     report.error(url, 'Missing Markdown backlink');
+  }
+  const index = new URL('/' + locale + '/llms.txt', url).href;
+  const descriptions = html.querySelectorAll('link[rel=describedby]');
+  if (!descriptions.some((link) => link.getAttribute('href') === index)) {
+    report.error(url, 'Missing or incorrect language index backlink');
   }
   if (language(attribute(html, 'html', 'lang')) !== tag) {
     report.error(url, 'HTML language mismatch');
@@ -136,10 +131,10 @@ function checkPage(html, { url, author }, { link, tag }, report) {
   if (!attribute(html, 'meta[charset]', 'charset')?.match(/^utf-8$/i)) {
     report.warn(url, 'Missing HTML UTF-8 meta');
   }
-  if (/noindex|none/i.test(attribute(html, 'meta[name=robots]', 'content'))) {
+  if (excludesIndexing(html)) {
     report.error(url, 'Non-indexable page exported');
   }
-  if (author !== attribute(html, 'meta[name=author]', 'content')) {
+  if (author !== compact(attribute(html, 'meta[name=author]', 'content'))) {
     report.warn(url, 'Author mismatch');
   }
   const og = attribute(html, 'meta[property="og:url"]', 'content');
@@ -152,6 +147,9 @@ function checkArticle(html, fields, report) {
   const { url, author, title } = fields;
   const article = html.querySelector('article[data-machine-readable]');
   if (!article) {
+    if (fields.published || /^\/[\w-]+\/blog\//.test(new URL(url).pathname)) {
+      report.error(url, 'Missing HTML article');
+    }
     return;
   }
   if (!article.querySelector('.ai-prose-body')?.innerHTML.trim()) {

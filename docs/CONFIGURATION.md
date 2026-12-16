@@ -96,21 +96,23 @@ Check the local build first. The default samples one document per language. Use 
 
 ```bash
 npm run build
-npx @anglefeint/astro-theme@0.48.2 doctor ai
-npx @anglefeint/astro-theme@0.48.2 doctor ai --json
-npx @anglefeint/astro-theme@0.48.2 doctor ai --full --json
+npx @anglefeint/astro-theme@0.48.3 doctor ai
+npx @anglefeint/astro-theme@0.48.3 doctor ai --json
+npx @anglefeint/astro-theme@0.48.3 doctor ai --full --json
 ```
 
 Run the following commands only when you want to send requests to the deployed site.
 
 ```bash
-npx @anglefeint/astro-theme@0.48.2 doctor ai --live
-npx @anglefeint/astro-theme@0.48.2 doctor ai --live --full --json
+npx @anglefeint/astro-theme@0.48.3 doctor ai --live
+npx @anglefeint/astro-theme@0.48.3 doctor ai --live --full --json
 ```
 
 Local checks read `dist/_headers` and cannot confirm that the host applies the rules. Only `--live` requests the configured production origin (`PUBLIC_SITE_URL` overrides `site.url`). Requests run sequentially without cookies or JavaScript. Redirects, cross-origin requests and resources over 16 MiB are rejected. Set `site.aiDiagnostics.maxRequests` to override the limits of 150 resources per sample or 3,000 per full run. Use positive integers for all limits.
 
 The checks cover discovery links, robots and Sitemap, RSS, ARD skills, WebMCP assets, language and canonical links, Markdown and full-text consistency. WebMCP tool execution and commercial search indexing remain unverified. Errors set exit code 1. Warnings appear in the report without failing the command. Live requests may appear in server logs.
+
+**Homepage diagnostics in 0.48.3.** With `i18n.routing.defaultLocalePrefix: 'never'`, check the default language at `/`. With `'always'`, check it at `/<defaultLocale>/`. Other languages keep their prefixes. RSS remains at `/<locale>/rss.xml` in both modes. A language with no exports still has a homepage and feed. When search is off, About alone does not require a WebMCP catalog. Published articles or enabled public Fragments still do. Turn off the built-in ARD integration if you manage a custom manifest.
 
 ## WebMCP and Agent Resource Discovery (ARD)
 

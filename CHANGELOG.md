@@ -15,6 +15,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.48.3] - 2026-12-17
+
+- Fix false RSS and WebMCP findings on default-language redirects and About-only sites with search disabled. Check localized feeds, catalogs and document links more closely. See [release notes](docs/releases/0.48.3.md).
+
 ## [0.48.2] - 2026-12-16
 
 - Make DL Data personal exports wait for pending edits, prevent empty backups after a failed read and keep large valid exports importable.

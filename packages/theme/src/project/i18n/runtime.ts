@@ -1,5 +1,6 @@
 // Package-owned project configuration.
 
+import { localeHomePath } from './home.mjs';
 import { THEME_CONFIG } from '@anglefeint/user-config';
 import { normalizeI18nConfig } from '../runtime.ts';
 
@@ -46,7 +47,7 @@ export function getLocaleOgLocale(locale: string): string | undefined {
 }
 
 export function getDefaultLocaleHomePath(): string {
-  return DEFAULT_LOCALE_PREFIX_MODE === 'always' ? localePath(DEFAULT_LOCALE, '/') : '/';
+  return localeHomePath(DEFAULT_LOCALE, DEFAULT_LOCALE, DEFAULT_LOCALE_PREFIX_MODE);
 }
 
 export function shouldRedirectRootToDefaultLocale(): boolean {
@@ -54,7 +55,7 @@ export function shouldRedirectRootToDefaultLocale(): boolean {
 }
 
 export function shouldRedirectLocalizedDefaultLocaleHome(locale: string): boolean {
-  return locale === DEFAULT_LOCALE && DEFAULT_LOCALE_PREFIX_MODE === 'never';
+  return localeHomePath(locale, DEFAULT_LOCALE, DEFAULT_LOCALE_PREFIX_MODE) === '/';
 }
 
 export function withLeadingSlash(path: string): string {
@@ -83,12 +84,8 @@ export function blogIdToSlugAnyLocale(id: string): string {
 }
 
 export function alternatePathForLocale(locale: string, subpath: string): string {
-  if (
-    locale === DEFAULT_LOCALE &&
-    (subpath === '/' || subpath === '') &&
-    DEFAULT_LOCALE_PREFIX_MODE === 'never'
-  ) {
-    return '/';
+  if (subpath === '/' || subpath === '') {
+    return localeHomePath(locale, DEFAULT_LOCALE, DEFAULT_LOCALE_PREFIX_MODE);
   }
   return localePath(locale, subpath);
 }

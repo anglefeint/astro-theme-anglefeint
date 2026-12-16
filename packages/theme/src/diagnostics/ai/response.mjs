@@ -15,6 +15,14 @@ const ALLOWED_ALTERNATIVES = {
   xml: ['text/xml'],
 };
 
+const NO_INDEX = /\b(?:noindex|none)\b/i;
+
+export function excludesIndexing(page) {
+  return page
+    .querySelectorAll('meta[name=robots]')
+    .some((meta) => NO_INDEX.test(meta.getAttribute('content')));
+}
+
 export function validateResource(data, { link, kind, live }, report) {
   const { type, robots } = data;
   const body = new TextDecoder('utf-8', { fatal: true }).decode(data.bytes);
@@ -24,7 +32,7 @@ export function validateResource(data, { link, kind, live }, report) {
   if (kind !== 'html' && /^\s*(?:<!doctype html|<html\b)/i.test(body)) {
     throw new Error('HTML fallback or challenge instead of ' + kind);
   }
-  if (kind === 'html' && /\bnoindex\b/i.test(robots)) {
+  if (kind === 'html' && NO_INDEX.test(robots)) {
     report.error(link, 'X-Robots-Tag excludes this page');
   }
   checkContentType(type, { link, kind, live }, report);

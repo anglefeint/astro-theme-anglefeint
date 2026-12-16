@@ -87,21 +87,23 @@ aiDiagnostics: { samplePerLocale: 1, timeoutMs: 10000 },
 
 ```bash
 npm run build
-npx @anglefeint/astro-theme@0.48.2 doctor ai
-npx @anglefeint/astro-theme@0.48.2 doctor ai --json
-npx @anglefeint/astro-theme@0.48.2 doctor ai --full --json
+npx @anglefeint/astro-theme@0.48.3 doctor ai
+npx @anglefeint/astro-theme@0.48.3 doctor ai --json
+npx @anglefeint/astro-theme@0.48.3 doctor ai --full --json
 ```
 
 仅在需要向已部署站点发送请求时运行以下命令。
 
 ```bash
-npx @anglefeint/astro-theme@0.48.2 doctor ai --live
-npx @anglefeint/astro-theme@0.48.2 doctor ai --live --full --json
+npx @anglefeint/astro-theme@0.48.3 doctor ai --live
+npx @anglefeint/astro-theme@0.48.3 doctor ai --live --full --json
 ```
 
 本地诊断读取 `dist/_headers`，无法确认托管平台是否应用规则。只有 `--live` 才会访问配置的生产站点，`PUBLIC_SITE_URL` 优先于 `site.url`。请求逐个执行，不发送 Cookie，不执行网页脚本，拒绝重定向、跨站请求及超过 16 MiB 的资源。抽样和全量模式默认最多读取 150 和 3,000 个资源，可通过 `site.aiDiagnostics.maxRequests` 覆盖。各项限制均使用正整数。
 
 诊断覆盖发现链接、robots 与 Sitemap、RSS、ARD 技能、WebMCP 静态资源、语言和原文链接、Markdown 与全文一致性。无法据此确认浏览器工具实际运行情况或商业搜索平台收录状态。错误返回退出码 1，警告只写入报告。线上请求可能出现在服务器日志中。
+
+**0.48.3 的首页诊断规则。** 当 `i18n.routing.defaultLocalePrefix` 为 `'never'` 时，默认语言首页是 `/`，为 `'always'` 时是 `/<defaultLocale>/`。其他语言始终保留前缀。两种模式下 RSS 都在 `/<locale>/rss.xml`。即使某种语言没有导出文档，也会检查首页和 RSS。关闭搜索时，仅有 About 的语言无需 WebMCP 目录。若有公开文章或已启用且有公开内容的碎片，仍需检查目录。自行维护 ARD 清单时请关闭内置 ARD。
 
 ## WebMCP 与智能体资源发现（ARD）
 

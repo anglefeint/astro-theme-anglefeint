@@ -2,9 +2,11 @@
 
 Core package for the Anglefeint theme, built for **Astro 7**.
 
-## 0.48.2 — Text headers and AI diagnostics
+## 0.48.3 — AI diagnostic fixes
 
-Build and deploy `dist/_headers` for UTF-8 HTML, RSS, Sitemap and robots.txt responses on compatible hosts. Run `npx @anglefeint/astro-theme@0.48.2 doctor ai --json` after building to inspect local exports. Add `--full` to inspect every indexed document. Only add `--live` to request the configured site. [Settings and limits](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/docs/CONFIGURATION.md#text-headers-and-ai-diagnostics).
+Homepage checks follow the default language and prefix setting. A language with only About content can omit the WebMCP catalog when search is disabled.
+
+Build and deploy `dist/_headers` for UTF-8 HTML, RSS, Sitemap and robots.txt responses on compatible hosts. Run `npx @anglefeint/astro-theme@0.48.3 doctor ai --json` after building to inspect local exports. Add `--full` to inspect every indexed document. Only add `--live` to request the configured site. [Settings and limits](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/docs/CONFIGURATION.md#text-headers-and-ai-diagnostics).
 
 ## 0.48.1 — UTF-8 for text exports
 

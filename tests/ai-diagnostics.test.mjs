@@ -67,7 +67,9 @@ test('disabling UTF-8 retains terminal noindex and custom host metadata', async 
 
 function fixture(site) {
   const md =
-    '---\ntitle: "测试"\nlanguage: "zh"\nurl: "' + site + '/zh/blog/post/"\n---\n\n# 测试\n\n正文';
+    '---\ntitle: "测试"\nlanguage: "zh"\nauthor: "Editor"\npublished: "2025-01-01"\nurl: "' +
+    site +
+    '/zh/blog/post/"\n---\n\n# 测试\n\n正文';
   return {
     '/': '<html><link rel="ard" href="/.well-known/ard.json"></html>',
     '/.well-known/ard.json': JSON.stringify({
@@ -104,18 +106,28 @@ function fixture(site) {
       site +
       '/zh/blog/post/"><link type="text/markdown" href="' +
       site +
-      '/zh/blog/post/index.md"></html>',
+      '/zh/blog/post/index.md"><link rel="describedby" href="' +
+      site +
+      '/zh/llms.txt">' +
+      '<meta name="author" content="Editor"><meta property="article:published_time" content="2025-01-01">' +
+      '<article data-machine-readable><h1>测试</h1><div class="ai-prose-body">正文</div></article></html>',
   };
 }
 const config = { languages: { zh: 'zh-CN' }, ard: true, locales: ['zh'] };
-test('local discovery checks links, content, canonical identity, invalid bytes and symlink escapes', async (t) => {
+const site = 'https://example.org';
+
+async function writeSite(t, files) {
   const dir = await temp(t);
-  const site = 'https://example.org';
-  for (const [url, body] of Object.entries(fixture(site))) {
+  for (const [url, body] of Object.entries(files)) {
     const file = path.join(dir, url + (url.endsWith('/') ? 'index.html' : ''));
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, body);
   }
+  return dir;
+}
+
+test('local discovery checks links, content, canonical identity, invalid bytes and symlink escapes', async (t) => {
+  const dir = await writeSite(t, fixture(site));
   const options = { ...config, dir, site, full: true };
   const good = await diagnose(options);
   assert.equal(good.ok, true);
@@ -197,3 +209,145 @@ function responseType(url) {
   }
   return 'text/plain';
 }
+
+function rootSite() {
+  const files = fixture(site);
+  files['/'] +=
+    files['/zh/'] +
+    '<script data-anglefeint-machine="webmcp">if(navigator.modelContext?.registerTool)import("/client.js").then(m=>m.mount({"index":"/catalog.json"}))</script>';
+  files['/zh/'] = '<meta http-equiv="refresh" content="0;url=/">';
+  files['/client.js'] = 'navigator.modelContext.registerTool({})';
+  files['/catalog.json'] = JSON.stringify([
+    { id: '/zh/blog/post/index.md', kind: 'article', url: site + '/zh/blog/post/' },
+  ]);
+  return files;
+}
+
+async function checkRoot(t, files, options = {}) {
+  const dir = await writeSite(t, files);
+  const report = await diagnose({
+    ...config,
+    site,
+    dir,
+    defaultLocale: 'zh',
+    prefixMode: 'never',
+    web: true,
+    ...options,
+  });
+  return report.issues.filter((issue) => issue.severity === 'error');
+}
+
+test('a non-English default home at root retains localized feeds and ignores description links', async (t) => {
+  const files = rootSite();
+  files['/zh/llms.txt'] = files['/zh/llms.txt'].replace(
+    'index.md)',
+    'index.md): [other](https://external.example/note.md)'
+  );
+  assert.deepEqual(await checkRoot(t, files), []);
+  files['/'] = fixture(site)['/'];
+  const errors = await checkRoot(t, files);
+  assert.deepEqual(
+    errors.map(({ resource, message }) => [resource, message]),
+    [
+      [site + '/', 'Missing RSS discovery link'],
+      [site + '/', 'Missing WebMCP bootstrap'],
+    ]
+  );
+});
+
+test('wrong-language feeds, catalogs and missing catalog references fail independently', async (t) => {
+  const files = rootSite();
+  files['/'] = files['/'].replace('/zh/rss.xml', '/ja/rss.xml');
+  files['/ja/rss.xml'] = files['/zh/rss.xml'];
+  files['/catalog.json'] = files['/catalog.json'].replace('/zh/blog/post/"', '/ja/blog/post/"');
+  const errors = await checkRoot(t, files);
+  assert.deepEqual(
+    errors.map((e) => e.message),
+    ['Unexpected RSS URL for zh', 'Unexpected WebMCP destination for zh']
+  );
+  files['/'] = rootSite()['/'].replace('"index":"/catalog.json"', '');
+  assert.equal((await checkRoot(t, files))[0].message, 'Missing WebMCP catalog');
+});
+
+test('missing article and index backlink, robots exclusions and truncated RSS are visible', async (t) => {
+  const files = rootSite();
+  files['/zh/blog/post/'] =
+    files['/zh/blog/post/'].replace('describedby', 'other').split('<article')[0] +
+    '<meta name="robots" content="follow"><meta name="robots" content="noindex">';
+  files['/_headers'] = '/\n  X-Robots-Tag: none\n';
+  files['/zh/rss.xml'] = '<rss><channel>';
+  const errors = await checkRoot(t, files);
+  for (const reason of [
+    'HTML article',
+    'index backlink',
+    'Non-indexable',
+    'X-Robots',
+    'Invalid RSS',
+  ]) {
+    assert(
+      errors.some((e) => e.message.includes(reason)),
+      reason
+    );
+  }
+});
+
+test('a language without exports still checks RSS and needs no WebMCP catalog', async (t) => {
+  const files = fixture(site);
+  files['/'] = files['/zh/'];
+  files['/llms.txt'] = 'No public content is currently exported.';
+  assert.deepEqual(await checkRoot(t, files, { ard: false }), []);
+  files['/'] = '<html></html>';
+  assert.equal(
+    (await checkRoot(t, files, { ard: false }))[0].message,
+    'Missing RSS discovery link'
+  );
+});
+
+test('stale languages, wrong index and full-text targets cannot silently pass', async (t) => {
+  const files = rootSite();
+  files['/zh/llms.txt'] = files['/zh/llms.txt'].replace('zh/llms-full', 'ja/llms-full');
+  files['/ja/llms-full.txt'] = files['/zh/llms-full.txt'];
+  const errors = await checkRoot(t, files, { locales: ['en'] });
+  assert(errors.some((e) => e.message.includes('Unexpected language export')));
+  assert(errors.some((e) => e.message.includes('Unexpected full-text')));
+  files['/llms.txt'] = files['/llms.txt'].replace('/zh/', '/ja/');
+  assert.equal((await checkRoot(t, files))[0].message, 'Incorrect language index URL for zh');
+});
+
+test('an interrupted scan does not diagnose unvisited language indexes as missing', async (t) => {
+  const files = rootSite();
+  files['/llms.txt'] += '\n- [ja](' + site + '/ja/llms.txt): 1 documents';
+  const dir = await writeSite(t, files);
+  const report = await diagnose({
+    ...config,
+    dir,
+    site,
+    defaultLocale: 'zh',
+    prefixMode: 'never',
+    locales: ['zh', 'ja'],
+    full: true,
+    settings: { maxRequests: 6 },
+  });
+  assert.equal(report.requests, 6);
+  assert(report.issues.some((issue) => issue.message.includes('maxRequests')));
+  assert(
+    !report.issues.some(
+      (issue) =>
+        issue.message.includes('No exports') || issue.message.includes('Sitemap article absent')
+    )
+  );
+});
+
+test('custom ARD manifests are left alone when the built-in integration is off', async (t) => {
+  const files = rootSite();
+  files['/.well-known/ard.json'] = '{}';
+  assert.deepEqual(await checkRoot(t, files, { ard: false }), []);
+  assert.equal((await checkRoot(t, files))[0].message, 'Invalid ARD entries');
+});
+
+test('duplicate records do not pass WebMCP catalog validation', async (t) => {
+  const files = rootSite();
+  const [row] = JSON.parse(files['/catalog.json']);
+  files['/catalog.json'] = JSON.stringify([row, row]);
+  assert.equal((await checkRoot(t, files))[0].message, 'Duplicate WebMCP catalog ID');
+});

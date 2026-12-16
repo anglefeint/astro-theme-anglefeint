@@ -296,6 +296,11 @@ test('upgrade guide uses only the open-closed version range and pins full comman
     assert.deepEqual(versions(diagnostics), ['0.48.2']);
     assert.ok(diagnostics.includes('npx @anglefeint/astro-theme@0.48.2 doctor ai --json'));
     assert.ok(diagnostics.includes('npx @anglefeint/astro-theme@0.48.2 doctor ai --live'));
+    assert.deepEqual(versions(await report('0.48.2', '0.48.3')), []);
+    const skipped = await report('0.48.1', '0.48.3');
+    assert.deepEqual(versions(skipped), ['0.48.2']);
+    assert.ok(skipped.includes('npx @anglefeint/astro-theme@0.48.3 doctor ai --json'));
+    assert.ok(skipped.includes('npx @anglefeint/astro-theme@0.48.3 doctor ai --live'));
     const sharedSearch = await report('0.47.0', '0.48.0');
     assert.deepEqual(versions(sharedSearch), ['0.48.0']);
     assert.match(sharedSearch, /search_site/);
