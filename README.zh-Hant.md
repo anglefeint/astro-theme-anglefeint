@@ -6,11 +6,11 @@
   </a>
 </p>
 
-<p align="center">為人類讀者與 AI 智慧代理打造，具有多種電影氛圍的 Astro 個人內容發佈主題。</p>
+<p align="center"><strong>Anglefeint — 一款輕量的 Astro 部落格主題，六種沉浸式風格。</strong></p>
 
-自動生成 `llms.txt`、多語言索引、全文合集與文章 Markdown，方便 AI Agent 讀取和引用內容，支援 GEO（生成式引擎最佳化）。
+<p align="center">Matrix 程式碼雨 · 賽博龐克 · 駭客終端機 · AI 介面 · 密碼龐克 · 星海爭霸</p>
 
-**ARD** 為每個可用模組提供一份 `SKILL.md` 指南。在支援 **WebMCP** 的瀏覽器中，AI 助手可以搜尋全站、列出碎片並探索 DL Data。
+<p align="center">原生支援 llms.txt、GEO、ARD 和 WebMCP，讓 AI 爬蟲更容易找到並擷取文章全文，讓 AI 搜尋更容易引用你的原文。</p>
 
 <p align="center">
   <a href="https://demo.anglefeint.com/">線上展示</a>
@@ -42,7 +42,7 @@
 
 ## 1. 安裝並啟動
 
-需要 **Node.js 22.12.0 或更新版本**，模板基于 **Astro 7.4.7+**。在準備存放部落格的目錄執行：
+需要 **Node.js 22.12.0+**。在存放部落格專案的目錄執行：
 
 ```bash
 npm create astro@latest -- my-blog --template anglefeint/astro-theme-anglefeint#starter --no-ai
@@ -56,7 +56,7 @@ npm run dev
 
 ## 2. 首次設定：換成自己的資訊
 
-開啟 `src/settings/site.ts`，修改現有的 `site` 物件，保留其他欄位與匯入。舊版單檔專案可直接修改 `src/site.config.ts`。新範本預設啟用兩項 AI 功能。舊專案可依需求加入範例中的兩個開關。
+修改 `src/settings/site.ts` 中的 `site`，保留其他欄位與匯入。舊版單檔專案請改 `src/site.config.ts`。新部落格預設啟用 WebMCP 和 ARD，舊專案可按需加入下方開關。
 
 ```ts
 export const site = {
@@ -168,7 +168,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-0.47.0 升級工具支援獨立的 schema 1 專案，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，以 Node.js 執行）。只保留對應的一個鎖定檔。`--check` 僅預檢。升級中斷後，請先儲存後續變更，預覽還原內容再確認。
+升級工具支援獨立的 schema 1 專案，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，以 Node.js 執行）。只保留對應的一個鎖定檔。`--check` 僅預檢。升級中斷後，請先儲存後續變更，預覽還原內容再確認。
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
@@ -205,8 +205,6 @@ npm run preview
 
 ## 主題風格
 
-Anglefeint 是一個為個人部落格製作的 Astro 主題，每個頁面都有自己的風格：
-
 | 頁面        | 風格               |
 | ----------- | ------------------ |
 | 首頁        | Matrix             |
@@ -215,8 +213,6 @@ Anglefeint 是一個為個人部落格製作的 Astro 主題，每個頁面都�
 | About       | Hacker             |
 | Decoder Lab | Cypherpunk         |
 | Fragments   | 星海爭霸：怒火燎原 |
-
-如果你也喜歡這些風格，歡迎使用 Anglefeint 建立自己的部落格。 即使你還不熟悉這些氛圍，也歡迎來體驗，相信你會喜歡。
 
 ## 預覽
 

@@ -6,11 +6,11 @@
   </a>
 </p>
 
-<p align="center">Ein filmisches Astro-Publishing-Theme mit mehreren Atmosphären für Menschen und KI-Agenten.</p>
+<p align="center"><strong>Anglefeint — Ein schlankes Astro-Blog-Theme. Sechs Bildwelten.</strong></p>
 
-Erzeugt automatisch `llms.txt`, mehrsprachige Indizes, Volltextsammlungen und Artikel-Markdown für KI-Agenten und GEO (Generative Engine Optimization).
+<p align="center">Matrix · Cyberpunk · Hacker · AI · Cypherpunk · StarCraft</p>
 
-**ARD** veröffentlicht für jedes verfügbare Modul eine Anleitung (`SKILL.md`). Mit **WebMCP** können Agenten in unterstützten Browsern die Website durchsuchen, Fragments auflisten und DL Data erkunden.
+<p align="center">Die integrierte Unterstützung für llms.txt, GEO, ARD und WebMCP erleichtert KI-Crawlern das Finden und Erfassen vollständiger Beiträge und KI-Suchmaschinen das Zitieren deiner Texte.</p>
 
 <p align="center">
   <a href="https://demo.anglefeint.com/">Live-Demo</a>
@@ -42,7 +42,7 @@ Bitte deinen KI-Assistenten vor der ersten Änderung, [AGENTS.md](https://github
 
 ## 1. Installieren und starten
 
-Erforderlich ist **Node.js ab 22.12.0**; die Vorlage basiert auf **Astro 7.4.7+**. Führe im übergeordneten Zielordner aus:
+Mit **Node.js ab 22.12.0** im übergeordneten Verzeichnis ausführen:
 
 ```bash
 npm create astro@latest -- my-blog --template anglefeint/astro-theme-anglefeint#starter --no-ai
@@ -56,7 +56,7 @@ Wähle **Yes**, um die Abhängigkeiten zu installieren, und öffne die URL im Te
 
 ## 2. Ersteinrichtung: eigene Angaben
 
-Bearbeite das bestehende Objekt `site` in `src/settings/site.ts`. Behalte andere Felder und Importe bei. Bei älteren Projekten mit nur einer Konfigurationsdatei bearbeitest du `src/site.config.ts`. Neue Projekte aktivieren beide KI-Funktionen. In älteren Projekten kannst du die beiden Einstellungen aus dem Beispiel einzeln hinzufügen.
+Bearbeite `site` in `src/settings/site.ts` (bei älteren Einzeldatei-Projekten in `src/site.config.ts`). Behalte andere Felder und Importe bei. Neue Blogs aktivieren WebMCP und ARD standardmäßig. In älteren Projekten kannst du beide Optionen einzeln hinzufügen.
 
 ```ts
 export const site = {
@@ -168,7 +168,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-Der Updater 0.47.0 unterstützt eigenständige Schema-1-Projekte mit npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) oder Bun (`bun.lock`, Laufzeit Node.js). Verwende genau eine passende Sperrdatei. `--check` prüft nur. Sichere nach einem Abbruch deine Änderungen und prüfe die Wiederherstellung vor der Bestätigung.
+Der Updater unterstützt eigenständige Schema-1-Projekte mit npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) oder Bun (`bun.lock`, Laufzeit Node.js). Verwende genau eine passende Sperrdatei. `--check` prüft nur. Sichere nach einem Abbruch deine Änderungen und prüfe die Wiederherstellung vor der Bestätigung.
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
@@ -205,8 +205,6 @@ Dieses Theme steht unter der [MIT License](LICENSE).
 
 ## Theme-Stile
 
-Anglefeint ist ein Astro-Theme für persönliche Blogs. Jede Seite hat ihre eigene Atmosphäre:
-
 | Seite         | Stil                 |
 | ------------- | -------------------- |
 | Startseite    | Matrix               |
@@ -215,8 +213,6 @@ Anglefeint ist ein Astro-Theme für persönliche Blogs. Jede Seite hat ihre eige
 | About         | Hacker               |
 | Decoder Lab   | Cypherpunk           |
 | Fragments     | StarCraft: Brood War |
-
-Wenn dir diese Stile auch gefallen, probiere Anglefeint für deinen Blog aus. Auch wenn dir diese Atmosphären noch neu sind, probiere sie aus. Sie werden dir gefallen.
 
 ## Vorschau
 

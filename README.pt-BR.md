@@ -6,11 +6,11 @@
   </a>
 </p>
 
-<p align="center">Tema Astro de publicação pessoal com atmosferas cinematográficas para leitores humanos e agentes de IA.</p>
+<p align="center"><strong>Anglefeint — Um tema leve para blogs em Astro. Seis mundos imersivos.</strong></p>
 
-Gera `llms.txt`, índices multilíngues, coletâneas integrais e Markdown de publicações para leitura e citação por agentes de IA, com suporte a GEO (otimização para mecanismos generativos).
+<p align="center">Matrix · Cyberpunk · Hacker · AI · Cypherpunk · StarCraft</p>
 
-**ARD** publica um guia (`SKILL.md`) para cada módulo disponível. Em navegadores compatíveis, **WebMCP** permite pesquisar no site, listar Fragments e explorar o DL Data.
+<p align="center">O suporte nativo a llms.txt, GEO, ARD e WebMCP facilita a descoberta e a leitura integral dos artigos por rastreadores de IA e ajuda buscadores com IA a citar seu trabalho.</p>
 
 <p align="center">
   <a href="https://demo.anglefeint.com/">Demo online</a>
@@ -42,7 +42,7 @@ Antes de editar o blog, peça ao assistente de IA que leia o [AGENTS.md](https:/
 
 ## 1. Instale e inicie
 
-Requer **Node.js 22.12.0 ou superior**. O template usa **Astro 7.4.7+**. Execute na pasta onde deseja guardar o blog:
+Com **Node.js 22.12.0 ou superior**, execute na pasta que vai conter o projeto:
 
 ```bash
 npm create astro@latest -- my-blog --template anglefeint/astro-theme-anglefeint#starter --no-ai
@@ -56,7 +56,7 @@ Escolha **Yes** para instalar as dependências e abra o endereço exibido no ter
 
 ## 2. Primeira configuração: suas informações
 
-Edite o objeto `site` em `src/settings/site.ts`, mantendo os demais campos e importações. Em projetos antigos com um único arquivo, edite `src/site.config.ts`. Os projetos novos ativam os dois recursos de IA. Nos anteriores, adicione as opções do exemplo conforme necessário.
+Edite `site` em `src/settings/site.ts` (em projetos antigos de arquivo único, em `src/site.config.ts`). Mantenha os outros campos e importações. Novos blogs ativam WebMCP e ARD por padrão. Em projetos anteriores, adicione cada opção conforme necessário.
 
 ```ts
 export const site = {
@@ -168,7 +168,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-O atualizador 0.47.0 aceita projetos independentes de esquema 1 com npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) ou Bun (`bun.lock`, com Node.js). Use somente o arquivo de bloqueio correspondente. `--check` apenas verifica. Após uma interrupção, salve as alterações e revise a recuperação antes de confirmar.
+O atualizador aceita projetos independentes de esquema 1 com npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) ou Bun (`bun.lock`, com Node.js). Use somente o arquivo de bloqueio correspondente. `--check` apenas verifica. Após uma interrupção, salve as alterações e revise a recuperação antes de confirmar.
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
@@ -205,8 +205,6 @@ Este tema usa a [MIT License](LICENSE).
 
 ## Estilos do tema
 
-Anglefeint é um tema Astro criado para blogs pessoais. Cada página tem sua própria atmosfera:
-
 | Página        | Estilo               |
 | ------------- | -------------------- |
 | Início        | Matrix               |
@@ -215,8 +213,6 @@ Anglefeint é um tema Astro criado para blogs pessoais. Cada página tem sua pr�
 | About         | Hacker               |
 | Decoder Lab   | Cypherpunk           |
 | Fragments     | StarCraft: Brood War |
-
-Se você também gosta desses estilos, experimente o Anglefeint no seu blog. Mesmo que essas atmosferas sejam novas para você, venha experimentar. Você vai gostar.
 
 ## Prévias
 
