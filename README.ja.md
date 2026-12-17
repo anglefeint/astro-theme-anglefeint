@@ -6,11 +6,11 @@
   </a>
 </p>
 
-<p align="center">人間の読者と AI エージェントのための、映画のような複数の世界観を持つ Astro 個人出版テーマ。</p>
+<p align="center"><strong>Anglefeint — 軽量な Astro ブログテーマに、6 つの世界観。</strong></p>
 
-`llms.txt`、多言語索引、全文集合、記事 Markdown を自動生成し、AI エージェントによる読取・引用と GEO（生成エンジン最適化）を支援します。
+<p align="center">Matrix · Cyberpunk · Hacker · AI · Cypherpunk · StarCraft</p>
 
-**ARD** は利用可能な各モジュールのガイド（`SKILL.md`）を公開します。**WebMCP** 対応ブラウザでは、AI がサイト内を検索し、Fragments の一覧を取得し、DL Data を探索できます。
+<p align="center">llms.txt、GEO、ARD、WebMCP に標準対応。AI クローラーが記事を見つけて全文を取得しやすくなり、AI 検索でも原文が引用されやすくなります。</p>
 
 <p align="center">
   <a href="https://demo.anglefeint.com/">ライブデモ</a>
@@ -42,7 +42,7 @@ AI にブログの編集を依頼する前に、作成したプロジェクト�
 
 ## 1. インストールして起動する
 
-**Node.js 22.12.0 以降**が必要で、**Astro 7.4.7+** ベースです。ブログを置くディレクトリで実行します。
+**Node.js 22.12.0 以上**で、ブログを作成する親ディレクトリから実行します。
 
 ```bash
 npm create astro@latest -- my-blog --template anglefeint/astro-theme-anglefeint#starter --no-ai
@@ -56,7 +56,7 @@ npm run dev
 
 ## 2. 初期設定：自分の情報に変える
 
-`src/settings/site.ts` の既存の `site` を編集し、ほかの項目や import は残します。旧形式のプロジェクトでは `src/site.config.ts` を直接編集します。新規プロジェクトでは両方の AI 機能が有効です。既存のプロジェクトには、下の例から必要な設定を追加できます。
+`src/settings/site.ts`（旧単一ファイル構成では `src/site.config.ts`）の `site` を編集し、ほかの項目と import は残します。新規ブログでは WebMCP と ARD が標準で有効です。既存のブログでは必要な設定だけ追加できます。
 
 ```ts
 export const site = {
@@ -168,7 +168,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-0.47.0 の更新ツールは単独のスキーマ 1 プロジェクトで npm、pnpm、Yarn 1、Yarn 4（`node_modules`）、Bun（`bun.lock`、Node.js で実行）に対応します。対応するロックファイルは 1 つだけ必要です。`--check` は事前確認専用です。中断後は変更を保存し、復元内容を確認してから実行してください。
+更新ツールは単独のスキーマ 1 プロジェクトで npm、pnpm、Yarn 1、Yarn 4（`node_modules`）、Bun（`bun.lock`、Node.js で実行）に対応します。対応するロックファイルは 1 つだけ必要です。`--check` は事前確認専用です。中断後は変更を保存し、復元内容を確認してから実行してください。
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
@@ -205,8 +205,6 @@ npm run preview
 
 ## テーマのスタイル
 
-Anglefeint は個人ブログのために作られた Astro テーマです。ページごとに異なる雰囲気を楽しめます。
-
 | ページ      | スタイル             |
 | ----------- | -------------------- |
 | ホーム      | Matrix               |
@@ -215,8 +213,6 @@ Anglefeint は個人ブログのために作られた Astro テーマです。�
 | About       | Hacker               |
 | Decoder Lab | Cypherpunk           |
 | Fragments   | StarCraft: Brood War |
-
-こうしたスタイルが好きなら、あなたのブログにも Anglefeint を使ってみてください。 こうした雰囲気をまだ知らなくても、ぜひ体験してみてください。きっと気に入るはずです。
 
 ## プレビュー
 

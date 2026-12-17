@@ -6,11 +6,11 @@
   </a>
 </p>
 
-<p align="center">为人类读者与 AI 智能体打造的多氛围电影感 Astro 个人发布主题。</p>
+<p align="center"><strong>Anglefeint — 一个轻量的 Astro 博客主题，六种沉浸式风格。</strong></p>
 
-自动生成 `llms.txt`、多语言索引、全文合集与文章 Markdown，方便 AI Agent 读取和引用内容，支持 GEO（生成式引擎优化）。
+<p align="center">Matrix 代码雨 · 赛博朋克 · 黑客终端 · AI 界面 · 密码朋克 · 星际争霸</p>
 
-**ARD** 为每个可用模块发布一份 `SKILL.md` 指南。在支持 **WebMCP** 的浏览器中，AI 助手可以搜索全站、列出碎片、探索 DL Data。
+<p align="center">原生支持 llms.txt、GEO、ARD 和 WebMCP，让 AI 爬虫更容易发现和抓取文章全文，让 AI 搜索更容易引用你的原文。</p>
 
 <p align="center">
   <a href="https://demo.anglefeint.com/">在线演示</a>
@@ -42,7 +42,7 @@
 
 ## 1. 安装并启动
 
-需要 **Node.js 22.12.0 或更新版本**，模板基于 **Astro 7.4.7+**。在准备存放博客的目录执行：
+需要 **Node.js 22.12.0+**。在存放博客项目的目录运行：
 
 ```bash
 npm create astro@latest -- my-blog --template anglefeint/astro-theme-anglefeint#starter --no-ai
@@ -56,7 +56,7 @@ npm run dev
 
 ## 2. 首次配置：换成自己的信息
 
-打开 `src/settings/site.ts`，修改现有 `site` 对象，保留其他字段和导入。旧版单文件项目直接修改 `src/site.config.ts`。新模板默认开启两项 AI 功能。旧项目可以按需添加示例中的两个开关。
+修改 `src/settings/site.ts` 中的 `site`，保留其他字段和导入。旧版单文件项目请改 `src/site.config.ts`。新博客默认开启 WebMCP 和 ARD，旧项目可按需添加下方开关。
 
 ```ts
 export const site = {
@@ -168,7 +168,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-0.47.0 升级器支持独立的 schema 1 项目，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，用 Node.js 运行）。只保留对应的一个锁文件。`--check` 仅预检。升级中断后，请先保存后续修改，预览恢复内容再确认。
+升级器支持独立的 schema 1 项目，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，用 Node.js 运行）。只保留对应的一个锁文件。`--check` 仅预检。升级中断后，请先保存后续修改，预览恢复内容再确认。
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
@@ -205,8 +205,6 @@ npm run preview
 
 ## 主题风格
 
-Anglefeint 是一个为个人博客制作的 Astro 主题，每个页面都有自己的风格：
-
 | 页面        | 风格               |
 | ----------- | ------------------ |
 | 首页        | Matrix             |
@@ -215,8 +213,6 @@ Anglefeint 是一个为个人博客制作的 Astro 主题，每个页面都有�
 | About       | Hacker             |
 | Decoder Lab | Cypherpunk         |
 | Fragments   | 星际争霸：母巢之战 |
-
-如果你也喜欢这些风格，欢迎使用 Anglefeint 搭建自己的博客。 即使你还不了解这些氛围，也欢迎来体验，相信你会喜欢。
 
 ## 预览
 

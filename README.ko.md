@@ -6,11 +6,11 @@
   </a>
 </p>
 
-<p align="center">사람과 AI 에이전트를 위한 영화 같은 여러 분위기의 Astro 개인 출판 테마.</p>
+<p align="center"><strong>Anglefeint — 가벼운 Astro 블로그 테마 하나에 담긴 여섯 가지 세계.</strong></p>
 
-`llms.txt`, 다국어 인덱스, 전문 모음, 글 Markdown을 자동 생성해 AI 에이전트가 읽고 인용하도록 돕고 GEO(생성형 엔진 최적화)를 지원합니다.
+<p align="center">Matrix · Cyberpunk · Hacker · AI · Cypherpunk · StarCraft</p>
 
-**ARD**는 사용 가능한 모듈마다 `SKILL.md` 안내서를 제공합니다. **WebMCP**를 지원하는 브라우저에서는 AI가 사이트를 검색하고 Fragments 목록을 가져오며 DL Data를 탐색할 수 있습니다.
+<p align="center">llms.txt, GEO, ARD, WebMCP를 기본 지원해 AI 크롤러가 글을 찾아 전문을 수집하고 AI 검색 엔진이 원문을 인용하기 쉬워집니다.</p>
 
 <p align="center">
   <a href="https://demo.anglefeint.com/">라이브 데모</a>
@@ -42,7 +42,7 @@ AI에게 블로그 편집을 맡기기 전에 새 프로젝트의 [AGENTS.md](ht
 
 ## 1. 설치하고 실행하기
 
-**Node.js 22.12.0 이상**이 필요하며 템플릿은 **Astro 7.4.7+** 기반입니다. 블로그를 둘 디렉터리에서 실행하세요.
+**Node.js 22.12.0 이상**에서 블로그를 만들 상위 디렉터리로 이동해 실행하세요.
 
 ```bash
 npm create astro@latest -- my-blog --template anglefeint/astro-theme-anglefeint#starter --no-ai
@@ -56,7 +56,7 @@ npm run dev
 
 ## 2. 첫 설정: 내 정보로 바꾸기
 
-`src/settings/site.ts`의 기존 `site` 객체를 수정하고 다른 필드와 import는 유지하세요. 이전 단일 파일 프로젝트에서는 `src/site.config.ts`를 직접 수정하세요. 새 프로젝트에서는 두 AI 기능이 기본으로 켜집니다. 기존 프로젝트에서는 아래 예시의 설정을 각각 추가할 수 있습니다.
+`src/settings/site.ts`(이전 단일 파일 프로젝트는 `src/site.config.ts`)에서 `site`를 수정하고 나머지 필드와 import는 유지하세요. 새 블로그는 WebMCP와 ARD가 기본으로 켜져 있습니다. 기존 프로젝트에는 필요한 설정만 추가하세요.
 
 ```ts
 export const site = {
@@ -168,7 +168,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-0.47.0 업그레이드 도구는 독립형 스키마 1 프로젝트에서 npm, pnpm, Yarn 1, Yarn 4(`node_modules`), Bun(`bun.lock`, Node.js 런타임)을 지원합니다. 해당 잠금 파일 하나만 사용하세요. `--check`는 사전 점검용입니다. 중단 후에는 변경 사항을 저장하고 복구 내용을 확인한 뒤 승인하세요.
+업그레이드 도구는 독립형 스키마 1 프로젝트에서 npm, pnpm, Yarn 1, Yarn 4(`node_modules`), Bun(`bun.lock`, Node.js 런타임)을 지원합니다. 해당 잠금 파일 하나만 사용하세요. `--check`는 사전 점검용입니다. 중단 후에는 변경 사항을 저장하고 복구 내용을 확인한 뒤 승인하세요.
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
@@ -205,8 +205,6 @@ npm run preview
 
 ## 테마 스타일
 
-Anglefeint는 개인 블로그를 위해 만든 Astro 테마입니다. 페이지마다 서로 다른 분위기를 담았습니다.
-
 | 페이지      | 스타일               |
 | ----------- | -------------------- |
 | 홈          | Matrix               |
@@ -215,8 +213,6 @@ Anglefeint는 개인 블로그를 위해 만든 Astro 테마입니다. 페이지
 | About       | Hacker               |
 | Decoder Lab | Cypherpunk           |
 | Fragments   | StarCraft: Brood War |
-
-이런 스타일을 좋아한다면, 여러분의 블로그에도 Anglefeint를 사용해 보세요. 이런 분위기가 아직 낯설더라도 직접 경험해 보세요. 분명 마음에 들 거예요.
 
 ## 미리보기
 
