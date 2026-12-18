@@ -10,7 +10,7 @@ import { verificationReporter, verifyPublishedPackage } from './verify-published
 
 const exec = promisify(execFile);
 const usage = `Usage: npm run release:verify -- --version <exact-version> [--tag latest] [--source <git-sha>] [--integrity <sri>] [--shasum <sha1>]
-Only verifies registry visibility and downloads the exact package; never republishes it.`;
+Checks registry visibility once and downloads the exact package; never republishes it.`;
 
 const optionNames = new Set(['version', 'tag', 'source', 'integrity', 'shasum']);
 
@@ -36,10 +36,7 @@ export function parseVerifyArgs(argv) {
   return result;
 }
 
-export function verifyRelease(
-  options,
-  { capture, destination, log, onFailure, onWait, attempts, delayMs, sleep } = {}
-) {
+export function verifyRelease(options, { capture, destination, log, onFailure } = {}) {
   return verifyPublishedPackage({
     name: '@anglefeint/astro-theme',
     version: options.version,
@@ -54,10 +51,6 @@ export function verifyRelease(
     destination,
     log,
     onFailure,
-    onWait,
-    attempts,
-    delayMs,
-    sleep,
   });
 }
 

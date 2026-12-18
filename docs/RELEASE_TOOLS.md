@@ -38,20 +38,19 @@ Choose exactly one installed validation level; combining levels is rejected befo
 
 ## npm mechanics
 
-| Tool           | Contract                                                                        |
-| -------------- | ------------------------------------------------------------------------------- |
-| registry-check | Local package version must be newer than registry latest.                       |
-| audit-main     | Blocking dependency audit, no exemption.                                        |
-| pack           | Packaging check; generated preparation tarball is cleaned.                      |
-| npm-auth       | Publishing identity.                                                            |
-| npm-upload     | Requires registry-check, audit-main, pack and npm-auth. Uploads once.           |
-| npm-delivery   | Upload plus exact-version/tag download verification; retries verification only. |
+| Tool           | Contract                                                              |
+| -------------- | --------------------------------------------------------------------- |
+| registry-check | Local package version must be newer than registry latest.             |
+| audit-main     | Blocking dependency audit, no exemption.                              |
+| pack           | Packaging check; generated preparation tarball is cleaned.            |
+| npm-auth       | Publishing identity.                                                  |
+| npm-upload     | Requires registry-check, audit-main, pack and npm-auth. Uploads once. |
 
-Before an authorized release, choose necessary technical validation and preview the combined plan. For example, installed-build and npm-delivery in one invocation perform one independent install/build before uploading. This is not a mandatory recipe for every change. npm-delivery alone only performs mechanics and does not prove source/install/upgrade validation. The agent must report which checks were selected.
+Before an authorized release, choose necessary technical validation and preview the combined plan. For example, installed-build and npm-upload in one invocation perform one independent install/build before uploading. This is not a mandatory recipe for every change. npm-upload alone only performs mechanics and does not prove source/install/upgrade validation. The agent must report which checks were selected.
 
-Preview a tagged dry run with `npm run release:tools -- plan npm-delivery --tag alpha --dry-run`. Replace `plan` with `run` to execute it. Registry version checks, audit and packing still run. Dry runs skip authentication and download verification and simulate publication.
+Preview a tagged dry run with `npm run release:tools -- plan npm-upload --tag alpha --dry-run`. Replace `plan` with `run` to execute it. Registry version checks, audit and packing still run. Dry runs skip authentication and real upload and simulate publication.
 
-Publication and recovery share `scripts/verify-published-package.mjs`. It validates the tag, exact-version metadata and downloaded archive in order. Both callers use `verificationReporter` to append failures and accumulate wait time in the current stage. The read-only entry validates its identity arguments separately and restricts npm operations to `view` and `pack`. Normal upload records HEAD before publication and verifies registry gitHead. Recovery accepts recorded optional expected identities rather than assuming the current checkout is the published source. Each failure is saved in session summary.json as verificationFailures and reports stage/code/reason and retry/stop/exhausted; only recognized propagation/network/rate-limit/server failures retry. Identity/authentication/integrity/malformed/unknown errors stop immediately. Attempts (12), interval (10 seconds) and per-fetch timeout (15 seconds) remain unchanged. See [registry recovery](PACKAGE_RELEASE.md#registry-availability-and-recovery) for the full contract.
+The upload prints the command for [phase 2](PACKAGE_RELEASE.md#registry-availability-and-recovery). Only run it when the owner asks to continue. A failed check ends the attempt without polling or repeating the upload.
 
 ## Consent and other capabilities
 
@@ -59,7 +58,7 @@ The JSON catalog marks requiresUserConfirmation. source-check and installed-matr
 
 - Starter preflight: maintainer:sync-starter:check (expected drift exits 1).
 - Starter delivery: release:starter; optional release:starter:push includes the push. Choose one delivery path. Install, audit and doctor/build run in a separate Git worktree with its own node_modules. Main is not switched or reinstalled.
-- Registry recovery: release:verify -- --version <exact-version>, preferably with recorded source/hash identities. Read-only; never reuploads or switches branches.
+- Registry verification uses `npm run release:verify -- --version <exact-version> --tag <tag> --source <sha>`. It reads the tag, metadata and archive once.
 - check:template, its pnpm/upgrade variants, check:upgrade, e2e and music-browser scripts contain browser actions. They are not default release steps and require user confirmation with reasons before the agent calls them.
 - Cloudflare account/settings/build polling, public-demo inventories/tutorial comparisons and real Giscus checks are not default tools. Demo regression belongs to the user. Optional agent investigation requires specific consent as described in the validation policy.
 
@@ -89,9 +88,9 @@ npm run release:flow -- source --version 0.37.0 --message-file acceptance-result
 
 Replace the example version and test with the actual candidate and existing literal test path. Inspect the plan, then add `--execute` only for an authorized release. The flag selects execution; it does not grant authorization or exceptional browser/full-suite consent. Select checks once, either in this flow or through the manual path; do not prepend the same independent checks and then repeat them inside it. One installation level and the existing tool-selection rules remain enforced. Exceptional source/matrix checks stay on their separately consented manual path.
 
-The flow holds one checkout session/lock and delegates to the canonical npm tool runner. A fresh virtual starter static check runs before expensive selected checks; explicitly selecting starter-static-check does not run it twice in that invocation. Selected checks, registry-version gate, blocking main audit, packing and npm authentication complete first. Immediately before upload, it checks the staged tree/version again, commits through normal hooks using `--file`, checks the resulting clean tree, runs the structured starter drift preflight, pushes main and confirms the remote source. Then the existing single upload and exact-source/tag/download verifier run. Managed starter drift is data; unexpected preflight errors stop. Unstaged/untracked source, `HUSKY=0`, check/hook errors, hook-modified source or push/source drift stop before upload. It never stages unrelated files, changes versions or edits documentation itself.
+The flow holds one checkout session/lock and delegates to the canonical npm tool runner. A fresh virtual starter static check runs before expensive selected checks; explicitly selecting starter-static-check does not run it twice in that invocation. Selected checks, registry-version gate, blocking main audit, packing and npm authentication complete first. Immediately before upload, it checks the staged tree/version again, commits through normal hooks using `--file`, checks the resulting clean tree, runs the structured starter drift preflight, pushes main and confirms the remote source. The flow ends after a single upload. Managed starter drift is data; unexpected preflight errors stop. Unstaged/untracked source, `HUSKY=0`, check/hook errors, hook-modified source or push/source drift stop before upload. It never stages unrelated files, changes versions or edits documentation itself.
 
-If hooks change the tested tree, the local commit remains for review/revalidation; the flow does not push it automatically. If an upload is accepted but verification fails, do not rerun source handoff: use the existing read-only `release:verify` recovery. The next step after verified npm delivery remains the existing starter delivery, including its isolated install/audit/doctor/build; main dependencies remain untouched.
+If hooks change the tested tree, the local commit remains for review and revalidation. After npm acceptance, stop. On request, verify the published package before Starter delivery, which retains its isolated install, audit, doctor and build.
 
 After starter delivery, prepare and review the normal closeout `notes.md`/`receipt.json`. Then:
 

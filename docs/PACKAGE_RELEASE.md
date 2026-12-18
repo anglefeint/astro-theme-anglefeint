@@ -10,7 +10,7 @@ See [Validation policy](VALIDATION_POLICY.md) for independent technical selectio
 
 ## 1) Prepare release state
 
-Before publishing, bump the workspace package version first. `npm run release:tools -- run npm-delivery` does not auto-increment the package version.
+Before publishing, bump the workspace package version first. `npm run release:tools -- run npm-upload` does not auto-increment the package version.
 
 Prepare release note state in the same release-prep change:
 
@@ -32,11 +32,11 @@ Before staging, use the [preparation bundle and early static check](RELEASE_TOOL
 
 ## 2) Pre-release checks
 
-Use [Release tools](RELEASE_TOOLS.md) to choose independent checks for the actual change. Preview their combination with npm-delivery, then execute the selected technical tools and publication mechanics. The planner does not pull in full source checks or an installed matrix automatically.
+Use [Release tools](RELEASE_TOOLS.md) to choose independent checks for the actual change. Preview their combination with npm-upload, then execute the selected technical tools and publication mechanics. The planner does not pull in full source checks or an installed matrix automatically.
 
 On 2026-10-22, the blocking audit stopped 0.20.1 before upload because Vite 8.3.2 was newly flagged. Main/starter now use `^8.3.5` and a refreshed lock; no audit exemption or forced dependency downgrade was introduced. See [0.20.1](releases/0.20.1.md) for the actual execution and patched-version references.
 
-The npm release entry uses the shared maintainer session for serial execution, stage timing and log summaries; see [reporting and recovery](MAINTAINER_WORKFLOW.md#serial-execution-and-reporting). The runner retains serial execution, blocking audit, fresh npm cache and publish/download verification; full source checks and installation levels are explicitly selected. All npm publish output stays on the terminal to preserve authentication behavior. Do not run release, starter sync or push checks concurrently.
+The npm release entry uses the shared maintainer session for serial execution, stage timing and log summaries; see [reporting and recovery](MAINTAINER_WORKFLOW.md#serial-execution-and-reporting). The runner retains serial execution, blocking audit, fresh npm cache and a single upload; full source checks and installation levels are explicitly selected. All npm publish output stays on the terminal to preserve authentication behavior. Do not run release, starter sync or push checks concurrently.
 
 The maintainer root declares Wrangler `^4.151.1`; the current lock resolves Wrangler `4.171.0`, Miniflare `5.20261201.0-beta` and patched `sharp@0.35.5`. The 0.38.0 preparation also refreshes compatible main-lock resolutions to cross-spawn 7.1.2, fast-xml-parser 5.12.1, minimatch 11.0.10 and ws 8.23.1 after the blocking audit found newer advisories; no direct dependency ranges, overrides or vendor code change. The earlier scoped override was removed on 2026-10-18 after Cloudflare's clean install rejected missing Sharp 0.35.4 optional entries, despite local npm 11.11.0 accepting the previous lockfile. At that 2026-10-18 repair, fresh `npm ci`, the real Miniflare Images binding and dependency audit passed; those historical results do not establish checks for later lockfile refreshes. The previous override protected against [GHSA-wq5f-xc86-pv6w](https://github.com/advisories/GHSA-wq5f-xc86-pv6w); do not restore vulnerable Sharp to satisfy an old lockfile or use `npm audit fix --force` to downgrade Wrangler. This is maintainer tooling only; starter does not include Wrangler.
 
@@ -51,10 +51,10 @@ Include implementation, tests, changelog and release notes in the release-prep c
 Demo regression belongs to the user. Do not inspect Cloudflare accounts, wait for builds, enumerate public articles/tutorials or exercise real Giscus by default. Any proposed agent exception needs reasons, exact scope and expected cost, followed by explicit confirmation. A technically verified package can complete independently of demo acceptance.
 
 ```bash
-npm run release:tools -- run npm-delivery
+npm run release:tools -- run npm-upload
 ```
 
-Preview a tagged dry run with `npm run release:tools -- plan npm-delivery --tag alpha --dry-run`. Replace `plan` with `run` to execute it. Registry version checks, audit and packing still run. Dry runs skip authentication and download verification and simulate publication.
+Preview a tagged dry run with `npm run release:tools -- plan npm-upload --tag alpha --dry-run`. Replace `plan` with `run` to execute it. Registry version checks, audit and packing still run. Dry runs skip authentication and real upload and simulate publication.
 
 ### Temporary static-cache advisory review (2026-10-03)
 
@@ -69,7 +69,7 @@ On 2026-10-04, main was updated to cache library 4.3.0 and raw npm audit reporte
 ## 3) Publish alpha/beta
 
 ```bash
-npm run release:tools -- run npm-delivery --tag alpha
+npm run release:tools -- run npm-upload --tag alpha
 ```
 
 ## 4) Consume in starter/blog project
@@ -96,7 +96,7 @@ npm run doctor
 
 ## 7) Stable release
 
-After alpha verification, prepare the stable version and release notes, then select capabilities from [Release tools](RELEASE_TOOLS.md) under the [maintainer dependency/completion constraints](MAINTAINER_WORKFLOW.md#capability-selection-and-completion). Select necessary technical evidence and npm mechanics once; after download verification, deliver starter and finish the exact-source tag/GitHub Release. Additional consumer browser acceptance is opt-in with consent. Do not reconstruct nested source/installed checks as additional commands before their containing delivery tool.
+After alpha verification, prepare the stable version and release notes, then select capabilities from [Release tools](RELEASE_TOOLS.md) under the [maintainer dependency/completion constraints](MAINTAINER_WORKFLOW.md#capability-selection-and-completion). Select necessary technical evidence and npm mechanics once. Stop after upload. When asked to continue, after download verification, deliver starter and finish the exact-source tag/GitHub Release. Additional consumer browser acceptance is opt-in with consent. Do not reconstruct nested source/installed checks as additional commands before their containing delivery tool.
 
 ## 8) Release Notes Contract
 
@@ -104,21 +104,17 @@ After alpha verification, prepare the stable version and release notes, then sel
 
 ### Registry availability and recovery
 
-After a real publish succeeds, `npm-delivery` verifies the selected dist-tag (default `latest`) and downloads the exact version with `npm pack`. It retries verification up to 12 times, waiting 10 seconds between attempts; each registry request has a 15-second fetch timeout and no npm fetch retries. Dry-runs do not perform this post-publish check.
+**Phase 1 ends when npm accepts the upload.** Report the version, dist-tag and source SHA from the printed handoff. The source flow also records version and SHA in the “Confirm pushed npm source” stage of the session summary. Check the separate publish stage for acceptance. Leave registry visibility unverified and exit without waiting.
 
-Normal publication and read-only recovery share the same verifier: check the selected tag version, exact-version package metadata and downloaded package name/version; require valid registry integrity/SHA1 fields and match both downloaded hashes to them. Normal publication captures HEAD before uploading and compares it with registry gitHead. Recovery compares the same identities when recorded --source/--integrity/--shasum values are supplied; it does not infer a historical upload's source from the current checkout. Successful results include registry metadata for downstream evidence. The preparation tarball is not the publishing input, so no preparation-tarball identity or single-artifact handoff is claimed.
-
-Every failed attempt records attempt/limit, stage (tag, metadata or download), error code, a bounded/redacted reason and action (retry, stop or exhausted). A pending tag, E404, named transient network/timeouts, HTTP 408/429 and selected 500/502/503/504 errors retry within the unchanged bounds. Authentication/authorization, integrity/source/name/version mismatches, malformed responses/JSON, filesystem and unknown errors stop immediately without another sleep or download. Retry classification uses structured npm JSON/code or npm stderr code, not arbitrary text such as "not ready". Both entrypoints persist sanitized failure records as verificationFailures in the session summary.json; the thrown error retains its original cause for programmatic diagnosis. Logs must not be shared without review.
-
-If verification times out, publication may already be accepted. Do not republish that version or start starter sync. Use the maintainer-only recovery entry with the exact accepted version, independently of the current checkout version:
+**Phase 2 starts on the owner's request.** Run the printed command once using the recorded source, even if the checkout has moved.
 
 ```bash
-npm run release:verify -- --version 0.32.0 --tag latest --source e452e8fac382be65d264bb83150d670db86403db --shasum 1d016766e784fd3a7b54a4808fa0bdca5cbd57ab
+npm run release:verify -- --version <exact-version> --tag <dist-tag> --source <published-sha>
 ```
 
-Replace these example values with the accepted release's recorded version, source ref and package checksum. `--source`, `--shasum` and `--integrity <sri>` are optional expected identities; provide the recorded values when recovering a specific upload. Without them, the entry establishes consistency between the selected registry tag, exact-version metadata and downloaded package, not correspondence to a particular local source. It uses the same bounded retry policy, downloads with `--ignore-scripts` into a dedicated temporary directory under ignored `acceptance-results/`, checks downloaded integrity/SHA1 against registry metadata, and removes that download afterward. Its session summary remains available for review.
+The read-only verifier checks the tag and exact metadata including `gitHead`, then downloads the package with `npm pack --ignore-scripts` and compares name, version, integrity and SHA1. Supply recorded `--integrity` or `--shasum` when available. Each request has a 15-second fetch timeout and zero retries. The temporary download is removed afterward.
 
-The recovery entry only allows npm `view` and `pack`; it cannot publish, install, switch branches or sync starter. It neither replaces pre-publication tests/audits nor marks the whole release complete. Only resume starter delivery after verification succeeds, then finish selected technical acceptance and tag/GitHub Release. Demo acceptance is separate and user-owned. Manual `npm view`/`npm pack` diagnosis remains possible if the recovery entry itself is unavailable.
+If any step fails, report the stage and sanitized reason and stop. Never repeat an accepted upload. Resume only the read-only check when requested. After success, deliver Starter and complete GitHub closeout.
 
 ### GitHub closeout
 
@@ -130,7 +126,7 @@ After pushing starter and completing selected technical acceptance:
 4. The generated notes use the version note body without YAML frontmatter, normalize relative Markdown links and append observed delivery identities and the public `#starter` template command when missing. Session failures stay visible. GitHub source archives are main source, not the generated starter template. Do not put raw local logs/environment evidence in the announcement.
 5. Announcement execution already runs the full readback once. When using manual commands, finish with `npm run release:closeout -- verify --receipt <closeout-directory>/receipt.json`. It freshly reads remote main/starter/tag and the exact published Release body. Source, checksum, lock, draft/body or checkout drift remains blocking. This produces an observational identity receipt, not a reusable test pass or a claim of demo acceptance. Report version, tag/Release URL, source/starter commits, checks actually performed and limitations. Both closeout prepare/verify modes remain read-only; the separate flow owns mutations. The existing npm entry does not create tags or Releases automatically.
 
-Before npm publication, the optional [source handoff](RELEASE_TOOLS.md#source-handoff-and-announcement-execution) connects explicitly selected fresh checks and canonical npm prerequisites to normal commit hooks, starter preflight, main push and a single upload/verification. Choose those checks once inside that flow rather than also repeating them manually. An accepted upload with failed verification still requires read-only recovery, never a second source-flow upload.
+Before npm publication, the optional [source handoff](RELEASE_TOOLS.md#source-handoff-and-announcement-execution) connects explicitly selected fresh checks and canonical npm prerequisites to normal commit hooks, starter preflight, main push and a single upload. Choose those checks once inside that flow rather than also repeating them manually. An accepted upload with failed verification still requires read-only recovery, never a second source-flow upload.
 
 Treat release notes as part of the release itself.
 

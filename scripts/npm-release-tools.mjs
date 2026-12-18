@@ -5,7 +5,6 @@ import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { verificationReporter, verifyPublishedPackage } from './verify-published-package.mjs';
 import { auditDependencies } from './audit-dependencies.mjs';
 import { createMaintainerSession } from './maintainer-session.mjs';
 import {
@@ -20,9 +19,8 @@ const packageName = '@anglefeint/astro-theme';
 
 export function createNpmOperations(
   opts,
-  { pkg, npmEnv, cacheDir, session, run, capture = runCapture, audit = auditDependencies }
+  { pkg, npmEnv, session, run, capture = runCapture, audit = auditDependencies }
 ) {
-  let publishedSource;
   return {
     ...Object.fromEntries(
       Object.entries(npmReleaseTools)
@@ -45,14 +43,15 @@ export function createNpmOperations(
       run('npm', ['run', 'check:installed', '--', '--audit', '--build'], { env: npmEnv }),
     pack: () => run('npm', ['run', 'theme:pack'], { env: npmEnv }),
     'npm-auth': () => (opts.dryRun ? undefined : run('npm', ['whoami'], { env: npmEnv })),
-    'npm-upload': () => {
+    'npm-upload': async () => {
+      let publishedSource;
       if (!opts.dryRun) {
         publishedSource = capture('git', ['rev-parse', 'HEAD']);
         if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i.test(publishedSource)) {
           throw new Error('Cannot establish npm publication source');
         }
       }
-      return run(
+      await run(
         'npm',
         [
           'publish',
@@ -63,21 +62,12 @@ export function createNpmOperations(
         ],
         { cwd: path.join(repoRoot, 'packages/theme'), env: npmEnv, interactive: true }
       );
+      if (publishedSource) {
+        console.log(
+          `[release] npm accepted the upload. Stop here. When the owner requests phase 2, run npm run release:verify -- --version ${pkg.version} --tag ${opts.tag || 'latest'} --source ${publishedSource}`
+        );
+      }
     },
-    'npm-delivery': () =>
-      opts.dryRun
-        ? undefined
-        : session.stage('Verify published tag and downloaded package', (record) =>
-            verifyPublishedPackage({
-              name: pkg.name,
-              version: pkg.version,
-              tag: opts.tag || 'latest',
-              capture: (args) => capture('npm', args, { env: npmEnv }),
-              destination: cacheDir,
-              expected: { source: publishedSource },
-              ...verificationReporter(record),
-            })
-          ),
   };
 }
 
@@ -129,13 +119,8 @@ async function release(opts, plan, session, beforeUpload) {
     if (pkg.name !== packageName) {
       throw new Error('Unexpected theme package name.');
     }
-    const operations = createNpmOperations(opts, { pkg, npmEnv, cacheDir, session, run });
+    const operations = createNpmOperations(opts, { pkg, npmEnv, session, run });
     await executeNpmOperations(plan, operations, beforeUpload);
-    if (plan.includes('npm-delivery') && !opts.dryRun) {
-      console.log(
-        '[release] npm verified. Record selected technical checks and source/starter/tag/announcement identities. Demo acceptance belongs to the user; do not launch browser or hosting checks.'
-      );
-    }
     return plan;
   } finally {
     if (plan.includes('pack')) {

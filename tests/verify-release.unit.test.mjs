@@ -36,13 +36,23 @@ const options = {
 
 test('read-only recovery verifies tag, source and exact tarball without installing/publishing', async () => {
   const { calls, capture } = fixture();
-  await verifyRelease(options, { capture, destination: 'fixture', attempts: 1, log: () => {} });
+  await verifyRelease(options, { capture, destination: 'fixture', log: () => {} });
   assert.deepEqual(
     calls.map((args) => args[0]),
     ['view', 'view', 'pack']
   );
   assert.ok(calls[2].includes('--ignore-scripts'));
   assert.equal(calls[2][1], `${metadata.name}@${metadata.version}`);
+});
+
+test('a pending tag stops phase two after one request', async () => {
+  const f = fixture();
+  await assert.rejects(
+    verifyRelease({ ...options, version: '0.33.0' }, { capture: f.capture, log: () => {} }),
+    { code: 'TAG_PENDING', stage: 'tag' }
+  );
+  assert.equal(f.calls.length, 1);
+  assert.ok(f.calls[0].includes('--fetch-retries=0'));
 });
 
 test('identity mismatches never retry or download mismatched metadata', async () => {
@@ -59,17 +69,14 @@ test('identity mismatches never retry or download mismatched metadata', async ()
     { pack: { shasum: 'c'.repeat(40) } },
   ]) {
     const f = fixture(settings);
-    let sleeps = 0;
     await assert.rejects(
       verifyRelease(options, {
         capture: f.capture,
         destination: 'fixture',
-        sleep: async () => sleeps++,
         log: () => {},
       }),
-      (error) => error.code === 'IDENTITY_MISMATCH' && error.attempt === 1
+      (error) => error.code === 'IDENTITY_MISMATCH'
     );
-    assert.equal(sleeps, 0);
     assert.equal(f.calls.length, settings.meta ? 2 : 3);
   }
 });

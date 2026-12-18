@@ -21,7 +21,7 @@ const usage = `Usage: npm run release:flow -- source --version <version> --messa
 prepare writes an ignored review bundle only; source/announce default to plan only.
 source operates on reviewed, already staged changes.
 source runs selected checks and npm prerequisites, normal commit hooks, starter preflight,
-main push and one canonical npm upload/download verification under one shared lock.
+main push and one npm upload under one shared lock.
 announce uses reviewed closeout notes, never uploads npm, and never moves an existing tag.
 --execute selects mutations; it does not grant user authorization or browser consent.`;
 
@@ -163,7 +163,7 @@ export async function runSourceFlow(
   );
   let source;
   await runNpm(
-    [...options.checks.filter((name) => name !== 'starter-static-check'), 'npm-delivery'],
+    [...options.checks.filter((name) => name !== 'starter-static-check'), 'npm-upload'],
     { testFiles: options.testFiles },
     {
       session,
@@ -195,7 +195,7 @@ export async function runSourceFlow(
           );
         });
         await session.run('git', ['push', 'origin', 'main']);
-        await session.stage('Confirm pushed npm source', async () => {
+        await session.stage('Confirm pushed npm source', async (record) => {
           await cleanMain(capture);
           assert.equal((await capture('git', ['rev-parse', 'HEAD'])).trim(), source);
           const refs = await capture('git', ['ls-remote', 'origin', 'refs/heads/main']);
@@ -204,6 +204,8 @@ export async function runSourceFlow(
             source,
             'Remote main does not match the committed source.'
           );
+          record.source = source;
+          record.version = options.version;
         });
       },
     }
@@ -317,7 +319,7 @@ async function main(args) {
           'starter static distribution before expensive checks',
           ...planNpmTools([
             ...options.checks.filter((name) => name !== 'starter-static-check'),
-            'npm-delivery',
+            'npm-upload',
           ]).flatMap((name) =>
             name === 'npm-upload'
               ? ['normal commit hooks', 'structured starter preflight', 'push/confirm main', name]
@@ -353,7 +355,7 @@ async function main(args) {
       { session, capture }
     );
     console.log(
-      `[release:flow] ${options.mode} complete; ${options.mode === 'source' ? 'deliver starter only after this npm verification succeeds.' : result.receipt.status}`
+      `[release:flow] ${options.mode} complete; ${options.mode === 'source' ? 'stop here until the owner requests phase 2.' : result.receipt.status}`
     );
   } finally {
     await session.close();

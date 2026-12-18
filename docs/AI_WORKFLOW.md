@@ -21,4 +21,7 @@ Use the [validation policy](VALIDATION_POLICY.md) to select checks, manage a loc
 
 Follow the [maintainer release decision](MAINTAINER_WORKFLOW.md#release-decision-gate) and [tool catalog](RELEASE_TOOLS.md). Package runtime, exports, schema or CLI changes require a new package version for delivery. A guide or Starter-only change can be delivered independently when the published package already supports it.
 
-For an authorized release, follow the [source handoff](RELEASE_TOOLS.md#source-handoff-and-announcement-execution) and [package sequence](PACKAGE_RELEASE.md). Preserve normal hooks, audits and explicit staging. Verify the exact download and tag before Starter delivery. If the registry accepts an upload but verification fails, retry verification only. Use `npm run release:starter` for distribution. Check the final source, tag and GitHub Release identities before reporting completion.
+A safe package release has two phases. Follow the [package sequence](PACKAGE_RELEASE.md#registry-availability-and-recovery).
+
+1. For “执行安全发布工作流”, run the [source handoff](RELEASE_TOOLS.md#source-handoff-and-announcement-execution) with explicit staging, selected checks, audits and normal hooks. **Stop when npm accepts the upload.** Report the version, tag and source SHA. Leave registry verification, Starter and GitHub pending. Do not poll or schedule background work.
+2. When the owner asks to continue (“继续完成发布”), verify the recorded package once. If unavailable or mismatched, stop without republishing. On success, deliver Starter with `npm run release:starter`, then complete and verify the source tag and GitHub Release.

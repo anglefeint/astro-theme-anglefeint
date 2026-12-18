@@ -65,11 +65,6 @@ export const npmReleaseTools = {
     purpose: 'Upload once; never retry publication automatically',
     effect: 'publish',
   },
-  'npm-delivery': {
-    needs: ['npm-upload'],
-    purpose: 'Verify the uploaded version/tag and downloaded package; verification retries only',
-    effect: 'publish',
-  },
 };
 
 // Existing standalone capabilities stay separate: asking for recovery or starter sync must
@@ -85,7 +80,7 @@ export const deliveryTools = {
     command:
       'npm run release:flow -- source --version <version> --message-file <file> --check <tool>',
     purpose:
-      'Plan by default; --execute runs fresh selected checks, normal commit hooks, structured starter preflight, main push and canonical npm delivery under one lock',
+      'Plan by default; --execute runs fresh selected checks, normal commit hooks, structured starter preflight, main push and one npm upload under one lock',
   },
   'announcement-delivery': {
     command: 'npm run release:flow -- announce --receipt <reviewed-receipt.json>',
@@ -127,7 +122,7 @@ export const deliveryTools = {
   },
   'registry-recovery': {
     command: 'npm run release:verify -- --version <exact-version> [identity options]',
-    purpose: 'Read-only recovery; never publishes or installs',
+    purpose: 'Phase 2 checks the registry once without publishing or installing',
   },
   'release-closeout': {
     command: 'npm run release:closeout -- --help',
@@ -175,7 +170,7 @@ export function planNpmTools(targets, tools = npmReleaseTools) {
     }
   }
   // All explicitly selected validation must finish before an upload, even when
-  // npm-delivery was listed first. Preserve order within each group.
+  // npm-upload was listed first. Preserve order within each group.
   return [
     ...ordered.filter((name) => tools[name].effect !== 'publish'),
     ...ordered.filter((name) => tools[name].effect === 'publish'),

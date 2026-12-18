@@ -122,7 +122,7 @@ test('plan defaults are non-mutating and checks/messages remain explicit', () =>
     () => parseFlowArgs(['source', '--version', '1.0.0', '--message-file', 'message.txt']),
     /Select necessary/
   );
-  for (const check of ['npm-delivery', 'source-check', 'installed-matrix']) {
+  for (const check of ['npm-upload', 'source-check', 'installed-matrix']) {
     assert.throws(
       () =>
         parseFlowArgs([
@@ -152,10 +152,10 @@ test('source checks and npm prerequisites precede commit/hooks/preflight/push an
     ['commit', 'preflight'],
     ['preflight', 'push'],
     ['push', 'npm-upload'],
-    ['npm-upload', 'npm-delivery'],
   ]) {
     assert(f.calls.indexOf(a) < f.calls.indexOf(b), `${a} before ${b}`);
   }
+  assert.equal(f.calls.at(-1), 'npm-upload');
   assert.equal(f.calls.filter((call) => call === 'npm-upload').length, 1);
 });
 for (const failure of [
@@ -179,12 +179,6 @@ for (const failure of [
     }
   });
 }
-test('an accepted upload with failed verification is not uploaded twice', async (t) => {
-  const f = await sourceFixture(t, 'npm-delivery');
-  await assert.rejects(runSourceFlow(options(), f));
-  assert.equal(f.calls.filter((call) => call === 'npm-upload').length, 1);
-});
-
 test('unstaged source and disabled hooks block handoff', async (t) => {
   const f = await sourceFixture(t);
   f.state.dirty = ' M source\n';

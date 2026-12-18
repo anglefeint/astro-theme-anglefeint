@@ -70,9 +70,7 @@ Class C: Cross-layer Contract Changes
 
 ### Serial execution and reporting
 
-For an authorized stable release, prefer the [source handoff and announcement flows](RELEASE_TOOLS.md#source-handoff-and-announcement-execution). Finish version/docs/check-plan preparation and stage reviewed source first. One source invocation runs the selected checks and canonical npm prerequisites, normal commit hooks, structured starter preflight, main push and npm upload/verification. Do not repeat those selected checks around the invocation. After existing starter delivery, prepare/review closeout notes once; the announcement invocation handles exact-source tag, Release and readback. Both entries plan by default; `--execute` selects effects and never grants authorization. Existing manual commands remain available. Maintainer-only changes do not call for npm publication.
-
-Registry verification persists sanitized verificationFailures in session summary.json and records each failed attempt's stage, code, bounded/redacted reason and retry/stop/exhausted action. Publication and recovery use one metadata/downloaded-hash contract; only named transient errors retry, while identity, authentication and unknown errors stop. The retry count/interval/fetch timeout remain unchanged. Follow [registry recovery](PACKAGE_RELEASE.md#registry-availability-and-recovery) before resuming an accepted upload; never republish it.
+For an authorized stable release, prefer the [source handoff and announcement flows](RELEASE_TOOLS.md#source-handoff-and-announcement-execution). Finish version/docs/check-plan preparation and stage reviewed source first. One source invocation runs the selected checks and canonical npm prerequisites, normal commit hooks, structured starter preflight, main push and one npm upload. Do not repeat those selected checks around the invocation. After existing starter delivery, prepare/review closeout notes once; the announcement invocation handles exact-source tag, Release and readback. Both entries plan by default; `--execute` selects effects and never grants authorization. Existing manual commands remain available. Maintainer-only changes do not call for npm publication.
 
 The maintainer session owns lock acquisition, stage timing and subprocess logs. For template acceptance, `scripts/check-template.mjs` defines scenarios and assertions. Its `scripts/template-commands.mjs` helper builds package-manager arguments, waits for the spawned server, and records results and logs through cleanup. The local command fixtures exercise this boundary without running the browser workflow.
 
@@ -90,8 +88,6 @@ Starter sync runs the generated `npm run check` once after installation/audit. T
 
 The 0.36.0 persisted-image feature introduced preparation before local doctor checks. Version 0.36.2 also prepares in normal build and CI doctor; this change is not in 0.36.1. Explicit prepare-covers --check and config sync remain read-only. Starter's own onboarding covers generate its own manifest/variants; main's demo manifest is never copied wholesale. `STARTER_COVER_ROOT`/`starterCoverFiles()` enumerate only generated manifest-owned paths for staging after a successful doctor. The empty originals placeholder is manifest-managed; real originals/derivatives remain personal content and are not upgrade-overwritten. Independent installed checks explicitly prepare before their build assertions. Ordinary builds reuse valid derivatives and repair missing/stale/corrupt derivatives before copying; missing/invalid originals and unsafe paths still fail. See [cover assets](BLOG_COVER_ASSETS.md).
 
-After an accepted npm upload whose registry verification timed out, use the standalone read-only `npm run release:verify -- --version <exact-version>` entry; see [registry recovery](PACKAGE_RELEASE.md#registry-availability-and-recovery). It shares reporting/serialization but never reruns publication or starter synchronization.
-
 The lock is released on normal success/failure. After a forcibly interrupted process, inspect `acceptance-results/.maintainer-lock/owner.json` and confirm that its process and children have stopped before removing a stale lock; never delete an active session's lock. Reporting remains observational; current tool selection follows the validation policy. Logs can contain sensitive tool output: keep them ignored and review/redact before sharing. These tools remain maintainer-only and need no npm release.
 
 Keep scratch Astro projects and historical source clones outside the checkout, or remove/archive their source files after verification. Reports may stay in ignored `acceptance-results/`, but project copies there can still enter TypeScript or formatting discovery. Generated starter worktrees therefore live outside the checkout. Ensure local evidence stays ignored across branch switches; never commit it or weaken starter source checks to hide a scratch project.
@@ -106,7 +102,7 @@ Use [Release tools](RELEASE_TOOLS.md) and the [Validation policy](VALIDATION_POL
 
 Choose installed-check (install/audit/CLI), installed-build (preferred for normal npm releases, one build with unchanged starter settings and content), or installed-matrix (fourteen configurations; confirmation required). Do not select multiple levels. Full browser/remote-template/upgrade pipelines are optional because they contain browser stages; ask with reasons and cost before executing them.
 
-Starter generation retains its installed dependency audit and one package doctor/build. Consumer doctor and upgrades retain their public behavior. Publication uses registry/audit/pack/auth/upload/download mechanics, plus agent-selected technical checks. No default hosting or demo verification is performed.
+Starter generation retains its installed dependency audit and one package doctor/build. Consumer doctor and upgrades retain their public behavior. Publication uses registry/audit/pack/auth/upload mechanics, plus agent-selected technical checks. No default hosting or demo verification is performed.
 
 ## Release Sequence (Canonical)
 
@@ -115,8 +111,8 @@ Starter generation retains its installed dependency audit and one package doctor
 The agent composes independent tools from actual changes. Preparation, technical validation, npm mechanics, starter delivery and public source/Release consistency are separate capabilities, not a cumulative full-suite checklist.
 
 - Prepare code and responsible docs before publication; commit/push authorized clean main after selected technical checks.
-- Select technical checks explicitly. npm-delivery does not implicitly run full check, installed matrix or browsers. Preview the plan; all selected validation runs before upload.
-- Verify registry tag and exact download before starter delivery. Recover accepted uploads read-only.
+- Select technical checks explicitly. npm-upload does not implicitly run full check, installed matrix or browsers. Preview the plan; all selected validation runs before upload.
+- End phase 1 on npm acceptance. Start [phase 2](PACKAGE_RELEASE.md#registry-availability-and-recovery) only on request. Verify once before Starter delivery.
 - Select relevant installation/upgrade evidence; full browser-containing consumer pipelines require confirmation and are not compulsory after every starter push.
 - Record source/npm/starter/tag/Release identities. Create and read back the GitHub Release. Package delivery completes independently of user demo acceptance.
 - Keep checkout mutations serial. No pre-push full check or cross-invocation validation cache exists.
@@ -144,11 +140,11 @@ When a specifically authorized investigation finds starter content on production
 
 ## Release Decision Gate
 
-Before running `npm run release:tools -- run npm-delivery`, inspect what changed under `packages/theme/**` and whether it affects shipped runtime, exports, dependencies, schema or CLI behavior.
+Before running `npm run release:tools -- run npm-upload`, inspect what changed under `packages/theme/**` and whether it affects shipped runtime, exports, dependencies, schema or CLI behavior.
 
 - If shipped package behavior changed:
-  - publish npm package
-  - then run `npm run release:starter` so starter package range and lockfile move together
+  - upload the npm package once and stop
+  - when asked to continue, verify the exact upload, then run `npm run release:starter` to update the package range and lockfile together
 - If only documentation changed or the change is outside the shipped package:
   - do **not** publish npm
   - do **not** update starter dependency only for release cadence
@@ -185,8 +181,8 @@ Select workspace-link and scaffold assertions when those inputs change. Discover
 - When introducing starter-consumed runtime/config/script/template files, update `scripts/starter-manifest.mjs` in the same change.
 - `starter` is generated/distribution only. Do not maintain runtime logic or starter package versions there manually.
 - Starter validation must pass in a real installed-package environment, not only in the workspace-link environment on `main`.
-- `npm run release:tools -- run npm-delivery` removes the generated package tarball after publish/dry-run completion.
-- `npm run release:tools -- run npm-delivery` checks the npm registry and fails early if the workspace package version is not newer than the published latest version.
+- `npm run release:tools -- run npm-upload` removes the generated package tarball after publish/dry-run completion.
+- `npm run release:tools -- run npm-upload` checks the npm registry and fails early if the workspace package version is not newer than the published latest version.
 - After selected technical acceptance, record actual results, tag the published npm source commit, and create/read back the GitHub Release using `docs/PACKAGE_RELEASE.md`. npm publication alone does not complete a release.
 - `npm run release:starter` stages starter changes from `scripts/starter-manifest.mjs` plus starter dependency files; it must not rely on `git add -A`.
 

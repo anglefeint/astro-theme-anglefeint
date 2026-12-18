@@ -71,7 +71,7 @@ export async function prepareRelease(
     'starter static distribution before expensive checks',
     ...planNpmTools([
       ...options.checks.filter((name) => name !== 'starter-static-check'),
-      'npm-delivery',
+      'npm-upload',
     ]),
   ];
   const commandArgs = [

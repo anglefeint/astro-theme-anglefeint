@@ -10,7 +10,7 @@ import {
 const usage = `Usage: npm run release:tools -- list
        npm run release:tools -- plan <tool> [tool ...]
        npm run release:tools -- run <tool> [tool ...] [--test tests/name.test.mjs ...] [--confirmed] [--dry-run] [--tag <name>]
-No action publishes by default. npm-delivery includes publication mechanics only.
+No action publishes by default. npm-upload includes publication mechanics only.
 Select independent validation for the actual change; unit-tests requires literal --test paths.
 --confirmed acknowledges user approval already received for exceptional full checks.
 Dependencies execute once per invocation; no previous-run result is reused.
