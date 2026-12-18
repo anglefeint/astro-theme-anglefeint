@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+
 export const sha = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i;
 const versionPattern = /^\d+\.\d+\.\d+$/;
 export const usage = `Usage: npm run release:closeout -- prepare --version <version> --source <sha> --starter <sha> [--session acceptance-results/<session>/summary.json ...]
@@ -50,7 +52,7 @@ export function validateIdentity({ version, source, starter }) {
 
 export function repositoryFromOrigin(origin) {
   const normalized = origin.startsWith('git@')
-    ? origin.replace(/^git@([^:]+):/, 'https://$1/')
+    ? origin.replace(/^git@([^:]+):/, 'ssh://git@$1/')
     : origin;
   const url = new URL(normalized);
   if (
@@ -72,5 +74,19 @@ export function repositoryFromOrigin(origin) {
   ) {
     throw new Error('Cannot resolve GitHub repository from origin.');
   }
-  return { url: `https://${url.host}/${parts.join('/')}`, gh: `${url.host}/${parts.join('/')}` };
+  const host = url.protocol === 'ssh:' ? githubHost(url.hostname) : url.host;
+  const gh = `${host}/${parts.join('/')}`;
+  return { url: `https://${gh}`, gh };
+}
+
+function githubHost(host) {
+  if (host === 'github.com') {
+    return host;
+  }
+  // Resolve SSH aliases locally without opening a connection.
+  const config = execFileSync('ssh', ['-G', '-T', '--', `git@${host}`], { encoding: 'utf8' });
+  if (!/^hostname (?:ssh\.)?github\.com$/im.test(config)) {
+    throw new Error('Cannot verify the public GitHub hostname for the SSH origin.');
+  }
+  return 'github.com';
 }

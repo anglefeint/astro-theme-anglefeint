@@ -14,7 +14,7 @@ Listing/planning never publishes. Running without a publishing target cannot upl
 
 ## Independent technical tools
 
-Entry scripts own execution and cleanup. Under `scripts/lib/`, `template-output.mjs` checks generated files, `template-pages.mjs` contains browser steps, `installed-settings.mjs` builds installed-project settings and `future-theme.mjs` prepares upgrade fixtures. Closeout arguments live in `scripts/lib/closeout-options.mjs`. Starter synchronization parses and validates branches in `tools/maintainer/starter-options.mjs`. Browser checks still require explicit consent.
+Entry scripts own execution and cleanup. Under `scripts/lib/`, `template-output.mjs` checks generated files, `template-pages.mjs` contains browser steps, `installed-settings.mjs` builds installed-project settings and `future-theme.mjs` prepares upgrade fixtures. For SSH remotes, `scripts/lib/closeout-options.mjs` resolves aliases locally with `ssh -G`. Closeout uses `github.com` for public links and GitHub CLI commands and stops if the SSH host cannot be verified as GitHub. Starter synchronization parses and validates branches in `tools/maintainer/starter-options.mjs`. Browser checks still require explicit consent.
 
 | Tool                                                | Work                                                                                       |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------ |
