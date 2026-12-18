@@ -145,7 +145,7 @@ npm run new-page -- projects
 
 ### DL Data
 
-在 `src/settings/dl-data/` 中，每个 JSON 文件对应一个专题。在 `src/settings/dl-data.ts` 导入文件，按菜单顺序排列 `topics`。
+在 `src/settings/dl-data.ts` 中，从 `@anglefeint/astro-theme/data/*.json` 导入的官方专题随主题升级更新。自定义专题放在 `src/settings/dl-data/`。菜单顺序由 `topics` 决定。
 
 <a id="upgrade"></a>
 

@@ -145,7 +145,7 @@ Für lokale Dateien in `ogImage` und `site.ogImage` erzeugt das Theme ein separa
 
 ### DL Data
 
-Jede JSON-Datei in `src/settings/dl-data/` enthält ein Thema. Importiere die Dateien in `src/settings/dl-data.ts` und bestimme die Menüfolge über `topics`.
+Importiere in `src/settings/dl-data.ts` die offiziellen Themen aus `@anglefeint/astro-theme/data/*.json`. Sie werden mit dem Theme aktualisiert. Speichere eigene Themen in `src/settings/dl-data/`. Die Reihenfolge in `topics` bestimmt die Menüfolge.
 
 <a id="upgrade"></a>
 

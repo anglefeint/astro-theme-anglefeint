@@ -145,7 +145,7 @@ npm run new-page -- projects
 
 ### DL Data
 
-Каждый JSON-файл в `src/settings/dl-data/` задаёт одну тему. Импортируйте файлы в `src/settings/dl-data.ts` и расположите их в `topics` в порядке показа в меню.
+В `src/settings/dl-data.ts` импортируйте официальные подборки из `@anglefeint/astro-theme/data/*.json`, чтобы получать обновления вместе с темой. Свои подборки храните в `src/settings/dl-data/`. Порядок в `topics` определяет порядок в меню.
 
 <a id="upgrade"></a>
 

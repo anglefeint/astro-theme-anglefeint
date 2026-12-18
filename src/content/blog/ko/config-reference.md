@@ -29,15 +29,15 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## DL Data
 
-`src/settings/dl-data/`의 JSON 파일 하나가 주제 하나입니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics`에서 메뉴 순서를 정하세요.
+`src/settings/dl-data.ts`에서 `@anglefeint/astro-theme/data/*.json`으로 불러온 공식 주제는 테마와 함께 업데이트됩니다. 직접 만든 주제는 `src/settings/dl-data/`에 저장하세요. 메뉴 순서는 `topics`에서 정합니다.
 
 `theme.dlData.enabled`는 기본적으로 켜져 있습니다. `false`로 설정하면 메뉴와 페이지가 사라집니다. `theme.dlData.defaultTopic`에 ID를 지정하지 않으면 내용이 있는 첫 주제가 열립니다. `theme.dlData.topics`를 생략하거나 `[]`로 설정하면 목록이 비어 있습니다.
 
-JSON 주제를 지원하는 버전으로 업데이트한 후 미리 보고 필요한 경우 가져오세요. 기존 파일은 건너뜁니다. 개발 서버를 다시 시작하세요.
+```ts
+import espionage from '@anglefeint/astro-theme/data/communist-espionage.json';
+import research from './dl-data/research.json';
 
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
+export const dlData = { topics: [espionage, research] };
 ```
 
 ## 페이지나 기능으로 찾기

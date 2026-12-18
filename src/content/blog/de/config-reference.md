@@ -29,15 +29,15 @@ Neue Projekte aktivieren beide Funktionen. Updates erhalten deine Einstellungen.
 
 ## DL Data
 
-Jede JSON-Datei in `src/settings/dl-data/` enthält ein Thema. Importiere die Dateien in `src/settings/dl-data.ts` und bestimme die Menüfolge über `topics`.
+Importiere in `src/settings/dl-data.ts` die offiziellen Themen aus `@anglefeint/astro-theme/data/*.json`. Sie werden mit dem Theme aktualisiert. Speichere eigene Themen in `src/settings/dl-data/`. Die Reihenfolge in `topics` bestimmt die Menüfolge.
 
 `theme.dlData.enabled` ist standardmäßig aktiv. Mit `false` entfallen Menüeintrag und Seiten. Ohne ID in `theme.dlData.defaultTopic` öffnet sich das erste nicht leere Thema. Fehlt `theme.dlData.topics` oder ist der Wert `[]`, bleibt die Liste leer.
 
-Nach dem Update auf eine Version mit JSON-Themen kannst du die Beispiele prüfen und bei Bedarf importieren. Vorhandene Dateien werden übersprungen. Starte den Entwicklungsserver neu.
+```ts
+import espionage from '@anglefeint/astro-theme/data/communist-espionage.json';
+import research from './dl-data/research.json';
 
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
+export const dlData = { topics: [espionage, research] };
 ```
 
 ## Nach Seite oder Funktion suchen

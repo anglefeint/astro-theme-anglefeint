@@ -19,9 +19,9 @@ The same guides exist under `src/content/blog/<locale>/`. Actual local configura
 | Site name, domain, author, SEO and analytics | `src/settings/site.ts`                                                     |
 | Feature switches, footer and comments        | `src/settings/theme.ts`                                                    |
 | Social links, playlist and DL Data           | `src/settings/social.ts`, `music.ts`, `dl-data.ts`                         |
-| DL Data topics, translations and relations   | `src/settings/dl-data/*.json`                                              |
+| DL Data official topics and local topics     | `@anglefeint/astro-theme/data/*.json` and `src/settings/dl-data/*.json`    |
 | Languages, homepage and About copy           | `src/settings/locales/index.ts` and `<locale>.ts`                          |
-| Unified entry      | `src/site.config.ts`                                                       |
+| Unified entry                                | `src/site.config.ts`                                                       |
 | Articles                                     | `src/content/blog/<locale>/<slug>.md` or `.mdx`                            |
 | Article-relative images                      | Beside the article                                                         |
 | Public images, icons and audio               | `public/`; URLs omit `public`, e.g. `/music/song.mp3`                      |

@@ -145,7 +145,7 @@ npm run new-page -- projects
 
 ### DL Data
 
-`src/settings/dl-data/` の JSON ファイルごとにトピックを定義します。`src/settings/dl-data.ts` で読み込み、`topics` で表示順を指定します。
+`src/settings/dl-data.ts` で `@anglefeint/astro-theme/data/*.json` から読み込む公式トピックはテーマと一緒に更新されます。独自のトピックは `src/settings/dl-data/` に保存します。メニューの表示順は `topics` で指定します。
 
 <a id="upgrade"></a>
 

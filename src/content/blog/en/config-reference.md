@@ -29,15 +29,15 @@ New starters enable both features. Existing sites keep their settings. In the ex
 
 ## DL Data
 
-Each JSON file in `src/settings/dl-data/` defines one topic. Import the files in `src/settings/dl-data.ts` and arrange them in `topics` to set the menu order.
+In `src/settings/dl-data.ts`, import official topics from `@anglefeint/astro-theme/data/*.json` to receive updates with the theme. Keep custom topics in `src/settings/dl-data/`. The order in `topics` sets the menu order.
 
 Set `theme.dlData.enabled` to `false` to remove the navigation link and pages. It defaults to `true`. The first nonempty topic opens unless `theme.dlData.defaultTopic` specifies a topic ID. Omit `theme.dlData.topics` or set it to `[]` for an empty list.
 
-After upgrading to a version with JSON topic support, preview the optional import, then run it. Existing files are skipped. Restart the dev server.
+```ts
+import espionage from '@anglefeint/astro-theme/data/communist-espionage.json';
+import research from './dl-data/research.json';
 
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
+export const dlData = { topics: [espionage, research] };
 ```
 
 ## Find settings by page or feature

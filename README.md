@@ -145,7 +145,7 @@ The theme creates a separate 1200×630 JPEG for local `ogImage` and `site.ogImag
 
 ### DL Data
 
-Each JSON file in `src/settings/dl-data/` defines one topic. Import the files in `src/settings/dl-data.ts` and arrange them in `topics` to set the menu order.
+In `src/settings/dl-data.ts`, import official topics from `@anglefeint/astro-theme/data/*.json` to receive updates with the theme. Keep custom topics in `src/settings/dl-data/`. The order in `topics` sets the menu order.
 
 <a id="upgrade"></a>
 
