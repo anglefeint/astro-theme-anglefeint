@@ -6,7 +6,7 @@ import { postsForLocale } from '@anglefeint/site-i18n/posts';
 import { THEME } from '@anglefeint/site-config/theme';
 
 export const getStaticPaths = (async () => {
-  if (!THEME.ABOUT_PAGE_ENABLED) return [];
+  if (!THEME.enableAboutPage) return [];
   const posts = await getCollection('blog');
   return ENABLED_LOCALES.flatMap((lang) =>
     postsForLocale(posts, lang).map((post) => ({

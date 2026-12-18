@@ -1,3 +1,7 @@
+import { defaultThemeConfig } from '../project/defaults.ts';
+
+const defaults = defaultThemeConfig.theme.fragments;
+
 export const FRAGMENT_ID = /^[A-Za-z0-9]{8}$/;
 
 export function fragmentSettings(value?: {
@@ -5,13 +9,13 @@ export function fragmentSettings(value?: {
   pageSize?: number;
   comments?: { enabled?: boolean };
 }) {
-  const pageSize = value?.pageSize ?? 20;
+  const pageSize = value?.pageSize ?? defaults.pageSize;
   if (!Number.isSafeInteger(pageSize) || pageSize < 1 || pageSize > 100)
     throw new Error('theme.fragments.pageSize must be an integer between 1 and 100.');
   return {
-    enabled: value?.enabled ?? false,
+    enabled: value?.enabled ?? defaults.enabled,
     pageSize,
-    comments: { enabled: value?.comments?.enabled ?? false },
+    comments: { enabled: value?.comments?.enabled ?? defaults.comments.enabled },
   };
 }
 

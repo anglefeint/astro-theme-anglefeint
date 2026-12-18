@@ -5,10 +5,10 @@ import { ENABLED_LOCALES } from '@anglefeint/site-i18n/config';
 import { buildFragmentIndex } from '../../../../utils/fragment-index';
 
 export const getStaticPaths = (async () => {
-  if (!THEME.FRAGMENTS.enabled) return [];
+  if (!THEME.fragments.enabled) return [];
   const entries = await getCollection('fragments');
   return ENABLED_LOCALES.map((lang) => {
-    const index = buildFragmentIndex(entries, lang, THEME.FRAGMENTS.pageSize);
+    const index = buildFragmentIndex(entries, lang, THEME.fragments.pageSize);
     return { params: { lang, revision: index.revision }, props: { body: index.body } };
   });
 }) satisfies GetStaticPaths;

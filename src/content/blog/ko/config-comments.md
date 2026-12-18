@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 처음 설정한다면 저장소 준비·매개변수 취득이 있는 [독자에게 댓글 받기](/ko/blog/starter-guide-4-giscus-comments/)를 읽으세요. 위치는 [설치와 사이트 정보](/ko/blog/starter-guide-1-configure-your-site/), 다른 모듈은 [설정 사전 시작 페이지](/ko/blog/config-reference/)에 있습니다.
 
-공통 설정은 src/site.config.ts의 theme.comments이며 기본은 꺼짐입니다. demo 개인 저장소가 아닌 패키지 기본값을 나열합니다. ID·저장소는 페이지에 출력하는 공개 연결 정보이므로 GitHub 접근 토큰 등 비밀을 넣지 마세요.
+공통 설정은 src/settings/theme.ts의 theme.comments이며 기본은 꺼짐입니다. demo 개인 저장소가 아닌 패키지 기본값을 나열합니다. ID·저장소는 페이지에 출력하는 공개 연결 정보이므로 GitHub 접근 토큰 등 비밀을 넣지 마세요.
 
 <a id="controls"></a>
 
@@ -108,7 +108,7 @@ strict '1'은 토론 본문의 제목 해시로 매칭하며 테마가 두 제�
 
 ## 병합 가능한 예시
 
-src/site.config.ts의 기존 defineThemeConfig({...})에 합치고 import, export, 개인 설정을 유지하며 theme를 중복 생성하지 마세요. 연결 네 값은 자신의 Giscus에서 얻어야 합니다. 자리표시자는 구조 설명용이지 온라인 검증용이 아닙니다.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ### 경로별로 분리한 글 댓글
 

@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 [설정 사전 시작 페이지로 돌아가기](/ko/blog/config-reference/). 실제 홈이 사용하는 필드를 설명합니다. 테마 코드를 바꾸거나 데모의 개인 설정을 기본값으로 간주하지 않습니다.
 
-아래 `<locale>`는 프로젝트의 실제 활성 언어 코드로 바꾸세요. 예시는 ko이며 한국어 설정만 바꿉니다. 영어를 자동 변경하거나 언어를 활성화하지 않습니다. 모든 조각은 `src/site.config.ts`의 기존 defineThemeConfig 객체에 합치고 theme, i18n, site가 있다면 다른 필드를 유지하세요.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ## 1. 홈 대제목, 소개, 메타 설명
 
@@ -70,13 +70,13 @@ i18n: {
 ### `theme.homeLatestCount`
 
 - **타입**: `number`.
-- **테마 기본값**: `3`.
 - **역할**: 현재 언어 글을 pubDate 내림차순으로 정렬해 앞 N개를 홈에 표시합니다. N보다 적으면 실제 글만 표시하고 옆 개수는 실제 개수／해당 언어 전체 개수입니다.
 - **상태와 제한**: 적용됩니다. 현재 배열 slice를 직접 쓰며 양의 정수 전용 검증은 없습니다. 적절한 양의 정수를 권장하며 음수, 소수, NaN, Infinity는 쓰지 마세요. `0`은 글이 있어도 빈 목록과 “글 없음” 안내를 표시하며 전체 최신 글 영역을 숨기는 스위치는 아닙니다.
 - **독립 범위**: Blog List 페이지당 수나 홈 Fragment 최대 세 개 미리보기 수를 바꾸지 않습니다.
 
 ```ts
-theme: { homeLatestCount: 5 },
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
 ```
 
 제목, 날짜, 요약은 글 콘텐츠에서 오며 이 필드의 하위 설정은 아닙니다. 홈에는 다른 언어의 콘텐츠로 자동 보충하는 기능이 없습니다.

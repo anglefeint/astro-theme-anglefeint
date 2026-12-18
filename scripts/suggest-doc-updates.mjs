@@ -1,172 +1,119 @@
-import { listDocuments, resolveDocMetadata } from './doc-discovery.mjs';
-import { readFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, existsSync } from 'node:fs';
+import { currentGuides } from './doc-discovery.mjs';
 import { parseGitStatus, statusArgs, changedPaths } from './git-status.mjs';
-import { metadataArrayIssues } from './doc-metadata-fields.mjs';
-import { suggestDocs } from './doc-suggestions.mjs';
+import { STARTER_CONTENT_MANAGED_FILES, STARTER_SOURCE_OVERRIDES } from './starter-manifest.mjs';
 
-const ROOT = process.cwd();
-
-function main() {
-  const { files: argvFiles, json, filesFrom } = parseArgs(process.argv.slice(2));
-  const changedFiles = filesFrom || argvFiles.length > 0 ? argvFiles : getChangedFilesFromGit();
-
-  if (changedFiles.length === 0) {
-    const message = {
-      changedFiles: [],
-      inferredScopes: [],
-      inferredTriggers: [],
-      directHits: [],
-      propagatedHits: [],
-      skipped: [],
-      metadataErrors: [],
-      note: 'No changed files detected.',
-    };
-    if (json) {
-      console.log(JSON.stringify(message, null, 2));
-    } else {
-      console.log('No changed files detected.');
-    }
-    return;
-  }
-
-  const result = suggestDocs(changedFiles, collectDocs());
-  printSuggestions(result, json);
-}
-
-function normalizePath(value) {
-  return value.replaceAll('\\', '/');
-}
-
-function parseArgs(argv) {
-  const files = [];
-  let json = false;
-  let filesFrom = false;
-
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
+function inputs(args) {
+  const paths = [];
+  const terms = new Set();
+  let explicit = false;
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
     if (arg === '--json') {
-      json = true;
       continue;
     }
-    if (arg === '--files-from') {
-      const file = argv[++i];
-      if (!file) {
-        throw new Error('--files-from requires a JSON file.');
+    if (arg === '--term') {
+      if (!args[++i]) {
+        throw new Error('Provide a field, command or identifier after --term');
       }
-      const entries = JSON.parse(readFileSync(file, 'utf8'));
-      if (!Array.isArray(entries) || entries.some((entry) => typeof entry !== 'string')) {
-        throw new Error('--files-from requires a JSON string array.');
+      terms.add(args[i]);
+    } else if (arg === '--files-from') {
+      const files = JSON.parse(readFileSync(args[++i], 'utf8'));
+      if (!Array.isArray(files) || files.some((file) => typeof file !== 'string')) {
+        throw new Error('Expected a JSON array of paths');
       }
-      files.push(...entries);
-      filesFrom = true;
-      continue;
+      paths.push(...files);
+      explicit = true;
+    } else {
+      paths.push(arg);
+      explicit = true;
     }
-    if (arg === '--files') {
-      const next = argv[i + 1] ?? '';
-      files.push(
-        ...next
-          .split(',')
-          .map((value) => value.trim())
-          .filter(Boolean)
-      );
-      i += 1;
-      continue;
-    }
-    files.push(arg);
   }
-
-  return { files: files.map(normalizePath), json, filesFrom };
+  if (!explicit && !terms.size) {
+    const status = execFileSync('git', statusArgs, {
+      encoding: 'utf8',
+      maxBuffer: 8 * 1024 * 1024,
+    });
+    paths.push(...changedPaths(parseGitStatus(status)));
+  }
+  return { paths: new Set(paths.map((p) => p.replaceAll('\\', '/').replace(/^\.\//, ''))), terms };
 }
 
-function getChangedFilesFromGit() {
-  const result = spawnSync('git', statusArgs, { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
-  if (result.error) {
-    throw result.error;
+// Look at both sides of changes so removed fields remain discoverable.
+function changedSettings(paths) {
+  const config = [...paths].filter((file) =>
+    /^(?:packages\/theme\/src\/project\/(?:defaults|schema)|src\/settings\/[\w-]+)\.ts$/.test(file)
+  );
+  if (!config.length) {
+    return [];
   }
-  if (result.status !== 0) {
-    throw new Error(result.stderr.trim() || 'Failed to read git status.');
-  }
-  return changedPaths(parseGitStatus(result.stdout));
+  const patch = execFileSync('git', ['diff', '--no-ext-diff', '-U0', 'HEAD', '--', ...config], {
+    encoding: 'utf8',
+  });
+  return [...patch.matchAll(/^[+-]\s*([a-z]\w*[A-Z]\w*)\??:/gm)].map((match) => match[1]);
 }
 
-function collectDocs() {
-  const files = listDocuments(ROOT);
-  const docs = [];
-  const metadataErrors = [];
-
+function references(paths, terms) {
+  const files = new Set([...currentGuides(), ...STARTER_CONTENT_MANAGED_FILES]);
+  files.delete('CHANGELOG.md');
+  const aliases = Object.entries(STARTER_SOURCE_OVERRIDES)
+    .filter(([, source]) => paths.has(source))
+    .map(([destination]) => destination);
+  const needles = [
+    ...terms,
+    ...aliases,
+    ...[...paths].filter((file) => file && !/\.mdc?$/.test(file)),
+  ];
+  const matches = [];
   for (const file of files) {
-    const parsed = resolveDocMetadata(ROOT, file);
-    if (!parsed.ok) {
-      metadataErrors.push({
-        file,
-        reason: parsed.reason,
-        error: parsed.error ?? null,
-      });
+    if (!existsSync(file)) {
       continue;
     }
-    const issues = metadataArrayIssues(parsed.data);
-    if (issues.length) {
-      metadataErrors.push({ file, reason: 'invalid-metadata', error: issues.join(', ') });
-      continue;
+    const text = readFileSync(file, 'utf8');
+    const reference = needles.find((term) => term !== file && text.includes(term));
+    if (reference) {
+      matches.push({ file, reference });
     }
-    docs.push({ file, metadata: parsed.data });
   }
-
-  return { docs, metadataErrors };
+  return matches;
 }
 
-function printSuggestions(result, json) {
-  const { changedFiles, directHits, propagatedHits, skipped, metadataErrors } = result;
-  if (json) {
-    console.log(JSON.stringify(result, null, 2));
-    return;
+function printGroups(matches) {
+  const groups = new Map();
+  for (const { file, reference } of matches) {
+    const group = file
+      .replace(/^README(?:\.[\w-]+)?\.md$/, 'README*.md')
+      .replace(/^src\/content\/blog\/[^/]+\//, 'src/content/blog/*/');
+    const key = `${group} (${reference})`;
+    groups.set(key, (groups.get(key) ?? 0) + 1);
   }
-
-  console.log('Changed files:');
-  for (const file of changedFiles) {
-    console.log(`- ${file}`);
-  }
-
-  console.log('\nInferred scopes:');
-  for (const scope of result.inferredScopes) {
-    console.log(`- ${scope}`);
-  }
-
-  console.log('\nInferred triggers:');
-  for (const trigger of result.inferredTriggers) {
-    console.log(`- ${trigger}`);
-  }
-
-  console.log('\nDirect-hit docs:');
-  if (directHits.length === 0) {
-    console.log('- (none)');
-  } else {
-    for (const item of directHits) {
-      console.log(`- ${item.file}: ${item.reason}`);
-    }
-  }
-
-  console.log('\nPropagated docs:');
-  if (propagatedHits.length === 0) {
-    console.log('- (none)');
-  } else {
-    for (const item of propagatedHits) {
-      console.log(`- ${item.file}: ${item.reason}`);
-    }
-  }
-
-  console.log('\nSkipped docs:');
-  for (const item of skipped) {
-    console.log(`- ${item.file}: ${item.reason}`);
-  }
-
-  if (metadataErrors.length > 0) {
-    console.log('\nMetadata errors:');
-    for (const item of metadataErrors) {
-      console.log(`- ${item.file}: ${item.reason}${item.error ? ` (${item.error})` : ''}`);
-    }
+  for (const [key, count] of groups) {
+    console.log(`- ${key}${count > 1 ? ' × ' + count : ''}`);
   }
 }
 
-main();
+const args = process.argv.slice(2);
+const { paths, terms } = inputs(args);
+if (args.every((arg) => arg === '--json') || args.includes('--files-from')) {
+  for (const key of changedSettings(paths)) {
+    terms.add(key);
+  }
+}
+const changedDocs = [...paths].filter((file) => /\.mdc?$/.test(file));
+const matches = paths.size || terms.size ? references(paths, terms) : [];
+if (args.includes('--json')) {
+  console.log(
+    JSON.stringify({ changedFiles: [...paths], terms: [...terms], changedDocs, matches }, null, 2)
+  );
+} else {
+  console.log(
+    `${paths.size} changed paths, ${changedDocs.length} edited documents. References to review:`
+  );
+  printGroups(matches);
+  if (!matches.length) {
+    console.log(
+      'No literal references. Check behavior changes and try --term with the old field or command.'
+    );
+  }
+}

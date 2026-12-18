@@ -7,8 +7,8 @@ html body.data-terminal-page {
   position: relative;
   flex: 0 0 auto;
   margin: 0;
-  padding: clamp(16px, 1.7vw, 30px);
-  padding-bottom: clamp(28px, 2.4vw, 42px);
+  padding: clamp(14px, 1.5vw, 27px);
+  padding-bottom: clamp(25px, 2.2vw, 38px);
   border: 1px solid #414b45;
   border-radius: 12px 12px 0 0;
   background:
@@ -46,7 +46,7 @@ html body.data-terminal-page {
 .data-terminal-page .dt-crt-glass > .dt-system {
   border: 0;
   border-radius: 0;
-  padding: 0 6px 6px;
+  padding: 0 0 6px;
   background: transparent;
   box-shadow: none;
   text-shadow: 0 0 4px #53ff921a;
@@ -64,7 +64,7 @@ html body.data-terminal-page {
 }
 .dt-crt-glass::before {
   background:
-    radial-gradient(ellipse 82% 140px at 50% -45px, #c7ffe522, transparent 100%),
+    radial-gradient(ellipse 82% 200px at 50% -45px, #68f3ad12, transparent 100%),
     radial-gradient(ellipse 94% 54% at 50% 48%, transparent 76%, #0004 100%),
     linear-gradient(115deg, #d5ffe908, transparent 29% 75%, #a6ffd504);
   box-shadow:
@@ -83,7 +83,7 @@ html body.data-terminal-page {
 }
 @media (max-width: 720px) {
   .data-terminal-page .dt-crt-machine {
-    padding: 10px 8px 24px;
+    padding: 9px 7px 22px;
     border-radius: 9px 9px 0 0;
   }
   .data-terminal-page .dt-crt-glass {

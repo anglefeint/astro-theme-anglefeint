@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://demo.anglefeint.com/ko/">
-    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint — Matrix / Cyberpunk / Hacker / AI" width="1600" />
+    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint" width="1600" />
   </a>
 </p>
 
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="#ai-assistant">AI 도우미</a> · <a href="#installation">설치</a> · <a href="#setup">사이트 설정</a> · <a href="#writing">글 쓰기</a> · <a href="#upgrade">업그레이드</a> · <a href="#deployment">빌드·배포</a>
+  <a href="#installation">설치</a> · <a href="#ai-assistant">AI 도우미</a> · <a href="#setup">사이트 설정</a> · <a href="#writing">글 쓰기</a> · <a href="#upgrade">업그레이드</a> · <a href="#deployment">빌드·배포</a>
 </p>
 
 <p align="center">
@@ -31,12 +31,6 @@
 </p>
 
 [튜토리얼 목차](https://demo.anglefeint.com/ko/blog/start-here/) · [설정 참고 문서](https://demo.anglefeint.com/ko/blog/config-reference/)
-
-<a id="ai-assistant"></a>
-
-## AI 도우미와 협업하기
-
-AI에게 블로그 편집을 맡기기 전에 새 프로젝트의 [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md)를 먼저 읽도록 요청하세요.
 
 <a id="installation"></a>
 
@@ -52,11 +46,14 @@ npm run dev
 
 의존성 설치 질문에 **Yes**를 선택하고 터미널에 표시된 주소를 여세요. 설치를 건너뛰었다면 시작 전에 `npm install`을 실행하세요. 템플릿에 AI 지침이 포함되어 있어 `--no-ai`로 일반 지침 생성을 건너뜁니다.
 
+<a id="ai-assistant"></a>
+AI에게 블로그 편집을 맡기기 전에 새 프로젝트의 [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md)를 먼저 읽도록 요청하세요.
+
 <a id="setup"></a>
 
 ## 2. 첫 설정: 내 정보로 바꾸기
 
-`src/settings/site.ts`(이전 단일 파일 프로젝트는 `src/site.config.ts`)에서 `site`를 수정하고 나머지 필드와 import는 유지하세요. 새 블로그는 WebMCP와 ARD가 기본으로 켜져 있습니다. 기존 프로젝트에는 필요한 설정만 추가하세요.
+`src/settings/site.ts`에서 기존 `site` 객체를 수정하세요.
 
 ```ts
 export const site = {
@@ -148,35 +145,24 @@ npm run new-page -- projects
 
 ### DL Data
 
-새 스타터에는 편집 가능한 주제 4개와 자료 45개가 있습니다. 일반 업그레이드는 기존 자료를 변경하지 않습니다. 주제별 자료, 보기 및 번역은 `src/settings/dl-data/` 아래 JSON 파일 하나에 저장합니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics` 배열로 순서를 정합니다. 번역이 없으면 원문을 표시합니다.
-
-JSON 주제를 지원하는 버전으로 업데이트한 후 미리 보고 필요한 경우 가져오세요. 기존 파일은 건너뜁니다. 개발 서버를 다시 시작하세요.
-
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
-```
+`src/settings/dl-data/`의 JSON 파일 하나가 주제 하나입니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics`에서 메뉴 순서를 정하세요.
 
 <a id="upgrade"></a>
 
 ## 7. 기존 블로그 업그레이드
 
-먼저 Git 커밋 등으로 변경을 저장하고 dev·preview를 멈추세요. 기존 프로젝트 루트에서 호환성을 검사한 다음 업그레이드합니다.
+변경 사항을 저장하고 로컬 서버를 중지하세요. 호환성을 확인한 뒤 업그레이드하세요.
 
 ```bash
 npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-업그레이드 도구는 독립형 스키마 1 프로젝트에서 npm, pnpm, Yarn 1, Yarn 4(`node_modules`), Bun(`bun.lock`, Node.js 런타임)을 지원합니다. 해당 잠금 파일 하나만 사용하세요. `--check`는 사전 점검용입니다. 중단 후에는 변경 사항을 저장하고 복구 내용을 확인한 뒤 승인하세요.
+사이트를 별도로 백업하세요. `.anglefeint/backups/`에는 의존성 파일만 저장됩니다. 업그레이드가 중단되면 복구 내용을 먼저 확인하세요.
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
-테마 의존성을 업데이트하고 doctor를 실행하며 글·설정·음악·이미지·사용자 페이지를 유지합니다. 의존성 파일 두 개를 `.anglefeint/backups/`에 보관하지만 전체 사이트 백업은 아닙니다. 설치·검사 실패 시 복구하고 이전 의존성 재설치를 시도합니다. 실패 후 남은 `dist/`를 배포하지 마세요.
-
-0.27 이전 복사형 골격은 별도 starter를 만들고 기존 프로젝트를 유지하며 개인 콘텐츠·자원을 옮겨야 합니다. 제자리 업그레이드는 안 됩니다. 이전 표준 라우트·adapter 구현은 복사하지 마세요.
-
-[기존 프로젝트 업그레이드](https://demo.anglefeint.com/ko/blog/starter-guide-1-configure-your-site/) · [업그레이드 가이드](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [버전 기록](https://github.com/anglefeint/astro-theme-anglefeint/releases)
+[업그레이드 가이드](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [버전 기록](https://github.com/anglefeint/astro-theme-anglefeint/releases)
 
 <a id="deployment"></a>
 
@@ -189,13 +175,11 @@ npm run doctor
 npm run preview
 ```
 
-첫 정적 호스팅 배포에서는:
-
 1. `site.url` 또는 `PUBLIC_SITE_URL`을 정식 주소로 정하고 소스·원본·생성 파일을 커밋하세요.
 2. 플랫폼 빌드 명령은 `npm run build`, 출력은 `dist`입니다. 수동 업로드는 성공적으로 빌드한 **dist의 전체 내용**을 올리세요.
-3. `_astro/`, `_agents/`, `.well-known/`, `pagefind/`, `_social/`, 공개 텍스트 등 전체 산출물을 유지하고 HTML만 올리지 마세요.
-4. 도메인 루트와 디렉터리 index 라우트를 사용하세요. 임의 하위 경로는 추가 조정이 필요하며 Astro base만으로 전체 지원이 되지 않습니다.
-5. 플랫폼에 따라 도메인·HTTPS를 연결하고 홈·글·언어·이미지·검색을 확인하세요.
+
+3. 도메인 루트와 디렉터리 index 라우트를 사용하세요. 임의 하위 경로는 추가 조정이 필요하며 Astro base만으로 전체 지원이 되지 않습니다.
+4. 플랫폼에 따라 도메인·HTTPS를 연결하고 홈·글·언어·이미지·검색을 확인하세요.
 
 [내 도메인에 블로그 배포하기](https://demo.anglefeint.com/ko/blog/starter-guide-deployment/)
 
@@ -216,7 +200,7 @@ npm run preview
 
 ## 미리보기
 
-![Anglefeint — Four cinematic worlds](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
 

@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 [Zurück zum Konfigurationsverzeichnis](/de/blog/config-reference/). Dieser Artikel beschreibt tatsächlich verwendete Startseitenfelder. Er ändert keinen Theme-Code und behandelt persönliche Demo-Werte nicht als Vorgaben.
 
-Ersetze `<Sprachcode>` durch einen aktiven Projektcode. Die Beispiele verwenden de und ändern nur Deutsch, nicht die anderen Sprachen oder deren Aktivierung. Vereinige alle Ausschnitte mit dem bestehenden defineThemeConfig in `src/site.config.ts` und erhalte weitere Felder in theme, i18n und site.
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ## 1. Großer Titel, Einführung und Metabeschreibung
 
@@ -70,13 +70,13 @@ Hier nur der Startseitenbezug: site.title ist der letzte Titel-Fallback ohne gü
 ### `theme.homeLatestCount`
 
 - **Typ:** `number`.
-- **Theme-Standard:** `3`.
 - **Wirkung:** Zeigt die ersten N Artikel der aktuellen Sprache nach absteigendem pubDate. Bei weniger Inhalten nur vorhandene; die Zählung nennt tatsächliche Anzahl/Gesamtanzahl der Sprache.
 - **Status und Grenzen:** wirksam; derzeit direktes Array-slice ohne besondere positive-Ganzzahl-Prüfung. Verwende sinnvolle positive Ganzzahlen, keine negativen Werte, Brüche, NaN oder Infinity. `0` ergibt eine leere Liste mit „keine Artikel“, auch bei vorhandenen Artikeln. Es verbirgt nicht den ganzen Bereich.
 - **Unabhängiger Umfang:** Ändert weder Blog-Listenseitengröße noch die höchstens drei Fragment-Vorschauen.
 
 ```ts
-theme: { homeLatestCount: 5 },
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
 ```
 
 Titel, Daten und Zusammenfassungen kommen aus Artikeln und sind keine Unterfelder hiervon. Die Startseite ergänzt fehlende Inhalte nicht automatisch aus anderen Sprachen.

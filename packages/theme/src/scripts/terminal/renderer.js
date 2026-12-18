@@ -118,40 +118,25 @@ function createRow(make, line, colors) {
   return row;
 }
 
-function mountHost(host) {
-  const doc = host.ownerDocument;
-  const previousStyle = host.style.cssText;
-  const previousClass = host.className;
-  const previousStatic = host.getAttribute('data-terminal-static');
-  const previousPaused = host.getAttribute('data-terminal-paused');
-  // Existing canvas hosts remain valid mounting points without acquiring a 2D context.
-  const legacyCanvas = host.tagName === 'CANVAS';
-  const previousHidden = host.hidden;
-  const root = legacyCanvas ? doc.createElement('div') : host;
+function mountHost(root) {
+  const previousStyle = root.style.cssText;
+  const previousClass = root.className;
+  const previousStatic = root.getAttribute('data-terminal-static');
+  const previousPaused = root.getAttribute('data-terminal-paused');
   root.classList.add('terminal-output', 'terminal-backdrop__content');
-  if (legacyCanvas) {
-    host.insertAdjacentElement('afterend', root);
-    host.hidden = true;
-  }
-
   return {
     root,
     restore() {
-      if (legacyCanvas) {
-        root.remove();
-        host.hidden = previousHidden;
-      } else {
-        root.style.cssText = previousStyle;
-        root.className = previousClass;
-        for (const [name, value] of [
-          ['data-terminal-static', previousStatic],
-          ['data-terminal-paused', previousPaused],
-        ]) {
-          if (value === null) {
-            root.removeAttribute(name);
-          } else {
-            root.setAttribute(name, value);
-          }
+      root.style.cssText = previousStyle;
+      root.className = previousClass;
+      for (const [name, value] of [
+        ['data-terminal-static', previousStatic],
+        ['data-terminal-paused', previousPaused],
+      ]) {
+        if (value === null) {
+          root.removeAttribute(name);
+        } else {
+          root.setAttribute(name, value);
         }
       }
     },

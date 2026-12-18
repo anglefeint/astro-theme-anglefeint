@@ -1,22 +1,10 @@
----
-doc_id: refactoring_zh_cn
-doc_role: internal-guide
-doc_purpose: 主题模块重构执行计划与验证记录。
-doc_scope: [architecture, agent-workflow]
-update_triggers: [architecture-change, workflow-change]
-source_of_truth: false
-depends_on: [docs/REFACTORING.md]
----
-
 # 模块化重构计划
+
+> 本计划已归档。新任务参照[现行工作流](../../docs/AI_WORKFLOW.md)。
 
 [英文原文](../../docs/REFACTORING.md) · [AGENTS](../../AGENTS.md) · [CONTRIBUTING](../../CONTRIBUTING.md) · [Validation](../../docs/VALIDATION_POLICY.md) · [Doc sync](../../docs/DOC_SYNC_WORKFLOW.md)
 
 **已完成。** 第 73 步结束本次集中重构。后续在日常维护中按实际收益精简，详见[收尾决定](#closeout)。
-
-这份计划可随证据调整。保持编号稳定，拆分时用 A/B 后缀。发现依赖、风险或测试缺口时，记录日期、原因、影响和下一步，同步两种语言。结构重构逐模块进行。已评审且适用相同安全检查的风格变更可跨模块批量处理。保留已有工作区改动。
-
-先读调用方、依赖、打包路径和测试，固定 API、输出顺序、失败行为与资源归属。先补缺失的行为测试，再改实现。比较前后指标、定向测试和输出，按需构建，页面变动在本地检查交互。按验证策略执行，线上验收由用户负责，不自动提交或发布。
 
 | Phase | Step | 工作范围                                           | 状态 |
 | ----- | ---- | -------------------------------------------------- | ---- |
@@ -467,6 +455,8 @@ ESLint 通过。Astro 检查 789 个文件，零错误、零警告，保留两�
 标准 ESLint、210 项定向测试、文档检查与格式检查通过。生产构建生成 2,097 页，索引 1,421 份文档。Astro 检查 803 个文件，错误、警告、提示均为零。本地检查首页、About 和 Oracle、Decoder、文章、碎片与 DL Data。图片预览使用页面内临时插入的本地图片。未运行自动化浏览器套件、线上验收、真实提交、上传或发布。
 
 ## 72 · 2026-12-16
+
+此节为历史记录。当前测试直接比较渲染行为，详见[测试维护说明](../../docs/VALIDATION_POLICY.md#test-maintenance)。
 
 本步取代第 71 步保留旧渲染实现的决定。在修改运行代码前，用固定随机输入记录当前代码雨、白兔和数字揭示动画的绘制结果。删除三份旧实现前后，25 项渲染测试均通过。后续优化沿用[绘制指令摘要和行为断言](../../docs/REUSABLE_EFFECTS.md)，预期结果变化时先核对具体绘制差异。
 

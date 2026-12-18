@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 import test from 'node:test';
-import { resolveSiteUrl } from '../scripts/resolve-site-url.mjs';
+import { resolveSiteUrl } from '../packages/theme/src/project/site-url.mjs';
 
 test('site origin follows dotenv mode and process override without mutating the environment', async () => {
   const directory = await mkdtemp(path.join(tmpdir(), 'anglefeint-site-url-'));

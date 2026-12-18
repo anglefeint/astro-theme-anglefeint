@@ -8,17 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
-入門ガイドの第1 / 8回です。[全ガイドの順序](/ja/blog/starter-guide-1-configure-your-site/#tutorial-order) · [設定リファレンスを項目別に調べる](/ja/blog/config-reference/)。
-
-この記事では、自分のパソコンでブログを起動し、サイト名、ホームの紹介文、連絡先を変更して、記事を書く場所を確認します。音楽、コメント、ページのカスタマイズは、必要になってから設定できます。
-
-すでに Anglefeint のプロジェクトがある場合は、そのプロジェクトの設定を直接編集してください。テーマの更新は末尾の「既存プロジェクトの更新」を参照し、ブログを新しくインストールし直す必要はありません。
-
 <a id="tutorial-order"></a>
 
 ## 8本のガイドの読み方
-
-初めて使う場合は、次の順序で読み進められます。Fragments、コメント、多言語の調整は任意であり、インストールを完了するために有効にする必要はありません。このガイドを読むためにプロジェクトの既定言語を変更する必要もありません。言語を変えたいときに該当章を参照してください。あとで特定の項目だけを変更したいときは、[設定リファレンス総合案内](/ja/blog/config-reference/)から探せます。
 
 | 順序 | ガイド                                                                                       | できるようになること                                              |
 | ---- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -30,8 +22,6 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 | 6    | [読者がコメントできるようにする](/ja/blog/starter-guide-4-giscus-comments/)                  | Giscus を接続し、記事・Fragments・翻訳間の議論の対応を選びます。  |
 | 7    | [より多くの言語の読者に届ける](/ja/blog/starter-guide-languages/)                            | 必要な言語を選び、ホームの URL を調整し、翻訳を追加します。       |
 | 8    | [自分のドメインでブログを公開する](/ja/blog/starter-guide-deployment/)                       | ビルド結果を確認し、全ファイルを配備してドメインを設定します。    |
-
-各記事の冒頭や末尾からいつでもこの目次に戻り、次の手順や必要な内容を探せます。
 
 ## 1. インストールしてブログを開く
 
@@ -58,9 +48,9 @@ npm run dev
 
 ## 2. サイト情報とホームの文面を自分のものにする
 
-新しい starter は `src/site.config.ts` を統一エントリーに保ち、編集用の設定を `src/settings/` に分けています。**まず `src/settings/site.ts` でサイト名、著者、ドメイン、説明を変更してください。**
+`src/settings/site.ts` の既存の `site` を編集します。
 
-次の例に沿って既存の `site` オブジェクトを編集し、import と型注釈は残します。機能は `src/settings/theme.ts`、SNS は `social.ts`、音楽は `music.ts`、言語・ホーム・About の文面は `locales/<locale>.ts` にあります。従来の単一ファイル構成は `src/site.config.ts` の既存 `site` をそのまま編集でき、移行は不要です。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ```ts
 export const site = {
@@ -89,14 +79,9 @@ export const site = {
 ホームに表示する紹介文とメタ説明は、対応する言語の設定で指定します。次はプロジェクト既定の英語ホームの例です。既存の設定オブジェクトに `i18n` を追加・統合し、同名のオブジェクトがあれば該当項目だけを変更してください。
 
 ```ts
-i18n: {
-  locales: {
-    en: {
-      site: { hero: 'Notes on projects, reading and everyday life.' },
-      messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
-    },
-  },
-},
+// src/settings/locales/en.ts → en
+site: { hero: 'Notes on projects, reading and everyday life.' },
+messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
 ```
 
 `i18n.locales.en.site.hero` は英語ホームの大見出しの下に表示する紹介文、`messages.siteDescription` は SEO 説明を制御します。前者を `''` にすると表示文だけを空にでき、後者は消えません。en をほかの有効な言語コードに変えるとその言語の文面を変更できます。既定言語の変更や他言語への自動翻訳は行いません。
@@ -104,6 +89,7 @@ i18n: {
 ホームの大見出しは既定でサイト名を使います。別の見出しにする場合は、同じ `en.site` 内に `homeTitle` を追加し、既存の `hero` を残してください。
 
 ```ts
+// src/settings/locales/en.ts → en
 site: {
   homeTitle: "Lin's Digital Garden",
   hero: 'Notes on projects, reading and everyday life.',
@@ -117,9 +103,8 @@ site: {
 既存の設定オブジェクトに `social.links` を追加または編集し、`yourname` を実際のアカウントに置き換えます。
 
 ```ts
-social: {
-  links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
-},
+// src/settings/social.ts → social
+links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
 ```
 
 各リンクには `href`（移動先 URL）と `label`（アクセシブルな名前）を指定し、`icon` は任意の内蔵アイコン名です。対応する内蔵名は `github`、`twitter`、`mastodon`、`youtube`、`bluesky`、`linkedin`、`discord`、`telegram`、`instagram`、`facebook`、`whatsapp`、`line` です。
@@ -179,7 +164,7 @@ npm run preview
 
 `preview` はビルド済みの `dist/` 内の静的サイトを開きます。ターミナルに表示された URL にアクセスしてください。インターネットへの公開は行いません。記事検索はビルド後のプレビューで確認する必要があり、`dev` にリアルタイム全文検索はありません。`Ctrl+C` でプレビューを停止します。
 
-公開時のホスティングサービスのビルドコマンドは `npm run build`、出力先は `dist` で、その全ファイルを配備します。ローカル画像の追加・変更後は、dev または doctor をローカルで実行し、元画像と生成された `src/assets/blog/covers/` 全体をコミットしてください。通常の build と doctor は、CI でも有効な画像ソースから不足・期限切れ・破損した派生画像だけを補い、正しい既存ファイルは再利用します。元画像の欠落や不正なパスはエラーになります。設定同期と明示的な `prepare-covers --check` は読み取り専用の検証です。build／CI doctor の自動準備は 0.36.2 以降で利用できます。npm 0.36.1 では dev または `prepare-covers` で先に準備します。詳細は[画像ガイド](/ja/blog/starter-guide-images/)を参照してください。内容や設定を変更したら再ビルドと再配備が必要です。
+[`npm run build` → `dist/`](/ja/blog/starter-guide-deployment/)
 
 ## 既存プロジェクトの更新
 
@@ -195,13 +180,13 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-0.47.0 の更新ツールは単独のスキーマ 1 プロジェクトで npm、pnpm、Yarn 1、Yarn 4（`node_modules`）、Bun（`bun.lock`、Node.js で実行）に対応します。対応するロックファイルは 1 つだけ必要です。`--check` は事前確認専用です。中断後は変更を保存し、復元内容を確認してから実行してください。
+更新ツールは単独のスキーマ 1 プロジェクトで npm、pnpm、Yarn 1、Yarn 4（`node_modules`）、Bun（`bun.lock`、Node.js で実行）に対応します。対応するロックファイルは 1 つだけ必要です。`--check` は事前確認専用です。中断後は変更を保存し、復元内容を確認してから実行してください。
 
 更新ツールはテーマ依存関係を更新して doctor を実行し、記事、設定、音楽、画像、独自ページを書き換えません。`package.json` と 対応するロックファイル は `.anglefeint/backups/` に保存されますが、サイト全体のバックアップではありません。インストールまたは doctor が失敗するとこの2ファイルを復元して元の依存関係の再インストールを試みます。それも失敗したらターミナルのエラーに従って依存関係を直し、`npm run doctor` を成功させてください。古いビルド結果は復元されないため、失敗後の `dist/` は配備しないでください。
 
 Node.js、Astro、starter schema に互換性がなければ停止し、Astro を自動移行しません。`--to` で互換性のある具体的なテーマバージョンを指定できますが、自動ダウングレードには対応しません。変更点は [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases)を参照してください。更新成功後はすでにビルド済みなので、直接 `npm run preview` で確認して通常どおり配備できます。直後に再ビルドする必要はありません。
 
-0.27 より前のコピー式の旧構成は、そのまま自動更新できません。別ディレクトリにこの記事の手順で新しい starter を作り、旧プロジェクトを残したまま記事と素材を移し、個人設定の値を新しい `src/site.config.ts` に統合してください。旧標準ルート、adapter、defaults/schema/runtime の補助ファイルはコピーしないでください。記事の slug、言語別パス、音楽・画像 URL、ドメイン・ホスティング設定を確認してからローカルチェックと配備を行います。
+[UPGRADING.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md)
 
 ## ガイドと設定リファレンス
 

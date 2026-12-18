@@ -4,7 +4,7 @@ title: '설정 사전: Decoder'
 subtitle: '독립 디코더 페이지, About 내장 도구와 더 읽기 카드입니다.'
 description: '실제 코드로 Decoder 스위치, 텍스트·작업 문구, 읽기 목록·표지의 기본값, 제한, 현재 적용 범위를 조회합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -29,8 +29,6 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | 읽기 카드·헌사               | 있음                    | 없음                                             |
 | 도구 공통 문구               | messages.decoder        | messages.decoder                                 |
 | 제목·입구                    | messages.decoderPage 등 | About sidebar.decryptor / modals.decryptor.title |
-
-About의 구형 header, keysLabel, currentPassphraseLabel, masterKeyLabel, transientKeyLabel은 타입만 받으며 읽지 않습니다. [About 도구](/ko/blog/config-about/#modal-fields)를 참고하세요. 이 필드로 페이지를 바꿀 수 없습니다.
 
 <a id="text-messages"></a>
 
@@ -202,7 +200,7 @@ i18n: {
 
 ## 설정 병합 예시
 
-`src/site.config.ts`의 기존 `defineThemeConfig({...})`에 넣고 import·export·개인 설정을 유지하며 theme·i18n을 중복 생성하지 마세요. 한국어만 덮어쓰고 다른 언어는 자체 설정·대체값을 따릅니다. [다국어 가이드](/ko/blog/starter-guide-languages/)를 참고하세요.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableDecoderPage: true },
@@ -246,4 +244,4 @@ i18n: {
 - **네트워크·개인정보:** 디코딩은 RPC·입력 업로드를 하지 않습니다. 모듈·스타일·이미지·통계는 네트워크를 쓸 수 있으므로 로컬 처리는 전체 오프라인을 뜻하지 않습니다. 복사는 브라우저 클립보드가 필요하며 내보내기에는 현재 원래 입력·출력이 들어갑니다.
 - **UI 기본:** 텍스트·자동 인식으로 시작하며 체계 EVM, Bitcoin Mainnet입니다. defaultTask, defaultFormat, maxSteps, RPC URL, 체인 목록, 예시 입력 목록, 배경 스위치는 없습니다. 동작 줄이기는 시스템 선호입니다.
 
-이 사전의 Decoder 필드는 모두 소비 위치가 있으며 추가 호환 설정은 필요 없습니다. About 구형 미사용은 앞에서 별도 표시했습니다. 문구는 표시 내용이며 알고리즘 인수가 아닙니다. [설정 사전 시작 페이지](/ko/blog/config-reference/)에서 다른 모듈을 보세요.
+문구는 표시 내용이며 알고리즘 인수가 아닙니다. [설정 사전 시작 페이지](/ko/blog/config-reference/)에서 다른 모듈을 보세요.

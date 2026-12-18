@@ -8,8 +8,6 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-Esta es la parte 6 de 8. [Consulta el orden completo](/es/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Busca campos de configuración](/es/blog/config-reference/).
-
 Anglefeint usa Giscus para comentarios, desactivado por defecto. Entradas y fragments tienen controles separados. Comentarios y reacciones se guardan en tus GitHub Discussions configuradas, sin base de datos separada para el blog estático.
 
 Configura el repositorio una vez y elige después si las traducciones comparten discusiones. No edites plantillas ni pegues scripts en cada entrada.
@@ -38,19 +36,18 @@ Depende de conectividad externa Giscus/GitHub. Publicar requiere autorización G
 
 ## 2. Activar comentarios normales de entradas
 
-Combina en el `defineThemeConfig({...})` existente de `src/site.config.ts`:
+Edita el objeto `theme` en `src/settings/theme.ts`.
 
 ```ts
-theme: {
-  comments: {
-    enabled: true,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-    mapping: 'pathname',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  enabled: true,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
+  mapping: 'pathname',
+  lang: '',
 },
 ```
 
@@ -103,16 +100,15 @@ Con comentarios de entradas activos, specific exige term no vacío tras trim; nu
 Para compartir entre chino e inglés conservando separadas entradas distintas, mantiene los campos reales y combina:
 
 ```ts
-theme: {
-  comments: {
-    // Conserva enabled: true y tus valores de repo, repoId, category y categoryId.
-    shareAcrossLocales: true,
-    mapping: 'specific',
-    term: '',
-    number: '',
-    strict: '1',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  // Conserva enabled: true y tus valores de repo, repoId, category y categoryId.
+  shareAcrossLocales: true,
+  mapping: 'specific',
+  term: '',
+  number: '',
+  strict: '1',
+  lang: '',
 },
 ```
 
@@ -135,18 +131,17 @@ Antes de cambiar, guarda repositorio, categoría, mapping, term, number y strict
 Para comentar solo fragments, proporciona la misma conexión y establece:
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    enabled: false,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  enabled: false,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

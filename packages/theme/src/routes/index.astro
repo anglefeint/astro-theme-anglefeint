@@ -14,7 +14,7 @@ const locale = DEFAULT_LOCALE;
 const shouldRedirect = shouldRedirectRootToDefaultLocale();
 const allPosts = shouldRedirect ? [] : await getCollection('blog');
 const localizedPosts = postsForLocale(allPosts, locale);
-const latestPosts = shouldRedirect ? [] : localizedPosts.slice(0, THEME.HOME_LATEST_COUNT);
+const latestPosts = shouldRedirect ? [] : localizedPosts.slice(0, THEME.homeLatestCount);
 const redirectHref = getDefaultLocaleHomePath();
 ---
 

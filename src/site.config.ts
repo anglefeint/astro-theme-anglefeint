@@ -25,5 +25,5 @@ export type {
 export { DEFAULT_ABOUT_CONFIG, defineThemeConfig } from '@anglefeint/astro-theme/config';
 export { normalizeI18nConfig } from '@anglefeint/astro-theme/config';
 
-// Resolve defaults once. Legacy inline configuration is still supported here.
+// Resolve defaults once.
 export const THEME_CONFIG = defineThemeConfig({ site, analytics, theme, social, i18n });

@@ -19,6 +19,6 @@ export function fragmentCard(entry: CollectionEntry<'fragments'>, locale: Locale
     site: SITE_TITLE,
     locale,
     label: getMessages(locale).fragments.title,
-    showCredits: THEME.FOOTER?.SHOW_CREDITS ?? true,
+    showCredits: THEME.footer.showCredits,
   };
 }

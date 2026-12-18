@@ -1,3 +1,4 @@
+import { defaults } from './scaffold/project-config.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 import { defineMdastPlugin } from 'satteri';
 import katex from 'katex';
@@ -33,7 +34,7 @@ function mathPlugin() {
 }
 
 /** Shared by Astro Markdown and MDX. Math is enabled unless explicitly disabled. */
-export default function markdown({ enabled = true, fragmentImages } = {}) {
+export default function markdown({ enabled = defaults.theme.math.enabled, fragmentImages } = {}) {
   if (typeof enabled !== 'boolean') {
     throw new TypeError('theme.math.enabled must be a boolean.');
   }

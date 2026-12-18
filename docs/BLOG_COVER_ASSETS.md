@@ -1,27 +1,3 @@
----
-doc_id: blog_cover_assets
-doc_role: reference
-doc_purpose: Persistent blog covers and Fragment images, automatic build preparation and explicit read-only validation.
-doc_scope: [architecture, visual-system, starter-sync, validation]
-update_triggers: [architecture-change, script-change, visual-change, package-change]
-source_of_truth: true
-depends_on:
-  [
-    packages/theme/src/covers/prepare.mjs,
-    packages/theme/src/covers/sources.mjs,
-    packages/theme/src/covers/cache.mjs,
-    packages/theme/src/covers/integration.mjs,
-    packages/theme/src/covers/card-tones.mjs,
-    packages/theme/src/covers/project.mjs,
-    packages/theme/src/covers/fragment-sources.mjs,
-    packages/theme/src/covers/fragment-markdown.mjs,
-    packages/theme/src/covers/fragment-render.mjs,
-    packages/theme/src/covers/responsive.mjs,
-    packages/theme/src/utils/blog-cover.ts,
-    scripts/starter-manifest.mjs,
-  ]
----
-
 # Persistent content image assets
 
 The persistent image format was introduced in 0.36.0; see the [delivery record](releases/0.36.0.md) for actual publication status. It is not included in 0.35.0. No new site-config fields or dependency are added. Blog List, tag archives sharing `BlogCards`, the article's main cover, and local Fragment images use the same persistent store. Homepage avatar GIFs, article-body images, related-card images and unrelated media keep their existing processing.
@@ -73,7 +49,7 @@ The existing `prepare-covers` command now prepares these images too. Dev watches
 
 The documented Satteri MDAST plugin replaces supported local image nodes with stable source markers before Astro's image conversion. Feed and Home render those markers using current manifest data and remove them from delivered HTML. This keeps image-only edits fresh without embedding stale hashed URLs in cached Markdown output. Final `img` elements receive srcset/sizes, async decoding and missing width/height; explicit author dimensions remain, with the missing counterpart calculated from the source ratio. The first image of each feed page is eager/high, remaining feed images and homepage thumbnails are lazy. Homepage thumbnails reuse the generated candidates with their own smaller sizes hint. Remote images retain their source and author dimensions; relative vector/animated Markdown images retain Astro's existing path handling.
 
-Feed math CSS is included only if enabled and the current page's rendered cards contain formula markup. Other pages' formulas do not force it onto a plain page. Text, code, comment controls, anchors and pagination remain unchanged. Tests: `tests/fragment-images.unit.test.mjs`, `tests/fragment-images-render.test.mjs`, `tests/fragment-preview-render.test.mjs` and the existing fragments static-render suite.
+Feed math CSS is included only if enabled and the current page's rendered cards contain formula markup. Other pages' formulas do not force it onto a plain page. Text, code, comment controls, anchors and pagination remain unchanged.
 
 ## Module boundaries
 
@@ -121,15 +97,15 @@ Read-only diagnosis: `npx @anglefeint/astro-theme prepare-covers --check`. A che
 
 ## Ownership and technical evidence
 
-| Responsibility                                           | Source                                                                                                                             | Checks                                                                         |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Inventory, recipe, reuse and strict read-only validation | `packages/theme/src/covers/sources.mjs`, `packages/theme/src/covers/prepare.mjs`                                                   | `tests/blog-covers.unit.test.mjs`                                              |
-| Dev hook, virtual data, static asset copy                | `packages/theme/src/covers/integration.mjs`                                                                                        | unit hooks, watcher disposal and isolated static build                         |
-| Native image selection, dimensions and base URLs         | `packages/theme/src/utils/blog-cover.ts`, `components/BlogCards.astro`, `layouts/BlogPost.astro`, `scripts/blogpost/hero/index.js` | `tests/blog-covers-render.test.mjs`, `tests/article-hero-signal.unit.test.mjs` |
-| Fragment source/compiler/HTML boundaries                 | `packages/theme/src/covers/fragment-sources.mjs`, `fragment-markdown.mjs`, `fragment-render.mjs`, `utils/fragment-html.ts`         | `tests/fragment-images.unit.test.mjs`, `tests/fragment-images-render.test.mjs` |
-| Homepage candidate extraction and thumbnails             | `packages/theme/src/utils/fragment-preview.ts`, `layouts/HomePage.astro`, `components/FragmentSignal.astro`                        | `tests/fragment-preview.test.mjs`, `tests/fragment-preview-render.test.mjs`    |
-| Local command and doctor/upgrade preparation             | `packages/theme/src/cli.mjs`                                                                                                       | doctor focused regression and CLI checks                                       |
-| Generated starter content ownership and explicit staging | `scripts/starter-manifest.mjs`, `tools/maintainer/sync-starter.mjs`                                                                | starter focused tests and packed independent validation                        |
+| Responsibility                                           | Source                                                                                                                             | Checks                                                  |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Inventory, recipe, reuse and strict read-only validation | `packages/theme/src/covers/sources.mjs`, `packages/theme/src/covers/prepare.mjs`                                                   | `tests/blog-covers.unit.test.mjs`                       |
+| Dev hook, virtual data, static asset copy                | `packages/theme/src/covers/integration.mjs`                                                                                        | build hooks and focused local inspection                |
+| Native image selection, dimensions and base URLs         | `packages/theme/src/utils/blog-cover.ts`, `components/BlogCards.astro`, `layouts/BlogPost.astro`, `scripts/blogpost/hero/index.js` | Focused local inspection                                |
+| Fragment source/compiler/HTML boundaries                 | `packages/theme/src/covers/fragment-sources.mjs`, `fragment-markdown.mjs`, `fragment-render.mjs`, `utils/fragment-html.ts`         | `tests/fragment-images.unit.test.mjs`                   |
+| Homepage candidate extraction and thumbnails             | `packages/theme/src/utils/fragment-preview.ts`, `layouts/HomePage.astro`, `components/FragmentSignal.astro`                        | `tests/fragment-preview.test.mjs`                       |
+| Local command and doctor/upgrade preparation             | `packages/theme/src/cli.mjs`                                                                                                       | CLI checks and installed starter validation             |
+| Generated starter content ownership and explicit staging | `scripts/starter-manifest.mjs`, `tools/maintainer/sync-starter.mjs`                                                                | starter focused tests and packed independent validation |
 
 The package ships `src/covers` through its file list; only implementation is package-owned. The starter receives an empty originals placeholder and generates its own derivatives from its own onboarding covers through local doctor, never copies the demo manifest wholesale. Maintainer staging enumerates manifest-owned filenames rather than staging an entire user directory. Independent installed tests explicitly prepare after installation before build assertions. Existing eleven consumer scripts and dependency-only upgrader remain; no copied runtime implementation or new configuration surface is introduced. Browser/visual review and PageSpeed comparisons are user-owned, not implied by a static build.
 

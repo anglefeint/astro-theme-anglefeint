@@ -10,7 +10,7 @@ import { rewriteFragmentImages } from '../../../../covers/fragment-render.mjs';
 import imageData from 'virtual:anglefeint-blog-covers';
 
 export const getStaticPaths = (async () => {
-  if (!THEME.FRAGMENTS.enabled) return [];
+  if (!THEME.fragments.enabled) return [];
   const all = await getCollection('fragments');
   return ENABLED_LOCALES.flatMap((lang) => {
     const entries = fragmentsForLocale(all, lang);

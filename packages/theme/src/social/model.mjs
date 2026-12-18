@@ -6,7 +6,7 @@ export const HEIGHT = 630;
 const TEMPLATE_VERSION = 3;
 
 export function socialKey(data) {
-  const { title, author, site, locale, showCredits = true } = data;
+  const { title, author, site, locale, showCredits } = data;
   const version =
     data.kind === 'fragment' ? ['fragment-v1', data.text, data.date, data.label] : TEMPLATE_VERSION;
   return createHash('sha256')
@@ -17,13 +17,4 @@ export function socialKey(data) {
 
 export function socialPath(data, base = '/') {
   return `${base.replace(/\/$/, '')}/_social/${socialKey(data)}.${data.kind === 'fragment' ? 'jpg' : 'png'}`;
-}
-
-export function imageData(title, author, site, ...settings) {
-  const [locale, showCredits = true] = settings;
-  return articleImageData({ title, author, site, locale, showCredits });
-}
-
-export function articleImageData({ title, author, site, locale, showCredits = true }) {
-  return { title, author, site, locale, showCredits };
 }

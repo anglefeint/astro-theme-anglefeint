@@ -23,7 +23,7 @@ function shorten(text, limit) {
   return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : text;
 }
 
-export function socialTemplate({ title, author, site, showCredits = true }) {
+export function socialTemplate({ title, author, site, showCredits }) {
   const displayTitle = shorten(title, 120);
   const length = Array.from(displayTitle).length;
   const fontSize = titleFontSize(length);
@@ -127,7 +127,7 @@ export async function renderSocialImage(data) {
 }
 
 // Keep the right-hand temple clear. Satori clamps the final line using the bundled font.
-export function fragmentTemplate({ title, text, author, site, label, date, showCredits = true }) {
+export function fragmentTemplate({ title, text, author, site, label, date, showCredits }) {
   const main = title || text;
   const length = Array.from(main).length;
   const size = fragmentFontSize(length);

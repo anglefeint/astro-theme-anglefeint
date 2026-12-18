@@ -16,7 +16,7 @@ const { getMessages } = await load.import(
 );
 assert.equal(DEFAULT_LOCALE, THEME_CONFIG.i18n.defaultLocale);
 assert(ENABLED_LOCALES.includes(DEFAULT_LOCALE));
-assert.equal(THEME.BLOG_PAGE_SIZE, THEME_CONFIG.theme.blogPageSize);
-assert.equal(THEME.ABOUT_PAGE_ENABLED, THEME_CONFIG.theme.enableAboutPage);
+assert.equal(THEME.blogPageSize, THEME_CONFIG.theme.blogPageSize);
+assert.equal(THEME.enableAboutPage, THEME_CONFIG.theme.enableAboutPage);
 assert(getMessages(DEFAULT_LOCALE).decoderPage.fullTool);
 console.log('Package-owned configuration, i18n and feature wiring passed.');

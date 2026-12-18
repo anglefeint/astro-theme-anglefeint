@@ -15,7 +15,7 @@ import {
 } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 export const getStaticPaths = (async () =>
-  THEME.DECODER_PAGE_ENABLED
+  THEME.enableDecoderPage
     ? ENABLED_LOCALES.map((lang) => ({ params: { lang } }))
     : []) satisfies GetStaticPaths;
 const lang = Astro.params.lang ?? DEFAULT_LOCALE;

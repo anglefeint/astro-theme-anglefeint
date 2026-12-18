@@ -12,19 +12,13 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 글과 Fragments에는 독립된 복사 및 공유 버튼이 있습니다. 복사는 canonical URL 또는 고정된 조각 링크를 사용하며, 성공하면 체크 표시를, 클립보드를 사용할 수 없으면 수동 복사 필드를 제공합니다. 공유는 지원되는 경우 시스템 패널을 열고, 아니면 플랫폼 링크를 표시합니다. 취소는 오류로 표시하지 않으며 테마에 SDK나 계정 연결이 필요하지 않습니다.
 
-`src/site.config.ts`의 `theme.sharing.platforms`에서 대체 메뉴의 플랫폼과 순서를 정합니다. 기본값은 `['x', 'telegram', 'email']`입니다. 하나 이상 필요하며 중복 또는 알 수 없는 값은 설정 오류가 됩니다. 시스템 공유와 복사 버튼에는 영향을 주지 않습니다. 예제를 기존 theme 객체에 병합하세요. 메뉴 문구는 `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`이며 기존 피드백 문구도 유지됩니다.
+`src/settings/theme.ts`의 `theme.sharing.platforms`에서 대체 메뉴의 플랫폼과 순서를 정합니다. 기본값은 `['x', 'telegram', 'email']`입니다. 하나 이상 필요하며 중복 또는 알 수 없는 값은 설정 오류가 됩니다. 시스템 공유와 복사 버튼에는 영향을 주지 않습니다. 예제를 기존 theme 객체에 병합하세요. 메뉴 문구는 `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`이며 기존 피드백 문구도 유지됩니다.
 
 ```ts
-defineThemeConfig({
-  theme: {
-    sharing: { platforms: ['x', 'telegram', 'email'] },
-  },
-});
+sharing: { platforms: ['x', 'telegram', 'email'] },
 ```
 
-**버전 안내:** 동작 줄이기의 실시간 반영과 작성자·공유 이미지 키의 일관성 수정은 0.36.1부터 제공하며 0.36.0에는 없습니다.
-
-[설정 사전 시작 페이지로 돌아가기](/ko/blog/config-reference/). 먼저 위치를 구분하세요. 전역 기능·문구는 `src/site.config.ts`, 개별 제목·날짜·이미지·통계는 Markdown／MDX 위 frontmatter입니다. 서로 바꾸어 쓰지 마세요.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 패키지 표준 글 라우트 기준입니다. 활성 언어에 글을 만들고 실제 콘텐츠에 따라 목차·통계·번역 링크·최대 세 다른 글을 제공합니다. BlogPost를 직접 호출하는 사용자 페이지는 필요한 인수를 전달해야 하며 모든 라우트 동작을 자동으로 갖지는 않습니다.
 

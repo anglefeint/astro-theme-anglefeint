@@ -8,13 +8,11 @@ updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**Version note:** Strict `blogPageSize` validation requires 0.36.1 or later; 0.36.0 does not include it. Supply a reasonable positive integer when using an older version.
-
 [Back to the configuration index](/en/blog/config-reference/). This page covers the blog archive, tag directory, articles under a tag and their shared pagination. It follows current theme code; demo article counts and colors are not defaults.
 
 The Chinese blog is `/zh/blog/`, page two is `/zh/blog/2/`, and the tag directory is `/zh/tags/`. Use generated links for individual tags. Replace zh for another language; default-language homepage addressing does not remove language prefixes from these routes.
 
-Merge TypeScript examples into the existing defineThemeConfig object in `src/site.config.ts`. Update existing theme, i18n and pagination objects while preserving other values; do not duplicate objects.
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ## 1. Articles per page
 
@@ -23,14 +21,14 @@ Merge TypeScript examples into the existing defineThemeConfig object in `src/sit
 ### `theme.blogPageSize`
 
 - **Type:** `number`.
-- **Theme default:** `10`.
 - **Purpose:** Shared article count per page for the blog archive and each tag list. Articles are filtered by language, then sorted by pubDate newest first.
 - **Status:** Active.
 - **Limits:** Must be a positive safe integer. Zero, negative numbers, fractions, NaN, Infinity and values outside the safe-integer range fail explicitly during configuration resolution; they are not truncated or reset to the default. Zero does not disable pagination.
 - **Scope:** Does not change homepage latest-post counts or Fragments page sizes. The tag directory itself does not paginate using this field.
 
 ```ts
-theme: { blogPageSize: 12 },
+// src/settings/theme.ts → theme
+blogPageSize: 8,
 ```
 
 An empty blog still generates page one. Pagination is hidden when there is only one page. Rebuild and redeploy after changing the page size. Higher page numbers may disappear; no redirects are generated automatically.

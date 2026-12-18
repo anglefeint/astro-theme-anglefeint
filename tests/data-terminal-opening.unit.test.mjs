@@ -7,8 +7,6 @@ import {
   usesPdfViewer,
   usesLocalReader,
 } from '../packages/theme/src/scripts/data-terminal/opening.js';
-import { createDataTerminalSession } from '../packages/theme/src/scripts/data-terminal/session.js';
-import { initialState } from '../packages/theme/src/scripts/data-terminal/model.js';
 
 test('opening policy uses a new tab for external sources and the chosen preview for iframe sources', () => {
   const frame = {
@@ -31,51 +29,6 @@ test('opening policy uses a new tab for external sources and the chosen preview 
   );
   assert.deepEqual(embeds, [frame]);
   assert.deepEqual(tabs, [external.previewUrl]);
-});
-
-test('external command opening occurs before async directory work to preserve user activation', async () => {
-  const records = [
-    {
-      recordId: 'AF-000001',
-      title: 'Frame',
-      category: 'ai',
-      sourceUrl: 'https://source.test/frame',
-      tags: [],
-      related: [],
-    },
-    {
-      recordId: 'AF-000002',
-      title: 'External',
-      category: 'networks',
-      sourceUrl: 'https://source.test/external',
-      openMode: 'external',
-      tags: [],
-      related: [],
-    },
-  ];
-  let state = initialState(records);
-  const order = [];
-  const session = createDataTerminalSession({
-    records,
-    labels: {},
-    getState: () => state,
-    onState: (next) => {
-      state = next;
-      order.push('state');
-    },
-    windowCommands: {
-      reveal: (record) =>
-        launchSource(record, {
-          embed: () => order.push('iframe'),
-          external: (url) => order.push(url),
-        }),
-    },
-  });
-  const pending = session.execute('open AF-000002');
-  assert.deepEqual(order, [records[1].sourceUrl]);
-  await pending;
-  assert.deepEqual(order, [records[1].sourceUrl, 'state']);
-  assert.equal(state.currentId, 'AF-000002');
 });
 
 test('sandbox-incompatible PDF links always open externally, including query strings and preview URLs', () => {

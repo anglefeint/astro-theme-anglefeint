@@ -8,8 +8,6 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-이 글은 입문 가이드의 6 / 8편입니다. [전체 가이드 순서](/ko/blog/starter-guide-1-configure-your-site/#tutorial-order) · [필드별 설정 사전](/ko/blog/config-reference/).
-
 Anglefeint는 Giscus로 댓글을 제공하며 기본은 꺼짐입니다. 글과 Fragments를 각각 켤 수 있습니다. 댓글과 반응은 설정한 GitHub Discussions에 저장하므로 정적 블로그에 별도의 댓글 데이터베이스를 배포할 필요는 없습니다.
 
 저장소 설정을 한 번 마친 뒤 번역문 토론의 공유 여부를 선택하세요. 댓글을 위해 글 템플릿을 수정하거나 글마다 script를 붙일 필요는 없습니다.
@@ -38,19 +36,18 @@ Anglefeint는 Giscus로 댓글을 제공하며 기본은 꺼짐입니다. 글과
 
 ## 2. 일반 글 댓글부터 켜기
 
-`src/site.config.ts`의 기존 `defineThemeConfig({...})`에 합치세요.
+`src/settings/theme.ts`에서 기존 `theme` 객체를 수정하세요.
 
 ```ts
-theme: {
-  comments: {
-    enabled: true,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-    mapping: 'pathname',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  enabled: true,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
+  mapping: 'pathname',
+  lang: '',
 },
 ```
 
@@ -103,16 +100,15 @@ doctor는 검사와 빌드를 포함하므로 성공 직후 build를 반복할 �
 중국어 간체와 영어 번역은 공유하고 다른 글은 독립 토론을 쓰려면 실제 저장소·카테고리 필드를 유지한 채 매핑 부분을 합치세요.
 
 ```ts
-theme: {
-  comments: {
-    // enabled: true와 자신의 repo, repoId, category, categoryId를 유지하세요.
-    shareAcrossLocales: true,
-    mapping: 'specific',
-    term: '',
-    number: '',
-    strict: '1',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  // enabled: true와 자신의 repo, repoId, category, categoryId를 유지하세요.
+  shareAcrossLocales: true,
+  mapping: 'specific',
+  term: '',
+  number: '',
+  strict: '1',
+  lang: '',
 },
 ```
 
@@ -135,18 +131,17 @@ theme: {
 Fragments만 댓글을 받으려면 같은 저장소·카테고리 정보를 입력하고 설정하세요.
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    enabled: false,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  enabled: false,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

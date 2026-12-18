@@ -19,7 +19,7 @@ export async function applyConfigPlan(plan) {
   const { lock, lockPath, privateRoot } = await acquireLock(root);
   const token = randomUUID();
   const backup = path.join(privateRoot, 'backups', `${command.replace(' ', '-')}-${token}`);
-  const stagingEntry = path.join(root, 'src', `.site.config.split-${token}.tmp`);
+  const stagingEntry = path.join(root, 'src', `.site.config.data-init-${token}.tmp`);
 
   const created = { files: [], directories: [] };
   let replaced = false;
@@ -96,7 +96,7 @@ async function acquireLock(root) {
     throw new Error('.anglefeint must not be a symlink.');
   }
   await mkdir(privateRoot, { recursive: true });
-  const lockPath = path.join(privateRoot, 'config-split.lock');
+  const lockPath = path.join(privateRoot, 'data-init.lock');
   let lock;
   try {
     lock = await open(lockPath, 'wx');

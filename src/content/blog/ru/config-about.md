@@ -2,15 +2,15 @@
 tags: ['anglefeint', 'config']
 title: 'Справочник настроек: About'
 subtitle: 'Представление, контакты, инструменты, окна и тексты страницы.'
-description: 'Все поля About с типами, реальными стандартами, примерами, откатом и явной маркировкой совместимых и неиспользуемых настроек.'
+description: 'Настройки содержимого, инструментов и эффектов страницы About с примерами и значениями по умолчанию.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 Чтобы сначала заменить представление, прочитайте [настройку страниц](/ru/blog/starter-guide-3-comments-about-and-theme-toggles/). Установка/файл — в [первом руководстве](/ru/blog/starter-guide-1-configure-your-site/), остальные модули — в [общем справочнике](/ru/blog/config-reference/).
 
-About не читает текст Markdown-статьи. Контент — `i18n.locales.<locale>.about` в `src/site.config.ts`, заголовки страницы/разделов — `messages.about` того же языка. Ниже стандарты пакета, не личное представление demo.
+About не читает текст Markdown-статьи. Контент — `i18n.locales.<locale>.about` в `src/settings/locales/<code>.ts`, заголовки страницы/разделов — `messages.about` того же языка. Ниже стандарты пакета, не личное представление demo.
 
 <a id="page-enabled"></a>
 
@@ -85,23 +85,16 @@ About не читает текст Markdown-статьи. Контент — `i1
 
 ### Окна инструментов
 
-| Поле                                      | Тип      | Стандарт zh / en                                          | Состояние, действие и ограничения                                                            | Пример                                      |
-| ----------------------------------------- | -------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                        | Сохранено для совместимости; отдельная страница не использует это поле.                      | `"Передача данных"`                         |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                         | Сохранено для совместимости; отдельная страница не использует это поле.                      | `"Демонстрационные данные"`                 |
-| `modals.ai.title`                         | string   | `"AI"`                                                    | Условно: заголовок текстовой AI-панели                                                       | `"Инструменты и рабочие процессы"`          |
-| `modals.ai.lines`                         | string[] | modals.ai.lines в [стандартных массивах](#array-defaults) | Условно: статический текст строками без AI-вызова; [] оставляет пустой pre, окно открывается | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                      | Условно: действующий заголовок окна декодера                                                 | `"Локальный декодер"`                       |
-| `modals.decryptor.header`                 | string   | `"Calculating Hashes"`                                    | Сейчас не используется: старый калькулятор, DecoderForm не читает                            | `"Вычисление"`                              |
-| `modals.decryptor.keysLabel`              | string   | `"keys tested"`                                           | Сейчас не используется, декодер не меняет                                                    | `"Проверенные ключи"`                       |
-| `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                                   | Сейчас не используется, декодер не меняет                                                    | `"Текущий пароль"`                          |
-| `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                            | Сейчас не используется, декодер не меняет                                                    | `"Основной ключ"`                           |
-| `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                         | Сейчас не используется, декодер не меняет                                                    | `"Временный ключ"`                          |
-| `modals.help.title`                       | string   | `"Help"`                                                  | Заголовок справки                                                                            | `"Справка по сайту"`                        |
-| `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                                  | Условно: заголовок статистики клавиатуры, пустота возвращает английский                      | `"Статистика ввода"`                        |
-| `modals.help.typedPrefix`                 | string   | `"You typed:"`                                            | Условно: префикс счётчика ввода, пустота возвращает английский                               | `"Введено:"`                                |
-| `modals.help.typedSuffix`                 | string   | `"characters"`                                            | Условно: суффикс счётчика, пустота возвращает английский                                     | `"символов"`                                |
-| `modals.allScripts.title`                 | string   | `"/root/bash/scripts"`                                    | Условно: заголовок каталога статей, независим от scriptsPath                                 | `"Список статей"`                           |
+| Поле                      | Тип      | Стандарт zh / en                                          | Состояние, действие и ограничения                                                            | Пример                                      |
+| ------------------------- | -------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`         | string   | `"AI"`                                                    | Условно: заголовок текстовой AI-панели                                                       | `"Инструменты и рабочие процессы"`          |
+| `modals.ai.lines`         | string[] | modals.ai.lines в [стандартных массивах](#array-defaults) | Условно: статический текст строками без AI-вызова; [] оставляет пустой pre, окно открывается | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                      | Условно: действующий заголовок окна декодера                                                 | `"Локальный декодер"`                       |
+| `modals.help.title`       | string   | `"Help"`                                                  | Заголовок справки                                                                            | `"Справка по сайту"`                        |
+| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                                  | Условно: заголовок статистики клавиатуры, пустота возвращает английский                      | `"Статистика ввода"`                        |
+| `modals.help.typedPrefix` | string   | `"You typed:"`                                            | Условно: префикс счётчика ввода, пустота возвращает английский                               | `"Введено:"`                                |
+| `modals.help.typedSuffix` | string   | `"characters"`                                            | Условно: суффикс счётчика, пустота возвращает английский                                     | `"символов"`                                |
+| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                                    | Условно: заголовок каталога статей, независим от scriptsPath                                 | `"Список статей"`                           |
 
 <a id="effect-fields"></a>
 
@@ -216,7 +209,7 @@ model/latency панели AI остаются статическими. Ука�
 
 ## Пример для объединения
 
-Добавьте в существующий `defineThemeConfig({...})` `src/site.config.ts`, сохранив import/export и личные настройки без второго theme/i18n.
+[Файлы настроек](/ru/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableAboutPage: true },
@@ -259,9 +252,7 @@ i18n: {
 ## Связанные настройки и отсутствующие возможности
 
 - **Навигация/оглавление:** `i18n.locales.<locale>.messages.nav.about` — общий вход и повторное открытие окна, string, настоящие стандарты китайский «关于» / английский «About», пример «Обо мне». `messages.blog.toc` — название/доступность оглавления About, string, китайский «文章目录» / английский «On this page», пример «На этой странице», также статьи: [тексты статьи](/ru/blog/config-article/#article-messages).
-- **Полный декодер:** `theme.enableDecoderPage` boolean true, `theme: { enableDecoderPage: false }` убирает отдельный Decoder и переход из окна, не встроенный About-декодер. Внутри используются `messages.decoder`/`messages.decoderPage` из [Decoder](/ru/blog/config-decoder/), не пять старых decryptor-полей выше.
+- **Полный декодер:** `theme.enableDecoderPage` boolean true, `theme: { enableDecoderPage: false }` убирает отдельный Decoder и переход из окна, не встроенный About-декодер. Внутри используются `messages.decoder`/`messages.decoderPage` из [Decoder](/ru/blog/config-decoder/).
 - **Терминал:** `messages.terminal` — общие интерактивные тексты, не `about.effects.backgroundLines`. Это ограниченная виртуальная веб-FS, конфиг не разрешает программы компьютера. 16 полей/маркеры/неиспользуемое — в [терминале](/ru/blog/config-terminal/).
 - **Окна/анимация:** нет публичных размеров About, начального закрытия, fade-in текста, скрытия инструментов, порядка оглавления, имени Oracle или его выключения. Состояние — runtime/локальное хранилище. Без JavaScript текст читается, инструменты не гарантируются. Текст виден сразу без IntersectionObserver. Reduced Motion обрабатывается runtime, не новый переключатель статьи.
 - **Контакты:** contact About независим от `social.links`; социальный подвал не меняет контактный абзац.
-
-Пять старых decryptor-полей принимаются типом, но не потребляются. `backgroundLines` только fallback, `modalOutput` начальный заполнитель, состояния отмечены. Не настраивайте ими текущие инструменты и не меняйте реализацию ради старых фраз.

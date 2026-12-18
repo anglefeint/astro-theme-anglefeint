@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 初投稿は[Fragment ガイド](/ja/blog/starter-guide-5-fragments/)、設定位置は[第1回](/ja/blog/starter-guide-1-configure-your-site/)へ。他モジュールは[総合案内](/ja/blog/config-reference/)にあります。
 
-既定値はデモでなくテーマパッケージの値です。`src/site.config.ts` の既存 defineThemeConfig({...}) に統合し、theme・i18n を重複させません。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ## 変更箇所を探す
 
@@ -36,8 +36,6 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 最初は `/<locale>/fragments/`、2ページ目以降は `/<locale>/fragments/2/` などです。/1/ を加えないでください。言語も[有効化](/ja/blog/starter-guide-languages/)が必要です。
 
 `theme.fragments.enabled: false` の間、dev、build、prepare-covers／doctor は Fragment 本文の画像参照を読みません。その参照だけで処理対象になる画像は原画像や派生ファイルを要求しません。ただし記事カバーの参照と `src/assets/blog/default-covers/`、`src/assets/blog/covers/originals/` の画像プールは、Fragment 専用画像でも準備・検証します。ファイルは削除せず、再有効化すると Fragment 画像処理を再開します。
-
-**バージョンについて：** 無効時の画像分離は 0.36.1 以降で提供し、0.36.0 には含まれません。旧版で使えるとは考えないでください。
 
 <a id="page-size"></a>
 

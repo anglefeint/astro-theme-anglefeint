@@ -28,7 +28,7 @@ import { getMessages } from '@anglefeint/site-i18n/messages';
 import { postsForLocale } from '@anglefeint/site-i18n/posts';
 
 export const getStaticPaths = (async () =>
-  THEME.ABOUT_PAGE_ENABLED
+  THEME.enableAboutPage
     ? ENABLED_LOCALES.map((lang) => ({
         params: { lang },
       }))
@@ -170,7 +170,7 @@ const aboutRuntimeConfig = {
         >
       </div>
       {
-        THEME.DL_DATA.enabled && (
+        THEME.dlData.enabled && (
           <a
             class="hacker-folder"
             data-dl-data
@@ -370,7 +370,7 @@ const aboutRuntimeConfig = {
       controls={messages.windowControls}
     >
       {
-        THEME.DECODER_PAGE_ENABLED && (
+        THEME.enableDecoderPage && (
           <a
             slot="actions"
             class="decoder-full-link"

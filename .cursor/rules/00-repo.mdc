@@ -1,41 +1,6 @@
 ---
-doc_id: cursor_repo_entry
-doc_role: adapter-entry
-doc_purpose: Thin Cursor adapter that points to the repository's neutral agent entrypoint and canonical workflow docs.
-doc_scope:
-  - agent-guidance
-  - workflow
-update_triggers:
-  - workflow-change
-  - architecture-change
-  - adapter-change
-source_of_truth: false
-audience:
-  - agent
-depends_on:
-  - AGENTS.md
-  - docs/AI_WORKFLOW.md
-  - docs/DOC_METADATA_SPEC.md
-description: Repository entry rule for Cursor. Read AGENTS.md first, then follow the canonical workflow and architecture docs it references.
+description: Follow the repository instructions for Anglefeint.
 alwaysApply: true
 ---
 
-# Cursor Repository Entry
-
-Start with `AGENTS.md`.
-
-For visual work, read its Product Identity and Design Intent and the design principles in `docs/VISUAL_SYSTEMS.md` before proposing changes.
-
-Then read:
-
-1. `docs/AI_WORKFLOW.md`
-2. `docs/DOC_METADATA_SPEC.md`
-3. `README.md`
-4. Task-relevant docs:
-   - `docs/ARCHITECTURE.md`
-   - `docs/VISUAL_SYSTEMS.md`
-   - `docs/VALIDATION_POLICY.md`
-   - `docs/MAINTAINER_WORKFLOW.md`
-   - `docs/DOC_SYNC_WORKFLOW.md`
-
-Do not maintain a separate Cursor-only workflow here if the same rule already belongs in `AGENTS.md` or `docs/AI_WORKFLOW.md`.
+Read `AGENTS.md` first and use its task-specific document map.

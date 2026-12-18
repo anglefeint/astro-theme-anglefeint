@@ -1,3 +1,4 @@
+import { defaults } from '../../scaffold/project-config.mjs';
 import { parse } from 'node-html-parser';
 import { homeUrl } from './home.mjs';
 import { createReader } from './transport.mjs';
@@ -14,11 +15,11 @@ export async function diagnose({
   locales = [],
   languages = {},
   defaultLocale,
-  prefixMode = 'always',
-  search = true,
-  fragments = true,
-  ard = false,
-  web = false,
+  prefixMode = defaults.i18n.routing.defaultLocalePrefix,
+  search = defaults.theme.search.enabled,
+  fragments = defaults.theme.fragments.enabled,
+  ard = defaults.site.ard.enabled,
+  web = defaults.site.webMcp.enabled,
   live = false,
   full = false,
   settings = {},

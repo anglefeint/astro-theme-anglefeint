@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 내 곡 한 개부터 넣으려면 [음악 설정 가이드](/ko/blog/starter-guide-3-comments-about-and-theme-toggles/)를 읽으세요. 설정 위치는 [설치와 사이트 정보](/ko/blog/starter-guide-1-configure-your-site/), 다른 모듈은 [설정 사전 시작 페이지](/ko/blog/config-reference/)에 있습니다.
 
-설정은 `src/site.config.ts`의 `theme.music`입니다. 테마 기본은 플레이어 꺼짐과 빈 목록이며 곡을 포함하지 않습니다. demo의 개인 재생목록이 아닌 패키지 기본값을 설명합니다.
+설정은 `src/settings/music.ts`의 `music`입니다. 테마 기본은 플레이어 꺼짐과 빈 목록이며 곡을 포함하지 않습니다. demo의 개인 재생목록이 아닌 패키지 기본값을 설명합니다.
 
 <a id="enabled"></a>
 
@@ -62,21 +62,18 @@ src로 저장된 곡을 복원하므로 곡마다 다른 주소를 권장합니�
 
 ## 병합 가능한 재생목록 예시
 
-먼저 `public/music/my-song.mp3`를 준비하세요. 경로는 예시이며 테마가 오디오를 만들지 않습니다. `src/site.config.ts`의 기존 `defineThemeConfig({...})`에 합치고 import, export, 개인 설정을 유지하며 theme를 중복 생성하지 마세요.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [
-      {
-        title: '나의 노래',
-        artist: '작성자',
-        src: '/music/my-song.mp3',
-      },
-    ],
+// src/settings/music.ts → music
+enabled: true,
+tracks: [
+  {
+    title: '나의 노래',
+    artist: '작성자',
+    src: '/music/my-song.mp3',
   },
-},
+],
 ```
 
 플레이어만 끄려면 목록을 비우지 말고 `enabled: false`로 설정하세요. 개발 서버는 수정 설정을 다시 읽어야 하며 온라인은 재빌드·재배포해야 합니다. 오디오만 올려도 tracks에 등록하지 않으면 목록에 자동 포함되지 않습니다.

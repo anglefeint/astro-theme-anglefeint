@@ -1,5 +1,3 @@
-import { DEFAULT_SHARE_PLATFORMS } from '../utils/share-platforms.ts';
-
 // Dispatch only: the caller owns menu UI, errors and resource lifetime.
 // Keep native sharing synchronous with the click's user activation.
 export function shareLinkOrFallback(data, { navigator, fallback }) {
@@ -15,7 +13,7 @@ export function shareLinkOrFallback(data, { navigator, fallback }) {
 }
 
 // Ordinary links need no platform SDK, clipboard access or browser share API.
-export function createShareTargets({ title, url }, labels, platforms = DEFAULT_SHARE_PLATFORMS) {
+export function createShareTargets({ title, url }, labels, platforms) {
   function intent(base) {
     const target = new URL(base);
     target.searchParams.set('url', url);

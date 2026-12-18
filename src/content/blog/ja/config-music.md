@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 最初の曲は[音楽設定ガイド](/ja/blog/starter-guide-3-comments-about-and-theme-toggles/)、設定ファイルは[インストール](/ja/blog/starter-guide-1-configure-your-site/)、他モジュールは[総合案内](/ja/blog/config-reference/)を参照してください。
 
-`src/site.config.ts` の `theme.music` に指定します。既定では無効、プレイリストは空、曲は付属しません。以下はデモ個人設定ではなくパッケージ既定値です。
+`src/settings/music.ts` の `music` に指定します。既定では無効、プレイリストは空、曲は付属しません。以下はデモ個人設定ではなくパッケージ既定値です。
 
 <a id="enabled"></a>
 
@@ -62,21 +62,18 @@ src の制約を区別してください。
 
 ## 統合用プレイリスト例
 
-`public/music/my-song.mp3` を自分で用意します。テーマは音声を生成しません。既存 defineThemeConfig({...}) に統合し、import・export・他設定を残して theme を重複させないでください。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [
-      {
-        title: '私の一曲',
-        artist: '著者',
-        src: '/music/my-song.mp3',
-      },
-    ],
+// src/settings/music.ts → music
+enabled: true,
+tracks: [
+  {
+    title: '私の一曲',
+    artist: '著者',
+    src: '/music/my-song.mp3',
   },
-},
+],
 ```
 
 停止だけなら `enabled: false` でリストの消去は不要です。開発は設定の再読込、本番は再ビルド・再配備が必要です。音声のアップロードだけでは tracks に自動追加しません。

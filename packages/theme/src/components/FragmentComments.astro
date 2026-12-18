@@ -7,7 +7,7 @@ interface Props {
   labels: Pick<FragmentMessages, 'comments' | 'close' | 'loading' | 'error' | 'retry'>;
 }
 const { locale, labels } = Astro.props;
-const fragmentComments = { ...THEME.COMMENTS, THEME: 'noborder_gray' };
+const fragmentComments = { ...THEME.comments, theme: 'noborder_gray' };
 ---
 
 <dialog

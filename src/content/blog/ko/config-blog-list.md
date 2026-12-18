@@ -8,13 +8,11 @@ updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**버전 안내:** `blogPageSize` 엄격 검증은 0.36.1부터 제공하며 0.36.0에는 없습니다. 이전 버전에서도 적절한 양의 정수를 입력하세요.
-
 [설정 사전 시작 페이지로 돌아가기](/ko/blog/config-reference/). 블로그 보관함, 태그 디렉터리, 태그별 글 목록과 공통 페이지 나누기를 다룹니다. 현재 코드가 기준이며 데모의 개수·색상을 기본값으로 취급하지 않습니다.
 
 중국어 간체 블로그는 `/zh/blog/`, 다음 페이지는 `/zh/blog/2/`, 태그 디렉터리는 `/zh/tags/`입니다. 태그별 목록은 페이지의 링크를 쓰세요. 다른 언어는 zh를 바꾸며 기본 언어 홈 주소 모드도 이 경로의 언어 접두사를 제거하지 않습니다.
 
-TypeScript 예시는 `src/site.config.ts`의 기존 defineThemeConfig에 합칩니다. theme, i18n, pagination이 있으면 내부 필드를 수정하고 다른 설정을 보존하며 같은 객체를 중복 추가하지 마세요.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ## 1. 페이지당 글 수
 
@@ -23,14 +21,14 @@ TypeScript 예시는 `src/site.config.ts`의 기존 defineThemeConfig에 합칩�
 ### `theme.blogPageSize`
 
 - **타입**: `number`.
-- **테마 기본값**: `10`.
 - **역할**: 블로그·태그 글 목록이 공유하는 페이지당 수입니다. 현재 언어로 고른 뒤 pubDate 최신순으로 정렬합니다.
 - **상태**: 적용.
 - **제한**: 양의 안전한 정수여야 합니다. 0, 음수, 소수, NaN, Infinity와 안전한 정수 범위를 벗어난 값은 설정 해석 시 명확한 오류가 됩니다. 잘라내거나 기본값으로 자동 복원하지 않으며, 0은 페이지 나누기를 끄는 값이 아닙니다.
 - **범위**: 홈 최신 글·Fragment 페이지당 수를 바꾸지 않습니다. 태그 디렉터리 자체도 이 필드로 나누지 않습니다.
 
 ```ts
-theme: { blogPageSize: 12 },
+// src/settings/theme.ts → theme
+blogPageSize: 8,
 ```
 
 글이 없어도 첫 페이지를 만들며 한 페이지만 있으면 페이지 나누기를 숨깁니다. 개수를 바꾼 뒤 재빌드·재배포해야 합니다. 이전 큰 페이지 번호가 사라질 수 있으며 자동 리다이렉트는 없습니다.

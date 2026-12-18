@@ -62,10 +62,10 @@ const menuLabel =
     } as Record<string, string>
   )[locale.toLowerCase()] ?? 'Menu';
 const contactLabel = getMessages(locale).about.contact;
-const showAbout = THEME.ABOUT_PAGE_ENABLED;
-const showDecoder = THEME.DECODER_PAGE_ENABLED ?? true;
+const showAbout = THEME.enableAboutPage;
+const showDecoder = THEME.enableDecoderPage;
 const frontierItems = [
-  ...(THEME.TAGS.ENABLED
+  ...(THEME.tags.enabled
     ? [
         {
           label: getMessages(locale).blog.tags,
@@ -82,7 +82,7 @@ const frontierItems = [
         },
       ]
     : []),
-  ...(THEME.FRAGMENTS.enabled
+  ...(THEME.fragments.enabled
     ? [
         {
           label: getMessages(locale).fragments.title,
@@ -91,7 +91,7 @@ const frontierItems = [
         },
       ]
     : []),
-  ...(THEME.DL_DATA.enabled
+  ...(THEME.dlData.enabled
     ? [{ label: 'DL Data', href: alternatePathForLocale(locale, '/dldata/') }]
     : []),
   ...(showAbout
@@ -182,7 +182,7 @@ const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
     </div>
     <div class="nav-right">
       <div class="social-links">
-        {(THEME.SEARCH?.ENABLED ?? true) && <Search locale={locale} />}
+        {THEME.search.enabled && <Search locale={locale} />}
         <LangSwitcher label={labels.language} currentLocale={locale} options={localeOptions} />
         <div class="nav-status" aria-label={labels.statusAria}>
           <span class="nav-status-dot" aria-hidden="true"></span>

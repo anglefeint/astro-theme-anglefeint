@@ -23,9 +23,9 @@ export const socialIconNames = [
 
 export async function checkInstalledOutput(
   { project, root, read },
-  { locale, mode, smokeBuild, creditedImages }
+  { locale, mode, checkCards, creditedImages }
 ) {
-  if (smokeBuild) {
+  if (checkCards) {
     await checkShareCards(project, read);
   }
   await checkArticleAndAbout(read, mode);

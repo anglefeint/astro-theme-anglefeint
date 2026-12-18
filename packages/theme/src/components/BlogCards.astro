@@ -153,7 +153,7 @@ const eagerCovers = new Set(
                       {post.data.title}
                     </a>
                   </h2>
-                  {THEME.TAGS.ENABLED && cleanTags(post.data.tags).length > 0 && (
+                  {THEME.tags.enabled && cleanTags(post.data.tags).length > 0 && (
                     <div class="archive-tags">
                       {cleanTags(post.data.tags)
                         .slice(0, 2)

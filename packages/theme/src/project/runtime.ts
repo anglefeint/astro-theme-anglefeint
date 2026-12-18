@@ -1,3 +1,5 @@
+import { isLocaleEnabled, localeEntries } from './i18n/home.mjs';
+import { defaultThemeConfig } from './defaults.ts';
 import type {
   LocaleCode,
   NormalizedLocaleConfig,
@@ -37,21 +39,12 @@ function sanitizeFallbackChain(
 }
 
 export function normalizeI18nConfig(config: ThemeI18nConfig): NormalizedThemeI18nConfig {
-  const localeEntries = { ...config.locales };
-  const defaultLocale = config.defaultLocale || 'en';
-
-  if (!localeEntries[defaultLocale]) {
-    localeEntries[defaultLocale] = {
-      meta: {
-        label: defaultLocale,
-      },
-    };
-  }
-
-  const supportedLocales = new Set(Object.keys(localeEntries));
+  const defaultLocale = config.defaultLocale || defaultThemeConfig.i18n.defaultLocale;
+  const entries = localeEntries({ locales: config.locales, defaultLocale });
+  const supportedLocales = new Set(entries.map(([code]) => code));
   const normalizedLocales: Record<string, NormalizedLocaleConfig> = {};
 
-  for (const [code, localeConfig] of Object.entries(localeEntries)) {
+  for (const [code, localeConfig] of entries) {
     const fallback = sanitizeFallbackChain(
       code,
       localeConfig.meta.fallback,
@@ -65,7 +58,7 @@ export function normalizeI18nConfig(config: ThemeI18nConfig): NormalizedThemeI18
         label: localeConfig.meta.label || code,
         hreflang: localeConfig.meta.hreflang || code,
         ogLocale: localeConfig.meta.ogLocale,
-        enabled: code === defaultLocale ? true : localeConfig.meta.enabled !== false,
+        enabled: isLocaleEnabled(code, localeConfig.meta, defaultLocale),
         fallback,
       },
       site: {
@@ -81,7 +74,8 @@ export function normalizeI18nConfig(config: ThemeI18nConfig): NormalizedThemeI18
     defaultLocale,
     locales: normalizedLocales,
     routing: {
-      defaultLocalePrefix: config.routing.defaultLocalePrefix || 'always',
+      defaultLocalePrefix:
+        config.routing.defaultLocalePrefix || defaultThemeConfig.i18n.routing.defaultLocalePrefix,
     },
   };
 }

@@ -14,7 +14,7 @@ Browser-Symbole ersetzen Sie über `public/favicon.svg` und `public/favicon.ico`
 
 Für erste eigene Angaben lies [Installation und Website-Angaben](/de/blog/starter-guide-1-configure-your-site/), für Domain und Deployment [Veröffentlichen](/de/blog/starter-guide-deployment/). Andere Module im [Gesamtverzeichnis](/de/blog/config-reference/).
 
-Die Werte liegen in src/site.config.ts. Vorgaben stammen aus dem Paket, nicht von Namen, Konten und Domains der Demo. Erhalte import, export und andere Module im bestehenden defineThemeConfig({...}) und vereinige benötigte Ausschnitte.
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 <a id="identity"></a>
 

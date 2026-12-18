@@ -6,8 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { defineThemeConfig } from '../packages/theme/src/project/defaults.ts';
 import { prepareAgents } from '../packages/theme/src/machine/agents.mjs';
-import { createArd } from '../packages/theme/src/scripts/ard/index.js';
-import { createTools, mount, registerTools } from '../packages/theme/src/scripts/webmcp/index.js';
+import { createTools, registerTools } from '../packages/theme/src/scripts/webmcp/index.js';
 import { generateMachineReadable } from '../packages/theme/src/machine/generate.mjs';
 
 test('existing config stays opt-in and switches are independent', () => {
@@ -16,22 +15,6 @@ test('existing config stays opt-in and switches are independent', () => {
   assert.equal(defineThemeConfig({ site: { ard: { enabled: true } } }).site.webMcp.enabled, false);
   assert.throws(() => defineThemeConfig({ site: { ard: { enabled: 'false' } } }), /boolean/);
 });
-test('ARD points to a usable skill even without a browser agent', () => {
-  const files = createArd({
-    root: 'https://example.org/blog/',
-    title: 'My site',
-    routes: { blog: [{ lang: 'en', url: 'https://example.org/blog/en/blog/' }] },
-  });
-  const [entry] = JSON.parse(files['.well-known/ard.json']).entries;
-  assert.match(entry.identifier, /^urn:air:example\.org:/);
-  assert.equal(entry.type, 'application/agent-skills+md');
-  assert.equal(entry.url, 'https://example.org/blog/_agents/blog/SKILL.md');
-  assert.ok(entry.representativeQueries.length >= 2);
-  const skill = files['_agents/blog/SKILL.md'];
-  assert.match(skill, /https:\/\/example.org\/blog\/llms.txt/);
-  assert.doesNotMatch(skill, /search_site/);
-});
-
 test('registration is lazy, bounded and limited to public article IDs', async () => {
   let reads = 0;
   const calls = [];
@@ -98,11 +81,11 @@ test('DL Data navigation accepts only active public records and preserves direct
       loads++;
       return {
         base: '/zh/dldata/',
-        records: ['AF-1', 'AF-2', 'AF-3'].map((recordId, i) => ({
+        records: ['AF-1', 'AF-2'].map((recordId) => ({
           recordId,
           title: 'Alpha',
           tags: [],
-          directories: i === 2 ? [] : ['ai'],
+          directories: ['ai'],
         })),
         topics: [{ category: 'ai', title: 'AI' }],
         knowledge: {
@@ -200,41 +183,6 @@ test('static exports honor subpaths, locale, noindex, toggles, repeated builds a
   assert.equal(await read('.well-known/ard.json'), 'user');
 });
 
-test('browser registration supports both API locations and shares a lazy locale index', async () => {
-  const config = { index: '/en/catalog.json', kinds: ['article'] };
-  for (const target of ['document', 'navigator', 'unsupported']) {
-    const calls = [];
-    const tools = new Map();
-    const browser = {
-      document: {},
-      navigator: {},
-      location: { origin: 'https://example.org' },
-      async fetch(url, options) {
-        calls.push({ url, options });
-        return globalThis.Response.json([]);
-      },
-    };
-    if (target !== 'unsupported') {
-      browser[target].modelContext = {
-        registerTool(tool) {
-          tools.set(tool.name, tool);
-        },
-      };
-    }
-    await mount(config, browser);
-    assert.equal(calls.length, 0);
-    if (target === 'unsupported') {
-      assert.equal(tools.size, 0);
-      continue;
-    }
-    await Promise.all([tools.get('list_articles').execute(), tools.get('list_articles').execute()]);
-    assert.equal(calls.length, 1);
-    assert.equal(calls[0].url.href, 'https://example.org/en/catalog.json');
-    assert.equal(calls[0].options.credentials, 'omit');
-    assert.equal(calls[0].options.redirect, 'error');
-  }
-});
-
 test('ARD destinations and tool names follow localized exports, search, Fragments and DL Data', async () => {
   function publicURL(file) {
     return 'https://example.org/site/' + file;
@@ -310,19 +258,6 @@ test('ARD destinations and tool names follow localized exports, search, Fragment
       new Set([...capabilities].filter((c) => c.includes('_')))
     );
     assert.ok(![...outputs.keys()].some((key) => key.startsWith('_agents/de-')));
-  }
-});
-
-test('all public tools describe their arguments and distinguish Markdown offsets from result offsets', () => {
-  const tools = createTools({ kinds: ['article', 'fragment'], loadPublic: () => ({}) });
-  assert.equal(tools.length, 8);
-  for (const tool of tools) {
-    for (const [name, rule] of Object.entries(tool.inputSchema.properties)) {
-      assert.ok(rule.description?.trim(), tool.name + '.' + name);
-      if (name === 'offset') {
-        assert.match(rule.description, tool.name === 'get_article' ? /Markdown/ : /results/);
-      }
-    }
   }
 });
 

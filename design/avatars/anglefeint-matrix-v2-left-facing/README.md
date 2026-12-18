@@ -1,12 +1,3 @@
----
-doc_id: anglefeint_matrix_avatar_v2_left_facing_sources
-doc_role: reference
-doc_purpose: Preserve the horizontally mirrored Matrix avatar and all derived animation materials.
-doc_scope: [visual-system]
-update_triggers: [visual-change]
-source_of_truth: false
----
-
 # Matrix avatar: character at right, facing left
 
 This is a horizontally mirrored counterpart of [the original right-facing version](../anglefeint-matrix-v2/README.md). Both versions are retained. This variant puts the character on the right and the computer on the left, suitable for an entrance on the right side of the page.

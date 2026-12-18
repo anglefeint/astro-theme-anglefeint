@@ -7,18 +7,11 @@ export function initCyberPagination(root = document, random = randomUnit) {
     if (!(wrap instanceof HTMLElement)) {
       return;
     }
-    function toInt(value, fallback) {
-      const parsed = Number.parseInt(value ?? '', 10);
-      return Number.isFinite(parsed) ? parsed : fallback;
-    }
-    function clamp(value, min, max) {
-      return Math.max(min, Math.min(max, value));
-    }
-
+    // CyberPagination.astro supplies the resolved, bounded style values.
     const styleEnabled = wrap.dataset.styleEnabled === 'true';
-    const styleMode = wrap.dataset.styleMode || 'random';
-    const variants = clamp(toInt(wrap.dataset.styleVariants, 9), 1, 12);
-    const fixedVariant = clamp(toInt(wrap.dataset.styleFixedVariant, 1), 1, variants);
+    const styleMode = wrap.dataset.styleMode;
+    const variants = Number(wrap.dataset.styleVariants);
+    const fixedVariant = Number(wrap.dataset.styleFixedVariant);
 
     if (wrap.hasAttribute('data-pagination-ready')) {
       return;

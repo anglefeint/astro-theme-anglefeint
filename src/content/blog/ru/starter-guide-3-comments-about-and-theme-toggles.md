@@ -8,11 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-Это руководство 5 из 8. [Порядок всех руководств](/ru/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Справочник настроек](/ru/blog/config-reference/).
-
 Когда блог уже работает, начните с того, что хотите изменить. Заполнять все настройки и копировать все примеры не требуется.
 
-Все TypeScript-фрагменты объединяйте с существующим объектом `defineThemeConfig({...})` в `src/site.config.ts`. В объекте должны оставаться единственные `theme`, `i18n` и `social`; изменяйте существующие поля, сохраняя остальные личные настройки. Объекты объединяются со стандартными значениями, массивы заменяются целиком: добавляя ссылки, песни или записи, включайте и те, которые хотите оставить.
+Примеры показывают полный путь к настройке. Меняйте нужные поля в экспортируемом объекте соответствующего файла. Массивы заменяются целиком. [Файлы настроек](/ru/blog/config-reference/#settings-files)
 
 Здесь собраны частые задачи, а не все поля. Найдите область страницы, которую хотите изменить, и нужный раздел.
 
@@ -21,12 +19,11 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 Различия названия сайта, большого заголовка и вступления см. в [первом руководстве](/ru/blog/starter-guide-1-configure-your-site/). Здесь настраиваются подсказки и взаимодействие:
 
 ```ts
-theme: {
-  home: {
-    showInitialize: true,
-    showFollow: true,
-    showTrace: true,
-  },
+// src/settings/theme.ts → theme
+home: {
+  showInitialize: true,
+  showFollow: true,
+  showTrace: true,
 },
 ```
 
@@ -135,12 +132,11 @@ i18n: {
 `social.links` — общий массив шапки и подвала с сохранением порядка. Для своего значка сначала добавьте `public/icons/community.svg`:
 
 ```ts
-social: {
-  links: [
-    { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
-    { href: 'https://example.com/community', label: 'Моё сообщество', iconSrc: '/icons/community.svg' },
-  ],
-},
+// src/settings/social.ts → social
+links: [
+  { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
+  { href: 'https://example.com/community', label: 'Моё сообщество', iconSrc: '/icons/community.svg' },
+],
 ```
 
 `iconSrc` поддерживает локальные SVG, PNG и WebP из public с путём от `/`, без удалённого URL, query, fragment или закодированных символов. Он приоритетнее `icon` и сохраняет цвета изображения. Без обоих полей выводится текст. `label` задаёт доступное имя. Отсутствующий файл или неизвестный встроенный значок вызывают ошибку конфигурации.
@@ -174,12 +170,9 @@ theme: {
 Сначала поместите свой звук в `public/music/my-song.mp3`, затем объедините:
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [{ title: 'Моя песня', artist: 'Автор', src: '/music/my-song.mp3' }],
-  },
-},
+// src/settings/music.ts → music
+enabled: true,
+tracks: [{ title: 'Моя песня', artist: 'Автор', src: '/music/my-song.mp3' }],
 ```
 
 Музыка по умолчанию отключена, тема не поставляет песни. Для трека нужны `title` и `src`, `artist` необязателен. Пустой плейлист не показывает проигрыватель. При добавлении песен сохраняйте нужные старые записи массива. URL без `public`, не путь диска и не страница обмена платформы. Допустим прямой HTTPS-аудиоадрес без пробелов и обратных слешей. Пустой заголовок или неправильный формат адреса вызывает ошибку, но правильный формат не гарантирует доступность файла.
@@ -195,27 +188,12 @@ theme: {
 ## 6. Настройте количество и пагинацию
 
 ```ts
-theme: {
-  homeLatestCount: 3,
-  blogPageSize: 10,
-  pagination: {
-    windowSize: 7,
-    showJumpThreshold: 12,
-    jump: { enabled: true, enterToGo: true },
-    style: { enabled: true, mode: 'fixed', variants: 9, fixedVariant: 1 },
-  },
-},
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
+blogPageSize: 8,
 ```
 
-`homeLatestCount` по умолчанию 3 — последние статьи главной; `blogPageSize` по умолчанию 10 — статьи на странице блога и тегов. Используйте разумные положительные целые. Они не меняют страницы предпросмотра по шесть заметок на главной (видны не более трёх одновременно); размер списка заметок — `theme.fragments.pageSize`.
-
-`windowSize` по умолчанию 7 задаёт окно номеров страниц и при рендеринге ограничивается 5–21, а не число статей. Быстрый переход появляется при true в `jump.enabled` и числе страниц больше `showJumpThreshold`, стандартно больше 12. `enterToGo` разрешает переход по Enter.
-
-Стандартный стиль `random`; пример выбирает `fixed` для постоянного варианта. `sequential` выбирает по номеру страницы; клиентская инициализация `random` случайно выбирает заново, с возможными повторами. Без JavaScript остаётся статический стиль сборки. `variants` ограничивается 1–12, `fixedVariant` — текущим диапазоном вариантов.
-
-`style.enabled: false` включает базовый стиль, а не отключает пагинацию. Blog, теги и Fragments делят эти настройки: учитывайте все три места.
-
-Диапазоны, варианты и тексты см. в [справочнике списков](/ru/blog/config-blog-list/#pagination-window).
+[`homeLatestCount`](/ru/blog/config-home/#latest-count) · [`blogPageSize`](/ru/blog/config-blog-list/#page-size) · [`pagination`](/ru/blog/config-blog-list/#pagination-window) · [`fragments.pageSize`](/ru/blog/config-fragments/#page-size)
 
 ## 7. Отключайте только ненужные функции
 

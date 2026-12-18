@@ -1,19 +1,18 @@
 const keys =
-  'collection|publicSources|universeCollection|document|terminal|minimize|maximize|restore|closeWindow|waiting|loadingProgress|localMark'.split(
+  'document|terminal|minimize|maximize|restore|closeWindow|waiting|loadingProgress|localMark'.split(
     '|'
   );
 const rows = {
-  en: 'COLLECTION|PUBLIC SOURCES|UNIVERSE COLLECTION|DOCUMENT|Terminal|Minimize|Maximize|Restore|Close source window|Waiting for the reader…|Loading source|local',
-  zh: '收藏|公开资料|虚构世界档案集|资料|终端|最小化|最大化|还原|关闭资料窗口|正在等待阅读器响应…|资料加载中|本地',
-  'zh-hant':
-    '收藏|公開資料|虛構世界檔案集|資料|終端|最小化|最大化|還原|關閉資料視窗|正在等待閱讀器回應…|資料載入中|本機',
-  ja: 'コレクション|公開資料|架空世界コレクション|資料|端末|最小化|最大化|元に戻す|資料ウィンドウを閉じる|ビューアーの応答を待機中…|資料を読み込み中|ローカル',
-  ko: '컬렉션|공개 자료|가상 세계 컬렉션|자료|터미널|최소화|최대화|복원|자료 창 닫기|뷰어 응답 대기 중…|자료 불러오는 중|로컬',
-  de: 'SAMMLUNG|ÖFFENTLICHE QUELLEN|FIKTIVES UNIVERSUM|DOKUMENT|Terminal|Minimieren|Maximieren|Wiederherstellen|Quellenfenster schließen|Warten auf die Ansicht…|Quelle wird geladen|lokal',
-  es: 'COLECCIÓN|FUENTES PÚBLICAS|UNIVERSO FICTICIO|DOCUMENTO|Terminal|Minimizar|Maximizar|Restaurar|Cerrar ventana de fuente|Esperando al visor…|Cargando fuente|local',
+  en: 'DOCUMENT|Terminal|Minimize|Maximize|Restore|Close source window|Waiting for the reader…|Loading source|local',
+  zh: '资料|终端|最小化|最大化|还原|关闭资料窗口|正在等待阅读器响应…|资料加载中|本地',
+  'zh-hant': '資料|終端|最小化|最大化|還原|關閉資料視窗|正在等待閱讀器回應…|資料載入中|本機',
+  ja: '資料|端末|最小化|最大化|元に戻す|資料ウィンドウを閉じる|ビューアーの応答を待機中…|資料を読み込み中|ローカル',
+  ko: '자료|터미널|최소화|최대화|복원|자료 창 닫기|뷰어 응답 대기 중…|자료 불러오는 중|로컬',
+  de: 'DOKUMENT|Terminal|Minimieren|Maximieren|Wiederherstellen|Quellenfenster schließen|Warten auf die Ansicht…|Quelle wird geladen|lokal',
+  es: 'DOCUMENTO|Terminal|Minimizar|Maximizar|Restaurar|Cerrar ventana de fuente|Esperando al visor…|Cargando fuente|local',
   'pt-br':
-    'COLEÇÃO|FONTES PÚBLICAS|UNIVERSO FICTÍCIO|DOCUMENTO|Terminal|Minimizar|Maximizar|Restaurar|Fechar janela da fonte|Aguardando o leitor…|Carregando fonte|local',
-  ru: 'КОЛЛЕКЦИЯ|ОТКРЫТЫЕ ИСТОЧНИКИ|ВЫМЫШЛЕННАЯ ВСЕЛЕННАЯ|ДОКУМЕНТ|Терминал|Свернуть|Развернуть|Восстановить|Закрыть окно источника|Ожидание просмотра…|Загрузка источника|локально',
+    'DOCUMENTO|Terminal|Minimizar|Maximizar|Restaurar|Fechar janela da fonte|Aguardando o leitor…|Carregando fonte|local',
+  ru: 'ДОКУМЕНТ|Терминал|Свернуть|Развернуть|Восстановить|Закрыть окно источника|Ожидание просмотра…|Загрузка источника|локально',
 };
 export const controlLocales = Object.fromEntries(
   Object.entries(rows).map(([locale, row]) => {

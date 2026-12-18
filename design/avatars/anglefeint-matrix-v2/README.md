@@ -1,12 +1,3 @@
----
-doc_id: anglefeint_matrix_avatar_v2_sources
-doc_role: reference
-doc_purpose: Preserve the approved Matrix avatar reference, generated frames and animation exports.
-doc_scope: [visual-system]
-update_triggers: [visual-change]
-source_of_truth: false
----
-
 # Matrix avatar source archive
 
 This directory preserves the character artwork and animation materials, including files that are not used by the website. It is an archival resource, outside the theme package and starter manifest. Archiving these files does not publish a theme update or deploy the avatar integration.

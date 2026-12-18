@@ -162,7 +162,7 @@ Tipos, valores, validación y ejemplos en [contexto IA](/es/blog/config-analytic
 
 ## Ejemplos para combinar
 
-Combina en defineThemeConfig({...}) de src/site.config.ts conservando ajustes sin duplicar i18n. Los objetos siguen combinándose con nueve idiomas: mencionar dos no desactiva otros.
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ### Mantener solo páginas chinas
 

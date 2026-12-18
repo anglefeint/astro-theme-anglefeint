@@ -1,3 +1,4 @@
+import { defaults } from '../scaffold/project-config.mjs';
 import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { digest } from './cache.mjs';
 import path from 'node:path';
@@ -10,7 +11,10 @@ import { fragmentImagePlugin } from './fragment-markdown.mjs';
 
 const virtualId = 'virtual:anglefeint-blog-covers';
 
-export default function blogCovers({ mathEnabled = true, fragmentsEnabled = false } = {}) {
+export default function blogCovers({
+  mathEnabled,
+  fragmentsEnabled = defaults.theme.fragments.enabled,
+} = {}) {
   const runtime = { fragmentsEnabled };
   return {
     name: 'anglefeint-blog-covers',

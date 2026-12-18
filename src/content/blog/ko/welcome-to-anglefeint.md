@@ -7,9 +7,11 @@ heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 updatedDate: '2026-11-14'
 ---
 
-Anglefeint에 오신 것을 환영합니다. Matrix, Cyberpunk, Hacker, AI 분위기로 페이지를 구성하는 Astro 블로그 테마입니다. 글과 Fragments를 게시하고 필요에 따라 댓글, 음악 등을 켤 수 있습니다.
+Anglefeint — 가벼운 Astro 블로그 테마 하나에 담긴 여섯 가지 세계.
 
-처음이라면 아래 여덟 편을 따라 설치부터 배포까지 진행하세요. 특정 설정은 설정 사전에서 찾으세요. 튜토리얼은 작업 방법, 사전은 필드, 디자인 글은 각 페이지의 설계 이유를 설명합니다.
+Matrix · Cyberpunk · Hacker · AI · Cypherpunk · StarCraft
+
+llms.txt, GEO, ARD, WebMCP를 기본 지원해 AI 크롤러가 글을 찾아 전문을 수집하고 AI 검색 엔진이 원문을 인용하기 쉬워집니다.
 
 ## 여기서 시작하기
 

@@ -1,4 +1,5 @@
 ---
+import type { ThemeConfig } from '../../project/schema';
 import '../../styles/neon-palette.css';
 import type { PaginationModel } from '../../utils/pagination';
 import {
@@ -19,18 +20,7 @@ interface Props {
     jumpInputLabel: string;
     jumpGo: string;
   };
-  config: {
-    jump: {
-      enabled: boolean;
-      enterToGo: boolean;
-    };
-    style: {
-      enabled: boolean;
-      mode: 'random' | 'sequential' | 'fixed';
-      variants: number;
-      fixedVariant: number;
-    };
-  };
+  config: ThemeConfig['theme']['pagination'];
 }
 
 const { model, locale, blogRoot, pathname, labels, config } = Astro.props as Props;
@@ -50,12 +40,7 @@ const wrapVariant = resolvePaginationVariant({
   totalPages: model.totalPages,
   locale,
   pathname,
-  config: {
-    ENABLED: styleEnabled,
-    MODE: styleMode,
-    VARIANTS: styleVariants,
-    FIXED_VARIANT: styleFixedVariant,
-  },
+  config: config.style,
 });
 
 const itemVariantClass = (seed: string, index: number) => {
@@ -64,12 +49,7 @@ const itemVariantClass = (seed: string, index: number) => {
   const item = resolvePaginationItemVariant({
     seed,
     index,
-    config: {
-      ENABLED: styleEnabled,
-      MODE: styleMode,
-      VARIANTS: styleVariants,
-      FIXED_VARIANT: styleFixedVariant,
-    },
+    config: config.style,
   });
   return `${item.className} neon-v${item.variant}`;
 };

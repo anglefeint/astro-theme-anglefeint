@@ -43,6 +43,9 @@ async function fixture(t, [name, version, lock]) {
     [lock]: version.startsWith('4.') ? '__metadata:\n' : 'original',
     'src/site.config.ts': 'personal',
     'src/content/blog/en/post.md': 'keep me',
+    'src/settings/dl-data/mine.json': '{"title":"Personal topic"}',
+    'public/music/track.mp3': 'user media',
+    'src/pages/projects.astro': '<h1>My custom page</h1>',
     'astro.config.mjs': '@anglefeint/astro-theme/integration',
     [theme]: JSON.stringify({ version: from }),
     'node_modules/astro/package.json': JSON.stringify({ version: astro }),
@@ -54,14 +57,23 @@ async function fixture(t, [name, version, lock]) {
     assert.equal(binary, name);
     return args[0] === 'config' ? 'node-modules' : version;
   }
-  return { root, pkg, get, put, theme, initial, executeCommand };
+  async function assertPreserved(mode) {
+    const changed = { success: ['package.json', lock, theme], restore: [theme] };
+    for (const [file, data] of Object.entries(initial)) {
+      if (!changed[mode]?.includes(file)) {
+        assert.equal(await get(file), data, file);
+      }
+    }
+  }
+  return { root, pkg, get, put, theme, initial, executeCommand, assertPreserved };
 }
 for (const config of configs) {
   const [name, version, lock, restore, launcher] = config;
   test(name + ' ' + version + ' upgrade contract', async (t) => {
     for (const mode of ['check', 'success', 'install', 'doctor', 'restore']) {
       await t.test(mode, async (t) => {
-        const { root, theme, get, put, initial, pkg, executeCommand } = await fixture(t, config);
+        const { root, theme, get, put, initial, pkg, executeCommand, assertPreserved } =
+          await fixture(t, config);
         const lines = [],
           calls = [];
         async function run(args, cwd, env) {
@@ -114,27 +126,22 @@ for (const config of configs) {
           await assert.rejects(attempt, /previous dependencies restored/);
           await guard(root);
         } else {
-          await attempt;
+          const result = await attempt;
           const guide = lines.join('\n');
           assert.ok(guide.includes(launcher + ' ' + PACKAGE + '@' + to));
           assert.ok(guide.includes(name + ' run build'));
-          assert.ok(guide.includes('config split --dry-run'));
           if (mode === 'check') {
             assert.equal(calls.length, 1);
             await assert.rejects(readdir(path.join(root, '.anglefeint')), { code: 'ENOENT' });
           } else {
             assert.deepEqual(calls.at(-1), ['run', 'doctor']);
+            assert.equal(
+              await readFile(path.join(result.backup, 'package.json'), 'utf8'),
+              initial['package.json']
+            );
           }
         }
-        for (const [file, data] of Object.entries(initial)) {
-          if (mode === 'success' && ['package.json', lock, theme].includes(file)) {
-            continue;
-          }
-          if (mode === 'restore' && file === theme) {
-            continue;
-          }
-          assert.equal(await get(file), data, file);
-        }
+        await assertPreserved(mode);
       });
     }
   });

@@ -8,11 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
-本篇是入門教學的第 7 / 8 篇。[檢視完整教學順序](/zh-hant/blog/starter-guide-1-configure-your-site/#tutorial-order) · [依欄位查設定字典](/zh-hant/blog/config-reference/)。
-
 你可以先只寫一種語言，以後再添加譯文。主題提供多語言介面和路由，但不負責自動翻譯文章；啟用一個語言、修改介面文字、發佈一篇譯文，是三個不同操作。
 
-下面所有設定都合併到 `src/site.config.ts` 已有的 `defineThemeConfig({...})` 物件中。保留原來的 `i18n` 和其他個人設定，不要重複追加同名物件。
+範例按完整路徑顯示設定。在對應檔案已匯出的物件中修改所需欄位。陣列會整體取代。 [設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ## 1. 先決定需要哪些語言
 

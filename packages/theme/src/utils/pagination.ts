@@ -1,4 +1,7 @@
-import { clamp, int } from './number';
+import { defaultThemeConfig } from '../project/defaults.ts';
+import { clamp, int } from './number.ts';
+
+const defaults = defaultThemeConfig.theme.pagination;
 
 export type PaginationItem = { kind: 'page'; page: number } | { kind: 'ellipsis'; id: string };
 
@@ -25,8 +28,11 @@ function addRange(set: Set<number>, start: number, end: number, totalPages: numb
 export function buildPaginationModel(options: BuildPaginationModelOptions): PaginationModel {
   const totalPages = Math.max(1, int(options.totalPages));
   const currentPage = clamp(int(options.currentPage), 1, totalPages);
-  const windowSize = clamp(int(options.windowSize ?? 7), 5, 21);
-  const showJumpThreshold = Math.max(1, int(options.showJumpThreshold ?? 12));
+  const windowSize = clamp(int(options.windowSize ?? defaults.windowSize), 5, 21);
+  const showJumpThreshold = Math.max(
+    1,
+    int(options.showJumpThreshold ?? defaults.showJumpThreshold)
+  );
   const showJump = totalPages > showJumpThreshold;
 
   if (totalPages <= windowSize) {

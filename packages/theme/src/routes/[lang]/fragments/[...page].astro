@@ -25,14 +25,14 @@ import { ENABLED_LOCALES, localePath, getLocaleHreflang } from '@anglefeint/site
 import { getMessages } from '@anglefeint/site-i18n/messages';
 
 export const getStaticPaths = (async () => {
-  if (!THEME.FRAGMENTS.enabled) return [];
+  if (!THEME.fragments.enabled) return [];
   const entries = await getCollection('fragments');
   return ENABLED_LOCALES.flatMap((locale) => {
     const {
       entries: localized,
       totalPages: total,
       revision,
-    } = buildFragmentIndex(entries, locale, THEME.FRAGMENTS.pageSize);
+    } = buildFragmentIndex(entries, locale, THEME.fragments.pageSize);
     const pages = Array.from({ length: total }, (_, index) => ({
       params: { lang: locale, page: index ? String(index + 1) : undefined },
       props: {
@@ -43,8 +43,8 @@ export const getStaticPaths = (async () => {
         total,
         indexHref: `${localePath(locale, '/fragments/')}index/${revision}.json`,
         entries: localized.slice(
-          index * THEME.FRAGMENTS.pageSize,
-          (index + 1) * THEME.FRAGMENTS.pageSize
+          index * THEME.fragments.pageSize,
+          (index + 1) * THEME.fragments.pageSize
         ),
       },
     }));
@@ -78,8 +78,7 @@ const labels = messages.fragments;
 const paginationModel = buildPaginationModel({
   currentPage: current,
   totalPages: total,
-  windowSize: THEME.PAGINATION.WINDOW_SIZE,
-  showJumpThreshold: THEME.PAGINATION.SHOW_JUMP_THRESHOLD,
+  ...THEME.pagination,
 });
 const container = await AstroContainer.create();
 let hasImage = false;
@@ -97,7 +96,7 @@ for (const entry of entries) {
     metadata: fragmentMetadata(rendered.html, entry.data.title, labels.description),
   });
 }
-const needsMath = THEME.MATH.ENABLED && cards.some(({ html }) => hasMathMarkup(html));
+const needsMath = THEME.math.enabled && cards.some(({ html }) => hasMathMarkup(html));
 // Locale switches always target page one: pagination counts may differ by language.
 const localeHrefs = Object.fromEntries(
   ENABLED_LOCALES.map((code) => [
@@ -113,9 +112,9 @@ const detailEntry = detail ? entries[0] : undefined;
 const shareImage = detailEntry
   ? await resolveSocialImage({
       override: detailEntry.data.ogImage,
-      enabled: THEME.SOCIAL_IMAGE.ENABLED,
+      enabled: THEME.socialImage.enabled,
       data:
-        detailEntry.data.ogImage || !THEME.SOCIAL_IMAGE.ENABLED
+        detailEntry.data.ogImage || !THEME.socialImage.enabled
           ? { title: metadata.title }
           : fragmentCard(detailEntry, locale),
       fallback: undefined,
@@ -207,9 +206,7 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
           id={entry.data.id}
           data-fragment-id={entry.data.id}
           data-anglefeint-search={
-            detail && THEME.SEARCH.ENABLED && THEME.SEARCH.SOURCES.fragments !== false
-              ? ''
-              : undefined
+            detail && THEME.search.enabled && THEME.search.sources.fragments ? '' : undefined
           }
           tabindex="-1"
         >
@@ -275,7 +272,7 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
           <div class="fragment-body" data-pagefind-body={detail ? '' : undefined}>
             <Fragment set:html={html} />
           </div>
-          {THEME.FRAGMENTS.comments.enabled && (
+          {THEME.fragments.comments.enabled && (
             <button
               type="button"
               data-fragment-comments
@@ -302,17 +299,12 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
             jumpInputLabel: messages.blog.jumpInputLabel || 'Page number',
             jumpGo: messages.blog.jumpGo || 'Go',
           }}
-          config={{
-            jump: {
-              enabled: THEME.PAGINATION.JUMP.ENABLED,
-              enterToGo: THEME.PAGINATION.JUMP.ENTER_TO_GO,
-            },
-          }}
+          config={THEME.pagination}
         />
       )
     }
   </section>
-  {THEME.FRAGMENTS.comments.enabled && <FragmentComments locale={locale} labels={labels} />}
+  {THEME.fragments.comments.enabled && <FragmentComments locale={locale} labels={labels} />}
   <BackToTop slot="body-end" label={messages.blog.backToTop} layout="feed" />
 </StarCraftShell>
 <script>

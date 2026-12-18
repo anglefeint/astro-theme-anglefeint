@@ -8,11 +8,9 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
-This is part 7 of 8. [See the full tutorial sequence](/en/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Look up configuration fields](/en/blog/config-reference/).
-
 You can write in one language now and add translations later. The theme supplies multilingual interfaces and routes, not automatic article translation. Enabling a language, changing UI text and publishing a translation are separate operations.
 
-Merge all configuration into the existing `defineThemeConfig({...})` in `src/site.config.ts`, preserving `i18n` and personal settings rather than appending duplicate objects.
+Examples show full setting paths. Edit the fields inside the corresponding export and keep its other values. Arrays are replaced in full. [Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ## 1. Choose the languages you need
 

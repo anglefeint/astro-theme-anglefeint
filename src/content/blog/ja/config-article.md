@@ -12,19 +12,13 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 記事と Fragments には独立したコピーと共有ボタンがあります。コピーは canonical URL または固定のフラグメントリンクを使い、成功時はチェック、クリップボードが使えない場合は手動コピー欄を表示します。共有は対応時にシステムの画面を開き、非対応時は共有先リンクを表示します。キャンセルはエラーにせず、テーマに SDK やアカウント連携は不要です。
 
-`src/site.config.ts` の `theme.sharing.platforms` で代替メニューの共有先と順序を指定します。既定値は `['x', 'telegram', 'email']` です。最低 1 件が必要で、重複や未知の値は設定エラーになります。システム共有とコピーボタンは変わりません。例を既存の theme にマージしてください。メニュー文言は `messages.linkActions.shareX/shareTelegram/shareEmail/newTab` で、既存の結果メッセージも利用します。
+`src/settings/theme.ts` の `theme.sharing.platforms` で代替メニューの共有先と順序を指定します。既定値は `['x', 'telegram', 'email']` です。最低 1 件が必要で、重複や未知の値は設定エラーになります。システム共有とコピーボタンは変わりません。例を既存の theme にマージしてください。メニュー文言は `messages.linkActions.shareX/shareTelegram/shareEmail/newTab` で、既存の結果メッセージも利用します。
 
 ```ts
-defineThemeConfig({
-  theme: {
-    sharing: { platforms: ['x', 'telegram', 'email'] },
-  },
-});
+sharing: { platforms: ['x', 'telegram', 'email'] },
 ```
 
-**バージョンについて：** 動きの軽減への即時追従と、記事著者・共有画像キーの整合性修正は 0.36.1 以降で提供します。0.36.0 には含まれません。
-
-[総合案内へ](/ja/blog/config-reference/)。機能と文面は `src/site.config.ts`、記事ごとのタイトル・日時・画像・統計は Markdown／MDX 冒頭の frontmatter に指定し、両者を入れ替えないでください。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 パッケージ標準ルートを前提とし、有効言語の記事ページに内容由来の目次・統計・訳文リンク・最大3関連記事を提供します。BlogPost を直接呼ぶ独自ページは属性を自分で渡す必要があり、全ルート動作が自動で付くわけではありません。
 

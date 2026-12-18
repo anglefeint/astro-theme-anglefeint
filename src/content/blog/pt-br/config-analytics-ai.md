@@ -12,7 +12,7 @@ As expressões chinesas nos exemplos de `locales.zh` são intencionais: mostram 
 
 Para publicar pela primeira vez, leia o [guia de implantação](/pt-br/blog/starter-guide-deployment/), que apresenta a obtenção do ID de estatísticas e o uso dos textos públicos. Veja o arquivo de configuração em [instalação e informações do site](/pt-br/blog/starter-guide-1-configure-your-site/) e outros módulos no [índice de configuração](/pt-br/blog/config-reference/).
 
-Estas duas configurações ficam no nível superior de `src/site.config.ts`, ao lado de site e theme: analytics coleta estatísticas de acesso; aiReadableContent complementa os textos públicos do site. São independentes: ativar estatísticas não exige complementos de IA, e gerar texto público não exige ID de estatísticas.
+`analytics` → `src/settings/site.ts` · `aiReadableContent` → `src/site.config.ts`
 
 <a id="analytics"></a>
 
@@ -26,18 +26,17 @@ Estas duas configurações ficam no nível superior de `src/site.config.ts`, ao 
 É o Measurement ID de um fluxo web GA4, não um ID numérico de propriedade, contêiner GTM, ID UA antigo ou chave de API. O exemplo demonstra apenas o formato; use seu valor real em produção. A validação não exige uma quantidade fixa de caracteres nem verifica online se o fluxo é válido. Passar na regex não significa que os dados foram recebidos.
 
 ```ts
-analytics: {
-  googleAnalyticsId: 'G-XXXXXXXXXX',
-},
+// src/settings/site.ts → analytics
+googleAnalyticsId: 'G-XXXXXXXXXX',
 ```
 
 Para desativar, mescle:
 
 ```ts
-analytics: { googleAnalyticsId: '' },
+googleAnalyticsId: '',
 ```
 
-Mescle ao `defineThemeConfig({...})` existente, sem duplicar analytics. Um único ID atende às páginas de todos os idiomas que usam o framework público. Não existe ID separado por idioma ou página.
+`analytics.googleAnalyticsId` → `src/settings/site.ts`
 
 ### Quando o cliente carrega?
 

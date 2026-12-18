@@ -8,8 +8,6 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-Esta é a parte 6 de 8 do guia inicial. [Veja a ordem completa](/pt-br/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Consulte a referência por campo](/pt-br/blog/config-reference/).
-
 Anglefeint usa Giscus para comentários, desabilitados por padrão. Artigos e Fragments têm opções independentes. Comentários e reações ficam nas GitHub Discussions configuradas por você, sem adicionar um banco de comentários ao site estático.
 
 Prepare o repositório uma vez e depois decida se traduções compartilham a discussão. Não é necessário alterar templates de artigos nem colar scripts em cada um.
@@ -38,19 +36,18 @@ Comentários dependem de serviços externos: a página precisa acessar Giscus e 
 
 ## 2. Habilitar comentários de artigos
 
-Mescle no `defineThemeConfig({...})` existente de `src/site.config.ts`:
+Edite o objeto `theme` em `src/settings/theme.ts`.
 
 ```ts
-theme: {
-  comments: {
-    enabled: true,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-    mapping: 'pathname',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  enabled: true,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
+  mapping: 'pathname',
+  lang: '',
 },
 ```
 
@@ -103,16 +100,15 @@ Com comentários de artigos habilitados, o tema exige term não vazio após trim
 Para traduções em chinês e inglês compartilharem uma discussão, mantendo artigos distintos separados, preserve os dados reais de conexão e mescle:
 
 ```ts
-theme: {
-  comments: {
-    // Mantenha enabled: true e seus valores de repo, repoId, category e categoryId.
-    shareAcrossLocales: true,
-    mapping: 'specific',
-    term: '',
-    number: '',
-    strict: '1',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  // Mantenha enabled: true e seus valores de repo, repoId, category e categoryId.
+  shareAcrossLocales: true,
+  mapping: 'specific',
+  term: '',
+  number: '',
+  strict: '1',
+  lang: '',
 },
 ```
 
@@ -135,18 +131,17 @@ Antes de mudar, guarde repo, categoria, mapping, term, number e strict originais
 Para aceitar comentários apenas em Fragments, informe os mesmos dados de repositório/categoria e configure:
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    enabled: false,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  enabled: false,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

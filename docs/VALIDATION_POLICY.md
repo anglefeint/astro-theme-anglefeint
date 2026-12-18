@@ -1,23 +1,3 @@
----
-doc_id: validation_policy
-doc_role: internal-guide
-doc_purpose: Agent-selected technical checks, explicit consent boundaries and user-owned demo acceptance.
-doc_scope: [agent-workflow, validation, release-flow, starter-sync]
-update_triggers: [workflow-change, script-change, command-change, release-change]
-source_of_truth: true
-depends_on: [scripts/release-tool-plan.mjs, scripts/npm-release-tools.mjs]
-sync_targets:
-  [
-    AGENTS.md,
-    docs/AI_WORKFLOW.md,
-    docs/MAINTAINER_WORKFLOW.md,
-    docs/PACKAGE_RELEASE.md,
-    docs/RELEASE_TOOLS.md,
-    docs/TEMPLATE_ACCEPTANCE.md,
-    CONTRIBUTING.md,
-  ]
----
-
 # Validation policy
 
 This is the current maintainer/agent execution policy. Historical release ledgers record what happened at that time; they do not require repeating that workflow today. Implemented behavior remains defined by code.
@@ -34,17 +14,27 @@ This is the current maintainer/agent execution policy. Historical release ledger
 - Dispatching the manual GitHub template-acceptance workflow also needs that consent: it contains browser suites. Moving the operation to CI does not change its approval requirement.
 - User demo acceptance is authoritative for that task. Record it as user acceptance; do not repeat it automatically. Missing user acceptance is recorded as pending/user-owned, without blocking a technically verified npm/starter release or asking for a routine final permission round.
 
+## Test maintenance
+
+Keep a permanent test when a specific user-facing failure would otherwise be hard to catch. Prioritize data loss, privacy, broken routes, unsafe upgrades and release integrity. Use temporary experiments for visual tuning. Derive example content from the active starter sources and avoid duplicating its titles, record counts or topic list in tests. Remove obsolete fixtures and assertions when the behavior they protected is retired. Do not restore a retired feature solely to satisfy an old test.
+
+Select individual files for routine work. `npm test` includes unit tests and lightweight integration checks. For generated pages, inspect the relevant output of a build or installed Starter check.
+
+Use the smallest test that can reproduce the failure. For HTTP response handling, prefer in-memory responses when a listening socket adds no coverage. Exercise the actual CLI for file creation and overwrite protection. Prefer direct calls to the current module. Keep integration checks where the behavior crosses a boundary, such as generated HTML, package contents or restoring user files after an interrupted upgrade.
+
+During a refactor, identify the current requirement behind a failing test before changing the implementation. Remove obsolete migration cases and redundant copies of configuration lists. Use negative assertions for concrete failures such as leaking private content or overwriting personal files. A retired internal name alone is insufficient reason to add a permanent assertion.
+
 ## Select technical checks from actual changes
 
-State a short validation plan with the reason for each selected tool. Do not invoke `check`, `doctor`, `check:no-build` and `build` cumulatively. The maintained tool catalog exposes metadata, lint, formatting, types, focused unit tests, workspace/fonts/integration/scaffold/packed-CLI checks, build and assertions over existing About output independently.
+State a short validation plan with the reason for each selected tool. Do not invoke `check`, `doctor`, `check:no-build` and `build` cumulatively. The maintained tool catalog exposes documentation checks, lint, formatting, types, focused unit tests, workspace/fonts/integration/scaffold/packed-CLI checks, build and assertions over existing About output independently.
 
-| Change                           | Appropriate technical evidence                                                                                                                                                                                                |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Documentation only               | Metadata, changed-file formatting and affected links/examples. No npm version bump, full build or browser regression solely for prose.                                                                                        |
-| Maintainer scripts               | Focused tests of changed orchestration/failure paths, lint and relevant documentation. Exercise a changed installation/build mode once when necessary.                                                                        |
-| Runtime/config                   | Relevant unit/static-render checks, types and one build as needed. User performs demo/interaction regression; global changes do not automatically authorize a browser suite.                                                  |
-| Package delivery                 | Inspect packed contents/CLI and independently install/build the candidate at the necessary level. Select one of installed-check, installed-build or installed-matrix; the full matrix requires consent.                       |
-| Upgrader/schema/project contract | Technical compatibility and file-preservation evidence. Existing `check:upgrade` also launches a browser and therefore requires confirmation; identify focused non-browser unit tests or obtain approval for that mixed tool. |
+| Change                           | Appropriate technical evidence                                                                                                                                                                                                                                                                        |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documentation only               | Guide links, README commands, formatting and affected examples. No npm version bump, full build or browser regression solely for prose.                                                                                                                                                               |
+| Maintainer scripts               | Focused tests of changed orchestration/failure paths, lint and relevant documentation. Exercise a changed installation/build mode once when necessary.                                                                                                                                                |
+| Runtime/config                   | Relevant unit checks, types and one build as needed. User performs demo/interaction regression; global changes do not automatically authorize a browser suite.                                                                                                                                        |
+| Package delivery                 | Inspect packed contents/CLI and independently install/build the candidate at the necessary level. Prefer installed-build with untouched starter settings and content for ordinary npm releases. Select one of installed-check, installed-build or installed-matrix; the full matrix requires consent. |
+| Upgrader/schema/project contract | Technical compatibility and file-preservation evidence. Existing `check:upgrade` also launches a browser and therefore requires confirmation; identify focused non-browser unit tests or obtain approval for that mixed tool.                                                                         |
 
 If impact is unclear, investigate implementation and select additional technical checks with stated reasons. Do not silently escalate to a prohibited browser/demo/full-suite activity.
 
@@ -52,7 +42,7 @@ If impact is unclear, investigate implementation and select additional technical
 
 ## Publication and distribution
 
-- No pre-push hook runs full validation. Pre-commit retains staged-file formatting/lint and document metadata checks. The agent selects and completes the necessary technical checks before pushing/publishing; removing the hook is not evidence that checks passed.
+- No pre-push hook runs full validation. Pre-commit retains staged-file formatting/lint and guide link and README command checks. The agent selects and completes the necessary technical checks before pushing/publishing; removing the hook is not evidence that checks passed.
 - `npm-delivery` implicitly includes only registry version, blocking main dependency audit, pack, authentication, upload and exact-version/tag download verification. Select technical validation explicitly; the runner executes all selected checks before upload, even if npm-delivery is listed first.
 - Keep install/audit/doctor checks inside starter generation and the consumer's one-command upgrade behavior. Those non-browser technical contracts are separate from maintainer full-suite selection. Main/starter environments and npm/pnpm installations are not interchangeable.
 - Keep exact npm download identity, source/tag/starter/Release consistency, dependency audit failures, manifest ownership and user-file protection. A failed upload verification resumes read-only; never upload the accepted version again.

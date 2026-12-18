@@ -14,7 +14,7 @@ Replace `public/favicon.svg` and `public/favicon.ico` for browser icons; replace
 
 To replace your information, start with [Installation and site identity](/en/blog/starter-guide-1-configure-your-site/). Domain publishing is in the [deployment tutorial](/en/blog/starter-guide-deployment/). Other modules are in the [configuration index](/en/blog/config-reference/).
 
-Settings live in src/site.config.ts. Defaults are package defaults, not the demo author's name, accounts or domain. Merge snippets into existing defineThemeConfig({...}), retaining imports, exports and other modules.
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 <a id="identity"></a>
 

@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 [返回配置字典总入口](/zh/blog/config-reference/)。本篇说明实际首页使用的字段，不改变主题代码，也不把演示站个人配置当成默认值。
 
-下面 `<语言>` 换成项目实际启用的代码。示例使用 zh；它只修改中文设置，不会自动改变英文或启用一种语言。所有片段都合并到 `src/site.config.ts` 现有的 defineThemeConfig 对象中，已有 theme、i18n 或 site 时保留其中其他字段。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ## 1. 首页大标题、介绍和元描述
 
@@ -70,13 +70,13 @@ i18n: {
 ### `theme.homeLatestCount`
 
 - **类型**：`number`。
-- **主题默认值**：`3`。
 - **作用**：从当前语言按 pubDate 降序排列的文章中，取前 N 篇显示在首页。内容少于 N 时只显示已有文章，旁边计数显示实际条数／该语言总条数。
 - **状态与限制**：生效；当前直接使用数组 slice，没有专门的正整数校验。建议合理正整数，不要使用负数、小数、NaN 或 Infinity。`0` 会得到空列表，并显示“没有文章”的提示，即使该语言已有文章；它不是隐藏整个最新文章区的开关。
 - **独立范围**：不改变 Blog List 每页数量，也不改变首页碎片最多三条的预览数量。
 
 ```ts
-theme: { homeLatestCount: 5 },
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
 ```
 
 文章标题、日期和摘要来自文章内容，不是这个字段的子配置。首页没有“只展示已翻译文章之外的其他语言内容”的自动补齐逻辑。

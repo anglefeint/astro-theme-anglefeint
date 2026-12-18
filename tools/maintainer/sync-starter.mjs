@@ -7,9 +7,8 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import {
-  REQUIRED_STARTER_MANAGED_FILES,
+  STARTER_CONTENT_MANAGED_FILES,
   STARTER_MANAGED_FILES as MANAGED_FILES,
-  STARTER_OBSOLETE_FILES,
   STARTER_COVER_ROOT,
   starterCoverFiles,
 } from '../../scripts/starter-manifest.mjs';
@@ -31,7 +30,6 @@ import { createMaintainerSession } from '../../scripts/maintainer-session.mjs';
 import {
   cleanupGeneratedArtifacts,
   cleanupUnexpectedStarterContent,
-  cleanupObsoleteStarterFiles,
   writeManagedFilesFromRef,
 } from './starter-files.mjs';
 
@@ -49,7 +47,7 @@ const execFileAsync = promisify(execFile);
 export { parseArgs, validateSyncBranches };
 function validateManagedCoverage() {
   const managed = new Set(MANAGED_FILES);
-  const missing = REQUIRED_STARTER_MANAGED_FILES.filter((relPath) => !managed.has(relPath));
+  const missing = STARTER_CONTENT_MANAGED_FILES.filter((relPath) => !managed.has(relPath));
   if (missing.length === 0) {
     return;
   }
@@ -207,10 +205,7 @@ export async function commitStarterIfNeeded(sourceRef, changedFiles, repoRoot) {
     ...new Set([...MANAGED_FILES, ...STARTER_SYNC_FILES, ...changedFiles, ...covers]),
   ];
   await run('git', ['add', '--', ...staged], { cwd: repoRoot });
-  await runSilent('git', ['rm', '--cached', '--ignore-unmatch', '--', ...STARTER_OBSOLETE_FILES], {
-    cwd: repoRoot,
-  });
-  const permitted = new Set([...staged, ...STARTER_OBSOLETE_FILES]);
+  const permitted = new Set(staged);
   const indexed = (
     await runSilent('git', ['diff', '--cached', '--name-only', '-z'], { cwd: repoRoot })
   ).stdout
@@ -297,7 +292,6 @@ export function starterOperations(root) {
     run,
     cleanupGeneratedArtifacts,
     writeManagedFilesFromRef,
-    cleanupObsoleteStarterFiles,
     cleanupUnexpectedStarterContent,
     sanitizeStarterPackageJson,
     syncStarterThemeDependency,
@@ -326,7 +320,6 @@ export async function syncStarter(
     await operations.cleanupGeneratedArtifacts(directory);
     const changed = [
       ...(await operations.writeManagedFilesFromRef(source, directory)),
-      ...(await operations.cleanupObsoleteStarterFiles(directory)),
       ...(await operations.cleanupUnexpectedStarterContent(directory)),
     ];
     if (await operations.sanitizeStarterPackageJson(directory, source, range)) {

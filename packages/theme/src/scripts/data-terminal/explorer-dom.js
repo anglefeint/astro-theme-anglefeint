@@ -1,7 +1,7 @@
 import { atlasRenderers } from './atlas/views.js';
 import { mountAtlasPan } from './atlas/pan.js';
 import { mountAtlasZoom } from './atlas/zoom.js';
-import { categories, visibleRecords, activeRecords } from './model.js';
+import { categories, visibleRecords } from './model.js';
 import { categoryLabel } from './labels.js';
 import { opensExternally, sourceUrl } from './opening.js';
 
@@ -9,7 +9,7 @@ export function renderFiles(host, state, matches, { records, topics, locale, lab
   const topic =
     state.mode !== 'search' && topics.find((topic) => topic.category === state.category);
 
-  const path = filePath(state, topic, { locale, labels, knowledge });
+  const path = filePath(state, topic, { locale, knowledge });
   const panes = element('div', undefined, 'dt-file-panes');
 
   const dirs = directories(state, { records, labels, topics, locale });
@@ -22,7 +22,7 @@ export function renderFiles(host, state, matches, { records, topics, locale, lab
     'span',
     state.searchResults
       ? `${matches.length} ${labels.results}`
-      : `${matches.length} / ${activeRecords(records).length}`
+      : `${matches.length} / ${records.length}`
   );
   count.append(element('span', ` · ${labels.fileKeys}`, 'dt-keyboard-hint'));
   footer.append(count, actions);
@@ -78,6 +78,9 @@ export function highlightAtlas(host, context, data) {
     link.title = context.current.title;
     actions.replaceChildren(element('strong', context.current.title), link);
   }
+  if (context.view.type === 'tree') {
+    showReadingNotes(host, context, data.labels);
+  }
   host.querySelectorAll('[data-explorer-action]').forEach((node) => {
     if (node.dataset.explorerAction === 'atlas-select') {
       node.setAttribute(
@@ -88,6 +91,49 @@ export function highlightAtlas(host, context, data) {
       );
     }
   });
+}
+
+function showReadingNotes(host, { current, nodes }, labels) {
+  const previous = host.querySelector('.dt-reading-notes');
+  if (previous && previous.dataset.record === current?.recordId) {
+    return;
+  }
+  previous?.remove();
+  if (!current?.summary) {
+    return;
+  }
+  const leaf = Array.from(host.querySelectorAll('[data-explorer-action]')).find(
+    (node) =>
+      node.dataset.explorerAction === 'atlas-select' && node.dataset.value === current.recordId
+  );
+  if (!leaf) {
+    return;
+  }
+  const notes = element('div', undefined, 'dt-reading-notes');
+  notes.dataset.record = current.recordId;
+  notes.append(element('p', current.summary));
+  const sources = new Set([current.sourceUrl, ...(current.verificationSources ?? [])]);
+  for (const url of sources) {
+    if (!url?.startsWith('https://')) {
+      continue;
+    }
+    const link = element('a', new URL(url).hostname + ' ↗');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.title = url;
+    notes.append(link);
+  }
+  const related = (current.related ?? [])
+    .map((id) => nodes.find((record) => record.recordId === id))
+    .filter(Boolean);
+  if (related.length) {
+    notes.append(element('strong', labels.related));
+    for (const record of related) {
+      notes.append(button(record.title, 'atlas-related', record.recordId));
+    }
+  }
+  leaf.parentNode.append(notes);
 }
 
 export function sourceLink(record, { base, labels }) {
@@ -124,30 +170,23 @@ function element(tag, text, className) {
   return node;
 }
 
-function filePath(state, topic, { locale, labels, knowledge }) {
+function filePath(state, topic, { locale, knowledge }) {
   const title = topic?.title || categoryLabel(state.category, locale);
+  if (topic?.collection) {
+    const path = element('div', title, 'dt-explorer-path');
+    if (topic.subtitle) {
+      path.append(element('small', topic.subtitle));
+    }
+    return path;
+  }
   const node = state.nodeId && knowledge.entities.find((entity) => entity.id === state.nodeId);
-  const path = element(
+  return element(
     'div',
     state.mode === 'search'
       ? `$ search ${state.query}`
       : [title, node?.label || state.nodeId].filter(Boolean).join(' / ') || '$ ls',
     'dt-explorer-path'
   );
-  if (topic?.collection) {
-    path.classList.add('dt-collection-banner');
-    path.replaceChildren(
-      element(
-        'span',
-        `${labels.collection} ${topic.collection} // ${topic.kind === 'universe' ? labels.universeCollection : labels.publicSources}`,
-        'dt-collection-code'
-      ),
-      element('strong', topic.title.toUpperCase()),
-      element('small', topic.subtitle || '')
-    );
-  }
-
-  return path;
 }
 
 function directories(state, { records, labels, topics, locale }) {

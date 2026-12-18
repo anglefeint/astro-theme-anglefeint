@@ -196,6 +196,11 @@ function handleClick(event, host, { isMobile, execute, navigate, open, onSelect,
   if (action === 'graph') {
     open('graph', value);
   }
+  if (action === 'atlas-related') {
+    onSelect?.(value);
+    focusAction(host, 'atlas-select', value, true);
+    return;
+  }
   if (action === 'atlas-select') {
     if (event.target.closest('summary')) {
       event.preventDefault();
@@ -214,9 +219,15 @@ function handleClick(event, host, { isMobile, execute, navigate, open, onSelect,
   }
 }
 
-function focusAction(host, action, value) {
+function focusAction(host, action, value, reveal = false) {
   host.querySelectorAll('[data-explorer-action]').forEach((node) => {
     if (node.dataset.explorerAction === action && node.dataset.value === value) {
+      if (reveal) {
+        const section = node.closest('details');
+        if (section) {
+          section.open = true;
+        }
+      }
       node.focus();
     }
   });

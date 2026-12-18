@@ -8,11 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
-이 글은 입문 가이드의 7 / 8편입니다. [전체 가이드 순서](/ko/blog/starter-guide-1-configure-your-site/#tutorial-order) · [필드별 설정 사전](/ko/blog/config-reference/).
-
 처음에는 한 언어로만 쓰고 나중에 번역을 추가해도 됩니다. 테마는 다국어 UI와 라우트를 제공하지만 글을 자동 번역하지는 않습니다. 언어 활성화, UI 문구 수정, 번역 글 게시는 서로 다른 작업입니다.
 
-아래 설정은 모두 `src/site.config.ts`의 기존 `defineThemeConfig({...})`에 합칩니다. 원래 `i18n`과 다른 개인 설정을 유지하고 같은 이름의 객체를 중복 추가하지 마세요.
+예제는 전체 설정 경로를 보여 줍니다. 해당 파일에서 내보내는 객체의 필요한 필드만 수정하세요. 배열은 통째로 교체됩니다. [설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ## 1. 필요한 언어부터 결정하기
 

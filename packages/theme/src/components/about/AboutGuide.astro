@@ -42,50 +42,50 @@ const sections: { title: string; entries: (Entry | false | undefined)[] }[] = [
         description: guide.latest,
         href: localePath(locale, '/blog/'),
       },
-      THEME.FRAGMENTS.enabled && {
+      THEME.fragments.enabled && {
         title: fragments.title,
         description: guide.notes,
         href: localePath(locale, '/fragments/'),
       },
       { title: home.openDoor, description: guide.door },
-      THEME.MUSIC?.enabled && { title: music.label, description: guide.music },
+      THEME.music.enabled && { title: music.label, description: guide.music },
     ],
   },
   {
     title: nav.blog,
     entries: [
       { title: cards + ' / ' + list, description: guide.views },
-      THEME.TAGS.ENABLED && {
+      THEME.tags.enabled && {
         title: blog.tags,
         description: guide.tags,
         href: localePath(locale, '/tags/'),
       },
-      THEME.PAGINATION.JUMP.ENABLED && { title: blog.jumpInputLabel, description: guide.jump },
-      THEME.SEARCH.ENABLED && { title: search.label, description: guide.search },
+      THEME.pagination.jump.enabled && { title: blog.jumpInputLabel, description: guide.jump },
+      THEME.search.enabled && { title: search.label, description: guide.search },
     ],
   },
   {
     title: blog.taggedPosts,
     entries: [
-      THEME.TOC.ENABLED && { title: blog.toc, description: guide.toc },
+      THEME.toc.enabled && { title: blog.toc, description: guide.toc },
       { title: imagePreview.open + ' / ' + codeCopy.copy, description: guide.article },
       { title: linkActions.copy + ' / ' + linkActions.share, description: guide.share },
       { title: blog.regenerate, description: guide.replay },
-      THEME.EFFECTS.ENABLE_RED_QUEEN && { title: 'Red Queen', description: blog.rqReplayAria },
-      THEME.COMMENTS.ENABLED && { title: blog.comments, description: guide.discuss },
+      THEME.effects.enableRedQueen && { title: 'Red Queen', description: blog.rqReplayAria },
+      THEME.comments.enabled && { title: blog.comments, description: guide.discuss },
       { title: 'RSS', description: guide.rss, href: '/' + locale + '/rss.xml' },
     ],
   },
   {
     title: fragments.title,
     entries: [
-      THEME.FRAGMENTS.enabled && {
+      THEME.fragments.enabled && {
         title: fragments.title,
         description: guide.fragments,
         href: localePath(locale, '/fragments/'),
       },
-      THEME.FRAGMENTS.enabled &&
-        THEME.FRAGMENTS.comments.enabled && {
+      THEME.fragments.enabled &&
+        THEME.fragments.comments.enabled && {
           title: fragments.comments,
           description: guide.discuss,
         },
@@ -93,7 +93,7 @@ const sections: { title: string; entries: (Entry | false | undefined)[] }[] = [
   },
   {
     title: 'Decoder Lab',
-    entries: THEME.DECODER_PAGE_ENABLED
+    entries: THEME.enableDecoderPage
       ? [
           {
             title: decoderPage.textTask + ' / ' + decoderPage.export,
@@ -107,7 +107,7 @@ const sections: { title: string; entries: (Entry | false | undefined)[] }[] = [
   },
   {
     title: 'DL Data',
-    entries: THEME.DL_DATA.enabled
+    entries: THEME.dlData.enabled
       ? [
           {
             title: data.directory + ' / ' + data.knowledgeAtlas,

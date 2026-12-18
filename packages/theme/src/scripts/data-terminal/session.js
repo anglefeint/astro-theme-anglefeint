@@ -1,7 +1,7 @@
 import { createFilesystem } from '../terminal/filesystem.js';
 import { createTerminalSession } from '../terminal/session.js';
 import { parseCommand, COMMAND_HELP } from '../terminal/commands.js';
-import { DL_DATA_ROOT, runCommand, primaryCategory, activeRecords } from './model.js';
+import { DL_DATA_ROOT, runCommand, primaryCategory } from './model.js';
 import { completeInput } from './completion.js';
 
 const FILE_COMMANDS = new Set(['ls', 'cd', 'pwd', 'cat', 'vi', 'vim', 'view', 'clear']);
@@ -42,7 +42,7 @@ export function createDataTerminalSession({
 }) {
   const state = getState();
 
-  const filesystem = linkFilesystem(records, state, topics);
+  const filesystem = linkFilesystem(records, topics);
   const shell = createTerminalSession({
     filesystem,
     labels,
@@ -75,7 +75,7 @@ export function createDataTerminalSession({
     completion(input, aliases) {
       return completeInput(input, {
         commands: completionCommands(siteSearch),
-        records: activeRecords(records, getState().currentId),
+        records,
         searchFiles: siteSearch ? aliases : [],
         files: getState()
           .searchResults?.filter((r) => r.siteUrl)
@@ -266,8 +266,8 @@ function help(labels, siteSearch) {
   };
 }
 
-function linkFilesystem(records, state, topics) {
-  const descriptors = activeRecords(records, state.currentId).flatMap((record) => {
+function linkFilesystem(records, topics) {
+  const descriptors = records.flatMap((record) => {
     const paths = new Set([
       recordPath(record),
       ...(record.directories || record.topics || []).map(

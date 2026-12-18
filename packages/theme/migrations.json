@@ -1,43 +1,21 @@
 {
   "schemaVersion": 3,
   "releases": {
-    "0.28.0": {
-      "title": "Shared article comments",
-      "summary": "To share Giscus discussions across translations, set theme.comments.shareAcrossLocales to true. Save your mapping first. Existing discussions are not merged."
-    },
-    "0.29.0": {
-      "title": "Fragments",
-      "summary": "For short posts, set theme.fragments.enabled to true after checking for a custom /<locale>/fragments/ page. Keep published IDs stable.",
-      "details": [
-        "Create a Fragment after upgrading:",
-        {
-          "command": "theme",
-          "args": ["new-fragment"]
-        }
-      ]
-    },
     "0.31.0": {
-      "title": "Fragment languages",
-      "summary": "New Fragments now get a file in every enabled language. You provide the translations.",
-      "details": [
-        "To create only a Chinese file:",
-        {
-          "command": "theme",
-          "args": ["new-fragment", "--locales", "zh"]
-        }
-      ]
+      "title": "Check Fragment languages",
+      "summary": "New Fragments use every enabled language. For Chinese only, pass --locales zh to new-fragment."
     },
     "0.34.0": {
-      "title": "Public Markdown exports",
-      "summary": "Public About and Fragments pages now appear in llms.txt and Markdown exports. Review the public text before deploying."
+      "title": "Check public exports",
+      "summary": "Review About and Fragments in llms.txt and Markdown exports before deploying."
     },
     "0.36.2": {
-      "title": "Automatic image preparation",
-      "summary": "Keep the original images in your project. Normal builds now prepare missing or stale image variants automatically, including in CI."
+      "title": "Check image sources",
+      "summary": "Keep original images available to local and CI builds."
     },
     "0.37.0": {
-      "title": "Astro compatibility",
-      "summary": "The theme now requires Astro ^7.4.7. For older Astro 7 installations, update Astro before upgrading the theme.",
+      "title": "Required for incompatible Astro versions",
+      "summary": "If Astro does not satisfy ^7.4.7, update it before upgrading the theme.",
       "details": [
         {
           "command": "add",
@@ -45,100 +23,61 @@
         }
       ]
     },
-    "0.40.0": {
-      "title": "Fragment detail pages",
-      "summary": "Share the individual Fragment page for a permanent link. Existing links with #ID still work."
-    },
     "0.43.0": {
-      "title": "DL Data and modular settings",
-      "summary": "DL Data uses /<locale>/data/. Before upgrading, move any conflicting page or set theme.dlData.enabled to false.",
+      "title": "Check DL Data and dependency overrides",
+      "summary": "If a custom page conflicts with DL Data, move it or set theme.dlData.enabled to false. Check css-what 8.1.0 and fflate 0.7.5 in package.json. Preserve unrelated overrides. Run these commands only after editing dependencies.",
       "details": [
-        "Check root package.json overrides for \"css-what\": \"8.1.0\" and \"fflate\": \"0.7.5\". Preserve other overrides. After edits run:",
         {
           "command": "install"
         },
         {
           "command": "audit"
-        },
-        "Optional: split src/site.config.ts into smaller files under src/settings/. Keeping one file is supported.",
-        "Preview after upgrading:",
-        {
-          "command": "theme",
-          "args": ["config", "split", "--dry-run"]
-        },
-        "Apply only after reviewing the preview and confirming with the owner:",
-        {
-          "command": "theme",
-          "args": ["config", "split"]
         }
       ]
     },
     "0.44.0": {
-      "title": "DL Data example collections",
-      "summary": "Each JSON topic can hold its own translations, views and relations. Optionally import Cypherpunk, Evolution of Cyberpunk and Communist Espionage.",
+      "until": "0.48.0",
+      "title": "Optional DL Data examples",
+      "summary": "Preview missing examples after upgrading.",
       "details": [
-        "Existing files are skipped. Migrate legacy DL Data content first. Both inline and modular settings are supported.",
-        "Preview after upgrading:",
         {
           "command": "theme",
           "args": ["data", "init", "--dry-run"]
         },
-        "Apply only after reviewing the preview and confirming with the owner:",
+        "Only after reviewing the preview and obtaining owner approval, import and rebuild.",
         {
           "command": "theme",
           "args": ["data", "init"]
         },
-        "Restart the dev server after importing."
-      ]
-    },
-    "0.44.2": {
-      "title": "Post and Fragment sharing images",
-      "summary": "Keep body images in Markdown. Preserve automatic cards and existing ogImage settings unless the owner requests a custom sharing image. Set ogImage in frontmatter and verify og:image and twitter:image in the built page."
-    },
-    "0.44.3": {
-      "title": "Automatic sharing image compression",
-      "summary": "Keep local ogImage originals. Builds create 1200×630 JPEGs with a 500 KB target. Deploy _social/custom/ with the site. External HTTPS images stay unchanged."
-    },
-    "0.45.0": {
-      "title": "WebMCP and ARD",
-      "summary": "WebMCP lets supported browser agents use public site tools. ARD publishes discovery guides for Blog, Fragments and DL Data.",
-      "details": [
-        "DL Data compatibility: before upgrading, remove explicit kind from ordinary topics. Keep \"kind\": \"universe\" for fictional worlds.",
-        "Both features are optional and off when omitted. Add either or both lines inside the existing site object in src/settings/site.ts or src/site.config.ts:",
-        "webMcp: { enabled: true },",
-        "ard: { enabled: true },",
-        "After editing, rebuild and preview:",
         {
           "command": "run",
           "args": ["build"]
-        },
-        {
-          "command": "run",
-          "args": ["preview"]
-        },
-        "Check WebMCP in a supported browser. For ARD, verify /.well-known/ard.json and its linked guides. Deploy all of dist/ including .well-known/ and _agents/."
+        }
       ]
     },
-    "0.47.0": {
-      "title": "Package manager support",
-      "summary": "Keep your current package manager and its lockfile. Existing upgrade scripts still work. Do not convert lockfiles or switch managers. If an upgrade is interrupted, review the saved dependency snapshot before recovery."
+    "0.44.3": {
+      "title": "Check sharing images",
+      "summary": "Keep local ogImage originals and deploy _social/custom/ with the site."
+    },
+    "0.45.0": {
+      "title": "Required for custom DL Data topics",
+      "summary": "Before upgrading, remove explicit kind from ordinary topics. Keep \"kind\": \"universe\" for fictional worlds."
     },
     "0.48.0": {
-      "title": "Shared site search and DL Data links",
-      "summary": "Update /<locale>/data/ links to /<locale>/dldata/. Check for custom route conflicts. Use #files/cyberpunk instead of ?dir=cyberpunk.",
+      "title": "Required for custom links and search clients",
+      "summary": "Check for custom route conflicts. Replace /<locale>/data/ with /<locale>/dldata/, ?dir=cyberpunk with #files/cyberpunk and search_records with search_site. Deploy the matching pagefind/ directory.",
       "details": [
-        "Header, terminal and WebMCP now search articles, Fragments and public DL Data records together. For article-only results set theme.search.sources to { articles: true, fragments: false, dlData: false }. Replace search_records with search_site and check each result kind.",
-        "Upgrades leave topic files intact. To add missing examples including AI, preview after upgrading:",
+        "For article-only search set theme.search.sources to { articles: true, fragments: false, dlData: false }.",
+        "Optional DL Data examples including AI. Preview missing files after upgrading.",
         {
           "command": "theme",
           "args": ["data", "init", "--dry-run"]
         },
-        "Only apply after owner review:",
+        "Only after reviewing the preview and obtaining owner approval, import and rebuild.",
         {
           "command": "theme",
           "args": ["data", "init"]
         },
-        "Rebuild and deploy the matching pagefind/ directory with your site:",
         {
           "command": "run",
           "args": ["build"]
@@ -146,14 +85,23 @@
       ]
     },
     "0.48.2": {
-      "title": "UTF-8 hosting headers and AI diagnostics",
-      "summary": "Rebuild and deploy dist/ including _headers. Existing custom Content-Type rules take priority. Run the local diagnostic after building. Only use --live with the site owner's permission.",
+      "title": "Check UTF-8 headers",
+      "summary": "Deploy dist/ including _headers. Custom Content-Type rules take priority. Run the local check after the upgrade.",
       "details": [
-        { "command": "run", "args": ["build"] },
-        { "command": "theme", "args": ["doctor", "ai", "--json"] },
-        "Optional deployed-site sample:",
-        { "command": "theme", "args": ["doctor", "ai", "--live"] }
+        {
+          "command": "theme",
+          "args": ["doctor", "ai", "--json"]
+        },
+        "Optional live check only with the site owner's permission.",
+        {
+          "command": "theme",
+          "args": ["doctor", "ai", "--live"]
+        }
       ]
+    },
+    "0.49.0": {
+      "title": "Check custom configuration and DL Data",
+      "summary": "Keep registered JSON topics. Before upgrading, move legacy dlData.content and menu entries into topic JSON and register them in theme.dlData.topics. Review custom imports and removed fields in UPGRADING.md for 0.49.0."
     }
   }
 }

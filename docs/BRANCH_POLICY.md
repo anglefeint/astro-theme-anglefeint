@@ -1,14 +1,3 @@
----
-doc_id: branch_policy
-doc_role: release-policy
-doc_purpose: Branch responsibilities and release sync policy between main and starter.
-doc_scope: [branching, starter, packaging, docs]
-update_triggers: [branch-change, package-release, command-change, docs-workflow-change]
-source_of_truth: true
-depends_on: [docs/PACKAGING_WORKFLOW.md]
-sync_targets: [README.md, README.zh-CN.md, README.ja.md, README.es.md, README.ko.md, UPGRADING.md]
----
-
 # Branch Policy
 
 This repository uses two long-lived branches with different responsibilities.

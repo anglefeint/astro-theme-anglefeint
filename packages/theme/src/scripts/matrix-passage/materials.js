@@ -1,5 +1,8 @@
 import { fastUnit, randomIndex } from '../../utils/random/index.js';
-import { MATRIX_CHARACTERS as alphabet, MATRIX_CODE_FONT } from '../matrix-glyphs.js';
+import {
+  MATRIX_CHARACTERS as alphabet,
+  MATRIX_CODE_FONT,
+} from '../../effects/matrix-rain/glyphs.js';
 // Texture canvases and flow roles are independent of WebGL ownership.
 export function resolvePassageQuality(width, height, pixelRatio = 1) {
   const compact = width * height * Math.min(pixelRatio, 1.5) ** 2 <= 320 * 240;

@@ -1,21 +1,3 @@
----
-doc_id: maintainer_workflow
-doc_role: runbook
-doc_purpose: Defines maintainer-only release and starter synchronization rules.
-doc_scope: [workflow, release, starter-sync, validation]
-update_triggers: [workflow-change, release-change, command-change]
-source_of_truth: true
-audience:
-  - maintainer
-  - agent
-depends_on:
-  - docs/VALIDATION_POLICY.md
-  - README.md
-  - AGENTS.md
-  - docs/AI_WORKFLOW.md
-machine_summary: Maintainer-only runbook for release preparation, npm publishing, starter synchronization, failure recovery, and branch hygiene.
----
-
 # Maintainer Workflow
 
 This document defines the release and synchronization rules for maintainers.
@@ -72,7 +54,7 @@ Class C: Cross-layer Contract Changes
 
 - Scope:
   - `src/site.config.ts` schema
-  - adapter mappings under `src/config/*` and `src/i18n/*`
+  - integration aliases for `packages/theme/src/project/config/` and `packages/theme/src/project/i18n/`
   - scaffolding expectations
 - Examples:
   - Add/remove config fields
@@ -122,7 +104,7 @@ For repeatable public-starter command/configuration acceptance, local headless b
 
 Use [Release tools](RELEASE_TOOLS.md) and the [Validation policy](VALIDATION_POLICY.md). Metadata, lint, types, focused units, workspace/fonts/integration/scaffold/packed-CLI checks, build and assertions on existing About output are independent tools. source-check is an optional legacy aggregate requiring user consent, not the default main gate.
 
-Choose installed-check (install/audit/CLI), installed-build (one default build), or installed-matrix (fourteen configurations; confirmation required). Do not select multiple levels. Full browser/remote-template/upgrade pipelines are optional because they contain browser stages; ask with reasons and cost before executing them.
+Choose installed-check (install/audit/CLI), installed-build (preferred for normal npm releases, one build with unchanged starter settings and content), or installed-matrix (fourteen configurations; confirmation required). Do not select multiple levels. Full browser/remote-template/upgrade pipelines are optional because they contain browser stages; ask with reasons and cost before executing them.
 
 Starter generation retains its installed dependency audit and one package doctor/build. Consumer doctor and upgrades retain their public behavior. Publication uses registry/audit/pack/auth/upload/download mechanics, plus agent-selected technical checks. No default hosting or demo verification is performed.
 
@@ -142,11 +124,11 @@ The agent composes independent tools from actual changes. Preparation, technical
 
 Reduce administrative gaps by preparing release prose/check selection before source freeze and using the [batched stable-release closeout](RELEASE_TOOLS.md#batched-stable-release-closeout) after verified npm/starter delivery. Its prepare/verify modes collect fresh identities, generate announcement notes and read back the exact Release in two bounded invocations. Technical checks, download verification, installed starter audit/doctor, shared locking and pre-commit hooks remain intact. Choose installed-check versus installed-build from actual packaging/runtime risk; the tool does not automatically downgrade that choice.
 
-Keep changing source/starter refs and timings in the announcement/local receipts. Avoid a tracked closeout commit solely to repeat the previous commit's deployment; if a meaningful correction is necessary, batch it once before final announcement preparation. Re-sync starter only for changed managed inputs. Do not alternate repeated metadata checks, commits, pushes and receipt edits for unchanged inputs; hooks still run normally at every commit. Summary files remain observational and never replace freshly selected checks.
+Keep changing source/starter refs and timings in the announcement/local receipts. Avoid a tracked closeout commit solely to repeat the previous commit's deployment; if a meaningful correction is necessary, batch it once before final announcement preparation. Re-sync starter only for changed managed inputs. Do not alternate repeated documentation checks, commits, pushes and receipt edits for unchanged inputs; hooks still run normally at every commit. Summary files remain observational and never replace freshly selected checks.
 
 Starter synchronization uses `npm update --prefer-online` within the source dependency ranges before its blocking audit. This refreshes indirect dependencies retained by older lockfiles; it does not bypass version constraints or vulnerability findings.
 
-Preserve latest template/package and frozen schema-1 baseline contracts. Choose technical evidence when affected; the browser-containing full upgrade fixture is optional and requires consent. Preserve same-schema upgrade compatibility, including skipped versions. Pre-0.27 copied skeletons intentionally require a fresh-starter migration; a future schema break must stop automatic updates and include deliberate migration instructions. Automatic in-place upgrades across arbitrary historical/custom skeletons are not guaranteed.
+Check the current starter and schema-1 package upgrade contract. Choose technical evidence when affected; the browser-containing full upgrade fixture is optional and requires consent. Preserve same-schema upgrade compatibility, including skipped versions. Pre-0.27 copied skeletons intentionally require a fresh-starter migration; a future schema break must stop automatic updates and include deliberate migration instructions. Automatic in-place upgrades across arbitrary historical/custom skeletons are not guaranteed.
 
 ## Production Demo Deployment
 
@@ -162,7 +144,7 @@ When a specifically authorized investigation finds starter content on production
 
 ## Release Decision Gate
 
-Before running `npm run release:npm`, inspect what changed under `packages/theme/**` and whether it affects shipped runtime, exports, dependencies, schema or CLI behavior.
+Before running `npm run release:tools -- run npm-delivery`, inspect what changed under `packages/theme/**` and whether it affects shipped runtime, exports, dependencies, schema or CLI behavior.
 
 - If shipped package behavior changed:
   - publish npm package
@@ -195,7 +177,7 @@ Select workspace-link and scaffold assertions when those inputs change. Discover
 ## Starter Sync Policy
 
 - Managed files should be synced from `main` using maintainer tooling.
-- Shared starter/adapters file ownership lives in `scripts/starter-manifest.mjs`.
+- Starter file ownership lives in `scripts/starter-manifest.mjs`.
 - Starter blog content is whitelist-driven. `main` may keep additional demo/editorial posts, but `starter` only receives the localized onboarding post set declared in `scripts/starter-manifest.mjs`.
 - User-facing docs must not tell end users to run maintainer sync scripts.
 - Package-only compatible updates may use npm updates and normal checks. For starter contract changes, recommend a fresh template and deliberate content/configuration migration.
@@ -203,8 +185,8 @@ Select workspace-link and scaffold assertions when those inputs change. Discover
 - When introducing starter-consumed runtime/config/script/template files, update `scripts/starter-manifest.mjs` in the same change.
 - `starter` is generated/distribution only. Do not maintain runtime logic or starter package versions there manually.
 - Starter validation must pass in a real installed-package environment, not only in the workspace-link environment on `main`.
-- `npm run release:npm` removes the generated package tarball after publish/dry-run completion.
-- `npm run release:npm` checks the npm registry and fails early if the workspace package version is not newer than the published latest version.
+- `npm run release:tools -- run npm-delivery` removes the generated package tarball after publish/dry-run completion.
+- `npm run release:tools -- run npm-delivery` checks the npm registry and fails early if the workspace package version is not newer than the published latest version.
 - After selected technical acceptance, record actual results, tag the published npm source commit, and create/read back the GitHub Release using `docs/PACKAGE_RELEASE.md`. npm publication alone does not complete a release.
 - `npm run release:starter` stages starter changes from `scripts/starter-manifest.mjs` plus starter dependency files; it must not rely on `git add -A`.
 
@@ -232,7 +214,7 @@ For supported schema-1 integration starters using npm:
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-The updater checks schema/Node/Astro compatibility, backs up dependencies, installs the exact target and runs doctor (including build). Preview and deploy only after success. Unknown schema/runtime requirements stop for migration; automatic conversion from other package managers is unsupported. Pre-0.27 copied skeletons require the separate fresh-starter migration in `UPGRADING.md`; adapter-sync commands do not fetch or install upstream changes.
+The updater checks schema/Node/Astro compatibility, backs up dependencies, installs the exact target and runs doctor (including build). Preview and deploy only after success. Unknown schema/runtime requirements stop for migration; automatic conversion from other package managers is unsupported. Pre-0.27 copied skeletons require the separate fresh-starter migration in `UPGRADING.md`.
 
 Do not include maintainer-only sync commands in user README.
 
@@ -257,7 +239,7 @@ When delegating to AI/coding agents, require this sequence:
 - After switching branches, run `npm install` before commit/push operations.
 - `npm run release:starter` uses a dedicated OS-temporary worktree and node_modules for starter. It never checks out starter in main or reinstalls main dependencies; running development servers remain untouched.
 - `main` provides `npm run check:workspace-link`; select it when dependency restoration or workspace wiring needs validation.
-- `main` keeps pre-commit staged lint/format and document metadata checks; the unconditional pre-push check is removed.
+- `main` keeps pre-commit staged lint/format and guide link and README command checks; the unconditional pre-push check is removed.
 - `starter` must stay hook-free (no `prepare`, no `lint-staged`, no `.husky`) to avoid user template friction.
 - `starter` must stay maintainer-tooling-free (no `maintainer:*` or `release:starter*` scripts in starter `package.json`).
 - If hooks still misbehave after reinstall, treat it as a local environment issue and recover locally before proceeding.

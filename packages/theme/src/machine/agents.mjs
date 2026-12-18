@@ -1,13 +1,16 @@
+import { defaults } from '../scaffold/project-config.mjs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createArd } from '../scripts/ard/index.js';
 
 // Build adapter only. Both features share the existing public export ownership checks.
 export async function prepareAgents({ options = {}, pages, groups, outputs, publicURL, title }) {
-  const { webMcp, ard, defaultLocale, dlData, fragments = true, search = true, locales } = options;
+  const { webMcp, ard, defaultLocale, dlData, locales } = options;
   if (!webMcp && !ard) {
     return () => '';
   }
+  const { fragments = defaults.theme.fragments.enabled, search = defaults.theme.search.enabled } =
+    options;
   const root = publicURL('');
 
   function path(file) {

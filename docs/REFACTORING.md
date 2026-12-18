@@ -1,23 +1,10 @@
----
-doc_id: refactoring
-doc_role: internal-guide
-doc_purpose: Track modular refactoring, decisions and validation.
-doc_scope: [architecture, agent-workflow]
-update_triggers: [architecture-change, workflow-change]
-source_of_truth: true
-depends_on: [AGENTS.md, CONTRIBUTING.md, docs/VALIDATION_POLICY.md]
-sync_targets: [translations/docs/REFACTORING.zh-CN.md]
----
-
 # Modular refactoring plan
+
+> Archived plan. The current [workflow](AI_WORKFLOW.md) applies to new work.
 
 [简体中文](../translations/docs/REFACTORING.zh-CN.md) · [AGENTS](../AGENTS.md) · [CONTRIBUTING](../CONTRIBUTING.md) · [Validation](../docs/VALIDATION_POLICY.md) · [Doc sync](../docs/DOC_SYNC_WORKFLOW.md)
 
 **Complete.** Step 73 closes this refactoring effort. Simplify individual modules during routine maintenance where useful. See the [closeout decision](#closeout).
-
-Revise this plan as evidence changes. Keep IDs stable and use A/B suffixes for splits. Record date, reason, impact and next action in both languages when dependencies, risks or test gaps change the order or scope. Work on one module at a time for structural changes. A reviewed style batch may span modules when the same safety checks apply. Preserve existing edits.
-
-Inspect callers, dependencies, package paths and tests. Establish API, ordering, failure and resource ownership contracts. Add missing behavior tests first. Compare metrics, focused tests and outputs before and after. Build as needed and check affected UI locally under the validation policy. The user owns online acceptance. No automatic commits or releases.
 
 | Phase | Step | Scope                                                                                  | Status |
 | ----- | ---- | -------------------------------------------------------------------------------------- | ------ |
@@ -468,6 +455,8 @@ Separate the two Astro hints from 159 optional review findings, including 53 fro
 Standard ESLint, 210 selected tests, documentation checks and formatting passed. Production built 2,097 pages and indexed 1,421 documents. Astro checked 803 files with zero errors, warnings or hints. Focused local checks covered Home, About and Oracle, Decoder, articles, Fragments and DL Data. Used a temporary in-page image for preview. No automated browser suite, remote acceptance, real commit, upload or release.
 
 ## 72 · 2026-12-16
+
+Historical record. Current tests compare rendering behavior directly. See [test maintenance](VALIDATION_POLICY.md#test-maintenance).
 
 Step 72 supersedes the reference policy in Step 71. Before changing production code, record seeded drawing results from the current Matrix rain, White Rabbit and numeric reveal implementations. The 25 rendering tests passed before and after removing the three historical implementations. Keep [command digests and behavior checks](REUSABLE_EFFECTS.md) for future comparisons.
 

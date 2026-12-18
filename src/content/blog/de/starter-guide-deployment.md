@@ -8,20 +8,17 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 ---
 
-Dies ist Teil 8 von 8 der Einführung. [Reihenfolge aller Tutorials](/de/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Konfiguration nach Feldern](/de/blog/config-reference/).
-
 Wenn der Blog lokal läuft, besteht Veröffentlichung aus drei Aufgaben: endgültige Domain festlegen, vollständige statische Dateien erzeugen und sie vom Hosting unter dieser Domain ausliefern lassen. Das Theme kauft keine Domain, ändert kein DNS und meldet dich nicht automatisch bei Plattformen an.
 
 Der Starter baut standardmäßig eine statische Website. In Produktion braucht Node.js nicht dauerhaft zu laufen, und ein SSR-Adapter ist dafür unnötig. Die Beispiele verwenden npm und das Standard-Ausgabeverzeichnis `dist/`.
 
 ## 1. Die endgültige Website-URL festlegen
 
-Verwende eine eigene Domain, etwa `https://blog.example.com`. Vereinige im vorhandenen obersten `site` von `src/site.config.ts`:
+Verwende eine eigene Domain, etwa `https://blog.example.com`. Vereinige im vorhandenen obersten `site` von `src/settings/site.ts`:
 
 ```ts
-site: {
-  url: 'https://blog.example.com',
-},
+// src/settings/site.ts → site
+url: 'https://blog.example.com',
 ```
 
 Trage die endgültige öffentliche Adresse ein, nicht localhost, einen Beitrag oder die Hosting-Konsole. Erhalte andere Website-Angaben.
@@ -46,7 +43,7 @@ Veröffentliche dein eigenes Blogprojekt und dessen Inhaltsbranch, nicht die Dem
 
 Normale Aufrufe von dev, build und doctor bereiten neue oder ersetzte Titel- und Fragment-Bilder automatisch vor. Committe diese Quelldateien:
 
-- Artikel, Fragments, eigene Seiten und `src/site.config.ts`.
+- Artikel, Fragments, eigene Seiten und `src/settings/`, `src/site.config.ts`.
 - Referenzierte Originale, public-Bilder, Symbole und tatsächlich benötigte Musik.
 - Verwendete Originale unter `src/assets/blog/covers/originals/`. Manifest und generated-Dateien im Git werden zur Wiederverwendung empfohlen; fehlende Varianten werden automatisch erzeugt.
 - `package.json`, `package-lock.json` sowie vorhandene Astro- und Hosting-Konfiguration.
@@ -54,8 +51,6 @@ Normale Aufrufe von dev, build und doctor bereiten neue oder ersetzte Titel- und
 Originale können neben Artikeln oder in public liegen und müssen dort ebenfalls committet werden, nicht nur originals. Details erklärt [Bilder hinzufügen](/de/blog/starter-guide-images/).
 
 Normale Aufrufe von dev, build und doctor, auch in CI, verwenden korrekte Bildvarianten wieder und ergänzen oder reparieren fehlende, veraltete oder veränderte Dateien automatisch. Committe Inhalte und referenzierte Originalbilder. Das Committen von `src/assets/blog/covers/manifest.json` und `generated/` wird zur Wiederverwendung empfohlen, ist aber keine Voraussetzung für die automatische Vorbereitung. Fehlende Originale, unsichere Pfade und ungültige Eingaben führen weiterhin zu Fehlern. Dies setzt keinen erhaltenen Bildcache der Hosting-Plattform voraus.
-
-**Versionshinweis:** Die automatische Bildvorbereitung bei normalen Builds und doctor in CI erfordert mindestens 0.36.2. Führe mit 0.36.1 zuerst dev oder `prepare-covers` aus, um Bildvarianten vorzubereiten. Explizites `prepare-covers --check` und Konfigurations-Sync bleiben schreibgeschützt.
 
 Git-basierte Deployments brauchen weder node_modules noch `.astro` oder dist im Commit. Die Plattform installiert und baut selbst. Lade keine lokalen Abhängigkeitsordner als Website hoch. Nicht eingecheckte Umgebungswerte musst du auf der Plattform setzen. PUBLIC_-Werte sind öffentliche Website-Angaben und ungeeignet für geheime Zugangsdaten.
 

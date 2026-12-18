@@ -8,22 +8,17 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 ---
 
-**バージョンについて：** build／CI doctor による自動画像準備は 0.36.2 以降で利用できます。0.36.1 では dev または `prepare-covers` で先に準備してください。
-
-入門ガイドの第8 / 8回です。[全ガイドの順序](/ja/blog/starter-guide-1-configure-your-site/#tutorial-order) · [設定リファレンス](/ja/blog/config-reference/)。
-
 ローカルで起動できたら、公開には最終ドメインの確認、完全な静的ファイルの生成、そのドメインでの配信が必要です。テーマはドメイン購入、DNS 変更、ホスティングへの自動ログインは行いません。
 
 現在の starter は静的サイトをビルドし、本番で Node.js を常駐させたり SSR adapter を追加したりする必要はありません。以下は npm と既定出力 `dist/` の例です。
 
 ## 1. 正式 URL を決める
 
-`https://blog.example.com` など自分で管理するドメインを用意し、`src/site.config.ts` の既存の最上位 `site` に統合します。
+`https://blog.example.com` など自分で管理するドメインを用意し、`src/settings/site.ts` の既存の最上位 `site` に統合します。
 
 ```ts
-site: {
-  url: 'https://blog.example.com',
-},
+// src/settings/site.ts → site
+url: 'https://blog.example.com',
 ```
 
 最終公開 URL を指定し、localhost、記事 URL、ホスティング管理画面は指定しません。他のサイト情報は残します。
@@ -48,7 +43,7 @@ canonical、RSS、sitemap、共有画像、公開コンテンツのリンクに�
 
 ローカルカバーや Fragment 画像を変えたら、ローカル dev または doctor でレスポンシブ画像を準備してからコミットします。
 
-- 記事、Fragments、独自ページ、`src/site.config.ts`。
+- 記事、Fragments、独自ページ、`src/settings/`, `src/site.config.ts`。
 - 参照する原画像、public 画像、アイコン、実際に使う音楽。
 - manifest.json、generated/、使用する originals/ を含む `src/assets/blog/covers/` 全体。
 - `package.json`、`package-lock.json`、既存 Astro 設定、ホスティング設定。

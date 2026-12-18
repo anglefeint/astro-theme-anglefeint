@@ -15,21 +15,15 @@ const defaults = defineThemeConfig({}).theme.comments;
 
 test('article and deferred embeds share configuration without changing article mapping', () => {
   const source = {
-    REPO: 'test/comments',
-    REPO_ID: 'repo',
-    CATEGORY: 'General',
-    CATEGORY_ID: 'category',
-    MAPPING: 'number',
-    TERM: ' custom ',
-    NUMBER: ' 42 ',
-    STRICT: '0',
-    REACTIONS_ENABLED: '1',
-    EMIT_METADATA: '0',
-    INPUT_POSITION: 'bottom',
-    THEME: 'dark',
-    LANG: 'ja',
-    LOADING: 'lazy',
-    CROSSORIGIN: 'anonymous',
+    ...defaults,
+    repo: 'test/comments',
+    repoId: 'repo',
+    category: 'General',
+    categoryId: 'category',
+    mapping: 'number',
+    term: ' custom ',
+    number: ' 42 ',
+    lang: 'ja',
   };
   const saved = { ...source };
   const article = giscusConfig(source, 'zh');
@@ -58,7 +52,7 @@ test('article and deferred embeds share configuration without changing article m
     assert.equal(article[key], deferred[key]);
   }
   assert.deepEqual(source, saved);
-  assert.throws(() => giscusConfig({ ...source, REPO: '' }, 'en', true), /theme.comments.repo/);
+  assert.throws(() => giscusConfig({ ...source, repo: '' }, 'en', true), /theme.comments.repo/);
 });
 
 test('shared comments are opt-in and ordinary custom mappings retain their rules', () => {
@@ -66,8 +60,7 @@ test('shared comments are opt-in and ordinary custom mappings retain their rules
   for (const mapping of ['pathname', 'url', 'title', 'og:title', 'specific', 'number']) {
     const config = { ...defaults, enabled: true, mapping, term: 'custom term', number: '42' };
     assert.doesNotThrow(() => validateComments(config));
-    const output = { ENABLED: true, MAPPING: mapping, TERM: config.term, STRICT: '0' };
-    assert.equal(articleComments(output), output);
+    assert.equal(articleComments(config), config);
   }
   assert.throws(
     () => validateComments({ ...defaults, enabled: true, mapping: 'specific' }),
@@ -100,17 +93,10 @@ test('shared mode validates conflicting settings and requires a complete article
     );
   }
   assert.doesNotThrow(() => validateComments({ ...config, enabled: false, term: 'unfinished' }));
-  const input = {
-    ENABLED: true,
-    SHARE_ACROSS_LOCALES: true,
-    MAPPING: 'specific',
-    TERM: '',
-    STRICT: '1',
-  };
   for (const slug of [undefined, '', ' ', '/article', 'article/', 'a//b', '../article']) {
-    assert.throws(() => articleComments(input, slug), /articleSlug/);
+    assert.throws(() => articleComments(config, slug), /articleSlug/);
   }
-  assert.equal(articleComments(input, 'guides/setup').TERM, 'guides/setup');
-  assert.equal(articleComments(input, 'other/setup').TERM, 'other/setup');
-  assert.equal(input.TERM, '');
+  assert.equal(articleComments(config, 'guides/setup').term, 'guides/setup');
+  assert.equal(articleComments(config, 'other/setup').term, 'other/setup');
+  assert.equal(config.term, '');
 });

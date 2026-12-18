@@ -2,7 +2,6 @@ import { LINK_ACTION_LABELS, type LinkActionLabels } from './link-actions';
 import { FRAGMENT_LABELS, type FragmentMessages } from './fragments';
 import { TERMINAL_LABELS, type TerminalMessages } from './terminal';
 import { DECODER_PAGE_LABELS, type DecoderPageMessages } from './decoder';
-import { DEFAULT_LOCALE, type Locale } from './config';
 
 export type Messages = {
   fragments: FragmentMessages;
@@ -41,8 +40,6 @@ export type Messages = {
     retry: string;
     more: string;
     results: string;
-    /** @deprecated Search failures use error in every environment. */
-    dev?: string;
   };
   siteTitle: string;
   siteDescription: string;
@@ -1645,7 +1642,3 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
     },
   },
 };
-
-export function getMessages(locale: Locale): Messages {
-  return DEFAULT_MESSAGES[locale] ?? DEFAULT_MESSAGES[DEFAULT_LOCALE];
-}

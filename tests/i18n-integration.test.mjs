@@ -1,16 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { cp, mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
-import { pathToFileURL } from 'node:url';
+import { projectRuntime } from './fixtures/project-runtime.mjs';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
 const repoRoot = process.cwd();
-const syncAdapters = path.join(repoRoot, 'scripts/sync-adapters.mjs');
 const cliNewPost = path.join(repoRoot, 'packages/theme/src/cli-new-post.mjs');
 const isWindows = process.platform === 'win32';
 
@@ -28,7 +27,6 @@ test('single-source i18n config drives enabled locales, routing mode, and scaffo
   try {
     await mkdir(path.join(tempRoot, 'src/content/blog'), { recursive: true });
     await mkdir(path.join(tempRoot, 'src/assets/blog/default-covers'), { recursive: true });
-    await cp(path.join(repoRoot, 'scripts'), path.join(tempRoot, 'scripts'), { recursive: true });
     await linkDirectory(path.join(repoRoot, 'node_modules'), path.join(tempRoot, 'node_modules'));
     await writeFile(
       path.join(tempRoot, 'src/assets/blog/default-covers/ai-01.webp'),
@@ -37,37 +35,17 @@ test('single-source i18n config drives enabled locales, routing mode, and scaffo
     );
 
     await writeFile(path.join(tempRoot, 'src/site.config.ts'), siteConfig, 'utf8');
-    await writeFile(
-      path.join(tempRoot, 'src/site.config.runtime.ts'),
-      `export { normalizeI18nConfig } from './site.config.ts';
-`,
-      'utf8'
-    );
-    await writeFile(
-      path.join(tempRoot, 'src/site.config.defaults.ts'),
-      `export { DEFAULT_ABOUT_CONFIG } from './site.config.ts';
-`,
-      'utf8'
-    );
-    await writeFile(
-      path.join(tempRoot, 'src/site.config.schema.ts'),
-      `export type AboutConfig = typeof import('./site.config.ts').DEFAULT_ABOUT_CONFIG;
-`,
-      'utf8'
-    );
-
-    await runNode([syncAdapters], tempRoot);
-    await writeFile(path.join(tempRoot, 'src/i18n/messages.ts'), messageConfig, 'utf8');
-    await writeFile(path.join(tempRoot, 'src/config/site.ts'), siteAdapter, 'utf8');
     await runNode([cliNewPost, 'integration-post'], tempRoot);
 
-    const runtime = await import(pathToFileURL(path.join(tempRoot, 'src/i18n/runtime.ts')).href);
-    const messages = await import(pathToFileURL(path.join(tempRoot, 'src/i18n/messages.ts')).href);
-    const site = await import(pathToFileURL(path.join(tempRoot, 'src/config/site.ts')).href);
-    const about = await import(pathToFileURL(path.join(tempRoot, 'src/config/about.ts')).href);
+    const runtime = await projectRuntime(tempRoot)('i18n/runtime.ts');
+    const messages = await projectRuntime(tempRoot)('i18n/messages.ts');
+    const site = await projectRuntime(tempRoot)('config/site.ts');
+    const about = await projectRuntime(tempRoot)('config/about.ts');
 
     assert.deepEqual(runtime.ENABLED_LOCALES, ['en', 'pt-BR']);
     assert.equal(runtime.DEFAULT_LOCALE, 'en');
+    assert.equal(runtime.stripLocaleFromPath('/en/blog/', 'en'), '/blog/');
+    assert.equal(runtime.stripLocaleFromPath('/enhanced-tools/', 'en'), '/enhanced-tools/');
     assert.equal(runtime.DEFAULT_LOCALE_PREFIX_MODE, 'always');
     assert.equal(runtime.getLocaleLabel('pt-BR'), 'Português (Brasil)');
     assert.equal(runtime.getLocaleHreflang('pt-BR'), 'pt-BR');
@@ -107,78 +85,7 @@ test('single-source i18n config drives enabled locales, routing mode, and scaffo
   }
 });
 
-const siteConfig = `import { deepMerge } from '@anglefeint/astro-theme/utils/merge';
-
-export const DEFAULT_ABOUT_CONFIG = {
-  metaLine: '$ profile booted | mode: builder',
-  sections: { who: 'Who', what: 'What', ethos: ['Clarity'], now: 'Now', contactLead: 'Contact', signature: '> Signature' },
-  contact: { email: 'you@example.com', githubUrl: 'https://github.com/yourname', githubLabel: 'GitHub' },
-  sidebar: { dlData: 'DL Data', ai: 'AI', decryptor: 'Decryptor', help: 'Help', allScripts: 'All Scripts' },
-  scriptsPath: '/root/bash/scripts',
-  labels: {
-    modalOutput: 'Output', modalClose: 'Close', responseOutput: 'Output', contactEmailLead: 'Reach me via',
-    contactConnectLead: 'or connect on', backToTop: 'Back to top', quickAccess: 'Quick access', contactEmailLabel: 'email'
-  },
-  modals: {
-    dlData: { title: 'Downloading...', subtitle: 'Critical Data' },
-    ai: { title: 'AI', lines: ['online'] },
-    decryptor: {
-      title: 'Password Decryptor', header: 'Calculating Hashes', keysLabel: 'keys tested',
-      currentPassphraseLabel: 'Current passphrase:', masterKeyLabel: 'Master key', transientKeyLabel: 'Transient key'
-    },
-    help: { title: 'Help', statsLabel: 'Stats', typedPrefix: 'You typed:', typedSuffix: 'characters' },
-    allScripts: { title: '/root/bash/scripts' }
-  },
-  effects: { backgroundLines: ['~ $ ls'], scrollToasts: { p30: 'context parsed', p60: 'inference stable', p90: 'output finalized' } }
-};
-function defineThemeConfig(config) { return deepMerge({
-  i18n: {
-    defaultLocale: 'en',
-    locales: {},
-    routing: { defaultLocalePrefix: 'always' }
-  }
-}, config); }
-export function normalizeI18nConfig(config) {
-  const localeEntries = { ...config.locales };
-  const defaultLocale = config.defaultLocale || 'en';
-  if (!localeEntries[defaultLocale]) localeEntries[defaultLocale] = { meta: { label: defaultLocale } };
-    const enabledLocales = new Set(Object.keys(localeEntries));
-  const normalizedLocales = {};
-  for (const [code, localeConfig] of Object.entries(localeEntries)) {
-    const fallbackCandidates =
-      localeConfig.meta.fallback && localeConfig.meta.fallback.length > 0
-        ? localeConfig.meta.fallback
-        : code === defaultLocale
-          ? []
-          : [defaultLocale];
-    const seen = new Set();
-    const fallback = [];
-    for (const candidate of fallbackCandidates) {
-      if (!candidate || candidate === code || seen.has(candidate) || !enabledLocales.has(candidate)) continue;
-      seen.add(candidate);
-      fallback.push(candidate);
-    }
-    if (code !== defaultLocale && !seen.has(defaultLocale) && enabledLocales.has(defaultLocale)) fallback.push(defaultLocale);
-    normalizedLocales[code] = {
-      code,
-      meta: {
-        label: localeConfig.meta.label || code,
-        hreflang: localeConfig.meta.hreflang || code,
-        ogLocale: localeConfig.meta.ogLocale,
-        enabled: code === defaultLocale ? true : localeConfig.meta.enabled !== false,
-        fallback
-      },
-      site: { hero: localeConfig.site?.hero },
-      about: localeConfig.about,
-      messages: localeConfig.messages
-    };
-  }
-  return {
-    defaultLocale,
-    locales: normalizedLocales,
-    routing: { defaultLocalePrefix: config.routing.defaultLocalePrefix || 'always' }
-  };
-}
+const siteConfig = `import { defineThemeConfig } from '@anglefeint/astro-theme/config';
 export const THEME_CONFIG = defineThemeConfig({
   site: { title: 'Integration Theme', description: 'Integration test site.', url: 'https://example.com', author: 'Tester', tagline: 'Test tagline' },
   theme: {
@@ -200,8 +107,9 @@ export const THEME_CONFIG = defineThemeConfig({
       en: {
         meta: { label: 'English', hreflang: 'en', ogLocale: 'en_US' },
         site: { hero: 'English hero' },
-        about: { ...DEFAULT_ABOUT_CONFIG, metaLine: '' }
+        about: { metaLine: '' }
       },
+      ...Object.fromEntries(['zh','zh-hant','pt-br','ko','de','es','ru'].map(code => [code,{meta:{enabled:false}}])),
       'pt-BR': {
         meta: { label: 'Português (Brasil)', hreflang: 'pt-BR', ogLocale: 'pt_BR', fallback: ['en'] },
         site: { hero: 'Ola mundo em portugues' },
@@ -218,65 +126,4 @@ export const THEME_CONFIG = defineThemeConfig({
   },
   social: { links: [] }
 });
-`;
-
-const messageConfig = `import { deepMerge } from '@anglefeint/astro-theme/utils/merge';
-import { getLocaleConfig, getLocaleResolutionChain, type Locale } from './runtime.ts';
-
-const DEFAULT_MESSAGES = {
-  en: {
-    siteTitle: 'Integration Theme',
-    siteDescription: 'Integration test site.',
-    langLabel: 'Language',
-    nav: { home: 'Home', blog: 'Blog', about: 'About', status: 'system: online', statusAria: 'System status' },
-    home: { hero: 'English hero', latest: 'Latest Posts', viewAll: 'View all posts', noPosts: 'No posts available in this language yet.' },
-    about: { title: 'About', description: 'About description', who: 'Who', what: 'What', ethos: 'Ethos', now: 'Now', contact: 'Contact', regenerate: 'Regenerate' },
-    blog: {
-      title: 'Blog', pageTitle: 'Blog - Page', archiveDescription: 'Archive', pageDescription: 'Archive page',
-      previous: 'Previous', next: 'Next', jumpTo: 'Jump to page', jumpGo: 'Go', jumpInputLabel: 'Page number',
-      backToBlog: 'Back to blog', backToTop: 'Back to top', related: 'Related', comments: 'Comments',
-      responseOutput: 'Output', rqBadge: 'monitor feed', rqReplayAria: 'Replay monitor feed',
-      metaPublished: 'published', metaUpdated: 'updated', metaReadMinutes: 'min read',
-      systemStatusAria: 'Model status', systemModelLabel: 'model', systemModeLabel: 'mode', systemStateLabel: 'state',
-      promptContextLabel: 'Context', latencyLabel: 'latency est', confidenceLabel: 'confidence',
-      statsWords: 'words', statsTokens: 'tokens', heroMonitor: 'neural monitor', heroSignalSync: 'signal sync active',
-      heroModelOnline: 'model online', regenerate: 'Regenerate', relatedAria: 'Related posts',
-      backToBlogAria: 'Back to blog', paginationAria: 'Pagination',
-      toastP10: 'context parsed 10%', toastP30: 'context parsed 30%', toastP60: 'inference stable 60%', toastDone: 'output finalized'
-    }
-  }
-};
-
-export function getMessages(locale: Locale) {
-  const fallbackChain = [...getLocaleResolutionChain(locale)].reverse();
-  let resolved = deepMerge(DEFAULT_MESSAGES.en, {});
-
-  for (const code of fallbackChain) {
-    const overrideMessages = getLocaleConfig(code).messages;
-    if (overrideMessages) {
-      resolved = deepMerge(resolved, overrideMessages);
-    }
-  }
-
-  return resolved;
-}
-`;
-
-const siteAdapter = `import { THEME_CONFIG } from '../site.config.ts';
-      import { getLocaleConfig, getLocaleResolutionChain, ENABLED_LOCALES, type Locale } from '../i18n/config.ts';
-
-export const SITE_TITLE = THEME_CONFIG.site.title;
-export const SITE_DESCRIPTION = THEME_CONFIG.site.description;
-export const SITE_URL = THEME_CONFIG.site.url;
-export const SITE_AUTHOR = THEME_CONFIG.site.author;
-export const SITE_TAGLINE = THEME_CONFIG.site.tagline;
-
-export function getSiteHero(locale: Locale): string | undefined {
-  for (const code of getLocaleResolutionChain(locale)) {
-    const hero = getLocaleConfig(code).site.hero;
-    if (hero !== undefined) return hero;
-  }
-  return undefined;
-}
-
 `;

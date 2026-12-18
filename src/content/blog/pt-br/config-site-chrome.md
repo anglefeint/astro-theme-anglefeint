@@ -14,7 +14,7 @@ Substitua `public/favicon.svg` e `public/favicon.ico` para o navegador, e `publi
 
 Para trocar suas informações pela primeira vez, veja [instalação e informações do site](/pt-br/blog/starter-guide-1-configure-your-site/); para domínio, veja o [guia de publicação](/pt-br/blog/starter-guide-deployment/). Outros módulos estão no [índice de configuração](/pt-br/blog/config-reference/).
 
-As configurações ficam em src/site.config.ts. Os padrões são do pacote, não o nome, contas ou domínio pessoais do demo. Preserve import, export e os outros módulos do defineThemeConfig({...}) existente e mescle os trechos.
+[Onde editar as configurações](/pt-br/blog/config-reference/#settings-files)
 
 <a id="identity"></a>
 

@@ -1,6 +1,5 @@
-// Project portable JSON into the same three collections used by legacy DL Data projects.
 // Each topic must stand alone, including when its neighbours are removed.
-export function expandTopics(topics, unlisted) {
+export function expandTopics(topics) {
   const atlas = [],
     records = [],
     entities = [],
@@ -18,10 +17,6 @@ export function expandTopics(topics, unlisted) {
   for (const topic of topics) {
     appendTopic(topic, collections, topicIds, add);
   }
-  if (unlisted && atlas.length) {
-    appendUnlisted(unlisted, collections, ids, add);
-  }
-
   return { atlas, records, knowledge: [{ id: 'topics', entities, relations }] };
 }
 
@@ -88,21 +83,5 @@ function appendRecords(works, records, recordIds, { id, category }) {
       sourceUrl: record.sourceUrl ?? record.url,
       published: record.published ?? record.year?.toString(),
     });
-  }
-}
-
-function appendUnlisted(unlisted, { records, entities, relations }, ids, add) {
-  for (const record of unlisted.records) {
-    add(record.recordId);
-  }
-  for (const node of unlisted.entities) {
-    add(node.id);
-  }
-  records.push(...unlisted.records);
-  entities.push(...unlisted.entities);
-  relations.push(...unlisted.relations.filter((edge) => ids.has(edge.from) && ids.has(edge.to)));
-  for (const [index, record] of records.entries()) {
-    const related = [...(record.related ?? []), ...(unlisted.related[record.recordId] ?? [])];
-    records[index] = { ...record, related: related.filter((target) => ids.has(target)) };
   }
 }

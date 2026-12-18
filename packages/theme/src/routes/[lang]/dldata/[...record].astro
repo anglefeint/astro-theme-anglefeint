@@ -22,7 +22,7 @@ import { recordText, validateDlDataRecords } from '../../../scripts/data-termina
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async () => {
-  if (!THEME.DL_DATA.enabled) return [];
+  if (!THEME.dlData.enabled) return [];
   const records = (await getCollection('dlData')).map((entry) => entry.data);
   validateDlDataRecords(records);
   return ENABLED_LOCALES.flatMap((lang) => [
@@ -41,10 +41,9 @@ const topics = localizeTopics(
   locale
 );
 // Astro collection iteration order is not the site's navigation order.
-if (THEME.DL_DATA.topics) {
-  const order = THEME.DL_DATA.menu.map((node) => node.topicId);
-  topics.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-}
+const registry = THEME.dlData.topics.filter((topic) => topic.records.length);
+const order = registry.map((topic) => topic.id);
+topics.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const pieces = (await getCollection('dlKnowledge')).map((entry) => entry.data);
 const canonicalKnowledge = validateKnowledge(
   rawRecords,
@@ -55,12 +54,12 @@ const canonicalKnowledge = validateKnowledge(
 const knowledge = localizeKnowledge(canonicalKnowledge, topics, locale);
 const records = decorateRecords(localizeRecords(rawRecords, locale), topics, knowledge);
 validateAtlas(topics, records);
-const defaultTopic = THEME.DL_DATA.defaultTopic
-  ? topics.find((topic) => topic.id === THEME.DL_DATA.defaultTopic)
+const defaultTopic = THEME.dlData.defaultTopic
+  ? topics.find((topic) => topic.id === THEME.dlData.defaultTopic)
   : topics[0];
-if (THEME.DL_DATA.defaultTopic && !defaultTopic)
-  throw new Error(`Unknown theme.dlData.defaultTopic: ${THEME.DL_DATA.defaultTopic}`);
-const menu = resolveDataMenu(THEME.DL_DATA.menu, topics, records, locale);
+if (THEME.dlData.defaultTopic && !defaultTopic)
+  throw new Error(`Unknown theme.dlData.defaultTopic: ${THEME.dlData.defaultTopic}`);
+const menu = resolveDataMenu(registry, topics, records, locale);
 const current =
   records.find((r) => r.recordId === Astro.params.record) ||
   records.find((r) => r.recordId === defaultTopic?.recordIds[0]) ||
@@ -100,30 +99,27 @@ const payload = JSON.stringify({
     </header>
     <div class="dt-workspace">
       <nav class="dt-directory" id="dt-directory" aria-label={labels.directory}>
-        <div class="dt-directory-panel">
-          <div data-tree>
-            <DataDirectoryTree
-              nodes={menu}
-              base={base}
-              currentId={current?.recordId}
-              locale={locale}
-              revealCurrent={Boolean(Astro.params.record)}
-            />
-          </div>
-          <section data-personal-tree></section>
-          <section data-results-section hidden>
-            <h2 data-results-title></h2><ul data-results></ul><p data-no-results hidden>
-              {labels.empty}
-            </p>
-          </section>
+        <div data-tree>
+          <DataDirectoryTree
+            nodes={menu}
+            base={base}
+            currentId={current?.recordId}
+            locale={locale}
+            revealCurrent={Boolean(Astro.params.record)}
+          />
         </div>
+        <section data-personal-tree></section>
+        <section data-results-section hidden>
+          <h2 data-results-title></h2><ul data-results></ul><p data-no-results hidden>
+            {labels.empty}
+          </p>
+        </section>
       </nav>
       <section
         class="dt-docked-panel dt-docked-files"
         aria-label={labels.fileBrowser}
         data-enhanced
       >
-        <h2 class="dt-panel-title">▤ {labels.fileBrowser}</h2>
         <div data-docked-files tabindex="-1"></div>
       </section>
       <section
@@ -131,7 +127,6 @@ const payload = JSON.stringify({
         aria-label={labels.knowledgeAtlas}
         data-enhanced
       >
-        <h2 class="dt-panel-title">⌘ {labels.knowledgeAtlas}</h2>
         <div data-docked-graph tabindex="-1"></div>
       </section>
       <section
@@ -144,7 +139,7 @@ const payload = JSON.stringify({
         <div class="dt-console-title">
           <h2 class="dt-panel-title">&gt;_ {labels.terminal}</h2>
           {
-            THEME.SEARCH.ENABLED && (
+            THEME.search.enabled && (
               <button type="button" data-touch-search>
                 {labels.search}
               </button>
@@ -170,21 +165,17 @@ const payload = JSON.stringify({
     </div>
     <FunctionKeys locale={locale} />
     {
-      Astro.params.record &&
-        current &&
-        current.directories?.length !== 0 &&
-        THEME.SEARCH.ENABLED &&
-        THEME.SEARCH.SOURCES.dlData !== false && (
-          <div
-            hidden
-            data-anglefeint-search
-            data-pagefind-body
-            data-pagefind-filter="file[data-file]"
-            data-file={current.recordId + '.url'}
-          >
-            <span data-pagefind-meta="title">{current.title}</span> {recordText(current)}
-          </div>
-        )
+      Astro.params.record && current && THEME.search.enabled && THEME.search.sources.dlData && (
+        <div
+          hidden
+          data-anglefeint-search
+          data-pagefind-body
+          data-pagefind-filter="file[data-file]"
+          data-file={current.recordId + '.url'}
+        >
+          <span data-pagefind-meta="title">{current.title}</span> {recordText(current)}
+        </div>
+      )
     }
     <DataRecord record={current} locale={locale} />
     {!current && <p class="dt-empty">{labels.emptyDlData}</p>}

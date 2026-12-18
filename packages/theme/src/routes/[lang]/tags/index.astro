@@ -10,7 +10,7 @@ import { ENABLED_LOCALES, localePath, type Locale } from '@anglefeint/site-i18n/
 import { postsForLocale } from '@anglefeint/site-i18n/posts';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 export const getStaticPaths = (async () =>
-  THEME.TAGS.ENABLED
+  THEME.tags.enabled
     ? ENABLED_LOCALES.map((locale) => ({ params: { lang: locale } }))
     : []) satisfies GetStaticPaths;
 const locale = Astro.params.lang as Locale;

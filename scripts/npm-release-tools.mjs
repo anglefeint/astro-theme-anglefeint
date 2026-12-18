@@ -34,11 +34,7 @@ export function createNpmOperations(
         env: npmEnv,
       }),
     'registry-check': () =>
-      opts.skipRegistryCheck
-        ? undefined
-        : session.stage('Verify registry version', () =>
-            verifyRegistryVersion(pkg, npmEnv, capture)
-          ),
+      session.stage('Verify registry version', () => verifyRegistryVersion(pkg, npmEnv, capture)),
     'audit-main': () => session.stage('Audit main dependencies', () => audit(repoRoot, npmEnv)),
     'source-check': () => run('npm', ['run', 'check'], { env: npmEnv }),
     'installed-check': () =>
@@ -47,7 +43,7 @@ export function createNpmOperations(
       run('npm', ['run', 'check:installed', '--', '--audit', '--smoke-build'], { env: npmEnv }),
     'installed-matrix': () =>
       run('npm', ['run', 'check:installed', '--', '--audit', '--build'], { env: npmEnv }),
-    pack: () => (opts.skipPack ? undefined : run('npm', ['run', 'theme:pack'], { env: npmEnv })),
+    pack: () => run('npm', ['run', 'theme:pack'], { env: npmEnv }),
     'npm-auth': () => (opts.dryRun ? undefined : run('npm', ['whoami'], { env: npmEnv })),
     'npm-upload': () => {
       if (!opts.dryRun) {
@@ -142,7 +138,7 @@ async function release(opts, plan, session, beforeUpload) {
     }
     return plan;
   } finally {
-    if (plan.includes('pack') && !opts.skipPack) {
+    if (plan.includes('pack')) {
       await cleanupTarball(tarballName);
     }
     await rm(cacheDir, { force: true, recursive: true });
@@ -293,7 +289,7 @@ function verifyRegistryVersion(pkg, env, capture = runCapture) {
   if (compareSemver(pkg.version, latestVersion) <= 0) {
     throw new Error(
       `${pkg.name}@${pkg.version} is not newer than npm latest ${latestVersion}. ` +
-        'Bump the workspace package version before running release:npm.'
+        'Bump the workspace package version before npm delivery.'
     );
   }
 

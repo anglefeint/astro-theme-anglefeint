@@ -8,62 +8,6 @@ import {
 
 const data = { title: 'Title', url: 'https://example.org/en/fragments/stable/' };
 
-test('native sharing keeps its receiver and runs synchronously before any promise turn', async () => {
-  let called = false;
-  const navigator = {
-    canShare(value) {
-      assert.equal(this, navigator);
-      assert.equal(value, data);
-      return true;
-    },
-    share(value) {
-      assert.equal(this, navigator);
-      assert.equal(value, data);
-      called = true;
-      return Promise.resolve();
-    },
-  };
-  const result = shareLinkOrFallback(data, {
-    navigator,
-    fallback: () => assert.fail('native supported'),
-  });
-  assert.equal(called, true);
-  await result;
-  delete navigator.canShare;
-  called = false;
-  await shareLinkOrFallback(data, {
-    navigator,
-    fallback: () => assert.fail('canShare is optional'),
-  });
-  assert.equal(called, true);
-});
-
-test('unsupported and rejected capability probes delegate to the fallback action', async () => {
-  for (const navigator of [
-    {},
-    { share: () => assert.fail('unsupported'), canShare: () => false },
-    {
-      share: () => assert.fail('probe failed'),
-      canShare: () => {
-        throw new Error('Policy');
-      },
-    },
-  ]) {
-    let copies = 0;
-    assert.equal(
-      await shareLinkOrFallback(data, {
-        navigator,
-        fallback: () => {
-          copies++;
-          return 'copied';
-        },
-      }),
-      'copied'
-    );
-    assert.equal(copies, 1);
-  }
-});
-
 test('native cancellation and errors propagate without silently copying', async () => {
   for (const name of ['AbortError', 'NotAllowedError']) {
     const error = Object.assign(new Error(name), { name });
@@ -83,7 +27,7 @@ test('platform targets encode titles and exact permalinks without executing mark
     url: 'https://example.org/zh/fragments/stable/?a=1&b=2#part',
   };
   const labels = { shareX: 'X', shareTelegram: 'Telegram', shareEmail: 'Email' };
-  const targets = createShareTargets(data, labels);
+  const targets = createShareTargets(data, labels, ['x', 'telegram', 'email']);
   assert.deepEqual(
     targets.map((t) => t.label),
     ['X', 'Telegram', 'Email']

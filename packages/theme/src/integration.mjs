@@ -1,3 +1,4 @@
+import { enabledLocales } from './project/i18n/home.mjs';
 import mdx from '@astrojs/mdx';
 import path from 'node:path';
 import { readdir } from 'node:fs/promises';
@@ -48,7 +49,7 @@ export default function anglefeint(themeConfig) {
     mdx(),
     blogCovers({
       mathEnabled: themeConfig.theme.math.enabled,
-      fragmentsEnabled: themeConfig.theme.fragments?.enabled ?? false,
+      fragmentsEnabled: themeConfig.theme.fragments.enabled,
     }),
     socialImage(),
     contentExports(themeConfig, project),
@@ -109,7 +110,7 @@ function source(relative) {
 }
 
 function projectIntegration(themeConfig, project) {
-  const routes = themeConfig.theme.fragments?.enabled
+  const routes = themeConfig.theme.fragments.enabled
     ? [
         ...STANDARD_ROUTES,
         ['/[lang]/fragments/[...page]', '[lang]/fragments/[...page].astro'],
@@ -135,7 +136,6 @@ function projectIntegration(themeConfig, project) {
                 '@anglefeint/user-config': configFile,
                 '@anglefeint/site-config': source('./project/config'),
                 '@anglefeint/site-i18n': source('./project/i18n'),
-                '@anglefeint/theme-default-i18n': source('./i18n/messages.ts'),
               },
             },
           },
@@ -168,12 +168,6 @@ function resolveContext(site, root) {
   };
 }
 
-function enabledLocales({ defaultLocale, locales }) {
-  return Object.entries(locales)
-    .filter(([locale, value]) => locale === defaultLocale || value.meta.enabled !== false)
-    .map(([locale]) => locale);
-}
-
 function contentExports(themeConfig, project) {
   let machine;
   return {
@@ -182,12 +176,12 @@ function contentExports(themeConfig, project) {
       'astro:config:done': (context) => {
         machine = machineReadable({
           ...project.siteContext,
-          hosting: { site: true, utf8: themeConfig.site.hosting?.utf8 },
+          hosting: { site: true, utf8: themeConfig.site.hosting.utf8 },
           agents: {
-            webMcp: themeConfig.site.webMcp?.enabled === true,
-            ard: themeConfig.site.ard?.enabled === true,
-            dlData: themeConfig.theme.dlData?.enabled === true,
-            fragments: themeConfig.theme.fragments?.enabled === true,
+            webMcp: themeConfig.site.webMcp.enabled,
+            ard: themeConfig.site.ard.enabled,
+            dlData: themeConfig.theme.dlData.enabled,
+            fragments: themeConfig.theme.fragments.enabled,
             search: themeConfig.theme.search.enabled,
             defaultLocale: themeConfig.i18n.defaultLocale,
 

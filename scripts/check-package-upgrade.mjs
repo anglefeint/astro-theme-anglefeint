@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 import { promisify } from 'node:util';
+import { buildStarterPackage } from './starter-package.mjs';
 import { STARTER_MANAGED_FILES, starterSourcePath } from './starter-manifest.mjs';
 import { chromium } from '@playwright/test';
 import {
@@ -89,10 +90,6 @@ try {
     await mkdir(path.dirname(path.join(project, file)), { recursive: true });
     await cp(path.join(root, starterSourcePath(file)), path.join(project, file));
   }
-  // Public platform files and fonts are user-owned assets retained by the starter.
-  await cp(path.join(root, 'public/fonts'), path.join(project, 'public/fonts'), {
-    recursive: true,
-  });
   const baselineIndex = process.argv.indexOf('--baseline');
   const baselineVersion = baselineIndex >= 0 ? process.argv[baselineIndex + 1] : undefined;
   if (baselineIndex >= 0 && !/^\d+\.\d+\.\d+$/.test(baselineVersion ?? '')) {
@@ -112,24 +109,36 @@ try {
       root
     )
   );
-  // Keep old schema-1 entrypoints frozen so future template changes cannot hide regressions.
-  await cp(path.join(root, 'tests/fixtures/integration-starter-v1'), project, {
-    recursive: true,
-  });
-  const pkg = JSON.parse(await readFile(path.join(project, 'package.json'), 'utf8'));
-  pkg.dependencies['@anglefeint/astro-theme'] =
-    `file:${path.join(temp, baseline[0].filename).replaceAll('\\', '/')}`;
+  const source = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  const tarball = path.join(temp, baseline[0].filename).replaceAll('\\', '/');
+  const pkg = buildStarterPackage(
+    source,
+    { name: 'upgrade-fixture', private: true, type: 'module' },
+    'file:' + tarball
+  );
   await writeFile(path.join(project, 'package.json'), JSON.stringify(pkg));
   await npm(['install', '--ignore-scripts', '--prefer-offline']);
+  const settings = path.join(project, 'src/settings');
   await writeFile(
-    path.join(project, 'src/site.config.ts'),
-    `import { defineThemeConfig } from '@anglefeint/astro-theme/config';
-export const THEME_CONFIG = defineThemeConfig({
- site: {title: 'Personal identity', author: 'Personal author', url: 'https://personal.example'},
- theme: { blogPageSize: 2, music: {enabled: true, tracks: [{title:'My recording',src:'/music/owned.mp3'}]} },
- i18n: {locales: {zh: {meta: {enabled:false}}}}
-});`
+    path.join(settings, 'site.ts'),
+    `export const site = {title:'Personal identity',author:'Personal author',url:'https://personal.example'};
+export const analytics = {};`
   );
+  await writeFile(
+    path.join(settings, 'locales/zh.ts'),
+    'export const zh = {meta:{enabled:false}};'
+  );
+  const personalTheme = {
+    blogPageSize: 2,
+    music: { enabled: true, tracks: [{ title: 'My recording', src: '/music/owned.mp3' }] },
+  };
+  function saveTheme(overrides = {}) {
+    return writeFile(
+      path.join(settings, 'theme.ts'),
+      `export const theme = ${JSON.stringify({ ...personalTheme, ...overrides })};`
+    );
+  }
+  await saveTheme();
   await mkdir(path.join(project, 'public/music'), { recursive: true });
   await writeFile(path.join(project, 'public/music/owned.mp3'), Buffer.from([0, 1, 2, 255]));
   await writeFile(path.join(project, 'public/owned.png'), Buffer.from([137, 80, 78, 71]));
@@ -181,15 +190,14 @@ export const THEME_CONFIG = defineThemeConfig({
     before,
     'Upgrade must preserve config, articles, fragments, music, images, headers and custom pages byte-for-byte'
   );
-  assert.match(await npm(['exec', '--', 'astro-theme', 'new-fragment', '--help']), /new-fragment/);
-  assert.equal(
-    JSON.parse(await readFile(path.join(project, 'package.json'), 'utf8')).scripts['new-fragment'],
-    undefined
+  assert.deepEqual(
+    JSON.parse(await readFile(path.join(project, 'package.json'), 'utf8')).scripts,
+    pkg.scripts
   );
   await assert.rejects(readFile(path.join(project, 'dist/en/fragments/index.html')), {
     code: 'ENOENT',
   });
-  const newFragmentOutput = await npm(['exec', '--', 'astro-theme', 'new-fragment']);
+  const newFragmentOutput = await npm(['run', 'new-fragment']);
   assert.match(newFragmentOutput, /Created/);
   assert.equal((await readdir(path.join(project, 'src/content/fragments/en'))).length, 2);
   const [generatedFragment] = (
@@ -215,10 +223,6 @@ export const THEME_CONFIG = defineThemeConfig({
     'skip-version upgrade preserves source, public assets, .env, host config, Astro and TypeScript entries'
   );
   const userModule = await loadProjectModule(path.join(project, 'src/site.config.ts'));
-  const defaultModule = await loadProjectModule(
-    path.join(project, 'node_modules/@anglefeint/astro-theme/src/project/defaults.ts')
-  );
-  assert.equal(defaultModule.defineThemeConfig({}).theme.blogPageSize, 11);
   assert.equal(userModule.THEME_CONFIG.theme.blogPageSize, 2);
   assert.equal(userModule.THEME_CONFIG.theme.enableCodeLab, true);
   assert.deepEqual(userModule.THEME_CONFIG.theme.music.tracks, [
@@ -328,14 +332,7 @@ export const THEME_CONFIG = defineThemeConfig({
     await browser.close();
   }
   // Optional new settings receive package defaults; authors can explicitly opt out.
-  const siteConfig = path.join(project, 'src/site.config.ts');
-  await writeFile(
-    siteConfig,
-    (await readFile(siteConfig, 'utf8')).replace(
-      'blogPageSize: 2,',
-      'enableCodeLab: false, fragments: { enabled: true }, blogPageSize: 2,'
-    )
-  );
+  await saveTheme({ enableCodeLab: false, fragments: { enabled: true } });
   const optedOut = await hashes();
   await npm(['run', 'doctor']);
   await assert.rejects(readFile(path.join(project, 'dist/en/code-lab/index.html')), {
@@ -358,12 +355,12 @@ export const THEME_CONFIG = defineThemeConfig({
   const fragmentId = fragmentsHtml.match(/data-fragment-id="([^"]+)"/)?.[1];
   assert.equal(fragmentIndex.version, 1);
   assert.equal(fragmentIndex.pages[fragmentId], 1);
-  assert.ok(fragmentsHtml.includes(`href="/en/fragments/#${fragmentId}"`));
+  assert.ok(fragmentsHtml.includes(`href="/en/fragments/${fragmentId}/"`));
   assert.deepEqual(await hashes(), optedOut);
   scenarios.push(
-    'old scripts need no changes: new-fragment works after upgrade; optional feed preserves and renders personal fragments'
+    'new-fragment works after upgrade; optional feed preserves and renders personal fragments'
   );
-  scenarios.push('new optional feature can be disabled without breaking old user settings');
+  scenarios.push('new optional feature can be disabled while preserving user settings');
   // A user-owned route is never silently overwritten by a newly reserved package route.
   const customLab = path.join(project, 'src/pages/[lang]/code-lab.astro');
   await mkdir(path.dirname(customLab), { recursive: true });

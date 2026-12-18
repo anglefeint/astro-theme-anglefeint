@@ -2,15 +2,15 @@
 tags: ['anglefeint', 'config']
 title: '설정 사전: About'
 subtitle: '개인 소개, 연락처, 도구 패널과 Hacker 터미널입니다.'
-description: '실제 코드로 About 콘텐츠, 문구, 도구, 효과의 기본값·제한과 현재 미사용 구형 필드를 조회합니다.'
+description: 'About 페이지의 소개, 도구 패널, 효과 설정과 기본값을 예시와 함께 살펴봅니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 내 소개부터 바꾸려면 [페이지·기능 가이드](/ko/blog/starter-guide-3-comments-about-and-theme-toggles/), 설치·설정 위치는 [첫 가이드](/ko/blog/starter-guide-1-configure-your-site/)를 읽으세요. 다른 모듈은 [설정 사전 시작 페이지](/ko/blog/config-reference/)에 있습니다.
 
-About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/site.config.ts`의 `i18n.locales.<locale>.about`, 페이지·절 제목은 같은 언어의 `messages.about`입니다. 패키지 기본값이며 demo 개인 소개를 기본으로 취급하지 마세요.
+About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/settings/locales/<code>.ts`의 `i18n.locales.<locale>.about`, 페이지·절 제목은 같은 언어의 `messages.about`입니다. 패키지 기본값이며 demo 개인 소개를 기본으로 취급하지 마세요.
 
 <a id="page-enabled"></a>
 
@@ -85,23 +85,16 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/sit
 
 ### 도구 팝업
 
-| 필드                                      | 타입     | zh / en 기본값                                        | 상태·역할·제한                                                                                         | 한국어 예시 값                              |
-| ----------------------------------------- | -------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                    | 호환성을 위해 유지하며 독립 페이지에서는 사용하지 않습니다.                                            | `"데이터 전송"`                             |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                     | 호환성을 위해 유지하며 독립 페이지에서는 사용하지 않습니다.                                            | `"예시 데이터"`                             |
-| `modals.ai.title`                         | string   | `"AI"`                                                | 조건부: AI 텍스트 패널 제목입니다.                                                                     | `"도구와 작업 흐름"`                        |
-| `modals.ai.lines`                         | string[] | [배열 기본값](#array-defaults)의 modals.ai.lines 참조 | 조건부: 줄바꿈으로 합친 정적 일반 텍스트이며 AI를 호출하지 않습니다. 빈 배열도 빈 pre로 패널을 엽니다. | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                  | 조건부: 현재 디코더 팝업 제목이며 계속 사용합니다.                                                     | `"로컬 디코딩 도구"`                        |
-| `modals.decryptor.header`                 | string   | `"Calculating Hashes"`                                | 현재 미사용: 구형 계산기 문구이며 DecoderForm은 읽지 않습니다.                                         | `"계산 중"`                                 |
-| `modals.decryptor.keysLabel`              | string   | `"keys tested"`                                       | 현재 미사용: 현 디코더를 바꾸지 않습니다.                                                              | `"시도한 키"`                               |
-| `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                               | 현재 미사용: 현 디코더를 바꾸지 않습니다.                                                              | `"현재 암호"`                               |
-| `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                        | 현재 미사용: 현 디코더를 바꾸지 않습니다.                                                              | `"마스터 키"`                               |
-| `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                     | 현재 미사용: 현 디코더를 바꾸지 않습니다.                                                              | `"임시 키"`                                 |
-| `modals.help.title`                       | string   | `"Help"`                                              | 안내 제목                                                                                              | `"사이트 기능 안내"`                        |
-| `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                              | 조건부: 키보드 통계 제목이며 빈 문자열은 내장 영어로 대체합니다.                                       | `"입력 통계"`                               |
-| `modals.help.typedPrefix`                 | string   | `"You typed:"`                                        | 조건부: 입력 수 접두사이며 빈 문자열은 내장 영어로 대체합니다.                                         | `"입력:"`                                   |
-| `modals.help.typedSuffix`                 | string   | `"characters"`                                        | 조건부: 입력 수 접미사이며 빈 문자열은 내장 영어로 대체합니다.                                         | `"자"`                                      |
-| `modals.allScripts.title`                 | string   | `"/root/bash/scripts"`                                | 조건부: 글 목록 팝업 제목이며 scriptsPath와 독립으로 자동 연동하지 않습니다.                           | `"글 목차"`                                 |
+| 필드                      | 타입     | zh / en 기본값                                        | 상태·역할·제한                                                                                         | 한국어 예시 값                              |
+| ------------------------- | -------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
+| `modals.ai.title`         | string   | `"AI"`                                                | 조건부: AI 텍스트 패널 제목입니다.                                                                     | `"도구와 작업 흐름"`                        |
+| `modals.ai.lines`         | string[] | [배열 기본값](#array-defaults)의 modals.ai.lines 참조 | 조건부: 줄바꿈으로 합친 정적 일반 텍스트이며 AI를 호출하지 않습니다. 빈 배열도 빈 pre로 패널을 엽니다. | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                  | 조건부: 현재 디코더 팝업 제목이며 계속 사용합니다.                                                     | `"로컬 디코딩 도구"`                        |
+| `modals.help.title`       | string   | `"Help"`                                              | 안내 제목                                                                                              | `"사이트 기능 안내"`                        |
+| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                              | 조건부: 키보드 통계 제목이며 빈 문자열은 내장 영어로 대체합니다.                                       | `"입력 통계"`                               |
+| `modals.help.typedPrefix` | string   | `"You typed:"`                                        | 조건부: 입력 수 접두사이며 빈 문자열은 내장 영어로 대체합니다.                                         | `"입력:"`                                   |
+| `modals.help.typedSuffix` | string   | `"characters"`                                        | 조건부: 입력 수 접미사이며 빈 문자열은 내장 영어로 대체합니다.                                         | `"자"`                                      |
+| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                                | 조건부: 글 목록 팝업 제목이며 scriptsPath와 독립으로 자동 연동하지 않습니다.                           | `"글 목차"`                                 |
 
 <a id="effect-fields"></a>
 
@@ -216,7 +209,7 @@ zh / en의 실제 전체 배열이며 순서·빈 줄에도 의미가 있습니�
 
 ## 병합 가능한 설정 예시
 
-`src/site.config.ts`의 기존 `defineThemeConfig({...})`에 합치고 import·export·개인 설정을 유지하며 theme·i18n을 중복 생성하지 마세요.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableAboutPage: true },
@@ -259,9 +252,7 @@ i18n: {
 ## 관련 설정과 제공하지 않는 기능
 
 - **내비게이션·목차:** `i18n.locales.<locale>.messages.nav.about`은 공용 About·다시 열기 입구입니다. string, 중국어 간체 기본 “关于” / 영어 “About”, 예시 “내 소개”입니다. `messages.blog.toc`는 About 목차 제목·이름입니다. string, 중국어 간체 기본 “文章目录” / 영어 “On this page”, 예시 “이 페이지 목차”이며 글에도 영향이 있습니다. [글 문구](/ko/blog/config-article/#article-messages) 참조.
-- **전체 디코더:** `theme.enableDecoderPage`는 boolean, 기본 true입니다. `theme: { enableDecoderPage: false }`는 독립 페이지·팝업 전체 도구 입구를 끄지만 내장 디코더는 남깁니다. 내부 도구는 `messages.decoder`, `messages.decoderPage`를 쓰며 위 구형 다섯 필드를 쓰지 않습니다. [Decoder 사전](/ko/blog/config-decoder/) 참조.
+- **전체 디코더:** `theme.enableDecoderPage`는 boolean, 기본 true입니다. `theme: { enableDecoderPage: false }`는 독립 페이지·팝업 전체 도구 입구를 끄지만 내장 디코더는 남깁니다. 내부 도구는 `messages.decoder`, `messages.decoderPage`를 사용합니다. [Decoder 사전](/ko/blog/config-decoder/) 참조.
 - **터미널:** `messages.terminal`은 공통 상호작용 문구이며 `about.effects.backgroundLines`가 아닙니다. 제한된 웹 가상 파일 시스템으로 로컬 실행 권한을 주지 않습니다. 열여섯 필드·자리표시자·미사용 상태는 [터미널 사전](/ko/blog/config-terminal/) 참조.
 - **창·애니메이션:** 전용 크기, 기본 닫힘, 본문 fade-in, 도구 숨김, 목차 순서, Oracle 개명·끄기 필드는 없습니다. 실행 상태·로컬 저장소가 창을 관리합니다. JavaScript 없이 본문은 읽을 수 있지만 도구는 보장하지 않습니다. 본문은 기본 즉시 보이며 스크롤 관찰기를 기다리지 않습니다. 시스템 동작 줄이기는 런타임이 처리하며 새 스위치가 아닙니다.
 - **연락처:** contact는 `social.links`와 독립이므로 푸터 소셜을 바꿔도 About은 자동 변경되지 않습니다.
-
-구형 decryptor 다섯 본문 필드는 타입만 받으며 현재 소비하지 않습니다. `backgroundLines`는 대체 분기, `modalOutput`은 초기 자리표시자입니다. 현재 도구 설정에 이 필드를 쓰거나 옛 문구에 맞추려고 구현을 바꿀 필요는 없습니다.

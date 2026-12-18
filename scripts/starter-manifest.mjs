@@ -1,8 +1,8 @@
+import { dataSeeds } from '../packages/theme/src/scaffold/data-seeds.mjs';
+
 // Seed these user-owned modules in new starters; consumer upgrades never rewrite them.
 export const STARTER_SETTINGS_FILES = [
-  ...['intelligence', 'cypherpunk', 'cyberpunk', 'communist-espionage'].map(
-    (name) => `src/settings/dl-data/${name}.json`
-  ),
+  ...dataSeeds.map((name) => `src/settings/dl-data/${name}.json`),
   ...['site', 'theme', 'social', 'music', 'dl-data'].map((name) => `src/settings/${name}.ts`),
   ...['index', 'en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru'].map(
     (name) => `src/settings/locales/${name}.ts`
@@ -11,9 +11,18 @@ export const STARTER_SETTINGS_FILES = [
 
 // Distribution destinations may use a neutral source instead of demo configuration.
 export const STARTER_SOURCE_OVERRIDES = {
+  'src/settings/dl-data.ts': 'packages/theme/src/scaffold/dl-data.ts.template',
+  ...Object.fromEntries(
+    dataSeeds.map((name) => [
+      `src/settings/dl-data/${name}.json`,
+      `packages/theme/src/scaffold/data/${name}.json`,
+    ])
+  ),
   'src/site.config.ts': 'scripts/starter-templates/site.config.ts.template',
   ...Object.fromEntries(
-    STARTER_SETTINGS_FILES.filter((file) => file.endsWith('.ts')).map((file) => [
+    STARTER_SETTINGS_FILES.filter(
+      (file) => file.endsWith('.ts') && file !== 'src/settings/dl-data.ts'
+    ).map((file) => [
       file,
       file.replace('src/settings/', 'scripts/starter-templates/settings/') + '.template',
     ])
@@ -21,39 +30,11 @@ export const STARTER_SOURCE_OVERRIDES = {
   'AGENTS.md': 'scripts/starter-templates/AGENTS.md.template',
   'CLAUDE.md': 'scripts/starter-templates/CLAUDE.md.template',
   '.cursor/rules/00-repo.mdc': 'scripts/starter-templates/cursor-repo.mdc.template',
-  ...Object.fromEntries(
-    [
-      'README',
-      'README.zh-CN',
-      'README.ja',
-      'README.ko',
-      'README.es',
-      'README.pt-BR',
-      'README.de',
-      'README.ru',
-      'README.zh-Hant',
-    ].map((name) => [`${name}.meta.yaml`, `scripts/starter-templates/${name}.meta.yaml.template`])
-  ),
 };
 
 export function starterSourcePath(destination) {
   return STARTER_SOURCE_OVERRIDES[destination] ?? destination;
 }
-
-export const ADAPTER_TEMPLATE_MAP = [
-  ['scripts/adapter-templates/src/config/site.ts', 'src/config/site.ts'],
-  ['scripts/adapter-templates/src/config/theme.ts', 'src/config/theme.ts'],
-  ['scripts/adapter-templates/src/config/social.ts', 'src/config/social.ts'],
-  ['scripts/adapter-templates/src/config/about.ts', 'src/config/about.ts'],
-  ['scripts/adapter-templates/src/config/index.ts', 'src/config/index.ts'],
-  ['scripts/adapter-templates/src/i18n/config.ts', 'src/i18n/config.ts'],
-  ['scripts/adapter-templates/src/i18n/runtime.ts', 'src/i18n/runtime.ts'],
-  ['scripts/adapter-templates/src/i18n/messages.ts', 'src/i18n/messages.ts'],
-  ['scripts/adapter-templates/src/i18n/posts.ts', 'src/i18n/posts.ts'],
-  ['scripts/adapter-templates/src/types/theme-scripts.d.ts', 'src/types/theme-scripts.d.ts'],
-];
-
-export const ADAPTER_TARGET_FILES = ADAPTER_TEMPLATE_MAP.map(([, targetRel]) => targetRel);
 
 export const STARTER_CONTENT_ROOT = 'src/content/blog';
 
@@ -77,10 +58,7 @@ export function starterCoverFiles(manifest) {
 }
 
 // DL Data routes, schema, UI and commands also ship in the package.
-// src/content/dl-data/, dl-atlas/ and dl-knowledge/ are personal curator content; never copy demo DL Data files
-// or manage/overwrite personal DL Data files during starter upgrades.
-// Imported menu JSON (e.g. src/data/menu.json) and configured DL Data directories are
-// also personal files; defaults/types/loaders/recursive renderers remain package-owned.
+// Seed registered JSON once. Consumer upgrades leave settings and topics untouched.
 // Reusable visuals under packages/theme/src/effects are package-owned (package.json
 // files/exports), not copied into STARTER_MANAGED_FILES or personal projects.
 
@@ -133,90 +111,6 @@ export const STARTER_CONTENT_MANAGED_FILES = [
   ...STARTER_CONTENT_EXTRA_FILES,
 ];
 
-// Tutorial overrides feed distribution; keep maintainer-authored demo guides current too.
-Object.assign(
-  STARTER_SOURCE_OVERRIDES,
-  Object.fromEntries(
-    STARTER_CONTENT_MANAGED_FILES.filter((file) => !file.endsWith('/welcome-to-anglefeint.md')).map(
-      (file) => [
-        file,
-        file.replace('src/content/blog/', 'scripts/starter-templates/content/') + '.template',
-      ]
-    )
-  )
-);
-
-export const STARTER_OBSOLETE_FILES = [
-  'src/pages/index.astro',
-  'src/pages/robots.txt.ts',
-  'src/pages/[lang]/tags/index.astro',
-  'src/pages/[lang]/tags/[tag]/[...page].astro',
-  'src/utils/metrics.ts',
-  'src/pages/[lang]/about.astro',
-  'src/pages/[lang]/decoder.astro',
-  'src/pages/[lang]/terminal/[id].json.ts',
-  'src/pages/[lang]/blog/[...page].astro',
-  'src/pages/[lang]/blog/[...slug].astro',
-  'src/pages/[lang]/index.astro',
-  'src/pages/[lang]/rss.xml.ts',
-  'src/scripts/cyber-rain-dust.js',
-  'src/components/CyberAtmosphere.astro',
-  'src/site.config.defaults.ts',
-  'src/site.config.runtime.ts',
-  'src/site.config.schema.ts',
-  'src/templates/new-page-template.astro',
-  'scripts/adapter-templates/src/config/about.ts',
-  'scripts/adapter-templates/src/config/index.ts',
-  'scripts/adapter-templates/src/config/site.ts',
-  'scripts/adapter-templates/src/config/social.ts',
-  'scripts/adapter-templates/src/config/theme.ts',
-  'scripts/adapter-templates/src/i18n/config.ts',
-  'scripts/adapter-templates/src/i18n/messages.ts',
-  'scripts/adapter-templates/src/i18n/posts.ts',
-  'scripts/adapter-templates/src/i18n/runtime.ts',
-  'scripts/adapter-templates/src/types/theme-scripts.d.ts',
-  'src/config/about.ts',
-  'src/config/index.ts',
-  'src/config/site.ts',
-  'src/config/social.ts',
-  'src/config/theme.ts',
-  'src/i18n/config.ts',
-  'src/i18n/messages.ts',
-  'src/i18n/posts.ts',
-  'src/i18n/runtime.ts',
-  'src/types/theme-scripts.d.ts',
-  'scripts/article-sitemap.mjs',
-  'scripts/check-scaffold.mjs',
-  'scripts/check-workspace-link.mjs',
-  'scripts/doctor.mjs',
-  'scripts/starter-package.mjs',
-  'scripts/check-about-runtime-config.mjs',
-  'scripts/check-adapter-contract.mjs',
-  'scripts/resolve-theme-default-i18n-entry.mjs',
-  'scripts/resolve-site-url.mjs',
-  'scripts/starter-manifest.mjs',
-  'scripts/sync-adapters.mjs',
-
-  'public/images/theme-previews/preview-home.png',
-  'public/images/theme-previews/preview-blog-list.png',
-  'public/images/theme-previews/preview-blog-list-pagination.png',
-  'public/images/theme-previews/preview-blog-post-open.png',
-  'public/images/theme-previews/preview-blog-post-collapsed.png',
-  'public/images/theme-previews/preview-about.png',
-  'public/images/theme-previews/preview-decoder.png',
-  'public/llms.txt',
-  'scripts/regenerate-starter.mjs',
-  'scripts/new-page.mjs',
-  'scripts/new-post.mjs',
-  'tools/maintainer/sync-starter.mjs',
-  'docs/MAINTAINER_WORKFLOW.md',
-  'src/components/pagination/CyberPagination.astro',
-  'src/utils/pagination-style.ts',
-  'src/utils/pagination.ts',
-];
-
-export const STARTER_SUPPORT_SCRIPTS = [];
-
 export const STARTER_STATIC_MANAGED_FILES = [
   'AGENTS.md',
   'CLAUDE.md',
@@ -226,23 +120,14 @@ export const STARTER_STATIC_MANAGED_FILES = [
   '.gitignore',
   'src/content.config.ts',
   'README.pt-BR.md',
-  'README.pt-BR.meta.yaml',
   'README.de.md',
-  'README.de.meta.yaml',
   'README.ru.md',
-  'README.ru.meta.yaml',
   'README.zh-Hant.md',
-  'README.zh-Hant.meta.yaml',
   'README.md',
-  'README.meta.yaml',
   'README.zh-CN.md',
-  'README.zh-CN.meta.yaml',
   'README.ja.md',
-  'README.ja.meta.yaml',
   'README.es.md',
-  'README.es.meta.yaml',
   'README.ko.md',
-  'README.ko.meta.yaml',
   'public/images/theme-previews/README.md',
   'public/images/theme-previews/anglefeint-brand.webp',
   'public/images/theme-previews/promo-overview.jpg',
@@ -264,10 +149,15 @@ export const STARTER_STATIC_MANAGED_FILES = [
   ...STARTER_SETTINGS_FILES,
 ];
 
-export const REQUIRED_STARTER_MANAGED_FILES = [
-  ...STARTER_CONTENT_MANAGED_FILES,
-  ...STARTER_SUPPORT_SCRIPTS,
-];
+export const STARTER_READMES = STARTER_STATIC_MANAGED_FILES.filter((file) =>
+  /^README.*\.md$/.test(file)
+);
+
+// Distribution cleanup only. Personal sites are outside the sync worktree.
+const retiredSidecars = new Set(STARTER_READMES.map((file) => file.replace(/\.md$/, '.meta.yaml')));
+export function retiredStarterFile(file) {
+  return retiredSidecars.has(file);
+}
 
 export const STARTER_MANAGED_FILES = [
   'src/assets/blog/default-covers/ai-01.webp',
@@ -297,7 +187,4 @@ export const STARTER_MANAGED_FILES = [
   'public/apple-touch-icon.png',
   ...STARTER_CONTENT_MANAGED_FILES,
   ...STARTER_STATIC_MANAGED_FILES,
-  ...STARTER_SUPPORT_SCRIPTS,
 ];
-
-export const REQUIRED_ADAPTER_TARGET_FILES = ['src/site.config.ts', ...ADAPTER_TARGET_FILES];

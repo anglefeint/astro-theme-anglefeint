@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Zum ersten Veröffentlichen lies [Ein Fragment veröffentlichen](/de/blog/starter-guide-5-fragments/); hier schlägst du Einstellungen nach. Installation und Konfigurationsort erklärt [Teil 1](/de/blog/starter-guide-1-configure-your-site/), alle Module findest du im [Gesamtverzeichnis](/de/blog/config-reference/).
 
-Vorgaben beziehen sich auf das Theme-Paket, nicht die Demo. Vereinige Ausschnitte mit dem bestehenden `defineThemeConfig({...})` in `src/site.config.ts` und lege theme oder i18n nicht doppelt an.
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ## Zuerst den gewünschten Bereich finden
 
@@ -36,8 +36,6 @@ Vorgaben beziehen sich auf das Theme-Paket, nicht die Demo. Vereinige Ausschnitt
 Die erste Seite ist `/<Sprachcode>/fragments/`, danach etwa `/<Sprachcode>/fragments/2/`, nicht `/1/`. Die Sprache muss aktiv sein, siehe [Sprachentutorial](/de/blog/starter-guide-languages/).
 
 Bei `theme.fragments.enabled: false` überspringen dev, build und prepare-covers/doctor Bildverweise im Fragments-Inhalt. Nur über diese Verweise aufgenommene Bilder benötigen dann keine Originale oder Ableitungen. Artikel-Cover-Verweise und die Pools `src/assets/blog/default-covers/` und `src/assets/blog/covers/originals/` werden weiterhin vorbereitet und geprüft, auch bei ausschließlich für Fragments verwendeten Bildern. Dateien bleiben erhalten; erneutes Aktivieren setzt die Fragments-Verarbeitung fort.
-
-**Versionshinweis:** Bildisolierung bei deaktivierten Fragments erfordert mindestens 0.36.1 und fehlt in 0.36.0. Setze dieses Verhalten in älteren Versionen nicht voraus.
 
 <a id="page-size"></a>
 

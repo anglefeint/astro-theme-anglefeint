@@ -8,22 +8,17 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 ---
 
-**版本說明：** build 與 CI doctor 的自動圖片準備從 0.36.2 起支援；使用 0.36.1 時，請先透過 dev 或 `prepare-covers` 準備圖片。
-
-本篇是入門教學的第 8 / 8 篇。[檢視完整教學順序](/zh-hant/blog/starter-guide-1-configure-your-site/#tutorial-order) · [依欄位查設定字典](/zh-hant/blog/config-reference/)。
-
 本機已經能打開部落格後，發佈需要做三件事：確認最終網域、生成完整靜態檔案、讓託管服務用這個網域提供這些檔案。主題不會替你購買網域、修改 DNS 或自動登錄託管平臺。
 
 目前 starter 預設建置靜態網站，不需要正式環境環境一直執行 Node.js，也不需要為了發佈靜態頁面添加 SSR adapter。下面以 npm 專案和預設輸出目錄 `dist/` 為例。
 
 ## 1. 先確定正式網站地址
 
-準備一個由自己管理的網域，例如 `https://blog.example.com`。在 `src/site.config.ts` 現有頂層 `site` 中合併：
+準備一個由自己管理的網域，例如 `https://blog.example.com`。在 `src/settings/site.ts` 現有頂層 `site` 中合併：
 
 ```ts
-site: {
-  url: 'https://blog.example.com',
-},
+// src/settings/site.ts → site
+url: 'https://blog.example.com',
 ```
 
 填寫最終對外瀏覽的地址，不填 localhost、某篇文章的網址或託管控制臺地址。其他網站資訊保留不變。
@@ -48,7 +43,7 @@ site: {
 
 新增或替換本機封面、碎片圖片後，先在本機 dev 或 doctor 中準備回應式檔案，再提交：
 
-- 文章、碎片、自建頁面和 `src/site.config.ts`。
+- 文章、碎片、自建頁面和 `src/settings/`, `src/site.config.ts`。
 - 文章引用的原圖、public 圖片、圖標和實際需要的音樂等資源。
 - 整個 `src/assets/blog/covers/`，包括 manifest.json、generated/ 和使用到的 originals/。
 - `package.json`、`package-lock.json`，以及專案原有 Astro 設定和託管設定。

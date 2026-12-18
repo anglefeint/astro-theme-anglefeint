@@ -13,7 +13,7 @@ async function fixture(t) {
   const root = await mkdtemp(path.join(tmpdir(), 'angle-config-transaction-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const entry = path.join(root, relativeEntry);
-  const lock = path.join(root, '.anglefeint/config-split.lock');
+  const lock = path.join(root, '.anglefeint/data-init.lock');
   await mkdir(path.dirname(entry), { recursive: true });
   await writeFile(entry, 'original');
   const plan = {
@@ -45,7 +45,7 @@ test('another migration keeps ownership of its lock and no backup is made', asyn
   await writeFile(lock, 'other');
   await assert.rejects(applyConfigPlan(plan), /Another config migration/);
   assert.equal(await readFile(lock, 'utf8'), 'other');
-  assert.deepEqual(await readdir(path.dirname(lock)), ['config-split.lock']);
+  assert.deepEqual(await readdir(path.dirname(lock)), ['data-init.lock']);
   assert.equal(await readFile(entry, 'utf8'), 'original');
 });
 

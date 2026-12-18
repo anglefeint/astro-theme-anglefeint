@@ -4,7 +4,7 @@ title: '配置字典：Decoder'
 subtitle: '独立解码页面、About 内嵌工具与延伸阅读卡片。'
 description: '以实际代码查阅 Decoder 开关、文本与任务文案、阅读列表和封面配置，说明默认值、限制及当前生效范围。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -29,8 +29,6 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | 阅读卡片、致敬文字    | 有                      | 无                                                  |
 | 工具内通用文字        | messages.decoder        | messages.decoder                                    |
 | 标题与入口文字        | messages.decoderPage 等 | About 的 sidebar.decryptor / modals.decryptor.title |
-
-About 的旧 header、keysLabel、currentPassphraseLabel、masterKeyLabel、transientKeyLabel 仍被类型接受，但当前 Decoder 不读取，见[About 工具字段](/zh/blog/config-about/#modal-fields)。改这些旧字段不会改变本页。
 
 <a id="text-messages"></a>
 
@@ -202,7 +200,7 @@ i18n: {
 
 ## 合并配置示例
 
-写入 `src/site.config.ts` 现有的 `defineThemeConfig({...})`；保留 import、export 和其他个人设置，不要重复创建 theme 或 i18n。以下只覆盖中文，其他语言仍按自己的配置与回退链解析，详见[多语言教程](/zh/blog/starter-guide-languages/)。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableDecoderPage: true },
@@ -246,4 +244,4 @@ i18n: {
 - **网络与隐私：** 解码逻辑不请求 RPC 或上传输入；模块、样式、图片和站点自身的统计等仍可能请求网络。“本地处理”不代表整个页面离线可用。复制依赖浏览器剪贴板能力；导出文件包含当前步骤的原始输入与输出。
 - **界面默认：** 初始为文本任务、自动识别；体系默认 EVM，Bitcoin 网络默认 Mainnet。没有公开的 defaultTask、defaultFormat、maxSteps、RPC URL、支持链清单、示例输入列表或背景开关。减少动态效果由系统偏好处理。
 
-当前字典涉及的 Decoder 字段都有消费位置，没有额外的 Decoder 兼容配置需要填写。About 中不再消费的旧字段已在前文单独指出；文案字段只是显示内容，不能当作算法参数。返回[配置字典总入口](/zh/blog/config-reference/)查其他模块。
+文案字段只是显示内容，不能当作算法参数。返回[配置字典总入口](/zh/blog/config-reference/)查其他模块。

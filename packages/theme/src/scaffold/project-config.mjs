@@ -1,10 +1,16 @@
 import path from 'node:path';
 import { createJiti } from 'jiti';
+import { enabledLocales } from '../project/i18n/home.mjs';
 
 export async function loadProjectModule(file) {
   const jiti = createJiti(import.meta.url, { moduleCache: false, fsCache: false });
   return jiti.import(file);
 }
+
+// Read package defaults once per Node module instance. Site edits stay uncached.
+/** @type {typeof import('../project/defaults.ts')} */
+export const { defaultThemeConfig: defaults, diagnosticRequestLimit } =
+  await loadProjectModule('../project/defaults.ts');
 
 export async function loadProjectLocales(root) {
   const configPath = path.join(root, 'src/site.config.ts');
@@ -15,13 +21,7 @@ export async function loadProjectLocales(root) {
     if (!config?.locales) {
       throw new Error('THEME_CONFIG.i18n.locales is missing.');
     }
-    const normalized =
-      typeof mod.normalizeI18nConfig === 'function' ? mod.normalizeI18nConfig(config) : config;
-    const locales = Object.entries(normalized.locales)
-      .filter(
-        ([code, locale]) => code === normalized.defaultLocale || locale?.meta?.enabled !== false
-      )
-      .map(([code, locale]) => locale.code ?? code);
+    const locales = enabledLocales(config);
     if (!locales.length) {
       throw new Error('No enabled locales found.');
     }
@@ -30,7 +30,7 @@ export async function loadProjectLocales(root) {
         throw new Error(`Invalid locale "${locale}".`);
       }
     }
-    return [...new Set(locales)];
+    return locales;
   } catch (error) {
     throw new Error(
       `Cannot load locales from ${configPath}: ${error.message}\nFix the config or explicitly use --locales en,fr.`,

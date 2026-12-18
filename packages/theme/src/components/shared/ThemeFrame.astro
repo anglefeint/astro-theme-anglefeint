@@ -106,15 +106,15 @@ const messages = getMessages(locale);
     <CommonFooter
       scanlines={scanlines}
       labels={messages.footer}
-      extraLinks={THEME.DECODER_PAGE_ENABLED
+      extraLinks={THEME.enableDecoderPage
         ? [{ href: localePath(locale, '/decoder/'), label: messages.decoderPage.fullTool }]
         : []}
     />
     <slot name="music">
       {
-        THEME.MUSIC?.enabled && (
+        THEME.music.enabled && (
           <MusicDeck
-            tracks={THEME.MUSIC.tracks}
+            tracks={THEME.music.tracks}
             labels={messages.music}
             scene={resolveMusicScene(bodyClass)}
             initiallyCollapsed={musicInitiallyCollapsed}

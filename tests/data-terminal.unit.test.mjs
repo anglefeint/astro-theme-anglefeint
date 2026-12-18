@@ -1,7 +1,5 @@
-import { demoDlData } from './fixtures/data-topics.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { URL } from 'node:url';
 import {
   initialState,
   runCommand,
@@ -128,27 +126,4 @@ test('DL Data validation rejects duplicate identities and broken/self relations'
     () => validateDlDataRecords([{ ...records[0], related: ['AF-000001'] }]),
     /Invalid/
   );
-});
-
-test('curated seed records have unique permanent IDs, real source links and consistent relations', async () => {
-  const { records: demoRecords } = await demoDlData();
-  assert.ok(demoRecords.length >= 16);
-  validateDlDataRecords(demoRecords);
-  for (const record of demoRecords) {
-    assert.match(record.recordId, /^AF-\d{6}$/);
-    assert.equal(new URL(record.sourceUrl).protocol, 'https:');
-    assert.match(record.indexed, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(record.title.length);
-    if (record.verified) {
-      assert.ok(record.edition);
-      assert.ok(record.verificationSources.length);
-    }
-    if (record.translations?.zh) {
-      const { title, summary } = record.translations.zh;
-      assert.ok(title?.trim() || summary?.trim());
-      if (summary !== undefined) {
-        assert.ok(summary.trim());
-      }
-    }
-  }
 });

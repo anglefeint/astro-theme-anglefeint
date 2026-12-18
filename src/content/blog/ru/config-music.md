@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Для первой песни см. [настройку музыки](/ru/blog/starter-guide-3-comments-about-and-theme-toggles/). Файл конфигурации — в [установке](/ru/blog/starter-guide-1-configure-your-site/), остальные модули — в [общем справочнике](/ru/blog/config-reference/).
 
-Проигрыватель настраивается в `theme.music` файла `src/site.config.ts`. Стандартно отключён, плейлист пуст, песен тема не поставляет. Ниже стандарты пакета, не личный плейлист demo.
+Проигрыватель настраивается в `music` файла `src/settings/music.ts`. Стандартно отключён, плейлист пуст, песен тема не поставляет. Ниже стандарты пакета, не личный плейлист demo.
 
 <a id="enabled"></a>
 
@@ -62,21 +62,18 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 ## Пример плейлиста для объединения
 
-Сначала подготовьте `public/music/my-song.mp3`. Тема не создаёт аудиофайл по пути примера. Объедините с существующим `defineThemeConfig({...})` в `src/site.config.ts`, сохранив import/export/личные настройки без второго theme.
+[Файлы настроек](/ru/blog/config-reference/#settings-files)
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [
-      {
-        title: 'Моя песня',
-        artist: 'Автор',
-        src: '/music/my-song.mp3',
-      },
-    ],
+// src/settings/music.ts → music
+enabled: true,
+tracks: [
+  {
+    title: 'Моя песня',
+    artist: 'Автор',
+    src: '/music/my-song.mp3',
   },
-},
+],
 ```
 
 Для отключения достаточно `enabled: false`, очищать список не нужно. Dev должен перечитать конфигурацию, онлайн-сайту нужны сборка/размещение. Загрузка аудио без tracks не добавляет его автоматически.

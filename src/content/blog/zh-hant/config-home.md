@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 [返回設定字典總入口](/zh-hant/blog/config-reference/)。本篇說明實際首頁使用的欄位，不改變主題程式碼，也不把展示站個人設定當成預設值。
 
-下面 `<locale>` 換成專案實際啟用的語言代碼。範例使用 zh-hant；它只修改繁體中文設定，不會自動改變英文或啟用一種語言。所有片段都合併到 `src/site.config.ts` 現有的 defineThemeConfig 物件中，已有 theme、i18n 或 site 時保留其中其他欄位。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ## 1. 首頁大標題、介紹和中繼描述
 
@@ -70,13 +70,13 @@ i18n: {
 ### `theme.homeLatestCount`
 
 - **型別**：`number`。
-- **主題預設值**：`3`。
 - **作用**：從目前語言按 pubDate 降序排列的文章中，取前 N 篇顯示在首頁。內容少于 N 時只顯示已有文章，旁邊計數顯示實際條數／該語言總條數。
 - **狀態與限制**：生效；目前直接使用陣列 slice，沒有專門的正整數驗證。建議合理正整數，不要使用負數、小數、NaN 或 Infinity。`0` 會得到空列表，並顯示“没有文章”的提示，即使該語言已有文章；它不是隱藏整個最新文章區的開關。
 - **獨立範圍**：不改變 Blog List 每頁數量，也不改變首頁碎片最多三條的預覽數量。
 
 ```ts
-theme: { homeLatestCount: 5 },
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
 ```
 
 文章標題、日期和摘要來自文章內容，不是這個欄位的子設定。首頁沒有「自動補上已翻譯文章以外的其他語言內容」的自動補齊邏輯。

@@ -8,11 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
-入門ガイドの第7 / 8回です。[全ガイドの順序](/ja/blog/starter-guide-1-configure-your-site/#tutorial-order) · [設定リファレンス](/ja/blog/config-reference/)。
-
 最初は1言語で書き、後で翻訳を追加できます。テーマは多言語の UI とルートを提供しますが、記事を自動翻訳しません。言語の有効化、UI の変更、訳文の投稿は別の操作です。
 
-すべての設定は `src/site.config.ts` の既存 `defineThemeConfig({...})` に統合し、既存の `i18n` と個人設定を残して同名オブジェクトを重複させないでください。
+例は設定の完全なパスを示します。対応するファイルでエクスポート済みのオブジェクトの必要な項目だけを編集します。配列は丸ごと置き換わります。 [設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ## 1. 使う言語を決める
 

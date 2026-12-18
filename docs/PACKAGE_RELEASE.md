@@ -1,15 +1,3 @@
----
-doc_id: package_release
-doc_role: runbook
-doc_purpose: npm publish runbook for stable and prerelease releases.
-doc_scope: [release, starter-sync, package-upgrade]
-update_triggers: [release-change, command-change]
-source_of_truth: true
-depends_on:
-  - CHANGELOG.md
-  - docs/releases/README.md
----
-
 # Package Release Runbook
 
 ## Package
@@ -22,7 +10,7 @@ See [Validation policy](VALIDATION_POLICY.md) for independent technical selectio
 
 ## 1) Prepare release state
 
-Before publishing, bump the workspace package version first. `npm run release:npm` does not auto-increment the package version.
+Before publishing, bump the workspace package version first. `npm run release:tools -- run npm-delivery` does not auto-increment the package version.
 
 Prepare release note state in the same release-prep change:
 
@@ -63,10 +51,10 @@ Include implementation, tests, changelog and release notes in the release-prep c
 Demo regression belongs to the user. Do not inspect Cloudflare accounts, wait for builds, enumerate public articles/tutorials or exercise real Giscus by default. Any proposed agent exception needs reasons, exact scope and expected cost, followed by explicit confirmation. A technically verified package can complete independently of demo acceptance.
 
 ```bash
-npm run release:npm
+npm run release:tools -- run npm-delivery
 ```
 
-This invocation runs npm registry/version, main audit, pack, authentication, upload and post-publication verification only. The agent selects relevant technical tools separately or in the same composed plan. --dry-run simulates publication and omits authentication/download verification; it is diagnostic, not a routine prerequisite. --skip-checks is deprecated and does not select or skip independent validation. --skip-pack and --skip-registry-check retain their diagnostic behavior and require explanation.
+Preview a tagged dry run with `npm run release:tools -- plan npm-delivery --tag alpha --dry-run`. Replace `plan` with `run` to execute it. Registry version checks, audit and packing still run. Dry runs skip authentication and download verification and simulate publication.
 
 ### Temporary static-cache advisory review (2026-10-03)
 
@@ -81,7 +69,7 @@ On 2026-10-04, main was updated to cache library 4.3.0 and raw npm audit reporte
 ## 3) Publish alpha/beta
 
 ```bash
-npm run release:npm -- --tag alpha
+npm run release:tools -- run npm-delivery --tag alpha
 ```
 
 ## 4) Consume in starter/blog project
@@ -116,7 +104,7 @@ After alpha verification, prepare the stable version and release notes, then sel
 
 ### Registry availability and recovery
 
-After a real publish succeeds, `release:npm` verifies the selected dist-tag (default `latest`) and downloads the exact version with `npm pack`. It retries verification up to 12 times, waiting 10 seconds between attempts; each registry request has a 15-second fetch timeout and no npm fetch retries. Dry-runs do not perform this post-publish check.
+After a real publish succeeds, `npm-delivery` verifies the selected dist-tag (default `latest`) and downloads the exact version with `npm pack`. It retries verification up to 12 times, waiting 10 seconds between attempts; each registry request has a 15-second fetch timeout and no npm fetch retries. Dry-runs do not perform this post-publish check.
 
 Normal publication and read-only recovery share the same verifier: check the selected tag version, exact-version package metadata and downloaded package name/version; require valid registry integrity/SHA1 fields and match both downloaded hashes to them. Normal publication captures HEAD before uploading and compares it with registry gitHead. Recovery compares the same identities when recorded --source/--integrity/--shasum values are supplied; it does not infer a historical upload's source from the current checkout. Successful results include registry metadata for downstream evidence. The preparation tarball is not the publishing input, so no preparation-tarball identity or single-artifact handoff is claimed.
 

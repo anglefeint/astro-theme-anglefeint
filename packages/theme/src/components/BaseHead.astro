@@ -84,7 +84,7 @@ const jsonLdSchemas = buildJsonLdSchemas({
   isArticle,
   author,
   authorURL:
-    isArticle && THEME.ABOUT_PAGE_ENABLED && author === SITE_AUTHOR
+    isArticle && THEME.enableAboutPage && author === SITE_AUTHOR
       ? new URL(localePath(currentLocale as Locale, '/about/'), siteURL).toString()
       : undefined,
   publishedTime,

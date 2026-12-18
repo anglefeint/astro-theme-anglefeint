@@ -23,7 +23,7 @@ const langParam = Astro.params.lang ?? DEFAULT_LOCALE;
 const locale: Locale = isLocale(langParam) ? langParam : DEFAULT_LOCALE;
 const shouldRedirect = shouldRedirectLocalizedDefaultLocaleHome(locale);
 const localizedPosts = shouldRedirect ? [] : postsForLocale(await getCollection('blog'), locale);
-const latestPosts = shouldRedirect ? [] : localizedPosts.slice(0, THEME.HOME_LATEST_COUNT);
+const latestPosts = shouldRedirect ? [] : localizedPosts.slice(0, THEME.homeLatestCount);
 const redirectHref = getDefaultLocaleHomePath();
 ---
 

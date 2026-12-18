@@ -1,5 +1,5 @@
 import { listCollections, getRecord, getRelations, openRecord } from './names.js';
-import { activeRecords, inDirectory } from '../data-terminal/model.js';
+import { inDirectory } from '../data-terminal/model.js';
 import { tool, page, pagination } from './tool.js';
 
 // Use only the immutable public page payload. Never read the user's workspace or session.
@@ -8,7 +8,7 @@ export function dlDataTools(loadPublic, navigate) {
   function data() {
     if (!dlData) {
       const { records, topics, knowledge, base } = loadPublic();
-      dlData = { records: activeRecords(records), topics, knowledge, base };
+      dlData = { records, topics, knowledge, base };
     }
     return dlData;
   }

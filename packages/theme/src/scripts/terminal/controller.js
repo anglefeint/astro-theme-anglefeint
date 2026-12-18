@@ -98,7 +98,6 @@ export function createTerminal(options = {}) {
 
 function mountRenderer({
   root,
-  canvas,
 
   fontSize = 14,
   lineHeight = 21,
@@ -107,7 +106,7 @@ function mountRenderer({
   colors = {},
   reducedMotion = false,
 }) {
-  return createTerminalRenderer(root ?? canvas, {
+  return createTerminalRenderer(root, {
     fontSize,
     lineHeight,
     reducedMotion,

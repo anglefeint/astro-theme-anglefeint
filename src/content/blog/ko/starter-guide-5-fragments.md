@@ -8,25 +8,18 @@ updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-0.38.0부터 지원되는 브라우저에서는 링크 복사 옆에 시스템 공유 버튼이 표시되며 보통 HTTPS가 필요합니다. 두 버튼은 날짜 링크와 같은 루트 피드 `#ID` URL을 사용하여 페이지 번호가 바뀌어도 유지됩니다. 공유 제목은 조각 제목 또는 사이트 제목이며 미리보기는 피드의 것을 사용합니다. 취소는 무시하고 다른 오류에는 복사를 안내합니다. SDK, 계정 연결이나 새 설정은 필요하지 않습니다. 문구는 `messages.linkActions.share/shareFailed`를 사용하며 기존 복사 문구는 유지됩니다.
-
-이 글은 입문 가이드의 4 / 8편입니다. [전체 가이드 순서](/ko/blog/starter-guide-1-configure-your-site/#tutorial-order) · [필드별 설정 사전](/ko/blog/config-reference/).
-
 짧은 생각, 이미지 한 장, 코드 한 조각을 기록하려고 완전한 글을 쓸 필요는 없습니다. Fragments는 이런 콘텐츠를 시간순의 별도 목록에 모으고 홈에 최근 콘텐츠 미리보기 입구를 제공합니다.
-
-현재의 통합형 starter를 기준으로 설명합니다. 기존 프로젝트에 해당 명령이나 기능이 없다면 [블로그 설치와 내 정보 설정](/ko/blog/starter-guide-1-configure-your-site/)의 업그레이드 설명을 먼저 따르세요.
 
 ## 1. Fragment 목록 켜기
 
-`src/site.config.ts`를 열고 다음 `fragments`를 기존 `theme` 객체에 합치세요. 이미 `theme`가 있으면 필드만 추가하거나 수정하고 같은 이름의 객체를 중복 생성하지 마세요.
+`src/settings/theme.ts`에서 기존 `theme` 객체를 수정하세요.
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    pageSize: 20,
-    comments: { enabled: false },
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  pageSize: 20,
+  comments: { enabled: false },
 },
 ```
 
@@ -51,14 +44,6 @@ npm run new-fragment
 중국어 간체만 만들려면 `npm run new-fragment -- --locales zh`, 여러 언어는 `--locales en,zh`를 사용할 수 있습니다. 대체 사용법이므로 필요한 하나를 고르고 모두 실행하지 마세요. 해당 언어를 자동 활성화하지 않습니다. 공개 전에 미완성 다른 언어 뼈대는 Fragment 콘텐츠 디렉터리 밖으로 옮기세요.
 
 **명령을 실행할 때마다 새 Fragment를 만듭니다.** 기존 내용을 수정할 때는 원래 파일을 편집하세요. 같은 내용을 계속 쓰려고 생성 명령을 다시 실행하지 마세요. slug를 정할 필요는 없으며 기존 파일을 덮어쓰지 않습니다.
-
-현재 starter에는 `new-fragment` 스크립트가 있습니다. 구형 프로젝트에 이 스크립트가 없다면 테마가 업데이트되었는지 확인한 뒤 프로젝트 CLI를 사용하세요.
-
-```bash
-npx @anglefeint/astro-theme new-fragment
-```
-
-앞의 생성 명령을 대신하는 문법입니다. “같은” Fragment를 만들려고 둘 다 실행하지 마세요.
 
 ## 3. 임시 본문을 바꾸고 ID 유지하기
 
@@ -86,7 +71,7 @@ pubDate: '2026-11-13T09:00:00+08:00'
 
 목록은 `pubDate` 최신순이며 시간이 같으면 ID로 정렬합니다. 파일 이름순이 아닙니다. 페이지는 UTC 시간을 표시하므로 입력한 로컬 시간대와 다를 수 있습니다. 본문이나 파일 이름만 바꿔도 댓글·공유 정체성은 유지됩니다. 날짜를 바꾸면 정렬과 소속 페이지가 달라집니다.
 
-**게시 뒤 ID를 유지하세요.** 같은 언어에 중복 ID가 있으면 오류가 나며 서로 다른 Fragment에 ID를 재사용하지 마세요. 이전 UUID나 긴 ID는 현재 형식에 맞지 않습니다. 원본 콘텐츠를 백업한 뒤 호환 처리를 하세요. 테마는 이전 ID, 공유 링크, 댓글의 자동 마이그레이션을 제공하지 않습니다. ID 일괄 변경을 일반 파일 정리처럼 취급하지 마세요.
+**게시 뒤 ID를 유지하세요.** 같은 언어에 중복 ID가 있으면 오류가 나며 서로 다른 Fragment에 ID를 재사용하지 마세요.
 
 현재 `src/content/fragments/` 아래의 `.md`만 수집하며 `.mdx` Fragment는 지원하지 않습니다. 초안·미래 날짜 필터가 없으므로 `draft: true`나 미래 시간으로 숨길 수 없습니다. 공개 준비가 안 된 내용은 이 디렉터리 밖에 두세요.
 
@@ -126,8 +111,6 @@ Fragments가 활성화되고 현재 언어에 콘텐츠가 있으면 홈페이�
 
 각 Fragment는 같은 Markdown에서 개별 페이지도 생성합니다. 날짜와 복사／공유는 `https://your-domain.example/ko/fragments/q8Lm3XzP/`를 사용합니다. 도메인, 언어, ID를 바꾸세요. 전체 카드, 목록으로 돌아가기, 기존 댓글을 표시하며 페이지 크기를 바꿔도 URL은 유지됩니다. 제목은 선택 사항이고 검색 요약은 본문에서 추출합니다. 실제 같은 ID 번역만 hreflang에 포함하며 번역이 없으면 언어 메뉴가 목록으로 이동합니다. 독립 canonical과 sitemap이 검색 등록을 보장하지는 않습니다.
 
-기존 `/ko/fragments/#q8Lm3XzP`와 홈페이지 미리보기도 유지됩니다. 페이지 간 해시 이동에는 JavaScript가 필요하지만 개별 URL에는 필요하지 않습니다. 삭제한 ID는 일반 404입니다. 공유 이미지는 사이트／테마 기본값을 사용하고 복사 실패 시 선택 가능한 링크를 제공합니다.
-
 ## 7. 같은 Fragment의 번역 추가하기
 
 중국어 간체와 영어 뼈대만 준비하려면 앞의 기본 명령 대신 다음을 사용하세요.
@@ -147,17 +130,16 @@ npm run new-fragment -- --locales zh,en
 기록만 하고 싶다면 댓글을 꺼 두어도 됩니다. 댓글을 받으려면 [Giscus 댓글 가이드](/ko/blog/starter-guide-4-giscus-comments/)에 따라 공개 저장소, Discussions, Giscus 앱, 토론 카테고리를 준비하고 실제 ID를 얻은 뒤 기존 설정에 합치세요.
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

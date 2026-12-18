@@ -1,14 +1,8 @@
 import { clamp, int } from './number';
 import { selectVisualVariant, stableVariant } from './random/index.js';
 
-type PaginationStyleMode = 'random' | 'sequential' | 'fixed';
-
-interface PaginationStyleConfig {
-  ENABLED: boolean;
-  MODE: PaginationStyleMode;
-  VARIANTS: number;
-  FIXED_VARIANT: number;
-}
+import type { ThemeConfig } from '../project/schema';
+type PaginationStyleConfig = ThemeConfig['theme']['pagination']['style'];
 
 interface ResolvePaginationVariantOptions {
   currentPage: number;
@@ -22,19 +16,19 @@ export function resolvePaginationVariant(options: ResolvePaginationVariantOption
   className: string;
   variant: number;
 } {
-  const variants = clamp(int(options.config.VARIANTS), 1, 12);
-  if (!options.config.ENABLED) {
+  const variants = clamp(int(options.config.variants), 1, 12);
+  if (!options.config.enabled) {
     return { className: 'cyber-pg-v1', variant: 1 };
   }
 
-  const mode = options.config.MODE;
+  const mode = options.config.mode;
   let variant = 1;
 
   if (mode === 'fixed') {
     variant = selectVisualVariant({
       count: variants,
       mode,
-      fixed: int(options.config.FIXED_VARIANT),
+      fixed: int(options.config.fixedVariant),
     });
   } else if (mode === 'sequential') {
     variant = selectVisualVariant({
@@ -63,18 +57,18 @@ export function resolvePaginationItemVariant(options: ResolvePaginationItemVaria
   className: string;
   variant: number;
 } {
-  const variants = clamp(int(options.config.VARIANTS), 1, 12);
-  if (!options.config.ENABLED) {
+  const variants = clamp(int(options.config.variants), 1, 12);
+  if (!options.config.enabled) {
     return { className: 'pg-var-1', variant: 1 };
   }
 
-  const mode = options.config.MODE;
+  const mode = options.config.mode;
   let variant = 1;
   if (mode === 'fixed') {
     variant = selectVisualVariant({
       count: variants,
       mode,
-      fixed: int(options.config.FIXED_VARIANT),
+      fixed: int(options.config.fixedVariant),
     });
   } else if (mode === 'sequential') {
     variant = selectVisualVariant({ count: variants, mode, index: int(options.index) });

@@ -14,7 +14,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 
 Для первой замены данных см. [установку и сведения сайта](/ru/blog/starter-guide-1-configure-your-site/), для домена — [размещение](/ru/blog/starter-guide-deployment/). Другие модули — в [общем справочнике](/ru/blog/config-reference/).
 
-Настройки в src/site.config.ts, стандарты из пакета, не личные имена/аккаунты/домен demo. Объединяйте с существующим defineThemeConfig({...}), сохраняя import/export и модули.
+[Файлы настроек](/ru/blog/config-reference/#settings-files)
 
 <a id="identity"></a>
 

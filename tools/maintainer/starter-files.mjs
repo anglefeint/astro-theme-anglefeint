@@ -3,8 +3,8 @@ import { constants } from 'node:fs';
 import path from 'node:path';
 import {
   STARTER_MANAGED_FILES as MANAGED_FILES,
-  STARTER_OBSOLETE_FILES,
   STARTER_CONTENT_ROOT,
+  retiredStarterFile,
   starterSourcePath,
 } from '../../scripts/starter-manifest.mjs';
 import { isExtraPost } from './starter-snapshots.mjs';
@@ -29,23 +29,14 @@ export async function writeManagedFilesFromRef(source, repoRoot) {
   return changed;
 }
 
-export async function cleanupObsoleteStarterFiles(repoRoot) {
-  const removed = [];
-  for (const relPath of STARTER_OBSOLETE_FILES) {
-    const fullPath = path.join(repoRoot, relPath);
-    if (!(await fileExists(fullPath))) {
-      continue;
-    }
-    await rm(fullPath, { force: true });
-    removed.push(relPath);
-  }
-  return removed;
-}
-
 export async function cleanupUnexpectedStarterContent(repoRoot) {
   const contentRoot = path.join(repoRoot, STARTER_CONTENT_ROOT);
   const files = await listLocalFiles(contentRoot, repoRoot);
   const removed = [];
+  for (const name of (await readdir(repoRoot)).filter(retiredStarterFile)) {
+    await rm(path.join(repoRoot, name));
+    removed.push(name);
+  }
 
   for (const relPath of files) {
     if (!isExtraPost(relPath)) {

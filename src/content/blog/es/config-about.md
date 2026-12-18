@@ -2,15 +2,15 @@
 tags: ['anglefeint', 'config']
 title: 'Referencia de configuración: About'
 subtitle: 'Presentación, contacto, herramientas y ventanas'
-description: 'Tipos, valores y límites de About, con campos de respaldo y antiguos sin uso.'
+description: 'Configura el contenido, las herramientas y los efectos de About con ejemplos y valores predeterminados.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 Para cambiar tu presentación, empieza por [páginas y funciones](/es/blog/starter-guide-3-comments-about-and-theme-toggles/). Instalación y archivo en el [primer tutorial](/es/blog/starter-guide-1-configure-your-site/). Otros módulos en el [índice](/es/blog/config-reference/).
 
-About no lee cuerpo de un artículo Markdown. El contenido está en `i18n.locales.<locale>.about` de `src/site.config.ts`; títulos de página/secciones en `messages.about` del idioma. Valores del paquete, no perfil del demo.
+About no lee cuerpo de un artículo Markdown. El contenido está en `i18n.locales.<locale>.about` de `src/settings/locales/<code>.ts`; títulos de página/secciones en `messages.about` del idioma. Valores del paquete, no perfil del demo.
 
 <a id="page-enabled"></a>
 
@@ -85,23 +85,16 @@ Sin validación universal de longitud/URL: usa textos cortos y emails/enlaces v�
 
 ### Diálogos de herramientas
 
-| Campo                                     | Tipo     | Predeterminado chino simplificado / inglés                          | Estado, función y límites                                                                 | Ejemplo                                     |
-| ----------------------------------------- | -------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                                  | Se conserva por compatibilidad; la página independiente no lo utiliza.                    | `"Transferencia de datos"`                  |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                                   | Se conserva por compatibilidad; la página independiente no lo utiliza.                    | `"Datos de demostración"`                   |
-| `modals.ai.title`                         | string   | `"AI"`                                                              | Condicional: título de panel IA                                                           | `"Herramientas y flujos de trabajo"`        |
-| `modals.ai.lines`                         | string[] | Consulta [arrays predeterminados](#array-defaults): modals.ai.lines | Condicional: texto estático unido por saltos, sin pedir IA. [] deja pre vacío, panel abre | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                                | Condicional: título actual de diálogo decoder, aún consumido                              | `"Decodificador local"`                     |
-| `modals.decryptor.header`                 | string   | `"Calculating Hashes"`                                              | Sin uso actual: cuerpo antiguo, DecoderForm no lo lee                                     | `"Calculando"`                              |
-| `modals.decryptor.keysLabel`              | string   | `"keys tested"`                                                     | Sin uso actual; no cambia decoder actual                                                  | `"Claves probadas"`                         |
-| `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                                             | Sin uso actual; no cambia decoder actual                                                  | `"Frase actual"`                            |
-| `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                                      | Sin uso actual; no cambia decoder actual                                                  | `"Clave principal"`                         |
-| `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                                   | Sin uso actual; no cambia decoder actual                                                  | `"Clave temporal"`                          |
-| `modals.help.title`                       | string   | `"Help"`                                                            | Título de la guía                                                                         | `"Guía del sitio"`                          |
-| `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                                            | Condicional: título de estadísticas; vacío usa inglés integrado                           | `"Estadísticas de escritura"`               |
-| `modals.help.typedPrefix`                 | string   | `"You typed:"`                                                      | Condicional: prefijo de conteo; vacío usa inglés                                          | `"Has escrito:"`                            |
-| `modals.help.typedSuffix`                 | string   | `"characters"`                                                      | Condicional: sufijo de conteo; vacío usa inglés                                           | `"caracteres"`                              |
-| `modals.allScripts.title`                 | string   | `"/root/bash/scripts"`                                              | Condicional: título de directorio independiente de scriptsPath, sin sincronía automática  | `"Índice de entradas"`                      |
+| Campo                     | Tipo     | Predeterminado chino simplificado / inglés                          | Estado, función y límites                                                                 | Ejemplo                                     |
+| ------------------------- | -------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`         | string   | `"AI"`                                                              | Condicional: título de panel IA                                                           | `"Herramientas y flujos de trabajo"`        |
+| `modals.ai.lines`         | string[] | Consulta [arrays predeterminados](#array-defaults): modals.ai.lines | Condicional: texto estático unido por saltos, sin pedir IA. [] deja pre vacío, panel abre | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                                | Condicional: título actual de diálogo decoder, aún consumido                              | `"Decodificador local"`                     |
+| `modals.help.title`       | string   | `"Help"`                                                            | Título de la guía                                                                         | `"Guía del sitio"`                          |
+| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                                            | Condicional: título de estadísticas; vacío usa inglés integrado                           | `"Estadísticas de escritura"`               |
+| `modals.help.typedPrefix` | string   | `"You typed:"`                                                      | Condicional: prefijo de conteo; vacío usa inglés                                          | `"Has escrito:"`                            |
+| `modals.help.typedSuffix` | string   | `"characters"`                                                      | Condicional: sufijo de conteo; vacío usa inglés                                           | `"caracteres"`                              |
+| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                                              | Condicional: título de directorio independiente de scriptsPath, sin sincronía automática  | `"Índice de entradas"`                      |
 
 <a id="effect-fields"></a>
 
@@ -218,7 +211,7 @@ Bajo `i18n.locales.<locale>.messages`, fuera del contenido about. Strings opcion
 
 Este ejemplo personaliza el idioma español (`es`). Las tablas de valores predeterminados conservan sus citas originales en chino e inglés.
 
-Combina en `defineThemeConfig({...})` de `src/site.config.ts` conservando imports, exports y ajustes, sin duplicar theme/i18n.
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableAboutPage: true },
@@ -261,9 +254,7 @@ La cadena combina recursivamente de menor a mayor prioridad. Idioma actual super
 ## Ajustes relacionados y controles no disponibles
 
 - **Navegación e índice:** `i18n.locales.<locale>.messages.nav.about` controla entrada pública y reabrir tras cerrar. string, chino «关于» / inglés «About»; ejemplo «Sobre mí». `messages.blog.toc` nombra índice y nombre accesible: string, chino «文章目录» / inglés «On this page»; ejemplo «En esta página». También artículos; consulta [textos](/es/blog/config-article/#article-messages).
-- **Decoder completo:** `theme.enableDecoderPage` boolean true. `theme: { enableDecoderPage: false }` quita página/enlace completo sin desactivar embebido About. Internos usan `messages.decoder`/`messages.decoderPage`; consulta [Decoder](/es/blog/config-decoder/), no los cinco campos antiguos de arriba.
+- **Decoder completo:** `theme.enableDecoderPage` boolean true. `theme: { enableDecoderPage: false }` quita página/enlace completo sin desactivar embebido About. Internos usan `messages.decoder`/`messages.decoderPage`; consulta [Decoder](/es/blog/config-decoder/).
 - **Terminal:** `messages.terminal` contiene interacción compartida, independiente de `about.effects.backgroundLines`. Sistema virtual acotado en navegador: config no autoriza programas locales. Dieciséis campos, marcadores y estado sin uso en [terminal](/es/blog/config-terminal/).
 - **Ventanas/animación:** sin controles públicos About de tamaño, cerrado inicial, fade, ocultar herramientas, orden de índice, renombrar Oracle ni apagado independiente. Runtime/almacenamiento gestionan estado. Sin JavaScript el cuerpo se lee, herramientas no garantizadas. Texto visible inmediatamente sin observador de scroll. Runtime respeta movimiento reducido; aquí no se añade control.
 - **Contacto:** independiente de `social.links`; modificar redes del pie no actualiza párrafo.
-
-Los cinco campos antiguos decryptor se aceptan pero no se consumen. `backgroundLines` solo respaldo; `modalOutput` solo placeholder inicial. Estados explícitos arriba. No los uses para herramientas actuales ni cambies código para igualar texto obsoleto.

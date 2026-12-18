@@ -2,9 +2,6 @@
 
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from './config';
-import { THEME } from '../config/theme';
-
-export const BLOG_PAGE_SIZE = THEME.BLOG_PAGE_SIZE;
 
 export function postsForLocale(
   posts: CollectionEntry<'blog'>[],

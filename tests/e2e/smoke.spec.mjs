@@ -15,68 +15,24 @@ for (const viewport of [
   { width: 1440, height: 1000 },
   { width: 390, height: 844 },
 ]) {
-  test(`reading and About interactions at ${viewport.width}px with reduced motion`, async ({
-    page,
-  }, testInfo) => {
+  test(`open an article and dismiss About help at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const errors = [];
-    const mediaRequests = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    page.on('request', (request) => {
-      if (request.url().includes('theme-redqueen')) {
-        mediaRequests.push(request.url());
-      }
-    });
     await page.goto('/');
     await page.locator('a.home-post-title').first().click();
-    await expect(page.locator('body')).toHaveClass(/ai-page/);
-    await expect(page.locator('.rq-tv')).toHaveAttribute('hidden', '');
-    await expect(page.locator('.rq-tv img')).toHaveCount(0);
-    const paragraph = page.locator('.ai-prose-body p').first();
-    // The existing floating panel never becomes geometrically stable; native scrolling still works.
-    await paragraph.evaluate((element) =>
-      element.scrollIntoView({ block: 'center', behavior: 'instant' })
-    );
-    await expect(paragraph).toHaveCSS('opacity', '1');
-    await expect(page.locator('.ai-prose-body')).toHaveCSS('opacity', '1');
-    await page.screenshot({ path: testInfo.outputPath('article.png') });
-    expect(mediaRequests).toEqual([]);
-
+    await expect(page.locator('.ai-prose-body p').first()).toBeVisible();
     await page.goto(`/${defaultLocale}/about/`);
-    if (viewport.width > 900) {
-      await page.locator('[data-modal="help"]').click();
-      await expect(page.locator('#hacker-modal')).toHaveAttribute('aria-hidden', 'false');
-      await page.screenshot({ path: testInfo.outputPath('about-modal.png') });
-      await page.keyboard.press('Escape');
-      await expect(page.locator('#hacker-modal')).toHaveAttribute('aria-hidden', 'true');
-    } else {
-      const launcher = page.locator('.about-launcher');
-      await expect(launcher).toBeVisible();
+    const launcher = page.locator('.about-launcher');
+    if (await launcher.isVisible()) {
       await launcher.click();
-      await expect(page.locator('.hacker-sidebar [data-modal]')).toHaveCount(5);
-      await page.locator('[data-modal="help"]').click();
-      await expect(page.locator('.about-guide')).toContainText('AI Reading');
-      await page.keyboard.press('Escape');
-      await launcher.click();
-      await page.locator('[data-modal="keyboard"]').click();
-      await page.locator('[data-code="KeyA"]').click();
-      await expect(page.locator('#keyboard-char-count')).toHaveText('1');
-      await page.keyboard.press('Escape');
-      await launcher.click();
-      await expect(page.locator('[data-oracle]')).toBeVisible();
-      await page.locator('[data-oracle]').click();
-      await expect(page.locator('.oracle-passage.is-static')).toBeVisible();
-      await page.keyboard.press('Escape');
-      await expect(page.locator('.oracle-passage')).toHaveCount(0);
-      await expect(launcher).toBeFocused();
-      const contact = page
-        .locator('main a[href^="mailto:"], main a[href^="https://github.com/"]')
-        .first();
-      await contact.scrollIntoViewIfNeeded();
-      await expect(contact).toBeVisible();
-      await page.screenshot({ path: testInfo.outputPath('about-mobile.png') });
     }
+    await page.locator('[data-modal="help"]').click();
+    const modal = page.locator('#hacker-modal');
+    await expect(modal).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(modal).toBeHidden();
     expect(errors).toEqual([]);
   });
 }

@@ -1,14 +1,20 @@
----
-doc_id: upgrading
-doc_role: ops-guide
-doc_purpose: Upgrade procedures for starter users and template-based projects.
-doc_scope: [upgrade, release, package]
-update_triggers: [release-change, package-change, command-change]
-source_of_truth: true
-depends_on: [docs/PACKAGING_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
----
-
 # Upgrading Anglefeint
+
+## 0.49.0 — Configuration and custom imports
+
+Standard starter sites keep their settings. The demo and starter both load `src/site.config.ts` through the Astro integration. To reorganize settings, move values into [settings modules](docs/CONFIGURATION.md) and import them at the entry. The CLI no longer offers `config split`.
+
+- In custom Astro pages use `@anglefeint/site-config/site`, `@anglefeint/site-i18n/config`, `@anglefeint/site-i18n/messages` and `@anglefeint/site-i18n/posts`. The package root uses the same integration aliases. Scripts outside Astro can import configuration helpers from `@anglefeint/astro-theme/config`.
+- Remove `about.modals.dlData` and `messages.search.dev`. Keep only `title` under `about.modals.decryptor`. Edit tool text under `messages.decoder` and search failures under `messages.search.error`.
+- Custom terminals require a DOM container passed as `root` and use `contentClass` for styling. Replace old decoder and network imports with `scripts/decoder/text.js`, `scripts/decoder/controller.js` and `effects/network-backdrop/NetworkBackdrop.astro` under `@anglefeint/astro-theme/`.
+- In custom styles replace `@anglefeint/astro-theme/styles/data-terminal.css` with `@anglefeint/astro-theme/styles/data-terminal/index.css`.
+- For Matrix character and font constants import `@anglefeint/astro-theme/effects/matrix-rain/glyphs.js`.
+
+## 0.49.0 — DL Data
+
+Sites using `src/settings/dl-data.ts` with JSON topics can upgrade in place. The upgrade preserves your registry and files. Omitted `topics` and `topics: []` both yield an empty directory.
+
+Before upgrading a site that uses `dlData.content`, a top-level `menu` or `unlisted`, move the records, views and relationships you want to keep into [topic JSON](docs/DL_DATA.md#portable-topics). Register each file in `topics` and put custom folders in the topic’s `children`. Only registered IDs generate pages. Keep published IDs stable. The upgrade does not convert or delete old source files.
 
 ## 0.48.3 — AI diagnostic fixes
 
@@ -61,7 +67,9 @@ Compare the backup with your files before using the confirmation command printed
 
 Run `npm run upgrade -- --check` before `npm run upgrade`. The CLI prints selected changes newer than the installed version through the resolved target, in version order. The same guide appears after success. For example, 0.44.4 → 0.45.0 shows only the 0.45.0 entry. Versions without a note are silent.
 
-The guide uses version numbers alone. Skip options you already use. After upgrading, review the printed preview commands and get the owner's approval before applying optional changes. The CLI pins example commands to the target version. The full table ships in `node_modules/@anglefeint/astro-theme/migrations.json`. Tools reading this file directly should use the `releases` object keyed by version. Schema 3 allows text or operation objects in `details`. The CLI formats operations for the selected manager without executing them. The project schema remains 1. Older CLIs through 0.45.0 may repeat earlier tips.
+The guide selects notes by version alone. Check which steps apply to your site. Review the preview and ask the owner before making optional changes. Commands use your package manager and the resolved theme version. The guide only prints them.
+
+In `node_modules/@anglefeint/astro-theme/migrations.json`, schema 3 stores `releases` by version. Skip an entry when the target reaches its optional `until` version. The `details` list contains text or package manager operations. The project schema remains 1.
 
 ## 0.45.0 — Optional WebMCP and ARD
 
@@ -102,7 +110,7 @@ Upgrading alone leaves your DL Data files unchanged. After installing a theme ve
 
 Before upgrading, check for custom routes under `/<locale>/data/`. DL Data owns this path by default. Move conflicting pages or set `theme.dlData.enabled` to `false` when adopting this version. The new-page CLI reserves `data` even when disabled. The starter includes no demo DL Data records. The former About download simulation is gone.
 
-For npm schema-1 sites, save your work, run `npx @anglefeint/astro-theme@0.43.0 upgrade --to 0.43.0`, then build, preview and redeploy. Inline configuration still works. To migrate separately, review [the dry run and backup procedure](docs/CONFIGURATION.md#optional-migration-from-a-single-file-config). Fragment detail links now get generated JPEGs when automatic social images are enabled. A per-note `ogImage` takes priority over generated and site images.
+For npm schema-1 sites, save your work, run `npx @anglefeint/astro-theme@0.43.0 upgrade --to 0.43.0`, then build, preview and redeploy. Inline configuration still works. Fragment detail links now get generated JPEGs when automatic social images are enabled. A per-note `ogImage` takes priority over generated and site images.
 
 升级前检查自定义 `/<locale>/data/` 路由。资料终端默认开启，冲突时请迁移原页面或在升级时设置 `theme.dlData.enabled: false`。新建页面命令仍保留 `data` 路径。新模板不含演示资料。原有单文件配置继续生效，可另行[预览配置拆分](translations/docs/CONFIGURATION.zh-CN.md)。碎片详情页默认自动生成分享图，可用单条 `ogImage` 覆盖。升级后重新构建、预览并部署。
 

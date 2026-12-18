@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { STARTER_READMES } from './starter-manifest.mjs';
 import matter from './parse-frontmatter.mjs';
 import { checkReadmeLinks } from './check-readme-links.mjs';
 
@@ -24,29 +25,7 @@ export async function checkStarterGuidance(
   }
   assert.doesNotMatch(guide, /docs\/(?:AI_WORKFLOW|MAINTAINER_WORKFLOW)|npm run release:/);
   await checkReadmeLinks(root, files, { read: readSource, exists });
-  const readmes = [
-    'README',
-    'README.zh-CN',
-    'README.ja',
-    'README.ko',
-    'README.es',
-    'README.pt-BR',
-    'README.de',
-    'README.ru',
-    'README.zh-Hant',
-  ];
-  const ids = new Set();
-  for (const file of [...files, ...readmes.map((name) => `${name}.meta.yaml`)]) {
-    const text = await read(file);
-    const { data } = matter(file.endsWith('.yaml') ? `---\n${text}\n---` : text);
-    assert.ok(data.doc_id, `${file}: missing document identity`);
-    assert.ok(!ids.has(data.doc_id), `${file}: duplicate document identity`);
-    ids.add(data.doc_id);
-    for (const target of [...(data.depends_on ?? []), ...(data.sync_targets ?? [])]) {
-      await exists(path.join(root, target));
-    }
-  }
-  for (const name of readmes) {
-    assert.ok((await read(`${name}.md`)).includes('AGENTS.md'));
+  for (const name of STARTER_READMES) {
+    assert.ok((await read(name)).includes('AGENTS.md'));
   }
 }

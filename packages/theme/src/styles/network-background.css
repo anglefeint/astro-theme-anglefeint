@@ -1,9 +1,0 @@
-@import '../effects/network-backdrop/network-backdrop.css';
-
-/* Preserve legacy direct stylesheet consumers; new components declare sizing. */
-.network-backdrop:not([data-network-backdrop]) {
-  position: fixed;
-}
-body:has(.network-backdrop) {
-  isolation: isolate;
-}

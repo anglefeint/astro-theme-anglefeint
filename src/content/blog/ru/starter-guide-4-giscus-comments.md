@@ -8,8 +8,6 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-Это руководство 6 из 8. [Порядок всех руководств](/ru/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Справочник настроек](/ru/blog/config-reference/).
-
 Anglefeint использует Giscus для комментариев, по умолчанию отключённых. Статьи и заметки включаются отдельно. Комментарии и реакции хранятся в настроенных GitHub Discussions; отдельная база данных статическому блогу не нужна.
 
 Один раз настройте репозиторий и решите, делить ли обсуждения переводов. Изменять шаблон статьи или вставлять script в каждую статью не требуется.
@@ -38,19 +36,18 @@ Anglefeint использует Giscus для комментариев, по у�
 
 ## 2. Сначала включите комментарии обычных статей
 
-Объедините с существующим `defineThemeConfig({...})` в `src/site.config.ts`:
+Измените объект `theme` в `src/settings/theme.ts`.
 
 ```ts
-theme: {
-  comments: {
-    enabled: true,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-    mapping: 'pathname',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  enabled: true,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
+  mapping: 'pathname',
+  lang: '',
 },
 ```
 
@@ -103,16 +100,15 @@ doctor включает проверки и сборку; после успех�
 Чтобы китайский и английский переводы делили обсуждение, а разные статьи были независимы, сохраните настоящие поля репозитория/категории и объедините mapping так:
 
 ```ts
-theme: {
-  comments: {
-    // Сохраните enabled: true и свои значения repo, repoId, category и categoryId.
-    shareAcrossLocales: true,
-    mapping: 'specific',
-    term: '',
-    number: '',
-    strict: '1',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  // Сохраните enabled: true и свои значения repo, repoId, category и categoryId.
+  shareAcrossLocales: true,
+  mapping: 'specific',
+  term: '',
+  number: '',
+  strict: '1',
+  lang: '',
 },
 ```
 
@@ -135,18 +131,17 @@ theme: {
 Только для заметок заполните ту же группу репозитория/категории и задайте:
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    enabled: false,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  enabled: false,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

@@ -160,7 +160,7 @@ en の nav.home を 'Start' にしても、内蔵 zh の「首页」は変わり
 
 ## 統合用設定例
 
-既存 defineThemeConfig({...}) に統合し個人設定を残して i18n を重複させません。9言語と再帰マージするため、2言語だけ書いても他を無効にしません。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ### 簡体中国語ページだけにする
 

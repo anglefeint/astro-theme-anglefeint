@@ -1,11 +1,9 @@
 ---
-import { THEME } from '@anglefeint/site-config/theme';
+import { THEME_CONFIG } from '@anglefeint/user-config';
 import { normalizeGoogleAnalyticsId } from '../../utils/analytics';
 import loader from '../../scripts/google-analytics.js?raw';
 
-// Older custom adapters may omit this optional feature entirely.
-const theme = THEME as typeof THEME & { ANALYTICS?: { GOOGLE_ANALYTICS_ID?: unknown } };
-const id = normalizeGoogleAnalyticsId(theme.ANALYTICS?.GOOGLE_ANALYTICS_ID);
+const id = normalizeGoogleAnalyticsId(THEME_CONFIG.analytics.googleAnalyticsId);
 ---
 
 {import.meta.env.PROD && id && <script is:inline data-ga-id={id} set:html={loader} />}

@@ -8,13 +8,11 @@ updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**バージョンについて：** 厳密な `blogPageSize` 検証は 0.36.1 以降で提供します。0.36.0 には含まれないため、旧版でも適切な正整数を指定してください。
-
 [総合案内へ](/ja/blog/config-reference/)。ブログアーカイブ、タグ目次、個別タグの記事、共通のページ分割を扱います。実装が基準で、デモの件数や色を既定としません。
 
 簡体中国語の例は `/zh/blog/`、`/zh/blog/2/`、タグ目次 `/zh/tags/` です。個別タグは生成リンクを使います。他言語は zh を置換し、既定ホームの URL 設定もこれらの接頭辞を取り除きません。
 
-TypeScript の断片は既存 defineThemeConfig に統合し、theme・i18n・pagination の中身を編集して他設定を残し、重複を避けます。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ## 1. 1ページの記事件数
 
@@ -23,14 +21,14 @@ TypeScript の断片は既存 defineThemeConfig に統合し、theme・i18n・pa
 ### `theme.blogPageSize`
 
 - **型**：`number`。
-- **テーマ既定値**：`10`。
 - **役割**：ブログと各タグ一覧で共有。現在言語で絞り、pubDate 降順で表示します。
 - **状態**：有効。
 - **制約**：正の安全な整数が必要です。0、負数、小数、NaN、Infinity、安全な整数範囲外の値は設定解決時に明示的なエラーになります。切り捨てや既定値への自動復帰は行わず、0 はページ分割を無効にする値ではありません。
 - **範囲**：ホーム最新件数と Fragments 件数は変えず、タグ目次自体も分割しません。
 
 ```ts
-theme: { blogPageSize: 12 },
+// src/settings/theme.ts → theme
+blogPageSize: 8,
 ```
 
 記事なしでも最初のページは生成し、1ページならページ分割を表示しません。件数変更後は再ビルド・再配備し、消えた大きなページ番号のリダイレクトは自動作成しません。

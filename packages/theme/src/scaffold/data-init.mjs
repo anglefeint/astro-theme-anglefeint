@@ -1,6 +1,7 @@
+import { dataSeeds } from './data-seeds.mjs';
 import { URL } from 'node:url';
 import { createRequire } from 'node:module';
-import { lstat, readFile, readdir } from 'node:fs/promises';
+import { lstat, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 import { isDeepStrictEqual } from 'node:util';
@@ -11,7 +12,6 @@ import { validateKnowledge } from '../scripts/data-terminal/atlas/knowledge.js';
 import { normalizeDataTerminal } from '../project/dl-data.mjs';
 
 export const DATA_INIT_USAGE = 'Usage: astro-theme data init [--dry-run]';
-const seeds = ['intelligence', 'cypherpunk', 'cyberpunk', 'communist-espionage'];
 
 export async function initData({
   root = process.cwd(),
@@ -24,15 +24,12 @@ export async function initData({
   const ts = loadTypeScript(root);
   await checkDirectories(root);
   const target = await locate(ts, root);
-  const { relativeEntry, source, topics } = target;
+  const { relativeEntry, source } = target;
   const plan = await collectSeeds(root, target, log);
   const { files, additions } = plan;
   if (!files.size) {
     log('[data init] All starter topic files already exist. Nothing changed.');
     return { changed: false, files: [] };
-  }
-  if (!topics) {
-    await guardLegacy(root, normalizeDataTerminal());
   }
   log(
     `[data init] ${additions.map((item) => item.title).join(' / ')} (${additions.flatMap((item) => item.records).length} records)`
@@ -50,13 +47,12 @@ export async function initData({
     command: 'data init',
     async preflight(before) {
       const current = before.theme.dlData;
-      await guardLegacy(root, current);
-      const combined = [...(current.topics ?? []), ...additions];
+      const combined = [...current.topics, ...additions];
       const {
         records,
         atlas,
         knowledge: [knowledge],
-      } = expandTopics(combined, current.unlisted);
+      } = expandTopics(combined);
       validateKnowledge(records, knowledge.entities, knowledge.relations, atlas);
       if (new Set(atlas.map((t) => t.category)).size !== atlas.length) {
         throw new Error('Conflicting DL Data categories.');
@@ -66,7 +62,7 @@ export async function initData({
       const original = before.theme.dlData;
       const expected = normalizeDataTerminal({
         ...original,
-        topics: [...(original.topics ?? []), ...additions],
+        topics: [...original.topics, ...additions],
       });
       if (!isDeepStrictEqual(after, { ...before, theme: { ...before.theme, dlData: expected } })) {
         throw new Error('Unexpected changes to resolved site settings.');
@@ -80,13 +76,6 @@ export async function initData({
 
 function loadTypeScript(root) {
   const require = createRequire(path.join(root, 'package.json'));
-  try {
-    require.resolve('@anglefeint/astro-theme/runtime/dl-topics.mjs');
-  } catch {
-    throw new Error(
-      'Upgrade the installed @anglefeint/astro-theme to a version supporting JSON topics before running data init.'
-    );
-  }
   let ts;
   try {
     ts = require('typescript');
@@ -111,7 +100,7 @@ async function collectSeeds(root, { relativeEntry, source }, log) {
     imports = [],
     names = [],
     additions = [];
-  for (const seed of seeds) {
+  for (const seed of dataSeeds) {
     const file = `src/settings/dl-data/${seed}.json`;
     if (await stat(path.join(root, file))) {
       log(`[data init] Keep existing ${file}`);
@@ -235,28 +224,6 @@ async function locate(ts, root) {
     unsupported();
   }
   return { relativeEntry, source, sf, config, theme, data, topics };
-}
-
-async function guardLegacy(root, config) {
-  if (config.topics !== undefined) {
-    return;
-  }
-  function legacy() {
-    throw new Error(
-      'Existing DL Data content or menu detected. Enabling JSON topics would hide it. Migrate your DL Data files first. No files changed.'
-    );
-  }
-  if (config.menu?.length) {
-    legacy();
-  }
-  for (const directory of Object.values(config.content)) {
-    const folder = path.resolve(root, directory);
-    if (await stat(folder)) {
-      if ((await readdir(folder)).some((file) => !file.startsWith('.'))) {
-        legacy();
-      }
-    }
-  }
 }
 
 function unwrap(ts, node) {

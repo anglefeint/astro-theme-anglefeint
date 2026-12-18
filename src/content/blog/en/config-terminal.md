@@ -51,7 +51,7 @@ readerTitle is unused, not a title-control switch. Its default string remaining 
 
 ## Mergeable English example
 
-Merge into existing defineThemeConfig({...}) in src/site.config.ts, retaining other settings without duplicating i18n. Chinese-only overrides do not automatically change other languages; see [language fallback](/en/blog/config-languages/#fallback).
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ```ts
 i18n: {

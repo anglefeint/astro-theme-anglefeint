@@ -8,8 +8,6 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-本篇是入門教學的第 6 / 8 篇。[檢視完整教學順序](/zh-hant/blog/starter-guide-1-configure-your-site/#tutorial-order) · [依欄位查設定字典](/zh-hant/blog/config-reference/)。
-
 Anglefeint 使用 Giscus 提供評論，預設關閉。文章和碎片可以分別開啟，評論與反應保存在你設定的 GitHub Discussions 中，不需要給靜態部落格額外部署評論資料庫。
 
 先完成一次儲存庫設定，再決定是否共享譯文討論即可。不要為了添加評論修改文章模板，也不需要給每篇文章粘貼 script。
@@ -38,19 +36,18 @@ Anglefeint 使用 Giscus 提供評論，預設關閉。文章和碎片可以分�
 
 ## 2. 先開啟一般文章評論
 
-在 `src/site.config.ts` 的現有 `defineThemeConfig({...})` 物件中合併：
+在 `src/settings/theme.ts` 中修改現有的 `theme` 物件。
 
 ```ts
-theme: {
-  comments: {
-    enabled: true,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-    mapping: 'pathname',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  enabled: true,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
+  mapping: 'pathname',
+  lang: '',
 },
 ```
 
@@ -103,16 +100,15 @@ doctor 包含檢查和建置，成功後無需緊接著重複執行 build。prev
 希望中文與英文譯文共用討論，但不同文章各自獨立時，保留真實的儲存庫／分類欄位，並將映射部分合併為：
 
 ```ts
-theme: {
-  comments: {
-    // 保留 enabled: true 和自己的 repo、repoId、category、categoryId。
-    shareAcrossLocales: true,
-    mapping: 'specific',
-    term: '',
-    number: '',
-    strict: '1',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  // 保留 enabled: true 和自己的 repo、repoId、category、categoryId。
+  shareAcrossLocales: true,
+  mapping: 'specific',
+  term: '',
+  number: '',
+  strict: '1',
+  lang: '',
 },
 ```
 
@@ -135,18 +131,17 @@ theme: {
 如果只想讓碎片接受評論，填寫同一組儲存庫／分類資訊，再設定：
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    enabled: false,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  enabled: false,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

@@ -99,7 +99,7 @@ try {
   await run('tar', ['-xf', archive, '-C', root]);
   const manifest = JSON.parse(await read('package.json'));
   manifest.dependencies[name] = previous;
-  manifest.scripts.upgrade = 'npx @anglefeint/astro-theme@latest upgrade';
+  manifest.scripts = STARTER_SCRIPTS;
   await write('package.json', JSON.stringify(manifest, null, 2) + '\n');
   await write('public/personal.txt', 'preserve');
   if (pm !== 'npm') {
@@ -190,10 +190,6 @@ try {
   const initial = await sample();
   const preview = await upgrade('--check');
   assert.ok(preview.includes(previous + ' -> ' + version));
-  if (pm === 'npm') {
-    const legacy = await run('npm', ['run', 'upgrade', '--', '--check']);
-    assert.ok(legacy.includes('Upgrader ' + version));
-  }
   assert.deepEqual(await sample(), initial);
   for (const failure of ['install', 'doctor', 'kill']) {
     if (failure === 'doctor') {
@@ -243,11 +239,7 @@ try {
     await write('package.json', initial[0]);
     console.log(failure, 'recovery passed');
   }
-  if (pm === 'npm') {
-    await run('npm', ['run', 'upgrade', '--', '--to', version]);
-  } else {
-    await upgrade('--to', version);
-  }
+  await upgrade('--to', version);
   assert.equal(await installed(), version);
   for (const source of [
     'src/cli.mjs',
@@ -263,10 +255,7 @@ try {
   }
   assert.deepEqual((await sample()).slice(2), initial.slice(2));
   await access(file('dist/en/index.html'));
-  await write(
-    'package.json',
-    JSON.stringify({ ...JSON.parse(await read('package.json')), scripts: STARTER_SCRIPTS }, null, 2)
-  );
+  assert.equal(JSON.parse(await read('package.json')).scripts.upgrade, STARTER_SCRIPTS.upgrade);
   if (pm === 'bun') {
     env.BUN_CONFIG_REGISTRY = registry;
   }

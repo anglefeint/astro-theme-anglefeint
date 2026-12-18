@@ -8,10 +8,6 @@ updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**バージョンについて：** build／CI doctor による自動画像準備は 0.36.2 以降で利用できます。0.36.1 では dev または `prepare-covers` で先に準備してください。
-
-入門ガイドの第3 / 8回です。[全ガイドの順序](/ja/blog/starter-guide-1-configure-your-site/#tutorial-order) · [設定リファレンス](/ja/blog/config-reference/)。
-
 複数サイズを手作業で作成したり、記事のリンクを生成ファイル名に書き換えたりする必要はありません。元画像を置き、記事や Fragment から参照すると、ローカル開発サーバーが必要なレスポンシブ画像を準備します。
 
 この記事は starter 既定の `src/` と `public/` を前提に説明します。最初に画像の用途を区別してください。
@@ -90,8 +86,6 @@ heroImage: ../../../assets/blog/covers/originals/my-cover.jpg
 ## 4. Fragment に画像を追加する
 
 `theme.fragments.enabled: false` の間、dev、build、prepare-covers／doctor は Fragment 本文の画像参照を読みません。その参照だけで処理対象になる画像は原画像や派生ファイルを要求しません。ただし記事カバーの参照と `src/assets/blog/default-covers/`、`src/assets/blog/covers/originals/` の画像プールは、Fragment 専用画像でも準備・検証します。ファイルは削除せず、再有効化すると Fragment 画像処理を再開します。
-
-**バージョンについて：** 無効時の画像分離は 0.36.1 以降で提供し、0.36.0 には含まれません。旧版で使えるとは考えないでください。
 
 元画像を `public/images/fragments/my-photo.png` に置き、既存 Fragment の Markdown 本文に記入します。
 
@@ -195,12 +189,11 @@ ogImage: ./share.png
 
 ### 専用画像のないページに既定画像を設定する
 
-`src/site.config.ts` の既存の最上位 `site` に統合します。
+`src/settings/site.ts` の既存の最上位 `site` に統合します。
 
 ```ts
-site: {
-  ogImage: '/images/site-share.jpg',
-},
+// src/settings/site.ts → site
+ogImage: '/images/site-share.jpg',
 ```
 
 先に `public/images/site-share.jpg` を置きます。`site.ogImage` は HTTPS の画像 URL も使え、省略・空ならテーマ内蔵の1200×630既定画像を使います。記事からの相対パスは使えません。
@@ -212,7 +205,7 @@ site: {
 3. `theme.socialImage.enabled` を無効にした場合の記事 `heroImage`。
 4. 専用画像がないページの `site.ogImage`、最後にテーマ内蔵既定画像。
 
-自動生成を有効にすると、記事とフラグメントの詳細ページに個別の共有カードが付きます。本文の画像はカードを変更しません。専用の共有画像を指定する場合のみ `ogImage` を設定・変更してください。`#ID` 付きの一覧リンクには一覧のカードが使われます。
+[`Fragments` · `ogImage`](/ja/blog/config-fragments/#content-fields)
 
 ローカルの `ogImage` と `site.ogImage` から共有用の 1200×630 JPEG を別途生成します。元画像と HTTPS の外部リンクは変更しません。画像全体を中央に配置し、余白をぼかした背景で埋めます。目標は 500 KB 以下です。アニメーションでは最初のフレームを使います。
 

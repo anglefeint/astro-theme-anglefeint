@@ -385,7 +385,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "控制论"
+          "title": "控制论",
+          "summary": "维纳把动物与机器放在同一个问题下考察：系统如何感知自身行动的结果，再用反馈调整下一步行动？这是理解赛博朋克中人机边界的一个入口。"
         },
         "zh-hant": {
           "title": "控制論"
@@ -408,7 +409,8 @@
         "ru": {
           "title": "Кибернетика: управление и связь в животном и машине"
         }
-      }
+      },
+      "summary": "Wiener studies feedback in animals and machines. Follow how a system senses the results of its own actions and uses that information to change what it does next."
     },
     {
       "recordId": "AF-000066",
@@ -429,7 +431,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "人机共生"
+          "title": "人机共生",
+          "summary": "利克莱德设想人和计算机持续协作。将他对人类判断与机器计算的分工，同后来赛博朋克小说中的人机界面对读。"
         },
         "zh-hant": {
           "title": "人機共生"
@@ -453,7 +456,8 @@
           "title": "Симбиоз человека и компьютера"
         }
       },
-      "titleDisplay": "original-first"
+      "titleDisplay": "original-first",
+      "summary": "Licklider imagines people and computers working in a continuous exchange. Compare his division of labor between human judgment and machine calculation with later fictional interfaces."
     },
     {
       "recordId": "AF-000074",

@@ -1,17 +1,8 @@
----
-doc_id: packaging_workflow
-doc_role: ops-reference
-doc_purpose: Packaging strategy and template/package boundary operations guide.
-doc_scope: [packaging, release, upgrade]
-update_triggers: [package-change, release-change]
-source_of_truth: true
----
-
 # Theme Packaging Workflow
 
 ## Current boundary: integration starter
 
-Version 0.27.0 moves standard routes, config defaults/types/normalization, derived config/i18n modules, internal fonts and build wiring into the npm theme. New consumers receive a thin starter: Astro and content entrypoints, tsconfig, neutral site config, user-facing guidance and sample content/resources. They do not receive implementation copies or generated adapters. The repository's legacy root adapters/templates remain maintainer diagnostic fixtures; they are not the source of consumer runtime behavior.
+Version 0.27.0 moves standard routes, config defaults/types/normalization, derived config/i18n modules, internal fonts and build wiring into the npm theme. New consumers receive a thin starter: Astro and content entrypoints, tsconfig, neutral site config, user-facing guidance and sample content/resources. They do not receive implementation copies or generated adapters.
 
 The package exports `./integration`, `./config`, `./env`, `./runtime/*` and existing layout/component/build APIs. The integration conditionally adds Fragments when enabled and otherwise registers unchanged Home, archives/articles, Tags, About, Decoder, RSS, robots and terminal JSON, plus MDX/math/search/social/machine-readable/sitemap behavior. User content/configuration/public files/custom pages stay project-owned. Configured defaults resolve in the package so future compatible menu/button/page/default changes can ship through dependencies.
 
@@ -19,7 +10,7 @@ The package exports `./integration`, `./config`, `./env`, `./runtime/*` and exis
 
 ## Starter generation
 
-`starter` remains a maintainer-generated distribution branch, never a branch for hand-edited runtime. `scripts/starter-manifest.mjs` lists thin managed entrypoints, neutral config/guidance source overrides, whitelisted sample posts and all referenced cover/font/favicon resources. Obsolete copied standard routes/adapters/helper scripts are removed only during maintainer distribution generation. Never use this deletion list against an existing personal blog.
+`starter` remains a maintainer-generated distribution branch, never a branch for hand-edited runtime. `scripts/starter-manifest.mjs` lists thin managed entrypoints, neutral config/guidance source overrides, whitelisted sample posts and all referenced cover/font/favicon resources.
 
 `starter-package.mjs` emits only Astro/theme runtime dependencies, check/TypeScript tools, projectSchema 1 and package-owned commands. The supported automatic upgrade combinations are listed in [UPGRADING](../UPGRADING.md). Maintainer releases still use npm. Existing rendering security overrides are retained. Main stays a workspace for development and the full public demo content library. Starter sync must not replace that library or the demo's identity/configuration.
 
@@ -48,4 +39,4 @@ Official starter sync uses buildStarterPackage as the single dependency policy; 
 
 ## Tutorial publication surfaces
 
-The nine-locale series contains eight tutorials plus thirteen module dictionaries and their reference index. It is published both from `src/content/blog/<locale>/starter-guide-*.md` and `config-*.md` on the demo and from `scripts/starter-templates/content/<locale>/*.md.template` into generated starter destinations. Shared articles belong in STARTER_CONTENT_SLUGS; STARTER_CONTENT_EXTRA_FILES remains available for future articles introduced in only some languages. Review and update both copies together, preserving existing URLs and original publication dates while setting truthful updatedDate. Translations retain CLI commands, configuration paths, actual default values and explicit anchors. Generic example names, prose, comments, image descriptions and table examples must be localized too; code fences are not translation exclusions. Keep intentionally demonstrated locales.zh strings and real Chinese defaults, with an explanation in the reader's language. Installation examples use one default wizard installation, with manual npm install only if the reader deliberately skips it. Source/template equality alone is not proof of translation completeness; review each article and use focused example/placeholder regression checks. Tutorial navigation and README demo links point to the matching locale. The explicit manifest overrides remain distribution inputs; do not assume changing the demo source changes starter content. This maintainer synchronization does not run in the consumer updater and must never overwrite a personal blog's articles. Select validation under the current policy, including source/template equality, localized links and affected starter tests for documentation changes. Demo verification belongs to the user; proposed agent live/browser checks require prior consent.
+The nine-locale series contains eight tutorials plus thirteen module dictionaries and their reference index. Edit the shared source in `src/content/blog/<locale>/starter-guide-*.md` and `config-*.md`. The demo renders those files and the starter copies only articles selected by `STARTER_CONTENT_SLUGS` and `STARTER_CONTENT_EXTRA_FILES`. Preserve URLs and original publication dates. Set `updatedDate` when revising the content. Translations retain CLI commands, configuration paths, actual default values and explicit anchors. Generic example names, prose, comments, image descriptions and table examples must be localized too; code fences are not translation exclusions. Keep intentionally demonstrated locales.zh strings and real Chinese defaults, with an explanation in the reader's language. Installation examples use one default wizard installation, with manual npm install only if the reader deliberately skips it. Review each article and use focused example/placeholder regression checks. Tutorial navigation and README demo links point to the matching locale. This maintainer synchronization does not run in the consumer updater and must never overwrite a personal blog's articles. Select validation under the current policy, including manifest coverage, localized links and affected starter tests for documentation changes. Demo verification belongs to the user; proposed agent live/browser checks require prior consent.

@@ -22,7 +22,7 @@ export async function prepareCovers({
   publicDir = path.join(root, 'public'),
   base = '/',
   check = false,
-  fragmentsEnabled = true,
+  fragmentsEnabled,
 } = {}) {
   const inventory = await collectCoverSources({ root, srcDir, publicDir, base, fragmentsEnabled });
   root = inventory.root;

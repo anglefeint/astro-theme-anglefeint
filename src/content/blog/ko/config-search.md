@@ -82,7 +82,7 @@ theme.search: false나 site.config 최상위 search: false로 쓰지 마세요. 
 
 ### 병합 가능한 설정 예시
 
-src/site.config.ts의 기존 defineThemeConfig({...})에 합치고 import, export, 다른 개인 설정을 유지하며 theme·i18n을 중복 생성하지 마세요.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ```ts
 theme: { search: { enabled: true } },
@@ -138,14 +138,12 @@ preview는 빌드 결과를 사용합니다. 글, 언어 메타데이터, 개별
 
 기존 모듈 필드·기본값을 사용하며 주 설명도 원래 사전에 있습니다. 새로운 검색 설정을 만들지 않습니다.
 
-| 설정 경로 또는 위치                               | 타입 / 기본값                                            | 역할·제한·예시                                                                                                      | 상세 설명                                                  |
-| ------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| theme.homeLatestCount                             | number / 3                                               | 홈 최신 글 수입니다. 예: theme: { homeLatestCount: 5 }. 검색 배치나 하단 관련 글 수는 바꾸지 않습니다.              | [홈 개수](/ko/blog/config-home/#latest-count)              |
-| theme.blogPageSize                                | number / 10                                              | Blog List·태그 목록 페이지당 수입니다. 예: theme: { blogPageSize: 8 }. 검색 결과 수가 아닙니다.                     | [목록 페이지 나누기](/ko/blog/config-blog-list/#page-size) |
-| theme.tags.enabled                                | boolean / true                                           | 태그 입구·표준 페이지입니다. 예: theme: { tags: { enabled: false } }. 글 tags를 지우거나 전문 검색을 끄지 않습니다. | [태그 스위치](/ko/blog/config-blog-list/#tags-enabled)     |
-| 글 frontmatter.tags                               | string[], 생략 가능 / 미설정                             | 태그 보관함·표시입니다. 예시 값 ['Astro', '에세이']. 현재 관련 글의 관련도 계산이나 검색 허용 목록이 아닙니다.      | [글 필드](/ko/blog/config-article/#frontmatter)            |
-| `i18n.locales.<locale>.messages.blog.related`     | string / 현재 언어 내장값, 아래 중국어 간체·영어 표 참조 | 하단 관련 글 제목 문구만 바꿉니다. 예시 값 '계속 읽기'.                                                             | [글 문구](/ko/blog/config-article/#article-messages)       |
-| `i18n.locales.<locale>.messages.blog.relatedAria` | string / 현재 언어 내장값, 아래 중국어 간체·영어 표 참조 | 관련 글 영역 접근 가능한 이름입니다. 예시 값 '다른 글'.                                                             | [글 문구](/ko/blog/config-article/#article-messages)       |
+| 설정 경로 또는 위치                               | 타입 / 기본값                                            | 역할·제한·예시                                                                                                      | 상세 설명                                              |
+| ------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| theme.tags.enabled                                | boolean / true                                           | 태그 입구·표준 페이지입니다. 예: theme: { tags: { enabled: false } }. 글 tags를 지우거나 전문 검색을 끄지 않습니다. | [태그 스위치](/ko/blog/config-blog-list/#tags-enabled) |
+| 글 frontmatter.tags                               | string[], 생략 가능 / 미설정                             | 태그 보관함·표시입니다. 예시 값 ['Astro', '에세이']. 현재 관련 글의 관련도 계산이나 검색 허용 목록이 아닙니다.      | [글 필드](/ko/blog/config-article/#frontmatter)        |
+| `i18n.locales.<locale>.messages.blog.related`     | string / 현재 언어 내장값, 아래 중국어 간체·영어 표 참조 | 하단 관련 글 제목 문구만 바꿉니다. 예시 값 '계속 읽기'.                                                             | [글 문구](/ko/blog/config-article/#article-messages)   |
+| `i18n.locales.<locale>.messages.blog.relatedAria` | string / 현재 언어 내장값, 아래 중국어 간체·영어 표 참조 | 관련 글 영역 접근 가능한 이름입니다. 예시 값 '다른 글'.                                                             | [글 문구](/ko/blog/config-article/#article-messages)   |
 
 관련 글은 현재 언어에서 자신을 뺀 최신 세 글입니다. 공통 태그, canonicalTopic, 유사도는 쓰지 않습니다. relatedCount, 관련 글 스위치, 수동 추천 목록의 site.config 필드는 없습니다. 다른 글이 없으면 숨깁니다. search: false인 글도 추천될 수 있습니다.
 

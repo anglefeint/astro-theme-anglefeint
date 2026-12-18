@@ -8,7 +8,7 @@ const labels = getDataLabels(Astro.props.locale);
 const keys = [
   ['F1', 'help', labels.helpButton],
   ['F2', 'files', labels.fileBrowser],
-  ...(THEME.SEARCH.ENABLED ? [['F3', 'search', labels.search]] : []),
+  ...(THEME.search.enabled ? [['F3', 'search', labels.search]] : []),
   ['F4', 'random', labels.random],
   ['F5', 'graph', labels.relationMap],
 ];

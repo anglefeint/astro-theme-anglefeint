@@ -1,6 +1,6 @@
 const KEYS = { F1: 'help', F2: 'files', F3: 'search', F4: 'random', F5: 'graph' };
 // Function-strip input only; command execution remains in the existing shell.
-export function mountFunctionKeys({ root, terminal, signal, switchPane, searchEnabled = true }) {
+export function mountFunctionKeys({ root, terminal, signal, switchPane, searchEnabled }) {
   const bar = root.querySelector('[data-function-keys]');
   if (!bar) {
     return;

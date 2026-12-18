@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 [設定リファレンス総合案内へ](/ja/blog/config-reference/)。実際にホームで使う項目を説明します。テーマを変更せず、デモの個人設定を既定値とも見なしません。
 
-`<locale>` は有効な実コードに置き換えます。例は ja で日本語だけを変更し、英語の変更や言語の有効化はしません。断片はすべて `src/site.config.ts` の既存 defineThemeConfig に統合し、既存 theme・i18n・site の他設定を残します。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ## 1. ホームの大見出し、紹介文、メタ説明
 
@@ -70,13 +70,13 @@ i18n: {
 ### `theme.homeLatestCount`
 
 - **型**：`number`。
-- **テーマ既定値**：`3`。
 - **役割**：現在言語の記事を pubDate 降順で並べ、最初の N 件をホームに表示します。N 件未満なら存在する分だけで、横に実件数／その言語の総数を出します。
 - **状態と制約**：有効。現在は配列 slice を直接使い、正整数専用の検証はありません。適切な正整数を推奨し、負数・小数・NaN・Infinity を使わないでください。`0` は記事があっても空一覧と「記事なし」案内を出し、領域全体を隠すスイッチではありません。
 - **独立範囲**：Blog List の1ページ件数や、最大3件の Fragment プレビューは変えません。
 
 ```ts
-theme: { homeLatestCount: 5 },
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
 ```
 
 タイトル、日付、抜粋は記事内容から取得し、この項目の子設定ではありません。ホームに他言語の記事で不足を自動補完する処理はありません。

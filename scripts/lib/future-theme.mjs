@@ -44,7 +44,6 @@ export async function buildFutureTheme(root, temp, npm) {
       'enableDecoderPage: true,',
       'enableDecoderPage: true,\n    enableCodeLab: true,',
     ],
-    ['project/defaults.ts', 'blogPageSize: 10,', 'blogPageSize: 11,'],
   ]) {
     const filename = path.join(future, 'src', relative);
     const original = await readFile(filename, 'utf8');

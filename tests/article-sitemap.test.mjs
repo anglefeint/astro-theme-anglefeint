@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import articleSitemap, { articleLastmod } from '../scripts/article-sitemap.mjs';
+import articleSitemap, { articleLastmod } from '../packages/theme/src/sitemap.mjs';
 
 function article(updated = '') {
   return `<meta property="og:type" content="article">

@@ -1,15 +1,3 @@
----
-doc_id: contributing_guide
-doc_role: contributor-guide
-doc_purpose: Practical contribution workflow for package-owned integrations, upgrades and release-safe validation.
-doc_scope: [contribution, workflow, validation, architecture, branches]
-update_triggers: [workflow-change, command-change, adapter-change, branch-policy-change]
-source_of_truth: true
-sync_targets: [translations/CONTRIBUTING.zh-CN.md]
-depends_on:
-  [docs/VALIDATION_POLICY.md, AGENTS.md, docs/BRANCH_POLICY.md, docs/PACKAGING_WORKFLOW.md]
----
-
 # Contributing
 
 ## Development Setup
@@ -27,11 +15,11 @@ When normalizing an existing Windows checkout, preserve all uncommitted work fir
 
 1. For external contributions, create a branch from `main` in your fork and submit a pull request targeting `main`. Maintainer and repository-agent implementation follows `docs/AI_WORKFLOW.md` on `main`; `starter` is generated output, never a development target.
 2. Make focused changes based on the actual implementation.
-3. Select related independent technical tools under [Validation policy](docs/VALIDATION_POLICY.md) and [Release tools](docs/RELEASE_TOOLS.md): focused unit files, lint/types, relevant wiring checks and one build when needed. Documentation-only work uses metadata, formatting and affected-link checks. No pre-push full check runs automatically.
+3. Select related independent technical tools under [Validation policy](docs/VALIDATION_POLICY.md) and [Release tools](docs/RELEASE_TOOLS.md): focused unit files, lint/types, relevant wiring checks and one build when needed. Documentation-only work uses local links, README commands and formatting. No pre-push full check runs automatically.
 
 Do not run browser regressions (including targeted tests), screenshots/visual measurements, Cloudflare checks, demo inventories/tutorial comparisons or real Giscus acceptance by default. Explain command/reason/scope/cost and obtain explicit user confirmation before such agent activities. Demo regression is user-owned. Full source/unit aggregates and the fourteen-case matrix are exceptional and also require confirmation; direct commands obey the same rule.
 
-4. Review documentation against the implementation using `docs/DOC_SYNC_WORKFLOW.md`. Run `npm run suggest:docs` (or pass changed paths explicitly for committed work), trace configuration/routes/scripts to their responsible guides, and run `npm run check:docs`. Metadata validation alone does not prove descriptions match code.
+4. Review documentation against the implementation using `docs/DOC_SYNC_WORKFLOW.md`. Run `npm run suggest:docs` (or pass changed paths explicitly for committed work), trace configuration/routes/scripts to their responsible guides, and run `npm run check:docs`. Check the behavior described in affected examples.
 5. Commit with clear scope and push.
 
 ## Module and function conventions
@@ -80,19 +68,19 @@ Keep related logic together when a split mostly adds wrappers or passes the same
 
 Count code lines excluding blanks and comment-only lines. Treat these ranges as prompts. Keep dictionaries, configuration, static data, generated files, related tests and rendering algorithms together when splitting would make changes harder to follow.
 
-For large tests, separate fixture setup from assertions. Start a new case when it can reproduce its initial state independently. Keep steps that depend on the same navigation history or build output in order and name each phase. For rendering optimizations, compare against the current output before editing. Review any changed drawing commands before updating [expected digests](docs/REUSABLE_EFFECTS.md).
+For large tests, separate fixture setup from assertions. Start a new case when it can reproduce its initial state independently. Keep steps that depend on the same navigation history or build output in order and name each phase. For rendering optimizations, compare against the current output before editing. Compare the affected [rendering behavior](docs/REUSABLE_EFFECTS.md) and retain checks for visible output, cancellation and resource cleanup.
 
 ### Lint and review
 
 - `npm run lint` checks JS/MJS, including the ESLint tooling. TypeScript and Astro scripts follow the same review guidance. Use `npm run check:types` for type checks.
 - `npm run lint:review` summarizes findings without editing files. Pass a path for line details, e.g. `npm run lint:review -- packages/theme/src/hosting`. Only errors fail the command.
 - `npm run lint:review -- --files` lists files exceeding a file, function or complexity limit, longest files first. Append a path to show all files in that scope. `Longest@line` and `Complexity@line` show independent maxima and their source lines. A dash means no measurement.
-- The [file report](tools/eslint/file-report.mjs) uses ESLint measurements. The [boundary tests](tests/eslint-file-report.test.mjs) check the thresholds and how the report reads ESLint messages. Run them after upgrading ESLint or changing the limits.
+- The [file report](tools/eslint/file-report.mjs) uses ESLint measurements. Review its output after changing thresholds or upgrading ESLint.
 - Review warnings in the changed code. Keep cohesive logic together when a split would make it harder to follow. The [readability rules](tools/eslint/readability.mjs) and [complexity thresholds](tools/eslint/complexity.mjs) stay separate from automatic fixes during migration.
 
 ## Integration and upgrade changes
 
-Standard pages, defaults/types, derived config/i18n and build features belong in `packages/theme/src/routes`, `project` and `integration.mjs`. The thin starter retains user configuration/content/assets/custom pages. Do not add copied standard-page or generated-adapter implementations to it. Existing root adapters/templates are legacy diagnostic fixtures, not the current consumer runtime source.
+Standard pages, defaults/types, derived config/i18n and build features belong in `packages/theme/src/routes`, `project` and `integration.mjs`. The thin starter retains user configuration/content/assets/custom pages. Do not add copied standard-page or generated-adapter implementations to it. The demo uses the same integration as the starter.
 
 Use `npm run check:integration` for package configuration wiring. For integration/upgrader changes, select related installed-package and preservation checks. The full matrix and browser-containing check:upgrade fixture require explicit user consent; they are not automatic release steps. The latter uses a local future tarball/registry, not a published release. Preserve user site-config values, articles, music/images, custom pages and host settings. Unknown project schemas or incompatible Node/Astro requirements must stop with migration guidance instead of overwriting files.
 

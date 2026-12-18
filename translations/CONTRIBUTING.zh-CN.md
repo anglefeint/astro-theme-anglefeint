@@ -1,13 +1,3 @@
----
-doc_id: contributing_conventions_zh_cn
-doc_role: contributor-guide
-doc_purpose: 贡献指南中模块与函数编写规范的简体中文对照。
-doc_scope: [contribution, architecture]
-update_triggers: [workflow-change, architecture-change]
-source_of_truth: false
-depends_on: [CONTRIBUTING.md]
----
-
 # 模块与函数编写规范
 
 [贡献指南原文](../CONTRIBUTING.md#module-and-function-conventions)
@@ -54,12 +44,12 @@ await writeConfig(file, settings);
 
 有效行数排除空行和纯注释行。分级仅供评审参考。多语言字典、配置、静态数据、生成文件、相关测试和渲染算法如果拆开更难理解，可以保留在一起。
 
-评审大型测试时，分离夹具准备与断言。能独立重建初始状态的场景可以拆成单独用例。依赖同一段导航历史或构建输出的步骤保留顺序，按阶段命名。优化渲染时，先记录改动前的当前输出。更新[预期摘要](../docs/REUSABLE_EFFECTS.md)前，逐项核对发生变化的绘制指令。
+评审大型测试时，分离夹具准备与断言。能独立重建初始状态的场景可以拆成单独用例。依赖同一段导航历史或构建输出的步骤保留顺序，按阶段命名。优化渲染时，先记录改动前的当前输出。根据[效果说明](../docs/REUSABLE_EFFECTS.md)核对显示结果、取消行为和资源释放。
 
 ## 检查与评审
 
 - `npm run lint` 检查 JS/MJS，包括 ESLint 工具本身。TypeScript 和 Astro 脚本遵循同一套评审规范，类型检查使用 `npm run check:types`。
 - `npm run lint:review` 只读汇总。传入路径可查看具体行号，例如 `npm run lint:review -- packages/theme/src/hosting`。只有错误会让命令失败。
 - `npm run lint:review -- --files` 按文件行数降序列出文件长度、函数长度或复杂度超限的文件。追加路径可查看该范围内的全部文件。`Longest@line` 和 `Complexity@line` 分别表示最长函数行数、最高圈复杂度及各自的源码行号。横线表示没有测量值。
-- [文件报告](../tools/eslint/file-report.mjs)从 ESLint 消息中读取测量值。升级 ESLint 或调整阈值后，运行[边界测试](../tests/eslint-file-report.test.mjs)核对解析结果和阈值。
+- [文件报告](../tools/eslint/file-report.mjs)从 ESLint 消息中读取测量值。升级 ESLint 或调整阈值后，核对报告输出。
 - 优先处理本次修改涉及的告警。如果拆分会让逻辑更难理解，保留完整流程。迁移期间，[可读性规则](../tools/eslint/readability.mjs)中的评审项和[复杂度阈值](../tools/eslint/complexity.mjs)不参与自动修复。

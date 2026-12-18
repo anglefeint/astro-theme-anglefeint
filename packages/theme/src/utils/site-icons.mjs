@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { statSync } from 'node:fs';
 
-// Public files belong to the site owner; package defaults support older starters.
+// Use the bundled icon when the site supplies no file for that size.
 export function resolveSiteIcons({ publicDir, base = '/', fallback }) {
   return Object.fromEntries(
     Object.entries(fallback).map(([name, bundledURL]) => {

@@ -7,6 +7,8 @@ import { promisify } from 'node:util';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { buildNewPageTemplate } from '../packages/theme/src/scaffold/new-page.mjs';
+
 const run = promisify(execFile);
 
 async function fixture(t, command) {
@@ -24,18 +26,22 @@ async function fixture(t, command) {
 
 test('post CLI skips existing files and applies explicit locales without project config', async (t) => {
   const { cwd, invoke } = await fixture(t, 'post');
+  await assert.rejects(invoke('one', '--locales'));
+  await assert.rejects(invoke('one', '--locales', '../outside'));
   await invoke('one');
   const file = path.join(cwd, 'src/content/blog/de/one.md');
   await writeFile(file, 'custom');
   const { stdout } = await invoke('one', '--locales', 'de,ZH,zh');
   assert.match(stdout, /Skipped existing files/);
   assert.equal(await readFile(file, 'utf8'), 'custom');
-  assert.match(await readFile(path.join(cwd, 'src/content/blog/zh/one.md'), 'utf8'), /新文章标题/);
+  assert.match(await readFile(path.join(cwd, 'src/content/blog/zh/one.md'), 'utf8'), /^title: .+/m);
 });
 
 test('page CLI rejects reserved roots and keeps existing nested pages', async (t) => {
   const { cwd, invoke } = await fixture(t, 'page');
   await assert.rejects(invoke('blog/custom'), /reserved/);
+  await assert.rejects(invoke('../outside'));
+  await assert.rejects(invoke('work/demo', '--theme', 'unknown'));
   await invoke('work/demo', '--theme', 'AI');
   const file = path.join(cwd, 'src/pages/[lang]/work/demo.astro');
   const source = await readFile(file, 'utf8');
@@ -68,9 +74,11 @@ test('concurrent page creators have a single winner', async (t) => {
   );
   const winners = results.filter((result) => result.status === 'fulfilled');
   assert.equal(winners.length, 1);
-  const expected = themes[results.indexOf(winners[0])];
   const content = await readFile(path.join(cwd, 'src/pages/[lang]/parallel.astro'), 'utf8');
-  assert.ok(content.includes('from the ' + expected + ' theme shell'));
+  assert.equal(
+    content,
+    buildNewPageTemplate({ slug: 'parallel', theme: themes[results.indexOf(winners[0])] })
+  );
   for (const result of results) {
     if (result.status === 'rejected') {
       assert.match(result.reason.stderr, /already exists/);

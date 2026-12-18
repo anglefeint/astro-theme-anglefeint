@@ -1,7 +1,6 @@
 ---
 import '../../styles/share-menu.css';
 import { THEME_CONFIG } from '@anglefeint/user-config';
-import { DEFAULT_SHARE_PLATFORMS } from '../../utils/share-platforms.ts';
 import type { LinkActionLabels } from '../../i18n/link-actions';
 interface Props {
   href: string;
@@ -19,9 +18,7 @@ const { href, title, labels, feedbackId, fragment = false } = Astro.props;
   data-share-menu-skin={fragment ? 'fragments' : undefined}
   data-href={href}
   data-title={title}
-  data-share-platforms={JSON.stringify(
-    THEME_CONFIG.theme.sharing?.platforms ?? DEFAULT_SHARE_PLATFORMS
-  )}
+  data-share-platforms={JSON.stringify(THEME_CONFIG.theme.sharing.platforms)}
   data-labels={JSON.stringify(labels)}
   data-feedback-id={feedbackId}
   data-pagefind-ignore

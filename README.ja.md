@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://demo.anglefeint.com/ja/">
-    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint — Matrix / Cyberpunk / Hacker / AI" width="1600" />
+    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint" width="1600" />
   </a>
 </p>
 
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="#ai-assistant">AI アシスタント</a> · <a href="#installation">インストール</a> · <a href="#setup">サイト設定</a> · <a href="#writing">記事を書く</a> · <a href="#upgrade">更新</a> · <a href="#deployment">ビルドと公開</a>
+  <a href="#installation">インストール</a> · <a href="#ai-assistant">AI アシスタント</a> · <a href="#setup">サイト設定</a> · <a href="#writing">記事を書く</a> · <a href="#upgrade">更新</a> · <a href="#deployment">ビルドと公開</a>
 </p>
 
 <p align="center">
@@ -31,12 +31,6 @@
 </p>
 
 [チュートリアル一覧](https://demo.anglefeint.com/ja/blog/start-here/) · [設定リファレンス](https://demo.anglefeint.com/ja/blog/config-reference/)
-
-<a id="ai-assistant"></a>
-
-## AI アシスタントと協力する
-
-AI にブログの編集を依頼する前に、作成したプロジェクトの [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md) を読ませてください。
 
 <a id="installation"></a>
 
@@ -52,11 +46,14 @@ npm run dev
 
 依存関係のインストールで **Yes** を選び、起動後に端末に表示される URL を開きます。省略した場合は起動前に `npm install` を実行してください。テンプレートに AI 向けガイドがあるため、`--no-ai` で汎用ガイドの生成を省きます。
 
+<a id="ai-assistant"></a>
+AI にブログの編集を依頼する前に、作成したプロジェクトの [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md) を読ませてください。
+
 <a id="setup"></a>
 
 ## 2. 初期設定：自分の情報に変える
 
-`src/settings/site.ts`（旧単一ファイル構成では `src/site.config.ts`）の `site` を編集し、ほかの項目と import は残します。新規ブログでは WebMCP と ARD が標準で有効です。既存のブログでは必要な設定だけ追加できます。
+`src/settings/site.ts` の既存の `site` を編集します。
 
 ```ts
 export const site = {
@@ -148,35 +145,24 @@ npm run new-page -- projects
 
 ### DL Data
 
-新版のスターターには編集可能な 4 つのテーマと 45 件の資料が含まれます。通常の更新では資料は変更されません。資料、表示形式、翻訳はテーマごとに `src/settings/dl-data/` 内の JSON ファイルにまとめます。`src/settings/dl-data.ts` で読み込み、`topics` 配列で順序を指定します。未翻訳の項目には原文が表示されます。
-
-JSON 対応版に更新した後、必要に応じてプレビューしてから取り込めます。既存のファイルはスキップされます。開発サーバーを再起動してください。
-
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
-```
+`src/settings/dl-data/` の JSON ファイルごとにトピックを定義します。`src/settings/dl-data.ts` で読み込み、`topics` で表示順を指定します。
 
 <a id="upgrade"></a>
 
 ## 7. 既存ブログを更新する
 
-Git コミットなどで変更を保存し、dev・preview を止め、元のプロジェクトルートで互換性を確認して更新します。
+変更を保存し、ローカルサーバーを停止します。互換性を確認してから更新してください。
 
 ```bash
 npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-更新ツールは単独のスキーマ 1 プロジェクトで npm、pnpm、Yarn 1、Yarn 4（`node_modules`）、Bun（`bun.lock`、Node.js で実行）に対応します。対応するロックファイルは 1 つだけ必要です。`--check` は事前確認専用です。中断後は変更を保存し、復元内容を確認してから実行してください。
+サイト全体は別途バックアップしてください。`.anglefeint/backups/` には依存関係のファイルのみ保存されます。更新が中断した場合は復旧内容を確認してください。
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
-テーマ依存を更新して doctor を実行し、記事、個人設定、音楽、画像、独自ページを残します。2つの依存ファイルを `.anglefeint/backups/` へ保存しますが全体バックアップではありません。失敗時は復元と旧依存再導入を試みます。失敗後の dist は公開しません。
-
-0.27 前のコピー式旧構成は直接更新できません。別 starter を作り旧プロジェクトを残して内容・素材を移します。旧標準ルート・adapter はコピーしません。
-
-[既存プロジェクトの更新](https://demo.anglefeint.com/ja/blog/starter-guide-1-configure-your-site/) · [更新ガイド](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [リリース](https://github.com/anglefeint/astro-theme-anglefeint/releases)
+[更新ガイド](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [リリース](https://github.com/anglefeint/astro-theme-anglefeint/releases)
 
 <a id="deployment"></a>
 
@@ -189,13 +175,11 @@ npm run doctor
 npm run preview
 ```
 
-静的ホストへの初回公開：
-
 1. site.url または PUBLIC_SITE_URL を正式 URL にし、ソース、原画像、生成物をコミットします。
 2. ビルドは `npm run build`、出力は `dist`。手動なら成功ビルドの **dist 全内容** をアップロードします。
-3. `_astro/`、`_agents/`、`.well-known/`、`pagefind/`、`_social/`、公開テキストなどを含め、HTML だけを配備しません。
-4. ドメインルート・ディレクトリ index を使います。任意サブパスは追加対応が必要で Astro base だけで対応済みとは扱いません。
-5. ホストでドメイン・HTTPS を設定し、ホーム、記事、言語、画像、検索を確認します。
+
+3. ドメインルート・ディレクトリ index を使います。任意サブパスは追加対応が必要で Astro base だけで対応済みとは扱いません。
+4. ホストでドメイン・HTTPS を設定し、ホーム、記事、言語、画像、検索を確認します。
 
 [独自ドメインでブログを公開する](https://demo.anglefeint.com/ja/blog/starter-guide-deployment/)
 
@@ -216,7 +200,7 @@ npm run preview
 
 ## プレビュー
 
-![Anglefeint — Four cinematic worlds](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
 

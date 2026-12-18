@@ -27,9 +27,6 @@
   margin: 0;
   background: transparent;
 }
-.data-terminal-page .dt-directory :is([data-category], .dt-directory-chapter) {
-  margin-inline: 2px;
-}
 @media (max-width: 1100px) {
   .data-terminal-page .dt-docked-files {
     border-inline-end: 0;
@@ -37,9 +34,6 @@
   }
 }
 @media (max-width: 720px) {
-  .data-terminal-page .dt-directory :is([data-category], .dt-directory-chapter) {
-    margin-inline: 0;
-  }
   .data-terminal-page .dt-directory {
     border-inline-end: 0;
     border-bottom: 1px solid var(--dt-line);
@@ -130,6 +124,28 @@
 }
 .data-terminal-page .dt-header :is([data-reset], [data-restore-pane]):hover {
   background: var(--dt-selected);
+}
+.dt-explorer-path {
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: var(--dt-bright);
+  border-bottom: 1px solid var(--dt-line-soft);
+}
+.dt-explorer-path :is(small, span) {
+  font-size: 11px;
+}
+.dt-docked-files .dt-explorer-path {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.dt-docked-files .dt-explorer-path small {
+  flex: 1;
+  color: var(--dt-green);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .dt-atlas > .dt-explorer-path,
 .dt-atlas [data-atlas-actions] {

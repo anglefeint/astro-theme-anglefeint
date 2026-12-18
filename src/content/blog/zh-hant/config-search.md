@@ -82,7 +82,7 @@ search: false
 
 ### 可合併的設定範例
 
-合併到 src/site.config.ts 現有 defineThemeConfig({...})，保留 import、export 與其他個人設定，不重複建立 theme 或 i18n：
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ```ts
 theme: { search: { enabled: true } },
@@ -140,8 +140,6 @@ preview 使用建置產物；編輯文章、語言中繼資料、單篇收錄開
 
 | 設定路徑或位置                                    | 型別 / 預設值                               | 實際作用與限制、範例                                                                                     | 詳細說明                                                   |
 | ------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| theme.homeLatestCount                             | number / 3                                  | 首頁最新文章數量；如 theme: { homeLatestCount: 5 }。不改變搜尋結果批次或文章底部相關文章數量             | [首頁數量](/zh-hant/blog/config-home/#latest-count)        |
-| theme.blogPageSize                                | number / 10                                 | Blog List 與標籤文章列表每頁數量；如 theme: { blogPageSize: 8 }。不是搜尋結果數量                        | [列表分頁](/zh-hant/blog/config-blog-list/#page-size)      |
 | theme.tags.enabled                                | boolean / true                              | 標籤入口與標準標籤頁；如 theme: { tags: { enabled: false } }。關閉不刪除文章 tags，也不關閉站內全文搜尋  | [標籤開關](/zh-hant/blog/config-blog-list/#tags-enabled)   |
 | 文章 frontmatter.tags                             | string[]，可省略 / 未設定                   | 用於標籤歸檔與頁面標籤顯示；例值 ['Astro', '隨筆']。不參與目前「相關文章」的相關度計算，也不是搜尋白名單 | [文章欄位](/zh-hant/blog/config-article/#frontmatter)      |
 | `i18n.locales.<locale>.messages.blog.related`     | string / 內建目前語言，簡體中文與英文見下表 | 文章底部相關文章標題，只改文字；例值 '繼續閱讀'                                                          | [文章文字](/zh-hant/blog/config-article/#article-messages) |

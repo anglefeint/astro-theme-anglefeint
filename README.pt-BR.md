@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://demo.anglefeint.com/pt-br/">
-    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint — Matrix / Cyberpunk / Hacker / AI" width="1600" />
+    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint" width="1600" />
   </a>
 </p>
 
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="#ai-assistant">Assistente de IA</a> · <a href="#installation">Instalação</a> · <a href="#setup">Configuração</a> · <a href="#writing">Escrever</a> · <a href="#upgrade">Atualização</a> · <a href="#deployment">Compilação e implantação</a>
+  <a href="#installation">Instalação</a> · <a href="#ai-assistant">Assistente de IA</a> · <a href="#setup">Configuração</a> · <a href="#writing">Escrever</a> · <a href="#upgrade">Atualização</a> · <a href="#deployment">Compilação e implantação</a>
 </p>
 
 <p align="center">
@@ -31,12 +31,6 @@
 </p>
 
 [índice de tutoriais](https://demo.anglefeint.com/pt-br/blog/start-here/) · [referência de configuração](https://demo.anglefeint.com/pt-br/blog/config-reference/)
-
-<a id="ai-assistant"></a>
-
-## Colabore com um assistente de IA
-
-Antes de editar o blog, peça ao assistente de IA que leia o [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md) do novo projeto.
 
 <a id="installation"></a>
 
@@ -52,11 +46,14 @@ npm run dev
 
 Escolha **Yes** para instalar as dependências e abra o endereço exibido no terminal. Se pulou a instalação, execute `npm install` antes de iniciar o servidor. O modelo já inclui instruções para a IA, por isso usamos `--no-ai` para pular as instruções genéricas.
 
+<a id="ai-assistant"></a>
+Antes de editar o blog, peça ao assistente de IA que leia o [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md) do novo projeto.
+
 <a id="setup"></a>
 
 ## 2. Primeira configuração: suas informações
 
-Edite `site` em `src/settings/site.ts` (em projetos antigos de arquivo único, em `src/site.config.ts`). Mantenha os outros campos e importações. Novos blogs ativam WebMCP e ARD por padrão. Em projetos anteriores, adicione cada opção conforme necessário.
+Edite o objeto `site` em `src/settings/site.ts`.
 
 ```ts
 export const site = {
@@ -148,35 +145,24 @@ O tema cria um JPEG de 1200×630 separado para arquivos locais de `ogImage` e `s
 
 ### DL Data
 
-O novo modelo inclui quatro temas editáveis com 45 registros. As atualizações preservam os dados existentes. Cada JSON em `src/settings/dl-data/` reúne registros, visualizações e traduções de um tema. Importe os arquivos em `src/settings/dl-data.ts` e ordene-os em `topics`. Sem tradução, aparece o original.
-
-Após atualizar para uma versão com suporte a temas JSON, você pode conferir e importar os exemplos. Arquivos existentes são ignorados. Reinicie o servidor de desenvolvimento.
-
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
-```
+Cada JSON em `src/settings/dl-data/` define um tópico. Importe os arquivos em `src/settings/dl-data.ts` e ordene o menu em `topics`.
 
 <a id="upgrade"></a>
 
 ## 7. Atualize um blog existente
 
-Salve alterações, por exemplo em commit Git. Pare dev e preview. Na raiz original, confira compatibilidade e depois atualize:
+Salve as alterações e pare os servidores locais. Verifique a compatibilidade antes de atualizar.
 
 ```bash
 npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-O atualizador aceita projetos independentes de esquema 1 com npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) ou Bun (`bun.lock`, com Node.js). Use somente o arquivo de bloqueio correspondente. `--check` apenas verifica. Após uma interrupção, salve as alterações e revise a recuperação antes de confirmar.
+Faça um backup do site. `.anglefeint/backups/` só guarda arquivos de dependências. Se a atualização parar, confira a recuperação com
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
-O atualizador muda a dependência do tema e executa doctor, preservando publicações, configuração pessoal, música, imagens e páginas próprias. Guarda os dois arquivos de dependências em `.anglefeint/backups/`; não é backup integral. Em falha de instalação/verificação, restaura esses arquivos e tenta reinstalar dependências antigas. Não publique `dist/` remanescente após falha.
-
-Estruturas copiadas anteriores a 0.27 exigem criar outro starter, preservar o projeto antigo e migrar conteúdo/recursos pessoais. Não suportam atualização direta no mesmo lugar. Não copie rotas padrão ou implementações de adaptadores antigos.
-
-[Atualizar projeto existente](https://demo.anglefeint.com/pt-br/blog/starter-guide-1-configure-your-site/) · [Guia de atualização](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [Versões](https://github.com/anglefeint/astro-theme-anglefeint/releases)
+[Guia de atualização](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [Versões](https://github.com/anglefeint/astro-theme-anglefeint/releases)
 
 <a id="deployment"></a>
 
@@ -189,13 +175,11 @@ npm run doctor
 npm run preview
 ```
 
-Na primeira implantação estática:
-
 1. Defina `site.url` ou `PUBLIC_SITE_URL` para a URL oficial. Versione conteúdo-fonte, imagens originais e derivados.
 2. Configure `npm run build` como comando e `dist` como pasta publicada. Em envio manual, publique **todo o conteúdo de dist** de uma compilação bem-sucedida.
-3. Inclua `_astro/`, `_agents/`, `.well-known/`, `pagefind/`, `_social/` e textos públicos gerados, não só HTML.
-4. Use a raiz do domínio e roteamento por index de diretórios. Subcaminhos arbitrários ainda exigem adaptação; definir base do Astro não garante suporte integral.
-5. Vincule domínio e HTTPS na hospedagem e confira página inicial, publicações, idiomas, imagens e busca.
+
+3. Use a raiz do domínio e roteamento por index de diretórios. Subcaminhos arbitrários ainda exigem adaptação; definir base do Astro não garante suporte integral.
+4. Vincule domínio e HTTPS na hospedagem e confira página inicial, publicações, idiomas, imagens e busca.
 
 [Publique o blog em seu domínio](https://demo.anglefeint.com/pt-br/blog/starter-guide-deployment/)
 
@@ -216,7 +200,7 @@ Este tema usa a [MIT License](LICENSE).
 
 ## Prévias
 
-![Anglefeint — Four cinematic worlds](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
 

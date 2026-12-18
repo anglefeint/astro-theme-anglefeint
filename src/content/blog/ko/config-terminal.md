@@ -51,7 +51,7 @@ readerTitle은 현재 미사용이며 UI 제목 스위치가 아닙니다. 기�
 
 ## 병합 가능한 한국어 예시
 
-src/site.config.ts의 기존 defineThemeConfig({...})에 합치고 다른 설정을 유지하며 i18n을 중복 생성하지 마세요. 한국어만 덮어쓰며 다른 언어를 자동 변경하지 않습니다. [언어 사전](/ko/blog/config-languages/#fallback)의 대체 규칙을 참고하세요.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ```ts
 i18n: {

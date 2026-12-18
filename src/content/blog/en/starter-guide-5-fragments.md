@@ -8,25 +8,18 @@ updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-From 0.38.0, a system-share button appears beside the chain-link copy button when the browser supports it (usually over HTTPS). Both use the same stable root-feed `#ID` URL as the date link, including on numbered pages. Sharing uses the optional fragment title or the site title; link previews remain those of the feed. Cancellation is silent; other share errors suggest copying. No SDK, account connection or new configuration switch is required. The share labels use `messages.linkActions.share/shareFailed`; existing Fragment copy labels remain unchanged.
-
-This is part 4 of 8. [See the full tutorial sequence](/en/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Look up configuration fields](/en/blog/config-reference/).
-
 A thought, image or code snippet need not become a full article. Fragments lists them chronologically on a dedicated page and offers a recent-content preview on the homepage.
-
-This guide assumes the current integration starter. If an older project lacks these commands or features, follow the upgrade section in [installation](/en/blog/starter-guide-1-configure-your-site/) before continuing.
 
 ## 1. Enable the fragment list
 
-Open `src/site.config.ts` and merge `fragments` into its existing `theme`. Edit matching fields rather than creating another object:
+Edit the existing `theme` object in `src/settings/theme.ts`.
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    pageSize: 20,
-    comments: { enabled: false },
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  pageSize: 20,
+  comments: { enabled: false },
 },
 ```
 
@@ -51,14 +44,6 @@ Without `--locales` or `ANGLEFEINT_LOCALES`, the command creates skeletons of on
 For Chinese only, optionally use `npm run new-fragment -- --locales zh`; use `--locales en,zh` for selected languages. Choose one alternative, not every example. These arguments do not enable languages. Before publication, move unfinished language skeletons outside the fragment content directory.
 
 **Every invocation creates a new fragment.** Edit the original file to continue an existing fragment instead of rerunning creation. No slug argument is needed, and existing files are not overwritten.
-
-The current starter includes `new-fragment`. If an old project lacks the script, first confirm the theme is updated, then use its CLI:
-
-```bash
-npx @anglefeint/astro-theme new-fragment
-```
-
-This is an alternative to the preceding creation command, not a second step for creating “the same” fragment.
 
 ## 3. Replace the placeholder body and keep the ID
 
@@ -86,7 +71,7 @@ To add a title, put `title: 'A small milestone'` in the same frontmatter. Fragme
 
 Lists sort by `pubDate`, newest first, then ID for equal times, not filename. Displayed times use UTC and may differ from the entered local timezone. Editing the body or filename does not change sharing/comment identity; editing the date changes position and pagination.
 
-**Keep the ID after publication.** Duplicates within one language are errors; unrelated fragments must not reuse an ID. Old UUIDs and longer IDs are invalid. Back up original content before addressing compatibility: old IDs, sharing links and comments are not automatically migrated. Bulk ID changes are not ordinary file housekeeping.
+**Keep the ID after publication.** Duplicates within one language are errors; unrelated fragments must not reuse an ID.
 
 Only `.md` under `src/content/fragments/` is collected, not `.mdx`. There is no draft/future-date filter. Neither `draft: true` nor future dates hide content; keep unready fragments outside this directory.
 
@@ -116,8 +101,6 @@ With global mathematics enabled, fragments support inline `$x_1$` and display fo
 
 Normal dev, build and doctor runs, including CI, reuse correct responsive files and automatically prepare missing, stale or modified derivatives. Commit the original images and content. Committing `src/assets/blog/covers/manifest.json` and `generated/` allows reuse across checkouts, but these generated files are not a prerequisite for automatic preparation. Missing originals, unsafe paths and invalid image inputs still fail validation. Do not commit the body while omitting its source images.
 
-**Version note:** Automatic image preparation during normal builds and CI doctor runs requires 0.36.2 or later. With 0.36.1, first run dev or `prepare-covers` to prepare derivatives. Explicit `prepare-covers --check` and configuration sync remain read-only.
-
 ## 5. Homepage preview and pagination
 
 When Fragments is enabled and the current language has content, a pixel avatar appears below the homepage header. It initially previews the latest six fragments. The window has its own six-items-per-page controls: use the arrows, or enter a page number and press Enter or click the return-arrow jump icon. Its blinking block cursor indicates that the number is editable; editing uses the native caret, and reduced motion keeps the decorative cursor static. The short All → link opens the complete list. Additional preview pages load on demand and are cached for that page visit; errors retain the current preview and offer guidance. Without JavaScript, the initial previews and the All link remain available, while paging controls stay hidden.
@@ -135,8 +118,6 @@ https://your-domain.example/zh/fragments/q8Lm3XzP/
 ```
 
 Replace the domain, language and ID. Adding notes or changing page size does not change the detail URL. The page shows one full card, a return-to-feed link and the same comment discussion. Titles are optional: search metadata falls back to readable body text. Actual same-ID translations receive language alternates; missing translations fall back to the language list in the menu. Detail pages have their own canonical URLs and enter the sitemap; this does not guarantee indexing.
-
-Legacy `/zh/fragments/#q8Lm3XzP` links and homepage previews remain supported. Cross-page hash positioning still uses JavaScript and the generated index; direct detail links work without it. Deleted IDs return the normal 404. Do not use numeric pagination URLs as permanent links. Sharing retains the configured site/theme image fallback, not a newly generated per-ID image. Clipboard failures offer a selectable URL, and native sharing depends on browser support.
 
 ## 7. Add a translation of the same fragment
 
@@ -157,17 +138,16 @@ Matching IDs share fragment discussions. Different IDs are not associated merely
 Leave comments off if you only want to publish notes. For reader replies, first follow the [Giscus tutorial](/en/blog/starter-guide-4-giscus-comments/) to prepare a public repository, Discussions, the application and category, obtain real IDs, then merge:
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

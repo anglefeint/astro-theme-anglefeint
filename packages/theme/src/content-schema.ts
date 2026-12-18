@@ -2,7 +2,7 @@ import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { expandTopics } from './project/dl-topics.mjs';
-import { normalizeDataTerminal } from './project/dl-data.mjs';
+import type { Loader } from 'astro/loaders';
 import { THEME_CONFIG } from '@anglefeint/user-config';
 
 const ABSOLUTE_URL_SCHEME_REGEX = /^[a-z][a-z\d+.-]*:/i;
@@ -100,38 +100,25 @@ const fragments = defineCollection({
     }),
 });
 
-const dataTerminal = normalizeDataTerminal(THEME_CONFIG.theme.dlData);
-const embedded =
-  dataTerminal.enabled && dataTerminal.topics
-    ? expandTopics(dataTerminal.topics, dataTerminal.unlisted)
-    : undefined;
-function dataFiles(key: keyof typeof dataTerminal.content, pattern: string, name: string) {
-  const base = dataTerminal.content[key];
-  const files = glob({ base, pattern });
+const { enabled, topics } = THEME_CONFIG.theme.dlData;
+const topicData = enabled ? expandTopics(topics) : undefined;
+
+function dataFiles(key: 'records' | 'atlas' | 'knowledge', name: string): Loader {
   return {
     name,
-    async load(context: Parameters<typeof files.load>[0]) {
-      if (!dataTerminal.enabled) {
-        context.store.clear();
-        return;
+    async load({ store, parseData }) {
+      store.clear();
+      for (const entry of topicData?.[key] ?? []) {
+        const id = 'recordId' in entry ? entry.recordId : entry.id;
+        const data = await parseData({ id, data: entry });
+        store.set({ id, data });
       }
-      if (embedded) {
-        context.store.clear();
-        for (const entry of embedded[key]) {
-          const id = 'recordId' in entry ? entry.recordId : entry.id;
-          const data = await context.parseData({ id, data: entry });
-          context.store.set({ id, data });
-        }
-        return;
-      }
-      await files.load(context);
     },
   };
 }
 
-// Curator-owned records: no remote fetching, copying or account dependency.
 const dlData = defineCollection({
-  loader: dataFiles('records', '**/*.md', 'anglefeint-data-records'),
+  loader: dataFiles('records', 'anglefeint-data-records'),
   schema: z.object({
     recordId: z.string().regex(/^AF-\d{6}$/),
     title: z.string().min(1),
@@ -192,7 +179,7 @@ const dlData = defineCollection({
 
 // Optional curator-owned atlas declarations use the same static content pipeline.
 const dlAtlas = defineCollection({
-  loader: dataFiles('atlas', '**/*.json', 'anglefeint-data-atlas'),
+  loader: dataFiles('atlas', 'anglefeint-data-atlas'),
   schema: z.object({
     id: z.string().regex(/^[a-z][a-z0-9-]*$/),
     category: z.string().regex(/^[a-z][a-z0-9-]*$/),
@@ -245,7 +232,7 @@ const dlAtlas = defineCollection({
   }),
 });
 const dlKnowledge = defineCollection({
-  loader: dataFiles('knowledge', '**/*.json', 'anglefeint-data-knowledge'),
+  loader: dataFiles('knowledge', 'anglefeint-data-knowledge'),
   schema: z.object({
     id: z.string(),
     entities: z.array(

@@ -8,11 +8,9 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
-Dies ist Teil 7 von 8 der Einführung. [Reihenfolge aller Tutorials](/de/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Konfiguration nach Feldern](/de/blog/config-reference/).
-
 Du kannst zunächst nur in einer Sprache schreiben und später Übersetzungen hinzufügen. Das Theme bietet mehrsprachige Oberfläche und Routen, übersetzt aber keine Artikel. Sprache aktivieren, Oberflächentext ändern und eine Übersetzung veröffentlichen sind drei unterschiedliche Schritte.
 
-Vereinige sämtliche folgenden Einstellungen mit dem vorhandenen `defineThemeConfig({...})` in `src/site.config.ts`. Erhalte `i18n` und persönliche Einstellungen, ohne gleichnamige Objekte doppelt hinzuzufügen.
+Die Beispiele zeigen vollständige Pfade. Ändere im exportierten Objekt nur die benötigten Felder. Arrays werden vollständig ersetzt. [Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ## 1. Benötigte Sprachen auswählen
 

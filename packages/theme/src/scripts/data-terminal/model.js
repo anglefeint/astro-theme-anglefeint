@@ -40,14 +40,6 @@ export function primaryCategory(record) {
 export function categories(records) {
   return [...new Set(records.flatMap((record) => record.directories || [record.category]))].sort();
 }
-// Withdrawn public works retain identities/URLs but leave ordinary discovery.
-
-export function activeRecords(records, currentId) {
-  return records.filter(
-    (record) => !record.directories || record.directories.length || record.recordId === currentId
-  );
-}
-
 export function recordText(record) {
   return [
     record.recordId,
@@ -78,11 +70,10 @@ export function recordText(record) {
  * @returns {T[]}
  */
 export function visibleRecords(records, state) {
-  const available = activeRecords(records, state.currentId);
   let matches =
     state.mode === 'search'
       ? (state.searchResults ?? [])
-      : available.filter(
+      : records.filter(
           (r) =>
             !state.category ||
             (state.category === 'user-' && r.personal) ||
@@ -155,9 +146,8 @@ export function runCommand(records, state, input, random) {
       return openRecord(records, state, arg);
     }
     case 'random': {
-      const available = activeRecords(records);
-      const previous = available.find((r) => r.recordId === state.currentId);
-      const current = pickOther(available, previous, random);
+      const previous = records.find((r) => r.recordId === state.currentId);
+      const current = pickOther(records, previous, random);
       if (!current) {
         return fail(state, 'empty');
       }

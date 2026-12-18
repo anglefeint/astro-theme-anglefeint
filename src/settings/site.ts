@@ -10,9 +10,8 @@ export const site = {
   url: 'https://demo.anglefeint.com',
   description:
     'A lightweight Astro theme with four cinematic atmospheres: Matrix, Cyberpunk, Hacker and AI.',
-  tagline: '',
 } satisfies NonNullable<ThemeConfigInput['site']>;
 
-export const analytics = { googleAnalyticsId: '' } satisfies NonNullable<
-  ThemeConfigInput['analytics']
->;
+export const analytics = {
+  // googleAnalyticsId: 'G-XXXXXXXXXX',
+} satisfies NonNullable<ThemeConfigInput['analytics']>;

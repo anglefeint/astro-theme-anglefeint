@@ -8,7 +8,7 @@ import { renderSocialImage } from './render.mjs';
 
 export const prerender = true;
 export const getStaticPaths: GetStaticPaths = async () => {
-  if (!THEME.FRAGMENTS.enabled || !THEME.SOCIAL_IMAGE.ENABLED) return [];
+  if (!THEME.fragments.enabled || !THEME.socialImage.enabled) return [];
   const paths = new Map();
   for (const entry of await getCollection('fragments')) {
     const locale = entry.id.split('/')[0];

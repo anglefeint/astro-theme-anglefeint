@@ -2,9 +2,9 @@
 tags: ['anglefeint', 'config']
 title: 'Configuration Reference: Decoder'
 subtitle: 'Standalone and embedded tools, localized messages, reading cards and fixed processing limits.'
-description: 'Decoder settings and exact defaults, including all tool messages, custom reading cards, unused About labels and algorithm boundaries.'
+description: 'Decoder settings and exact defaults, including all tool messages, custom reading cards and algorithm boundaries.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -29,8 +29,6 @@ For the config location, see [Installation and site identity](/en/blog/starter-g
 | Reading cards / tribute          | Yes                        | No                                               |
 | Shared internal tool text        | messages.decoder           | messages.decoder                                 |
 | Title and entry text             | messages.decoderPage, etc. | About sidebar.decryptor / modals.decryptor.title |
-
-About's old header, keysLabel, currentPassphraseLabel, masterKeyLabel and transientKeyLabel remain type-accepted but are not read by the current Decoder. See [About tool fields](/en/blog/config-about/#modal-fields). They do not change this page.
 
 <a id="text-messages"></a>
 
@@ -202,7 +200,7 @@ All default cards follow in their actual order. Blank author/year cells mean uns
 
 ## Configuration example to merge
 
-Use existing `defineThemeConfig({...})` in `src/site.config.ts`, retaining imports, exports and personal settings without duplicating theme or i18n. This overrides only Chinese. Other languages retain their settings and fallback; see the [language tutorial](/en/blog/starter-guide-languages/).
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableDecoderPage: true },
@@ -246,4 +244,4 @@ i18n: {
 - **Networking and privacy:** Decoding makes no RPC requests and uploads no input. Modules, styles, images and site analytics may still use the network. “Local processing” does not make the full page offline-capable. Copying depends on clipboard support; exports contain original inputs/outputs of current steps.
 - **Interface defaults:** Starts in text mode with auto-detection; ecosystem defaults EVM and Bitcoin network Mainnet. No public defaultTask, defaultFormat, maxSteps, RPC URL, supported-chain list, sample-input list or background switch exists. Reduced motion follows system preference.
 
-All Decoder fields here have consumers; there are no additional Decoder compatibility settings to fill. Unused About legacy fields are identified above. Text fields control display, not algorithms. Return to the [configuration index](/en/blog/config-reference/).
+Text fields control display, not algorithms. Return to the [configuration index](/en/blog/config-reference/).

@@ -1,8 +1,10 @@
 import { normalizeDataTerminal } from './dl-data.mjs';
 import { deepMerge } from '../utils/merge.ts';
 import type { ThemeConfig, ThemeConfigInput, AboutConfig } from './schema.ts';
-import { DEFAULT_SHARE_PLATFORMS, normalizeSharePlatforms } from '../utils/share-platforms.ts';
 import { validateBlogPageSize } from '../utils/blog-pagination.ts';
+
+const SHARE_PLATFORMS = ['x', 'telegram', 'email'] as const;
+export type SharePlatform = (typeof SHARE_PLATFORMS)[number];
 
 export const DEFAULT_ABOUT_CONFIG: AboutConfig = {
   metaLine: '$ profile booted | mode: builder',
@@ -44,10 +46,6 @@ export const DEFAULT_ABOUT_CONFIG: AboutConfig = {
     contactEmailLabel: 'email',
   },
   modals: {
-    dlData: {
-      title: 'Downloading...',
-      subtitle: 'Critical Data',
-    },
     ai: {
       title: 'AI',
       lines: [
@@ -66,11 +64,6 @@ export const DEFAULT_ABOUT_CONFIG: AboutConfig = {
     },
     decryptor: {
       title: 'Hacker Decryptor',
-      header: 'Calculating Hashes',
-      keysLabel: 'keys tested',
-      currentPassphraseLabel: 'Current passphrase:',
-      masterKeyLabel: 'Master key',
-      transientKeyLabel: 'Transient key',
     },
     help: {
       title: 'Help',
@@ -101,10 +94,14 @@ export const DEFAULT_ABOUT_CONFIG: AboutConfig = {
   },
 };
 
-const defaultThemeConfig: ThemeConfig = {
+export const diagnosticRequestLimit = { sample: 150, full: 3000 } as const;
+
+export const defaultThemeConfig: ThemeConfig = {
   analytics: { googleAnalyticsId: '' },
   site: {
     ogImage: '',
+    hosting: { utf8: true },
+    aiDiagnostics: { timeoutMs: 10000, samplePerLocale: 1 },
     webMcp: { enabled: false },
     ard: { enabled: false },
     title: 'My Blog',
@@ -123,14 +120,17 @@ const defaultThemeConfig: ThemeConfig = {
     contactIcon: '',
     enableAboutPage: true,
     enableDecoderPage: true,
-    dlData: normalizeDataTerminal(),
+    dlData: { enabled: true, defaultTopic: '', topics: [] },
     fragments: { enabled: false, pageSize: 20, comments: { enabled: false } },
     tags: { enabled: true },
     math: { enabled: true },
     toc: { enabled: true },
-    search: { enabled: true, sources: { articles: true, fragments: true, dlData: true } },
+    search: {
+      enabled: true,
+      sources: { articles: true, fragments: true, dlData: true },
+    },
     socialImage: { enabled: true },
-    sharing: { platforms: [...DEFAULT_SHARE_PLATFORMS] },
+    sharing: { platforms: [...SHARE_PLATFORMS] },
     pagination: {
       windowSize: 7,
       showJumpThreshold: 12,
@@ -279,10 +279,6 @@ const defaultThemeConfig: ThemeConfig = {
             contactEmailLabel: 'e-mail',
           },
           modals: {
-            dlData: {
-              title: 'Baixando…',
-              subtitle: 'Dados importantes',
-            },
             ai: {
               title: 'AI',
               lines: [
@@ -301,11 +297,6 @@ const defaultThemeConfig: ThemeConfig = {
             },
             decryptor: {
               title: 'Hacker Decryptor',
-              header: 'Calculando hashes',
-              keysLabel: 'chaves testadas',
-              currentPassphraseLabel: 'Frase-senha atual:',
-              masterKeyLabel: 'Chave mestra',
-              transientKeyLabel: 'Chave temporária',
             },
             help: {
               title: 'Ajuda',
@@ -385,10 +376,6 @@ const defaultThemeConfig: ThemeConfig = {
             contactEmailLabel: 'E-Mail',
           },
           modals: {
-            dlData: {
-              title: 'Download läuft…',
-              subtitle: 'Wichtige Daten',
-            },
             ai: {
               title: 'AI',
               lines: [
@@ -407,11 +394,6 @@ const defaultThemeConfig: ThemeConfig = {
             },
             decryptor: {
               title: 'Hacker Decryptor',
-              header: 'Hashes werden berechnet',
-              keysLabel: 'getestete Schlüssel',
-              currentPassphraseLabel: 'Aktuelle Passphrase:',
-              masterKeyLabel: 'Hauptschlüssel',
-              transientKeyLabel: 'Temporärer Schlüssel',
             },
             help: {
               title: 'Hilfe',
@@ -491,10 +473,6 @@ const defaultThemeConfig: ThemeConfig = {
             contactEmailLabel: 'электронную почту',
           },
           modals: {
-            dlData: {
-              title: 'Загрузка…',
-              subtitle: 'Важные данные',
-            },
             ai: {
               title: 'AI',
               lines: [
@@ -513,11 +491,6 @@ const defaultThemeConfig: ThemeConfig = {
             },
             decryptor: {
               title: 'Hacker Decryptor',
-              header: 'Вычисление хешей',
-              keysLabel: 'ключей проверено',
-              currentPassphraseLabel: 'Текущая парольная фраза:',
-              masterKeyLabel: 'Главный ключ',
-              transientKeyLabel: 'Временный ключ',
             },
             help: {
               title: 'Помощь',
@@ -597,10 +570,6 @@ const defaultThemeConfig: ThemeConfig = {
             contactEmailLabel: '電子郵件聯絡',
           },
           modals: {
-            dlData: {
-              title: '下載中…',
-              subtitle: '重要資料',
-            },
             ai: {
               title: 'AI',
               lines: [
@@ -619,11 +588,6 @@ const defaultThemeConfig: ThemeConfig = {
             },
             decryptor: {
               title: 'Hacker Decryptor',
-              header: '計算雜湊值',
-              keysLabel: '已測試金鑰',
-              currentPassphraseLabel: '目前通行片語：',
-              masterKeyLabel: '主金鑰',
-              transientKeyLabel: '暫時金鑰',
             },
             help: {
               title: '說明',
@@ -664,18 +628,32 @@ const defaultThemeConfig: ThemeConfig = {
   },
 };
 
+function normalizeSharePlatforms(value: unknown): SharePlatform[] {
+  if (
+    !Array.isArray(value) ||
+    value.length === 0 ||
+    value.some((platform) => !SHARE_PLATFORMS.includes(platform)) ||
+    new Set(value).size !== value.length
+  ) {
+    throw new Error(
+      'theme.sharing.platforms must be a non-empty array of unique x, telegram or email values.'
+    );
+  }
+  return [...value];
+}
+
 export function defineThemeConfig(config: ThemeConfigInput): ThemeConfig {
-  const merged = deepMerge(defaultThemeConfig, config);
+  const merged = deepMerge(structuredClone(defaultThemeConfig), config);
   for (const key of ['webMcp', 'ard'] as const) {
     if (typeof merged.site[key]?.enabled !== 'boolean')
       throw new Error(`site.${key}.enabled must be a boolean`);
   }
-  if (merged.site.hosting?.utf8 !== undefined && typeof merged.site.hosting.utf8 !== 'boolean')
+  if (typeof merged.site.hosting?.utf8 !== 'boolean')
     throw new Error('site.hosting.utf8 must be a boolean');
   validateBlogPageSize(merged.theme.blogPageSize);
   merged.theme = {
     ...merged.theme,
-    sharing: { platforms: normalizeSharePlatforms(merged.theme.sharing?.platforms) },
+    sharing: { platforms: normalizeSharePlatforms(merged.theme.sharing.platforms) },
     dlData: normalizeDataTerminal(merged.theme.dlData),
   };
   return merged;

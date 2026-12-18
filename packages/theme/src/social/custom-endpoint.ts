@@ -27,7 +27,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   };
   await add(THEME_CONFIG.site.ogImage?.trim());
   for (const collection of ['blog', 'fragments'] as const) {
-    if (collection === 'fragments' && !THEME.FRAGMENTS.enabled) continue;
+    if (collection === 'fragments' && !THEME.fragments.enabled) continue;
     for (const entry of await getCollection(collection)) {
       if (ENABLED_LOCALES.includes(entry.id.split('/')[0]))
         await add(entry.data.ogImage, entry.filePath);

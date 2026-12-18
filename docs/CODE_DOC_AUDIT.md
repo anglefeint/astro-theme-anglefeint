@@ -1,16 +1,6 @@
----
-doc_id: code_doc_audit
-doc_role: reference
-doc_purpose: Dated evidence and dispositions for code-first documentation audits and subsequent feature changes.
-doc_scope: [docs, architecture, config, routing, visual-system, validation]
-update_triggers:
-  [doc-process-change, architecture-change, config-change, routing-change, script-change]
-source_of_truth: false
-audience: [agent, maintainer]
-depends_on: [docs/DOC_SYNC_WORKFLOW.md, docs/ARCHITECTURE.md, docs/VISUAL_SYSTEMS.md, anglefeint.md]
----
-
 # 代码与文档核对记录：2026-09-14
+
+> Archived evidence. For current guidance see [the architecture map](ARCHITECTURE.md).
 
 ## 2026-12-16 Rendering test references
 

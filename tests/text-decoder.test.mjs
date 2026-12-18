@@ -1,12 +1,7 @@
-import { numericRevealDuration } from '../packages/theme/src/scripts/effects/numeric-reveal-timing.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Buffer } from 'node:buffer';
-import {
-  decodeText,
-  DECODER_INPUT_LIMIT,
-  estimateDecoderDuration,
-} from '../packages/theme/src/scripts/about/modal-decryptor.js';
+import { decodeText, DECODER_INPUT_LIMIT } from '../packages/theme/src/scripts/decoder/text.js';
 
 test('Base64 and Base64URL decode UTF-8, padding and whitespace', () => {
   const value = '你好、世界 👩🏽‍💻\nFollow the white rabbit.';
@@ -49,30 +44,6 @@ test('text decoder rejects binary, bad padding, invalid UTF-8 and excessive inpu
   assert.throws(() => decodeText('a'.repeat(DECODER_INPUT_LIMIT + 1)), /tooLong/);
 });
 
-test('animation duration uses bounded input-size buckets', () => {
-  for (const [length, min, max] of [
-    [1, 1500, 1800],
-    [128, 1500, 1800],
-    [129, 1800, 2400],
-    [2048, 1800, 2400],
-    [2049, 2400, 3000],
-    [DECODER_INPUT_LIMIT, 2400, 3000],
-  ]) {
-    assert.equal(
-      estimateDecoderDuration(length, () => 0),
-      min
-    );
-    assert.equal(
-      estimateDecoderDuration(length, () => 1),
-      max
-    );
-    assert.equal(
-      estimateDecoderDuration(length, () => 0.5),
-      (min + max) / 2
-    );
-  }
-});
-
 test('Unicode escapes decode without executing code and validate surrogate pairs', () => {
   assert.equal(decodeText('\\u4F60\\u597D \\u{1F407}', 'unicode').text, '你好 🐇');
   assert.equal(decodeText('\\uD83D\\uDC07\\n\\x41', 'unicode').text, '🐇\nA');
@@ -107,25 +78,4 @@ test('JWT decodes objects without treating a signature as verified', () => {
   for (const value of ['a.b', 'a.b.c.d', 'e30.W10.x', 'e30.bm90LWpzb24.x']) {
     assert.throws(() => decodeText(value, 'jwt'), /invalid/);
   }
-});
-
-test('shared numeric timing supports custom ranges, fixed values and bounded invalid options', () => {
-  assert.equal(
-    numericRevealDuration({ rangeMs: [2000, 4000], inputLength: 1, random: () => 0 }),
-    2000
-  );
-  assert.equal(
-    numericRevealDuration({ rangeMs: [2000, 4000], inputLength: 16384, random: () => 1 }),
-    4000
-  );
-  assert.equal(
-    numericRevealDuration({ rangeMs: [4000, 2000], inputLength: 16384, random: () => 1 }),
-    4000
-  );
-  assert.equal(numericRevealDuration({ rangeMs: [1700, 1700] }), 1700);
-  assert.equal(
-    numericRevealDuration({ rangeMs: [-5, 20000], inputLength: 16384, random: () => 5 }),
-    10000
-  );
-  assert.equal(numericRevealDuration({ rangeMs: null, random: () => NaN }), 1650);
 });

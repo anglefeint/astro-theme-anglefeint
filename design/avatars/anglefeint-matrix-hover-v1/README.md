@@ -1,12 +1,3 @@
----
-doc_id: anglefeint_matrix_avatar_hover_v1_sources
-doc_role: reference
-doc_purpose: Preserve the Matrix avatar eye-smile hover reaction and its source frames.
-doc_scope: [visual-system]
-update_triggers: [visual-change]
-source_of_truth: false
----
-
 # Matrix hover reaction: stop, turn and smile with eyes
 
 This is a separate reaction for the approved right-facing typing character. The character stops typing, straightens, turns toward the viewer and smiles using only the eyes. The face has no mouth. Original idle and mirrored avatar archives remain unchanged.

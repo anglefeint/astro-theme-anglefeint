@@ -1,17 +1,13 @@
 import assert from 'node:assert/strict';
 
-import { inspectIntegrationProject } from '../packages/theme/src/scaffold/upgrade.mjs';
+import { inspectIntegrationProject } from '../packages/theme/src/upgrade/compatibility.mjs';
 import { execFile } from 'node:child_process';
 import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { buildStarterPackage } from './starter-package.mjs';
-import {
-  STARTER_MANAGED_FILES,
-  STARTER_OBSOLETE_FILES,
-  starterSourcePath,
-} from './starter-manifest.mjs';
+import { STARTER_MANAGED_FILES, starterSourcePath } from './starter-manifest.mjs';
 import { checkReadmeLinks } from './check-readme-links.mjs';
 import { checkStarterGuidance } from './check-starter-guidance.mjs';
 import { articleAlternateFixtures } from './check-article-alternates.mjs';
@@ -74,24 +70,10 @@ try {
     await mkdir(path.dirname(path.join(project, file)), { recursive: true });
     await cp(path.join(root, starterSourcePath(file)), path.join(project, file));
   }
-  for (const file of STARTER_OBSOLETE_FILES) {
-    await rm(path.join(project, file), { force: true });
-  }
-  for (const file of [
-    'src/pages/index.astro',
-    'src/pages/[lang]/about.astro',
-    'src/site.config.defaults.ts',
-    'src/config/theme.ts',
-    'src/i18n/runtime.ts',
-    'scripts/sync-adapters.mjs',
-  ]) {
-    await assert.rejects(read(file), { code: 'ENOENT' }, `Thin starter must not copy ${file}`);
-  }
   assert.equal(
     await read('src/site.config.ts'),
     await readFile(path.join(root, starterSourcePath('src/site.config.ts')), 'utf8')
   );
-  const oldConfig = await read('src/site.config.ts');
   assert.doesNotMatch(await read('src/site.config.ts'), /demo\.anglefeint\.com/);
   await checkReadmeLinks(
     project,
@@ -125,6 +107,27 @@ try {
     false
   );
   assert.equal((await inspectIntegrationProject(project)).anglefeint.projectSchema, 1);
+  if (smokeBuild) {
+    console.log('Building the unmodified starter with the packed theme...');
+    await npm(['run', 'check:no-build']);
+    await npm(['run', 'build']);
+    for (const page of ['index', 'en/index', 'en/blog/index', 'zh/index']) {
+      assert.match(await read('dist/' + page + '.html'), /<html\b/i);
+    }
+  } else {
+    await checkScaffolding();
+  }
+  console.log('Installed starter validation passed.');
+} catch (error) {
+  console.error(error.stdout || '');
+  console.error(error.stderr || '');
+  throw error;
+} finally {
+  await rm(temp, { recursive: true, force: true });
+}
+
+async function checkScaffolding() {
+  const oldConfig = await read('src/site.config.ts');
   await npm(['exec', '--', 'astro-theme', 'prepare-covers']);
   await npm(['run', 'new-fragment']);
   const fragmentFiles = await readdir(path.join(project, 'src/content/fragments/en'));
@@ -190,6 +193,16 @@ try {
   assert.match(await read('src/content/blog/fr/explicit-locale.md'), /pubDate:/);
   await assert.rejects(npm(['run', 'new-post', '--', 'unsafe-locale', '--locales', '../outside']));
   await writeFile(path.join(project, 'src/site.config.ts'), oldConfig);
+  if (!fullMatrix) {
+    return;
+  }
+  await prepareBuildFixtures();
+  await checkLocales();
+  await checkDisabledFeatures();
+  await checkMusicAndFragments(fragmentFiles, fragmentBefore);
+}
+
+async function prepareBuildFixtures() {
   await npm(['run', 'new-post', '--', 'partial-translation', '--locales', 'zh']);
   for (const [slug, locales] of articleAlternateFixtures) {
     await npm(['run', 'new-post', '--', slug, '--locales', locales.join(',')]);
@@ -199,27 +212,6 @@ try {
     '---\ntitle: Search exclusion test\ndescription: Excluded article\npubDate: 2026-01-01\nsearch: false\n---\nThis must not be indexed.\n'
   );
 
-  if (fullMatrix || smokeBuild) {
-    await prepareBuildFixtures();
-    await checkLocales();
-    if (fullMatrix) {
-      await checkDisabledFeatures();
-      await checkMusicAndFragments(fragmentFiles, fragmentBefore);
-    }
-  }
-  console.log(
-    'Installed integration starter CLI, protected-source and requested build checks passed.'
-  );
-} catch (error) {
-  console.error(error.stdout || '');
-  console.error(error.stderr || '');
-  throw error;
-} finally {
-  // Only remove the exact temporary directory created above.
-  await rm(temp, { recursive: true, force: true });
-}
-
-async function prepareBuildFixtures() {
   await writeFile(
     path.join(project, 'src/content/blog/en/guest-author.md'),
     '---\ntitle: Guest author fixture\ndescription: Guest byline\npubDate: 2026-01-01\nauthor: Guest Writer\n---\n## Guest section\n\nGuest text.\n'
@@ -255,30 +247,29 @@ async function prepareBuildFixtures() {
   await sharp(path.join(project, customCover))
     .png()
     .toFile(path.join(project, 'public/share-test.png'));
-  if (smokeBuild) {
-    for (const [id, override] of [
-      ['Share001', 'ogImage: /share-test.png'],
-      ['Share002', ''],
-    ]) {
-      await writeFile(
-        path.join(project, 'src/content/fragments/en', id + '.md'),
-        `---\nid: '${id}'\npubDate: 2026-01-01\ntitle: Share test\n${override}\n---\n![Body only](/share-test.jpg)\n\nBody text.\n`
-      );
-    }
+  for (const [id, override] of [
+    ['Share001', 'ogImage: /share-test.png'],
+    ['Share002', ''],
+  ]) {
+    await writeFile(
+      path.join(project, 'src/content/fragments/en', id + '.md'),
+      `---\nid: '${id}'\npubDate: 2026-01-01\ntitle: Share test\n${override}\n---\n![Body only](/share-test.jpg)\n\nBody text.\n`
+    );
   }
 }
 async function checkLocales() {
-  for (const locale of smokeBuild ? ['en'] : ['en', 'zh', 'pt-br', 'de', 'ru', 'zh-hant']) {
+  for (const locale of ['en', 'zh', 'pt-br', 'de', 'ru', 'zh-hant']) {
     const creditedImages = new Map();
-    for (const mode of smokeBuild ? ['always'] : ['always', 'never']) {
-      await setConfig(buildSettings(locale, mode, smokeBuild));
+    for (const mode of ['always', 'never']) {
+      const checkCards = locale === 'en' && mode === 'always';
+      await setConfig(buildSettings(locale, mode, checkCards));
       console.log(`Building installed starter: default=${locale}, prefix=${mode}`);
       await rm(path.join(project, 'dist'), { recursive: true, force: true });
       await npm(['run', 'build']);
 
       await checkInstalledOutput(
         { project, root, read },
-        { locale, mode, smokeBuild, creditedImages }
+        { locale, mode, checkCards, creditedImages }
       );
     }
   }
@@ -340,7 +331,7 @@ async function checkMusicAndFragments(fragmentFiles, fragmentBefore) {
   const fragmentId = fragmentsHtml.match(/data-fragment-id="([^"]+)"/)?.[1];
   assert.equal(fragmentIndex.version, 1);
   assert.equal(fragmentIndex.pages[fragmentId], 1);
-  assert.ok(fragmentsHtml.includes(`href="/en/fragments/#${fragmentId}"`));
+  assert.ok(fragmentsHtml.includes(`href="/en/fragments/${fragmentId}/"`));
   assert.doesNotMatch(fragmentsHtml, /data-fragment-comments/);
   assert.match(await read('dist/en/index.html'), /href="\/en\/fragments\/"/);
   assert.equal(await read(`src/content/fragments/en/${fragmentFiles[0]}`), fragmentBefore);

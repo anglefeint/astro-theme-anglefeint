@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://demo.anglefeint.com/de/">
-    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint — Matrix / Cyberpunk / Hacker / AI" width="1600" />
+    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint" width="1600" />
   </a>
 </p>
 
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="#ai-assistant">KI-Assistent</a> · <a href="#installation">Installation</a> · <a href="#setup">Einrichtung</a> · <a href="#writing">Beiträge</a> · <a href="#upgrade">Upgrade</a> · <a href="#deployment">Build und Deployment</a>
+  <a href="#installation">Installation</a> · <a href="#ai-assistant">KI-Assistent</a> · <a href="#setup">Einrichtung</a> · <a href="#writing">Beiträge</a> · <a href="#upgrade">Upgrade</a> · <a href="#deployment">Build und Deployment</a>
 </p>
 
 <p align="center">
@@ -31,12 +31,6 @@
 </p>
 
 [Tutorial-Übersicht](https://demo.anglefeint.com/de/blog/start-here/) · [Konfigurationsreferenz](https://demo.anglefeint.com/de/blog/config-reference/)
-
-<a id="ai-assistant"></a>
-
-## Mit einem KI-Assistenten zusammenarbeiten
-
-Bitte deinen KI-Assistenten vor der ersten Änderung, [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md) im neuen Projekt zu lesen.
 
 <a id="installation"></a>
 
@@ -52,11 +46,14 @@ npm run dev
 
 Wähle **Yes**, um die Abhängigkeiten zu installieren, und öffne die URL im Terminal. Falls du die Installation übersprungen hast, führe vor dem Start `npm install` aus. Die Vorlage enthält eigene KI-Hinweise. Mit `--no-ai` entfallen die allgemeinen Hinweise.
 
+<a id="ai-assistant"></a>
+Bitte deinen KI-Assistenten vor der ersten Änderung, [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md) im neuen Projekt zu lesen.
+
 <a id="setup"></a>
 
 ## 2. Ersteinrichtung: eigene Angaben
 
-Bearbeite `site` in `src/settings/site.ts` (bei älteren Einzeldatei-Projekten in `src/site.config.ts`). Behalte andere Felder und Importe bei. Neue Blogs aktivieren WebMCP und ARD standardmäßig. In älteren Projekten kannst du beide Optionen einzeln hinzufügen.
+Bearbeite das Objekt `site` in `src/settings/site.ts`.
 
 ```ts
 export const site = {
@@ -148,35 +145,24 @@ Für lokale Dateien in `ogImage` und `site.ogImage` erzeugt das Theme ein separa
 
 ### DL Data
 
-Die neue Vorlage enthält vier bearbeitbare Themen mit 45 Einträgen. Updates lassen dein Archiv unverändert. Jede JSON-Datei in `src/settings/dl-data/` enthält die Einträge, Ansichten und Übersetzungen eines Themas. Importiere die Dateien in `src/settings/dl-data.ts` und lege die Reihenfolge in `topics` fest. Fehlt eine Übersetzung, erscheint der Originaltext.
-
-Nach dem Update auf eine Version mit JSON-Themen kannst du die Beispiele prüfen und bei Bedarf importieren. Vorhandene Dateien werden übersprungen. Starte den Entwicklungsserver neu.
-
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
-```
+Jede JSON-Datei in `src/settings/dl-data/` enthält ein Thema. Importiere die Dateien in `src/settings/dl-data.ts` und bestimme die Menüfolge über `topics`.
 
 <a id="upgrade"></a>
 
 ## 7. Bestehenden Blog aktualisieren
 
-Sichere Änderungen, etwa per Git-Commit. Stoppe dev und preview und prüfe im bisherigen Projektstamm Kompatibilität vor dem Update:
+Speichere deine Änderungen und stoppe lokale Server. Prüfe vor dem Update die Kompatibilität.
 
 ```bash
 npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-Der Updater unterstützt eigenständige Schema-1-Projekte mit npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) oder Bun (`bun.lock`, Laufzeit Node.js). Verwende genau eine passende Sperrdatei. `--check` prüft nur. Sichere nach einem Abbruch deine Änderungen und prüfe die Wiederherstellung vor der Bestätigung.
+Sichere die Website separat. `.anglefeint/backups/` enthält nur Abhängigkeitsdateien. Prüfe bei einem Abbruch die Wiederherstellung mit
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
-Der Upgrader aktualisiert die Abhängigkeit und startet doctor; Artikel, Konfiguration, Musik, Bilder und eigene Seiten bleiben. Beide Abhängigkeitsdateien werden unter `.anglefeint/backups/` gesichert, kein vollständiges Backup. Bei Installations-/Prüffehlern stellt er sie wieder her und versucht alte Pakete erneut zu installieren. Veröffentliche nach Fehlern kein Rest-`dist/`.
-
-Kopierte Gerüste vor 0.27 benötigen einen neuen Starter unter Erhalt des alten Projekts und Migration persönlicher Inhalte/Ressourcen, kein direktes Upgrade. Kopiere keine alten Standardrouten oder Adapterimplementierungen.
-
-[Vorhandene Projekte aktualisieren](https://demo.anglefeint.com/de/blog/starter-guide-1-configure-your-site/) · [Upgrade-Anleitung](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases)
+[Upgrade-Anleitung](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases)
 
 <a id="deployment"></a>
 
@@ -189,13 +175,11 @@ npm run doctor
 npm run preview
 ```
 
-Beim ersten statischen Deployment:
-
 1. Setze `site.url` oder `PUBLIC_SITE_URL` auf die öffentliche Adresse. Committe Inhalte, Originalbilder und Varianten.
 2. Hosting-Befehl `npm run build`, Ausgabe `dist`. Bei manuellem Upload den **gesamten Inhalt eines erfolgreichen dist-Builds** hochladen.
-3. Erhalte `_astro/`, `_agents/`, `.well-known/`, `pagefind/`, `_social/` und öffentliche Texte. Nicht nur HTML hochladen.
-4. Im Domain-Stamm mit Verzeichnis-index-Routen bereitstellen. Beliebige Unterpfade brauchen weitere Anpassungen; Astro base allein genügt nicht.
-5. Verbinde Domain und HTTPS im Hosting und prüfe Startseite, Artikel, Sprachen, Bilder und Suche.
+
+3. Im Domain-Stamm mit Verzeichnis-index-Routen bereitstellen. Beliebige Unterpfade brauchen weitere Anpassungen; Astro base allein genügt nicht.
+4. Verbinde Domain und HTTPS im Hosting und prüfe Startseite, Artikel, Sprachen, Bilder und Suche.
 
 [Auf der eigenen Domain veröffentlichen](https://demo.anglefeint.com/de/blog/starter-guide-deployment/)
 
@@ -216,7 +200,7 @@ Dieses Theme steht unter der [MIT License](LICENSE).
 
 ## Vorschau
 
-![Anglefeint — Four cinematic worlds](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
 

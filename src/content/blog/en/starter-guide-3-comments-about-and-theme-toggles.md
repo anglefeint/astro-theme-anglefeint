@@ -8,11 +8,9 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-This is part 5 of 8. [See the full tutorial sequence](/en/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Look up configuration fields](/en/blog/config-reference/).
-
 Once the blog runs, start with the area you want to change. You need not fill every field or copy all examples.
 
-Merge TypeScript fragments into the existing `defineThemeConfig({...})` in `src/site.config.ts`. Keep only one `theme`, one `i18n` and one `social` per object. Edit matching fields, retaining other personal settings. Objects merge with defaults; arrays replace entire arrays, so include all links, tracks or entries you want to retain.
+Examples show full setting paths. Edit the fields inside the corresponding export and keep its other values. Arrays are replaced in full. [Where to edit settings](/en/blog/config-reference/#settings-files)
 
 This is a task-oriented guide to common settings, not the complete field dictionary. Find your target area and read its section.
 
@@ -21,12 +19,11 @@ This is a task-oriented guide to common settings, not the complete field diction
 See [installation and personal information](/en/blog/starter-guide-1-configure-your-site/) for the distinction between site name, homepage title and introduction. These settings adjust prompt sections and interactions:
 
 ```ts
-theme: {
-  home: {
-    showInitialize: true,
-    showFollow: true,
-    showTrace: true,
-  },
+// src/settings/theme.ts → theme
+home: {
+  showInitialize: true,
+  showFollow: true,
+  showTrace: true,
 },
 ```
 
@@ -135,12 +132,11 @@ See the [Decoder reference](/en/blog/config-decoder/#readings) for entry types, 
 Basic social accounts use `social.links`, sharing array order between header and footer. For a custom icon, first add `public/icons/community.svg`:
 
 ```ts
-social: {
-  links: [
-    { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
-    { href: 'https://example.com/community', label: 'My community', iconSrc: '/icons/community.svg' },
-  ],
-},
+// src/settings/social.ts → social
+links: [
+  { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
+  { href: 'https://example.com/community', label: 'My community', iconSrc: '/icons/community.svg' },
+],
 ```
 
 `iconSrc` supports local public SVG, PNG and WebP paths beginning with `/`, not remote URLs, queries, fragments or encoded characters. It overrides `icon` and preserves image colors. If both are absent, the label appears as text. `label` supplies the accessible name. Missing files or unsupported built-in icon names cause configuration errors.
@@ -174,12 +170,9 @@ See [social fields](/en/blog/config-site-chrome/#social-fields) and [footer fiel
 Add your audio at `public/music/my-song.mp3`, then merge:
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [{ title: 'A song of mine', artist: 'Author', src: '/music/my-song.mp3' }],
-  },
-},
+// src/settings/music.ts → music
+enabled: true,
+tracks: [{ title: 'A song of mine', artist: 'Author', src: '/music/my-song.mp3' }],
 ```
 
 Music defaults to off and includes no tracks. Every entry needs `title` and `src`; `artist` is optional. An empty playlist hides the player. Retain wanted entries when expanding the array. Audio URLs omit `public`, cannot be local disk paths or platform sharing pages, and may be direct HTTPS URLs. Avoid spaces/backslashes. Empty titles or invalid URL formats cause configuration errors; valid formatting does not prove file availability.
@@ -195,27 +188,12 @@ See the [music reference](/en/blog/config-music/#track-fields) for track fields,
 ## 6. Adjust list counts and pagination
 
 ```ts
-theme: {
-  homeLatestCount: 3,
-  blogPageSize: 10,
-  pagination: {
-    windowSize: 7,
-    showJumpThreshold: 12,
-    jump: { enabled: true, enterToGo: true },
-    style: { enabled: true, mode: 'fixed', variants: 9, fixedVariant: 1 },
-  },
-},
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
+blogPageSize: 8,
 ```
 
-`homeLatestCount` defaults to 3 homepage posts; `blogPageSize` defaults to 10 posts per blog/tag page. Use reasonable positive integers. Neither controls the homepage’s six-entry Fragment pages (at most three visible at once). Full fragment lists use `theme.fragments.pageSize`.
-
-`windowSize` defaults to 7 and controls the page-number window, not items per page; rendering limits it to 5–21. Jump controls require `jump.enabled` true and total pages greater than `showJumpThreshold`, defaulting to more than 12. `enterToGo` permits Enter navigation.
-
-The default style mode is `random`; this example selects `fixed` to pin a variant. `sequential` follows page order. Client initialization in `random` picks again and may repeat colors. Without JavaScript, static build-time pagination remains. `variants` controls the number of selectable variants, clamped during rendering to 1–12; `fixedVariant` is limited to that range.
-
-`style.enabled: false` uses a basic style without removing pagination. Blog, tags and Fragments share these settings; consider all three.
-
-See [Blog List and tags](/en/blog/config-blog-list/#pagination-window) for complete ranges, variants and interface text.
+[`homeLatestCount`](/en/blog/config-home/#latest-count) · [`blogPageSize`](/en/blog/config-blog-list/#page-size) · [`pagination`](/en/blog/config-blog-list/#pagination-window) · [`fragments.pageSize`](/en/blog/config-fragments/#page-size)
 
 ## 7. Disable only the features you do not need
 

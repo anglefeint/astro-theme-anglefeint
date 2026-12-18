@@ -8,8 +8,6 @@ updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-Dies ist Teil 3 von 8 der Einführung. [Reihenfolge aller Tutorials](/de/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Konfiguration nach Feldern](/de/blog/config-reference/).
-
 Du musst weder mehrere Bildgrößen von Hand erstellen noch Beitragslinks auf generierte Dateinamen umstellen. Lege Originale ab, verweise aus Beitrag oder Fragment darauf und lasse den lokalen Entwicklungsserver die responsiven Dateien vorbereiten.
 
 Dieser Artikel verwendet die Standardordner `src/` und `public/` des Starters. Unterscheide zuerst die Verwendung:
@@ -89,8 +87,6 @@ Das Titelbild wird nicht automatisch in den Text eingefügt. Es erscheint in Blo
 
 Bei `theme.fragments.enabled: false` überspringen dev, build und prepare-covers/doctor Bildverweise im Fragments-Inhalt. Nur über diese Verweise aufgenommene Bilder benötigen dann keine Originale oder Ableitungen. Artikel-Cover-Verweise und die Pools `src/assets/blog/default-covers/` und `src/assets/blog/covers/originals/` werden weiterhin vorbereitet und geprüft, auch bei ausschließlich für Fragments verwendeten Bildern. Dateien bleiben erhalten; erneutes Aktivieren setzt die Fragments-Verarbeitung fort.
 
-**Versionshinweis:** Bildisolierung bei deaktivierten Fragments erfordert mindestens 0.36.1 und fehlt in 0.36.0. Setze dieses Verhalten in älteren Versionen nicht voraus.
-
 Lege das Original unter `public/images/fragments/my-photo.png` ab und schreibe im vorhandenen Fragment:
 
 ```md
@@ -168,8 +164,6 @@ Stoppe vor Veröffentlichung dev und führe lokal `npm run doctor` aus. Danach k
 
 Normale Aufrufe von dev, build und doctor, auch in CI, verwenden korrekte Bildvarianten wieder und ergänzen oder reparieren fehlende, veraltete oder veränderte Dateien automatisch. Committe Inhalte und referenzierte Originalbilder. Das Committen von `src/assets/blog/covers/manifest.json` und `generated/` wird zur Wiederverwendung empfohlen, ist aber keine Voraussetzung für die automatische Vorbereitung. Fehlende Originale, unsichere Pfade und ungültige Eingaben führen weiterhin zu Fehlern. Dies setzt keinen erhaltenen Bildcache der Hosting-Plattform voraus.
 
-**Versionshinweis:** Die automatische Bildvorbereitung bei normalen Builds und doctor in CI erfordert mindestens 0.36.2. Führe mit 0.36.1 zuerst dev oder `prepare-covers` aus, um Bildvarianten vorzubereiten. Explizites `prepare-covers --check` und Konfigurations-Sync bleiben schreibgeschützt.
-
 Verwendete Varianten werden nach `_blog-covers/` im Build kopiert. Lade nicht nur HTML hoch und lasse diesen Ordner nicht aus. Alte ungenutzte generated-Dateien werden nicht automatisch entfernt. Prüfe Referenzen vor einer Bereinigung und lösche keine benötigten Originale.
 
 Unterschiede der Felder erklären [heroImage und ogImage](/de/blog/config-article/#frontmatter) und die [Fragment-Vorschauregeln](/de/blog/config-fragments/#preview-and-links).
@@ -192,12 +186,11 @@ Oder verwende `public/images/share.png` mit `ogImage: /images/share.png`. Das Fe
 
 ### Ein Standardbild für Seiten ohne eigenes Bild festlegen
 
-Vereinige im vorhandenen obersten `site` von `src/site.config.ts`:
+Vereinige im vorhandenen obersten `site` von `src/settings/site.ts`:
 
 ```ts
-site: {
-  ogImage: '/images/site-share.jpg',
-},
+// src/settings/site.ts → site
+ogImage: '/images/site-share.jpg',
 ```
 
 Lege vorher die Datei unter `public/images/site-share.jpg` ab. `site.ogImage` unterstützt auch HTTPS-Bild-URLs. Fehlend oder leer verwendet es das integrierte 1200×630-Standardbild. Artikelrelative Pfade sind hier nicht erlaubt.
@@ -209,7 +202,7 @@ Die aktuelle Reihenfolge:
 3. `heroImage` nach Deaktivierung von `theme.socialImage.enabled`.
 4. `site.ogImage` bei Seiten ohne eigenes Bild, zuletzt das integrierte Standardbild.
 
-Bei aktivierter Automatik erhalten Beiträge und Fragmente auf ihren Detailseiten eigene Vorschaukarten. Bilder im Text ändern die Karte nicht. Setze oder ändere `ogImage` nur auf Wunsch. Links mit `#ID` zeigen die Vorschau der Liste.
+[`Fragments` · `ogImage`](/de/blog/config-fragments/#content-fields)
 
 Für lokale Dateien in `ogImage` und `site.ogImage` erzeugt das Theme ein separates JPEG mit 1200×630 Pixeln. Originale und HTTPS-Links bleiben unverändert. Das ganze Bild bleibt zentriert. Ein unscharfer Hintergrund füllt freie Ränder. Ziel sind höchstens 500 KB. Bei Animationen wird das erste Bild verwendet.
 

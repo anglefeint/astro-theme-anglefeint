@@ -1,19 +1,22 @@
----
-doc_id: changelog
-doc_role: reference
-doc_purpose: Versioned log of user-visible changes and migration impact.
-doc_scope: [release, package-upgrade]
-update_triggers: [release-change, command-change]
-source_of_truth: true
-depends_on:
-  - docs/releases/README.md
----
-
 # Changelog
 
 All notable changes to this project are documented in this file.
 
 ## [Unreleased]
+
+## [0.49.0] - 2026-12-19
+
+- Share package defaults across the demo and starter. DL Data now uses a compact directory with pixel icons, inline topic subtitles and clearer selection. See [release notes](docs/releases/0.49.0.md).
+
+- Simplify maintainer tests and remove the extra browser fixture build. The public starter check now runs its initial type check and build once.
+
+- Shorten upgrade instructions and skip superseded DL Data steps when upgrading across multiple releases.
+
+- Remove isolated Astro test builds, consolidate npm delivery under `release:tools` and load the DL Data stylesheet directly.
+
+- The demo and starter now share one package configuration and locale runtime. Removed copied adapters, the `config split` command, retired About and search fields, Canvas terminal hosts and old effect imports. See [custom site changes](UPGRADING.md#0490--configuration-and-custom-imports).
+
+- DL Data now builds only registered JSON topics. Removed directory loaders, separate menu input and retired demo records. See [upgrade notes](UPGRADING.md#0490--dl-data).
 
 ## [0.48.3] - 2026-12-17
 

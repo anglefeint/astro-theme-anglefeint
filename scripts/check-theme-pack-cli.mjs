@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { dataSeeds } from '../packages/theme/src/scaffold/data-seeds.mjs';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { basename, join } from 'node:path';
@@ -18,7 +19,6 @@ const requiredEntries = [
   'package/src/utils/article-paths.ts',
   'package/src/scripts/blogpost/motion.js',
   'package/src/utils/blog-pagination.ts',
-  'package/src/utils/share-platforms.ts',
   'package/src/scripts/link-sharing.js',
   'package/src/scripts/share-menu.js',
   'package/src/scripts/fragments/share-menu.js',
@@ -51,6 +51,10 @@ const requiredEntries = [
   'package/src/project/defaults.ts',
   'package/src/project/schema.ts',
   'package/src/project/config/theme.ts',
+  'package/src/project/i18n/runtime.ts',
+  'package/src/project/i18n/messages.ts',
+  'package/src/project/i18n/posts.ts',
+  'package/src/i18n/messages.ts',
   'package/src/routes/[lang]/about.astro',
   'package/src/routes/[lang]/decoder.astro',
   'package/src/routes/[lang]/terminal/[id].json.ts',
@@ -65,10 +69,10 @@ const requiredEntries = [
   'package/src/scaffold/data-init.mjs',
   'package/src/scaffold/config-transaction.mjs',
   'package/src/project/dl-topics.mjs',
-  'package/src/scaffold/data/intelligence.json',
-  'package/src/scaffold/data/cypherpunk.json',
-  'package/src/scaffold/data/cyberpunk.json',
-  'package/src/scaffold/data/communist-espionage.json',
+  'package/src/scaffold/dl-data.ts.template',
+  'package/src/scaffold/data-seeds.mjs',
+  ...dataSeeds.map((name) => `package/src/scaffold/data/${name}.json`),
+
   'package/src/scaffold/shared.mjs',
   'package/src/scaffold/project-config.mjs',
   'package/src/machine-readable.mjs',

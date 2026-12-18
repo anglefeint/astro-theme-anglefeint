@@ -22,13 +22,10 @@ const { defineThemeConfig } = await loadProjectModule(
   path.resolve('packages/theme/src/project/defaults.ts')
 );
 
-test('fragments defaults preserve old projects; bounds and stable discussion IDs are explicit', () => {
-  assert.deepEqual(fragmentSettings(), {
-    enabled: false,
-    pageSize: 20,
-    comments: { enabled: false },
-  });
-  assert.equal(defineThemeConfig({}).theme.fragments.enabled, false);
+test('Fragments are opt-in with bounded pages and stable discussion IDs', () => {
+  const defaults = defineThemeConfig({}).theme.fragments;
+  assert.deepEqual(fragmentSettings(), defaults);
+  assert.equal(defaults.enabled, false);
   for (const pageSize of [0, -1, 101, 1.5, NaN]) {
     assert.throws(() => fragmentSettings({ pageSize }));
   }
@@ -110,8 +107,7 @@ test('short IDs retry collisions, bound failures and reject long comment IDs', (
   );
   assert.equal(attempts, 20);
   assert.throws(() => chooseFragmentId(existing, () => '../bad'), /Invalid/);
-  const legacy = '550e8400-e29b-41d4-a716-446655440000';
-  assert.throws(() => fragmentTerm(legacy), /valid stable/);
+  assert.throws(() => fragmentTerm('TooLong01'), /valid stable/);
 });
 
 test('ID lookup reads nested frontmatter across languages without scanning prose as metadata', async () => {

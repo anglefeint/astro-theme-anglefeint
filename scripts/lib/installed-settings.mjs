@@ -1,5 +1,5 @@
 import { socialIconNames } from '../check-installed-output.mjs';
-export function buildSettings(locale, mode, smokeBuild) {
+export function buildSettings(locale, mode, checkCards) {
   return {
     social: {
       links:
@@ -59,7 +59,7 @@ export function buildSettings(locale, mode, smokeBuild) {
       footer: { showCredits: mode === 'always' },
       enableAboutPage: mode === 'always',
       blogPageSize: 2,
-      fragments: { enabled: smokeBuild },
+      fragments: { enabled: checkCards },
     },
   };
 }

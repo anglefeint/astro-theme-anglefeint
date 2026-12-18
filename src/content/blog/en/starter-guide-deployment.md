@@ -8,20 +8,17 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 ---
 
-This is part 8 of 8. [See the full tutorial sequence](/en/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Look up configuration fields](/en/blog/config-reference/).
-
 Once the blog works locally, publication involves three tasks: confirm the final domain, generate all static files, and have hosting serve them at that domain. The theme does not buy domains, change DNS or log in to hosting for you.
 
 The starter builds a static website by default. Production needs neither a persistent Node.js service nor an SSR adapter for these pages. This guide assumes npm and default output `dist/`.
 
 ## 1. Confirm the public address
 
-Prepare a domain you control, such as `https://blog.example.com`. Merge into existing top-level `site` in `src/site.config.ts`:
+Prepare a domain you control, such as `https://blog.example.com`. Merge into existing top-level `site` in `src/settings/site.ts`:
 
 ```ts
-site: {
-  url: 'https://blog.example.com',
-},
+// src/settings/site.ts → site
+url: 'https://blog.example.com',
 ```
 
 Use the final public address, not localhost, an article URL or a hosting dashboard URL. Retain the other site settings.
@@ -46,7 +43,7 @@ Deploy your own blog project and the branch holding your actual content, rather 
 
 After adding or replacing local covers or fragment images, normal dev, build and doctor prepare responsive files automatically. Commit these source files:
 
-- Articles, fragments, custom pages and `src/site.config.ts`.
+- Articles, fragments, custom pages and `src/settings/`, `src/site.config.ts`.
 - Referenced originals, public images, icons and required music/resources.
 - Used originals in `src/assets/blog/covers/originals/`. Keeping manifest.json and generated/ in Git is recommended for reuse; missing derivatives are generated automatically.
 - `package.json`, `package-lock.json` and original Astro/hosting configuration.
@@ -54,8 +51,6 @@ After adding or replacing local covers or fragment images, normal dev, build and
 Originals may also live beside articles or in public; commit those locations too. See [images](/en/blog/starter-guide-images/) for preparation details.
 
 Normal dev, build and doctor runs, including CI, reuse correct responsive files and automatically prepare missing, stale or modified derivatives. Commit the original images and content. Committing `src/assets/blog/covers/manifest.json` and `generated/` allows reuse across checkouts, but these generated files are not a prerequisite for automatic preparation. Missing originals, unsafe paths and invalid image inputs still fail validation. This does not depend on deployment-platform image caches. Explicit `prepare-covers --check` and configuration sync remain read-only.
-
-**Version note:** Automatic image preparation during normal builds and CI doctor runs requires 0.36.2 or later. With 0.36.1, first run dev or `prepare-covers` to prepare derivatives. Explicit `prepare-covers --check` and configuration sync remain read-only.
 
 Git-based deployment does not require committing node_modules, `.astro` or dist; the platform installs dependencies and builds output. Do not upload local dependencies as a static website. If environment files are not committed, configure necessary variables on the platform. PUBLIC_ values are public site information, not a place for secrets.
 

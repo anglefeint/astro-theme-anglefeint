@@ -8,8 +8,6 @@ updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-This is part 3 of 8. [See the full tutorial sequence](/en/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Look up configuration fields](/en/blog/config-reference/).
-
 You do not need to produce multiple sizes manually or replace article references with generated filenames. Add the original, reference it in an article or fragment, and let the local development service prepare responsive files.
 
 This tutorial assumes the starter's default `src/` and `public/` directories. First distinguish the image's purpose:
@@ -89,8 +87,6 @@ Automatic `new-post` cover selection only reads `src/assets/blog/default-covers/
 
 With `theme.fragments.enabled: false`, dev, build and prepare-covers/doctor skip image references in Fragment content. Originals and derivatives are no longer required for images included solely through those references. Article-cover references and the `src/assets/blog/default-covers/` and `src/assets/blog/covers/originals/` pools still undergo preparation and validation, even if an image is used only in Fragments. Disabling deletes no files; re-enabling restores Fragment image processing.
 
-**Version note:** Disabled-content image isolation requires 0.36.1 or later; 0.36.0 does not include it. Do not assume older versions provide this behavior.
-
 Put the original at `public/images/fragments/my-photo.png`, then write this in an existing fragment body:
 
 ```md
@@ -168,8 +164,6 @@ Stop dev before publication and run local `npm run doctor`. After success, use `
 
 **Deployment builds and CI doctor prepare supported image derivatives automatically**, reusing correct output and repairing missing, stale or modified files. This does not require a deployment-platform image cache. Missing originals, unsafe paths, unsupported inputs and generation errors still fail validation. Explicit `prepare-covers --check` and configuration sync remain read-only.
 
-**Version note:** Automatic image preparation during normal builds and CI doctor runs requires 0.36.2 or later. With 0.36.1, first run dev or `prepare-covers` to prepare derivatives. Explicit `prepare-covers --check` and configuration sync remain read-only.
-
 Used derivatives are copied to `_blog-covers/` in build output. Do not upload only HTML or omit that directory. Old, unused generated files are not automatically deleted; check references before cleaning and avoid deleting needed originals.
 
 See [article heroImage/ogImage](/en/blog/config-article/#frontmatter) and [fragment preview rules](/en/blog/config-fragments/#preview-and-links) for field distinctions.
@@ -192,12 +186,11 @@ Or use `public/images/share.png` with `ogImage: /images/share.png`. HTTPS image 
 
 ### Set a fallback for pages without their own image
 
-Merge into the existing top-level `site` in `src/site.config.ts`:
+Merge into the existing top-level `site` in `src/settings/site.ts`:
 
 ```ts
-site: {
-  ogImage: '/images/site-share.jpg',
-},
+// src/settings/site.ts → site
+ogImage: '/images/site-share.jpg',
 ```
 
 First add `public/images/site-share.jpg`. `site.ogImage` also accepts HTTPS URLs. Omission or a blank value uses the theme's built-in 1200×630 default. Article-relative paths are not valid here.
@@ -209,7 +202,7 @@ Current priority:
 3. Article `heroImage` when `theme.socialImage.enabled` is off.
 4. `site.ogImage` for a page without a specific image, then the built-in default.
 
-Post and Fragment detail pages use automatic cards when enabled. Body images leave the card unchanged. Only set or change `ogImage` on request. A list link with `#ID` shares the list card.
+[`Fragments` · `ogImage`](/en/blog/config-fragments/#content-fields)
 
 The theme creates a separate 1200×630 JPEG for local `ogImage` and `site.ogImage` files. It preserves the original and leaves HTTPS links unchanged. The full image stays centered with blurred padding as needed. The encoder aims for 500 KB or less. Animated images use the first frame.
 

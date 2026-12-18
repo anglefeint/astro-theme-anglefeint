@@ -51,7 +51,7 @@ readerTitle não é usado atualmente. Mesmo com uma string padrão no pacote de 
 
 ## Exemplo mesclável em português brasileiro
 
-Mescle no defineThemeConfig({...}) existente em src/site.config.ts. Preserve outras opções e não crie outro i18n. Alterar apenas português brasileiro não muda os demais idiomas; veja [fallback de idiomas](/pt-br/blog/config-languages/#fallback).
+[Onde editar as configurações](/pt-br/blog/config-reference/#settings-files)
 
 ```ts
 i18n: {

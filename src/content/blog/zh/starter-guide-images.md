@@ -8,10 +8,6 @@ updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**版本说明：** 正常 build／CI doctor 自动补齐图片需要主题 0.36.2 或更新版本；0.36.1 需先运行 dev 或 prepare-covers。显式 `prepare-covers --check` 保持只读。
-
-本篇是入门教程的第 3 / 8 篇。[查看完整教程顺序](/zh/blog/starter-guide-1-configure-your-site/#tutorial-order) · [按字段查配置字典](/zh/blog/config-reference/)。
-
 你不需要手工制作多套尺寸，也不用把文章链接改成生成文件名。先放好原图，在文章或碎片中引用；正常 dev、build 或 doctor 会准备需要的响应式文件。
 
 本文按 starter 默认的 `src/`、`public/` 目录说明。先分清图片用在哪里：
@@ -90,8 +86,6 @@ heroImage: ../../../assets/blog/covers/originals/my-cover.jpg
 ## 4. 在碎片中添加图片
 
 `theme.fragments.enabled: false` 时，dev、build 和 prepare-covers／doctor 跳过碎片正文中的图片引用；仅由这些引用纳入处理的图片不再要求原图或派生文件存在。文章封面引用，以及 `src/assets/blog/default-covers/`、`src/assets/blog/covers/originals/` 两个来源池仍正常准备和校验，即使某张图只用于碎片。关闭不会删除文件，重新开启后恢复碎片图片准备与检查。
-
-**版本说明：** 上述关闭后的图片隔离从 0.36.1 起提供，0.36.0 不包含；不要视为旧版本已有的行为。
 
 将原图放到 `public/images/fragments/my-photo.png`，在已有碎片 Markdown 正文中写：
 
@@ -195,12 +189,11 @@ ogImage: ./share.png
 
 ### 为没有专属图片的页面设置默认图
 
-在 `src/site.config.ts` 现有的顶层 `site` 中合并：
+在 `src/settings/site.ts` 现有的顶层 `site` 中合并：
 
 ```ts
-site: {
-  ogImage: '/images/site-share.jpg',
-},
+// src/settings/site.ts → site
+ogImage: '/images/site-share.jpg',
 ```
 
 先将文件放到 `public/images/site-share.jpg`。`site.ogImage` 也支持 HTTPS 图片地址；省略或留空使用主题内置的 1200×630 默认图。这里不能使用文章相对路径。
@@ -212,7 +205,7 @@ site: {
 3. 关闭 `theme.socialImage.enabled` 后的文章 `heroImage`。
 4. 页面没有专属图片时的 `site.ogImage`，最后是主题内置默认图。
 
-开启自动生成后，文章和碎片详情页各有自己的分享卡片。正文插图不会替换卡片，只有在明确要求自定义分享图时才设置或修改 `ogImage`。带 `#ID` 的列表链接使用列表分享图。
+[`Fragments` · `ogImage`](/zh/blog/config-fragments/#content-fields)
 
 本地 `ogImage` 和 `site.ogImage` 会生成独立的 1200×630 JPEG 分享图。原图保持不变，HTTPS 外链继续使用原地址。画面完整居中，比例不匹配时用模糊背景填充。压缩目标为 500 KB 以内，动图只取第一帧。
 

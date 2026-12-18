@@ -7,9 +7,10 @@ import process from 'node:process';
 import { pathToFileURL } from 'node:url';
 import {
   STARTER_MANAGED_FILES,
-  STARTER_OBSOLETE_FILES,
+  STARTER_READMES,
   STARTER_CONTENT_ROOT,
   STARTER_CONTENT_MANAGED_FILES,
+  retiredStarterFile,
   starterSourcePath,
 } from './starter-manifest.mjs';
 import { readGitSnapshot } from './git-snapshot.mjs';
@@ -41,11 +42,10 @@ export async function checkStarterStatic({ root = process.cwd(), snapshot, targe
   files.set('package.json', Buffer.from(JSON.stringify(pkg)));
   targetSnapshot ??= await readGitSnapshot(root, 'starter');
   const content = new Set(STARTER_CONTENT_MANAGED_FILES);
-  const obsolete = new Set(STARTER_OBSOLETE_FILES);
   const delivered = new Set(
     [...targetSnapshot.files.keys()].filter(
       (file) =>
-        !obsolete.has(file) &&
+        !retiredStarterFile(file) &&
         !(file.startsWith(STARTER_CONTENT_ROOT + '/') && file.endsWith('.md') && !content.has(file))
     )
   );
@@ -67,15 +67,11 @@ export async function checkStarterStatic({ root = process.cwd(), snapshot, targe
       `Not distributed: ${target}`
     );
   }
-  await checkReadmeLinks(
-    root,
-    STARTER_MANAGED_FILES.filter((p) => /^README.*\.md$/.test(p)),
-    { read, exists }
-  );
+  await checkReadmeLinks(root, STARTER_READMES, { read, exists });
   await checkStarterGuidance(root, { read, exists });
   return {
     files: files.size,
-    readmes: STARTER_MANAGED_FILES.filter((p) => /^README.*\.md$/.test(p)).length,
+    readmes: STARTER_READMES.length,
   };
 }
 

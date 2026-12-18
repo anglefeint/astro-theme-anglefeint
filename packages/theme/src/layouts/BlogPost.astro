@@ -24,7 +24,6 @@ import mathCssUrl from '../styles/math.css?url';
 import { SITE_AUTHOR, SITE_TITLE, SITE_URL } from '@anglefeint/site-config/site';
 import { custom, publicDir } from 'virtual:anglefeint-social';
 import { resolveSocialImage } from '../social/resolve.mjs';
-import { articleImageData } from '../social/model.mjs';
 import { resolveArticleAuthor } from '../utils/article-author';
 import { THEME } from '@anglefeint/site-config/theme';
 import {
@@ -73,12 +72,12 @@ const {
   filePath,
 } = Astro.props;
 const articleHtml = wrapArticleTables(await Astro.slots.render('default'));
-const needsMath = (THEME.MATH?.ENABLED ?? false) && hasMathMarkup(articleHtml);
+const needsMath = THEME.math.enabled && hasMathMarkup(articleHtml);
 const cover = heroImage ? blogCover(coverData, filePath, heroImage, true) : undefined;
 const resolvedLocale: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE;
 const articleAuthor = resolveArticleAuthor(author, SITE_AUTHOR);
 const authorHref =
-  THEME.ABOUT_PAGE_ENABLED && articleAuthor === SITE_AUTHOR
+  THEME.enableAboutPage && articleAuthor === SITE_AUTHOR
     ? localePath(resolvedLocale, '/about/')
     : undefined;
 const articleLocaleHrefs = await resolveArticleLocaleHrefs({
@@ -90,14 +89,14 @@ const articleLocaleHrefs = await resolveArticleLocaleHrefs({
 const messages = getMessages(resolvedLocale);
 const shareImage = await resolveSocialImage({
   override: ogImage,
-  enabled: THEME.SOCIAL_IMAGE.ENABLED,
-  data: articleImageData({
+  enabled: THEME.socialImage.enabled,
+  data: {
     title,
     author: articleAuthor,
     site: SITE_TITLE,
     locale: resolvedLocale,
-    showCredits: THEME.FOOTER?.SHOW_CREDITS ?? true,
-  }),
+    showCredits: THEME.footer.showCredits,
+  },
   fallback: heroImage,
   publicDir,
   custom,
@@ -111,27 +110,11 @@ const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String
 const contextText = context ?? description;
 const hasSystemMeta = Boolean(aiModel || aiMode || aiState);
 const hasStats = aiModel || wordCount !== undefined || tokenCount !== undefined;
-const enableRedQueen = THEME.EFFECTS.ENABLE_RED_QUEEN;
+const enableRedQueen = THEME.effects.enableRedQueen;
 const searchSlug = articleSlug || Astro.url.pathname.split('/').filter(Boolean).at(-1) || '';
-const comments = articleComments(THEME.COMMENTS, articleSlug);
-const normalizedCommentTerm = comments.TERM.trim();
-const normalizedCommentNumber = comments.NUMBER.trim();
-const hasValidCommentNumber =
-  /^[1-9]\d*$/.test(normalizedCommentNumber) &&
-  Number.isSafeInteger(Number(normalizedCommentNumber));
-const hasMappingParam =
-  comments.MAPPING === 'specific'
-    ? Boolean(normalizedCommentTerm)
-    : comments.MAPPING === 'number'
-      ? hasValidCommentNumber
-      : true;
+const comments = articleComments(THEME.comments, articleSlug);
 const hasCommentsConfig = Boolean(
-  comments.ENABLED &&
-  comments.REPO &&
-  comments.REPO_ID &&
-  comments.CATEGORY &&
-  comments.CATEGORY_ID &&
-  hasMappingParam
+  comments.enabled && comments.repo && comments.repoId && comments.category && comments.categoryId
 );
 ---
 
@@ -181,9 +164,7 @@ const hasCommentsConfig = Boolean(
   <article class="ai-article" data-machine-readable data-machine-locale={resolvedLocale}>
     <div
       class="prose"
-      data-anglefeint-search={search &&
-      THEME.SEARCH.ENABLED &&
-      THEME.SEARCH.SOURCES.articles !== false
+      data-anglefeint-search={search && THEME.search.enabled && THEME.search.sources.articles
         ? ''
         : undefined}
     >
@@ -280,7 +261,7 @@ const hasCommentsConfig = Boolean(
       {cover && <ArticleHero cover={cover} labels={messages.blog} />}
       <ArticleToc
         headings={headings}
-        enabled={toc ?? THEME.TOC?.ENABLED ?? true}
+        enabled={toc ?? THEME.toc.enabled}
         label={messages.blog.toc}
       />
       <div class="ai-response-wrap">
@@ -309,7 +290,7 @@ const hasCommentsConfig = Boolean(
             )
           }
         </div>
-        {THEME.TAGS.ENABLED && <TagLinks locale={resolvedLocale} tags={tags ?? []} article />}
+        {THEME.tags.enabled && <TagLinks locale={resolvedLocale} tags={tags ?? []} article />}
         <div
           class="ai-prose-body ai-prose-fade"
           data-code-copy={JSON.stringify(messages.codeCopy)}

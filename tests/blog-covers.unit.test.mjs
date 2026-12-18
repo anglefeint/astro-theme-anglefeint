@@ -14,8 +14,6 @@ import {
 import os from 'node:os';
 import path from 'node:path';
 import { URL, pathToFileURL } from 'node:url';
-import { EventEmitter } from 'node:events';
-import { setTimeout } from 'node:timers';
 import sharp from 'sharp';
 import { prepareCovers, coverData, coverFiles } from '../packages/theme/src/covers/prepare.mjs';
 import blogCovers from '../packages/theme/src/covers/integration.mjs';
@@ -234,61 +232,6 @@ test('build repairs corrupt and stale derivatives; sync validates without writin
   await writeFile(f.manifest, '{');
   await assert.rejects(build(), /Invalid manifest/);
   assert.equal(await readFile(f.manifest, 'utf8'), '{', 'invalid manifests are not overwritten');
-});
-
-test('development watches originals, refreshes the virtual manifest and disposes its listener', async (t) => {
-  const f = await fixture(t);
-  const integration = blogCovers();
-  let plugin;
-  await integration.hooks['astro:config:setup']({
-    config: {
-      root: pathToFileURL(f.root + '/'),
-      srcDir: pathToFileURL(path.join(f.root, 'src') + '/'),
-      base: '/',
-    },
-    command: 'dev',
-    updateConfig: (config) => {
-      plugin = config.vite.plugins[0];
-    },
-    logger: { info() {} },
-  });
-  const watcher = Object.assign(new EventEmitter(), { add() {} }),
-    httpServer = new EventEmitter();
-  let reload;
-  const reloaded = new Promise((resolve) => {
-    reload = resolve;
-  });
-  const server = {
-    watcher,
-    httpServer,
-    middlewares: { use() {} },
-    moduleGraph: { getModuleById: () => ({}), invalidateModule() {} },
-    ws: { send: reload },
-  };
-  integration.hooks['astro:server:setup']({
-    server,
-    logger: {
-      error: (message) => {
-        throw new Error(message);
-      },
-    },
-  });
-  t.after(() => httpServer.emit('close'));
-  const before = plugin.load('\0virtual:anglefeint-blog-covers');
-  await sharp({ create: { width: 1000, height: 500, channels: 3, background: 'blue' } })
-    .png()
-    .toFile(f.original);
-  watcher.emit('all', 'change', f.original);
-  await Promise.race([
-    reloaded,
-    new Promise((_, reject) => {
-      const timer = setTimeout(() => reject(new Error('watch timeout')), 3000);
-      timer.unref();
-    }),
-  ]);
-  assert.notEqual(plugin.load('\0virtual:anglefeint-blog-covers'), before);
-  httpServer.emit('close');
-  assert.equal(watcher.listenerCount('all'), 0);
 });
 
 test('sources/output junctions cannot escape the project and starter staging only includes owned paths', async (t) => {

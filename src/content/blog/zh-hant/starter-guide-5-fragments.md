@@ -8,25 +8,18 @@ updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-從 0.38.0 起，瀏覽器支援時在鏈條旁顯示系統分享按鈕，通常需要 HTTPS。兩個按鈕與日期連結使用相同的根列表 `#ID` 穩定網址，不受分頁影響。分享採用片段標題，省略時使用網站標題；預覽仍為列表預覽。取消不報錯，其他分享錯誤提示複製。無需 SDK、帳號綁定或新開關。文案使用 `messages.linkActions.share/shareFailed`，既有複製文案不變。
-
-本篇是入門教學的第 4 / 8 篇。[檢視完整教學順序](/zh-hant/blog/starter-guide-1-configure-your-site/#tutorial-order) · [依欄位查設定字典](/zh-hant/blog/config-reference/)。
-
 想記錄一句想法、一張圖片或一段程式碼，不必為它寫一篇完整文章。Fragments 將這些內容按時間放在獨立列表裡，也會在首頁提供最近內容的預覽入口。
-
-本篇面向目前整合版 starter。如果已有專案缺少相關指令或功能，先按[安裝部落格，換成自己的資訊](/zh-hant/blog/starter-guide-1-configure-your-site/)中的升級說明處理，再繼續操作。
 
 ## 1. 開啟碎片列表
 
-打開 `src/site.config.ts`，把下面的 `fragments` 合併到現有 `theme` 物件中。已有 `theme` 時直接添加或修改其欄位，不要重複建立同名物件：
+在 `src/settings/theme.ts` 中修改現有的 `theme` 物件。
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    pageSize: 20,
-    comments: { enabled: false },
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  pageSize: 20,
+  comments: { enabled: false },
 },
 ```
 
@@ -51,14 +44,6 @@ npm run new-fragment
 只想建立中文時，可改用 `npm run new-fragment -- --locales zh`；指定多種語言可用 `--locales en,zh`。這些是替代用法，依需求選擇一個，不必全部執行，也不會自動啟用相應語言。發佈前將未完成的其他語言範本移出碎片內容目錄。
 
 **每執行一次指令都會建立一條新碎片。** 修改現有內容時直接編輯原檔案，不要為了繼續寫同一條內容再執行建立指令。指令不要求給碎片起 slug，也不會覆寫已有檔案。
-
-目前 starter 自帶 `new-fragment` 腳本。如果舊專案沒有這個腳本，先確認主題已升級，再使用專案中的 CLI：
-
-```bash
-npx @anglefeint/astro-theme new-fragment
-```
-
-這是上一條建立指令的替代寫法，不要把兩條都執行來建立「同一條」碎片。
 
 ## 3. 替換佔位內文，保留 ID
 
@@ -86,7 +71,7 @@ pubDate: '2026-11-13T09:00:00+08:00'
 
 列表按 `pubDate` 從新到舊排序，同一時間再按 ID 排序，不按檔案名排列。頁面顯示 UTC 時間，與你填寫的本機時區時間可能不同。只改內文或檔案名不會改變評論和分享身分；修改日期會改變排序及所在分頁。
 
-**發佈後請保留 ID。** 同一語言出現重複 ID 會報錯，不同碎片不要重複使用 ID。舊 UUID 或長 ID 不符合目前格式；保留原內容備份後再處理相容，主題不提供舊 ID、分享連結或評論的自動遷移。不要把批量改 ID 當成一般檔案整理。
+**發佈後請保留 ID。** 同一語言出現重複 ID 會報錯，不同碎片不要重複使用 ID。
 
 目前只收集 `src/content/fragments/` 下的 `.md`，不支援用 `.mdx` 建立碎片。沒有草稿或未來日期過濾：`draft: true` 和未來時間都不能隱藏內容，未準備公開的碎片放在該目錄之外。
 
@@ -126,8 +111,6 @@ const progress = {
 
 每則碎片由同一份 Markdown 自動產生單條頁面。日期與複製／分享使用 `https://your-domain.example/zh-hant/fragments/q8Lm3XzP/`，請替換網域、語言和 ID。頁面保留完整卡片、返回列表及原有留言；新增內容或調整分頁不改變網址。標題可省略，搜尋摘要從正文擷取。只有實際存在的同 ID 譯文才提供 hreflang，缺譯時語言選單返回對應列表；單條頁有獨立 canonical 並加入 sitemap，但不保證收錄。
 
-舊 `/zh-hant/fragments/#q8Lm3XzP` 與首頁預覽繼續相容；跨頁錨點定位仍依賴 JavaScript，直接單條連結不依賴它。刪除 ID 回傳正常 404；不要以數字分頁作永久連結。分享圖沿用網站／主題預設，複製失敗會提供可選取網址，系統分享依瀏覽器支援。
-
 ## 7. 給同一條碎片補譯文
 
 如果只準備為中文和英文建立範本，可以用下面的指令代替前面的預設指令：
@@ -147,17 +130,16 @@ npm run new-fragment -- --locales zh,en
 只想記錄內容可以保持評論關閉。需要讀者留言時，先按[Giscus 評論教學](/zh-hant/blog/starter-guide-4-giscus-comments/)準備公開儲存庫、Discussions、Giscus 應用和討論分類，取得真實 ID，再合併到現有設定：
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

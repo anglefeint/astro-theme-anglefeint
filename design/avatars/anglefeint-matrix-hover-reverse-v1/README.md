@@ -1,12 +1,3 @@
----
-doc_id: anglefeint_matrix_avatar_hover_reverse_v1_sources
-doc_role: reference
-doc_purpose: Preserve the reverse eye-smile reaction and its unchanged-source derivation.
-doc_scope: [visual-system]
-update_triggers: [visual-change]
-source_of_truth: false
----
-
 # Reverse hover reaction: smile back to typing
 
 This is a separate reverse of [the forward hover reaction](../anglefeint-matrix-hover-v1/README.md). The original GIF, frame sheet and all individual frames remain untouched. No new artwork was generated: the 16 source frames are played in exact reverse order, with their original GIF durations reversed too.

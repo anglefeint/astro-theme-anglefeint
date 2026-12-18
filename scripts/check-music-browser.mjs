@@ -22,7 +22,7 @@ await writeFile(
   `---
 import MusicDeck from '${source('packages/theme/src/components/shared/MusicDeck.astro')}';
 import { resolveMusicScene } from '${source('packages/theme/src/components/shared/music-scenes.ts')}';
-import { getMessages } from '${source('packages/theme/src/i18n/messages.ts')}';
+import { DEFAULT_MESSAGES } from '${source('packages/theme/src/i18n/messages.ts')}';
 import homeCss from '${source('packages/theme/src/styles/home-page.css')}?url';
 import cyberCss from '${source('packages/theme/src/styles/theme-cyber.css')}?url';
 import aiCss from '${source('packages/theme/src/styles/theme-ai.css')}?url';
@@ -30,7 +30,7 @@ import hackerCss from '${source('packages/theme/src/styles/about-page.css')}?url
 const palettes: Record<string, [string, string]> = {home:['page-home',homeCss],list:['cyber-page',cyberCss],detail:['ai-page',aiCss],about:['hacker-page',hackerCss]};
 export function getStaticPaths() { return ['en','zh','ja','ko','es','off','empty','removed','home','list','detail','about','expanded','collapsed'].map(slug => ({params:{slug}})); }
 const slug = Astro.params.slug;
-const labels = getMessages(['en','zh','ja','ko','es'].includes(slug) ? slug : 'en').music;
+const labels = (DEFAULT_MESSAGES[slug] ?? DEFAULT_MESSAGES.en).music;
 const tracks = [{title:'Test tone',src: slug === 'removed' ? '/music/other.wav' : '/music/tone.wav'}];
 ---
 <!doctype html><html lang={slug}><head><meta charset="utf-8"/><title>Music fixture</title>{palettes[slug] && <link rel="stylesheet" href={palettes[slug][1]} />}</head><body class={palettes[slug]?.[0]}>

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://demo.anglefeint.com/zh-hant/">
-    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint — Matrix / Cyberpunk / Hacker / AI" width="1600" />
+    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint" width="1600" />
   </a>
 </p>
 
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="#ai-assistant">AI 助手</a> · <a href="#installation">安裝</a> · <a href="#setup">網站設定</a> · <a href="#writing">寫文章</a> · <a href="#upgrade">升級</a> · <a href="#deployment">建置與部署</a>
+  <a href="#installation">安裝</a> · <a href="#ai-assistant">AI 助手</a> · <a href="#setup">網站設定</a> · <a href="#writing">寫文章</a> · <a href="#upgrade">升級</a> · <a href="#deployment">建置與部署</a>
 </p>
 
 <p align="center">
@@ -31,12 +31,6 @@
 </p>
 
 [入門目錄](https://demo.anglefeint.com/zh-hant/blog/start-here/) · [設定參考](https://demo.anglefeint.com/zh-hant/blog/config-reference/)
-
-<a id="ai-assistant"></a>
-
-## 用 AI 助手協作
-
-使用 AI 助手建立部落格時，請先讓它閱讀新專案中的 [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md)。
 
 <a id="installation"></a>
 
@@ -52,11 +46,14 @@ npm run dev
 
 安裝精靈詢問是否安裝相依套件時選 **Yes**，啟動後開啟終端機顯示的網址。若略過安裝，請在啟動前執行 `npm install`。範本已內建 AI 指引，因此使用 `--no-ai` 略過通用指引。
 
+<a id="ai-assistant"></a>
+使用 AI 助手建立部落格時，請先讓它閱讀新專案中的 [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md)。
+
 <a id="setup"></a>
 
 ## 2. 首次設定：換成自己的資訊
 
-修改 `src/settings/site.ts` 中的 `site`，保留其他欄位與匯入。舊版單檔專案請改 `src/site.config.ts`。新部落格預設啟用 WebMCP 和 ARD，舊專案可按需加入下方開關。
+在 `src/settings/site.ts` 中修改現有的 `site` 物件。
 
 ```ts
 export const site = {
@@ -148,35 +145,24 @@ npm run new-page -- projects
 
 ### DL Data
 
-新版範本提供四個可編輯的專題，共 45 份資料。一般升級會保留原有資料，不會自動匯入範例。每個專題的資料、檢視與翻譯都在 `src/settings/dl-data/` 下的同一份 JSON 檔案中。在 `src/settings/dl-data.ts` 匯入檔案，依 `topics` 陣列順序排列。缺少翻譯時顯示原文。
-
-升級至支援 JSON 專題的版本後，可先預覽再選擇匯入。既有檔案會略過。完成後重新啟動開發伺服器。
-
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
-```
+在 `src/settings/dl-data/` 中，每個 JSON 檔案對應一個專題。於 `src/settings/dl-data.ts` 匯入檔案，按選單順序排列 `topics`。
 
 <a id="upgrade"></a>
 
 ## 7. 升級已有部落格
 
-先保存自己的改動，例如提交到 Git；停止開發服務和 preview，在原專案根目錄先檢查相容性，再執行升級：
+儲存變更並停止本機服務，先檢查相容性再升級。
 
 ```bash
 npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-升級工具支援獨立的 schema 1 專案，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，以 Node.js 執行）。只保留對應的一個鎖定檔。`--check` 僅預檢。升級中斷後，請先儲存後續變更，預覽還原內容再確認。
+請另行備份網站。`.anglefeint/backups/` 只備份相依檔案。升級中斷時，先預覽復原方案。
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
-升級工具更新主題相依並執行 doctor，保留文章、個人設定、音樂、圖片和自訂頁面。它會將兩個相依檔案備份到 `.anglefeint/backups/`；這不是整站備份。安裝或檢查失敗時會還原相依檔案並嘗試重裝舊相依；失敗後不要部署遺留的 `dist/`。
-
-0.27 之前的複製式舊範本需要另建 starter、保留舊專案並遷移個人內容與資源，不支援直接原地升級。不要複製舊標準路由或介接器實現。
-
-[已有專案如何升級](https://demo.anglefeint.com/zh-hant/blog/starter-guide-1-configure-your-site/) · [升級指南](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [版本記錄](https://github.com/anglefeint/astro-theme-anglefeint/releases)
+[升級指南](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [版本記錄](https://github.com/anglefeint/astro-theme-anglefeint/releases)
 
 <a id="deployment"></a>
 
@@ -189,13 +175,11 @@ npm run doctor
 npm run preview
 ```
 
-首次部署到靜態託管平臺時：
-
 1. 將 `site.url` 或 `PUBLIC_SITE_URL` 設定為正式地址，提交源內容、圖片原圖及生成檔案。
 2. 託管平臺建置指令設定為 `npm run build`，發佈目錄設定為 `dist`；本機手動上傳時，上傳已成功建置的 **整個 dist 內容**。
-3. 保留 `_astro/`、`_agents/`、`.well-known/`、`pagefind/`、`_social/`、公開文本等生成產物，不要只上傳 HTML。
-4. 使用網域根部署，並支援目錄 index 路由；任意子路徑部署仍需額外調整，不能只設定 Astro base 就認為整站都已支援。
-5. 按託管平臺完成網域和 HTTPS 綁定，再檢查首頁、文章、語言入口、圖片和搜尋。
+
+3. 使用網域根部署，並支援目錄 index 路由；任意子路徑部署仍需額外調整，不能只設定 Astro base 就認為整站都已支援。
+4. 按託管平臺完成網域和 HTTPS 綁定，再檢查首頁、文章、語言入口、圖片和搜尋。
 
 [把部落格發佈到自己的網域](https://demo.anglefeint.com/zh-hant/blog/starter-guide-deployment/)
 
@@ -216,7 +200,7 @@ npm run preview
 
 ## 預覽
 
-![Anglefeint — Four cinematic worlds](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
 

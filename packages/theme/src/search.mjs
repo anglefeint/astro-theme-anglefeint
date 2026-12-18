@@ -1,3 +1,4 @@
+import { defaults } from './scaffold/project-config.mjs';
 import { fileURLToPath } from 'node:url';
 import { Buffer } from 'node:buffer';
 import path from 'node:path';
@@ -35,7 +36,7 @@ export async function writeSearchIndex(index, outputPath) {
 }
 
 /** Static search integration: the deployed site needs no Node process. */
-export default function search({ enabled = true } = {}) {
+export default function search({ enabled = defaults.theme.search.enabled } = {}) {
   let outDir;
   return {
     name: 'anglefeint-search',

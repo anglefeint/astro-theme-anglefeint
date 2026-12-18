@@ -1,26 +1,3 @@
----
-doc_id: release_tools
-doc_role: reference
-doc_purpose: Maintainer release capabilities, inputs, effects and composition boundaries.
-doc_scope: [release, workflow, validation, starter-sync]
-update_triggers: [workflow-change, release-change, script-change, command-change]
-source_of_truth: true
-depends_on:
-  [
-    scripts/release-tool-plan.mjs,
-    scripts/npm-release-tools.mjs,
-    scripts/release-tools.mjs,
-    scripts/verify-published-package.mjs,
-    scripts/verify-release.mjs,
-    scripts/release-closeout.mjs,
-    scripts/release-preparation.mjs,
-    scripts/starter-static.mjs,
-    scripts/git-snapshot.mjs,
-    tools/maintainer/sync-starter.mjs,
-  ]
-sync_targets: [docs/AI_WORKFLOW.md, docs/MAINTAINER_WORKFLOW.md, docs/PACKAGE_RELEASE.md]
----
-
 # Release tools
 
 Maintainer-only capabilities. Follow [Validation policy](VALIDATION_POLICY.md) for agent selection and explicit user consent. Code owns executable operations; the agent chooses checks for the actual change. These tools are not distributed to consumer projects.
@@ -41,8 +18,8 @@ Entry scripts own execution and cleanup. Under `scripts/lib/`, `template-output.
 
 | Tool                                                | Work                                                                                       |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| docs-check                                          | Document metadata only.                                                                    |
-| starter-static-check                                | Virtual starter README links, consumer guidance and metadata; no installation or build.    |
+| docs-check                                          | Local guide links and Starter commands in READMEs.                                         |
+| starter-static-check                                | Virtual starter README links and consumer guidance; no installation or build.              |
 | lint / format-check                                 | Lint / formatting. Run broad formatting scans after fixture cleanup.                       |
 | types-check                                         | Astro diagnostics, no build.                                                               |
 | unit-tests                                          | Only literal --test tests/name.test.mjs files; no implicit full suite.                     |
@@ -51,13 +28,13 @@ Entry scripts own execution and cleanup. Under `scripts/lib/`, `template-output.
 | build                                               | One main build.                                                                            |
 | about-output-check                                  | Existing dist About assertions, no rebuild. Select build first when a new build is needed. |
 | installed-check                                     | Temporary independent package install, audit and CLI assertions; no build.                 |
-| installed-build                                     | Same isolated validation plus one default configuration build.                             |
+| installed-build                                     | Install, audit, type-check and build the untouched starter once.                           |
 | installed-matrix                                    | Fourteen configuration builds; exceptional, confirmation required.                         |
 | source-check                                        | Legacy complete main aggregate; exceptional, confirmation required.                        |
 
 The independent `pack-cli-check` writes the archive and npm cache to a private temporary directory. It removes that directory on success and on command or inspection failure before returning the exit status. Existing workspace archives are untouched.
 
-Choose exactly one installed validation level; combining levels is rejected before execution to prevent duplicate installations. Focused unit paths must exist. No pre-push full check remains. Pre-commit staged lint/format and metadata checks remain. Root check/doctor aliases remain explicit convenience commands subject to the confirmation policy; publication never invokes them implicitly.
+Choose exactly one installed validation level; combining levels is rejected before execution to prevent duplicate installations. Focused unit paths must exist. No pre-push full check remains. Pre-commit staged lint/format and guide checks remain. Root check/doctor aliases remain explicit convenience commands subject to the confirmation policy; publication never invokes them implicitly.
 
 ## npm mechanics
 
@@ -72,7 +49,7 @@ Choose exactly one installed validation level; combining levels is rejected befo
 
 Before an authorized release, choose necessary technical validation and preview the combined plan. For example, installed-build and npm-delivery in one invocation perform one independent install/build before uploading. This is not a mandatory recipe for every change. npm-delivery alone only performs mechanics and does not prove source/install/upgrade validation. The agent must report which checks were selected.
 
-The compatibility release:npm entry uses the same mechanics, retaining tag/dry-run/skip-pack/skip-registry-check diagnostics; --skip-checks is deprecated because no full check runs implicitly. Diagnostic omissions still require explanation. Publishing continues from packages/theme, not the preparation tarball. No single-artifact handoff is claimed.
+Preview a tagged dry run with `npm run release:tools -- plan npm-delivery --tag alpha --dry-run`. Replace `plan` with `run` to execute it. Registry version checks, audit and packing still run. Dry runs skip authentication and download verification and simulate publication.
 
 Publication and recovery share `scripts/verify-published-package.mjs`. It validates the tag, exact-version metadata and downloaded archive in order. Both callers use `verificationReporter` to append failures and accumulate wait time in the current stage. The read-only entry validates its identity arguments separately and restricts npm operations to `view` and `pack`. Normal upload records HEAD before publication and verifies registry gitHead. Recovery accepts recorded optional expected identities rather than assuming the current checkout is the published source. Each failure is saved in session summary.json as verificationFailures and reports stage/code/reason and retry/stop/exhausted; only recognized propagation/network/rate-limit/server failures retry. Identity/authentication/integrity/malformed/unknown errors stop immediately. Attempts (12), interval (10 seconds) and per-fetch timeout (15 seconds) remain unchanged. See [registry recovery](PACKAGE_RELEASE.md#registry-availability-and-recovery) for the full contract.
 
@@ -95,7 +72,7 @@ Starter generation and user upgrades retain their non-browser doctor contract. T
 Prepare the candidate version, lockfile version, changelog, version ledger and commit-message file together. Then collect a single review bundle before staging:
 
 ```bash
-npm run release:flow -- prepare --version 0.37.0 --message-file acceptance-results/commit-message.txt --check unit-tests --test tests/example.unit.test.mjs --check lint
+npm run release:flow -- prepare --version 0.37.0 --message-file acceptance-results/commit-message.txt --check unit-tests --test tests/release-flow.unit.test.mjs --check lint
 ```
 
 The status parser in `scripts/git-status.mjs` supplies literal paths to release preparation and documentation suggestions. In `scripts/release-preparation.mjs`, the first matching scope rule classifies the destination path. Starter templates take priority over general maintainer scripts. Rename sources remain available for review. File classification is separate from version checks and commit-message loading.
@@ -107,7 +84,7 @@ Replace the example version/test with actual inputs. `prepare` accepts the sourc
 `release:flow` is maintainer-only and plans by default. Prepare the version, changelog, migration/check-plan prose and a commit-message file first; review and stage the intended changes together. Technical outcomes/identities/timings go into session evidence and the announcement, rather than another tracked-document edit between checks and commit.
 
 ```bash
-npm run release:flow -- source --version 0.37.0 --message-file acceptance-results/commit-message.txt --check unit-tests --test tests/example.unit.test.mjs --check types-check --check build --check installed-build
+npm run release:flow -- source --version 0.37.0 --message-file acceptance-results/commit-message.txt --check unit-tests --test tests/release-flow.unit.test.mjs --check types-check --check build --check installed-build
 ```
 
 Replace the example version and test with the actual candidate and existing literal test path. Inspect the plan, then add `--execute` only for an authorized release. The flag selects execution; it does not grant authorization or exceptional browser/full-suite consent. Select checks once, either in this flow or through the manual path; do not prepend the same independent checks and then repeat them inside it. One installation level and the existing tool-selection rules remain enforced. Exceptional source/matrix checks stay on their separately consented manual path.
@@ -135,7 +112,7 @@ Delivery registers a unique `anglefeint-starter-worktree-*` checkout under the o
 
 ### Batched stable-release closeout
 
-In `scripts/release-closeout.mjs`, `readIdentities` collects the reads together and checks the checkout. `validateRemoteRefs` compares main, starter and the optional source tag. `validatePackageIdentity` checks the two manifests, starter lock and registry response. Tests in `tests/release-closeout-tool.unit.test.mjs` simulate these reads locally and reject unexpected commands.
+In `scripts/release-closeout.mjs`, `readIdentities` collects the reads together and checks the checkout. `validateRemoteRefs` compares main, starter and the optional source tag. `validatePackageIdentity` checks the two manifests, starter lock and registry response.
 
 Prepare user-facing changes, migration notes and the version ledger before freezing the source. After the selected checks, npm download verification and starter delivery, use the maintainer-only closeout tool instead of assembling temporary identity/announcement scripts:
 

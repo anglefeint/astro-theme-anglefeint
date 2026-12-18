@@ -3,9 +3,9 @@
 import ThemeFrame from '@anglefeint/astro-theme/components/shared/ThemeFrame.astro';
 import MusicDeck from '@anglefeint/astro-theme/components/shared/MusicDeck.astro';
 import homeCss from '@anglefeint/astro-theme/styles/home-page.css?url';
-import { SITE_TITLE, getSiteHero } from '../../config/site';
-import { getMessages } from '../../i18n/messages';
-import { DEFAULT_LOCALE, localePath } from '../../i18n/config';
+import { SITE_TITLE, getSiteHero } from '@anglefeint/site-config/site';
+import { getMessages } from '@anglefeint/site-i18n/messages';
+import { DEFAULT_LOCALE, localePath } from '@anglefeint/site-i18n/config';
 
 export function getStaticPaths() {
   return import.meta.env.DEV ? [{ params: { scene: 'matrix' } }] : [];

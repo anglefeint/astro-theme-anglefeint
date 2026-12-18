@@ -82,7 +82,7 @@ Messages render as text, not executable HTML. Empty strings replace labels witho
 
 ### Mergeable example
 
-Merge into existing defineThemeConfig({...}) in src/site.config.ts, retaining imports/exports/personal settings without duplicate theme/i18n:
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ```ts
 theme: { search: { enabled: true } },
@@ -140,8 +140,6 @@ These reuse their original modules' fields/defaults rather than adding search co
 
 | Path or location                                  | Type / default                            | Purpose, limits and example                                                                                              | Reference                                                     |
 | ------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
-| theme.homeLatestCount                             | number / 3                                | Homepage latest count, e.g. theme: { homeLatestCount: 5 }; not search batch size or related-post count.                  | [Homepage count](/en/blog/config-home/#latest-count)          |
-| theme.blogPageSize                                | number / 10                               | Blog/tag items per page, e.g. theme: { blogPageSize: 8 }; not search results.                                            | [List pagination](/en/blog/config-blog-list/#page-size)       |
 | theme.tags.enabled                                | boolean / true                            | Tags and standard tag pages, e.g. theme: { tags: { enabled: false } }; does not delete tags or disable full-text search. | [Tags switch](/en/blog/config-blog-list/#tags-enabled)        |
 | Article frontmatter.tags                          | optional string[] / unset                 | Tag archives and labels, e.g. ['Astro', 'Notes']; not current recommendation relevance or a search allowlist.            | [Article fields](/en/blog/config-article/#frontmatter)        |
 | `i18n.locales.<locale>.messages.blog.related`     | string / built-in language defaults below | Related-post heading, text only; example 'Keep reading'.                                                                 | [Article messages](/en/blog/config-article/#article-messages) |

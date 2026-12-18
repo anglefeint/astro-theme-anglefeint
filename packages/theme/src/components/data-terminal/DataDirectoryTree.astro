@@ -34,24 +34,27 @@ function recordRun(start: number) {
         data-category={node.category}
         data-topic-section={node.sectionNodeId}
         data-menu-records={JSON.stringify(node.recordIds)}
-        class:list={{ 'dt-directory-chapter': !node.category }}
         open={Boolean(revealCurrent && currentId && node.recordIds.includes(currentId))}
       >
         <summary>
-          {!node.sectionNodeId && (
-            <svg
-              class="dt-folder-icon"
-              viewBox="0 0 24 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              aria-hidden="true"
-            >
-              <path d="M2 5h8l2 2h10v11H2zM2 5V2h8l2 3" />
+          {node.sectionNodeId ? (
+            <svg class="dt-branch-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                class="dt-brackets"
+                d="M6 1H1v5h2V3h3zm4 0h5v5h-2V3h-3zM1 10v5h5v-2H3v-3zm14 0v5h-5v-2h3v-3z"
+              />
+              <path d="M4 7h8v2H4z" />
+              <path class="dt-branch-stem" d="M7 4h2v8H7z" />
+            </svg>
+          ) : (
+            <svg class="dt-folder-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill-rule="evenodd" d="M1 2h6v1h1v1h7v10H1zM2 6v7h12V6z" />
+              <path class="dt-folder-flap" d="M1 14v-3h1V8h1V7h13v3h-1v3h-1v1z" />
+              <path class="dt-folder-bits" d="M9 10h1v2H9zm2 0h2v2h-2z" />
             </svg>
           )}
-          <span>{node.title}</span>
-          <span class="dt-count">{node.recordIds.length}</span>
+          <span class="dt-node-title">{node.title}</span>
+          <span class="dt-count">{String(node.recordIds.length).padStart(2, '0')}</span>
         </summary>
         <Astro.self
           nodes={node.children || []}

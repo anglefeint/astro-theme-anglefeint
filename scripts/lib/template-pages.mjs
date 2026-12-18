@@ -82,7 +82,7 @@ async function checkDefault(page, base) {
     const links = await page
       .locator('.search-results a')
       .evaluateAll((items) => items.map((item) => item.pathname));
-    assert(links.every((link) => link.startsWith('/zh/blog/')));
+    assert(links.every((link) => link.startsWith('/zh/')));
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).not.toBeVisible();
     await page.goto(base + '/zh/blog/starter-guide-1-configure-your-site/');
@@ -150,9 +150,9 @@ export async function checkFragmentNavigation(base) {
     await expect(page.locator('[data-fragment-id="User0001"]')).toBeFocused();
     await expect(page.locator('[data-fragment-link]')).toHaveAttribute(
       'href',
-      '/en/fragments/#User0001'
+      '/en/fragments/User0001/'
     );
-    const pagination = page.locator('[data-pagination-component="cyber"]');
+    const pagination = page.locator('[data-pagination-component="starcraft"]');
     await expect(pagination.locator('[aria-current="page"]')).toHaveText('2');
     await pagination.getByRole('link', { name: '1', exact: true }).click();
     await expect(page).toHaveURL(`${base}/en/fragments/`);

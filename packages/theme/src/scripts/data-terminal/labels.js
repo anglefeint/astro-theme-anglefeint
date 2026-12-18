@@ -2,9 +2,6 @@ import { coreLabels } from './i18n/core.js';
 import { interfaceLocales } from './i18n/interface.js';
 import { controlLocales, readerLocales } from './i18n/controls.js';
 const en = {
-  collection: 'COLLECTION',
-  publicSources: 'PUBLIC SOURCES',
-  universeCollection: 'UNIVERSE COLLECTION',
   document: 'DOCUMENT',
   terminal: 'Terminal',
   minimize: 'Minimize',
@@ -41,7 +38,7 @@ const en = {
   atlasTimeline: 'Timeline',
   atlasTree: 'Knowledge structure',
   semanticLegend: 'Topic map · selected record highlighted',
-  classificationLegend: 'Works grouped by theme · one work, one node',
+  classificationLegend: 'Grouped by theme · select a record for details',
   evidence: 'Relation evidence',
   edition: 'Edition / source note',
   noDates: 'No publication dates in this view.',
@@ -134,7 +131,7 @@ const zh = {
   atlasTimeline: '时间轴',
   atlasTree: '知识结构',
   semanticLegend: '主题全图 · 高亮当前资料',
-  classificationLegend: '按思想阶段整理著作 · 一份资料一个节点',
+  classificationLegend: '按主题分组 · 选择资料查看概要',
   evidence: '关系依据',
   edition: '版本与来源说明',
   noDates: '当前视图没有已知发表日期。',

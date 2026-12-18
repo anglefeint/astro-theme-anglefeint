@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 想先放一首自己的歌，讀[音樂設定教學](/zh-hant/blog/starter-guide-3-comments-about-and-theme-toggles/)。設定檔案位置見[安裝與網站資訊](/zh-hant/blog/starter-guide-1-configure-your-site/)，其他模組從[設定字典總入口](/zh-hant/blog/config-reference/)進入。
 
-播放器設定寫在 `src/site.config.ts` 的 `theme.music` 下。主題預設關閉播放器，歌單為空，不附帶預設歌曲。下面說明主題套件的預設值，不以 demo 的個人歌單為準。
+播放器設定寫在 `src/settings/music.ts` 的 `music` 下。主題預設關閉播放器，歌單為空，不附帶預設歌曲。下面說明主題套件的預設值，不以 demo 的個人歌單為準。
 
 <a id="enabled"></a>
 
@@ -62,21 +62,18 @@ src 的限制需要分清：
 
 ## 可合併的歌單範例
 
-先自行準備 `public/music/my-song.mp3`。下面的路徑是範例，主題不會替你生成音頻檔案。將片段合併到 `src/site.config.ts` 現有的 `defineThemeConfig({...})`，保留 import、export 和其他個人設定，不要重複建立 theme。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [
-      {
-        title: '我的一首歌',
-        artist: '作者',
-        src: '/music/my-song.mp3',
-      },
-    ],
+// src/settings/music.ts → music
+enabled: true,
+tracks: [
+  {
+    title: '我的一首歌',
+    artist: '作者',
+    src: '/music/my-song.mp3',
   },
-},
+],
 ```
 
 只關閉播放器時設定 `enabled: false`；不必清空歌單。修改設定後開發服務需要重新讀取設定，線上網站則需重新建置部署；僅上傳音頻但未登記 tracks 不會自動加入歌單。

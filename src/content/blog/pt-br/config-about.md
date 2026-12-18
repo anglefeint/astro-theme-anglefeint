@@ -2,15 +2,15 @@
 tags: ['anglefeint', 'config']
 title: 'Referência de configuração: About'
 subtitle: 'Apresentação, contato, ferramentas e textos das janelas'
-description: 'Campos About, padrões reais, limites de texto, ferramentas e opções antigas sem efeito.'
+description: 'Configure o conteúdo, as ferramentas e os efeitos de About com exemplos e valores padrão.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 Para substituir sua apresentação, leia o [tutorial de páginas e recursos](/pt-br/blog/starter-guide-3-comments-about-and-theme-toggles/). Instalação e configuração estão no [primeiro tutorial](/pt-br/blog/starter-guide-1-configure-your-site/). Outros módulos estão no [índice de configuração](/pt-br/blog/config-reference/).
 
-About não lê o corpo de uma publicação Markdown. O conteúdo fica em `i18n.locales.<locale>.about` de `src/site.config.ts`; os títulos de página e seções ficam em messages.about do mesmo idioma. Abaixo estão os padrões do pacote, não a apresentação pessoal do demo.
+About não lê o corpo de uma publicação Markdown. O conteúdo fica em `i18n.locales.<locale>.about` de `src/settings/locales/<code>.ts`; os títulos de página e seções ficam em messages.about do mesmo idioma. Abaixo estão os padrões do pacote, não a apresentação pessoal do demo.
 
 <a id="page-enabled"></a>
 
@@ -85,23 +85,16 @@ Strings não têm validação universal de comprimento ou URL. Use textos curtos
 
 ### Janelas de ferramentas
 
-| Campo                                     | Tipo     | Padrão zh / en                                       | Estado, efeito e limites                                                                                      | Exemplo                                     |
-| ----------------------------------------- | -------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                   | Mantido por compatibilidade; a página independente não utiliza este campo.                                    | `"Transferência de dados"`                  |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                    | Mantido por compatibilidade; a página independente não utiliza este campo.                                    | `"Dados de demonstração"`                   |
-| `modals.ai.title`                         | string   | `"AI"`                                               | Condicional: título do painel de texto AI                                                                     | `"Ferramentas e fluxos de trabalho"`        |
-| `modals.ai.lines`                         | string[] | modals.ai.lines nos [arrays padrão](#array-defaults) | Condicional: texto estático unido por quebras, sem chamar IA. Array vazio gera pre vazio; o painel ainda abre | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                 | Condicional: título atual da janela de decoder; ainda utilizado                                               | `"Decodificador local"`                     |
-| `modals.decryptor.header`                 | string   | `"Calculating Hashes"`                               | Não usado atualmente: texto do calculador antigo, não lido por DecoderForm                                    | `"Calculando"`                              |
-| `modals.decryptor.keysLabel`              | string   | `"keys tested"`                                      | Não usado atualmente; não altera o decoder atual                                                              | `"Chaves testadas"`                         |
-| `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                              | Não usado atualmente; não altera o decoder atual                                                              | `"Senha atual"`                             |
-| `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                       | Não usado atualmente; não altera o decoder atual                                                              | `"Chave principal"`                         |
-| `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                    | Não usado atualmente; não altera o decoder atual                                                              | `"Chave temporária"`                        |
-| `modals.help.title`                       | string   | `"Help"`                                             | Título do guia                                                                                                | `"Guia do site"`                            |
-| `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                             | Condicional: título das estatísticas; string vazia usa inglês integrado                                       | `"Estatísticas de digitação"`               |
-| `modals.help.typedPrefix`                 | string   | `"You typed:"`                                       | Condicional: prefixo da contagem digitada; string vazia usa inglês integrado                                  | `"Você digitou:"`                           |
-| `modals.help.typedSuffix`                 | string   | `"characters"`                                       | Condicional: sufixo da contagem; string vazia usa inglês integrado                                            | `"caracteres"`                              |
-| `modals.allScripts.title`                 | string   | `"/root/bash/scripts"`                               | Condicional: título do diretório, independente de scriptsPath e sem sincronização automática                  | `"Índice de artigos"`                       |
+| Campo                     | Tipo     | Padrão zh / en                                       | Estado, efeito e limites                                                                                      | Exemplo                                     |
+| ------------------------- | -------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`         | string   | `"AI"`                                               | Condicional: título do painel de texto AI                                                                     | `"Ferramentas e fluxos de trabalho"`        |
+| `modals.ai.lines`         | string[] | modals.ai.lines nos [arrays padrão](#array-defaults) | Condicional: texto estático unido por quebras, sem chamar IA. Array vazio gera pre vazio; o painel ainda abre | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                 | Condicional: título atual da janela de decoder; ainda utilizado                                               | `"Decodificador local"`                     |
+| `modals.help.title`       | string   | `"Help"`                                             | Título do guia                                                                                                | `"Guia do site"`                            |
+| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                             | Condicional: título das estatísticas; string vazia usa inglês integrado                                       | `"Estatísticas de digitação"`               |
+| `modals.help.typedPrefix` | string   | `"You typed:"`                                       | Condicional: prefixo da contagem digitada; string vazia usa inglês integrado                                  | `"Você digitou:"`                           |
+| `modals.help.typedSuffix` | string   | `"characters"`                                       | Condicional: sufixo da contagem; string vazia usa inglês integrado                                            | `"caracteres"`                              |
+| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                               | Condicional: título do diretório, independente de scriptsPath e sem sincronização automática                  | `"Índice de artigos"`                       |
 
 <a id="effect-fields"></a>
 
@@ -216,7 +209,7 @@ Ficam em `i18n.locales.<locale>.messages`, não no objeto about de conteúdo. To
 
 ## Exemplo para mesclar
 
-Mescle ao `defineThemeConfig({...})` existente de `src/site.config.ts`. Preserve import, export e configurações pessoais, sem duplicar theme ou i18n.
+[Onde editar as configurações](/pt-br/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableAboutPage: true },
@@ -259,9 +252,7 @@ Mescla recursivamente a cadeia de idiomas da prioridade menor para maior; o idio
 ## Configurações relacionadas e opções ausentes
 
 - **Navegação e sumário:** `i18n.locales.<locale>.messages.nav.about` controla a entrada pública e reabertura após fechar, string, padrão chinês “关于” / inglês “About”; exemplo “Sobre mim”. `messages.blog.toc` define título e nome acessível do sumário About, string, padrão chinês “文章目录” / inglês “On this page”; exemplo “Nesta página”. Também afeta publicações; veja [textos de publicações](/pt-br/blog/config-article/#article-messages).
-- **Página completa do decoder:** `theme.enableDecoderPage` é boolean, padrão true. `theme: { enableDecoderPage: false }` desativa a página independente e o link de ferramenta completa da janela, sem desativar o decoder embutido. Usa messages.decoder e messages.decoderPage, detalhados no [dicionário Decoder](/pt-br/blog/config-decoder/), não os cinco campos antigos de corpo decryptor acima.
+- **Página completa do decoder:** `theme.enableDecoderPage` é boolean, padrão true. `theme: { enableDecoderPage: false }` desativa a página independente e o link de ferramenta completa da janela, sem desativar o decoder embutido. Usa messages.decoder e messages.decoderPage, detalhados no [dicionário Decoder](/pt-br/blog/config-decoder/).
 - **Terminal:** messages.terminal é texto compartilhado de interação, distinto de about.effects.backgroundLines. O terminal é um sistema virtual limitado no navegador; configuração não autoriza programas locais. Veja os dezesseis campos, placeholders e estados não usados no [dicionário do terminal](/pt-br/blog/config-terminal/).
 - **Janelas e animação:** sem opções públicas About para dimensões, fechamento inicial, fade do corpo, ocultar ferramentas, ordenar sumário, renomear ou desativar Oracle independentemente. Runtime e armazenamento local controlam janelas. O corpo é legível sem JavaScript, mas ferramentas podem não funcionar. O corpo fica visível desde o início, sem depender de observador de rolagem. Redução de movimento do sistema é tratada pelo runtime, não um novo controle desta página.
 - **Contato:** contact de About é independente de `social.links`. Mudar links do rodapé não muda automaticamente o contato.
-
-Os cinco campos antigos decryptor continuam aceitos pelo tipo, mas não são consumidos. `backgroundLines` só tem ramo de fallback e `modalOutput` é placeholder inicial, ambos explicitados. Não os use para configurar ferramentas atuais nem altere a implementação para corresponder aos textos antigos.

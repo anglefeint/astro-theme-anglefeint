@@ -1,13 +1,3 @@
----
-doc_id: fragment_demo_edge_cases
-doc_role: reference
-doc_purpose: Inventory of bilingual demo Fragments for manual review of rich previews and pagination.
-doc_scope: [visual-system, validation]
-update_triggers: [visual-change, validation-change]
-source_of_truth: false
-depends_on: [docs/fragment-demo-cases.json, docs/VALIDATION_POLICY.md]
----
-
 # Fragment demo edge cases
 
 下表记录中文和英文各 24 条边界样例，ID 与发布时间跨语言一致，原有碎片保留。每条采用随机八位字母数字 ID；这是有明确覆盖目标的验看样例，不是运行时随机内容。
@@ -55,4 +45,4 @@ depends_on: [docs/fragment-demo-cases.json, docs/VALIDATION_POLICY.md]
 
 这些是 main demo 内容，不在 starter manifest 的分发白名单内，不自动复制到消费者项目。上表 24 条边界样例的机器可读清单位于 [fragment-demo-cases.json](fragment-demo-cases.json)；后加的氛围和长分页演示不属于该边界案例清单。
 
-首页预览实现、分发归属与测试路径见 [架构映射](ARCHITECTURE.md#homepage-preview-ownership-0350)，动效和裁切规则见 [视觉系统](VISUAL_SYSTEMS.md)。首页新预览对应 0.35.0；实际交付状态见 [发布记录](releases/0.35.0.md)，这些样例不是浏览器验收凭证。
+首页预览实现、分发归属与测试路径见 [架构映射](ARCHITECTURE.md#homepage-preview-ownership)，动效和裁切规则见 [视觉系统](VISUAL_SYSTEMS.md)。首页新预览对应 0.35.0；实际交付状态见 [发布记录](releases/0.35.0.md)，这些样例不是浏览器验收凭证。

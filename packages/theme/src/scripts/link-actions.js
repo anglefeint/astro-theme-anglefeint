@@ -27,9 +27,7 @@ function mountLinkActions(root, scope, menu) {
   const decorate =
     root.dataset.shareMenuSkin === 'fragments' ? decorateFragmentShareMenu : undefined;
   const labels = JSON.parse(root.dataset.labels);
-  const platforms = root.dataset.sharePlatforms
-    ? JSON.parse(root.dataset.sharePlatforms)
-    : undefined;
+  const platforms = JSON.parse(root.dataset.sharePlatforms);
   const href = new URL(root.dataset.href, window.location.href).href;
   const data = { title: root.dataset.title, url: href };
   const copy = root.querySelector('[data-link-copy]');

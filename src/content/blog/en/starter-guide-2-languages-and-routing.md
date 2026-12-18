@@ -8,9 +8,7 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-This is part 2 of 8. [See the full tutorial sequence](/en/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Look up configuration fields](/en/blog/config-reference/).
-
-After [installation and site setup](/en/blog/starter-guide-1-configure-your-site/), daily writing mainly means editing files under `src/content/blog/`. Put per-post details such as title and date in frontmatter at the top of the file. The site name, default author and global switches remain in `src/site.config.ts`.
+After [installation and site setup](/en/blog/starter-guide-1-configure-your-site/), daily writing mainly means editing files under `src/content/blog/`. Put per-post details such as title and date in frontmatter at the top of the file. The site name, default author and global switches remain in `src/settings/`.
 
 First create and preview a post using the default workflow, then choose languages if needed. Read the field reference later as required.
 
@@ -105,7 +103,7 @@ To disable the contents for one post, add this to its existing frontmatter:
 toc: false
 ```
 
-Omitting `toc` inherits `theme.toc.enabled` from `src/site.config.ts`, which defaults to on. `toc: true` can override a global off setting. The contents uses compiler-provided Markdown headings; headings generated inside MDX components or raw HTML/JSX are not automatically collected.
+Omitting `toc` inherits `theme.toc.enabled` from `src/settings/theme.ts`, which defaults to on. `toc: true` can override a global off setting. The contents uses compiler-provided Markdown headings; headings generated inside MDX components or raw HTML/JSX are not automatically collected.
 
 ### Organize posts with tags
 
@@ -140,7 +138,7 @@ $$
 
 Escape an ambiguous literal dollar sign as `\$`; inline and fenced code remain unchanged. KaTeX renders formulas during compilation. Its mathematical syntax is supported, not complete LaTeX documents. Invalid formulas fail compilation or building with source information. Long display formulas scroll horizontally.
 
-Merge `math: { enabled: false }` into the existing `theme` in `src/site.config.ts` to disable mathematics globally. Keep titles and descriptions plain text rather than relying on mathematical rendering there.
+Merge `math: { enabled: false }` into the existing `theme` in `src/settings/theme.ts` to disable mathematics globally. Keep titles and descriptions plain text rather than relying on mathematical rendering there.
 
 ### When should I use MDX?
 
@@ -165,8 +163,6 @@ To change the cover, place `cover.jpg` beside the article and set `heroImage: ./
 Ordinary body images open a larger preview when clicked or focused and activated with Enter/Space. Close it with Esc, the close button or backdrop. Covers and images inside links/buttons are excluded. The preview uses the image source already selected by the browser; it does not fetch a higher-resolution original or offer gallery navigation.
 
 Normal dev, build and doctor runs, including CI, reuse correct responsive files and automatically prepare missing, stale or modified derivatives. Commit the original images and content. Committing `src/assets/blog/covers/manifest.json` and `generated/` allows reuse across checkouts, but these generated files are not a prerequisite for automatic preparation. Missing originals, unsafe paths and invalid image inputs still fail validation.
-
-**Version note:** Automatic image preparation during normal builds and CI doctor runs requires 0.36.2 or later. With 0.36.1, first run dev or `prepare-covers` to prepare derivatives. Explicit `prepare-covers --check` and configuration sync remain read-only. Persistent derivatives cover article covers and fragment-local images; ordinary article body images retain the existing Markdown/MDX image pipeline.
 
 ## 6. Preview locally and prepare to publish
 
@@ -193,7 +189,7 @@ For types, defaults and currently unused fields, open the [article configuration
 
 ## Optional reference: other article fields
 
-These are article frontmatter fields, not members of `site` or `theme` in `src/site.config.ts`. Ordinary posts need not fill them all.
+These are article frontmatter fields, not members of `site` or `theme` in `src/settings/`. Ordinary posts need not fill them all.
 
 ### Title area and images
 
@@ -219,14 +215,6 @@ Posts without `ogImage` receive a 1200×630 sharing image containing title, auth
 Without overrides, counts are estimated from the body source: Han characters, kana and Hangul count individually; other text is mainly split on whitespace. Default tokens are `round(max(automaticWordCount, 1) × 1.3)`, an estimate rather than a real model tokenizer. Overriding `wordCount` does not recalculate tokens; set both separately if necessary.
 
 Some Markdown is stripped, but this is not a complete count of visible prose: formulas and MDX source can affect it. Values of 1,000 or more display with one decimal and `k`. Model, mode and state only display text; they do not connect AI services, verify authorship or execute tasks.
-
-### Compatibility and fields without current display effects
-
-- `readMinutes`, `aiLatencyMs`, `aiConfidence`: accepted for old posts, but article pages no longer display reading time, latency or confidence. Their retained types are positive integer, nonnegative integer and number from 0–1 respectively. New posts need not set them.
-- `canonicalTopic`: accepts a string but is not connected to pages, canonical URLs or exports; it creates no topic or article URL change.
-- `sourceLinks`: accepts source URL arrays, supporting HTTP(S) and adding `https://` to bare domains. It currently validates data only, without displaying references or adding them to exports. Write Markdown links in the body for readers to see them.
-
-Unsupported custom fields do not automatically create features; `draft`, for example, does not provide draft behavior. Prefer the supported fields and normal body syntax above.
 
 ## Tutorial navigation and configuration reference
 

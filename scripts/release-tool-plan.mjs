@@ -5,10 +5,14 @@ export const npmReleaseTools = {
     purpose: 'Reject a version already released or older than latest',
   },
   'audit-main': { needs: [], purpose: 'Blocking audit of main dependencies' },
-  'docs-check': { needs: [], purpose: 'Document metadata', script: 'check:docs' },
+  'docs-check': {
+    needs: [],
+    purpose: 'Local documentation links and README commands',
+    script: 'check:docs',
+  },
   'starter-static-check': {
     needs: [],
-    purpose: 'Virtual starter links, guidance and metadata before installation',
+    purpose: 'Virtual starter links and guidance before installation',
     script: 'check:starter-static',
   },
   lint: { needs: [], purpose: 'JavaScript lint', script: 'lint' },

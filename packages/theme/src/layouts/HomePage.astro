@@ -39,7 +39,7 @@ const { locale, latestPosts, totalPosts = latestPosts.length } = Astro.props;
 const messages = getMessages(locale);
 const heroText = getSiteHero(locale) ?? messages.home.hero;
 const pageDescription = messages.siteDescription || SITE_DESCRIPTION;
-const fragments = THEME.FRAGMENTS.enabled
+const fragments = THEME.fragments.enabled
   ? fragmentsForLocale(await getCollection('fragments'), locale)
   : [];
 const latestFragments: {
@@ -88,12 +88,12 @@ if (fragments.length) {
     <canvas class="home-mirror" aria-hidden="true"></canvas>
   </button>
   {
-    (THEME.HOME.SHOW_INITIALIZE || THEME.HOME.SHOW_FOLLOW) && (
+    (THEME.home.showInitialize || THEME.home.showFollow) && (
       <StartupText
         class="home-terminal-intro"
         config={{
-          startup: THEME.HOME.SHOW_INITIALIZE ? undefined : [],
-          message: THEME.HOME.SHOW_FOLLOW ? undefined : [],
+          startup: THEME.home.showInitialize ? undefined : [],
+          message: THEME.home.showFollow ? undefined : [],
         }}
       />
     )
@@ -183,7 +183,7 @@ if (fragments.length) {
     }
   </Fragment>
   {
-    THEME.HOME.SHOW_TRACE && (
+    THEME.home.showTrace && (
       <div class="home-terminal-status">
         <HiddenSignal class="home-pirate-signal" aria-hidden="true">
           <span class="home-signal-prompt">&gt;</span> PIRATE SIGNAL

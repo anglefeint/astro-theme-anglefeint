@@ -8,9 +8,7 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-Esta es la parte 2 de 8. [Consulta el orden completo](/es/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Busca campos de configuración](/es/blog/config-reference/).
-
-Tras la [instalación y configuración del sitio](/es/blog/starter-guide-1-configure-your-site/), escribir consiste sobre todo en editar archivos de `src/content/blog/`. Pon título, fecha y demás datos de cada entrada en su frontmatter inicial. El nombre del sitio, el autor predeterminado y los controles globales siguen en `src/site.config.ts`.
+Tras la [instalación y configuración del sitio](/es/blog/starter-guide-1-configure-your-site/), escribir consiste sobre todo en editar archivos de `src/content/blog/`. Pon título, fecha y demás datos de cada entrada en su frontmatter inicial. El nombre del sitio, el autor predeterminado y los controles globales siguen en `src/settings/`.
 
 Crea y previsualiza primero una entrada con el flujo predeterminado; elige idiomas después si hace falta. Consulta la referencia de campos cuando la necesites.
 
@@ -105,7 +103,7 @@ Para desactivarlo en una entrada, añade al frontmatter existente:
 toc: false
 ```
 
-Omitir `toc` hereda `theme.toc.enabled` de `src/site.config.ts`, activo por defecto. `toc: true` puede imponerse al apagado global. El índice usa los encabezados Markdown que proporciona el compilador; no recoge automáticamente los generados dentro de componentes MDX o HTML/JSX sin procesar.
+Omitir `toc` hereda `theme.toc.enabled` de `src/settings/theme.ts`, activo por defecto. `toc: true` puede imponerse al apagado global. El índice usa los encabezados Markdown que proporciona el compilador; no recoge automáticamente los generados dentro de componentes MDX o HTML/JSX sin procesar.
 
 ### Organizar entradas con etiquetas
 
@@ -140,7 +138,7 @@ $$
 
 Escapa un dólar literal ambiguo como `\$`; el código en línea y los bloques no cambian. KaTeX renderiza al compilar. Admite sintaxis matemática, no documentos LaTeX completos. Una fórmula inválida hace fallar la compilación con información de origen. Las fórmulas largas permiten desplazamiento horizontal.
 
-Combina `math: { enabled: false }` dentro del `theme` existente en `src/site.config.ts` para desactivar matemáticas globalmente. Mantén títulos y descripciones como texto plano, sin depender del renderizado matemático.
+Combina `math: { enabled: false }` dentro del `theme` existente en `src/settings/theme.ts` para desactivar matemáticas globalmente. Mantén títulos y descripciones como texto plano, sin depender del renderizado matemático.
 
 ### ¿Cuándo usar MDX?
 
@@ -165,8 +163,6 @@ Para cambiar la portada, coloca `cover.jpg` junto a la entrada y usa `heroImage:
 Las imágenes normales del cuerpo abren una vista ampliada al pulsarlas o enfocarlas y activar Enter/Espacio. Cierra con Esc, el botón o el fondo. Se excluyen portadas e imágenes dentro de enlaces/botones. La vista usa la fuente ya elegida por el navegador; no busca un original mayor ni ofrece navegación de galería.
 
 Tras añadir o sustituir una portada, dev, build y doctor (incluido CI) preparan los archivos adaptativos que falten o deban actualizarse y reutilizan los válidos. Conserva el original y guarda `src/assets/blog/covers/`, incluidos manifest.json y generated/, para reutilizar los resultados. El alcance sigue limitado a portadas e imágenes locales de fragments; el cuerpo normal conserva su flujo Markdown/MDX.
-
-**Nota de versión:** La preparación automática de imágenes durante build y doctor en CI requiere 0.36.2 o posterior. Con 0.36.1, ejecuta primero dev o `prepare-covers` para preparar los derivados. `prepare-covers --check` y la sincronización de configuración siguen siendo comprobaciones de solo lectura.
 
 ## 6. Previsualizar localmente y preparar la publicación
 
@@ -193,7 +189,7 @@ Consulta tipos, valores y campos sin uso en el [diccionario de artículos](/es/b
 
 ## Referencia opcional: otros campos de entrada
 
-Son campos del frontmatter, no miembros de `site` o `theme` en `src/site.config.ts`. Una entrada normal no necesita rellenarlos todos.
+Son campos del frontmatter, no miembros de `site` o `theme` en `src/settings/`. Una entrada normal no necesita rellenarlos todos.
 
 ### Zona del título e imágenes
 
@@ -219,14 +215,6 @@ Sin `ogImage` se genera una imagen 1200×630 con título, autor y sitio. No sust
 Sin sustituciones, los conteos se estiman a partir del código del cuerpo: caracteres Han, kana y Hangul cuentan individualmente; el resto se divide principalmente por espacios. Los tokens por defecto son `round(max(recuento automático, 1) × 1.3)`, una estimación, no un tokenizador real. Cambiar `wordCount` no recalcula tokens; cambia ambos si hace falta.
 
 Se elimina parte del Markdown, pero no es un conteo completo de prosa visible: fórmulas y código MDX pueden influir. Valores desde 1.000 se muestran con un decimal y `k`. Modelo, modo y estado solo muestran texto: no conectan IA, verifican autoría ni ejecutan tareas.
-
-### Compatibilidad y campos sin efecto visual actual
-
-- `readMinutes`, `aiLatencyMs`, `aiConfidence`: se aceptan por compatibilidad, pero ya no se muestran tiempo de lectura, latencia ni confianza. Sus tipos siguen siendo entero positivo, entero no negativo y número 0–1, respectivamente. No los necesitas en entradas nuevas.
-- `canonicalTopic`: admite string, sin conexión con páginas, canonical ni exportaciones; no crea temas ni cambia URLs.
-- `sourceLinks`: admite arrays de URLs, HTTP(S) y añade `https://` a dominios sin protocolo. Actualmente solo valida datos; no muestra fuentes ni las exporta. Escribe enlaces Markdown en el cuerpo para mostrarlos.
-
-Los campos personalizados no admitidos no crean funciones automáticamente: `draft` no crea borradores. Prefiere los campos compatibles y la sintaxis normal descrita arriba.
 
 ## Navegación de tutoriales y diccionario de configuración
 

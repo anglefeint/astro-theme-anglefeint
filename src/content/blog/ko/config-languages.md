@@ -160,7 +160,7 @@ en nav.home을 'Start'로 바꿔도 zh의 내장 “首页”가 자동 변경�
 
 ## 병합 가능한 설정 예시
 
-src/site.config.ts의 기존 defineThemeConfig({...})에 합치고 개인 설정을 보존하며 i18n을 중복 생성하지 마세요. 두 언어만 적어도 내장 아홉 언어와 재귀 병합하므로 나머지가 자동 꺼지지 않습니다.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ### 중국어 간체 페이지만 유지하기
 

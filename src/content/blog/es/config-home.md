@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 [Vuelve al índice de configuración](/es/blog/config-reference/). Aquí se documentan los campos usados realmente por el inicio, sin cambiar el tema ni confundir ajustes personales del demo con valores predeterminados.
 
-Sustituye `<locale>` por un código activo. Los ejemplos usan es y solo afectan español; no cambian inglés ni activan idiomas. Combina los fragmentos en el defineThemeConfig existente de `src/site.config.ts` y conserva los otros campos theme, i18n y site.
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ## 1. Título de inicio, presentación y descripción de metadatos
 
@@ -70,13 +70,13 @@ En inicio, site.title es el respaldo final sin homeTitle válido; site.descripti
 ### `theme.homeLatestCount`
 
 - **Tipo:** `number`.
-- **Predeterminado del tema:** `3`.
 - **Función:** toma las primeras N entradas del idioma ordenadas por pubDate descendente. Si hay menos, muestra las existentes. La cantidad adyacente es mostrado/total real del idioma.
 - **Estado y límites:** activo, usa slice sin validación específica de entero positivo. Usa enteros positivos razonables, no negativos, fracciones, NaN ni Infinity. `0` produce lista vacía y aviso sin entradas aunque existan; no oculta toda la zona.
 - **Alcance independiente:** no fija tamaño Blog List ni el máximo fijo de tres fragments de inicio.
 
 ```ts
-theme: { homeLatestCount: 5 },
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
 ```
 
 Títulos, fechas y extractos proceden del contenido, no de subcampos aquí. No se rellena el inicio con entradas de otros idiomas.

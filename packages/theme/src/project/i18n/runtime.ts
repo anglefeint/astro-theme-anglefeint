@@ -9,9 +9,7 @@ export type Locale = string;
 
 export const DEFAULT_LOCALE: Locale = I18N.defaultLocale;
 export const DEFAULT_LOCALE_PREFIX_MODE = I18N.routing.defaultLocalePrefix;
-export const ENABLED_LOCALES = Object.values(I18N.locales)
-  .filter((locale) => locale.meta.enabled)
-  .map((locale) => locale.code) as Locale[];
+export const ENABLED_LOCALES = Object.keys(I18N.locales).filter(isLocale);
 
 export const ENABLED_LOCALE_LABELS: Record<Locale, string> = Object.fromEntries(
   ENABLED_LOCALES.map((locale) => [locale, I18N.locales[locale]?.meta.label ?? locale])

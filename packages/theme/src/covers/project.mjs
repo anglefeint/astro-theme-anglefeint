@@ -8,6 +8,6 @@ export async function prepareProjectCovers({ root = process.cwd(), check = false
   return prepareCovers({
     root,
     check,
-    fragmentsEnabled: THEME_CONFIG.theme.fragments?.enabled ?? false,
+    fragmentsEnabled: THEME_CONFIG.theme.fragments.enabled,
   });
 }

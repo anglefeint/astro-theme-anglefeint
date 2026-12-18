@@ -8,11 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-Esta es la parte 5 de 8. [Consulta el orden completo](/es/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Busca campos de configuración](/es/blog/config-reference/).
-
 Cuando el blog funcione, empieza por la zona que quieras cambiar. No necesitas rellenar todos los campos ni copiar todos los ejemplos.
 
-Combina los fragmentos TypeScript en el `defineThemeConfig({...})` existente de `src/site.config.ts`. Mantén un único `theme`, `i18n` y `social` por objeto. Edita los campos coincidentes conservando los demás ajustes. Los objetos se combinan con los valores predeterminados; los arrays sustituyen arrays completos: incluye todos los enlaces, pistas o elementos que quieras mantener.
+Los ejemplos muestran rutas completas. Edita solo los campos necesarios del objeto exportado en cada archivo. Las listas se sustituyen por completo. [Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 Esta guía organiza ajustes frecuentes por tareas, no es el diccionario completo. Busca tu zona y lee su sección.
 
@@ -21,12 +19,11 @@ Esta guía organiza ajustes frecuentes por tareas, no es el diccionario completo
 Consulta [instalación y datos personales](/es/blog/starter-guide-1-configure-your-site/) para distinguir nombre global, título y presentación de inicio. Estos campos cambian avisos e interacciones:
 
 ```ts
-theme: {
-  home: {
-    showInitialize: true,
-    showFollow: true,
-    showTrace: true,
-  },
+// src/settings/theme.ts → theme
+home: {
+  showInitialize: true,
+  showFollow: true,
+  showTrace: true,
 },
 ```
 
@@ -135,12 +132,11 @@ Consulta tipos, portadas integradas y valores en [Decoder](/es/blog/config-decod
 `social.links` comparte orden entre cabecera y pie. Para un icono personalizado, añade primero `public/icons/community.svg`:
 
 ```ts
-social: {
-  links: [
-    { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
-    { href: 'https://example.com/community', label: 'Mi comunidad', iconSrc: '/icons/community.svg' },
-  ],
-},
+// src/settings/social.ts → social
+links: [
+  { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
+  { href: 'https://example.com/community', label: 'Mi comunidad', iconSrc: '/icons/community.svg' },
+],
 ```
 
 `iconSrc` admite rutas públicas locales SVG, PNG y WebP que empiezan por `/`, no URLs remotas, consultas, fragmentos ni caracteres codificados. Prima sobre `icon` y conserva colores. Si ambos faltan, muestra label como texto. `label` aporta el nombre accesible. Un archivo ausente o icono integrado no admitido causa error de configuración.
@@ -174,12 +170,9 @@ Consulta [campos sociales](/es/blog/config-site-chrome/#social-fields) y [pie](/
 Añade audio a `public/music/my-song.mp3` y combina:
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [{ title: 'Una canción mía', artist: 'Autor', src: '/music/my-song.mp3' }],
-  },
-},
+// src/settings/music.ts → music
+enabled: true,
+tracks: [{ title: 'Una canción mía', artist: 'Autor', src: '/music/my-song.mp3' }],
 ```
 
 La música está apagada por defecto y no incluye pistas. Cada una necesita `title` y `src`; `artist` es opcional. Una lista vacía oculta el reproductor. Conserva los elementos deseados al ampliarla. Las URLs omiten `public`; no pueden ser rutas de disco o páginas de compartir de plataformas; sí URLs HTTPS directas. Evita espacios/barras invertidas. Títulos vacíos o formatos inválidos causan errores; formato válido no demuestra disponibilidad.
@@ -195,27 +188,12 @@ Consulta [música](/es/blog/config-music/#track-fields) para campos, estados y l
 ## 6. Ajustar cantidades y paginación
 
 ```ts
-theme: {
-  homeLatestCount: 3,
-  blogPageSize: 10,
-  pagination: {
-    windowSize: 7,
-    showJumpThreshold: 12,
-    jump: { enabled: true, enterToGo: true },
-    style: { enabled: true, mode: 'fixed', variants: 9, fixedVariant: 1 },
-  },
-},
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
+blogPageSize: 8,
 ```
 
-`homeLatestCount` usa 3 entradas de inicio por defecto; `blogPageSize`, 10 por página de blog/etiqueta. Usa enteros positivos razonables. Ninguno cambia las páginas de seis fragments con un máximo de tres visibles a la vez; sus listas usan `theme.fragments.pageSize`.
-
-`windowSize` usa 7 y controla la ventana de números, no elementos por página; el renderizado limita a 5–21. El salto requiere `jump.enabled` true y más páginas que `showJumpThreshold`, por defecto más de 12. `enterToGo` permite saltar con Enter.
-
-El estilo predeterminado es `random`; el ejemplo elige `fixed` para fijar variante. `sequential` sigue el orden de página. La inicialización cliente de `random` vuelve a elegir y puede repetir colores. Sin JavaScript queda la paginación estática compilada. `variants` controla variantes disponibles, limitada a 1–12 al renderizar; `fixedVariant` se limita a ese rango.
-
-`style.enabled: false` aplica estilo básico sin quitar paginación. Blog, etiquetas y Fragments comparten ajustes; considera los tres.
-
-Consulta rangos, variantes y textos en [Blog List y etiquetas](/es/blog/config-blog-list/#pagination-window).
+[`homeLatestCount`](/es/blog/config-home/#latest-count) · [`blogPageSize`](/es/blog/config-blog-list/#page-size) · [`pagination`](/es/blog/config-blog-list/#pagination-window) · [`fragments.pageSize`](/es/blog/config-fragments/#page-size)
 
 ## 7. Desactivar solo lo que no necesitas
 

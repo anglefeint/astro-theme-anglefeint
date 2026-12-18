@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 第一次發佈可讀[部署教學](/zh-hant/blog/starter-guide-deployment/)，其中介紹統計 ID 獲取和公開文字用途。設定檔案位置見[安裝與網站資訊](/zh-hant/blog/starter-guide-1-configure-your-site/)，其他模組從[設定字典總入口](/zh-hant/blog/config-reference/)進入。
 
-這兩組設定寫在 `src/site.config.ts` 頂層，與 site、theme 同級：analytics 是瀏覽統計，aiReadableContent 是公開網站文字補充。它們互不相依，開啟統計不需要填寫 AI 補充，生成公開文字也不需要統計 ID。
+`analytics` → `src/settings/site.ts` · `aiReadableContent` → `src/site.config.ts`
 
 <a id="analytics"></a>
 
@@ -24,18 +24,17 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 這是 GA4 網頁資料流的 Measurement ID，不是數字屬性 ID、GTM 容器 ID、舊 UA ID 或 API 密鑰。範例只示範格式，正式使用替換為自己的真實值。驗證不要求固定字元數量，也不會聯網驗證 ID 是否屬於有效資料流；不要把「通過正規表示式」理解成「已收到統計資料」。
 
 ```ts
-analytics: {
-  googleAnalyticsId: 'G-XXXXXXXXXX',
-},
+// src/settings/site.ts → analytics
+googleAnalyticsId: 'G-XXXXXXXXXX',
 ```
 
 關閉統計可合併：
 
 ```ts
-analytics: { googleAnalyticsId: '' },
+googleAnalyticsId: '',
 ```
 
-合併到現有 `defineThemeConfig({...})`，不要重複建立 analytics。一個 ID 用於整合公共框架的各語言頁面，沒有按語言或頁面分別設定 ID 的欄位。
+`analytics.googleAnalyticsId` → `src/settings/site.ts`
 
 ### 哪些情況下會載入？
 

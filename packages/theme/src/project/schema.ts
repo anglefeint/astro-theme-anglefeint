@@ -1,4 +1,4 @@
-import type { SharePlatform } from '../utils/share-platforms.ts';
+import type { SharePlatform } from './defaults.ts';
 import type { MachineReadableSupplement } from '../machine-readable.mjs';
 export type { MachineReadableSupplement };
 import type { DeepPartial } from '../utils/merge';
@@ -43,22 +43,12 @@ export interface AboutConfig {
     contactEmailLabel: string;
   };
   modals: {
-    /** @deprecated Accepted for compatibility; DL Data now uses an independent page. */
-    dlData: {
-      title: string;
-      subtitle: string;
-    };
     ai: {
       title: string;
       lines: string[];
     };
     decryptor: {
       title: string;
-      header: string;
-      keysLabel: string;
-      currentPassphraseLabel: string;
-      masterKeyLabel: string;
-      transientKeyLabel: string;
     };
     help: {
       title: string;
@@ -85,28 +75,17 @@ export interface DataMenuNode {
   id: string;
   title?: string;
   translations?: Record<string, string>;
-  topicId?: string;
   sectionId?: string;
   recordId?: string;
   children?: DataMenuNode[];
 }
 
 export interface DataTerminalConfig {
-  /** Ordered, self-contained JSON collections. Omit to use legacy content paths. */
-  topics?: Array<{ id: string; title: string; records: object[]; children?: DataMenuNode[] }>;
-  /** Optional compatibility data for retired permalinks. */
-  unlisted?: {
-    records: object[];
-    entities: object[];
-    relations: object[];
-    related: Record<string, string[]>;
-  };
+  /** Ordered, self-contained JSON topics. */
+  topics: Array<{ id: string; title: string; records: object[]; children?: DataMenuNode[] }>;
   enabled: boolean;
   /** Atlas topic ID, not its translated title. Empty selects the first topic. */
   defaultTopic: string;
-  content: { records: string; atlas: string; knowledge: string };
-  /** Empty uses Atlas topics/sections. Import a personal JSON file to customize. */
-  menu: DataMenuNode[];
 }
 
 export interface ThemeConfig {
@@ -115,10 +94,10 @@ export interface ThemeConfig {
   site: {
     /** Default sharing image: public-root path or HTTPS URL; blank uses the theme artwork. */
     ogImage?: string;
-    hosting?: { utf8?: boolean };
-    aiDiagnostics?: { samplePerLocale?: number; timeoutMs?: number; maxRequests?: number };
-    webMcp?: { enabled: boolean };
-    ard?: { enabled: boolean };
+    hosting: { utf8: boolean };
+    aiDiagnostics: { samplePerLocale: number; timeoutMs: number; maxRequests?: number };
+    webMcp: { enabled: boolean };
+    ard: { enabled: boolean };
     title: string;
     description: string;
     url: string;
@@ -133,21 +112,21 @@ export interface ThemeConfig {
     blogPageSize: number;
     homeLatestCount: number;
     /** Contact navigation icon: blank uses the bundled A; false hides it; string sets an image URL. */
-    contactIcon?: string | false;
+    contactIcon: string | false;
     enableAboutPage: boolean;
     enableDecoderPage: boolean;
     dlData: DataTerminalConfig;
-    fragments?: { enabled?: boolean; pageSize?: number; comments?: { enabled?: boolean } };
+    fragments: { enabled: boolean; pageSize: number; comments: { enabled: boolean } };
     tags: { enabled: boolean };
     socialImage: { enabled: boolean };
     /** Native-share fallback destinations, in display order; at least one is required. */
-    sharing?: { platforms: SharePlatform[] };
+    sharing: { platforms: SharePlatform[] };
     toc: {
       enabled: boolean;
     };
     search: {
       enabled: boolean;
-      sources?: { articles?: boolean; fragments?: boolean; dlData?: boolean };
+      sources: { articles: boolean; fragments: boolean; dlData: boolean };
     };
     pagination: {
       windowSize: number;
@@ -168,7 +147,7 @@ export interface ThemeConfig {
     };
     comments: {
       /** Opt in to one discussion per locale-independent article slug. */
-      shareAcrossLocales?: boolean;
+      shareAcrossLocales: boolean;
       enabled: boolean;
       repo: string;
       repoId: string;

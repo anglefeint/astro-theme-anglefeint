@@ -51,7 +51,7 @@ readerTitle は未使用で、読書 UI タイトルのスイッチではあり�
 
 ## 統合用の日本語設定例
 
-src/site.config.ts の既存 defineThemeConfig({...}) に統合し、他設定を残して i18n を重複させません。簡体中国語の上書きは他言語を自動変更しません。[言語の補完規則](/ja/blog/config-languages/#fallback)も参照してください。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ```ts
 i18n: {

@@ -1,58 +1,37 @@
 import type { ThemeConfig } from '../project/schema';
 
 /** Shared input contract for the existing article embed and deferred dialogs. */
-export type GiscusComments = {
-  REPO: string;
-  REPO_ID: string;
-  CATEGORY: string;
-  CATEGORY_ID: string;
-  MAPPING: string;
-  TERM: string;
-  NUMBER: string;
-  STRICT: string;
-  REACTIONS_ENABLED: string;
-  EMIT_METADATA: string;
-  INPUT_POSITION: string;
-  THEME: string;
-  LANG: string;
-  LOADING: string;
-  CROSSORIGIN: string;
-};
+export type GiscusComments = ThemeConfig['theme']['comments'];
 
 export function giscusConfig(comments: GiscusComments, locale: string, deferred = false) {
   if (deferred) {
-    for (const [field, key] of [
-      ['repo', 'REPO'],
-      ['repoId', 'REPO_ID'],
-      ['category', 'CATEGORY'],
-      ['categoryId', 'CATEGORY_ID'],
-    ] as const) {
-      if (!comments[key].trim())
+    for (const field of ['repo', 'repoId', 'category', 'categoryId'] as const) {
+      if (!comments[field].trim())
         throw new Error(
           `Fragments comments require theme.comments.${field}. Configure Giscus or disable theme.fragments.comments.enabled.`
         );
     }
   }
-  const mapping = deferred ? 'specific' : comments.MAPPING;
+  const mapping = deferred ? 'specific' : comments.mapping;
   const language =
     ({ zh: 'zh-CN', 'zh-hant': 'zh-TW', 'pt-br': 'pt' } as Record<string, string>)[locale] ??
     locale;
   return {
-    repo: comments.REPO,
-    repoId: comments.REPO_ID,
-    category: comments.CATEGORY,
-    categoryId: comments.CATEGORY_ID,
+    repo: comments.repo,
+    repoId: comments.repoId,
+    category: comments.category,
+    categoryId: comments.categoryId,
     mapping,
-    term: mapping === 'specific' ? (deferred ? '' : comments.TERM.trim()) : undefined,
-    number: mapping === 'number' ? comments.NUMBER.trim() : undefined,
-    strict: deferred ? '1' : comments.STRICT,
-    reactionsEnabled: comments.REACTIONS_ENABLED,
-    emitMetadata: deferred ? '1' : comments.EMIT_METADATA,
-    inputPosition: comments.INPUT_POSITION,
-    theme: comments.THEME,
-    lang: (!deferred && comments.LANG) || language,
-    loading: deferred ? 'eager' : comments.LOADING,
-    crossorigin: comments.CROSSORIGIN,
+    term: mapping === 'specific' ? (deferred ? '' : comments.term.trim()) : undefined,
+    number: mapping === 'number' ? comments.number.trim() : undefined,
+    strict: deferred ? '1' : comments.strict,
+    reactionsEnabled: comments.reactionsEnabled,
+    emitMetadata: deferred ? '1' : comments.emitMetadata,
+    inputPosition: comments.inputPosition,
+    theme: comments.theme,
+    lang: (!deferred && comments.lang) || language,
+    loading: deferred ? 'eager' : comments.loading,
+    crossorigin: comments.crossorigin,
   };
 }
 
@@ -88,16 +67,8 @@ export function validateComments(config: ThemeConfig['theme']['comments']) {
 }
 
 /** Resolve article-local parameters without changing the shared configuration. */
-export function articleComments<
-  T extends {
-    ENABLED: boolean;
-    SHARE_ACROSS_LOCALES?: boolean;
-    MAPPING: string;
-    TERM: string;
-    STRICT: string;
-  },
->(comments: T, slug?: string): T {
-  if (!comments.ENABLED || !comments.SHARE_ACROSS_LOCALES) return comments;
+export function articleComments(comments: GiscusComments, slug?: string): GiscusComments {
+  if (!comments.enabled || !comments.shareAcrossLocales) return comments;
   if (
     !slug?.trim() ||
     slug !== slug.trim() ||
@@ -107,5 +78,5 @@ export function articleComments<
       '[theme.comments] shareAcrossLocales requires a non-empty articleSlug without a locale prefix. Pass the complete article slug, including any directories, to BlogPost.'
     );
   }
-  return { ...comments, MAPPING: 'specific', TERM: slug, STRICT: '1' };
+  return { ...comments, mapping: 'specific', term: slug, strict: '1' };
 }

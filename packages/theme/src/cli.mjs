@@ -6,7 +6,7 @@ import { packageManager } from './package-manager/index.mjs';
 import { guard, recover } from './upgrade/snapshot.mjs';
 
 const usage =
-  'Usage: astro-theme upgrade [--to <version|tag>] [--check]\n       astro-theme upgrade --recover [confirmation]\n       astro-theme config split [--dry-run]\n       astro-theme data init [--dry-run]\n       astro-theme doctor\n       astro-theme doctor ai [--live] [--full] [--json]\n       astro-theme prepare-covers [--check]\n       astro-theme new-fragment [--locales en,zh]\nUpgrade entry: npx @anglefeint/astro-theme@latest upgrade';
+  'Usage: astro-theme upgrade [--to <version|tag>] [--check]\n       astro-theme upgrade --recover [confirmation]\n       astro-theme data init [--dry-run]\n       astro-theme doctor\n       astro-theme doctor ai [--live] [--full] [--json]\n       astro-theme prepare-covers [--check]\n       astro-theme new-fragment [--locales en,zh]\nUpgrade entry: npx @anglefeint/astro-theme@latest upgrade';
 const coversUsage = 'Usage: astro-theme prepare-covers [--check]';
 async function main() {
   const [command, ...args] = process.argv.slice(2);
@@ -18,11 +18,7 @@ async function main() {
   switch (command) {
     case 'data': {
       const { initData, DATA_INIT_USAGE } = await import('./scaffold/data-init.mjs');
-      return runMigration(args, 'init', DATA_INIT_USAGE, initData);
-    }
-    case 'config': {
-      const { splitConfig, CONFIG_SPLIT_USAGE } = await import('./scaffold/config-split.mjs');
-      return runMigration(args, 'split', CONFIG_SPLIT_USAGE, splitConfig);
+      return runDataInit(args, DATA_INIT_USAGE, initData);
     }
     case 'prepare-covers':
       return prepareImages(args);
@@ -40,8 +36,8 @@ async function main() {
   }
 }
 
-async function runMigration(args, operation, help, run) {
-  const subcommand = args[0] === operation;
+async function runDataInit(args, help, run) {
+  const subcommand = args[0] === 'init';
   if (
     (args.length === 1 || (subcommand && args.length === 2)) &&
     ['--help', '-h'].includes(args.at(-1))

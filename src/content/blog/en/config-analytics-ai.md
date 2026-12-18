@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 For first publication, see [deployment](/en/blog/starter-guide-deployment/) for ID setup and public text. Configuration location is in [installation](/en/blog/starter-guide-1-configure-your-site/); other modules are in the [reference index](/en/blog/config-reference/).
 
-Both groups are top-level `src/site.config.ts` settings alongside site/theme. analytics controls traffic reporting; aiReadableContent adds public site context. They are independent: analytics needs no AI supplement, and text generation needs no analytics ID.
+`analytics` → `src/settings/site.ts` · `aiReadableContent` → `src/site.config.ts`
 
 <a id="analytics"></a>
 
@@ -24,18 +24,17 @@ Both groups are top-level `src/site.config.ts` settings alongside site/theme. an
 This is the GA4 web-stream Measurement ID, not a numeric property ID, GTM container, old UA ID or API secret. Replace the format placeholder with a real value. Validation enforces no fixed length and does not contact Google to prove the stream exists. Passing the regex does not mean reports are received.
 
 ```ts
-analytics: {
-  googleAnalyticsId: 'G-XXXXXXXXXX',
-},
+// src/settings/site.ts → analytics
+googleAnalyticsId: 'G-XXXXXXXXXX',
 ```
 
 Disable with:
 
 ```ts
-analytics: { googleAnalyticsId: '' },
+googleAnalyticsId: '',
 ```
 
-Merge into existing `defineThemeConfig({...})` without duplicate analytics. One ID covers shared-framework pages across languages. No per-language/per-page ID fields exist.
+`analytics.googleAnalyticsId` → `src/settings/site.ts`
 
 ### When does it load?
 

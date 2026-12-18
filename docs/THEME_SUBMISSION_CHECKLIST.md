@@ -1,13 +1,3 @@
----
-doc_id: submission_checklist
-doc_role: submission-checklist
-doc_purpose: Checklist used before submitting or resubmitting the theme.
-doc_scope: [submission, review-checks, screenshots, seo]
-update_triggers: [submission-change, seo-change, visual-change]
-source_of_truth: true
-depends_on: [README.md, docs/ARCHITECTURE.md, docs/VISUAL_SYSTEMS.md]
----
-
 # Theme Submission Checklist
 
 Use this before submitting to an Astro theme listing/review.
@@ -43,10 +33,8 @@ Use this before submitting to an Astro theme listing/review.
   - robots
 - Confirm theme remains config-driven:
   - `src/site.config.ts` (single user-facing entry)
-  - `src/config/site.ts` (adapter)
-  - `src/config/theme.ts` (adapter)
-  - `src/config/about.ts` (adapter)
-  - `src/config/social.ts` (adapter)
+  - `src/settings/` (site values)
+  - `packages/theme/src/project/config/` (derived settings)
 
 ## Project-Specific Risk Checks
 

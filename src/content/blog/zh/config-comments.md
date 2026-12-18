@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 初次配置先读[让读者留下评论](/zh/blog/starter-guide-4-giscus-comments/)，其中包含仓库准备和参数获取。配置文件位置见[安装与站点信息](/zh/blog/starter-guide-1-configure-your-site/)，其他模块从[配置字典总入口](/zh/blog/config-reference/)进入。
 
-公共配置写在 src/site.config.ts 的 theme.comments 中；评论默认关闭。下面列主题包默认值，不以 demo 已连接的个人仓库为准。ID 和仓库参数会写入页面，是公开连接信息，不要把 GitHub 访问令牌或其他秘密填进去。
+公共配置写在 src/settings/theme.ts 的 theme.comments 中；评论默认关闭。下面列主题包默认值，不以 demo 已连接的个人仓库为准。ID 和仓库参数会写入页面，是公开连接信息，不要把 GitHub 访问令牌或其他秘密填进去。
 
 <a id="controls"></a>
 
@@ -108,7 +108,7 @@ strict 为 '1' 时，Giscus 使用讨论正文中的标题哈希做严格匹配�
 
 ## 可合并的配置示例
 
-合并进 src/site.config.ts 现有 defineThemeConfig({...})，保留 import、export 和其他个人配置，不重复创建 theme。四个连接值必须从你自己的 Giscus 配置获取；下方占位值只能说明结构，不能用于线上验证。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ### 文章评论按路径分开
 

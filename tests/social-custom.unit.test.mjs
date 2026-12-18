@@ -1,37 +1,10 @@
-import { Buffer } from 'node:buffer';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, stat, rm, symlink, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { randomBytes } from 'node:crypto';
 import sharp from 'sharp';
-import { renderCustomImage } from '../packages/theme/src/social/custom.mjs';
 import { resolveSocialImage } from '../packages/theme/src/social/resolve.mjs';
-
-test('portrait card keeps the top and bottom markers and fills its sides', async () => {
-  const svg = Buffer.from(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="800"><rect width="400" height="800" fill="#47b470"/><rect width="400" height="40" fill="red"/><rect y="760" width="400" height="40" fill="blue"/></svg>'
-  );
-  const output = await renderCustomImage(svg);
-  const { format, width, height } = await sharp(output).metadata();
-  assert.deepEqual([format, width, height], ['jpeg', 1200, 630]);
-  const pixels = await sharp(output).raw().toBuffer();
-  function at(x, y, c) {
-    return pixels[(y * width + x) * 3 + c];
-  }
-  assert.ok(at(600, 8, 0) > 220 && at(600, 621, 2) > 220);
-  assert.ok(at(20, 315, 1) > 40 && at(20, 315, 1) < at(600, 315, 1));
-});
-
-test('detailed large image stays within the size budget', async () => {
-  const png = await sharp(randomBytes(1200 * 630 * 3), {
-    raw: { width: 1200, height: 630, channels: 3 },
-  })
-    .png()
-    .toBuffer();
-  assert.ok((await renderCustomImage(png)).length <= 500_000);
-});
 
 test('explicit public, relative and site images share cached JPEGs even without automatic cards', async (t) => {
   const root = await mkdtemp(path.join(tmpdir(), 'anglefeint-custom-'));

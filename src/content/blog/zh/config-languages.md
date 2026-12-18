@@ -160,7 +160,7 @@ hreflang 和 ogLocale 是不同字段，不要用它们替代语言键。填写�
 
 ## 可合并的配置示例
 
-合并到 src/site.config.ts 现有 defineThemeConfig({...})，保留其他个人配置；不要重复创建 i18n。以下示例的语言对象仍与九种内置语言递归合并，不会因为只写两种就自动关闭其他语言。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ### 只保留中文页面
 

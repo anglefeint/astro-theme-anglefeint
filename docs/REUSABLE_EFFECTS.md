@@ -1,13 +1,3 @@
----
-doc_id: reusable_effects
-doc_role: reference
-doc_purpose: Explain the reusable visual effect boundaries and their existing theme adapters.
-doc_scope: [architecture, visual-system, validation]
-update_triggers: [architecture-change, script-change]
-source_of_truth: true
-depends_on: [docs/ARCHITECTURE.md, docs/VISUAL_SYSTEMS.md]
----
-
 # Reusable effects
 
 `packages/theme/src/effects/` contains visuals that accept their own elements or state, without looking up blog-specific markup or importing site configuration. This is part of the existing theme package, not a separate library. The current reusable groups and their page adapters are listed below. Other existing effects remain at their current locations; this directory does not claim they have all been extracted.
@@ -15,7 +5,7 @@ depends_on: [docs/ARCHITECTURE.md, docs/VISUAL_SYSTEMS.md]
 | Source                                                         | Responsibility                                                                      | Theme adapter                                                                                                                                                                                             |
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `effects/matrix-rain/matrix-rain.js`                           | Canvas rendering, sizing, frame subscriptions and resource disposal                 | `scripts/home-matrix.js` selects the homepage canvas and passes theme FPS and pointer feedback; `scripts/home-effects.js` owns visibility, reduced motion, cached-page lifecycle and mirror subscriptions |
-| `effects/matrix-rain/glyphs.js`                                | Shared glyph alphabet and font stack                                                | `scripts/matrix-glyphs.js` preserves the existing import path for passage materials                                                                                                                       |
+| `effects/matrix-rain/glyphs.js`                                | Shared glyph alphabet and font stack                                                | Passage materials import these definitions directly                                                                                                                                                       |
 | `effects/signal-loading/SignalLoading.astro`                   | Decorative CSS signal bars and scanning line, with a static reduced-motion fallback | Available for custom consumers; FragmentComments now uses its own Maelstrom binding-current decoration with the same hidden-root lifecycle contract                                                       |
 | `effects/cyber-spotlight/CyberSpotlight.astro`                 | CSS light surface and two rotating beams, with container/viewport sizing            | `layouts/shells/CyberShell.astro` supplies viewport mode; `styles/theme-cyber.css` supplies the layer; `components/CyberAtmosphere.astro` supplies the Tags variant                                       |
 | `effects/white-rabbit/WhiteRabbit.astro` and `white-rabbit.js` | SVG/canvas presentation and one explicitly bound trigger                            | `components/HomeWhiteRabbit.astro` and `styles/home-page.css` own layout; `scripts/home-rabbit-decode.js` owns mode assignment and grouped controls                                                       |
@@ -67,10 +57,6 @@ Targeted local Firefox checks for the batched implementation compared 33 glyph/p
 
 本地 Firefox 对 33 组字形／相位做离屏像素对照，新增位图和合成后的最大通道差为 5/255，不宣称逐像素一致；DPR 1.25 的 32px 层因超预算保留直绘。分数 DPR 的两轮逆序 60Hz 滚动对照显示稳定回调耗时和长间隔减少；冷启动在缓存就绪前仍有字体及原生绘制开销，不能保证所有浏览器／GPU 同样表现，也不能据此确认另一位读者机器的卡顿原因。
 
-`tests/matrix-rain-render-equivalence.test.mjs` runs the current renderer with and without pointer input. It compares drawing commands, random calls, backing size and notifications throughout each sequence. Every 60th comparison starting with the initial frame also contributes to a stored digest for each of four viewport cases. Separate checks cover clipping and work per frame. This checks drawing commands, not browser pixels or GPU performance. `tests/e2e/home-interaction.spec.mjs` records the browser contract for continued chrome feedback without glyph wake; it is not part of default technical validation.
-
-The deterministic draw trace exercises the native fallback when the fixture has no FontFaceSet. `tests/matrix-rain-head-cache.test.mjs` separately checks atlas placement/reuse and font, scale, pause, stale-task and disposal boundaries. Targeted Firefox pixel/performance checks require the validation-policy consent; they do not imply the browser regression suite ran.
-
 代码雨已移除鼠标唤亮，不再逐字计算鼠标距离、余亮衰减或动态唤亮颜色。各层字体、列横坐标及静态颜色继续使用缓存，密度、速度、尾迹、列头发光、DPR、帧率与绘制顺序保持不变。宿主的鼠标回调仍保留：首页背景光晕及镜面的独立悬停液化交互不变。确定性测试以旧版关闭唤亮后的绘制结果为参照，验证鼠标输入不会改变字符画面；该检查不等同于浏览器像素对比或 GPU 性能实测。
 
 `glyph-bounds.js` caches the measured ink extents of all rain characters per font. Once the FontFaceSet is loaded, the renderer skips only glyphs whose ink and conservative shadow/antialias padding lie completely outside the canvas. It still advances every column, chooses every random glyph and runs frame subscribers at the same points. Pending/missing font information or incomplete text metrics keep the original drawing path. Font loading events invalidate the few metric records; disposal clears them and the scope's font listeners. This adds no raster canvas, image request or frame loop and does not change mirror sampling.
@@ -80,8 +66,6 @@ The deterministic draw trace exercises the native fallback when the fixture has 
 On a metric-cache miss, the bounds helper selects the supplied font explicitly and restores the caller's font in a finally block, including incomplete metrics or measurement failures. Cache hits do not touch context font state. `glyph-padding.js` is the common backing-pixel allowance for both head rasterization and viewport clipping; neither module imports the other's implementation. The combined renderer test drives real head-cache and bounds modules through font loading/reloading, native fallback, pending atlas cancellation, listener removal and disposal; late font events cannot restart work.
 
 度量缓存未命中时由模块显式选用传入字体，并通过 finally 恢复调用方字体；度量不完整或异常也恢复，缓存命中不改画笔状态。列头栅格化与屏幕外判断共用 glyph-padding.js 的 backing 像素余量，不相互导入实现。组合测试通过真实列头缓存与字符范围模块验证字体加载／重载、原生回退、待构建任务取消、监听移除及退出清理，迟到事件不会复活资源。
-
-`tests/matrix-rain-glyph-bounds.unit.test.mjs` covers ink unions, edge/glow margins, DPR and unsupported-metric fallback; the active clipping trace in `tests/matrix-rain-render-equivalence.test.mjs` compares visible paint order, random calls and shared-frame notifications through resize. Its 600-tick command case reduces native glyph submissions from 724,577 to 567,927; this is work-count evidence, not browser timing or pixel identity. A user-approved local Firefox headless ABBA comparison is recorded in [the audit](CODE_DOC_AUDIT.md#2026-12-07-matrix-rain-offscreen-work-and-firefox-comparison); it does not establish a 100× speedup or a mobile result.
 
 针对性测试覆盖字符范围并集、边缘／发光、DPR 和缺少度量回退；主动裁剪对照保持可见绘制顺序、随机调用及 resize 前后的共用帧通知。600 次模拟时钟下文字提交从 724,577 次降至 567,927 次，该计数不是浏览器耗时或像素完全一致证明。经用户明确授权的本地 Firefox 无头 ABBA 对照见审计记录，不作为百倍提速或移动端结论。
 
@@ -123,7 +107,7 @@ import CyberSpotlight from '@anglefeint/astro-theme/effects/cyber-spotlight/Cybe
 
 The default `sizing="container"` fills a positioned parent. Its CSS size container supplies `cqw`/`cqh` dimensions to the original diagonal-sized light surface, so resizing the host requires no JavaScript or observer. The parent decides whether light is clipped. `sizing="viewport"` uses a fixed full-viewport host; CyberShell uses this mode and the theme stylesheet sets `--spotlight-layer: 5`. The component defaults to layer 0, stays pointer-transparent and is decorative. Parent positioning, clipping and stacking are integration concerns.
 
-The two conic gradients, sweep angles, 12s/24s cycles and right beam's -1.5s delay are preserved. `beam-geometry.js` runs at build/render time: it reorients each original square-clipped sector into a tight rectangle and emits the original finite sector as a clip polygon. Each beam rectangle is about 52% of its former area; the diagonal-sized outer clipping surface and original pivots remain. `spotlight.css` owns painting/motion; no client script, resize observer or animation frame loop is added. Reorientation can change raster sampling and edge antialiasing; geometric equivalence is not pixel identity or a GPU-memory guarantee. `tests/spotlight-geometry.unit.test.mjs` checks finite-sector membership and swept coordinates.
+The two conic gradients, sweep angles, 12s/24s cycles and right beam's -1.5s delay are preserved. `beam-geometry.js` runs at build/render time: it reorients each original square-clipped sector into a tight rectangle and emits the original finite sector as a clip polygon. Each beam rectangle is about 52% of its former area; the diagonal-sized outer clipping surface and original pivots remain. `spotlight.css` owns painting/motion; no client script, resize observer or animation frame loop is added. Reorientation can change raster sampling and edge antialiasing; geometric equivalence is not pixel identity or a GPU-memory guarantee.
 
 The reusable component defaults to `rendering="gradient"`, preserving CSS palette customization. About’s on-demand searchlight template selects `rendering="image"`: two lossless transparent PNG beams use the same finite bounds, pivots and CSS rotations. Their baked alpha replaces runtime polygon clipping only in image mode. CSS image-set supplies 2048px / 4096px long-axis variants (roughly 62 / 169 kB per beam); no client Canvas, image-generation work, resize listener or frame loop is added. Color changes to the image mode require regenerating assets with `node scripts/generate-spotlight-textures.mjs`; the maintainer script reads the authored CSS palette/stops and uses shared build-time beam geometry with premultiplied-alpha interpolation. Assets are package-owned under `src/assets/theme/spotlight/`, already covered by package directory exports; no starter manifest entry or public configuration switch is added. The PNGs are lossless encodings of a sampled gradient, not pixel-identical copies of browser vector rasterization.
 
@@ -167,8 +151,6 @@ Font/alignment/shadow-color state is prepared per activation rather than per fra
 字体、对齐及固定阴影颜色按激活准备，不再每帧／每粒子重写；重复三角计算复用，四种轨迹及绘制顺序保持。完成、离开、暂停只清除一次脏像素并回到 SVG，保留当前小画布和粒子数据供下次复用；普通页面重绘不会重新采样或启动动画。resize 的 reset 停止当前动画，下次检查实际尺寸／DPR 并重缩放，path 未变就不重采样。退出清零 backing 并释放粒子、上下文引用、监听及待执行帧，迟到回调无效；缓存量不随触发次数增长。
 
 The rabbit surface owns the canvas context, sampled silhouette and backing dimensions. Trigger listeners control activation independently of frame scheduling.
-
-`tests/white-rabbit.unit.test.mjs` checks seeded drawing digests and random call counts for all four modes, replay, path changes and resize/DPR. It also checks nine unused mounts, 100 replays, focus/pause/reset/disposal, touch/reduced motion, hidden/zero-sized hosts, unavailable contexts and sampler transform restoration. These are command/lifecycle checks, not screenshot or pixel-equality claims. User-approved Firefox timing observations and their limits are in [the audit](CODE_DOC_AUDIT.md#2026-12-07-white-rabbit-demand-initialization-and-replay-reuse).
 
 白兔针对性测试对照冻结的原实现，检查四种模式、重复触发、换 path、resize／DPR 的有效绘制指令及随机序列，并覆盖九个未使用实例、100 次重播、焦点／暂停／重置／退出、触摸／减少动态、隐藏／零尺寸、上下文不可用及采样变换恢复。这些不是截图或像素完全一致证明；经用户确认的 Firefox 计时和限制见审计记录。
 
@@ -247,15 +229,15 @@ The component owns gradient glow, haze, vignette, stripes, noise, hex grid, twel
 
 独立配色模块在加载时一次计算原亮度／饱和度意图，绘制器沿用透明度、几何、时序与信号策略，移除 CSS 整画布调色。先调各图元与合成后截断在交叉处可能不同，不宣称逐像素一致；不增加配置或动画循环。
 
-In `ai-network.js`, the surface owns canvas sizing and graph reuse. The mount owns the frame loop and visibility listeners. Resize callbacks check disposal before touching the canvas so a late notification cannot restore a released backing buffer. Only layout size changes rebuild the seeded graph. Frame rendering reuses the graph for points, edges and signals. See `tests/ai-network-resize.unit.test.mjs`.
+In `ai-network.js`, the surface owns canvas sizing and graph reuse. The mount owns the frame loop and visibility listeners. Resize callbacks check disposal before touching the canvas so a late notification cannot restore a released backing buffer. Only layout size changes rebuild the seeded graph. Frame rendering reuses the graph for points, edges and signals.
 
 ## SVG network backdrop
 
-The SVG renderer reuses nodes while grid dimensions and signal density are unchanged. Widths up to 720 CSS pixels allow three signals and larger widths allow seven. `tests/network-backdrop.unit.test.mjs` covers this boundary, reuse and pending resize cancellation.
+The SVG renderer reuses nodes while grid dimensions and signal density are unchanged. Widths up to 720 CSS pixels allow three signals and larger widths allow seven.
 
 `effects/network-backdrop/NetworkBackdrop.astro` owns the separate sparse peer-to-peer SVG network used by Decoder Lab. Default container sizing fills a positioned parent; set `sizing="viewport"` for a fixed backdrop. Give a custom parent explicit dimensions and `isolation: isolate` to contain its negative background layer. Its static SVG fallback, mint palette variables, graph density bands, 20fps geometry updates, signal paths and reduced-motion behavior are retained. It is not the article Canvas network.
 
-The component's small `entry.js` mounts marked SVG roots and owns visibility/pagehide/cached-pageshow recovery. `mountNetworkBackground(svg, { observeResize = true })` can also mount a supplied SVG directly and returns a disposer. Container sizing observes SVG dimensions; viewport roots skip the added observer and retain the existing window resize path. Disposal cancels frames and resize work, removes listeners/observer and leaves the last static SVG. `components/shared/NetworkBackdrop.astro` and `components/decoder/DecoderNetwork.astro` remain compatibility wrappers; the shared wrapper supplies Decoder's previous viewport sizing and body isolation. Old script/style paths forward to the single implementation.
+The component's small `entry.js` mounts marked SVG roots and owns visibility/pagehide/cached-pageshow recovery. `mountNetworkBackground(svg, { observeResize = true })` can also mount a supplied SVG directly and returns a disposer. Container sizing observes SVG dimensions; viewport roots skip the added observer and retain the existing window resize path. Disposal cancels frames and resize work, removes listeners/observer and leaves the last static SVG. Decoder uses `components/shared/NetworkBackdrop.astro` for viewport sizing and body isolation.
 
 ## Red Queen monitor
 
@@ -355,23 +337,15 @@ The former full-screen glitch, faint haze and ambient flicker layers are removed
 
 ## Validation and delivery boundary
 
-The standalone fixture binds two independent keys/cursors/startup hosts/signals/environment roots to arbitrary DOM. New cases cover cancellable completion, reduced-motion immediate completion, cursor activation, safe configurable text, original typing timings, content restoration, independent text selection and ownership-safe layer cleanup. `startup-text.test.mjs` covers default scheduling, omitted groups and grapheme/width-cell computation. Existing Home status/interaction/lifecycle tests retain selection, key cancellation, retained preview, shared rain/mirror frames, motion preferences and GPU cleanup. Package checks require each new component, CSS, runtime and declaration. No author setup step or independent package is added.
-
-Independent fixture cases additionally cover dust ownership/pause/mobile thinning, two container-sized article backdrops, two SVG backdrops and two Red Queen players with their own buttons. Red Queen's reduced-motion unit test reads its extracted implementation and still forbids media requests/images/timers. Decoder page tests retain SVG failure isolation, resizing, signal motion and cached-page lifecycle; cinematic tests retain article canvas movement/static reduced motion. The article adapters retain deferred startup; the network backdrop reads untransformed canvas client dimensions on resize, reusing unchanged backing dimensions/geometry (with optional element observation), while the Red Queen player observes its stage only for the lifetime of an active canvas.
+Check the affected effect in its actual page, including reduced motion, navigation and cleanup. Follow the [validation policy](VALIDATION_POLICY.md) for browser suites and measurements.
 
 网络尺寸读取未受 CSS 漂移动画影响的 canvas clientWidth／clientHeight，同尺寸复用 backing 与几何数据；元素模式可额外观察容器变化，文章红皇后仍仅在活动画布存在时观察舞台。
-
-Spotlight and rabbit standalone cases and `tests/e2e/scene-effects.spec.mjs` additionally cover host sizing, independent triggers/cleanup, idle drawing, responsive homepage placement, Blog/Tags timing and reduced-motion behavior. No agent screenshot or appearance judgment is implied by these functional assertions.
-
-`tests/fixtures/reusable-effects.astro` is built only into the isolated E2E fixture, not the demo. `tests/e2e/reusable-effects.spec.mjs` checks two arbitrary canvas elements, container resizing, independent pause/resume, idempotent mounting, disposal/remount and two independently controlled signal components outside any dialog. Existing home interaction/lifecycle and fragment tests retain route, motion, shared-frame, readiness, retry and scroll regression coverage.
 
 The existing package's `files` and `./effects/*` export include this directory. `check-theme-pack-cli.mjs` checks the extracted assets are present in the tarball. They are package-owned and are not copied into starter-managed files. No site configuration, consumer tutorial steps, npm dependency or independent package is added. These are local implementation contracts; publication and remote starter delivery require their normal separate release gates.
 
 The JavaScript renderers/initializers have colocated `.d.ts` interfaces for options, lifecycle controls and their `undefined` return on invalid inputs. The package tarball check requires these declarations alongside the implementation, keeping custom Astro/TypeScript callers type checked.
 
 ## Shared numeric reveal glyph atlas
-
-`tests/numeric-reveal.unit.test.mjs` checks seeded digit drawing and compares atlas output with direct painting. Numeric reveal, Matrix rain and White Rabbit share `tests/fixtures/paint-digest.mjs`. It rounds numbers to six decimal places and hashes the ordered commands with SHA-256. For future optimizations, run the tests against the current checkout before editing. If a digest changes, compare the command streams for the same seed and frame sequence. Update only the affected expectation after reviewing and documenting an intentional difference. Keep the independent behavior and resource assertions. No historical renderer copy is required.
 
 `numeric-reveal.js` separates DOM preparation and restoration, digit painting and finish listeners. Each playback owns its frame subscription and releases its canvas and glyph atlas on completion or cancellation. Its private sibling `numeric-glyph-atlas.js` owns a per-play Canvas containing 0–9 in the resolved normal/highlight colors at the existing DPR. Frames retain digit changes, alpha, positions and phosphor trails, replacing repeated text rasterization calls with image blits. It adds no global cache or permanent loop. Missing atlas support retains native text painting. Both display and atlas backing stores are zeroed on finish/disposal. About and Decoder Lab share this renderer while retaining separate host lifecycles.
 

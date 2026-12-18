@@ -4,29 +4,8 @@ import { mkdtemp, mkdir, writeFile, readFile, rm, stat, symlink, lstat } from 'n
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import { edgePixels, prepareCoverEdges } from '../packages/theme/src/covers/edges.mjs';
+import { prepareCoverEdges } from '../packages/theme/src/covers/edges.mjs';
 import { prepareCovers, coverData } from '../packages/theme/src/covers/prepare.mjs';
-
-test('edge pixels retain the original Sobel palette, threshold and transparent borders', () => {
-  const width = 5,
-    height = 5,
-    data = new Uint8ClampedArray(width * height * 4);
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const i = (y * width + x) * 4;
-      const intensity = x > 2 ? 255 : 0;
-      data[i + 2] = intensity;
-      data[i + 1] = intensity;
-      data[i] = intensity;
-      data[i + 3] = 255;
-    }
-  }
-  const edge = edgePixels(data, width, height);
-  assert.deepEqual([...edge.slice(0, width * 4)], Array(width * 4).fill(0));
-  const at = (2 * width + 2) * 4;
-  assert.deepEqual([...edge.slice(at, at + 4)], [102, 217, 255, 255]);
-  assert.deepEqual([...edgePixels(new Uint8ClampedArray(100).fill(0), 5, 5)], Array(100).fill(0));
-});
 
 test('edge preparation reuses content-hashed variants, repairs cache and leaves originals/cover manifest unchanged', async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-edges-'));

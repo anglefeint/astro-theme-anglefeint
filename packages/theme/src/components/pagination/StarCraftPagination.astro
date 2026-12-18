@@ -1,4 +1,5 @@
 ---
+import type { ThemeConfig } from '../../project/schema';
 import type { PaginationModel } from '../../utils/pagination';
 import '../../styles/starcraft-pagination.css';
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
     jumpInputLabel: string;
     jumpGo: string;
   };
-  config: { jump: { enabled: boolean; enterToGo: boolean } };
+  config: ThemeConfig['theme']['pagination'];
 }
 const { model, blogRoot, labels, config } = Astro.props;
 const href = (page: number) => (page === 1 ? blogRoot : `${blogRoot}${page}/`);
