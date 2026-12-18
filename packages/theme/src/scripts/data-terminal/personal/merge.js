@@ -41,7 +41,7 @@ export function renderPersonalTree(tree, personalData) {
       for (const topic of personalData.topics) {
         const button = document.createElement('button');
         button.type = 'button';
-        button.dataset.personalCategory = topic.category;
+        button.dataset.selectCategory = topic.category;
         button.textContent = `${topic.title} (${personalData.records.filter((record) => record.category === topic.category).length})`;
         tree.append(button);
       }

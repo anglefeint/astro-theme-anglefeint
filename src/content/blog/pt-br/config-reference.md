@@ -29,15 +29,15 @@ Novos projetos ativam os dois recursos. Atualizações mantêm as configuraçõe
 
 ## DL Data
 
-Cada JSON em `src/settings/dl-data/` define um tópico. Importe os arquivos em `src/settings/dl-data.ts` e ordene o menu em `topics`.
+Em `src/settings/dl-data.ts`, importe os tópicos oficiais de `@anglefeint/astro-theme/data/*.json` para receber atualizações junto com o tema. Guarde seus tópicos em `src/settings/dl-data/`. A ordem em `topics` define a ordem do menu.
 
 `theme.dlData.enabled` vem ativado. Use `false` para remover o link e as páginas. Sem um ID em `theme.dlData.defaultTopic`, abre-se o primeiro tema com conteúdo. Se você omitir `theme.dlData.topics` ou usar `[]`, a lista ficará vazia.
 
-Após atualizar para uma versão com suporte a temas JSON, você pode conferir e importar os exemplos. Arquivos existentes são ignorados. Reinicie o servidor de desenvolvimento.
+```ts
+import espionage from '@anglefeint/astro-theme/data/communist-espionage.json';
+import research from './dl-data/research.json';
 
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
+export const dlData = { topics: [espionage, research] };
 ```
 
 ## Encontrar por página ou recurso

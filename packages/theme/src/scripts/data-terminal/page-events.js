@@ -101,13 +101,5 @@ function selectFolder(event, state, { records, knowledge }, applyState) {
       { preserveSection: true }
     );
     summary.parentElement.open = !closing;
-    return;
   }
-  const category = summary.parentElement.dataset.category;
-  if (category === undefined) {
-    return;
-  }
-  event.preventDefault();
-  // Expanding a topic is a tree-only action; selecting a file owns record navigation.
-  summary.parentElement.open = !summary.parentElement.open;
 }

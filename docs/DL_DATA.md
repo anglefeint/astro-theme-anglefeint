@@ -27,13 +27,13 @@ Create a file such as `src/settings/dl-data/research.json`, then import it in [s
 
 Menu order follows the array. The first nonempty topic opens unless `defaultTopic` or a URL selects another. Remove both the import and the entry to retire a topic. Use `topics: []` for an empty DL Data page or `enabled: false` to hide the entry and skip its routes. Restart the dev server after changing imports or topic data.
 
-Record and entity IDs must be unique across topics. The loader derives membership from `records` and `entities`. Keep references local. Optional `sections`, recursive `children`, `relations` and `views` live in the same JSON. With no views the Atlas uses a timeline. The four starter topics contain 101 records. The demo also registers Resident Evil.
+Record and entity IDs must be unique across topics. The loader derives membership from `records` and `entities`. Keep references local. Optional `sections`, recursive `children`, `relations` and `views` live in the same JSON. With no views the Atlas uses a timeline. The demo also registers Resident Evil.
 
 On mobile, the solid green button identifies the active pane. Directory, Files, Atlas and Terminal switch views. Random is a separate action.
 
 ### Installing and editing topics
 
-The [Starter imports](../packages/theme/src/scaffold/dl-data.ts.template) define the examples. Existing sites can [preview an optional import](CONFIGURATION.md#optional-dl-data-examples). Normal upgrades preserve personal data.
+The [Starter](../scripts/starter-templates/settings/dl-data.ts.template) imports official topics from the installed theme. Local imports stay under your control. See [mixing official and local topics](CONFIGURATION.md#dl-data-imports).
 
 - The registry controls inclusion. Keeping a JSON file on disk without registering it leaves it out of DL Data. Removing a registered topic removes its generated record pages. Keep IDs stable when translating or renaming.
 - The package derives membership and order from `records` and `entities`. Use HTTPS for `sourceUrl`. The JSON adapter also accepts `id`, `url` and a numeric `year` in place of `recordId`, `sourceUrl` and `published`. Use the canonical fields for a full date.
@@ -45,11 +45,11 @@ The [Starter imports](../packages/theme/src/scaffold/dl-data.ts.template) define
 
 The only registry is `theme.dlData.topics`. Omitting it or providing `[]` selects no records. Each nonempty topic owns a root folder. Its optional `children` array can contain nested folders with a unique `id`, localized `title` and `translations`, chapter references via `sectionId`, or leaves such as `{ "id": "first", "recordId": "AF-000001" }`. Include each record exactly once. Unknown references, duplicate IDs, empty folders and nesting beyond 32 levels fail validation.
 
-For maintainers, edit shared JSON only in `packages/theme/src/scaffold/data/`. The demo imports these files directly. Register new shared topics in the adjacent `dl-data.ts.template`, keeping static imports and the topic array in the same order. Starter and CLI installations copy independent, user-owned files. The package requires no data generation step.
+Maintain official topics in [the package data directory](../packages/theme/src/data/). The demo and Starter select topics independently through the same package exports.
 
 ## Current surface
 
-Open DL Data from the shared header. Desktop shows the directory, Files, Knowledge Atlas and console together. A top-level folder expands or collapses without changing the selection. Select a chapter to filter Files, then select it again to clear the filter. Selecting a record synchronizes Files and the Atlas. Double-click a file, press Enter, use Open or issue `open AF-000005` to read it. Entry and direct links select content without requesting an external source. External-only sources ask for confirmation.
+Open DL Data from the shared header. Desktop shows the directory, Files, Knowledge Atlas and console together. Click the folder icon to expand or collapse it without changing the selection. Click the topic name to switch Files and the Atlas to that topic and clear the chapter filter. Select a chapter to filter Files, then select it again to clear the filter. Selecting a record synchronizes Files and the Atlas. Double-click a file, press Enter, use Open or issue `open AF-000005` to read it. Entry and direct links select content without requesting an external source. External-only sources ask for confirmation.
 
 External HTML frames have a white backing for transparent pages with black text. The local reader keeps its dark surface. The first reader opens centered. More readers cascade and keep their own positions and tabs. Closing the last resets the cascade. Maximizing covers the shared header and footer inside the visible glass. The menu has an opaque background so terminal output cannot show through it.
 

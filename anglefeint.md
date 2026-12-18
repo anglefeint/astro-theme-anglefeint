@@ -36,4 +36,4 @@
 - 文章和碎片将 `THEME.footer.showCredits` 传给[分享图文件名计算](packages/theme/src/social/model.mjs)和[渲染器](packages/theme/src/social/render.mjs)，确保署名变化时图片地址同步更新。
 - [搜索](packages/theme/src/search.mjs)按语言生成 Pagefind 索引，供页头、终端和 WebMCP 共用。使用公开的 `getFiles` 获取内容，等待写入完成再读清单，避免旧交接方式造成文件缺失。
 - [机器阅读导出](packages/theme/src/machine/)独立于搜索，清理时保留用户文件。核对[诊断](packages/theme/src/diagnostics/ai/)、[响应头](packages/theme/src/hosting/)和[站点地图](packages/theme/src/sitemap.mjs)。订阅、分享和规范地址使用同一站点来源。部署需包含隐藏目录。
-- 上游分发工作区可重建，个人站点由用户维护。创建文件时避免覆盖。[资料初始化](packages/theme/src/scaffold/data-init.mjs)通过[事务](packages/theme/src/scaffold/config-transaction.mjs)处理失败及并发编辑。升级保留文章、配置、页面和资源。中断恢复见[升级指南](UPGRADING.md)，发布见[发布工具](docs/RELEASE_TOOLS.md)。
+- 上游分发工作区可重建，个人站点由用户维护。创建文件时避免覆盖。[DL Data 官方专题](translations/docs/CONFIGURATION.zh-CN.md#dl-data-导入)从主题包导入，个人专题保留在本地。升级保留文章、配置、页面和资源。中断恢复见[升级指南](UPGRADING.md)，发布见[发布工具](docs/RELEASE_TOOLS.md)。

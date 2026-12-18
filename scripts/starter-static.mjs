@@ -10,7 +10,7 @@ import {
   STARTER_READMES,
   STARTER_CONTENT_ROOT,
   STARTER_CONTENT_MANAGED_FILES,
-  retiredStarterFile,
+  RETIRED_STARTER_FILES,
   starterSourcePath,
 } from './starter-manifest.mjs';
 import { readGitSnapshot } from './git-snapshot.mjs';
@@ -45,7 +45,7 @@ export async function checkStarterStatic({ root = process.cwd(), snapshot, targe
   const delivered = new Set(
     [...targetSnapshot.files.keys()].filter(
       (file) =>
-        !retiredStarterFile(file) &&
+        !RETIRED_STARTER_FILES.has(file) &&
         !(file.startsWith(STARTER_CONTENT_ROOT + '/') && file.endsWith('.md') && !content.has(file))
     )
   );

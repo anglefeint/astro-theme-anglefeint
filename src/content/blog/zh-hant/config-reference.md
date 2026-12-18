@@ -29,15 +29,15 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## DL Data
 
-在 `src/settings/dl-data/` 中，每個 JSON 檔案對應一個專題。於 `src/settings/dl-data.ts` 匯入檔案，按選單順序排列 `topics`。
+在 `src/settings/dl-data.ts` 中，從 `@anglefeint/astro-theme/data/*.json` 匯入的官方專題會隨佈景主題升級而更新。自訂專題放在 `src/settings/dl-data/`。選單順序由 `topics` 決定。
 
 `theme.dlData.enabled` 預設開啟。設為 `false` 時隱藏入口並停止產生頁面。預設開啟第一個非空專題，也能以 `theme.dlData.defaultTopic` 指定專題 ID。省略 `theme.dlData.topics` 或設為 `[]` 時，資料清單為空。
 
-升級至支援 JSON 專題的版本後，可先預覽再選擇匯入。既有檔案會略過。完成後重新啟動開發伺服器。
+```ts
+import espionage from '@anglefeint/astro-theme/data/communist-espionage.json';
+import research from './dl-data/research.json';
 
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
+export const dlData = { topics: [espionage, research] };
 ```
 
 ## 按頁面或功能查找

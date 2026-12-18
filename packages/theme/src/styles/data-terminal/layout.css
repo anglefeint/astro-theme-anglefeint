@@ -95,6 +95,11 @@ body.data-terminal-page {
   flex: 1;
   min-width: 0;
 }
+.dt-directory button.dt-node-title {
+  align-self: stretch;
+  text-align: start;
+  padding: 0;
+}
 .dt-directory details details {
   margin-inline-start: var(--dt-indent);
 }

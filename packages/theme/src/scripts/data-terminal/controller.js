@@ -79,9 +79,23 @@ export function initDataTerminal({ searchIndex } = {}) {
 
 function startPage({ root, events, on }, live, { render, actions, navigation }) {
   on(root, 'click', (event) => {
-    const directory = event.target.closest('[data-personal-category]');
+    const directory = event.target.closest('[data-select-category]');
     if (directory) {
-      void live.session.execute(`cd ${directoryPath(directory.dataset.personalCategory)}`);
+      event.preventDefault();
+      const category = directory.dataset.selectCategory;
+      actions.applyState(
+        {
+          ...live.state,
+          mode: 'browse',
+          query: '',
+          category,
+          cwd: directoryPath(category),
+          nodeId: '',
+          recordFilter: undefined,
+        },
+        { pane: 'files' }
+      );
+      void live.session.sync(live.state).then(() => live.terminal?.setPrompt(live.session.prompt));
     }
   });
   render();

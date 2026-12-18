@@ -9,7 +9,7 @@ Edit the matching module below. A field omitted from your site inherits the [pac
 | `src/settings/social.ts`         | Shared header/footer social links                                           |
 | `src/settings/music.ts`          | Music switch and playlist                                                   |
 | `src/settings/dl-data.ts`        | DL Data switch, ordered topic imports and optional initial topic            |
-| `src/settings/dl-data/*.json`    | One topic per file with records, translations, views and relations          |
+| `src/settings/dl-data/*.json`    | Optional local topics with records, translations, views and relations       |
 | `src/settings/locales/index.ts`  | Default language, routing and explicit language imports                     |
 | `src/settings/locales/<code>.ts` | That language's metadata, homepage, About and optional message overrides    |
 | `src/site.config.ts`             | Assemble modules and apply package defaults once                            |
@@ -27,7 +27,7 @@ Set only the fields you want to override. Objects merge by field. Arrays replace
 
 All nine built-in languages start enabled. Import and register new languages in `src/settings/locales/index.ts`. To disable a language, set `meta: { enabled: false }` in its module. The default language always stays enabled.
 
-The Starter includes four editable DL Data topics. Dependency upgrades preserve the site entry, settings modules and personal JSON files.
+The Starter imports four [official topics](#dl-data-imports) that update with the package. Dependency upgrades preserve the site entry, settings modules and personal JSON files.
 
 ## Sharing images
 
@@ -97,17 +97,15 @@ Blog appears for languages with published articles and a public blog index. Frag
 
 Run `npm run build` then `npm run preview` to check the generated HTML and files. Development mode skips these exports. Serve the generated `.well-known` and `_agents` paths under your site base. If you maintain your own ARD manifest, leave the ARD switch off.
 
-## Optional DL Data examples
+## DL Data imports
 
-Run these commands from the project root with TypeScript installed. Single-file and standard split settings both work.
+In `src/settings/dl-data.ts`, import official topics from the theme and personal topics from local files. This example assumes you have created [research.json](DL_DATA.md#portable-topics).
 
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
+```ts
+import espionage from '@anglefeint/astro-theme/data/communist-espionage.json';
+import research from './dl-data/research.json';
+
+export const dlData = { topics: [espionage, research] };
 ```
 
-The preview reads source without executing it or writing files. The second command loads your configuration, adds missing The Evolution of Artificial Intelligence, Cypherpunk, Evolution of Cyberpunk and Communist Espionage JSON files under `src/settings/dl-data/` and appends their imports to the existing topic list. It leaves existing files, topic order and the enabled flag intact. A skipped file is never automatically registered. Restart the dev server to reload the collections.
-
-The dry run only checks paths and source structure. ID conflicts can still block the actual import. If you set `enabled: false`, the command keeps it disabled.
-
-The command backs up the edited settings file under `.anglefeint/backups/data-init-*/` and verifies the resolved settings. Verification failure rolls back the changes. Only registered topics generate pages. Omitting `topics` gives an empty list. Resolve conflicting IDs or unsupported dynamic settings manually. See [DL Data](DL_DATA.md) for the JSON format.
+Existing sites can change just the import path for an unedited official topic. Keep local imports for customized topics. Register each topic only once. Rebuild to publish the new data.

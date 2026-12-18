@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.49.1] - 2026-12-19
+
+- Official DL Data topics now update with the theme. [Switch existing imports](UPGRADING.md#0491--official-dl-data-topics) to opt in. Local files stay untouched. Click a folder icon to toggle it or its name to switch topics. See [release notes](docs/releases/0.49.1.md).
+
 ## [0.49.0] - 2026-12-19
 
 - Share package defaults across the demo and starter. DL Data now uses a compact directory with pixel icons, inline topic subtitles and clearer selection. See [release notes](docs/releases/0.49.0.md).
@@ -92,7 +96,7 @@ All notable changes to this project are documented in this file.
 ## [0.44.0] - 2026-12-13
 
 - New starters include three editable DL Data topics with 34 records. Each JSON file holds its own translations, views and relationships. Existing sites can keep their content directories.
-- Add the optional [data init command](docs/CONFIGURATION.md#optional-dl-data-examples) for existing projects. It previews changes, preserves existing files and backs up the edited configuration. Ordinary upgrades preserve DL Data files.
+- Add the optional `data init` command for existing projects. It previews changes, preserves existing files and backs up the edited configuration. Ordinary upgrades preserve DL Data files.
 - Give the mobile DL Data menu an opaque background so terminal output stays behind the menu.
 
 ## [0.43.0] - 2026-12-13

@@ -23,8 +23,8 @@ export function createPageRenderer({ root, $, base, locale, labels }, records, l
     docked.forEach((view) => view.render());
     renderFooter();
 
-    root.querySelectorAll('[data-personal-category]').forEach((button) => {
-      if (button.dataset.personalCategory === state.category) {
+    root.querySelectorAll('[data-select-category]').forEach((button) => {
+      if (button.dataset.selectCategory === state.category) {
         button.setAttribute('aria-current', 'location');
       } else {
         button.removeAttribute('aria-current');

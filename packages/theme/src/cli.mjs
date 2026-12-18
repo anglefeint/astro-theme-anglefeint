@@ -6,7 +6,7 @@ import { packageManager } from './package-manager/index.mjs';
 import { guard, recover } from './upgrade/snapshot.mjs';
 
 const usage =
-  'Usage: astro-theme upgrade [--to <version|tag>] [--check]\n       astro-theme upgrade --recover [confirmation]\n       astro-theme data init [--dry-run]\n       astro-theme doctor\n       astro-theme doctor ai [--live] [--full] [--json]\n       astro-theme prepare-covers [--check]\n       astro-theme new-fragment [--locales en,zh]\nUpgrade entry: npx @anglefeint/astro-theme@latest upgrade';
+  'Usage: astro-theme upgrade [--to <version|tag>] [--check]\n       astro-theme upgrade --recover [confirmation]\n       astro-theme doctor\n       astro-theme doctor ai [--live] [--full] [--json]\n       astro-theme prepare-covers [--check]\n       astro-theme new-fragment [--locales en,zh]\nUpgrade entry: npx @anglefeint/astro-theme@latest upgrade';
 const coversUsage = 'Usage: astro-theme prepare-covers [--check]';
 async function main() {
   const [command, ...args] = process.argv.slice(2);
@@ -16,10 +16,6 @@ async function main() {
     return;
   }
   switch (command) {
-    case 'data': {
-      const { initData, DATA_INIT_USAGE } = await import('./scaffold/data-init.mjs');
-      return runDataInit(args, DATA_INIT_USAGE, initData);
-    }
     case 'prepare-covers':
       return prepareImages(args);
     case 'new-fragment': {
@@ -34,21 +30,6 @@ async function main() {
     default:
       throw new Error(`Unknown command: ${command}`);
   }
-}
-
-async function runDataInit(args, help, run) {
-  const subcommand = args[0] === 'init';
-  if (
-    (args.length === 1 || (subcommand && args.length === 2)) &&
-    ['--help', '-h'].includes(args.at(-1))
-  ) {
-    console.log(help);
-    return;
-  }
-  if (!subcommand || args.length > 2 || (args.length === 2 && args[1] !== '--dry-run')) {
-    throw new Error(help);
-  }
-  await run({ dryRun: args.includes('--dry-run') });
 }
 
 async function prepareImages(args) {

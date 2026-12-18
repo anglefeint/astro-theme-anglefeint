@@ -145,7 +145,7 @@ npm run new-page -- projects
 
 ### DL Data
 
-在 `src/settings/dl-data/` 中，每個 JSON 檔案對應一個專題。於 `src/settings/dl-data.ts` 匯入檔案，按選單順序排列 `topics`。
+在 `src/settings/dl-data.ts` 中，從 `@anglefeint/astro-theme/data/*.json` 匯入的官方專題會隨佈景主題升級而更新。自訂專題放在 `src/settings/dl-data/`。選單順序由 `topics` 決定。
 
 <a id="upgrade"></a>
 

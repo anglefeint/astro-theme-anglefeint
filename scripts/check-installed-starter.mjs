@@ -7,7 +7,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { buildStarterPackage } from './starter-package.mjs';
-import { STARTER_MANAGED_FILES, starterSourcePath } from './starter-manifest.mjs';
+import {
+  RETIRED_STARTER_FILES,
+  STARTER_MANAGED_FILES,
+  starterSourcePath,
+} from './starter-manifest.mjs';
 import { checkReadmeLinks } from './check-readme-links.mjs';
 import { checkStarterGuidance } from './check-starter-guidance.mjs';
 import { articleAlternateFixtures } from './check-article-alternates.mjs';
@@ -66,6 +70,9 @@ try {
   await run('git', ['archive', '--format=tar', `--output=${archive}`, 'starter'], root);
   await run('tar', ['-xf', archive, '-C', project]);
 
+  for (const file of RETIRED_STARTER_FILES) {
+    await rm(path.join(project, file), { force: true });
+  }
   for (const file of STARTER_MANAGED_FILES) {
     await mkdir(path.dirname(path.join(project, file)), { recursive: true });
     await cp(path.join(root, starterSourcePath(file)), path.join(project, file));

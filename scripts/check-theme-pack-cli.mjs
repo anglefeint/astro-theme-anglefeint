@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
-import { dataSeeds } from '../packages/theme/src/scaffold/data-seeds.mjs';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { readdirSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { basename, join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -66,13 +65,8 @@ const requiredEntries = [
   'package/src/cli-new-page.mjs',
   'package/src/scaffold/new-post.mjs',
   'package/src/scaffold/new-page.mjs',
-  'package/src/scaffold/data-init.mjs',
-  'package/src/scaffold/config-transaction.mjs',
   'package/src/project/dl-topics.mjs',
-  'package/src/scaffold/dl-data.ts.template',
-  'package/src/scaffold/data-seeds.mjs',
-  ...dataSeeds.map((name) => `package/src/scaffold/data/${name}.json`),
-
+  ...readdirSync('packages/theme/src/data').map((name) => `package/src/data/${name}`),
   'package/src/scaffold/shared.mjs',
   'package/src/scaffold/project-config.mjs',
   'package/src/machine-readable.mjs',

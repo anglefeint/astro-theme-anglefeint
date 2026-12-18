@@ -1,6 +1,6 @@
 {
   "name": "@anglefeint/astro-theme",
-  "version": "0.49.0",
+  "version": "0.49.1",
   "type": "module",
   "description": "Anglefeint core theme package for Astro",
   "keywords": [
@@ -25,6 +25,7 @@
     "src/covers",
     "src/effects",
     "src/layouts",
+    "src/data",
     "src/scaffold",
     "src/scripts",
     "src/i18n",
@@ -62,6 +63,7 @@
     "astro-theme": "src/cli.mjs"
   },
   "exports": {
+    "./data/*.json": "./src/data/*.json",
     "./tsconfig": "./tsconfig.json",
     ".": "./src/index.ts",
     "./components/*": "./src/components/*",

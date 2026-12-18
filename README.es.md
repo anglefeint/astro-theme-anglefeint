@@ -145,7 +145,7 @@ El tema genera un JPEG de 1200×630 aparte para las imágenes locales de `ogImag
 
 ### DL Data
 
-Cada JSON de `src/settings/dl-data/` define un tema. Importa los archivos en `src/settings/dl-data.ts` y ordénalos en `topics` para organizar el menú.
+En `src/settings/dl-data.ts`, importa los temas oficiales desde `@anglefeint/astro-theme/data/*.json` para actualizarlos junto con la plantilla. Guarda los propios en `src/settings/dl-data/`. El orden de `topics` determina el del menú.
 
 <a id="upgrade"></a>
 

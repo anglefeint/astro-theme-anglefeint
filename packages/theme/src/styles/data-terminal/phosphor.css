@@ -123,7 +123,7 @@ details[open] > summary .dt-folder-bits {
   color: var(--dt-green);
   text-shadow: 0 0 8px var(--dt-glow);
 }
-.dt-directory [data-category][open] > summary {
+.dt-directory summary:has([aria-current='location']) {
   background: linear-gradient(90deg, #10462b, #052115 70%, #061a12);
   box-shadow: inset 3px 0 var(--dt-green);
   border-color: var(--dt-line);

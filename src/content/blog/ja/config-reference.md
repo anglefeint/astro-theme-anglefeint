@@ -29,15 +29,15 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## DL Data
 
-`src/settings/dl-data/` の JSON ファイルごとにトピックを定義します。`src/settings/dl-data.ts` で読み込み、`topics` で表示順を指定します。
+`src/settings/dl-data.ts` で `@anglefeint/astro-theme/data/*.json` から読み込む公式トピックはテーマと一緒に更新されます。独自のトピックは `src/settings/dl-data/` に保存します。メニューの表示順は `topics` で指定します。
 
 `theme.dlData.enabled` は初期状態で有効です。`false` にするとメニューから消え、ページも生成されません。`theme.dlData.defaultTopic` に ID を指定しなければ最初の空でないテーマが開きます。`theme.dlData.topics` を省略するか `[]` にすると、一覧は空になります。
 
-JSON 対応版に更新した後、必要に応じてプレビューしてから取り込めます。既存のファイルはスキップされます。開発サーバーを再起動してください。
+```ts
+import espionage from '@anglefeint/astro-theme/data/communist-espionage.json';
+import research from './dl-data/research.json';
 
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
+export const dlData = { topics: [espionage, research] };
 ```
 
 ## ページや機能から探す

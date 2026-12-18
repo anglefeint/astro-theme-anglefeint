@@ -1,8 +1,5 @@
-import { dataSeeds } from '../packages/theme/src/scaffold/data-seeds.mjs';
-
 // Seed these user-owned modules in new starters; consumer upgrades never rewrite them.
 export const STARTER_SETTINGS_FILES = [
-  ...dataSeeds.map((name) => `src/settings/dl-data/${name}.json`),
   ...['site', 'theme', 'social', 'music', 'dl-data'].map((name) => `src/settings/${name}.ts`),
   ...['index', 'en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru'].map(
     (name) => `src/settings/locales/${name}.ts`
@@ -11,18 +8,9 @@ export const STARTER_SETTINGS_FILES = [
 
 // Distribution destinations may use a neutral source instead of demo configuration.
 export const STARTER_SOURCE_OVERRIDES = {
-  'src/settings/dl-data.ts': 'packages/theme/src/scaffold/dl-data.ts.template',
-  ...Object.fromEntries(
-    dataSeeds.map((name) => [
-      `src/settings/dl-data/${name}.json`,
-      `packages/theme/src/scaffold/data/${name}.json`,
-    ])
-  ),
   'src/site.config.ts': 'scripts/starter-templates/site.config.ts.template',
   ...Object.fromEntries(
-    STARTER_SETTINGS_FILES.filter(
-      (file) => file.endsWith('.ts') && file !== 'src/settings/dl-data.ts'
-    ).map((file) => [
+    STARTER_SETTINGS_FILES.map((file) => [
       file,
       file.replace('src/settings/', 'scripts/starter-templates/settings/') + '.template',
     ])
@@ -154,10 +142,13 @@ export const STARTER_READMES = STARTER_STATIC_MANAGED_FILES.filter((file) =>
 );
 
 // Distribution cleanup only. Personal sites are outside the sync worktree.
-const retiredSidecars = new Set(STARTER_READMES.map((file) => file.replace(/\.md$/, '.meta.yaml')));
-export function retiredStarterFile(file) {
-  return retiredSidecars.has(file);
-}
+export const RETIRED_STARTER_FILES = new Set([
+  ...STARTER_READMES.map((file) => file.replace(/\.md$/, '.meta.yaml')),
+  'src/settings/dl-data/intelligence.json',
+  'src/settings/dl-data/communist-espionage.json',
+  'src/settings/dl-data/cyberpunk.json',
+  'src/settings/dl-data/cypherpunk.json',
+]);
 
 export const STARTER_MANAGED_FILES = [
   'src/assets/blog/default-covers/ai-01.webp',

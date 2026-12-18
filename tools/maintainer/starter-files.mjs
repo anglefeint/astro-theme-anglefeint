@@ -4,7 +4,7 @@ import path from 'node:path';
 import {
   STARTER_MANAGED_FILES as MANAGED_FILES,
   STARTER_CONTENT_ROOT,
-  retiredStarterFile,
+  RETIRED_STARTER_FILES,
   starterSourcePath,
 } from '../../scripts/starter-manifest.mjs';
 import { isExtraPost } from './starter-snapshots.mjs';
@@ -33,7 +33,10 @@ export async function cleanupUnexpectedStarterContent(repoRoot) {
   const contentRoot = path.join(repoRoot, STARTER_CONTENT_ROOT);
   const files = await listLocalFiles(contentRoot, repoRoot);
   const removed = [];
-  for (const name of (await readdir(repoRoot)).filter(retiredStarterFile)) {
+  for (const name of RETIRED_STARTER_FILES) {
+    if (!(await fileExists(path.join(repoRoot, name)))) {
+      continue;
+    }
     await rm(path.join(repoRoot, name));
     removed.push(name);
   }

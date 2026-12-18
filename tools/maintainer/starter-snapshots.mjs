@@ -6,7 +6,7 @@ import {
   STARTER_MANAGED_FILES as MANAGED_FILES,
   STARTER_CONTENT_MANAGED_FILES,
   STARTER_CONTENT_ROOT,
-  retiredStarterFile,
+  RETIRED_STARTER_FILES,
   starterSourcePath,
 } from '../../scripts/starter-manifest.mjs';
 
@@ -61,7 +61,7 @@ export function collectDrift(source, destination) {
     }
   }
   for (const file of destination.files.keys()) {
-    if (isExtraPost(file) || retiredStarterFile(file)) {
+    if (isExtraPost(file) || RETIRED_STARTER_FILES.has(file)) {
       changed.push(file);
     }
   }

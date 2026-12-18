@@ -6,9 +6,9 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.49.0](./0.49.0.md), shared defaults and topic-based DL Data. Delivery identities belong to the GitHub Release.
+Current release source: [0.49.1](./0.49.1.md), DL Data topic updates and navigation. Delivery identities belong to the GitHub Release.
 
-Recent releases include [0.48.3](./0.48.3.md), [0.48.2](./0.48.2.md), [0.48.1](./0.48.1.md), [0.48.0](./0.48.0.md), [0.47.0](./0.47.0.md), [0.46.2](./0.46.2.md), [0.46.1](./0.46.1.md), [0.46.0](./0.46.0.md), [0.45.0](./0.45.0.md) and [0.44.4](./0.44.4.md), directory-first mobile entry for DL Data. Delivery identities belong to the GitHub Release.
+Recent releases include [0.49.0](./0.49.0.md), [0.48.3](./0.48.3.md), [0.48.2](./0.48.2.md), [0.48.1](./0.48.1.md), [0.48.0](./0.48.0.md), [0.47.0](./0.47.0.md), [0.46.2](./0.46.2.md), [0.46.1](./0.46.1.md), [0.46.0](./0.46.0.md), [0.45.0](./0.45.0.md) and [0.44.4](./0.44.4.md), directory-first mobile entry for DL Data. Delivery identities belong to the GitHub Release.
 
 Previous release source: [0.44.2](./0.44.2.md), sharing image metadata and AI authoring guidance. Delivery identities belong to the GitHub Release.
 

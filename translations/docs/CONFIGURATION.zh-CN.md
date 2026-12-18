@@ -9,7 +9,7 @@
 | `src/settings/social.ts`         | 公共 Header/Footer 的社交链接                    |
 | `src/settings/music.ts`          | 音乐开关和播放列表                               |
 | `src/settings/dl-data.ts`        | DL Data 开关、专题导入顺序和初始专题             |
-| `src/settings/dl-data/*.json`    | 每个专题的资料、翻译、图谱和关系                 |
+| `src/settings/dl-data/*.json`    | 可选的本地专题、资料、翻译、图谱和关系           |
 | `src/settings/locales/index.ts`  | 默认语言、路由及明确的语言导入                   |
 | `src/settings/locales/<code>.ts` | 对应语言的元数据、首页、About 和可选界面文案覆盖 |
 | `src/site.config.ts`             | 组装模块，统一应用一次主题包默认值               |
@@ -27,7 +27,7 @@ description: '记录项目、阅读和生活。',
 
 九种内置语言默认启用。新增语言时在 `src/settings/locales/index.ts` 导入并注册。关闭某种语言时，在对应模块设置 `meta: { enabled: false }`。默认语言始终启用。
 
-Starter 提供四个可编辑的 DL Data 专题。依赖升级会保留站点配置、设置模块和个人 JSON 文件。
+Starter 默认导入四个[官方专题](#dl-data-导入)，随主题包更新。依赖升级会保留站点配置、设置模块和个人 JSON 文件。
 
 ## 分享图
 
@@ -97,17 +97,15 @@ Blog 只列出有公开文章和文章列表页的语言。Fragments 需要开�
 
 依次运行 `npm run build` 和 `npm run preview` 检查生成的 HTML 和文件。开发模式不生成这些资源。部署时请保留站点基础路径下的 `.well-known` 和 `_agents`。已有自定义 ARD 清单的站点请关闭 ARD 开关。
 
-## 可选导入 DL Data 示例
+## DL Data 导入
 
-确认已安装 TypeScript。在项目根目录运行以下命令。单文件配置和标准拆分配置均可使用。
+在 `src/settings/dl-data.ts` 中，官方专题从主题包导入，自建专题从本地文件导入。下例假设已创建 [research.json](DL_DATA.zh-CN.md)。
 
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
+```ts
+import espionage from '@anglefeint/astro-theme/data/communist-espionage.json';
+import research from './dl-data/research.json';
+
+export const dlData = { topics: [espionage, research] };
 ```
 
-第一条只预览，不执行站点配置，也不写文件。第二条加载配置，在 `src/settings/dl-data/` 下补充缺少的人工智能的演进、密码朋克、赛博朋克的演进、共产主义间谍活动 JSON，并把新专题追加到列表末尾。同名文件跳过，不会自动重新注册。已有专题顺序和开关保持不变。完成后重启开发服务。
-
-预览只检查路径与源码结构。ID 冲突可能在正式导入时才被发现。导入不会自动启用已关闭的终端。
-
-命令会将修改前的配置保存到 `.anglefeint/backups/data-init-*/`，校验失败时回滚。只有注册的专题生成页面。省略 `topics` 时列表为空。遇到 ID 冲突或无法安全修改的动态配置时，按提示手动处理。[专题格式说明](DL_DATA.zh-CN.md)
+已有站点只需把未修改的官方专题改为从包内导入。自行编辑过的专题保留本地导入，每个专题只注册一次。重新构建后发布更新。

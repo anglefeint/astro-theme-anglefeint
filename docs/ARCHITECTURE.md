@@ -42,4 +42,4 @@ The [preview formatter](../packages/theme/src/utils/fragment-preview.ts) bounds 
 
 ## Upgrades and user files
 
-The upstream distribution worktree is disposable. An installed site belongs to its owner. Scaffolding must avoid overwrites. [Data initialization](../packages/theme/src/scaffold/data-init.mjs) uses a [transaction](../packages/theme/src/scaffold/config-transaction.mjs) so failure and concurrent edits do not destroy personal data. Upgrades preserve content, settings, custom routes and assets. For interruptions see the [upgrade guide](../UPGRADING.md). For publication see the [release tools](RELEASE_TOOLS.md).
+The upstream distribution worktree is disposable. An installed site belongs to its owner. Scaffolding must avoid overwrites. Official [DL Data imports](CONFIGURATION.md#dl-data-imports) resolve through the package. Site-owned JSON stays local. Upgrades preserve content, settings, custom routes and assets. For interruptions see the [upgrade guide](../UPGRADING.md). For publication see the [release tools](RELEASE_TOOLS.md).

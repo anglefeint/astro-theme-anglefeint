@@ -1,5 +1,11 @@
 # Upgrading Anglefeint
 
+## 0.49.1 — Official DL Data topics
+
+For automatic topic updates, change the import in `src/settings/dl-data.ts` after upgrading. For example, replace `./dl-data/communist-espionage.json` with `@anglefeint/astro-theme/data/communist-espionage.json`. Keep the existing `topics` entry. The same applies to `intelligence.json`, `cypherpunk.json` and `cyberpunk.json`.
+
+Keep local imports for files you edited. The upgrade leaves your files and registry untouched. Direct imports replace the old `data init` command. [Example](docs/CONFIGURATION.md#dl-data-imports) · [中文示例](translations/docs/CONFIGURATION.zh-CN.md#dl-data-导入)
+
 ## 0.49.0 — Configuration and custom imports
 
 Standard starter sites keep their settings. The demo and starter both load `src/site.config.ts` through the Astro integration. To reorganize settings, move values into [settings modules](docs/CONFIGURATION.md) and import them at the entry. The CLI no longer offers `config split`.
@@ -100,7 +106,7 @@ Run `npm run upgrade` and redeploy the rebuilt site. No content migration is nee
 
 ## 0.44.0 — Optional DL Data examples
 
-Upgrading alone leaves your DL Data files unchanged. After installing a theme version with JSON topics, preview and import the available example collections with the [data init command](docs/CONFIGURATION.md#optional-dl-data-examples). [中文操作说明](translations/docs/CONFIGURATION.zh-CN.md#可选导入-dl-data-示例)
+For current versions, see [official DL Data topics](#0491--official-dl-data-topics).
 
 ## 0.43.0 — Fragment images, DL Data and settings
 

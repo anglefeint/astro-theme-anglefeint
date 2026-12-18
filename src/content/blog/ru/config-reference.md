@@ -29,15 +29,15 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## DL Data
 
-Каждый JSON-файл в `src/settings/dl-data/` задаёт одну тему. Импортируйте файлы в `src/settings/dl-data.ts` и расположите их в `topics` в порядке показа в меню.
+В `src/settings/dl-data.ts` импортируйте официальные подборки из `@anglefeint/astro-theme/data/*.json`, чтобы получать обновления вместе с темой. Свои подборки храните в `src/settings/dl-data/`. Порядок в `topics` определяет порядок в меню.
 
 По умолчанию `theme.dlData.enabled` включён. Значение `false` убирает ссылку и страницы. Если в `theme.dlData.defaultTopic` нет ID, откроется первая непустая тема. Если не указать `theme.dlData.topics` или задать `[]`, список будет пуст.
 
-Обновив пакет до версии с поддержкой тем JSON, проверьте изменения и при желании импортируйте примеры. Существующие файлы пропускаются. Перезапустите сервер разработки.
+```ts
+import espionage from '@anglefeint/astro-theme/data/communist-espionage.json';
+import research from './dl-data/research.json';
 
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
+export const dlData = { topics: [espionage, research] };
 ```
 
 ## Поиск по странице или функции

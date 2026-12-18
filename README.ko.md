@@ -145,7 +145,7 @@ npm run new-page -- projects
 
 ### DL Data
 
-`src/settings/dl-data/`의 JSON 파일 하나가 주제 하나입니다. `src/settings/dl-data.ts`에서 파일을 가져오고 `topics`에서 메뉴 순서를 정하세요.
+`src/settings/dl-data.ts`에서 `@anglefeint/astro-theme/data/*.json`으로 불러온 공식 주제는 테마와 함께 업데이트됩니다. 직접 만든 주제는 `src/settings/dl-data/`에 저장하세요. 메뉴 순서는 `topics`에서 정합니다.
 
 <a id="upgrade"></a>
 
