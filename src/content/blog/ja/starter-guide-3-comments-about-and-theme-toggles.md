@@ -8,11 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-入門ガイドの第5 / 8回です。[全ガイドの順序](/ja/blog/starter-guide-1-configure-your-site/#tutorial-order) · [設定リファレンス](/ja/blog/config-reference/)。
-
 ブログが起動できたら、変更したい場所から始められます。先に全設定を埋めたり、以下の例をすべてコピーしたりする必要はありません。
 
-すべての TypeScript 断片は `src/site.config.ts` の既存 `defineThemeConfig({...})` に統合します。`theme`、`i18n`、`social` は各1個だけにし、同名の項目は直接編集して他設定を残します。オブジェクトは既定値にマージしますが、配列は全置換なので、リンク・曲・項目を追加するときは残したい内容も含めます。
+例は設定の完全なパスを示します。対応するファイルでエクスポート済みのオブジェクトの必要な項目だけを編集します。配列は丸ごと置き換わります。 [設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 これは操作目的別のよく使う設定であり、完全な項目辞書ではありません。変更したい領域の節を選んでください。
 
@@ -21,12 +19,11 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 サイト名・ホームの大見出し・紹介文の違いは[インストールと個人情報の設定](/ja/blog/starter-guide-1-configure-your-site/)を参照してください。ここでは案内とインタラクションを調整します。
 
 ```ts
-theme: {
-  home: {
-    showInitialize: true,
-    showFollow: true,
-    showTrace: true,
-  },
+// src/settings/theme.ts → theme
+home: {
+  showInitialize: true,
+  showFollow: true,
+  showTrace: true,
 },
 ```
 
@@ -135,12 +132,11 @@ i18n: {
 アカウントは `social.links` に指定し、ヘッダーとフッターが同じ配列順を使います。独自アイコンなら先に `public/icons/community.svg` を置けます。
 
 ```ts
-social: {
-  links: [
-    { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
-    { href: 'https://example.com/community', label: '私のコミュニティ', iconSrc: '/icons/community.svg' },
-  ],
-},
+// src/settings/social.ts → social
+links: [
+  { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
+  { href: 'https://example.com/community', label: '私のコミュニティ', iconSrc: '/icons/community.svg' },
+],
 ```
 
 `iconSrc` は public 内の SVG・PNG・WebP で、`/` 始まりのパスを使います。外部 URL、クエリ、フラグメント、エンコード文字は使えません。`icon` より優先し元の色を維持し、両方なければ文字を表示します。`label` はアクセシブルな名前です。ファイル不足や未対応の内蔵アイコン名は設定エラーになります。
@@ -174,12 +170,9 @@ theme: {
 自分の音声を `public/music/my-song.mp3` に置いて統合します。
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [{ title: '私の一曲', artist: '著者', src: '/music/my-song.mp3' }],
-  },
-},
+// src/settings/music.ts → music
+enabled: true,
+tracks: [{ title: '私の一曲', artist: '著者', src: '/music/my-song.mp3' }],
 ```
 
 音楽は既定で無効で、曲は付属しません。曲ごとに `title`・`src` が必須、`artist` は任意です。空リストはプレーヤーを表示しません。追加時は旧項目も残します。URL は public を含めず、PC パスやサービスの共有ページは不可です。HTTPS の音声直リンクは使えますが、空白・バックスラッシュは禁止です。空タイトルや形式不正はエラーですが、形式が正しくても実在・アクセスは保証しません。
@@ -195,27 +188,12 @@ theme: {
 ## 6. 一覧件数とページ分割を調整する
 
 ```ts
-theme: {
-  homeLatestCount: 3,
-  blogPageSize: 10,
-  pagination: {
-    windowSize: 7,
-    showJumpThreshold: 12,
-    jump: { enabled: true, enterToGo: true },
-    style: { enabled: true, mode: 'fixed', variants: 9, fixedVariant: 1 },
-  },
-},
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
+blogPageSize: 8,
 ```
 
-`homeLatestCount` は既定3でホームの記事数、`blogPageSize` は既定10でブログ・タグ一覧の1ページの記事数です。適切な正整数を使います。ホームの1ページ6件・同時表示最大3件の Fragment には影響せず、その一覧件数は `theme.fragments.pageSize` で指定します。
-
-`windowSize` は既定7、描画時5–21のページ番号表示幅で、記事数ではありません。ページジャンプは `jump.enabled` が true で総ページ数が `showJumpThreshold` を超えたときに表示し、既定は12ページ超です。`enterToGo` は Enter での移動を制御します。
-
-外観は既定 `random` で、例の `fixed` は変体を固定します。`sequential` は順序選択、`random` はクライアント初期化で再選択し、重複することもあります。JavaScript 無効でもビルド済み静的外観は残ります。`variants` は候補数で描画時1–12、`fixedVariant` はその範囲に制限します。
-
-`style.enabled: false` は基本外観になり、ページ分割は止めません。ブログ・タグ・Fragments で共有するため、3か所の効果に注意してください。
-
-完全な範囲、変体、UI 文面は[Blog List とタグ一覧リファレンス](/ja/blog/config-blog-list/#pagination-window)を参照してください。
+[`homeLatestCount`](/ja/blog/config-home/#latest-count) · [`blogPageSize`](/ja/blog/config-blog-list/#page-size) · [`pagination`](/ja/blog/config-blog-list/#pagination-window) · [`fragments.pageSize`](/ja/blog/config-fragments/#page-size)
 
 ## 7. 不要な機能だけを無効にする
 

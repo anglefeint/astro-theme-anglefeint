@@ -160,7 +160,7 @@ Types, defaults, validation and complete examples are in the [AI-readable contex
 
 ## Configuration examples to merge
 
-Merge into existing defineThemeConfig({...}) in src/site.config.ts, preserving personal settings without duplicating i18n. These objects still recursively merge with nine built-in languages; mentioning only two does not disable the others.
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ### Keep only Chinese pages
 

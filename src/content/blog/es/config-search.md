@@ -84,7 +84,7 @@ Se muestran como texto, no HTML ejecutable. Vacío sustituye etiquetas sin ocult
 
 Este ejemplo personaliza el idioma español (`es`). Las tablas de valores predeterminados conservan sus citas originales en chino e inglés.
 
-Combina en defineThemeConfig({...}) de src/site.config.ts, conserva imports/exports/ajustes sin duplicar theme/i18n:
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ```ts
 theme: { search: { enabled: true } },
@@ -142,8 +142,6 @@ Reutilizan campos/valores de sus módulos, sin crear configuración de búsqueda
 
 | Ruta o ubicación                                  | Tipo / predeterminado            | Función, límites y ejemplo                                                                           | Referencia                                                      |
 | ------------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| theme.homeLatestCount                             | number / 3                       | Recientes de inicio, p. ej. theme: { homeLatestCount: 5 }; no lote de búsqueda ni relacionados       | [Cantidad de inicio](/es/blog/config-home/#latest-count)        |
-| theme.blogPageSize                                | number / 10                      | Por página blog/etiquetas, p. ej. theme: { blogPageSize: 8 }; no resultados                          | [Paginación](/es/blog/config-blog-list/#page-size)              |
 | theme.tags.enabled                                | boolean / true                   | Etiquetas y páginas, p. ej. theme: { tags: { enabled: false } }; no borra tags ni desactiva búsqueda | [Control etiquetas](/es/blog/config-blog-list/#tags-enabled)    |
 | frontmatter.tags de artículo                      | string[] opcional / sin definir  | Archivos/etiquetas, p. ej. ['Astro', 'Notas']; no relevancia ni lista permitida de búsqueda          | [Campos de artículo](/es/blog/config-article/#frontmatter)      |
 | `i18n.locales.<locale>.messages.blog.related`     | string / textos integrados abajo | Título de relacionados, solo texto; ejemplo 'Seguir leyendo'                                         | [Textos de artículo](/es/blog/config-article/#article-messages) |

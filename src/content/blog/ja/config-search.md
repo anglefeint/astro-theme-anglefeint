@@ -82,7 +82,7 @@ theme.search: false や site.config 最上位 search: false にしないでく�
 
 ### 統合用設定例
 
-src/site.config.ts の既存 defineThemeConfig({...}) に統合し、import・export・個人設定を残して theme・i18n を重複させません。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ```ts
 theme: { search: { enabled: true } },
@@ -140,8 +140,6 @@ preview は出力を使います。記事、言語メタ、収録スイッチ、
 
 | パス・位置                                        | 型 / 既定値                     | 役割・制約・例                                                                                   | 詳細                                                  |
 | ------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| theme.homeLatestCount                             | number / 3                      | ホーム最新記事数。例 theme: { homeLatestCount: 5 }。検索バッチ・関連記事数は変えません。         | [ホーム](/ja/blog/config-home/#latest-count)          |
-| theme.blogPageSize                                | number / 10                     | ブログ・タグ一覧件数。例 theme: { blogPageSize: 8 }。検索数ではありません。                      | [一覧](/ja/blog/config-blog-list/#page-size)          |
 | theme.tags.enabled                                | boolean / true                  | タグ入口と標準ページ。例 theme: { tags: { enabled: false } }。記事 tags や全文検索は残ります。   | [タグ](/ja/blog/config-blog-list/#tags-enabled)       |
 | 記事 frontmatter.tags                             | 任意 string[] / 未指定          | タグ表示・アーカイブ。例 ['Astro', '随笔']。現在の関連記事の関連度や検索許可一覧ではありません。 | [記事](/ja/blog/config-article/#frontmatter)          |
 | `i18n.locales.<locale>.messages.blog.related`     | string / 内蔵現在言語、下表参照 | 末尾の関連記事見出し。例 '继续阅读'。文面だけ。                                                  | [記事文面](/ja/blog/config-article/#article-messages) |

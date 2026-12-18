@@ -82,7 +82,7 @@ search: false
 
 ### Пример для объединения
 
-Добавьте в существующий defineThemeConfig({...}) в src/site.config.ts, сохранив import/export и личные настройки без повторных theme/i18n:
+[Файлы настроек](/ru/blog/config-reference/#settings-files)
 
 ```ts
 theme: { search: { enabled: true } },
@@ -140,8 +140,6 @@ preview использует сборку. После изменения ста�
 
 | Путь или место                                    | Тип / стандарт                                                | Действие, ограничения и пример                                                                                 | Подробности                                                |
 | ------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| theme.homeLatestCount                             | number / 3                                                    | Последние статьи главной; theme: { homeLatestCount: 5 }. Не партии поиска и не рекомендации                    | [Главная](/ru/blog/config-home/#latest-count)              |
-| theme.blogPageSize                                | number / 10                                                   | Размер Blog List/тегов; theme: { blogPageSize: 8 }. Не результаты поиска                                       | [Пагинация](/ru/blog/config-blog-list/#page-size)          |
 | theme.tags.enabled                                | boolean / true                                                | Входы/страницы тегов; theme: { tags: { enabled: false } }. Не удаляет tags и не выключает полнотекстовый поиск | [Теги](/ru/blog/config-blog-list/#tags-enabled)            |
 | frontmatter.tags статьи                           | string[], необязателен / отсутствует                          | Архивы/видимые теги; ['Astro', 'эссе']. Не релевантность рекомендаций и не белый список поиска                 | [Поля статьи](/ru/blog/config-article/#frontmatter)        |
 | `i18n.locales.<locale>.messages.blog.related`     | string / встроенный текущего языка, китайский/английский ниже | Заголовок рекомендаций, только текст; 'Читать дальше'                                                          | [Тексты статьи](/ru/blog/config-article/#article-messages) |

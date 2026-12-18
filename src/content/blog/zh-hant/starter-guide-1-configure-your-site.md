@@ -8,17 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
-本篇是入門教學的第 1 / 8 篇。[檢視完整教學順序](/zh-hant/blog/starter-guide-1-configure-your-site/#tutorial-order) · [依欄位查設定字典](/zh-hant/blog/config-reference/)。
-
-讀完這篇，你可以在自己的電腦上打開部落格，把網站名稱、首頁介紹和聯絡方式換成自己的，並知道接下來在哪裡寫文章。音樂、評論和頁面自訂可以等需要時再設定。
-
-如果你已經有一個使用 Anglefeint 的專案，直接在原專案修改設定；需要更新主題時，檢視文末「已有專案如何升級」，不用重新安裝一份部落格。
-
 <a id="tutorial-order"></a>
 
 ## 八篇教學怎麼讀？
-
-第一次使用可以依照下面順序閱讀；碎片、評論和多語言調整都是依需求操作，不需要為了完成安裝而開啟。閱讀繁體中文教學不要求先修改專案的預設語言；需要調整語言時再依照對應章節操作。以後只想改某個欄位時，直接從[設定字典總入口](/zh-hant/blog/config-reference/)查詢。
 
 | 順序 | 教學                                                                                                | 讀完可以做什麼                                     |
 | ---- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
@@ -30,8 +22,6 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 | 6    | [讓讀者留下評論](/zh-hant/blog/starter-guide-4-giscus-comments/)                                    | 連線 Giscus，選擇文章、碎片及譯文討論的關聯方式。  |
 | 7    | [讓更多語言的讀者使用部落格](/zh-hant/blog/starter-guide-languages/)                                | 依需求選擇語言、調整首頁地址並補充譯文。           |
 | 8    | [把部落格發佈到自己的網域](/zh-hant/blog/starter-guide-deployment/)                                 | 檢查建置產物、部署完整檔案並綁定網域。             |
-
-可以隨時從各篇開頭或結尾返回這份目錄，繼續下一步或查找需要的內容。
 
 ## 1. 安裝並打開部落格
 
@@ -58,9 +48,9 @@ npm run dev
 
 ## 2. 換成自己的網站資訊和首頁文字
 
-新版 starter 保留 `src/site.config.ts` 作為統一入口，將可編輯設定放在 `src/settings/`。**首次使用先開啟 `src/settings/site.ts`，修改網站名稱、作者、網域與介紹。**
+在 `src/settings/site.ts` 中修改現有的 `site` 物件。
 
-依下例修改既有匯出的 `site` 物件，保留 import 與型別標註。功能開關在 `src/settings/theme.ts`，社群連結在 `social.ts`，音樂在 `music.ts`，語言、首頁與 About 文案在 `locales/<locale>.ts`。舊版單檔案專案仍可修改 `src/site.config.ts` 內原有的 `site` 設定，不必遷移。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ```ts
 export const site = {
@@ -89,14 +79,9 @@ export const site = {
 首頁可見介紹和首頁中繼描述需要在對應語言下填寫。下面以專案預設的英文首頁為例，在現有設定物件內添加或合併 `i18n`；已有同名物件時只修改對應欄位：
 
 ```ts
-i18n: {
-  locales: {
-    en: {
-      site: { hero: 'Notes on projects, reading and everyday life.' },
-      messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
-    },
-  },
-},
+// src/settings/locales/en.ts → en
+site: { hero: 'Notes on projects, reading and everyday life.' },
+messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
 ```
 
 `i18n.locales.en.site.hero` 控制英文首頁大標題下面的可見介紹，`messages.siteDescription` 控制該頁 SEO 描述。前者設為 `''` 可以清空可見介紹，不會清空後者。將 en 換成其他已啟用的語言代碼，就能修改那種語言的文字；這不會改變預設語言，也不會自動翻譯其他語言。
@@ -104,6 +89,7 @@ i18n: {
 首頁大標題預設使用全站名稱；如果希望它不同，在同一個 `en.site` 中添加 `homeTitle`，保留已有的 `hero`：
 
 ```ts
+// src/settings/locales/en.ts → en
 site: {
   homeTitle: "Lin's Digital Garden",
   hero: 'Notes on projects, reading and everyday life.',
@@ -117,9 +103,8 @@ site: {
 在現有設定物件內添加或修改 `social.links`，把 `yourname` 換成真實帳號：
 
 ```ts
-social: {
-  links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
-},
+// src/settings/social.ts → social
+links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
 ```
 
 每條連結填寫 `href`（目標地址）和 `label`（無障礙名稱），`icon` 是選用的內建圖標名。內建圖標支援 `github`、`twitter`、`mastodon`、`youtube`、`bluesky`、`linkedin`、`discord`、`telegram`、`instagram`、`facebook`、`whatsapp`、`line`。
@@ -179,7 +164,7 @@ npm run preview
 
 `preview` 打開的是 `dist/` 中已經建置的靜態網站，瀏覽終端機給出的網址即可；它不會把部落格發佈到互聯網。文章搜尋需要在建置後的預覽中驗證，`dev` 沒有實時全文搜尋。按 `Ctrl+C` 停止預覽。
 
-以後發佈時，託管平臺的建置指令是 `npm run build`，輸出目錄為 `dist`，需要部署其中全部檔案。新增或更換本機圖片後，先在本機執行 dev 或 doctor，提交原圖和生成的整個 `src/assets/blog/covers/` 目錄；一般 dev、build 和 doctor（包含 CI）會自動補齊缺少、過期或損壞的衍生圖片，並重用正確的既有檔案。原圖缺失、無效圖片或不安全路徑仍會報錯。明確執行的 `prepare-covers --check` 與設定同步只驗證、不修復。將原圖及整個 `src/assets/blog/covers/` 提交到 Git 可以重用產物，不依賴部署平台保留圖片快取。 **版本說明：** build 與 CI doctor 的自動圖片準備從 0.36.2 起支援；使用 0.36.1 時，請先透過 dev 或 `prepare-covers` 準備圖片。修改內容或設定後，需要重新建置並部署。
+[`npm run build` → `dist/`](/zh-hant/blog/starter-guide-deployment/)
 
 ## 已有專案如何升級
 
@@ -195,13 +180,13 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-0.47.0 升級工具支援獨立的 schema 1 專案，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，以 Node.js 執行）。只保留對應的一個鎖定檔。`--check` 僅預檢。升級中斷後，請先儲存後續變更，預覽還原內容再確認。
+升級工具支援獨立的 schema 1 專案，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，以 Node.js 執行）。只保留對應的一個鎖定檔。`--check` 僅預檢。升級中斷後，請先儲存後續變更，預覽還原內容再確認。
 
 升級工具更新主題相依並執行 doctor，不重寫你的文章、設定、音樂、圖片或自建頁面。它會把 `package.json`、對應的鎖定檔 備份到 `.anglefeint/backups/`，不是整站備份。安裝或 doctor 失敗時會還原這兩個相依檔案並嘗試重新安裝原相依；如果還原安裝也失敗，按終端機錯誤修復相依，再成功執行 `npm run doctor`。舊的建置產物不會一起還原，失敗後不要部署 `dist/`。
 
 Node.js、Astro 或 starter schema 不相容時會停止，不會自動遷移 Astro。`--to` 可指定一個相容的明確主題版本，但不支援自動降級；版本變更說明可查 [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases)。升級成功後可直接執行 `npm run preview` 檢查已建置的結果，再按原流程部署，無需為了升級立即再建置一遍。
 
-0.27 之前的複製式舊範本不支援原地自動升級。應在另一個目錄按本文安裝新 starter，保留舊專案，將文章和資源遷入新專案，再將個人設定值合併到新的 `src/site.config.ts`。不要複製舊標準路由、adapter 或 defaults/schema/runtime 輔助檔案；核對文章 slug、語言路徑、音樂和圖片 URL，以及網域和託管設定，再完成本機檢查和部署。
+[UPGRADING.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md)
 
 ## 教學導覽與設定查閱
 

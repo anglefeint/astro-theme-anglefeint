@@ -4,7 +4,7 @@ title: 'Referencia de configuración: Decoder'
 subtitle: 'Herramientas locales, textos y lecturas'
 description: 'Tipos, valores, ejemplos y límites de Decoder, sus textos y tarjetas de lectura.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -29,8 +29,6 @@ Las «tarjetas de lectura» son los enlaces al final de Decoder, no tarjetas Blo
 | Lecturas / homenaje                        | Sí                         | No                                               |
 | Textos internos compartidos                | messages.decoder           | messages.decoder                                 |
 | Título y entrada                           | messages.decoderPage, etc. | About sidebar.decryptor / modals.decryptor.title |
-
-header, keysLabel, currentPassphraseLabel, masterKeyLabel y transientKeyLabel antiguos de About siguen aceptados por tipos, no leídos. Consulta [herramientas About](/es/blog/config-about/#modal-fields). No cambian esta página.
 
 <a id="text-messages"></a>
 
@@ -202,7 +200,7 @@ Todas las tarjetas en orden real. Autor/año vacíos significa sin definir. URLs
 
 ## Ejemplo para combinar
 
-Usa `defineThemeConfig({...})` existente de `src/site.config.ts`; conserva imports, exports y ajustes sin duplicar theme/i18n. Solo sustituye español. Otros mantienen su config/respaldo; consulta [idiomas](/es/blog/starter-guide-languages/).
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableDecoderPage: true },
@@ -246,4 +244,4 @@ i18n: {
 - **Red/privacidad:** decodificar no hace RPC ni sube entrada. Módulos, estilos, imágenes y estadísticas sí pueden usar red. «Local» no hace offline toda página. Copia depende de portapapeles; exportaciones contienen originales y salidas actuales.
 - **Interfaz:** inicia texto/autodetección, ecosistema EVM y Bitcoin Mainnet. Sin defaultTask, defaultFormat, maxSteps, RPC, lista de cadenas, ejemplos ni control de fondo públicos. Movimiento reducido sigue sistema.
 
-Todos los campos Decoder tienen consumidores, sin compatibilidad extra. Antiguos About sin uso indicados arriba. Textos cambian presentación, no algoritmos. Vuelve al [índice](/es/blog/config-reference/).
+Textos cambian presentación, no algoritmos. Vuelve al [índice](/es/blog/config-reference/).

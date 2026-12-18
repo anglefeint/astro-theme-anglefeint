@@ -8,8 +8,6 @@ updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-Esta es la parte 3 de 8. [Consulta el orden completo](/es/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Busca campos de configuración](/es/blog/config-reference/).
-
 No necesitas producir varios tamaños manualmente ni sustituir las referencias por nombres generados. Añade el original, úsalo en una entrada o fragment y deja que el servidor de desarrollo local prepare los archivos adaptativos.
 
 Este tutorial supone los directorios predeterminados `src/` y `public/` del starter. Distingue primero el propósito de la imagen:
@@ -88,8 +86,6 @@ La selección aleatoria de `new-post` solo lee `src/assets/blog/default-covers/`
 ## 4. Añadir imágenes a fragments
 
 Con `theme.fragments.enabled: false`, dev, build y prepare-covers/doctor omiten referencias de imágenes del contenido de Fragments. No exigen originales ni derivados de imágenes incluidas únicamente por esas referencias. Las referencias de portada y los conjuntos `src/assets/blog/default-covers/` y `src/assets/blog/covers/originals/` siguen preparándose y validándose, aunque una imagen se use solo en Fragments. No se borran archivos; reactivar restablece el procesamiento de Fragments.
-
-**Nota de versión:** El aislamiento de imágenes al desactivar requiere 0.36.1 o posterior; no está en 0.36.0. No lo supongas disponible en versiones anteriores.
 
 Pon el original en `public/images/fragments/my-photo.png` y escribe esto en el cuerpo de un fragment existente:
 
@@ -171,8 +167,6 @@ Detén dev antes de publicar y ejecuta `npm run doctor` local. Después usa `npm
 
 **Build y doctor preparan los derivados necesarios, también en CI.** Reutilizan los válidos y regeneran los ausentes, obsoletos o dañados; no necesitan que el alojamiento conserve cachés. Un original inexistente, una ruta que escape del proyecto o una imagen ilegible siguen causando un error. Guarda originales y, para reutilizar los resultados, también manifiesto y derivados.
 
-**Nota de versión:** La preparación automática de imágenes durante build y doctor en CI requiere 0.36.2 o posterior. Con 0.36.1, ejecuta primero dev o `prepare-covers` para preparar los derivados. `prepare-covers --check` y la sincronización de configuración siguen siendo comprobaciones de solo lectura.
-
 Los derivados usados se copian a `_blog-covers/` en la salida. No subas solo HTML ni omitas ese directorio. Los generados antiguos sin uso no se borran automáticamente; revisa referencias antes de limpiar y no elimines originales necesarios.
 
 Consulta [heroImage/ogImage](/es/blog/config-article/#frontmatter) y [reglas de vista previa de fragments](/es/blog/config-fragments/#preview-and-links) para distinguir campos.
@@ -195,12 +189,11 @@ O usa `public/images/share.png` con `ogImage: /images/share.png`. También admit
 
 ### Definir el respaldo para páginas sin imagen propia
 
-Combina dentro del `site` superior existente en `src/site.config.ts`:
+Combina dentro del `site` superior existente en `src/settings/site.ts`:
 
 ```ts
-site: {
-  ogImage: '/images/site-share.jpg',
-},
+// src/settings/site.ts → site
+ogImage: '/images/site-share.jpg',
 ```
 
 Añade primero `public/images/site-share.jpg`. `site.ogImage` también admite HTTPS. Si falta o está en blanco, usa la imagen integrada 1200×630 del tema. Aquí no valen rutas relativas a una entrada.
@@ -212,7 +205,7 @@ Prioridad actual:
 3. `heroImage` cuando `theme.socialImage.enabled` está desactivado.
 4. `site.ogImage` para páginas sin imagen específica; después, el respaldo integrado.
 
-Con la generación automática, cada entrada y fragmento tiene su propia tarjeta en la página de detalle. Las imágenes del cuerpo no la cambian. Modifica `ogImage` solo si se solicita una imagen específica. Los enlaces con `#ID` usan la tarjeta de la lista.
+[`Fragments` · `ogImage`](/es/blog/config-fragments/#content-fields)
 
 El tema genera un JPEG de 1200×630 aparte para las imágenes locales de `ogImage` y `site.ogImage`. Conserva el original y los enlaces HTTPS. La imagen se centra completa y los márgenes se rellenan con un fondo desenfocado. El objetivo es no superar 500 KB. En las animaciones se usa el primer fotograma.
 

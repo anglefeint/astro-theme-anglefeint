@@ -8,22 +8,17 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 ---
 
-**버전 안내:** build와 CI doctor의 자동 이미지 준비는 0.36.2부터 지원합니다. 0.36.1에서는 dev 또는 `prepare-covers`로 먼저 준비하세요.
-
-이 글은 입문 가이드의 8 / 8편입니다. [전체 가이드 순서](/ko/blog/starter-guide-1-configure-your-site/#tutorial-order) · [필드별 설정 사전](/ko/blog/config-reference/).
-
 로컬에서 블로그를 열 수 있다면 게시에는 세 가지가 필요합니다. 최종 도메인 확인, 완전한 정적 파일 생성, 호스팅 서비스가 그 도메인에서 파일을 제공하도록 설정하는 일입니다. 테마가 도메인을 구매하거나 DNS를 수정하거나 호스팅에 자동 로그인하지는 않습니다.
 
 현재 starter는 기본적으로 정적 사이트를 빌드합니다. 운영 환경에서 Node.js를 계속 실행하거나 정적 배포를 위해 SSR adapter를 추가할 필요는 없습니다. 아래는 npm 프로젝트와 기본 출력 디렉터리 `dist/`를 기준으로 합니다.
 
 ## 1. 정식 사이트 주소 정하기
 
-`https://blog.example.com`처럼 직접 관리하는 도메인을 준비하고 `src/site.config.ts`의 기존 최상위 `site`에 합치세요.
+`https://blog.example.com`처럼 직접 관리하는 도메인을 준비하고 `src/settings/site.ts`의 기존 최상위 `site`에 합치세요.
 
 ```ts
-site: {
-  url: 'https://blog.example.com',
-},
+// src/settings/site.ts → site
+url: 'https://blog.example.com',
 ```
 
 외부에서 최종 접근할 주소를 입력하세요. localhost, 특정 글 주소, 호스팅 콘솔 주소는 안 됩니다. 나머지 사이트 정보는 유지하세요.
@@ -48,7 +43,7 @@ site: {
 
 로컬 표지나 Fragment 이미지를 추가·교체했다면 먼저 로컬 dev나 doctor로 반응형 파일을 준비하고 다음을 커밋하세요.
 
-- 글, Fragments, 사용자 페이지, `src/site.config.ts`.
+- 글, Fragments, 사용자 페이지, `src/settings/`, `src/site.config.ts`.
 - 글이 참조하는 원본, public 이미지, 아이콘, 실제 필요한 음악 자원.
 - manifest.json, generated/, 사용 중인 originals/를 포함한 `src/assets/blog/covers/` 전체.
 - `package.json`, `package-lock.json`, 기존 Astro 설정과 호스팅 설정.

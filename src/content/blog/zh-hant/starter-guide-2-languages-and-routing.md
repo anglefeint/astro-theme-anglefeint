@@ -8,9 +8,7 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-本篇是入門教學的第 2 / 8 篇。[檢視完整教學順序](/zh-hant/blog/starter-guide-1-configure-your-site/#tutorial-order) · [依欄位查設定字典](/zh-hant/blog/config-reference/)。
-
-完成[安裝與網站設定](/zh-hant/blog/starter-guide-1-configure-your-site/)後，日常寫作主要修改 `src/content/blog/` 中的文章檔案。標題、日期等單篇資訊寫在檔案頂部的 frontmatter 中；網站名稱、預設作者和全站開關仍在 `src/site.config.ts` 設定。
+完成[安裝與網站設定](/zh-hant/blog/starter-guide-1-configure-your-site/)後，日常寫作主要修改 `src/content/blog/` 中的文章檔案。標題、日期等單篇資訊寫在檔案頂部的 frontmatter 中；網站名稱、預設作者和全站開關仍在 `src/settings/` 設定。
 
 這篇先帶你按專案預設流程建立並預覽文章，再依需求選擇語言。後面的欄位速查依需求閱讀即可。
 
@@ -105,7 +103,7 @@ tags: ['astro', '筆記']
 toc: false
 ```
 
-省略 `toc` 時繼承 `src/site.config.ts` 中的 `theme.toc.enabled`，預設開啟；`toc: true` 可以覆寫全站關閉設定。目錄使用編譯器提供的 Markdown 標題，MDX 組件內部或原始 HTML/JSX 生成的標題不屬於自動收集範圍。
+省略 `toc` 時繼承 `src/settings/theme.ts` 中的 `theme.toc.enabled`，預設開啟；`toc: true` 可以覆寫全站關閉設定。目錄使用編譯器提供的 Markdown 標題，MDX 組件內部或原始 HTML/JSX 生成的標題不屬於自動收集範圍。
 
 ### 用標籤整理文章
 
@@ -140,7 +138,7 @@ $$
 
 一般美元符號有歧義時寫成 `\$`；行內程式碼和程式碼塊中的內容保持原樣。公式在建置時用 KaTeX 呈現，支援其數學語法，不是完整 LaTeX 文檔。錯誤公式會使編譯或建置失敗，並提示來源；長獨立公式可以橫向滾動。
 
-在 `src/site.config.ts` 已有的 `theme` 中合併 `math: { enabled: false }` 可以全站關閉數學。標題和簡介保持純文字，不要相依其中的數學標記呈現公式。
+在 `src/settings/theme.ts` 已有的 `theme` 中合併 `math: { enabled: false }` 可以全站關閉數學。標題和簡介保持純文字，不要相依其中的數學標記呈現公式。
 
 ### 什麼時候使用 MDX？
 
@@ -191,7 +189,7 @@ doctor 包含檢查和建置，成功後無需立即再跑 check 或 build。pre
 
 ## 依需求查閱：其他文章欄位
 
-這些都是文章 frontmatter 欄位，不要放進 `src/site.config.ts` 的 `site` 或 `theme` 中。一般文章不必逐項填寫。
+這些都是文章 frontmatter 欄位，不要放進 `src/settings/` 的 `site` 或 `theme` 中。一般文章不必逐項填寫。
 
 ### 標題區域與圖片
 
@@ -217,14 +215,6 @@ doctor 包含檢查和建置，成功後無需立即再跑 check 或 build。pre
 不填寫統計欄位時，主題從內文來源文字估算字詞數：CJK 漢字、假名及韓文字元逐個計數，其余主要按空白分詞。預設 tokens 為 `round(max(自動字詞數, 1) × 1.3)`，不是實際模型分詞器結果。只覆寫 `wordCount` 不會重新計算 tokens，需要時分別填寫。
 
 統計會剔除部分 Markdown 內容，但不是完整的可見文字統計，公式與 MDX 原始碼可能影響結果。數字達到 1,000 時以一位小數的 `k` 顯示。模型、模式和狀態欄位只顯示文字，不會連線 AI 服務、驗證文章來源或執行任務。
-
-### 相容欄位和目前不產生顯示的欄位
-
-- `readMinutes`、`aiLatencyMs`、`aiConfidence`：仍接受舊文章資料，但目前文章頁不顯示閱讀時長、延遲或置信度。保留時型別分別為正整數、非負整數和 0–1 的數字；新文章不需要填寫。
-- `canonicalTopic`：接受字串，目前未整合頁面、canonical 或導出邏輯，不會建立專題或改變文章網址。
-- `sourceLinks`：接受來源地址陣列，支援 HTTP(S) 地址，裸網域會補 `https://`；目前只有資料驗證，不會自動顯示參考連結或加入導出內容。需要讀者看到來源時，直接在內文寫 Markdown 連結。
-
-自訂未支援的欄位不會自動變成頁面功能；例如 `draft` 不提供草稿行為。優先使用上面已有的欄位和內文寫法。
 
 ## 教學導覽與設定查閱
 

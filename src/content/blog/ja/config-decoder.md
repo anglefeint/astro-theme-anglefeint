@@ -4,7 +4,7 @@ title: '設定リファレンス：Decoder'
 subtitle: '独立デコードページ、About 内蔵ツール、参考資料カード。'
 description: 'Decoder のスイッチ、文面、タスク、資料とカバーの設定を実装に基づいて調べ、既定値・制約・適用範囲を示します。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -29,8 +29,6 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | 資料カード・敬意の文        | あり                      | なし                                             |
 | ツール共通文面              | messages.decoder          | messages.decoder                                 |
 | タイトルと入口              | messages.decoderPage など | About sidebar.decryptor / modals.decryptor.title |
-
-旧 header、keysLabel、currentPassphraseLabel、masterKeyLabel、transientKeyLabel は受理しても現在読みません。[About ツール](/ja/blog/config-about/#modal-fields)を参照し、旧項目を変えてもこのページは変わりません。
 
 <a id="text-messages"></a>
 
@@ -202,7 +200,7 @@ i18n: {
 
 ## 統合例
 
-既存 defineThemeConfig({...}) に統合し import・export・個人設定を残し、theme・i18n を重複させません。例は簡体中国語だけで、他言語は固有設定と[補完](/ja/blog/starter-guide-languages/)に従います。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableDecoderPage: true },

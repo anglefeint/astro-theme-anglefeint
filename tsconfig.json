@@ -1,5 +1,5 @@
 {
   "extends": "@anglefeint/astro-theme/tsconfig",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "scripts/adapter-templates", "acceptance-results"]
+  "exclude": ["dist", "acceptance-results"]
 }

@@ -4,7 +4,7 @@ title: '設定字典：Decoder'
 subtitle: '獨立解碼頁面、About 內嵌工具與延伸閱讀卡片。'
 description: '以實際程式碼查閱 Decoder 開關、文字與任務文字、閱讀列表和封面設定，說明預設值、限制及目前生效範圍。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -29,8 +29,6 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | 閱讀卡片、致敬文字    | 有                      | 無                                                  |
 | 工具內通用文字        | messages.decoder        | messages.decoder                                    |
 | 標題與入口文字        | messages.decoderPage 等 | About 的 sidebar.decryptor / modals.decryptor.title |
-
-About 的舊 header、keysLabel、currentPassphraseLabel、masterKeyLabel、transientKeyLabel 仍被型別接受，但目前 Decoder 不讀取，見[About 工具欄位](/zh-hant/blog/config-about/#modal-fields)。改這些舊欄位不會改變本頁。
 
 <a id="text-messages"></a>
 
@@ -202,7 +200,7 @@ i18n: {
 
 ## 合併設定範例
 
-寫入 `src/site.config.ts` 現有的 `defineThemeConfig({...})`；保留 import、export 和其他個人設定，不要重複建立 theme 或 i18n。以下只覆寫繁體中文，其他語言仍按自己的設定與回退鏈解析，詳見[多語言教學](/zh-hant/blog/starter-guide-languages/)。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableDecoderPage: true },
@@ -246,4 +244,4 @@ i18n: {
 - **網路與隱私：** 解碼邏輯不請求 RPC 或上傳輸入；模組、樣式、圖片和網站自身的統計等仍可能請求網路。「本機處理」不代表整個頁面離線可用。複製相依瀏覽器剪貼板能力；導出檔案包含目前步驟的原始輸入與輸出。
 - **介面預設：** 初始為文字任務、自動識別；體系預設 EVM，Bitcoin 網路預設 Mainnet。沒有公開的 defaultTask、defaultFormat、maxSteps、RPC URL、支援鏈清單、範例輸入列表或背景開關。減少動態效果由系統偏好處理。
 
-目前字典涉及的 Decoder 欄位都有消費位置，沒有額外的 Decoder 相容設定需要填寫。About 中不再消費的舊欄位已在前文單獨指出；文字欄位只是顯示內容，不能當作算法參數。返回[設定字典總入口](/zh-hant/blog/config-reference/)查其他模組。
+文字欄位只是顯示內容，不能當作算法參數。返回[設定字典總入口](/zh-hant/blog/config-reference/)查其他模組。

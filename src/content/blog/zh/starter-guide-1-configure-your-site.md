@@ -8,17 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
-本篇是入门教程的第 1 / 8 篇。[查看完整教程顺序](/zh/blog/starter-guide-1-configure-your-site/#tutorial-order) · [按字段查配置字典](/zh/blog/config-reference/)。
-
-读完这篇，你可以在自己的电脑上打开博客，把站点名称、首页介绍和联系方式换成自己的，并知道接下来在哪里写文章。音乐、评论和页面定制可以等需要时再配置。
-
-如果你已经有一个使用 Anglefeint 的项目，直接在原项目修改配置；需要更新主题时，查看文末“已有项目如何升级”，不用重新安装一份博客。
-
 <a id="tutorial-order"></a>
 
 ## 八篇教程怎么读？
-
-第一次使用可以按下面顺序阅读；碎片、评论和多语言调整都是按需操作，不需要为了完成安装而开启。阅读中文教程不要求先修改项目的默认语言；需要调整语言时再按相应章节操作。以后只想改某个字段时，直接从[配置字典总入口](/zh/blog/config-reference/)查询。
 
 | 顺序 | 教程                                                                                           | 读完可以做什么                                    |
 | ---- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------- |
@@ -30,8 +22,6 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 | 6    | [让读者留下评论](/zh/blog/starter-guide-4-giscus-comments/)                                    | 连接 Giscus，选择文章、碎片及译文讨论的关联方式。 |
 | 7    | [让更多语言的读者使用博客](/zh/blog/starter-guide-languages/)                                  | 按需选择语言、调整首页地址并补充译文。            |
 | 8    | [把博客发布到自己的域名](/zh/blog/starter-guide-deployment/)                                   | 检查构建产物、部署完整文件并绑定域名。            |
-
-可以随时从各篇开头或结尾返回这份目录，继续下一步或查找需要的内容。
 
 ## 1. 安装并打开博客
 
@@ -60,9 +50,9 @@ npm run dev
 
 ## 2. 换成自己的站点信息和首页文案
 
-新版 starter 保留 `src/site.config.ts` 作为统一入口，将可编辑配置放在 `src/settings/`。**首次使用先打开 `src/settings/site.ts`，修改网站名称、作者、域名和介绍。**
+在 `src/settings/site.ts` 中修改已有的 `site` 对象。
 
-按下例修改文件中已经导出的 `site` 对象，保留原有 import 和类型标注。功能开关在 `src/settings/theme.ts`，社交链接在 `social.ts`，音乐在 `music.ts`，语言、首页和 About 文案在 `locales/<locale>.ts`。旧版单文件项目仍可修改 `src/site.config.ts` 中原有的 `site` 配置，无需迁移。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ```ts
 export const site = {
@@ -91,14 +81,9 @@ export const site = {
 首页可见介绍和首页元描述需要在对应语言下填写。下面以项目默认的英文首页为例，在现有配置对象内添加或合并 `i18n`；已有同名对象时只修改对应字段：
 
 ```ts
-i18n: {
-  locales: {
-    en: {
-      site: { hero: 'Notes on projects, reading and everyday life.' },
-      messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
-    },
-  },
-},
+// src/settings/locales/en.ts → en
+site: { hero: 'Notes on projects, reading and everyday life.' },
+messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
 ```
 
 `i18n.locales.en.site.hero` 控制英文首页大标题下面的可见介绍，`messages.siteDescription` 控制该页 SEO 描述。前者设为 `''` 可以清空可见介绍，不会清空后者。将 en 换成其他已启用的语言代码，就能修改那种语言的文案；这不会改变默认语言，也不会自动翻译其他语言。
@@ -106,6 +91,7 @@ i18n: {
 首页大标题默认使用全站名称；如果希望它不同，在同一个 `en.site` 中添加 `homeTitle`，保留已有的 `hero`：
 
 ```ts
+// src/settings/locales/en.ts → en
 site: {
   homeTitle: "Lin's Digital Garden",
   hero: 'Notes on projects, reading and everyday life.',
@@ -119,9 +105,8 @@ site: {
 在现有配置对象内添加或修改 `social.links`，把 `yourname` 换成真实账号：
 
 ```ts
-social: {
-  links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
-},
+// src/settings/social.ts → social
+links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
 ```
 
 每条链接填写 `href`（目标地址）和 `label`（可访问名称），`icon` 是可选的内置图标名。内置图标支持 `github`、`twitter`、`mastodon`、`youtube`、`bluesky`、`linkedin`、`discord`、`telegram`、`instagram`、`facebook`、`whatsapp`、`line`。
@@ -181,7 +166,7 @@ npm run preview
 
 `preview` 打开的是 `dist/` 中已经构建的静态网站，访问终端给出的网址即可；它不会把博客发布到互联网。文章搜索需要在构建后的预览中验证，`dev` 没有实时全文搜索。按 `Ctrl+C` 停止预览。
 
-以后发布时，托管平台的构建命令是 `npm run build`，输出目录为 `dist`，需要部署其中全部文件。新增或更换本地图片后，正常 dev、build 或 doctor（含 CI）会准备响应式文件，复用有效文件并自动补齐缺失或过期的派生图。原图必须提交，建议连同整个 `src/assets/blog/covers/` 提交以便复用；原图缺失、无法解码或路径越界仍报错。此自动 build／CI 准备行为需要主题 0.36.2 或更新版本；0.36.1 需先运行 dev 或 prepare-covers。修改内容或配置后，需要重新构建并部署。
+[`npm run build` → `dist/`](/zh/blog/starter-guide-deployment/)
 
 ## 已有项目如何升级
 
@@ -197,13 +182,13 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-0.47.0 升级器支持独立的 schema 1 项目，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，用 Node.js 运行）。只保留对应的一个锁文件。`--check` 仅预检。升级中断后，请先保存后续修改，预览恢复内容再确认。
+升级器支持独立的 schema 1 项目，可使用 npm、pnpm、Yarn 1、Yarn 4（`node_modules`）或 Bun（`bun.lock`，用 Node.js 运行）。只保留对应的一个锁文件。`--check` 仅预检。升级中断后，请先保存后续修改，预览恢复内容再确认。
 
 升级器更新主题依赖并运行 doctor，不重写你的文章、配置、音乐、图片或自建页面。它会把 `package.json`、对应的锁文件 备份到 `.anglefeint/backups/`，不是整站备份。安装或 doctor 失败时会恢复这两个依赖文件并尝试重装原依赖；如果恢复安装也失败，按终端错误修复依赖，再成功运行 `npm run doctor`。旧的构建产物不会一起恢复，失败后不要部署 `dist/`。
 
 Node.js、Astro 或 starter schema 不兼容时会停止，不会自动迁移 Astro。`--to` 可指定一个兼容的明确主题版本，但不支持自动降级；版本变更说明可查 [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases)。升级成功后可直接运行 `npm run preview` 检查已构建的结果，再按原流程部署，无需为了升级立即再构建一遍。
 
-0.27 之前的复制式旧骨架不支持原地自动升级。应在另一个目录按本文安装新 starter，保留旧项目，将文章和资源迁入新项目，再将个人配置值合并到新的 `src/site.config.ts`。不要复制旧标准路由、adapter 或 defaults/schema/runtime 辅助文件；核对文章 slug、语言路径、音乐和图片 URL，以及域名和托管设置，再完成本地检查和部署。
+[UPGRADING.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md)
 
 ## 教程导航与配置查阅
 

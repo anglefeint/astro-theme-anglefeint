@@ -8,13 +8,11 @@ updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**Nota de versão:** A validação estrita de `blogPageSize` exige 0.36.1 ou posterior; não está em 0.36.0. Em versões antigas, informe um inteiro positivo razoável.
-
 [Voltar ao índice de configuração](/pt-br/blog/config-reference/). Este artigo cobre o arquivo do blog, o diretório de tags, as listas de publicações por tag e a paginação compartilhada. A referência é o código atual, não as quantidades ou cores do demo.
 
 A entrada do blog em chinês é `/zh/blog/` e a segunda página `/zh/blog/2/`. O diretório é `/zh/tags/`; use os links gerados para cada tag. Substitua zh nos demais idiomas. O modo de endereço da página inicial do idioma padrão não remove os prefixos de idioma destes caminhos.
 
-Mescle os exemplos TypeScript ao defineThemeConfig existente em `src/site.config.ts`. Se theme, i18n ou pagination já existem, altere os campos internos e preserve o restante, sem duplicar objetos.
+[Onde editar as configurações](/pt-br/blog/config-reference/#settings-files)
 
 ## 1. Quantas publicações mostrar por página
 
@@ -23,14 +21,14 @@ Mescle os exemplos TypeScript ao defineThemeConfig existente em `src/site.config
 ### `theme.blogPageSize`
 
 - **Tipo:** `number`.
-- **Padrão do tema:** `10`.
 - **Efeito:** quantidade por página no arquivo e em cada lista por tag, compartilhada. Filtra pelo idioma atual e ordena pubDate do mais recente ao mais antigo.
 - **Estado:** ativo.
 - **Limites:** Deve ser um inteiro positivo seguro. Zero, negativos, frações, NaN, Infinity e valores fora do intervalo seguro geram erro explícito ao resolver a configuração; não são truncados nem restaurados ao padrão. Zero não desativa paginação.
 - **Escopo:** não altera publicações recentes na página inicial nem a quantidade por página dos Fragments. O diretório de tags não é paginado por este campo.
 
 ```ts
-theme: { blogPageSize: 12 },
+// src/settings/theme.ts → theme
+blogPageSize: 8,
 ```
 
 Mesmo vazio, o blog gera a primeira página. Com uma só página, não mostra paginação. Alterações exigem recompilar e publicar; páginas altas anteriores podem desaparecer sem redirecionamento automático.

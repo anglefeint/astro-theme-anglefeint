@@ -8,25 +8,18 @@ updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-0.38.0 以降、対応ブラウザーではリンクコピーの隣にシステム共有ボタンが表示されます。通常 HTTPS が必要です。どちらも日付リンクと同じフィード先頭の `#ID` URL を使い、ページ番号に依存しません。共有タイトルは断片のタイトル、未指定ならサイト名を使い、プレビューはフィードのものです。キャンセルは無視し、その他の失敗時はコピーを案内します。SDK、アカウント連携、新しい設定は不要です。文言は `messages.linkActions.share/shareFailed`、既存コピー文言は変更しません。
-
-入門ガイドの第4 / 8回です。[全ガイドの順序](/ja/blog/starter-guide-1-configure-your-site/#tutorial-order) · [設定リファレンス](/ja/blog/config-reference/)。
-
 一言の考え、1枚の画像、短いコードのために、完全な記事を書く必要はありません。Fragments はそれらを時系列の独立一覧にまとめ、ホームから最新内容をプレビューできます。
-
-現在の統合版 starter 向けの記事です。既存プロジェクトにコマンドや機能がない場合、[インストールと個人情報の設定](/ja/blog/starter-guide-1-configure-your-site/)にある更新手順を済ませてから進めてください。
 
 ## 1. Fragments 一覧を有効にする
 
-`src/site.config.ts` を開き、次の `fragments` を既存の `theme` に統合します。すでに `theme` があれば中の項目を追加・編集し、同名オブジェクトを重複作成しないでください。
+`src/settings/theme.ts` の既存の `theme` を編集します。
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    pageSize: 20,
-    comments: { enabled: false },
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  pageSize: 20,
+  comments: { enabled: false },
 },
 ```
 
@@ -51,14 +44,6 @@ npm run new-fragment
 簡体中国語のみなら `npm run new-fragment -- --locales zh`、複数言語なら `--locales en,zh` を使えます。これらは代替手順なので1つを選び、全部実行する必要はありません。対象言語の自動有効化も行いません。公開前に未完成の他言語ひな形を内容ディレクトリから移してください。
 
 **コマンドを1回実行するたびに新しい Fragment を作成します。** 続きを書くときは元ファイルを編集し、同じ内容のために作成コマンドを再実行しないでください。slug の指定は不要で、既存ファイルも上書きしません。
-
-現在の starter には `new-fragment` スクリプトがあります。旧プロジェクトにない場合はテーマの更新を確認して、プロジェクト内の CLI を使います。
-
-```bash
-npx @anglefeint/astro-theme new-fragment
-```
-
-これは先ほどの作成コマンドの別表記です。「同じ」Fragment を作るために両方実行しないでください。
 
 ## 3. 仮の本文を置き換え、ID は残す
 
@@ -86,7 +71,7 @@ pubDate: '2026-11-13T09:00:00+08:00'
 
 一覧は `pubDate` の新しい順、同時刻なら ID 順で、ファイル名順ではありません。UTC 表示のため、指定したローカル時刻と異なる場合があります。本文やファイル名の変更だけではコメント・共有の識別は変わりません。日時を変えると並び順とページ位置が変わります。
 
-**公開後は ID を保持してください。** 同一言語の ID 重複はエラーで、異なる Fragment に同じ ID を使わないでください。旧 UUID や長い ID は現形式に合いません。元内容をバックアップしてから互換性を処理してください。旧 ID・共有リンク・コメントの自動移行はありません。一括 ID 変更を通常のファイル整理として行わないでください。
+**公開後は ID を保持してください。** 同一言語の ID 重複はエラーで、異なる Fragment に同じ ID を使わないでください。
 
 収集対象は `src/content/fragments/` の `.md` のみで、`.mdx` は使えません。下書き・未来日フィルターもないため、`draft: true` や未来の日時では隠せず、未公開の内容はこのディレクトリの外へ置きます。
 
@@ -126,8 +111,6 @@ Fragments が有効で現在の言語に投稿があると、ホームにピク�
 
 各 Fragment は同じ Markdown から個別ページも生成します。日付とコピー／共有は `https://your-domain.example/ja/fragments/q8Lm3XzP/` を使います。ドメイン、言語、ID を置き換えてください。全文カード、一覧へのリンク、既存のコメントを表示し、ページ数の変更でも URL は変わりません。タイトルは任意で、検索用の要約は本文から生成します。同じ ID の実在する翻訳だけに hreflang を付け、未翻訳の言語メニューは一覧に戻ります。独立 canonical と sitemap 登録は検索への掲載を保証しません。
 
-従来の `/ja/fragments/#q8Lm3XzP` とホームのプレビューも引き続き使えます。別ページへのハッシュ移動は JavaScript が必要ですが、個別 URL は不要です。削除した ID は通常の 404 になります。共有画像はサイト／テーマの既定画像を使用し、コピー失敗時には選択可能な URL を表示します。
-
 ## 7. 同じ Fragment に翻訳を加える
 
 簡体中国語と英語だけのひな形なら、先ほどの既定コマンドの代わりに次を使えます。
@@ -147,17 +130,16 @@ npm run new-fragment -- --locales zh,en
 記録だけならコメントは無効のままで構いません。読者のコメントが必要なら[Giscus ガイド](/ja/blog/starter-guide-4-giscus-comments/)で公開リポジトリ、Discussions、Giscus アプリ、カテゴリを用意し、実際の ID を得てから既存設定に統合します。
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

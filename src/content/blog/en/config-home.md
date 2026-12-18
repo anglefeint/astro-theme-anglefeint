@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 [Back to the reference index](/en/blog/config-reference/). This documents fields actually used by the homepage, without changing theme code or treating the demo's personal settings as defaults.
 
-Replace `<locale>` with an enabled language code. Examples use en, affecting English only without changing other languages or enabling a language. Merge fragments into the existing defineThemeConfig object in `src/site.config.ts`, preserving other theme, i18n and site fields.
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ## 1. Homepage title, introduction and metadata description
 
@@ -70,13 +70,13 @@ For the homepage, site.title is the final fallback without a valid homeTitle; si
 ### `theme.homeLatestCount`
 
 - **Type:** `number`.
-- **Theme default:** `3`.
 - **Purpose:** takes the first N current-language posts sorted by descending pubDate. Fewer available posts show only what exists. The adjacent count is actual displayed/total in that language.
 - **Status and limits:** active, using array slice without dedicated positive-integer validation. Use reasonable positive integers, not negatives, fractions, NaN or Infinity. `0` produces an empty list and no-posts notice even when articles exist; it does not hide the entire area.
 - **Independent scope:** does not set Blog List page size or the fixed maximum of three fragment previews.
 
 ```ts
-theme: { homeLatestCount: 5 },
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
 ```
 
 Article titles, dates and excerpts come from content, not subfields here. The homepage does not automatically fill missing entries with other-language posts.

@@ -8,11 +8,9 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-本篇是入门教程的第 5 / 8 篇。[查看完整教程顺序](/zh/blog/starter-guide-1-configure-your-site/#tutorial-order) · [按字段查配置字典](/zh/blog/config-reference/)。
-
 博客已经能运行后，可以从自己想改的地方开始。你不需要先填写所有配置，也不需要把下面的示例全部复制进去。
 
-所有 TypeScript 片段都合并到 `src/site.config.ts` 现有的 `defineThemeConfig({...})` 对象里。一个对象中只保留一个 `theme`、一个 `i18n`、一个 `social`；同名字段直接修改，保留其他个人设置。对象与默认值合并，数组则整体替换，因此增添链接、歌曲或条目时要保留希望继续显示的内容。
+示例按完整路径展示配置。找到对应文件中已导出的对象，只改需要的字段。数组会整体替换。 [配置文件位置](/zh/blog/config-reference/#settings-files)
 
 这篇按操作目标提供常用配置，不是完整字段字典。先找到页面上想修改的区域，再选择对应一节即可。
 
@@ -21,12 +19,11 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 站点名称、首页大标题和介绍的区别，见[安装博客，换成自己的信息](/zh/blog/starter-guide-1-configure-your-site/)。这里调整首页的提示段和交互：
 
 ```ts
-theme: {
-  home: {
-    showInitialize: true,
-    showFollow: true,
-    showTrace: true,
-  },
+// src/settings/theme.ts → theme
+home: {
+  showInitialize: true,
+  showFollow: true,
+  showTrace: true,
 },
 ```
 
@@ -135,12 +132,11 @@ i18n: {
 基础社交账号填写在 `social.links`，顶部与页脚共用数组顺序。想加自定义图标，可以先放入 `public/icons/community.svg`：
 
 ```ts
-social: {
-  links: [
-    { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
-    { href: 'https://example.com/community', label: '我的社区', iconSrc: '/icons/community.svg' },
-  ],
-},
+// src/settings/social.ts → social
+links: [
+  { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
+  { href: 'https://example.com/community', label: '我的社区', iconSrc: '/icons/community.svg' },
+],
 ```
 
 `iconSrc` 支持 public 内的本地 SVG、PNG、WebP，路径以 `/` 开始，不填写远程 URL、查询参数、片段或编码字符。它优先于 `icon`，保留原图颜色；两项都省略则显示文字。`label` 提供可访问名称。文件缺失或填写不支持的内置图标名会报配置错误。
@@ -174,12 +170,9 @@ theme: {
 先将自己的音频放入 `public/music/my-song.mp3`，再合并：
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [{ title: '我的一首歌', artist: '作者', src: '/music/my-song.mp3' }],
-  },
-},
+// src/settings/music.ts → music
+enabled: true,
+tracks: [{ title: '我的一首歌', artist: '作者', src: '/music/my-song.mp3' }],
 ```
 
 音乐默认关闭，主题不附带歌曲。每首需要 `title`、`src`，`artist` 可省略；空歌单不会显示播放器。增加歌曲时保留原数组中的条目。音频网址不含 `public`，不能使用本机磁盘路径或平台分享页面；支持 HTTPS 音频直链，地址不使用空格或反斜杠。标题为空或地址格式错误会报配置错误，但填写格式正确不保证文件实际可访问。
@@ -195,27 +188,12 @@ theme: {
 ## 6. 调整列表数量和分页
 
 ```ts
-theme: {
-  homeLatestCount: 3,
-  blogPageSize: 10,
-  pagination: {
-    windowSize: 7,
-    showJumpThreshold: 12,
-    jump: { enabled: true, enterToGo: true },
-    style: { enabled: true, mode: 'fixed', variants: 9, fixedVariant: 1 },
-  },
-},
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
+blogPageSize: 8,
 ```
 
-`homeLatestCount` 默认 3，控制首页最新文章数；`blogPageSize` 默认 10，控制博客及标签列表每页文章数。使用合理的正整数。它们不控制首页每页六条、同时最多显示三条的碎片预览，碎片列表每页数量另由 `theme.fragments.pageSize` 设置。
-
-`windowSize` 默认 7，控制页码展示窗口，渲染时限制在 5–21，不是每页文章数。跳页入口需要 `jump.enabled` 为 true 且总页数大于 `showJumpThreshold`；默认超过 12 页出现，`enterToGo` 决定是否允许回车跳页。
-
-样式默认是 `random`；示例选择 `fixed` 来固定变体。`sequential` 按页面顺序选变体；`random` 的客户端初始化会重新随机选择样式，结果可能重复。关闭 JavaScript 时仍有构建出的静态分页样式。`variants` 控制参与选择的变体数量，渲染时限制在 1–12；`fixedVariant` 限制在当前变体范围内。
-
-`style.enabled: false` 使用基础样式，不会关闭分页。Blog、标签和 Fragments 共用这些分页设置，修改时应留意三处的效果。
-
-分页字段的完整范围、变体和界面文字见[Blog List 与标签列表字典](/zh/blog/config-blog-list/#pagination-window)。
+[`homeLatestCount`](/zh/blog/config-home/#latest-count) · [`blogPageSize`](/zh/blog/config-blog-list/#page-size) · [`pagination`](/zh/blog/config-blog-list/#pagination-window) · [`fragments.pageSize`](/zh/blog/config-fragments/#page-size)
 
 ## 7. 只关闭自己不需要的功能
 

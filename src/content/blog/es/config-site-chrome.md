@@ -14,7 +14,7 @@ Sustituye `public/favicon.svg` y `public/favicon.ico` para el navegador, y `publ
 
 Para sustituir tus datos, empieza por [instalación e identidad](/es/blog/starter-guide-1-configure-your-site/). El dominio está en [despliegue](/es/blog/starter-guide-deployment/). Otros módulos en el [índice](/es/blog/config-reference/).
 
-Configura en src/site.config.ts. Los valores son del paquete, no nombre, cuentas o dominio del autor del demo. Combina en defineThemeConfig({...}) conservando imports, exports y demás módulos.
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 <a id="identity"></a>
 

@@ -1,17 +1,16 @@
 import type { ThemeConfigInput } from '@anglefeint/astro-theme/config';
 
-// Start here: replace the website identity. PUBLIC_SITE_* environment values may override it.
+// Uncomment and edit the site details below. PUBLIC_SITE_* environment values may override it.
 export const site = {
   // Independent static-build features for public content only.
   webMcp: { enabled: true },
   ard: { enabled: true },
-  title: 'My Blog',
-  author: 'Your Name',
-  url: 'https://example.com',
-  description:
-    'Cinematic web interfaces, AI-era engineering notes, and system architecture essays.',
+  // title: 'My personal blog',
+  // author: 'Ada',
+  // url: 'https://blog.example.org',
+  // description: 'Notes about my work.',
 } satisfies NonNullable<ThemeConfigInput['site']>;
 
-export const analytics = { googleAnalyticsId: '' } satisfies NonNullable<
-  ThemeConfigInput['analytics']
->;
+export const analytics = {
+  // googleAnalyticsId: 'G-XXXXXXXXXX',
+} satisfies NonNullable<ThemeConfigInput['analytics']>;

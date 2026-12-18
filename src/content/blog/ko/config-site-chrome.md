@@ -14,7 +14,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 
 처음 내 정보를 바꾼다면 [설치와 사이트 정보](/ko/blog/starter-guide-1-configure-your-site/), 도메인 배포는 [배포 가이드](/ko/blog/starter-guide-deployment/)를 읽으세요. 다른 모듈은 [설정 사전 시작 페이지](/ko/blog/config-reference/)에 있습니다.
 
-설정은 src/site.config.ts이며 기본값은 demo 개인 정보가 아닌 테마 패키지 기준입니다. 기존 defineThemeConfig({...})의 import, export, 다른 모듈을 유지하며 합치세요.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 <a id="identity"></a>
 

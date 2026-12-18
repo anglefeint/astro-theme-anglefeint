@@ -8,8 +8,6 @@ updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-Esta é a parte 3 de 8 do guia inicial. [Veja a ordem completa](/pt-br/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Consulte a referência por campo](/pt-br/blog/config-reference/).
-
 Você não precisa criar várias resoluções manualmente nem trocar os links dos artigos pelos nomes gerados. Coloque o original, referencie-o no artigo ou Fragment e deixe o servidor local preparar os arquivos responsivos necessários.
 
 Este guia considera os diretórios padrão `src/` e `public/` do starter. Primeiro identifique o uso da imagem:
@@ -88,8 +86,6 @@ A seleção automática de `new-post` usa apenas `src/assets/blog/default-covers
 ## 4. Adicionar imagens a Fragments
 
 Com `theme.fragments.enabled: false`, dev, build e prepare-covers/doctor ignoram referências de imagens no corpo dos Fragments. Imagens incluídas somente por essas referências deixam de exigir originais ou derivados. Referências de capas e os conjuntos `src/assets/blog/default-covers/` e `src/assets/blog/covers/originals/` continuam preparados e validados, mesmo para imagens usadas só em Fragments. Nenhum arquivo é apagado; reativar restaura o processamento de Fragments.
-
-**Nota de versão:** O isolamento de imagens ao desativar exige 0.36.1 ou posterior; não está em 0.36.0. Não presuma esse comportamento em versões antigas.
 
 Coloque o original em `public/images/fragments/my-photo.png` e escreva no corpo do Fragment existente:
 
@@ -171,8 +167,6 @@ Antes de publicar, pare dev e execute `npm run doctor` localmente; após o suces
 
 **Dev, build e doctor, inclusive em CI, preparam automaticamente os derivados utilizados:** reutilizam os válidos e geram os ausentes, desatualizados ou danificados. Guardar os derivados no Git permite reutilizá-los sem depender do cache da plataforma. Originais ausentes, ilegíveis ou fora dos caminhos permitidos continuam causando erros.
 
-**Requer 0.36.2 ou posterior:** Dev, build e doctor (inclusive em CI) reutilizam derivados válidos e geram os ausentes, desatualizados ou danificados. Na versão 0.36.1, prepare as imagens primeiro com dev ou `prepare-covers` antes de build/CI. `prepare-covers --check` e a sincronização da configuração continuam sendo verificações somente de leitura.
-
 Derivados usados no build são copiados para `_blog-covers/`. Não publique só HTML nem deixe esse diretório de fora. Arquivos antigos ou sem uso em generated não são apagados automaticamente. Antes de limpar, confira as referências e não apague originais ainda necessários.
 
 Consulte os campos em [heroImage e ogImage de artigos](/pt-br/blog/config-article/#frontmatter) e as [regras de prévia de Fragments](/pt-br/blog/config-fragments/#preview-and-links).
@@ -195,12 +189,11 @@ Ou coloque o arquivo em `public/images/share.png` e use `ogImage: /images/share.
 
 ### Definir uma imagem padrão para páginas sem imagem própria
 
-Mescle no `site` de nível superior existente em `src/site.config.ts`:
+Mescle no `site` de nível superior existente em `src/settings/site.ts`:
 
 ```ts
-site: {
-  ogImage: '/images/site-share.jpg',
-},
+// src/settings/site.ts → site
+ogImage: '/images/site-share.jpg',
 ```
 
 Coloque primeiro o arquivo em `public/images/site-share.jpg`. `site.ogImage` também aceita HTTPS. Ausente ou vazio, usa a imagem 1200×630 interna do tema. Não aceita caminhos relativos ao artigo.
@@ -212,7 +205,7 @@ A prioridade atual é:
 3. `heroImage` do artigo quando `theme.socialImage.enabled` está desabilitado.
 4. `site.ogImage` para páginas sem imagem específica e, por último, a imagem interna.
 
-Com a geração automática, cada artigo e fragmento tem seu próprio cartão na página de detalhes. Imagens no corpo não alteram o cartão. Defina ou altere `ogImage` apenas quando solicitado. Links com `#ID` usam o cartão da lista.
+[`Fragments` · `ogImage`](/pt-br/blog/config-fragments/#content-fields)
 
 O tema cria um JPEG de 1200×630 separado para arquivos locais de `ogImage` e `site.ogImage`. Preserva o original e os links HTTPS. A imagem inteira fica centralizada, com fundo desfocado nas margens. A meta é ficar em até 500 KB. Animações usam o primeiro quadro.
 

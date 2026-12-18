@@ -51,7 +51,7 @@ readerTitle сейчас не потребляется и не управляе�
 
 ## Пример на русском для объединения
 
-Добавьте в существующий defineThemeConfig({...}) в src/site.config.ts, сохранив остальное без второго i18n. Переопределение русского не меняет остальные языки автоматически; см. [откат языков](/ru/blog/config-languages/#fallback).
+[Файлы настроек](/ru/blog/config-reference/#settings-files)
 
 ```ts
 i18n: {

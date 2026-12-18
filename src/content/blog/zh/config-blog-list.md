@@ -8,13 +8,11 @@ updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**版本说明：** 下文 `blogPageSize` 的严格配置校验从 0.36.1 起提供，0.36.0 不包含。使用旧版时仍应自行填写合理的正整数。
-
 [返回配置字典总入口](/zh/blog/config-reference/)。本篇覆盖博客归档、标签目录、某个标签下的文章列表，以及它们共用的分页。以当前主题代码为准，不把演示站的文章数量或颜色当作默认值。
 
 中文博客入口为 `/zh/blog/`，第二页为 `/zh/blog/2/`；标签目录为 `/zh/tags/`，单个标签的文章列表使用页面生成的链接。其他语言替换 zh，默认语言首页的地址模式不会去掉这些路径的语言前缀。
 
-所有 TypeScript 示例合并到 `src/site.config.ts` 现有 defineThemeConfig 对象中。已有 theme、i18n、pagination 时修改其中字段，保留其他配置，不要重复添加同名对象。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ## 1. 每页显示多少篇文章
 
@@ -23,14 +21,14 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ### `theme.blogPageSize`
 
 - **类型**：`number`。
-- **主题默认值**：`10`。
 - **作用**：博客归档与每个标签文章列表的每页文章数，两处共用。文章先按当前语言筛选，再按 pubDate 从新到旧排列。
 - **状态**：生效。
 - **限制**：必须为正的安全整数。0、负数、小数、NaN、Infinity 和超出安全整数范围的值会在解析配置时明确报错，不会自动截断或恢复默认值；0 不是关闭分页的开关。
 - **范围**：不改变首页最新文章数量，也不改变 Fragments 每页条数。标签目录本身不按这个字段分页。
 
 ```ts
-theme: { blogPageSize: 12 },
+// src/settings/theme.ts → theme
+blogPageSize: 8,
 ```
 
 博客没有文章时仍生成第一页；只有一页时不显示分页组件。调整每页数量后需要重新构建部署，原来存在的较大页码可能消失，主题不会为它们自动建立重定向。

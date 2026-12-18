@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Para añadir una canción, consulta [configuración de música](/es/blog/starter-guide-3-comments-about-and-theme-toggles/). El archivo se explica en [instalación](/es/blog/starter-guide-1-configure-your-site/); otros módulos están en el [índice](/es/blog/config-reference/).
 
-Configura `theme.music` en `src/site.config.ts`. El paquete la desactiva con lista vacía y sin pistas incluidas. Son los valores del paquete, no la lista del demo.
+Configura `music` en `src/settings/music.ts`. El paquete la desactiva con lista vacía y sin pistas incluidas. Son los valores del paquete, no la lista del demo.
 
 <a id="enabled"></a>
 
@@ -62,21 +62,18 @@ La restauración compara src, no título. Prefiere URLs distintas. Duplicados sr
 
 ## Ejemplo de lista para combinar
 
-Prepara tú `public/music/my-song.mp3`: es una ruta de ejemplo, no audio generado. Combina en `defineThemeConfig({...})` de `src/site.config.ts`; conserva imports/exports y ajustes sin duplicar theme.
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [
-      {
-        title: 'Una canción mía',
-        artist: 'Autor',
-        src: '/music/my-song.mp3',
-      },
-    ],
+// src/settings/music.ts → music
+enabled: true,
+tracks: [
+  {
+    title: 'Una canción mía',
+    artist: 'Autor',
+    src: '/music/my-song.mp3',
   },
-},
+],
 ```
 
 `enabled: false` detiene el reproductor sin borrar pistas. Recarga configuración dev; recompila/despliega producción. Subir audio no lo registra en tracks.

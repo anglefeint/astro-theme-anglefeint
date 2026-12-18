@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Para a primeira configuração, leia [Permita comentários dos leitores](/pt-br/blog/starter-guide-4-giscus-comments/), com preparação do repositório e obtenção dos parâmetros. Veja o arquivo em [instalação e informações do site](/pt-br/blog/starter-guide-1-configure-your-site/) e outros módulos no [índice de configuração](/pt-br/blog/config-reference/).
 
-A configuração compartilhada fica em theme.comments de src/site.config.ts. Comentários vêm desativados. Os padrões abaixo são do pacote, não do repositório pessoal do demo. IDs e repositório aparecem na página como conexão pública: não informe tokens GitHub ou segredos.
+A configuração compartilhada fica em theme.comments de src/settings/theme.ts. Comentários vêm desativados. Os padrões abaixo são do pacote, não do repositório pessoal do demo. IDs e repositório aparecem na página como conexão pública: não informe tokens GitHub ou segredos.
 
 <a id="controls"></a>
 
@@ -108,7 +108,7 @@ Sem compartilhamento, specific com term fixo faz todas as publicações procurar
 
 ## Exemplos para mesclar
 
-Mescle ao defineThemeConfig({...}) de src/site.config.ts, preservando import, export e configurações pessoais, sem duplicar theme. Obtenha os quatro valores de conexão na sua configuração Giscus. Os placeholders mostram apenas estrutura e não permitem validação online.
+[Onde editar as configurações](/pt-br/blog/config-reference/#settings-files)
 
 ### Separar publicações pelo caminho
 

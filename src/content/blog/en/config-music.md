@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 To add a song first, see [music setup](/en/blog/starter-guide-3-comments-about-and-theme-toggles/). Configuration location is explained in [installation](/en/blog/starter-guide-1-configure-your-site/); other modules are in the [reference index](/en/blog/config-reference/).
 
-Configure `theme.music` in `src/site.config.ts`. The package defaults to off with an empty playlist and no bundled tracks. These are package defaults, not the demo playlist.
+Configure `music` in `src/settings/music.ts`. The package defaults to off with an empty playlist and no bundled tracks. These are package defaults, not the demo playlist.
 
 <a id="enabled"></a>
 
@@ -62,21 +62,18 @@ Resume matches src, not title. Prefer distinct URLs. Duplicate src is not reject
 
 ## Mergeable playlist example
 
-Prepare `public/music/my-song.mp3` yourself; this is a sample path, not generated audio. Merge into existing `defineThemeConfig({...})` in `src/site.config.ts`, retaining imports/exports/other settings without duplicate theme objects.
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [
-      {
-        title: 'A song of mine',
-        artist: 'Author',
-        src: '/music/my-song.mp3',
-      },
-    ],
+// src/settings/music.ts → music
+enabled: true,
+tracks: [
+  {
+    title: 'A song of mine',
+    artist: 'Author',
+    src: '/music/my-song.mp3',
   },
-},
+],
 ```
 
 Set `enabled: false` to stop the player without deleting tracks. Development configuration must reload; production must rebuild/deploy. Merely uploading an audio file does not register it in tracks.

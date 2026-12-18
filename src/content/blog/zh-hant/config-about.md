@@ -2,15 +2,15 @@
 tags: ['anglefeint', 'config']
 title: '設定字典：About'
 subtitle: '個人介紹、聯絡方式、工具面板與 Hacker 終端機。'
-description: '以實際程式碼查閱 About 的內容、文字、工具與效果設定，標明預設值、限制和目前未使用的舊欄位。'
+description: '查閱 About 頁的個人介紹、工具面板與終端機效果設定，以及預設值和範例。'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 想先替換自己的介紹，讀[頁面與功能自訂教學](/zh-hant/blog/starter-guide-3-comments-about-and-theme-toggles/)；設定檔案位置與安裝見[第一篇教學](/zh-hant/blog/starter-guide-1-configure-your-site/)。其他模組從[設定字典總入口](/zh-hant/blog/config-reference/)進入。
 
-About 不從某篇 Markdown 文章讀取內文。內容寫在 `src/site.config.ts` 的 `i18n.locales.<locale>.about` 中；頁面和章節標題則在同一語言的 `messages.about` 中。以下列出主題套件預設值，不能把 demo 的個人介紹當成預設值。
+About 不從某篇 Markdown 文章讀取內文。內容寫在 `src/settings/locales/<code>.ts` 的 `i18n.locales.<locale>.about` 中；頁面和章節標題則在同一語言的 `messages.about` 中。以下列出主題套件預設值，不能把 demo 的個人介紹當成預設值。
 
 <a id="page-enabled"></a>
 
@@ -85,23 +85,16 @@ About 不從某篇 Markdown 文章讀取內文。內容寫在 `src/site.config.t
 
 ### 工具彈窗
 
-| 欄位                                      | 型別     | zh（簡體中文） / en（英文） 預設值                  | 狀態、作用與限制                                                            | 範例值                                      |
-| ----------------------------------------- | -------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                  | 相容保留，目前不使用；DL Data 已改為獨立頁面。                              | `"資料傳輸"`                                |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                   | 相容保留，目前不使用；DL Data 已改為獨立頁面。                              | `"演示資料"`                                |
-| `modals.ai.title`                         | string   | `"AI"`                                              | 條件生效；AI 文字面板標題                                                   | `"工具與工作流"`                            |
-| `modals.ai.lines`                         | string[] | 見[陣列預設值](#array-defaults)中的 modals.ai.lines | 條件生效；按換行拼接的靜態純文字，不呼叫 AI；空陣列產生空 pre，仍可打開面板 | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                | 條件生效；目前解碼器彈窗標題，仍在使用                                      | `"本地解碼工具"`                            |
-| `modals.decryptor.header`                 | string   | `"Calculating Hashes"`                              | 目前未使用；舊計算器內文文字，目前 DecoderForm 不讀取                       | `"計算中"`                                  |
-| `modals.decryptor.keysLabel`              | string   | `"keys tested"`                                     | 目前未使用；不會改變目前解碼器                                              | `"已嘗試密鑰"`                              |
-| `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                             | 目前未使用；不會改變目前解碼器                                              | `"當前口令"`                                |
-| `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                      | 目前未使用；不會改變目前解碼器                                              | `"主密鑰"`                                  |
-| `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                   | 目前未使用；不會改變目前解碼器                                              | `"暫存密鑰"`                                |
-| `modals.help.title`                       | string   | `"Help"`                                            | 指南標題                                                                    | `"網站功能指南"`                            |
-| `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                            | 條件生效；鍵盤統計區標題；空字串回退英文內建值                              | `"輸入統計"`                                |
-| `modals.help.typedPrefix`                 | string   | `"You typed:"`                                      | 條件生效；輸入計數前綴；空字串回退英文內建值                                | `"已輸入："`                                |
-| `modals.help.typedSuffix`                 | string   | `"characters"`                                      | 條件生效；輸入計數後綴；空字串回退英文內建值                                | `"個字元"`                                  |
-| `modals.allScripts.title`                 | string   | `"/root/bash/scripts"`                              | 條件生效；文章目錄彈窗標題，獨立于 scriptsPath，不自動聯動                  | `"文章目錄"`                                |
+| 欄位                      | 型別     | zh（簡體中文） / en（英文） 預設值                  | 狀態、作用與限制                                                            | 範例值                                      |
+| ------------------------- | -------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`         | string   | `"AI"`                                              | 條件生效；AI 文字面板標題                                                   | `"工具與工作流"`                            |
+| `modals.ai.lines`         | string[] | 見[陣列預設值](#array-defaults)中的 modals.ai.lines | 條件生效；按換行拼接的靜態純文字，不呼叫 AI；空陣列產生空 pre，仍可打開面板 | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                | 條件生效；目前解碼器彈窗標題，仍在使用                                      | `"本地解碼工具"`                            |
+| `modals.help.title`       | string   | `"Help"`                                            | 指南標題                                                                    | `"網站功能指南"`                            |
+| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                            | 條件生效；鍵盤統計區標題；空字串回退英文內建值                              | `"輸入統計"`                                |
+| `modals.help.typedPrefix` | string   | `"You typed:"`                                      | 條件生效；輸入計數前綴；空字串回退英文內建值                                | `"已輸入："`                                |
+| `modals.help.typedSuffix` | string   | `"characters"`                                      | 條件生效；輸入計數後綴；空字串回退英文內建值                                | `"個字元"`                                  |
+| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                              | 條件生效；文章目錄彈窗標題，獨立于 scriptsPath，不自動聯動                  | `"文章目錄"`                                |
 
 <a id="effect-fields"></a>
 
@@ -216,7 +209,7 @@ Help 介紹本站功能。鍵盤仍使用 `modals.help` 下的三項統計文案
 
 ## 一個可合併的設定範例
 
-合併到 `src/site.config.ts` 現有的 `defineThemeConfig({...})` 中，保留 import、export 和其他個人設定。不要在同一物件重複建立 theme 或 i18n。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableAboutPage: true },
@@ -259,9 +252,7 @@ i18n: {
 ## 關聯設定與未提供的設定
 
 - **導覽與目錄：** `i18n.locales.<locale>.messages.nav.about` 控制公共 About 入口及關閉視窗後的重新打開入口，string，預設中文“关于” / 英文“About”；例值「關於我」。`messages.blog.toc` 控制 About 目錄的標題與無障礙名稱，string，預設中文“文章目录” / 英文“On this page”；例值「本頁目錄」，也影響文章目錄，見[文章文字字典](/zh-hant/blog/config-article/#article-messages)。
-- **完整解碼頁面：** `theme.enableDecoderPage` 是 boolean，預設 true；如 `theme: { enableDecoderPage: false }` 會關閉獨立 Decoder 頁面及彈窗的完整工具跳轉入口，不會關閉 About 內嵌解碼器。內部工具欄位使用 `messages.decoder` 和 `messages.decoderPage`，具體欄位見[Decoder 字典](/zh-hant/blog/config-decoder/)，不使用上面五個舊 decryptor 內文欄位。
+- **完整解碼頁面：** `theme.enableDecoderPage` 是 boolean，預設 true；如 `theme: { enableDecoderPage: false }` 會關閉獨立 Decoder 頁面及彈窗的完整工具跳轉入口，不會關閉 About 內嵌解碼器。內部工具欄位使用 `messages.decoder` 和 `messages.decoderPage`，具體欄位見[Decoder 字典](/zh-hant/blog/config-decoder/)。
 - **終端機：** `messages.terminal` 是共用終端機互動文字，不屬於 `about.effects.backgroundLines`。終端機是有界的網頁虛擬檔案系統；設定不能授權執行本機程序。十六項欄位、佔位符和未使用狀態見[終端機字典](/zh-hant/blog/config-terminal/)。
 - **視窗和動畫：** 沒有公開的 About 專屬面板尺寸、預設關閉狀態、內文淡入、工具隱藏、目錄排序、Oracle 改名或獨立關停設定。視窗狀態由執行時及本機存儲管理；無 JavaScript 時內文仍可閱讀，工具不保證可用。內文預設直接可見，不相依滾動觀察器才顯示。系統減少動態效果偏好由執行時處理，不是本文新增開關。
 - **聯絡方式：** About 的 contact 物件與 `social.links` 獨立。改頁尾社交連結不會自動改 About 聯絡段落。
-
-上表五個舊 decryptor 內文欄位仍被型別接受，但目前不消費；`backgroundLines` 僅有降級分支，`modalOutput` 是初始佔位，均已明確標記。不要通過修改這些欄位來設定目前工具，更不需要為了匹配舊文字去改變頁面實作。

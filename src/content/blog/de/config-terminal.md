@@ -51,7 +51,7 @@ readerTitle ist ungenutzt, kein Schalter für den sichtbaren Lesetitel. Seine in
 
 ## Deutsches Beispiel zum Vereinigen
 
-Vereinige mit dem vorhandenen defineThemeConfig({...}) in src/site.config.ts. Erhalte andere Werte und lege i18n nicht doppelt an. Nur chinesische Überschreibungen ändern andere Sprachen nicht automatisch. Fallbacks erklärt das [Sprachenverzeichnis](/de/blog/config-languages/#fallback).
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ```ts
 i18n: {

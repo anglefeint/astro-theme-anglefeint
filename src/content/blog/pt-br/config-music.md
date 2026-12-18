@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Para adicionar sua primeira música, leia o [tutorial de música](/pt-br/blog/starter-guide-3-comments-about-and-theme-toggles/). Veja o arquivo em [instalação e informações do site](/pt-br/blog/starter-guide-1-configure-your-site/) e os outros módulos no [índice de configuração](/pt-br/blog/config-reference/).
 
-As opções ficam em `theme.music` de `src/site.config.ts`. O player vem desativado, com playlist vazia e sem músicas padrão. Os padrões abaixo são do pacote, não da playlist pessoal do demo.
+As opções ficam em `music` de `src/settings/music.ts`. O player vem desativado, com playlist vazia e sem músicas padrão. Os padrões abaixo são do pacote, não da playlist pessoal do demo.
 
 <a id="enabled"></a>
 
@@ -62,21 +62,18 @@ O player usa src para restaurar a faixa salva. Prefira URLs distintas. Duplicata
 
 ## Exemplo de playlist para mesclar
 
-Prepare `public/music/my-song.mp3` por conta própria. O caminho é ilustrativo; o tema não gera o áudio. Mescle no `defineThemeConfig({...})` existente em `src/site.config.ts`, preservando import, export e configurações pessoais, sem duplicar theme.
+[Onde editar as configurações](/pt-br/blog/config-reference/#settings-files)
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [
-      {
-        title: 'Uma música minha',
-        artist: 'Autor',
-        src: '/music/my-song.mp3',
-      },
-    ],
+// src/settings/music.ts → music
+enabled: true,
+tracks: [
+  {
+    title: 'Uma música minha',
+    artist: 'Autor',
+    src: '/music/my-song.mp3',
   },
-},
+],
 ```
 
 Para desativar, use `enabled: false`, sem esvaziar a playlist. O servidor dev precisa reler a configuração; produção exige nova compilação e implantação. Apenas enviar áudio sem registrar tracks não o acrescenta automaticamente.

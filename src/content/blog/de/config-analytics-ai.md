@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 Für die erste Veröffentlichung lies das [Deployment-Tutorial](/de/blog/starter-guide-deployment/) mit Statistik-ID und öffentlichen Texten. Den Konfigurationsort erklärt [Installation](/de/blog/starter-guide-1-configure-your-site/), andere Module das [Gesamtverzeichnis](/de/blog/config-reference/).
 
-Beide Gruppen stehen auf oberster Ebene von `src/site.config.ts` neben site und theme. analytics ist Zugriffsstatistik, aiReadableContent ergänzt öffentliche Website-Texte. Sie sind unabhängig: Statistik braucht keine KI-Ergänzung, öffentliche Exporte keine Statistik-ID.
+`analytics` → `src/settings/site.ts` · `aiReadableContent` → `src/site.config.ts`
 
 <a id="analytics"></a>
 
@@ -24,18 +24,17 @@ Beide Gruppen stehen auf oberster Ebene von `src/site.config.ts` neben site und 
 Dies ist die Measurement ID eines GA4-Web-Datenstreams, keine numerische Property-ID, GTM-ID, alte UA-ID oder API-Schlüssel. Das Beispiel zeigt nur Format und braucht deine echte ID. Keine feste Zeichenanzahl oder Online-Prüfung des Streams. Regex-Erfolg beweist keinen Dateneingang.
 
 ```ts
-analytics: {
-  googleAnalyticsId: 'G-XXXXXXXXXX',
-},
+// src/settings/site.ts → analytics
+googleAnalyticsId: 'G-XXXXXXXXXX',
 ```
 
 Zum Deaktivieren vereinige:
 
 ```ts
-analytics: { googleAnalyticsId: '' },
+googleAnalyticsId: '',
 ```
 
-Vereinige mit bestehendem `defineThemeConfig({...})`, ohne analytics zu duplizieren. Eine ID gilt für alle Sprachseiten mit öffentlichem Rahmen. Keine IDs pro Sprache oder Seite.
+`analytics.googleAnalyticsId` → `src/settings/site.ts`
 
 ### Wann wird geladen?
 

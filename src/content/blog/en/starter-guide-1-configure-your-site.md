@@ -8,17 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
-This is part 1 of 8. [See the full tutorial sequence](/en/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Look up configuration fields](/en/blog/config-reference/).
-
-By the end, you can open the blog on your computer, replace the site name, homepage introduction and contact information, and find where to write your first post. Music, comments and page customization can wait until you need them.
-
-If you already have an Anglefeint project, edit that project. To update the theme, use “Upgrade an existing project” below; you do not need another installation.
-
 <a id="tutorial-order"></a>
 
 ## How should I read the eight tutorials?
-
-For a first installation, follow this order. Fragments, comments and language changes are optional; installing the blog does not require enabling them. The language of the documentation does not determine your site's default language. Follow the language section when you want to change it. To look up an individual field later, open the [configuration reference index](/en/blog/config-reference/).
 
 | Order | Tutorial                                                                                               | What you can do afterward                                                          |
 | ----- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
@@ -30,8 +22,6 @@ For a first installation, follow this order. Fragments, comments and language ch
 | 6     | [Let readers leave comments](/en/blog/starter-guide-4-giscus-comments/)                                | Connect Giscus and choose how posts, fragments and translations share discussions. |
 | 7     | [Make the blog available in more languages](/en/blog/starter-guide-languages/)                         | Choose languages, adjust homepage addresses and add translations.                  |
 | 8     | [Publish the blog on your own domain](/en/blog/starter-guide-deployment/)                              | Check build output, deploy all files and connect a domain.                         |
-
-The links at the beginning and end of each tutorial return here so you can continue or find a specific topic.
 
 ## 1. Install and open the blog
 
@@ -60,9 +50,9 @@ Use one package manager throughout. The examples use npm. With pnpm, use `pnpm i
 
 ## 2. Replace the site information and homepage text
 
-New starters keep `src/site.config.ts` as the unified entry and organize editable values under `src/settings/`. **Start with `src/settings/site.ts` to change your website name, author, domain and description.**
+Edit the existing `site` object in `src/settings/site.ts`.
 
-Edit the existing exported `site` object using the example below; keep its imports and type annotation. Feature switches live in `src/settings/theme.ts`, social links in `social.ts`, music in `music.ts`, and language/homepage/About overrides in `locales/<locale>.ts`. Older single-file projects can continue editing the existing `site` section in `src/site.config.ts`; no migration is required.
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ```ts
 export const site = {
@@ -91,14 +81,9 @@ The fields have these roles:
 Set the visible homepage introduction and metadata description under the relevant language. This example uses the project's default English homepage. Add or merge `i18n` inside the existing configuration object, editing matching fields if it already exists:
 
 ```ts
-i18n: {
-  locales: {
-    en: {
-      site: { hero: 'Notes on projects, reading and everyday life.' },
-      messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
-    },
-  },
-},
+// src/settings/locales/en.ts → en
+site: { hero: 'Notes on projects, reading and everyday life.' },
+messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
 ```
 
 `i18n.locales.en.site.hero` controls the visible introduction below the English homepage title; `messages.siteDescription` controls that page's SEO description. Setting the former to `''` clears the visible introduction without clearing the latter. Replace en with another enabled language code to edit its text. This does not change the default language or translate other languages.
@@ -106,6 +91,7 @@ i18n: {
 The homepage title defaults to the global site name. To use a different title, add `homeTitle` to the same `en.site`, retaining `hero`:
 
 ```ts
+// src/settings/locales/en.ts → en
 site: {
   homeTitle: "Lin's Digital Garden",
   hero: 'Notes on projects, reading and everyday life.',
@@ -119,9 +105,8 @@ This `site` is inside `i18n.locales.en`, not the top-level `site`. `homeTitle` c
 Add or edit `social.links` inside the existing configuration object, replacing `yourname` with your account:
 
 ```ts
-social: {
-  links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
-},
+// src/settings/social.ts → social
+links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
 ```
 
 Each entry needs `href` (destination) and `label` (accessible name). `icon` is an optional built-in icon name. Supported icons are `github`, `twitter`, `mastodon`, `youtube`, `bluesky`, `linkedin`, `discord`, `telegram`, `instagram`, `facebook`, `whatsapp` and `line`.
@@ -183,8 +168,6 @@ Local `doctor` prepares missing or stale responsive images, runs Astro checks an
 
 For deployment, use `npm run build` and output directory `dist`, and deploy every generated file. Normal dev, build and doctor runs, including CI, reuse correct responsive files and repair missing, stale or modified derivatives. Commit referenced originals and content; keeping the manifest and generated files in Git is recommended for reuse. Missing originals, unsafe paths and invalid inputs still cause failure. Content or configuration changes require rebuilding and redeploying.
 
-**Version note:** Automatic image preparation during normal builds and CI doctor runs requires 0.36.2 or later. With 0.36.1, first run dev or `prepare-covers` to prepare derivatives. Explicit `prepare-covers --check` and configuration sync remain read-only.
-
 ## Upgrade an existing project
 
 Skip this section for a new installation. Existing projects should first save changes, for example in Git, then stop dev and preview and run this from the original project root:
@@ -199,13 +182,13 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-The 0.47.0 upgrader supports standalone schema-1 starters using npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) or Bun (`bun.lock`, Node.js runtime). Keep one matching lockfile. `--check` only previews the upgrade. After an interruption, save recent edits and preview recovery before confirming.
+The upgrader supports standalone schema-1 starters using npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) or Bun (`bun.lock`, Node.js runtime). Keep one matching lockfile. `--check` only previews the upgrade. After an interruption, save recent edits and preview recovery before confirming.
 
 The updater changes the theme dependency and runs doctor without rewriting posts, configuration, music, images or custom pages. It backs up `package.json` and the matching lockfile under `.anglefeint/backups/`; that is not a whole-site backup. If installation or doctor fails, it restores those two files and attempts to reinstall the previous dependencies. If restoration also fails, fix the dependency error, then successfully run `npm run doctor`. Previous build output is not restored, so do not deploy `dist/` after failure.
 
 Incompatible Node.js, Astro or starter schema stops the update; Astro migrations are not automatic. `--to` selects a compatible explicit theme version, but automatic downgrades are unsupported. Consult [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases) for changes. After a successful upgrade, use `npm run preview` to inspect the already-built result and deploy normally; another immediate build is unnecessary.
 
-Copied skeletons from before 0.27 cannot be upgraded in place. Install a new starter in a separate directory, keep the old project, migrate articles and resources, and merge personal values into the new `src/site.config.ts`. Do not copy old standard routes, adapters or defaults/schema/runtime helpers. Check post slugs, language paths, music and image URLs, domain and hosting settings, then finish local checks and deployment.
+[UPGRADING.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md)
 
 ## Tutorial navigation and configuration reference
 

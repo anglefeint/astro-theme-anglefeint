@@ -160,7 +160,7 @@ hreflang 和 ogLocale 是不同欄位，不要用它們替代語言鍵。填寫�
 
 ## 可合併的設定範例
 
-合併到 src/site.config.ts 現有 defineThemeConfig({...})，保留其他個人設定；不要重複建立 i18n。以下範例的語言物件仍與九種內建語言遞歸合併，不會因為只寫兩種就自動關閉其他語言。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ### 只保留中文頁面
 

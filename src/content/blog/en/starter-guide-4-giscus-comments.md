@@ -8,8 +8,6 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-This is part 6 of 8. [See the full tutorial sequence](/en/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Look up configuration fields](/en/blog/config-reference/).
-
 Anglefeint uses Giscus for comments, off by default. Articles and fragments have separate switches. Comments and reactions are stored in your configured GitHub Discussions, without a separate database for the static blog.
 
 Configure the repository once, then choose whether translated articles share discussions. Do not edit article templates or paste a script into each article.
@@ -38,19 +36,18 @@ Comments depend on external Giscus/GitHub connectivity. Posting requires GitHub 
 
 ## 2. Enable ordinary article comments
 
-Merge into the existing `defineThemeConfig({...})` in `src/site.config.ts`:
+Edit the existing `theme` object in `src/settings/theme.ts`.
 
 ```ts
-theme: {
-  comments: {
-    enabled: true,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-    mapping: 'pathname',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  enabled: true,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
+  mapping: 'pathname',
+  lang: '',
 },
 ```
 
@@ -103,16 +100,15 @@ With article comments enabled, specific requires a nonempty trimmed term, and nu
 To share a discussion between Chinese and English translations while keeping different posts separate, retain real connection fields and merge:
 
 ```ts
-theme: {
-  comments: {
-    // Keep enabled: true and your own repo, repoId, category and categoryId.
-    shareAcrossLocales: true,
-    mapping: 'specific',
-    term: '',
-    number: '',
-    strict: '1',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  // Keep enabled: true and your own repo, repoId, category and categoryId.
+  shareAcrossLocales: true,
+  mapping: 'specific',
+  term: '',
+  number: '',
+  strict: '1',
+  lang: '',
 },
 ```
 
@@ -135,18 +131,17 @@ Before switching, save the original repository, category, mapping, term, number 
 For fragment-only comments, supply the same repository/category connection and set:
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    enabled: false,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  enabled: false,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

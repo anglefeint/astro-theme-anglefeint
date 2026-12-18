@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 初回公開は[配備ガイド](/ja/blog/starter-guide-deployment/)の ID 取得・公開テキストを、設定ファイルは[インストール](/ja/blog/starter-guide-1-configure-your-site/)を参照してください。他のモジュールは[総合案内](/ja/blog/config-reference/)から探せます。
 
-`src/site.config.ts` の最上位で site・theme と同列に指定します。analytics はアクセス解析、aiReadableContent は公開サイト説明で、相互に依存せず、片方のために他方を設定する必要はありません。
+`analytics` → `src/settings/site.ts` · `aiReadableContent` → `src/site.config.ts`
 
 <a id="analytics"></a>
 
@@ -24,18 +24,17 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 GA4 ウェブデータストリームの Measurement ID です。数値プロパティ ID、GTM コンテナ、旧 UA ID、API キーではありません。例は形式だけなので実 ID に変えます。固定文字数や通信による有効性検証はなく、正規表現通過は受信成功を意味しません。
 
 ```ts
-analytics: {
-  googleAnalyticsId: 'G-XXXXXXXXXX',
-},
+// src/settings/site.ts → analytics
+googleAnalyticsId: 'G-XXXXXXXXXX',
 ```
 
 停止する場合の統合例です。
 
 ```ts
-analytics: { googleAnalyticsId: '' },
+googleAnalyticsId: '',
 ```
 
-既存 defineThemeConfig({...}) に統合し、analytics を重複させません。1 ID を共通枠組みの全言語ページで使い、言語・ページ別 ID 項目はありません。
+`analytics.googleAnalyticsId` → `src/settings/site.ts`
 
 ### ロードする条件
 

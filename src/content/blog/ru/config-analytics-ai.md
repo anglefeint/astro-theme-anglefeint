@@ -12,7 +12,7 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 Для первой публикации прочитайте [размещение](/ru/blog/starter-guide-deployment/): там получение ID и назначение публичных текстов. Файл конфигурации — в [установке](/ru/blog/starter-guide-1-configure-your-site/), другие модули — в [общем справочнике](/ru/blog/config-reference/).
 
-Обе группы находятся на верхнем уровне `src/site.config.ts` рядом с site/theme: analytics — статистика посещений, aiReadableContent — публичное текстовое дополнение сайта. Они независимы: статистике не нужно AI-дополнение, публичному экспорту — ID аналитики.
+`analytics` → `src/settings/site.ts` · `aiReadableContent` → `src/site.config.ts`
 
 <a id="analytics"></a>
 
@@ -26,18 +26,17 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 Это Measurement ID веб-потока GA4, не числовой ID ресурса, GTM, старый UA или API-ключ. Пример только демонстрирует формат, замените настоящим. Фиксированной длины нет, сеть не проверяет существование потока: прохождение regex не значит получение данных.
 
 ```ts
-analytics: {
-  googleAnalyticsId: 'G-XXXXXXXXXX',
-},
+// src/settings/site.ts → analytics
+googleAnalyticsId: 'G-XXXXXXXXXX',
 ```
 
 Для отключения объедините:
 
 ```ts
-analytics: { googleAnalyticsId: '' },
+googleAnalyticsId: '',
 ```
 
-Добавьте в существующий `defineThemeConfig({...})` без второго analytics. Один ID обслуживает языковые страницы общего каркаса; отдельных ID по языкам/страницам нет.
+`analytics.googleAnalyticsId` → `src/settings/site.ts`
 
 ### Когда загружается?
 

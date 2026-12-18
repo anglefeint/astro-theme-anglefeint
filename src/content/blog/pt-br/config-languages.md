@@ -162,7 +162,7 @@ Tipos, padrões, validação e exemplo completo estão em [complementos de leitu
 
 ## Exemplos para mesclar
 
-Mescle no defineThemeConfig({...}) existente em src/site.config.ts, preservando configurações pessoais e sem duplicar i18n. Os objetos abaixo ainda mesclam com os nove idiomas integrados; informar só dois não desativa os demais.
+[Onde editar as configurações](/pt-br/blog/config-reference/#settings-files)
 
 ### Manter apenas páginas chinesas
 

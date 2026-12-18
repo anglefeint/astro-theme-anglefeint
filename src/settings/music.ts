@@ -1,7 +1,8 @@
 import type { ThemeConfigInput } from '@anglefeint/astro-theme/config';
 
-// Add audio under public/music/. Example track: { title: 'My Song', src: '/music/my-song.mp3' }
+// Add audio under public/music/.
 // Arrays replace the whole playlist; preserve existing tracks when adding one.
-export const music = { enabled: false, tracks: [] } satisfies NonNullable<
-  ThemeConfigInput['theme']
->['music'];
+export const music = {
+  // enabled: true,
+  // tracks: [{ title: 'My Song', src: '/music/my-song.mp3' }],
+} satisfies NonNullable<ThemeConfigInput['theme']>['music'];

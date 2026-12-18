@@ -249,7 +249,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "人类理解论"
+          "title": "人类理解论",
+          "summary": "观念从哪里来？洛克区分两种经验来源：通过感官认识外物，以及通过反省认识自己的心智活动。"
         },
         "zh-hant": {
           "title": "人類理解論"
@@ -272,7 +273,8 @@
         "ru": {
           "title": "Опыт о человеческом разумении"
         }
-      }
+      },
+      "summary": "Where do ideas come from? Locke distinguishes what we learn through the senses from what we learn by reflecting on our own mental activity."
     },
     {
       "reader": "text",
@@ -296,7 +298,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "人性论"
+          "title": "人性论",
+          "summary": "一个观念为什么会唤起另一个？休谟用相似、时空接近和因果关系解释人如何从一个念头转向下一个。"
         },
         "zh-hant": {
           "title": "人性論"
@@ -319,7 +322,8 @@
         "ru": {
           "title": "Трактат о человеческой природе"
         }
-      }
+      },
+      "summary": "Hume asks why one idea calls up another. Follow his examples of resemblance, proximity in space or time, and cause and effect."
     },
     {
       "reader": "scan",
@@ -382,7 +386,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "对人的观察"
+          "title": "对人的观察",
+          "summary": "反复经历怎样形成联想？哈特利用当时的神经振动假说解释观念之间的联系，尝试为记忆寻找生理基础。"
         },
         "zh-hant": {
           "title": "對人的觀察"
@@ -407,7 +412,8 @@
         }
       },
       "titleDisplay": "original-first",
-      "shortTitle": "Observations on Man"
+      "shortTitle": "Observations on Man",
+      "summary": "Hartley connects repeated experience with the association of ideas. His proposed nerve vibrations illustrate how an eighteenth-century thinker sought a physical account of memory."
     },
     {
       "previewFormat": "pdf",
@@ -430,7 +436,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "神经活动内在观念的逻辑演算"
+          "title": "神经活动内在观念的逻辑演算",
+          "summary": "麦卡洛克和皮茨把神经元简化为放电或不放电的单元。先看这些单元如何组合成逻辑运算，再看后来的研究怎样让网络自己学会连接。"
         },
         "zh-hant": {
           "title": "神經活動內在觀念的邏輯演算"
@@ -454,7 +461,8 @@
           "title": "Логическое исчисление идей, относящихся к нервной активности"
         }
       },
-      "titleDisplay": "original-first"
+      "titleDisplay": "original-first",
+      "summary": "McCulloch and Pitts model neurons as units that fire or stay silent. See how networks of these units can express logical operations, then compare the later question of how connections are learned."
     },
     {
       "readingNote": "Publisher preview · 出版方试读，非全书",
@@ -481,7 +489,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "行为的组织"
+          "title": "行为的组织",
+          "summary": "经验怎样改变大脑？赫布提出，一个细胞反复参与激活另一个细胞时，两者的联系会增强。他进一步用细胞集合解释知觉。"
         },
         "zh-hant": {
           "title": "行為的組織"
@@ -506,7 +515,8 @@
         }
       },
       "titleDisplay": "original-first",
-      "shortTitle": "The Organization of Behavior"
+      "shortTitle": "The Organization of Behavior",
+      "summary": "Hebb asks how experience changes the brain. His account of repeated activation and stronger connections links individual cells to larger assemblies involved in perception."
     },
     {
       "reader": "scan",
@@ -549,7 +559,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "感觉的秩序"
+          "title": "感觉的秩序",
+          "summary": "不同的物理刺激为什么会产生相似的感受？哈耶克从神经联系和过往经验出发，讨论心智如何给感觉输入分类。"
         },
         "zh-hant": {
           "title": "感覺的秩序"
@@ -572,7 +583,8 @@
         "ru": {
           "title": "Сенсорный порядок"
         }
-      }
+      },
+      "summary": "Why can physically different stimuli feel alike? Hayek examines how networks of connections classify sensory inputs in light of earlier experience."
     },
     {
       "previewFormat": "pdf",
@@ -597,7 +609,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "感知机"
+          "title": "感知机",
+          "summary": "罗森布拉特的感知机怎样从样本中学会区分图案？对照麦卡洛克和皮茨的固定逻辑网络，观察学习如何改变连接。"
         },
         "zh-hant": {
           "title": "感知器"
@@ -622,7 +635,8 @@
         }
       },
       "titleDisplay": "original-first",
-      "shortTitle": "The Perceptron"
+      "shortTitle": "The Perceptron",
+      "summary": "Rosenblatt’s perceptron learns to distinguish patterns from examples. Compare its changing connections with the fixed logical networks of McCulloch and Pitts."
     },
     {
       "previewFormat": "pdf",
@@ -648,7 +662,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "并行分布式处理：基础卷"
+          "title": "并行分布式处理：基础卷",
+          "summary": "一个概念如何由许多简单单元共同表示？第一卷介绍并行分布式处理，展示知识如何编码在一组单元的活动模式中。"
         },
         "zh-hant": {
           "title": "平行分散式處理：基礎卷"
@@ -673,7 +688,8 @@
         }
       },
       "titleDisplay": "original-first",
-      "shortTitle": "Parallel Distributed Processing, Vol. 1"
+      "shortTitle": "Parallel Distributed Processing, Vol. 1",
+      "summary": "How can many simple units represent a concept together? Volume 1 introduces parallel distributed processing and shows how patterns of activity can encode knowledge."
     },
     {
       "reader": "pdf",
@@ -697,7 +713,8 @@
       "related": [],
       "translations": {
         "zh": {
-          "title": "通过误差反向传播学习表征"
+          "title": "通过误差反向传播学习表征",
+          "summary": "输出错了，网络中间层怎样知道该调整什么？这篇论文展示误差如何逐层反传，以及隐藏单元如何学到有用的内部表示。"
         },
         "zh-hant": {
           "title": "透過誤差反向傳播學習表徵"
@@ -721,7 +738,8 @@
           "title": "Обучение представлениям методом обратного распространения ошибок"
         }
       },
-      "titleDisplay": "original-first"
+      "titleDisplay": "original-first",
+      "summary": "Rumelhart, Hinton and Williams show how output errors guide changes to weights in earlier layers. Watch how hidden units learn useful internal representations."
     },
     {
       "previewFormat": "pdf",

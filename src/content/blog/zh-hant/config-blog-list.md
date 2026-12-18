@@ -8,13 +8,11 @@ updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**版本說明：** `blogPageSize` 嚴格驗證從 0.36.1 起提供，0.36.0 未包含。使用舊版時仍應填寫合理的正整數。
-
 [返回設定字典總入口](/zh-hant/blog/config-reference/)。本篇覆寫部落格歸檔、標籤目錄、某個標籤下的文章列表，以及它們共用的分頁。以目前主題程式碼為準，不把展示站的文章數量或顏色當作預設值。
 
 中文部落格入口為 `/zh/blog/`，第二頁為 `/zh/blog/2/`；標籤目錄為 `/zh/tags/`，單個標籤的文章列表使用頁面生成的連結。其他語言替換 zh，預設語言首頁的地址模式不會去掉這些路徑的語言前綴。
 
-所有 TypeScript 範例合併到 `src/site.config.ts` 現有 defineThemeConfig 物件中。已有 theme、i18n、pagination 時修改其中的欄位，保留其他設定，不要重複添加同名物件。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ## 1. 每頁顯示多少篇文章
 
@@ -23,14 +21,14 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ### `theme.blogPageSize`
 
 - **型別**：`number`。
-- **主題預設值**：`10`。
 - **作用**：部落格歸檔與每個標籤文章列表的每頁文章數，兩處共用。文章先按目前語言篩選，再按 pubDate 從新到舊排列。
 - **狀態**：生效。
 - **限制**：必須為正的安全整數。0、負數、小數、NaN、Infinity 及超出安全整數範圍的值會在解析設定時明確報錯，不會自動截斷或恢復預設值；0 不是關閉分頁的開關。
 - **範圍**：不改變首頁最新文章數量，也不改變 Fragments 每頁條數。標籤目錄本身不按這個欄位分頁。
 
 ```ts
-theme: { blogPageSize: 12 },
+// src/settings/theme.ts → theme
+blogPageSize: 8,
 ```
 
 部落格沒有文章時仍生成第一頁；只有一頁時不顯示分頁組件。調整每頁數量後需要重新建置部署，原來存在的較大頁碼可能消失，主題不會為它們自動建立重新導向。

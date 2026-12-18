@@ -2,15 +2,15 @@
 tags: ['anglefeint', 'config']
 title: '配置字典：About'
 subtitle: '个人介绍、联系方式、工具面板与 Hacker 终端。'
-description: '以实际代码查阅 About 的内容、文案、工具与效果配置，标明默认值、限制和当前未使用的旧字段。'
+description: '查阅 About 页的个人介绍、工具面板与终端效果配置，以及默认值和示例。'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 想先替换自己的介绍，读[页面与功能定制教程](/zh/blog/starter-guide-3-comments-about-and-theme-toggles/)；配置文件位置与安装见[第一篇教程](/zh/blog/starter-guide-1-configure-your-site/)。其他模块从[配置字典总入口](/zh/blog/config-reference/)进入。
 
-About 不从某篇 Markdown 文章读取正文。内容写在 `src/site.config.ts` 的 `i18n.locales.<语言>.about` 中；页面和章节标题则在同一语言的 `messages.about` 中。以下列出主题包默认值，不能把 demo 的个人介绍当成默认值。
+About 不从某篇 Markdown 文章读取正文。内容写在 `src/settings/locales/<code>.ts` 的 `i18n.locales.<语言>.about` 中；页面和章节标题则在同一语言的 `messages.about` 中。以下列出主题包默认值，不能把 demo 的个人介绍当成默认值。
 
 <a id="page-enabled"></a>
 
@@ -85,23 +85,16 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/site.config.t
 
 ### 工具弹窗
 
-| 字段                                      | 类型     | zh / en 默认值                                      | 状态、作用与限制                                                            | 示例值                                      |
-| ----------------------------------------- | -------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                  | 兼容保留，当前不使用；DL Data 已改为独立页面。                              | `"数据传输"`                                |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                   | 兼容保留，当前不使用；DL Data 已改为独立页面。                              | `"演示数据"`                                |
-| `modals.ai.title`                         | string   | `"AI"`                                              | 条件生效；AI 文本面板标题                                                   | `"工具与工作流"`                            |
-| `modals.ai.lines`                         | string[] | 见[数组默认值](#array-defaults)中的 modals.ai.lines | 条件生效；按换行拼接的静态纯文字，不调用 AI；空数组产生空 pre，仍可打开面板 | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                | 条件生效；当前解码器弹窗标题，仍在使用                                      | `"本地解码工具"`                            |
-| `modals.decryptor.header`                 | string   | `"Calculating Hashes"`                              | 当前未使用；旧计算器正文文案，当前 DecoderForm 不读取                       | `"计算中"`                                  |
-| `modals.decryptor.keysLabel`              | string   | `"keys tested"`                                     | 当前未使用；不会改变当前解码器                                              | `"已尝试密钥"`                              |
-| `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                             | 当前未使用；不会改变当前解码器                                              | `"当前口令"`                                |
-| `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                      | 当前未使用；不会改变当前解码器                                              | `"主密钥"`                                  |
-| `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                   | 当前未使用；不会改变当前解码器                                              | `"临时密钥"`                                |
-| `modals.help.title`                       | string   | `"Help"`                                            | 指南标题                                                                    | `"站点功能指南"`                            |
-| `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                            | 条件生效；键盘统计区标题；空字符串回退英文内置值                            | `"输入统计"`                                |
-| `modals.help.typedPrefix`                 | string   | `"You typed:"`                                      | 条件生效；输入计数前缀；空字符串回退英文内置值                              | `"已输入："`                                |
-| `modals.help.typedSuffix`                 | string   | `"characters"`                                      | 条件生效；输入计数后缀；空字符串回退英文内置值                              | `"个字符"`                                  |
-| `modals.allScripts.title`                 | string   | `"/root/bash/scripts"`                              | 条件生效；文章目录弹窗标题，独立于 scriptsPath，不自动联动                  | `"文章目录"`                                |
+| 字段                      | 类型     | zh / en 默认值                                      | 状态、作用与限制                                                            | 示例值                                      |
+| ------------------------- | -------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`         | string   | `"AI"`                                              | 条件生效；AI 文本面板标题                                                   | `"工具与工作流"`                            |
+| `modals.ai.lines`         | string[] | 见[数组默认值](#array-defaults)中的 modals.ai.lines | 条件生效；按换行拼接的静态纯文字，不调用 AI；空数组产生空 pre，仍可打开面板 | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                | 条件生效；当前解码器弹窗标题，仍在使用                                      | `"本地解码工具"`                            |
+| `modals.help.title`       | string   | `"Help"`                                            | 指南标题                                                                    | `"站点功能指南"`                            |
+| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                            | 条件生效；键盘统计区标题；空字符串回退英文内置值                            | `"输入统计"`                                |
+| `modals.help.typedPrefix` | string   | `"You typed:"`                                      | 条件生效；输入计数前缀；空字符串回退英文内置值                              | `"已输入："`                                |
+| `modals.help.typedSuffix` | string   | `"characters"`                                      | 条件生效；输入计数后缀；空字符串回退英文内置值                              | `"个字符"`                                  |
+| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                              | 条件生效；文章目录弹窗标题，独立于 scriptsPath，不自动联动                  | `"文章目录"`                                |
 
 <a id="effect-fields"></a>
 
@@ -216,7 +209,7 @@ Help 介绍本站功能。键盘仍使用 `modals.help` 下的三项统计文案
 
 ## 一个可合并的配置示例
 
-合并到 `src/site.config.ts` 现有的 `defineThemeConfig({...})` 中，保留 import、export 和其他个人配置。不要在同一对象重复创建 theme 或 i18n。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableAboutPage: true },
@@ -259,9 +252,7 @@ i18n: {
 ## 关联配置与未提供的设置
 
 - **导航与目录：** `i18n.locales.<语言>.messages.nav.about` 控制公共 About 入口及关闭窗口后的重新打开入口，string，默认中文“关于” / 英文“About”；例值“关于我”。`messages.blog.toc` 控制 About 目录的标题与无障碍名称，string，默认中文“文章目录” / 英文“On this page”；例值“本页目录”，也影响文章目录，见[文章文案字典](/zh/blog/config-article/#article-messages)。
-- **完整解码页面：** `theme.enableDecoderPage` 是 boolean，默认 true；如 `theme: { enableDecoderPage: false }` 会关闭独立 Decoder 页面及弹窗的完整工具跳转入口，不会关闭 About 内嵌解码器。内部工具字段使用 `messages.decoder` 和 `messages.decoderPage`，具体字段见[Decoder 字典](/zh/blog/config-decoder/)，不使用上面五个旧 decryptor 正文字段。
+- **完整解码页面：** `theme.enableDecoderPage` 是 boolean，默认 true；如 `theme: { enableDecoderPage: false }` 会关闭独立 Decoder 页面及弹窗的完整工具跳转入口，不会关闭 About 内嵌解码器。内部工具字段使用 `messages.decoder` 和 `messages.decoderPage`，具体字段见[Decoder 字典](/zh/blog/config-decoder/)。
 - **终端：** `messages.terminal` 是共用终端交互文案，不属于 `about.effects.backgroundLines`。终端是有界的网页虚拟文件系统；配置不能授权执行本机程序。十六项字段、占位符和未使用状态见[终端字典](/zh/blog/config-terminal/)。
 - **窗口和动画：** 没有公开的 About 专属面板尺寸、默认关闭状态、正文淡入、工具隐藏、目录排序、Oracle 改名或独立关停配置。窗口状态由运行时及本地存储管理；无 JavaScript 时正文仍可阅读，工具不保证可用。正文默认直接可见，不依赖滚动观察器才显示。系统减少动态效果偏好由运行时处理，不是本文新增开关。
 - **联系方式：** About 的 contact 对象与 `social.links` 独立。改页脚社交链接不会自动改 About 联系段落。
-
-上表五个旧 decryptor 正文字段仍被类型接受，但当前不消费；`backgroundLines` 仅有降级分支，`modalOutput` 是初始占位，均已明确标记。不要通过修改这些字段来配置当前工具，更不需要为了匹配旧文案去改变页面实现。

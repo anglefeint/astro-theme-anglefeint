@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 [Voltar ao índice da referência](/pt-br/blog/config-reference/). Este artigo descreve os campos realmente usados na página inicial, sem alterar o tema nem tratar configurações pessoais do demo como padrões.
 
-Substitua `<locale>` por um código habilitado no projeto. Os exemplos usam pt-br e só alteram português brasileiro; não mudam inglês nem habilitam idiomas automaticamente. Mescle os trechos no defineThemeConfig existente de `src/site.config.ts` e preserve os demais campos de theme, i18n e site.
+[Onde editar as configurações](/pt-br/blog/config-reference/#settings-files)
 
 ## 1. Título principal, apresentação e metadescrição
 
@@ -70,13 +70,13 @@ Aqui tratamos apenas da relação com a página inicial: site.title é o último
 ### `theme.homeLatestCount`
 
 - **Tipo:** `number`.
-- **Padrão do tema:** `3`.
 - **Efeito:** pega os primeiros N artigos do idioma atual ordenados por pubDate decrescente. Se houver menos, mostra apenas os disponíveis. A contagem ao lado é quantidade real/total do idioma.
 - **Estado e limites:** em uso. Atualmente usa slice diretamente, sem validação específica de inteiro positivo. Use inteiros positivos razoáveis, sem negativos, frações, NaN ou Infinity. `0` cria uma lista vazia e mostra o aviso de ausência de artigos mesmo que existam; não oculta a área inteira.
 - **Independência:** não muda a quantidade por página do Blog List nem a prévia fixa de até três Fragments.
 
 ```ts
-theme: { homeLatestCount: 5 },
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
 ```
 
 Título, data e resumo vêm do conteúdo do artigo, não de subcampos desta opção. Não há preenchimento automático com artigos de outros idiomas para completar a quantidade.

@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 初回は[コメントガイド](/ja/blog/starter-guide-4-giscus-comments/)でリポジトリと値を用意します。設定位置は[インストール](/ja/blog/starter-guide-1-configure-your-site/)、他モジュールは[総合案内](/ja/blog/config-reference/)へ。
 
-src/site.config.ts の theme.comments に指定し、既定は無効です。以下はパッケージ既定値でデモの個人リポジトリではありません。接続情報はページへ公開するため、GitHub token や秘密は入れないでください。
+src/settings/theme.ts の theme.comments に指定し、既定は無効です。以下はパッケージ既定値でデモの個人リポジトリではありません。接続情報はページへ公開するため、GitHub token や秘密は入れないでください。
 
 <a id="controls"></a>
 
@@ -108,7 +108,7 @@ strict '1' は議論本文のタイトルハッシュで厳密照合し、テー
 
 ## 統合用設定例
 
-既存 defineThemeConfig({...}) に統合し import・export・他設定を残して theme を重複させません。4接続値は自分の Giscus 設定から取得し、仮値は構造例だけで本番確認には使えません。
+[設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
 ### 記事をパスごとに分ける
 

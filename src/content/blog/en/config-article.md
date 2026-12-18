@@ -12,19 +12,13 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 Articles and Fragments have separate copy and share buttons. Copy uses the article canonical URL or stable Fragment permalink, with a checkmark or manual-copy field. Sharing opens the system panel when supported; otherwise it offers platform links. Cancelling native sharing is silent. No SDK or linked account is required by the theme.
 
-In `src/site.config.ts`, `theme.sharing.platforms` selects fallback destinations and their order. The default is `['x', 'telegram', 'email']`. Keep at least one item; duplicates and unknown values fail configuration validation. This list does not change native sharing or the independent copy button. Merge the example into the existing theme object. Menu labels are `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`; existing copy/share feedback labels still apply.
+In `src/settings/theme.ts`, `theme.sharing.platforms` selects fallback destinations and their order. The default is `['x', 'telegram', 'email']`. Keep at least one item; duplicates and unknown values fail configuration validation. This list does not change native sharing or the independent copy button. Merge the example into the existing theme object. Menu labels are `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`; existing copy/share feedback labels still apply.
 
 ```ts
-defineThemeConfig({
-  theme: {
-    sharing: { platforms: ['x', 'telegram', 'email'] },
-  },
-});
+sharing: { platforms: ['x', 'telegram', 'email'] },
 ```
 
-**Version note:** Live reduced-motion updates and consistent article-author/share-image keys require 0.36.1 or later; 0.36.0 does not include these fixes.
-
-[Back to the configuration index](/en/blog/config-reference/). First distinguish files: site-wide functionality/messages belong in `src/site.config.ts`; article titles, dates, images and statistics belong in Markdown/MDX frontmatter. Do not interchange them.
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 This page describes package-owned standard article routes. For enabled languages they provide contents, statistics, translation links and up to three other articles according to actual content. Custom direct BlogPost calls must supply relevant component props themselves rather than expecting all route behavior automatically.
 

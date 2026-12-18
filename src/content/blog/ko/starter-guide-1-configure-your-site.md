@@ -8,17 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
-이 글은 입문 가이드의 1 / 8편입니다. [전체 가이드 순서](/ko/blog/starter-guide-1-configure-your-site/#tutorial-order) · [필드별 설정 사전](/ko/blog/config-reference/).
-
-이 글을 읽으면 내 컴퓨터에서 블로그를 실행하고 사이트 이름, 홈 소개, 연락처를 내 정보로 바꾼 다음 어디에서 글을 쓰는지 알 수 있습니다. 음악, 댓글, 페이지 꾸미기는 필요할 때 설정하면 됩니다.
-
-이미 Anglefeint 프로젝트가 있다면 원래 프로젝트의 설정을 수정하세요. 테마를 업데이트하려면 글 끝의 “기존 프로젝트 업그레이드”를 참고하면 되며 블로그를 새로 설치할 필요는 없습니다.
-
 <a id="tutorial-order"></a>
 
 ## 여덟 편의 가이드는 어떤 순서로 읽나요?
-
-처음 사용한다면 아래 순서대로 읽으세요. Fragments, 댓글, 다국어 조정은 선택 사항이며 설치를 마치기 위해 켤 필요가 없습니다. 한국어 가이드를 읽는다고 프로젝트의 기본 언어를 바꿀 필요는 없습니다. 언어를 조정하고 싶을 때 해당 장을 따라 하세요. 나중에 특정 필드만 바꾸고 싶다면 [설정 사전의 시작 페이지](/ko/blog/config-reference/)에서 바로 찾을 수 있습니다.
 
 | 순서 | 가이드                                                                                             | 읽고 나면 할 수 있는 일                                                |
 | ---- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -30,8 +22,6 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 | 6    | [독자에게 댓글 받기](/ko/blog/starter-guide-4-giscus-comments/)                                    | Giscus를 연결하고 글, Fragments, 번역문의 토론 연결 방식을 선택합니다. |
 | 7    | [더 많은 언어의 독자 맞이하기](/ko/blog/starter-guide-languages/)                                  | 사용할 언어와 홈 주소를 선택하고 번역 콘텐츠를 추가합니다.             |
 | 8    | [내 도메인에 블로그 배포하기](/ko/blog/starter-guide-deployment/)                                  | 빌드 결과를 확인하고 전체 파일을 배포하며 도메인을 연결합니다.         |
-
-각 글의 시작이나 끝에서 언제든 이 목차로 돌아와 다음 단계로 이동하거나 필요한 내용을 찾을 수 있습니다.
 
 ## 1. 블로그 설치하고 열기
 
@@ -58,9 +48,9 @@ npm run dev
 
 ## 2. 사이트 정보와 홈 문구를 내 것으로 바꾸기
 
-새 starter는 `src/site.config.ts`를 통합 진입점으로 유지하고 편집할 설정을 `src/settings/`로 나눕니다. **먼저 `src/settings/site.ts`에서 사이트 이름, 작성자, 도메인과 설명을 바꾸세요.**
+`src/settings/site.ts`에서 기존 `site` 객체를 수정하세요.
 
-아래 예시에 따라 기존 `site` 객체를 수정하고 import와 타입 표기는 유지하세요. 기능은 `src/settings/theme.ts`, 소셜 링크는 `social.ts`, 음악은 `music.ts`, 언어·홈·About 문구는 `locales/<locale>.ts`에서 설정합니다. 기존 단일 파일 프로젝트는 `src/site.config.ts`의 `site`를 계속 수정할 수 있으며 이전할 필요가 없습니다.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ```ts
 export const site = {
@@ -89,14 +79,9 @@ export const site = {
 홈에 보이는 소개와 홈 메타 설명은 해당 언어 아래에 입력해야 합니다. 아래는 프로젝트의 기본 영어 홈 예시입니다. 기존 설정 객체에 `i18n`을 추가하거나 합치고, 같은 이름의 객체가 이미 있으면 해당 필드만 수정하세요.
 
 ```ts
-i18n: {
-  locales: {
-    en: {
-      site: { hero: 'Notes on projects, reading and everyday life.' },
-      messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
-    },
-  },
-},
+// src/settings/locales/en.ts → en
+site: { hero: 'Notes on projects, reading and everyday life.' },
+messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
 ```
 
 `i18n.locales.en.site.hero`는 영어 홈 대제목 아래에 보이는 소개를, `messages.siteDescription`은 그 페이지의 SEO 설명을 제어합니다. 앞의 값을 `''`로 설정하면 보이는 소개만 비워지고 뒤의 설명은 비워지지 않습니다. en을 다른 활성 언어 코드로 바꾸면 그 언어의 문구를 수정할 수 있습니다. 기본 언어는 바뀌지 않으며 다른 언어로 자동 번역하지도 않습니다.
@@ -104,6 +89,7 @@ i18n: {
 홈 대제목은 기본적으로 사이트 전체 이름을 사용합니다. 다르게 쓰려면 같은 `en.site`에 `homeTitle`을 추가하고 기존 `hero`를 유지하세요.
 
 ```ts
+// src/settings/locales/en.ts → en
 site: {
   homeTitle: "Lin's Digital Garden",
   hero: 'Notes on projects, reading and everyday life.',
@@ -117,9 +103,8 @@ site: {
 기존 설정 객체에서 `social.links`를 추가하거나 수정하고 `yourname`을 실제 계정으로 바꾸세요.
 
 ```ts
-social: {
-  links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
-},
+// src/settings/social.ts → social
+links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
 ```
 
 각 링크에는 `href`(목적지 주소)와 `label`(접근 가능한 이름)을 입력하며 `icon`은 선택적인 내장 아이콘 이름입니다. `github`, `twitter`, `mastodon`, `youtube`, `bluesky`, `linkedin`, `discord`, `telegram`, `instagram`, `facebook`, `whatsapp`, `line`을 지원합니다.
@@ -179,7 +164,7 @@ npm run preview
 
 `preview`는 `dist/`에 이미 빌드된 정적 사이트를 엽니다. 터미널에 나온 주소로 접속하면 되며 인터넷에 블로그를 게시하지는 않습니다. 글 검색은 빌드 뒤 미리보기에서 확인해야 하며 `dev`는 실시간 전문 검색을 제공하지 않습니다. `Ctrl+C`로 미리보기를 멈춥니다.
 
-나중에 배포할 때 호스팅 플랫폼의 빌드 명령은 `npm run build`, 출력 디렉터리는 `dist`이며 안의 모든 파일을 배포해야 합니다. 로컬 이미지를 추가하거나 바꾸면 먼저 로컬에서 dev나 doctor를 실행하고 원본과 생성된 `src/assets/blog/covers/` 디렉터리 전체를 커밋하세요. 일반 build와 doctor는 CI에서도 누락되거나 오래되거나 손상된 파생 이미지를 자동 준비하고 올바른 기존 파일은 재사용합니다. 원본 누락과 잘못된 경로는 오류입니다. 명시적 `prepare-covers --check`와 설정 동기화는 읽기 전용입니다. 이 build 자동 준비는 0.36.2부터 지원합니다. npm 0.36.1에서는 dev 또는 `prepare-covers`로 먼저 준비하세요. [이미지 가이드](/ko/blog/starter-guide-images/)에서 자세히 설명합니다. 콘텐츠나 설정을 수정하면 다시 빌드하고 배포해야 합니다.
+[`npm run build` → `dist/`](/ko/blog/starter-guide-deployment/)
 
 ## 기존 프로젝트 업그레이드
 
@@ -195,13 +180,13 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-0.47.0 업그레이드 도구는 독립형 스키마 1 프로젝트에서 npm, pnpm, Yarn 1, Yarn 4(`node_modules`), Bun(`bun.lock`, Node.js 런타임)을 지원합니다. 해당 잠금 파일 하나만 사용하세요. `--check`는 사전 점검용입니다. 중단 후에는 변경 사항을 저장하고 복구 내용을 확인한 뒤 승인하세요.
+업그레이드 도구는 독립형 스키마 1 프로젝트에서 npm, pnpm, Yarn 1, Yarn 4(`node_modules`), Bun(`bun.lock`, Node.js 런타임)을 지원합니다. 해당 잠금 파일 하나만 사용하세요. `--check`는 사전 점검용입니다. 중단 후에는 변경 사항을 저장하고 복구 내용을 확인한 뒤 승인하세요.
 
 업그레이드는 테마 의존성을 업데이트하고 doctor를 실행하며 글, 설정, 음악, 이미지, 사용자 페이지를 다시 쓰지 않습니다. `package.json`, 해당 잠금 파일을 `.anglefeint/backups/`에 백업하지만 전체 사이트 백업은 아닙니다. 설치나 doctor가 실패하면 두 의존성 파일을 복구하고 원래 의존성 재설치를 시도합니다. 복구 설치도 실패하면 터미널 오류에 따라 의존성을 고친 뒤 `npm run doctor`를 성공적으로 실행하세요. 이전 빌드 산출물은 함께 복구하지 않으므로 실패 후 `dist/`를 배포하지 마세요.
 
 Node.js, Astro, starter schema가 호환되지 않으면 멈추며 Astro를 자동 마이그레이션하지 않습니다. `--to`로 호환되는 명시적인 테마 버전을 지정할 수 있지만 자동 다운그레이드는 지원하지 않습니다. 변경 내용은 [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases)를 참고하세요. 업그레이드 성공 후에는 `npm run preview`로 이미 빌드된 결과를 확인하고 기존 배포 흐름을 따르면 됩니다. 업그레이드를 위해 바로 한 번 더 빌드할 필요는 없습니다.
 
-0.27 이전의 복사형 구형 골격은 제자리 자동 업그레이드를 지원하지 않습니다. 다른 디렉터리에 이 글의 방법으로 새 starter를 설치하고 기존 프로젝트를 유지한 채 글과 자원을 새 프로젝트로 옮기세요. 개인 설정값은 새 `src/site.config.ts`에 합치세요. 이전 표준 라우트, adapter, defaults/schema/runtime 보조 파일은 복사하지 마세요. 글 slug, 언어 경로, 음악과 이미지 URL, 도메인과 호스팅 설정을 확인한 뒤 로컬 검사와 배포를 마치세요.
+[UPGRADING.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md)
 
 ## 가이드 탐색과 설정 조회
 

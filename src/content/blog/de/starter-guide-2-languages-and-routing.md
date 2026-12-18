@@ -8,9 +8,7 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-Dies ist Teil 2 von 8 der Einführung. [Reihenfolge aller Tutorials](/de/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Konfiguration nach Feldern](/de/blog/config-reference/).
-
-Nach [Installation und Website-Einrichtung](/de/blog/starter-guide-1-configure-your-site/) arbeitest du hauptsächlich an Artikeln in `src/content/blog/`. Angaben eines Beitrags wie Titel und Datum gehören in dessen frontmatter am Dateianfang. Website-Name, Standardautor und globale Schalter bleiben in `src/site.config.ts`.
+Nach [Installation und Website-Einrichtung](/de/blog/starter-guide-1-configure-your-site/) arbeitest du hauptsächlich an Artikeln in `src/content/blog/`. Angaben eines Beitrags wie Titel und Datum gehören in dessen frontmatter am Dateianfang. Website-Name, Standardautor und globale Schalter bleiben in `src/settings/`.
 
 Zuerst erstellst und prüfst du einen Beitrag nach dem Standardablauf. Sprachen kannst du danach bei Bedarf auswählen. Die weiteren Feldübersichten dienen als Nachschlagewerk.
 
@@ -105,7 +103,7 @@ Für einen Beitrag ohne Inhaltsverzeichnis ergänze im vorhandenen frontmatter:
 toc: false
 ```
 
-Ohne `toc` gilt `theme.toc.enabled` aus `src/site.config.ts`, standardmäßig aktiviert. `toc: true` kann eine globale Deaktivierung überschreiben. Das Verzeichnis nutzt die vom Compiler gelieferten Markdown-Überschriften. Überschriften innerhalb von MDX-Komponenten oder aus rohem HTML/JSX werden nicht automatisch gesammelt.
+Ohne `toc` gilt `theme.toc.enabled` aus `src/settings/theme.ts`, standardmäßig aktiviert. `toc: true` kann eine globale Deaktivierung überschreiben. Das Verzeichnis nutzt die vom Compiler gelieferten Markdown-Überschriften. Überschriften innerhalb von MDX-Komponenten oder aus rohem HTML/JSX werden nicht automatisch gesammelt.
 
 ### Beiträge mit Tags ordnen
 
@@ -140,7 +138,7 @@ $$
 
 Schreibe mehrdeutige Dollarzeichen als `\$`. Inline-Code und Codeblöcke bleiben unverändert. KaTeX rendert Formeln beim Build mit seiner mathematischen Syntax, nicht als vollständige LaTeX-Dokumente. Ungültige Formeln können Kompilierung oder Build mit einer Quellenangabe scheitern lassen. Lange eigenständige Formeln sind horizontal scrollbar.
 
-Vereinige `math: { enabled: false }` mit dem bestehenden `theme` in `src/site.config.ts`, um Mathematik global zu deaktivieren. Titel und Beschreibung bleiben Klartext; verlasse dich dort nicht auf Formel-Markup.
+Vereinige `math: { enabled: false }` mit dem bestehenden `theme` in `src/settings/theme.ts`, um Mathematik global zu deaktivieren. Titel und Beschreibung bleiben Klartext; verlasse dich dort nicht auf Formel-Markup.
 
 ### Wann ist MDX sinnvoll?
 
@@ -165,8 +163,6 @@ Für ein anderes Titelbild kannst du `cover.jpg` neben den Artikel legen und `he
 Normale Textbilder lassen sich per Klick oder mit Fokus und Enter/Leertaste vergrößern. Esc, Schließen oder Hintergrund schließen die Ansicht. Titelbilder und Bilder in Links oder Knöpfen nehmen nicht teil. Die Vorschau verwendet die bereits gewählte Browser-Quelle, lädt kein höher aufgelöstes Original und bietet keinen Galerie-Wechsel.
 
 Normale Aufrufe von dev, build und doctor, auch in CI, verwenden korrekte Bildvarianten wieder und ergänzen oder reparieren fehlende, veraltete oder veränderte Dateien automatisch. Committe Inhalte und referenzierte Originalbilder. Das Committen von `src/assets/blog/covers/manifest.json` und `generated/` wird zur Wiederverwendung empfohlen, ist aber keine Voraussetzung für die automatische Vorbereitung. Fehlende Originale, unsichere Pfade und ungültige Eingaben führen weiterhin zu Fehlern. Persistente Varianten gelten für Titelbilder und lokale Fragment-Bilder; normale Beitragsbilder nutzen weiterhin die Markdown-/MDX-Verarbeitung.
-
-**Versionshinweis:** Die automatische Bildvorbereitung bei normalen Builds und doctor in CI erfordert mindestens 0.36.2. Führe mit 0.36.1 zuerst dev oder `prepare-covers` aus, um Bildvarianten vorzubereiten. Explizites `prepare-covers --check` und Konfigurations-Sync bleiben schreibgeschützt.
 
 ## 6. Lokal prüfen und Veröffentlichung vorbereiten
 
@@ -193,7 +189,7 @@ Typen, Vorgaben und derzeit ungenutzte Felder stehen im [Artikelverzeichnis](/de
 
 ## Nach Bedarf nachschlagen: weitere Beitragsfelder
 
-Diese Felder gehören zum frontmatter des Beitrags, nicht in `site` oder `theme` von `src/site.config.ts`. Gewöhnliche Beiträge brauchen nicht alle Angaben.
+Diese Felder gehören zum frontmatter des Beitrags, nicht in `site` oder `theme` von `src/settings/`. Gewöhnliche Beiträge brauchen nicht alle Angaben.
 
 ### Titelbereich und Bilder
 
@@ -219,14 +215,6 @@ Ohne `ogImage` erzeugt der Build standardmäßig ein 1200×630-Freigabebild aus 
 Ohne Angaben schätzt das Theme aus dem Quelltext: CJK-Ideogramme, Kana und koreanische Zeichen einzeln, sonst hauptsächlich durch Leerraum getrennte Wörter. Standard-Tokens sind `round(max(automatischeWortzahl, 1) × 1.3)`, kein tatsächlicher Modell-Tokenizer. Nur `wordCount` zu überschreiben berechnet Tokens nicht neu; setze bei Bedarf beide.
 
 Ein Teil des Markdown wird entfernt, doch es ist keine vollständige Zählung sichtbaren Texts. Formeln und MDX-Quellcode können das Ergebnis beeinflussen. Ab 1.000 werden Zahlen mit einer Dezimalstelle und `k` gezeigt. Modell, Modus und Status sind reine Texte und verbinden keine KI, prüfen keine Herkunft und führen keine Aufgaben aus.
-
-### Kompatibilitätsfelder und derzeit nicht dargestellte Felder
-
-- `readMinutes`, `aiLatencyMs`, `aiConfidence` akzeptieren alte Daten, werden aber nicht als Lesedauer, Latenz oder Konfidenz dargestellt. Ihre Typen bleiben positive Ganzzahl, nichtnegative Ganzzahl beziehungsweise Zahl von 0 bis 1. Neue Beiträge brauchen sie nicht.
-- `canonicalTopic` akzeptiert Strings, wird derzeit aber weder von Seiten, canonical noch Exporten verwendet. Es erzeugt keine Themen und ändert keine URL.
-- `sourceLinks` akzeptiert ein Array mit HTTP(S)-Adressen, ergänzt bei bloßen Domains `https://` und validiert nur. Es zeigt keine Referenzen und ergänzt keinen Export. Schreibe Quellen direkt als Markdown-Links in den Text, wenn Leser sie sehen sollen.
-
-Eigene nicht unterstützte Felder werden nicht automatisch zu Funktionen; `draft` bietet etwa kein Entwurfsverhalten. Verwende bevorzugt die vorhandenen Felder und Textformen.
 
 ## Tutorial-Navigation und Konfiguration
 

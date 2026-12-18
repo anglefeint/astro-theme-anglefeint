@@ -7,9 +7,11 @@ heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 updatedDate: '2026-11-14'
 ---
 
-欢迎使用 Anglefeint。这是一个以 Matrix、Cyberpunk、Hacker 和 AI 四种氛围组织页面的 Astro 博客主题。你可以写文章、发布碎片，并按需启用评论、音乐和其他功能。
+Anglefeint — 一个轻量的 Astro 博客主题，六种沉浸式风格。
 
-第一次使用，可以按下面的顺序完成从安装到发布的八篇教程；已有具体问题时，直接查配置字典。教程负责操作步骤，字典解释配置字段，设计文章说明页面为什么这样做。
+Matrix 代码雨 · 赛博朋克 · 黑客终端 · AI 界面 · 密码朋克 · 星际争霸
+
+原生支持 llms.txt、GEO、ARD 和 WebMCP，让 AI 爬虫更容易发现和抓取文章全文，让 AI 搜索更容易引用你的原文。
 
 ## 从这里开始
 

@@ -8,27 +8,18 @@ updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-从 0.38.0 起，浏览器支持系统分享时，链条复制按钮旁会显示分享按钮，通常需要 HTTPS。两个按钮和日期链接使用同一个根列表 `#ID` 稳定网址，分页也不改变它。分享标题采用片段标题，未填写时使用站点标题；链接预览仍属于片段列表。取消分享不报错，其他分享错误提示复制链接。不需要 SDK、账号绑定或新的配置开关。分享文案使用 `messages.linkActions.share/shareFailed`，现有片段复制文案不变。
-
-**版本说明：** 正常 build／CI doctor 自动补齐图片需要主题 0.36.2 或更新版本；0.36.1 需先运行 dev 或 prepare-covers。显式 `prepare-covers --check` 保持只读。
-
-本篇是入门教程的第 4 / 8 篇。[查看完整教程顺序](/zh/blog/starter-guide-1-configure-your-site/#tutorial-order) · [按字段查配置字典](/zh/blog/config-reference/)。
-
 想记录一句想法、一张图片或一段代码，不必为它写一篇完整文章。Fragments 将这些内容按时间放在独立列表里，也会在首页提供最近内容的预览入口。
-
-本篇面向当前集成版 starter。如果已有项目缺少相关命令或功能，先按[安装博客，换成自己的信息](/zh/blog/starter-guide-1-configure-your-site/)中的升级说明处理，再继续操作。
 
 ## 1. 开启碎片列表
 
-打开 `src/site.config.ts`，把下面的 `fragments` 合并到现有 `theme` 对象中。已有 `theme` 时直接添加或修改其字段，不要重复创建同名对象：
+在 `src/settings/theme.ts` 中修改已有的 `theme` 对象。
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    pageSize: 20,
-    comments: { enabled: false },
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  pageSize: 20,
+  comments: { enabled: false },
 },
 ```
 
@@ -53,14 +44,6 @@ npm run new-fragment
 只想创建中文时，可改用 `npm run new-fragment -- --locales zh`；指定多种语言可用 `--locales en,zh`。这些是替代用法，按需要选择一个，不必全部执行，也不会自动启用相应语言。发布前将未完成的其他语言骨架移出碎片内容目录。
 
 **每执行一次命令都会创建一条新碎片。** 修改现有内容时直接编辑原文件，不要为了继续写同一条内容再运行创建命令。命令不要求给碎片起 slug，也不会覆盖已有文件。
-
-当前 starter 自带 `new-fragment` 脚本。如果旧项目没有这个脚本，先确认主题已升级，再使用项目中的 CLI：
-
-```bash
-npx @anglefeint/astro-theme new-fragment
-```
-
-这是上一条创建命令的替代写法，不要把两条都执行来创建“同一条”碎片。
 
 ## 3. 替换占位正文，保留 ID
 
@@ -88,7 +71,7 @@ pubDate: '2026-11-13T09:00:00+08:00'
 
 列表按 `pubDate` 从新到旧排序，同一时间再按 ID 排序，不按文件名排列。页面显示 UTC 时间，与你填写的本地时区时间可能不同。只改正文或文件名不会改变评论和分享身份；修改日期会改变排序及所在分页。
 
-**发布后请保留 ID。** 同一语言出现重复 ID 会报错，不同碎片不要复用 ID。旧 UUID 或长 ID 不符合当前格式；保留原内容备份后再处理兼容，主题不提供旧 ID、分享链接或评论的自动迁移。不要把批量改 ID 当成普通文件整理。
+**发布后请保留 ID。** 同一语言出现重复 ID 会报错，不同碎片不要复用 ID。
 
 当前只收集 `src/content/fragments/` 下的 `.md`，不支持用 `.mdx` 创建碎片。没有草稿或未来日期过滤：`draft: true` 和未来时间都不能隐藏内容，未准备公开的碎片放在该目录之外。
 
@@ -136,8 +119,6 @@ https://your-domain.example/zh/fragments/q8Lm3XzP/
 
 替换域名、语言及 ID。新增内容或调整分页不会改变单条地址；页面只展示该条完整卡片、返回列表链接和原有评论讨论。标题仍可省略，搜索标题／描述会从正文提取。真实存在的同 ID 译文提供语言替代链接；缺译时语言菜单回退对应语言列表。详情页有独立 canonical 并进入站点地图，但不保证收录。
 
-旧 `/zh/fragments/#q8Lm3XzP` 链接及首页预览继续兼容；跨页锚点定位仍依赖 JavaScript 和生成索引，直接单条链接不依赖它。已删除 ID 返回正常 404，不要用数字分页地址作为长期链接。分享图仍使用配置的网站／主题回退图，不会新生成每条 ID 专属图片。复制失败会提供可选择的链接，系统分享依赖浏览器支持。
-
 ## 7. 给同一条碎片补译文
 
 如果只准备为中文和英文创建骨架，可以用下面的命令代替前面的默认命令：
@@ -157,17 +138,16 @@ npm run new-fragment -- --locales zh,en
 只想记录内容可以保持评论关闭。需要读者留言时，先按[Giscus 评论教程](/zh/blog/starter-guide-4-giscus-comments/)准备公开仓库、Discussions、Giscus 应用和讨论分类，取得真实 ID，再合并到现有配置：
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

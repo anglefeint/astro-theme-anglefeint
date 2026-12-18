@@ -8,11 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-이 글은 입문 가이드의 5 / 8편입니다. [전체 가이드 순서](/ko/blog/starter-guide-1-configure-your-site/#tutorial-order) · [필드별 설정 사전](/ko/blog/config-reference/).
-
 블로그가 실행된다면 바꾸고 싶은 부분부터 시작하세요. 모든 설정을 먼저 채우거나 아래 예시를 전부 복사할 필요는 없습니다.
 
-모든 TypeScript 조각은 `src/site.config.ts`의 기존 `defineThemeConfig({...})` 객체에 합칩니다. 한 객체에는 `theme`, `i18n`, `social`을 하나씩만 두고 같은 이름의 필드는 직접 수정하며 다른 개인 설정을 유지하세요. 객체는 기본값과 병합하지만 배열은 전체를 대체합니다. 링크, 곡, 항목을 추가할 때 계속 표시할 내용도 남겨 두세요.
+예제는 전체 설정 경로를 보여 줍니다. 해당 파일에서 내보내는 객체의 필요한 필드만 수정하세요. 배열은 통째로 교체됩니다. [설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 이 글은 작업별 자주 쓰는 설정을 설명하며 전체 필드 사전은 아닙니다. 페이지에서 바꾸고 싶은 영역에 해당하는 절을 선택하세요.
 
@@ -21,12 +19,11 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 사이트 이름, 홈 대제목, 소개의 차이는 [블로그 설치와 내 정보 설정](/ko/blog/starter-guide-1-configure-your-site/)에서 설명합니다. 여기서는 홈 안내와 상호작용을 조정합니다.
 
 ```ts
-theme: {
-  home: {
-    showInitialize: true,
-    showFollow: true,
-    showTrace: true,
-  },
+// src/settings/theme.ts → theme
+home: {
+  showInitialize: true,
+  showFollow: true,
+  showTrace: true,
 },
 ```
 
@@ -135,12 +132,11 @@ i18n: {
 소셜 계정은 `social.links`에 쓰며 상단과 푸터가 같은 배열 순서를 사용합니다. 사용자 아이콘을 추가하려면 먼저 `public/icons/community.svg`에 넣으세요.
 
 ```ts
-social: {
-  links: [
-    { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
-    { href: 'https://example.com/community', label: '내 커뮤니티', iconSrc: '/icons/community.svg' },
-  ],
-},
+// src/settings/social.ts → social
+links: [
+  { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
+  { href: 'https://example.com/community', label: '내 커뮤니티', iconSrc: '/icons/community.svg' },
+],
 ```
 
 `iconSrc`는 public 안의 로컬 SVG, PNG, WebP를 지원합니다. `/`로 시작하는 경로이며 원격 URL, 쿼리, 조각, 인코딩 문자를 넣지 마세요. `icon`보다 우선하고 원래 색상을 유지합니다. 둘 다 생략하면 텍스트를 표시합니다. `label`은 접근 가능한 이름입니다. 파일이 없거나 지원하지 않는 내장 아이콘 이름이면 설정 오류가 납니다.
@@ -174,12 +170,9 @@ theme: {
 내 오디오를 `public/music/my-song.mp3`에 넣고 합치세요.
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [{ title: '나의 노래', artist: '작성자', src: '/music/my-song.mp3' }],
-  },
-},
+// src/settings/music.ts → music
+enabled: true,
+tracks: [{ title: '나의 노래', artist: '작성자', src: '/music/my-song.mp3' }],
 ```
 
 음악은 기본 꺼짐이며 테마에 곡을 포함하지 않습니다. 각 곡에 `title`, `src`가 필요하며 `artist`는 생략 가능합니다. 빈 재생목록은 플레이어를 표시하지 않습니다. 곡을 추가할 때 기존 배열 항목을 유지하세요. 오디오 URL에는 `public`을 넣지 않으며 로컬 디스크 경로나 플랫폼 공유 페이지는 안 됩니다. HTTPS 오디오 직접 링크를 지원하며 공백·역슬래시는 쓰지 마세요. 빈 제목이나 잘못된 주소 형식은 설정 오류가 나지만 형식이 올바르다고 실제 접근을 보장하지는 않습니다.
@@ -195,27 +188,12 @@ theme: {
 ## 6. 목록 개수와 페이지 나누기 조정하기
 
 ```ts
-theme: {
-  homeLatestCount: 3,
-  blogPageSize: 10,
-  pagination: {
-    windowSize: 7,
-    showJumpThreshold: 12,
-    jump: { enabled: true, enterToGo: true },
-    style: { enabled: true, mode: 'fixed', variants: 9, fixedVariant: 1 },
-  },
-},
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
+blogPageSize: 8,
 ```
 
-`homeLatestCount`는 기본 3이며 홈 최신 글 수를, `blogPageSize`는 기본 10이며 블로그·태그 목록의 페이지당 글 수를 제어합니다. 적절한 양의 정수를 쓰세요. 홈 페이지당 6개·동시 표시 최대 3개의 Fragment 미리보기는 제어하지 않으며 Fragment 목록의 개수는 `theme.fragments.pageSize`로 정합니다.
-
-`windowSize`는 기본 7이며 페이지 번호 표시 창을 제어합니다. 렌더링 시 5–21로 제한하고 페이지당 글 수와는 다릅니다. 이동 입구는 `jump.enabled`가 true이고 전체 페이지가 `showJumpThreshold`보다 많아야 나타납니다. 기본은 12페이지 초과이며 `enterToGo`는 Enter 이동 허용 여부입니다.
-
-기본 스타일은 `random`이며 예시는 `fixed`로 변형을 고정합니다. `sequential`은 페이지 순서로 선택합니다. `random`의 클라이언트 초기화는 다시 무작위 선택하므로 결과가 반복될 수 있습니다. JavaScript를 꺼도 빌드한 정적 페이지 스타일은 유지합니다. `variants`는 선택할 변형 개수이며 렌더링 시 1–12로 제한합니다. `fixedVariant`는 현재 변형 범위로 제한합니다.
-
-`style.enabled: false`는 기본 스타일을 쓰며 페이지 나누기를 끄지 않습니다. Blog, 태그, Fragments가 공유하므로 세 곳의 효과를 확인하세요.
-
-전체 범위, 변형, UI 문구는 [Blog List와 태그 목록 사전](/ko/blog/config-blog-list/#pagination-window)을 참고하세요.
+[`homeLatestCount`](/ko/blog/config-home/#latest-count) · [`blogPageSize`](/ko/blog/config-blog-list/#page-size) · [`pagination`](/ko/blog/config-blog-list/#pagination-window) · [`fragments.pageSize`](/ko/blog/config-fragments/#page-size)
 
 ## 7. 필요 없는 기능만 끄기
 

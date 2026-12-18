@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Für das erste Lied lies [Musik einrichten](/de/blog/starter-guide-3-comments-about-and-theme-toggles/). Den Konfigurationsort erklärt [Installation und Website-Angaben](/de/blog/starter-guide-1-configure-your-site/), andere Module das [Gesamtverzeichnis](/de/blog/config-reference/).
 
-Einstellungen liegen unter `theme.music` in `src/site.config.ts`. Standardmäßig ist der Player aus und die Liste leer, ohne mitgelieferte Lieder. Die folgenden Vorgaben stammen aus dem Theme-Paket, nicht der persönlichen Demo-Liste.
+Einstellungen liegen unter `music` in `src/settings/music.ts`. Standardmäßig ist der Player aus und die Liste leer, ohne mitgelieferte Lieder. Die folgenden Vorgaben stammen aus dem Theme-Paket, nicht der persönlichen Demo-Liste.
 
 <a id="enabled"></a>
 
@@ -62,21 +62,18 @@ Der Player stellt gespeicherte Spuren per src wieder her. Verwende je Lied unter
 
 ## Playlist-Beispiel zum Vereinigen
 
-Bereite `public/music/my-song.mp3` selbst vor. Der Beispielpfad erzeugt keine Audiodatei. Vereinige mit dem bestehenden `defineThemeConfig({...})` in `src/site.config.ts`, erhalte import, export und persönliche Einstellungen und lege theme nicht doppelt an.
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [
-      {
-        title: 'Ein Lied von mir',
-        artist: 'Autor',
-        src: '/music/my-song.mp3',
-      },
-    ],
+// src/settings/music.ts → music
+enabled: true,
+tracks: [
+  {
+    title: 'Ein Lied von mir',
+    artist: 'Autor',
+    src: '/music/my-song.mp3',
   },
-},
+],
 ```
 
 Zum Abschalten reicht `enabled: false`; die Liste muss nicht leer werden. Die Entwicklung muss Konfiguration neu lesen, online sind Build und Deployment nötig. Ein hochgeladenes Audio ohne tracks-Eintrag wird nicht automatisch aufgenommen.

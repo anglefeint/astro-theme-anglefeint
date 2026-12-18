@@ -51,7 +51,7 @@ readerTitle no se consume: no controla título. Que su string siga en los paquet
 
 ## Ejemplo en español para combinar
 
-Combina en defineThemeConfig({...}) de src/site.config.ts, conservando otros ajustes y sin duplicar i18n. Las sustituciones en español no cambian otros idiomas automáticamente; consulta [respaldo de idiomas](/es/blog/config-languages/#fallback).
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ```ts
 i18n: {

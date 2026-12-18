@@ -7,9 +7,11 @@ heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 updatedDate: '2026-11-14'
 ---
 
-Bienvenido a Anglefeint, un tema de Astro con ambientes Matrix, Cyberpunk, Hacker y AI. Publica artículos y Fragments, y activa comentarios, música y otras funciones cuando los necesites.
+Anglefeint — Un tema ligero de Astro para blogs. Seis mundos inmersivos.
 
-Empieza con los ocho tutoriales, desde la instalación hasta la publicación. Para una opción concreta, usa el diccionario. Los tutoriales explican tareas, el diccionario explica campos y los artículos de diseño explican las decisiones de las páginas.
+Matrix · Cyberpunk · Hacker · AI · Cypherpunk · StarCraft
+
+La compatibilidad nativa con llms.txt, GEO, ARD y WebMCP facilita que los rastreadores de IA encuentren y lean tus artículos completos y que los buscadores con IA citen tu trabajo.
 
 ## Empieza aquí
 

@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 먼저 콘텐츠를 게시하려면 [Fragment 게시하기](/ko/blog/starter-guide-5-fragments/)를 읽으세요. 여기는 설정 조회용입니다. 설치·설정 위치는 [첫 가이드](/ko/blog/starter-guide-1-configure-your-site/), 모든 모듈은 [설정 사전 시작 페이지](/ko/blog/config-reference/)에 있습니다.
 
-기본값은 현재 demo가 아닌 테마 패키지 기준입니다. 설정은 모두 `src/site.config.ts`의 기존 `defineThemeConfig({...})`에 합치고 theme·i18n을 중복 생성하지 마세요.
+[설정 파일 위치](/ko/blog/config-reference/#settings-files)
 
 ## 수정할 위치부터 찾기
 
@@ -36,8 +36,6 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 첫 페이지는 `/<locale>/fragments/`, 이후는 `/<locale>/fragments/2/` 등입니다. `/1/`을 만들지 마세요. 언어부터 활성화해야 합니다. [다국어 가이드](/ko/blog/starter-guide-languages/)를 참고하세요.
 
 `theme.fragments.enabled: false`이면 dev, build, prepare-covers/doctor가 Fragments 본문의 이미지 참조를 건너뜁니다. 해당 참조만으로 처리 대상이 되는 이미지는 원본이나 파생 파일이 없어도 됩니다. 다만 글 표지 참조와 `src/assets/blog/default-covers/`, `src/assets/blog/covers/originals/` 이미지 풀은 Fragments 전용 이미지라도 준비와 검증을 계속합니다. 파일을 삭제하지 않으며 다시 켜면 Fragments 이미지 처리를 재개합니다.
-
-**버전 안내:** 비활성 콘텐츠의 이미지 격리는 0.36.1부터 제공하며 0.36.0에는 없습니다. 이전 버전에서 지원한다고 가정하지 마세요.
 
 <a id="page-size"></a>
 

@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Para empezar, lee [permitir comentarios](/es/blog/starter-guide-4-giscus-comments/) para preparar repositorio y obtener parámetros. Consulta el archivo en [instalación](/es/blog/starter-guide-1-configure-your-site/) y otros módulos en el [índice](/es/blog/config-reference/).
 
-Los ajustes compartidos están en theme.comments de src/site.config.ts. Apagados por defecto. Los valores son del paquete, no del repositorio personal conectado al demo. IDs y parámetros son información pública incluida en páginas. No introduzcas tokens GitHub ni secretos.
+Los ajustes compartidos están en theme.comments de src/settings/theme.ts. Apagados por defecto. Los valores son del paquete, no del repositorio personal conectado al demo. IDs y parámetros son información pública incluida en páginas. No introduzcas tokens GitHub ni secretos.
 
 <a id="controls"></a>
 
@@ -108,7 +108,7 @@ Sin compartir, specific con term fijo dirige todos los artículos a una misma di
 
 ## Ejemplos para combinar
 
-Combina en defineThemeConfig({...}) de src/site.config.ts y conserva imports, exports y ajustes sin duplicar theme. Obtén los cuatro datos de tu Giscus; los ejemplos no validan una conexión real.
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ### Separar artículos por ruta
 

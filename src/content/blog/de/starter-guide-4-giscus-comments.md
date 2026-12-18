@@ -8,8 +8,6 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-Dies ist Teil 6 von 8 der Einführung. [Reihenfolge aller Tutorials](/de/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Konfiguration nach Feldern](/de/blog/config-reference/).
-
 Anglefeint verwendet Giscus für standardmäßig deaktivierte Kommentare. Artikel und Fragments lassen sich getrennt aktivieren. Kommentare und Reaktionen liegen in deinen GitHub Discussions; eine zusätzliche Kommentardatenbank für den statischen Blog ist nicht nötig.
 
 Richte zuerst ein Repository ein und entscheide danach über gemeinsame Diskussionen für Übersetzungen. Ändere dafür keine Artikeltemplates und füge nicht in jeden Beitrag ein Skript ein.
@@ -38,19 +36,18 @@ Kommentare sind ein externer Dienst. Die Seite muss Giscus und GitHub erreichen 
 
 ## 2. Zunächst Artikelkommentare aktivieren
 
-Vereinige im vorhandenen `defineThemeConfig({...})` von `src/site.config.ts`:
+Bearbeite das Objekt `theme` in `src/settings/theme.ts`.
 
 ```ts
-theme: {
-  comments: {
-    enabled: true,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-    mapping: 'pathname',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  enabled: true,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
+  mapping: 'pathname',
+  lang: '',
 },
 ```
 
@@ -103,16 +100,15 @@ Bei aktivierten Artikelkommentaren prüft das Theme: specific braucht einen nach
 Für eine gemeinsame Diskussion chinesischer und englischer Übersetzungen bei getrennten Artikeln behalte die echten Repository-/Kategoriewerte und vereinige:
 
 ```ts
-theme: {
-  comments: {
-    // enabled: true und eigene Werte für repo, repoId, category und categoryId beibehalten.
-    shareAcrossLocales: true,
-    mapping: 'specific',
-    term: '',
-    number: '',
-    strict: '1',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  // enabled: true und eigene Werte für repo, repoId, category und categoryId beibehalten.
+  shareAcrossLocales: true,
+  mapping: 'specific',
+  term: '',
+  number: '',
+  strict: '1',
+  lang: '',
 },
 ```
 
@@ -135,18 +131,17 @@ Sichere vorher Repository, Kategorie, mapping, term, number und strict. Für die
 Für Kommentare nur bei Fragments trage dieselben Repository-/Kategorieangaben ein und setze:
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    enabled: false,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  enabled: false,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

@@ -8,11 +8,9 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
-本篇是入门教程的第 7 / 8 篇。[查看完整教程顺序](/zh/blog/starter-guide-1-configure-your-site/#tutorial-order) · [按字段查配置字典](/zh/blog/config-reference/)。
-
 你可以先只写一种语言，以后再添加译文。主题提供多语言界面和路由，但不负责自动翻译文章；启用一个语言、修改界面文字、发布一篇译文，是三个不同操作。
 
-下面所有配置都合并到 `src/site.config.ts` 已有的 `defineThemeConfig({...})` 对象中。保留原来的 `i18n` 和其他个人设置，不要重复追加同名对象。
+示例按完整路径展示配置。找到对应文件中已导出的对象，只改需要的字段。数组会整体替换。 [配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ## 1. 先决定需要哪些语言
 

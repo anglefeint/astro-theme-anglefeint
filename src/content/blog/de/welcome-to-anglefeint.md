@@ -9,9 +9,11 @@ heroImage: ../../../assets/blog/default-covers/ai-01.webp
 updatedDate: '2026-11-14'
 ---
 
-Willkommen bei Anglefeint, einem Astro-Blog-Theme mit Matrix-, Cyberpunk-, Hacker- und AI-Atmosphären. Veröffentliche Artikel und Fragments und aktiviere Kommentare, Musik und weitere Funktionen nach Bedarf.
+Anglefeint — Ein schlankes Astro-Blog-Theme. Sechs Bildwelten.
 
-Die acht Anleitungen führen von der Installation zur Veröffentlichung. Einzelne Einstellungen findest du im Konfigurationslexikon. Anleitungen erklären Aufgaben, das Lexikon erklärt Felder und Designartikel erläutern die Entscheidungen hinter den Seiten.
+Matrix · Cyberpunk · Hacker · AI · Cypherpunk · StarCraft
+
+Die integrierte Unterstützung für llms.txt, GEO, ARD und WebMCP erleichtert KI-Crawlern das Finden und Erfassen vollständiger Beiträge und KI-Suchmaschinen das Zitieren deiner Texte.
 
 ## Hier beginnen
 

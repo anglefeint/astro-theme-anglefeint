@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 For initial setup, read [Let readers leave comments](/en/blog/starter-guide-4-giscus-comments/) for repository preparation and parameter retrieval. See [Installation and site identity](/en/blog/starter-guide-1-configure-your-site/) for the config file and the [configuration index](/en/blog/config-reference/) for other modules.
 
-Shared settings live in theme.comments in src/site.config.ts. Comments default to off. Defaults below belong to the theme package, not the demo's connected personal repository. Repository IDs and parameters are public connection information included in pages. Never enter GitHub access tokens or other secrets.
+Shared settings live in theme.comments in src/settings/theme.ts. Comments default to off. Defaults below belong to the theme package, not the demo's connected personal repository. Repository IDs and parameters are public connection information included in pages. Never enter GitHub access tokens or other secrets.
 
 <a id="controls"></a>
 
@@ -108,7 +108,7 @@ Without sharing, specific plus a fixed term sends all articles using that config
 
 ## Configuration examples to merge
 
-Merge into existing defineThemeConfig({...}) in src/site.config.ts, retaining imports, exports and personal settings without duplicating theme. Get all four connection values from your own Giscus setup; placeholders illustrate structure and cannot validate a live setup.
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ### Separate article comments by path
 

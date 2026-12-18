@@ -4,7 +4,7 @@ title: 'Справочник настроек: Decoder'
 subtitle: 'Текстовые задачи, вызовы, адреса и карточки дополнительного чтения.'
 description: 'Полные настройки Decoder, настоящие тексты и карточки по умолчанию, типы, примеры, ограничения и различия со встроенным инструментом About.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -29,8 +29,6 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | Карточки чтения/посвящение        | Есть                          | Нет                                              |
 | Общие тексты инструмента          | messages.decoder              | messages.decoder                                 |
 | Заголовки/входы                   | messages.decoderPage и другие | sidebar.decryptor / modals.decryptor.title About |
-
-Старые About header, keysLabel, currentPassphraseLabel, masterKeyLabel и transientKeyLabel типом принимаются, но Decoder не читает: [старые поля About](/ru/blog/config-about/#modal-fields). Страницу не меняют.
 
 <a id="text-messages"></a>
 
@@ -202,7 +200,7 @@ i18n: {
 
 ## Пример объединения
 
-Добавьте в существующий `defineThemeConfig({...})` `src/site.config.ts`, сохранив import/export/личные настройки без второго theme/i18n. Меняет только русский, другие используют свои настройки/откаты: [языки](/ru/blog/starter-guide-languages/).
+[Файлы настроек](/ru/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableDecoderPage: true },
@@ -246,4 +244,4 @@ i18n: {
 - **Сеть/приватность:** декодирование не вызывает RPC и не отправляет ввод, но модули/стили/картинки/статистика сайта могут использовать сеть. Локальность не означает офлайн всей страницы. Копирование зависит от буфера браузера, экспорт содержит исходный ввод/вывод шагов.
 - **Начальный интерфейс:** текстовая задача/автоопределение, EVM и Bitcoin Mainnet. Нет defaultTask, defaultFormat, maxSteps, RPC URL, списка цепей, списка примеров или выключателя фона. Reduced Motion — системное предпочтение.
 
-Все описанные поля Decoder потребляются, дополнительных совместимых не нужно. Старые непотребляемые About отмечены отдельно. Тексты — не параметры алгоритмов. [Назад к общему справочнику](/ru/blog/config-reference/).
+Тексты — не параметры алгоритмов. [Назад к общему справочнику](/ru/blog/config-reference/).

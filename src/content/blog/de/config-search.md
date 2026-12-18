@@ -82,7 +82,7 @@ Klartext ohne HTML-Ausführung. Leer überschreibt Text, verbirgt keine Knöpfe 
 
 ### Beispiel zum Vereinigen
 
-Vereinige mit bestehendem defineThemeConfig({...}) in src/site.config.ts, erhalte import, export und persönliche Werte, ohne theme oder i18n zu verdoppeln:
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ```ts
 theme: { search: { enabled: true } },
@@ -140,8 +140,6 @@ Die Felder und Vorgaben gehören weiter ihren ursprünglichen Modulen. Hier ents
 
 | Pfad oder Ort                                         | Typ / Standard                                          | Wirkung, Grenzen und Beispiel                                                                                               | Details                                                   |
 | ----------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| theme.homeLatestCount                                 | number / 3                                              | Neueste Startseitenartikel, etwa theme: { homeLatestCount: 5 }; keine Suchbatch- oder Empfehlungsanzahl                     | [Startseite](/de/blog/config-home/#latest-count)          |
-| theme.blogPageSize                                    | number / 10                                             | Blog-/Tagartikel je Seite, etwa theme: { blogPageSize: 8 }; keine Suchergebnisanzahl                                        | [Listen](/de/blog/config-blog-list/#page-size)            |
 | theme.tags.enabled                                    | boolean / true                                          | Tags und Standardtagseiten, etwa theme: { tags: { enabled: false } }; löscht keine tags und deaktiviert keine Volltextsuche | [Tags](/de/blog/config-blog-list/#tags-enabled)           |
 | frontmatter.tags im Artikel                           | string[], optional / nicht gesetzt                      | Tagarchiv und Anzeige, etwa ['Astro', 'Notizen']; keine Empfehlungsrelevanz oder Such-Whitelist                             | [Artikelfelder](/de/blog/config-article/#frontmatter)     |
 | `i18n.locales.<Sprachcode>.messages.blog.related`     | string / integrierte Sprache, Chinesisch/Englisch unten | Titel unter dem Artikel, nur Text, etwa 'Weiterlesen'                                                                       | [Artikeltexte](/de/blog/config-article/#article-messages) |

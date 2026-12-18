@@ -8,11 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-本篇是入門教學的第 5 / 8 篇。[檢視完整教學順序](/zh-hant/blog/starter-guide-1-configure-your-site/#tutorial-order) · [依欄位查設定字典](/zh-hant/blog/config-reference/)。
-
 部落格已經能執行後，可以從自己想改的地方開始。你不需要先填寫所有設定，也不需要把下面的範例全部複製進去。
 
-所有 TypeScript 片段都合併到 `src/site.config.ts` 現有的 `defineThemeConfig({...})` 物件裡。一個物件中只保留一個 `theme`、一個 `i18n`、一個 `social`；同名欄位直接修改，保留其他個人設定。物件與預設值合併，陣列則整體替換，因此增添連結、歌曲或條目時要保留希望繼續顯示的內容。
+範例按完整路徑顯示設定。在對應檔案已匯出的物件中修改所需欄位。陣列會整體取代。 [設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 這篇按操作目標提供常用設定，不是完整欄位字典。先找到頁面上想修改的區域，再選擇對應一節即可。
 
@@ -21,12 +19,11 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 網站名稱、首頁大標題和介紹的區別，見[安裝部落格，換成自己的資訊](/zh-hant/blog/starter-guide-1-configure-your-site/)。這裡調整首頁的提示段和互動：
 
 ```ts
-theme: {
-  home: {
-    showInitialize: true,
-    showFollow: true,
-    showTrace: true,
-  },
+// src/settings/theme.ts → theme
+home: {
+  showInitialize: true,
+  showFollow: true,
+  showTrace: true,
 },
 ```
 
@@ -135,12 +132,11 @@ i18n: {
 基礎社交帳號填寫在 `social.links`，頂部與頁尾共用陣列順序。想加自訂圖標，可以先放入 `public/icons/community.svg`：
 
 ```ts
-social: {
-  links: [
-    { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
-    { href: 'https://example.com/community', label: '我的社區', iconSrc: '/icons/community.svg' },
-  ],
-},
+// src/settings/social.ts → social
+links: [
+  { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
+  { href: 'https://example.com/community', label: '我的社區', iconSrc: '/icons/community.svg' },
+],
 ```
 
 `iconSrc` 支援 public 內的本機 SVG、PNG、WebP，路徑以 `/` 開始，不填寫遠程 URL、查詢參數、片段或編碼字元。它優先于 `icon`，保留原圖顏色；兩項都省略則顯示文字。`label` 提供無障礙名稱。檔案缺少或填寫不支援的內建圖標名會報設定錯誤。
@@ -174,12 +170,9 @@ theme: {
 先將自己的音頻放入 `public/music/my-song.mp3`，再合併：
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [{ title: '我的一首歌', artist: '作者', src: '/music/my-song.mp3' }],
-  },
-},
+// src/settings/music.ts → music
+enabled: true,
+tracks: [{ title: '我的一首歌', artist: '作者', src: '/music/my-song.mp3' }],
 ```
 
 音樂預設關閉，主題不附帶歌曲。每首需要 `title`、`src`，`artist` 可省略；空歌單不會顯示播放器。增加歌曲時保留原陣列中的條目。音頻網址不含 `public`，不能使用本機磁磁碟路徑或平臺分享頁面；支援 HTTPS 音頻直鏈，地址不使用空格或反斜線。標題為空或地址格式錯誤會報設定錯誤，但填寫格式正確不保證檔案實際可瀏覽。
@@ -195,27 +188,12 @@ theme: {
 ## 6. 調整列表數量和分頁
 
 ```ts
-theme: {
-  homeLatestCount: 3,
-  blogPageSize: 10,
-  pagination: {
-    windowSize: 7,
-    showJumpThreshold: 12,
-    jump: { enabled: true, enterToGo: true },
-    style: { enabled: true, mode: 'fixed', variants: 9, fixedVariant: 1 },
-  },
-},
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
+blogPageSize: 8,
 ```
 
-`homeLatestCount` 預設 3，控制首頁最新文章數；`blogPageSize` 預設 10，控制部落格及標籤列表每頁文章數。使用合理的正整數。它們不控制首頁每頁六則、同時最多顯示三則的碎片預覽，碎片列表每頁數量另由 `theme.fragments.pageSize` 設定。
-
-`windowSize` 預設 7，控制頁碼顯示視窗，呈現時限制在 5–21，不是每頁文章數。跳頁入口需要 `jump.enabled` 為 true 且總頁數大於 `showJumpThreshold`；預設超過 12 頁出現，`enterToGo` 決定是否允許Enter跳頁。
-
-樣式預設是 `random`；範例選擇 `fixed` 來固定變體。`sequential` 按頁面順序選變體；`random` 的客戶端初始化會重新隨機選擇樣式，結果可能重複。關閉 JavaScript 時仍有建置出的靜態分頁樣式。`variants` 控制參與選擇的變體數量，呈現時限制在 1–12；`fixedVariant` 限制在目前變體範圍內。
-
-`style.enabled: false` 使用基礎樣式，不會關閉分頁。Blog、標籤和 Fragments 共用這些分頁設定，修改時應留意三處的效果。
-
-分頁欄位的完整範圍、變體和介面文字見[Blog List 與標籤列表字典](/zh-hant/blog/config-blog-list/#pagination-window)。
+[`homeLatestCount`](/zh-hant/blog/config-home/#latest-count) · [`blogPageSize`](/zh-hant/blog/config-blog-list/#page-size) · [`pagination`](/zh-hant/blog/config-blog-list/#pagination-window) · [`fragments.pageSize`](/zh-hant/blog/config-fragments/#page-size)
 
 ## 7. 只關閉自己不需要的功能
 

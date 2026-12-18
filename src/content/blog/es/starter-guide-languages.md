@@ -10,11 +10,9 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 Las cadenas chinas de los ejemplos bajo `locales.zh` son intencionales: ilustran cómo personalizar el contenido chino sin cambiar los demás idiomas. Los valores predeterminados chino/inglés de las tablas son citas del tema, no traducciones pendientes.
 
-Esta es la parte 7 de 8. [Consulta el orden completo](/es/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Busca campos de configuración](/es/blog/config-reference/).
-
 Puedes escribir ahora en un idioma y traducir después. El tema proporciona interfaces y rutas multilingües, no traducción automática de entradas. Activar un idioma, cambiar la interfaz y publicar una traducción son operaciones separadas.
 
-Combina toda configuración en el `defineThemeConfig({...})` existente de `src/site.config.ts`, conservando `i18n` y tus ajustes sin duplicar objetos.
+Los ejemplos muestran rutas completas. Edita solo los campos necesarios del objeto exportado en cada archivo. Las listas se sustituyen por completo. [Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ## 1. Elegir los idiomas necesarios
 

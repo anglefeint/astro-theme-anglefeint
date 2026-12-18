@@ -10,20 +10,17 @@ heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 
 Las cadenas chinas de los ejemplos bajo `locales.zh` son intencionales: ilustran cómo personalizar el contenido chino sin cambiar los demás idiomas. Los valores predeterminados chino/inglés de las tablas son citas del tema, no traducciones pendientes.
 
-Esta es la parte 8 de 8. [Consulta el orden completo](/es/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Busca campos de configuración](/es/blog/config-reference/).
-
 Cuando funcione localmente, publicar tiene tres tareas: confirmar dominio final, generar todos los archivos estáticos y hacer que el alojamiento los sirva en él. El tema no compra dominios, cambia DNS ni inicia sesión por ti.
 
 El starter compila una web estática por defecto. Estas páginas no requieren servicio Node.js permanente ni adaptador SSR en producción. La guía supone npm y salida `dist/` predeterminada.
 
 ## 1. Confirmar la dirección pública
 
-Prepara un dominio que controles, como `https://blog.example.com`. Combina en el `site` superior existente de `src/site.config.ts`:
+Prepara un dominio que controles, como `https://blog.example.com`. Combina en el `site` superior existente de `src/settings/site.ts`:
 
 ```ts
-site: {
-  url: 'https://blog.example.com',
-},
+// src/settings/site.ts → site
+url: 'https://blog.example.com',
 ```
 
 Usa la dirección pública final, no localhost, una entrada ni el panel del alojamiento. Conserva los otros ajustes.
@@ -48,7 +45,7 @@ Despliega tu propio proyecto y rama de contenido, no el demo del mantenedor como
 
 Tras añadir/sustituir portadas locales o imágenes de fragments, prepara derivados con dev/doctor local y guarda:
 
-- Entradas, fragments, páginas propias y `src/site.config.ts`.
+- Entradas, fragments, páginas propias y `src/settings/`, `src/site.config.ts`.
 - Originales referenciados, imágenes públicas, iconos y música/recursos necesarios.
 - Todo `src/assets/blog/covers/`, con manifest.json, generated/ y originals/ usado.
 - `package.json`, `package-lock.json` y configuración Astro/alojamiento original.
@@ -56,8 +53,6 @@ Tras añadir/sustituir portadas locales o imágenes de fragments, prepara deriva
 Los originales también pueden estar junto a entradas o en public; guarda esos directorios. Consulta la preparación en [imágenes](/es/blog/starter-guide-images/).
 
 **Build y doctor preparan los derivados necesarios, también en CI.** Reutilizan los válidos y regeneran los ausentes, obsoletos o dañados; no necesitan que el alojamiento conserve cachés. Un original inexistente, una ruta que escape del proyecto o una imagen ilegible siguen causando un error. Guarda originales y, para reutilizar los resultados, también manifiesto y derivados.
-
-**Nota de versión:** La preparación automática de imágenes durante build y doctor en CI requiere 0.36.2 o posterior. Con 0.36.1, ejecuta primero dev o `prepare-covers` para preparar los derivados. `prepare-covers --check` y la sincronización de configuración siguen siendo comprobaciones de solo lectura.
 
 Con Git no necesitas guardar node_modules, `.astro` ni dist: la plataforma instala y compila. No subas dependencias locales como web estática. Si no guardas archivos de entorno, configura las variables necesarias en la plataforma. PUBLIC_ es información pública, no lugar para secretos.
 

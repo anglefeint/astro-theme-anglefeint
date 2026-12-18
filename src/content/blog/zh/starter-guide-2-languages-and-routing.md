@@ -8,11 +8,7 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**版本说明：** 正常 build／CI doctor 自动补齐图片需要主题 0.36.2 或更新版本；0.36.1 需先运行 dev 或 prepare-covers。显式 `prepare-covers --check` 保持只读。
-
-本篇是入门教程的第 2 / 8 篇。[查看完整教程顺序](/zh/blog/starter-guide-1-configure-your-site/#tutorial-order) · [按字段查配置字典](/zh/blog/config-reference/)。
-
-完成[安装与站点设置](/zh/blog/starter-guide-1-configure-your-site/)后，日常写作主要修改 `src/content/blog/` 中的文章文件。标题、日期等单篇信息写在文件顶部的 frontmatter 中；站点名称、默认作者和全站开关仍在 `src/site.config.ts` 配置。
+完成[安装与站点设置](/zh/blog/starter-guide-1-configure-your-site/)后，日常写作主要修改 `src/content/blog/` 中的文章文件。标题、日期等单篇信息写在文件顶部的 frontmatter 中；站点名称、默认作者和全站开关仍在 `src/settings/` 配置。
 
 这篇先带你按项目默认流程创建并预览文章，再按需选择语言。后面的字段速查按需要阅读即可。
 
@@ -107,7 +103,7 @@ tags: ['astro', '笔记']
 toc: false
 ```
 
-省略 `toc` 时继承 `src/site.config.ts` 中的 `theme.toc.enabled`，默认开启；`toc: true` 可以覆盖全站关闭设置。目录使用编译器提供的 Markdown 标题，MDX 组件内部或原始 HTML/JSX 生成的标题不属于自动收集范围。
+省略 `toc` 时继承 `src/settings/theme.ts` 中的 `theme.toc.enabled`，默认开启；`toc: true` 可以覆盖全站关闭设置。目录使用编译器提供的 Markdown 标题，MDX 组件内部或原始 HTML/JSX 生成的标题不属于自动收集范围。
 
 ### 用标签整理文章
 
@@ -142,7 +138,7 @@ $$
 
 普通美元符号有歧义时写成 `\$`；行内代码和代码块中的内容保持原样。公式在构建时用 KaTeX 渲染，支持其数学语法，不是完整 LaTeX 文档。错误公式会使编译或构建失败，并提示来源；长独立公式可以横向滚动。
 
-在 `src/site.config.ts` 已有的 `theme` 中合并 `math: { enabled: false }` 可以全站关闭数学。标题和简介保持纯文本，不要依赖其中的数学标记渲染公式。
+在 `src/settings/theme.ts` 已有的 `theme` 中合并 `math: { enabled: false }` 可以全站关闭数学。标题和简介保持纯文本，不要依赖其中的数学标记渲染公式。
 
 ### 什么时候使用 MDX？
 
@@ -193,7 +189,7 @@ doctor 包含检查和构建，成功后无需立即再跑 check 或 build。pre
 
 ## 按需查阅：其他文章字段
 
-这些都是文章 frontmatter 字段，不要放进 `src/site.config.ts` 的 `site` 或 `theme` 中。普通文章不必逐项填写。
+这些都是文章 frontmatter 字段，不要放进 `src/settings/` 的 `site` 或 `theme` 中。普通文章不必逐项填写。
 
 ### 标题区域与图片
 
@@ -219,14 +215,6 @@ doctor 包含检查和构建，成功后无需立即再跑 check 或 build。pre
 不填写统计字段时，主题从正文源文本估算字词数：CJK 汉字、假名及韩文字符逐个计数，其余主要按空白分词。默认 tokens 为 `round(max(自动字词数, 1) × 1.3)`，不是实际模型分词器结果。只覆盖 `wordCount` 不会重新计算 tokens，需要时分别填写。
 
 统计会剔除部分 Markdown 内容，但不是完整的可见文字统计，公式与 MDX 源码可能影响结果。数字达到 1,000 时以一位小数的 `k` 显示。模型、模式和状态字段只展示文字，不会连接 AI 服务、验证文章来源或执行任务。
-
-### 兼容字段和当前不产生展示的字段
-
-- `readMinutes`、`aiLatencyMs`、`aiConfidence`：仍接受旧文章数据，但当前文章页不显示阅读时长、延迟或置信度。保留时类型分别为正整数、非负整数和 0–1 的数字；新文章不需要填写。
-- `canonicalTopic`：接受字符串，当前未接入页面、canonical 或导出逻辑，不会创建专题或改变文章网址。
-- `sourceLinks`：接受来源地址数组，支持 HTTP(S) 地址，裸域名会补 `https://`；当前只有数据校验，不会自动显示参考链接或加入导出内容。需要读者看到来源时，直接在正文写 Markdown 链接。
-
-自定义未支持的字段不会自动变成页面功能；例如 `draft` 不提供草稿行为。优先使用上面已有的字段和正文写法。
 
 ## 教程导航与配置查阅
 

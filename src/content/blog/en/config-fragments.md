@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 To publish first, read [publish a fragment](/en/blog/starter-guide-5-fragments/). This page is a field reference. See [installation](/en/blog/starter-guide-1-configure-your-site/) for configuration location, or the [reference index](/en/blog/config-reference/) for all modules.
 
-Defaults refer to the theme package, not the demo's configuration. Merge fragments into existing `defineThemeConfig({...})` in `src/site.config.ts`, without duplicating theme/i18n.
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ## Find the setting
 
@@ -36,8 +36,6 @@ Defaults refer to the theme package, not the demo's configuration. Merge fragmen
 The first page is `/<locale>/fragments/`, then `/<locale>/fragments/2/`, not a manually added `/1/`. Enable the language first; see [languages](/en/blog/starter-guide-languages/).
 
 With `theme.fragments.enabled: false`, dev, build and prepare-covers/doctor skip image references in Fragment content. Originals and derivatives are no longer required for images included solely through those references. Article-cover references and the `src/assets/blog/default-covers/` and `src/assets/blog/covers/originals/` pools still undergo preparation and validation, even if an image is used only in Fragments. Disabling deletes no files; re-enabling restores Fragment image processing.
-
-**Version note:** Disabled-content image isolation requires 0.36.1 or later; 0.36.0 does not include it. Do not assume older versions provide this behavior.
 
 <a id="page-size"></a>
 

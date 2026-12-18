@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 初次設定先讀[讓讀者留下評論](/zh-hant/blog/starter-guide-4-giscus-comments/)，其中包含儲存庫準備和參數獲取。設定檔案位置見[安裝與網站資訊](/zh-hant/blog/starter-guide-1-configure-your-site/)，其他模組從[設定字典總入口](/zh-hant/blog/config-reference/)進入。
 
-公共設定寫在 src/site.config.ts 的 theme.comments 中；評論預設關閉。下面列主題套件預設值，不以 demo 已連線的個人儲存庫為準。ID 和儲存庫參數會寫入頁面，是公開連線資訊，不要把 GitHub 瀏覽令牌或其他秘密填進去。
+公共設定寫在 src/settings/theme.ts 的 theme.comments 中；評論預設關閉。下面列主題套件預設值，不以 demo 已連線的個人儲存庫為準。ID 和儲存庫參數會寫入頁面，是公開連線資訊，不要把 GitHub 瀏覽令牌或其他秘密填進去。
 
 <a id="controls"></a>
 
@@ -108,7 +108,7 @@ strict 為 '1' 時，Giscus 使用討論內文中的標題哈希做嚴格匹配�
 
 ## 可合併的設定範例
 
-合併進 src/site.config.ts 現有 defineThemeConfig({...})，保留 import、export 和其他個人設定，不重複建立 theme。四個連線值必須從你自己的 Giscus 設定獲取；下方佔位值只能說明結構，不能用於線上驗證。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ### 文章評論按路徑分開
 

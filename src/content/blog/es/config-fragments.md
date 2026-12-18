@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Para publicar, lee [publicar un fragment](/es/blog/starter-guide-5-fragments/). Esta página es una referencia de campos. Consulta ubicación de configuración en [instalación](/es/blog/starter-guide-1-configure-your-site/) y todos los módulos en el [índice](/es/blog/config-reference/).
 
-Los valores son del paquete del tema, no del demo. Combina en `defineThemeConfig({...})` de `src/site.config.ts` sin duplicar theme/i18n.
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ## Localizar el ajuste
 
@@ -36,8 +36,6 @@ Los valores son del paquete del tema, no del demo. Combina en `defineThemeConfig
 Primera página `/<locale>/fragments/`; después `/<locale>/fragments/2/`, sin añadir `/1/` manual. Activa antes el idioma; consulta [idiomas](/es/blog/starter-guide-languages/).
 
 Con `theme.fragments.enabled: false`, dev, build y prepare-covers/doctor omiten referencias de imágenes del contenido de Fragments. No exigen originales ni derivados de imágenes incluidas únicamente por esas referencias. Las referencias de portada y los conjuntos `src/assets/blog/default-covers/` y `src/assets/blog/covers/originals/` siguen preparándose y validándose, aunque una imagen se use solo en Fragments. No se borran archivos; reactivar restablece el procesamiento de Fragments.
-
-**Nota de versión:** El aislamiento de imágenes al desactivar requiere 0.36.1 o posterior; no está en 0.36.0. No lo supongas disponible en versiones anteriores.
 
 <a id="page-size"></a>
 

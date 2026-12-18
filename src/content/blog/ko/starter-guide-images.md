@@ -8,10 +8,6 @@ updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**버전 안내:** build와 CI doctor의 자동 이미지 준비는 0.36.2부터 지원합니다. 0.36.1에서는 dev 또는 `prepare-covers`로 먼저 준비하세요.
-
-이 글은 입문 가이드의 3 / 8편입니다. [전체 가이드 순서](/ko/blog/starter-guide-1-configure-your-site/#tutorial-order) · [필드별 설정 사전](/ko/blog/config-reference/).
-
 여러 크기의 이미지를 직접 만들거나 글의 링크를 생성 파일 이름으로 바꿀 필요는 없습니다. 원본을 넣고 글이나 Fragment에서 참조한 다음 로컬 개발 서버가 필요한 반응형 파일을 준비하도록 하면 됩니다.
 
 이 글은 starter의 기본 `src/`, `public/` 디렉터리를 기준으로 설명합니다. 먼저 이미지 용도를 구분하세요.
@@ -90,8 +86,6 @@ heroImage: ../../../assets/blog/covers/originals/my-cover.jpg
 ## 4. Fragments에 이미지 추가하기
 
 `theme.fragments.enabled: false`이면 dev, build, prepare-covers/doctor가 Fragments 본문의 이미지 참조를 건너뜁니다. 해당 참조만으로 처리 대상이 되는 이미지는 원본이나 파생 파일이 없어도 됩니다. 다만 글 표지 참조와 `src/assets/blog/default-covers/`, `src/assets/blog/covers/originals/` 이미지 풀은 Fragments 전용 이미지라도 준비와 검증을 계속합니다. 파일을 삭제하지 않으며 다시 켜면 Fragments 이미지 처리를 재개합니다.
-
-**버전 안내:** 비활성 콘텐츠의 이미지 격리는 0.36.1부터 제공하며 0.36.0에는 없습니다. 이전 버전에서 지원한다고 가정하지 마세요.
 
 원본을 `public/images/fragments/my-photo.png`에 넣고 기존 Fragment Markdown 본문에 씁니다.
 
@@ -195,12 +189,11 @@ ogImage: ./share.png
 
 ### 전용 이미지가 없는 페이지의 기본 이미지 설정하기
 
-`src/site.config.ts`의 기존 최상위 `site`에 합치세요.
+`src/settings/site.ts`의 기존 최상위 `site`에 합치세요.
 
 ```ts
-site: {
-  ogImage: '/images/site-share.jpg',
-},
+// src/settings/site.ts → site
+ogImage: '/images/site-share.jpg',
 ```
 
 먼저 `public/images/site-share.jpg`에 파일을 넣으세요. `site.ogImage`도 HTTPS 이미지 주소를 지원합니다. 생략하거나 비우면 테마 내장 1200×630 기본 이미지를 사용합니다. 여기에는 글 상대 경로를 쓸 수 없습니다.
@@ -212,7 +205,7 @@ site: {
 3. `theme.socialImage.enabled`를 껐을 때의 글 `heroImage`.
 4. 페이지에 전용 이미지가 없을 때의 `site.ogImage`, 마지막으로 테마 내장 기본 이미지.
 
-자동 생성을 켜면 글과 프래그먼트 상세 페이지마다 공유 카드가 생깁니다. 본문 이미지는 카드를 바꾸지 않습니다. 별도 공유 이미지를 요청할 때만 `ogImage`를 설정하거나 변경하세요. `#ID`가 붙은 목록 링크에는 목록 카드가 표시됩니다.
+[`Fragments` · `ogImage`](/ko/blog/config-fragments/#content-fields)
 
 로컬 `ogImage`와 `site.ogImage` 파일에서 공유용 1200×630 JPEG를 별도로 생성합니다. 원본과 외부 HTTPS 주소는 그대로 유지됩니다. 전체 이미지를 가운데 배치하고 여백은 흐린 배경으로 채웁니다. 압축 목표는 500 KB 이하이며 애니메이션은 첫 프레임만 사용합니다.
 

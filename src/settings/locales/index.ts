@@ -12,8 +12,7 @@ import { ru } from './ru';
 // All nine package locales start enabled. Use meta.enabled:false in a language file to disable it.
 // Omitting an entry does not disable that language. The default language is always enabled.
 export const i18n = {
-  defaultLocale: 'en',
-  routing: { defaultLocalePrefix: 'always' },
+  // Example override: defaultLocale: 'ja',
   locales: {
     en: en,
     zh: zh,

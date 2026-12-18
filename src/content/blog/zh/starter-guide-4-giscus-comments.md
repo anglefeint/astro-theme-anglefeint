@@ -8,8 +8,6 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-本篇是入门教程的第 6 / 8 篇。[查看完整教程顺序](/zh/blog/starter-guide-1-configure-your-site/#tutorial-order) · [按字段查配置字典](/zh/blog/config-reference/)。
-
 Anglefeint 使用 Giscus 提供评论，默认关闭。文章和碎片可以分别开启，评论与反应保存在你配置的 GitHub Discussions 中，不需要给静态博客额外部署评论数据库。
 
 先完成一次仓库配置，再决定是否共享译文讨论即可。不要为了添加评论修改文章模板，也不需要给每篇文章粘贴 script。
@@ -38,19 +36,18 @@ Anglefeint 使用 Giscus 提供评论，默认关闭。文章和碎片可以分�
 
 ## 2. 先开启普通文章评论
 
-在 `src/site.config.ts` 的现有 `defineThemeConfig({...})` 对象中合并：
+在 `src/settings/theme.ts` 中修改已有的 `theme` 对象。
 
 ```ts
-theme: {
-  comments: {
-    enabled: true,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-    mapping: 'pathname',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  enabled: true,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
+  mapping: 'pathname',
+  lang: '',
 },
 ```
 
@@ -103,16 +100,15 @@ doctor 包含检查和构建，成功后无需紧接着重复运行 build。prev
 希望中文与英文译文共用讨论，但不同文章各自独立时，保留真实的仓库／分类字段，并将映射部分合并为：
 
 ```ts
-theme: {
-  comments: {
-    // 保留 enabled: true 和自己的 repo、repoId、category、categoryId。
-    shareAcrossLocales: true,
-    mapping: 'specific',
-    term: '',
-    number: '',
-    strict: '1',
-    lang: '',
-  },
+// src/settings/theme.ts → theme
+comments: {
+  // 保留 enabled: true 和自己的 repo、repoId、category、categoryId。
+  shareAcrossLocales: true,
+  mapping: 'specific',
+  term: '',
+  number: '',
+  strict: '1',
+  lang: '',
 },
 ```
 
@@ -135,18 +131,17 @@ theme: {
 如果只想让碎片接受评论，填写同一组仓库／分类信息，再设置：
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    enabled: false,
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  enabled: false,
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

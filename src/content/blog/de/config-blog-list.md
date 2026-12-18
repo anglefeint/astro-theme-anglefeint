@@ -8,13 +8,11 @@ updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**Versionshinweis:** Die strenge `blogPageSize`-Prüfung erfordert mindestens 0.36.1 und fehlt in 0.36.0. Verwende auch in älteren Versionen eine sinnvolle positive Ganzzahl.
-
 [Zurück zum Gesamtverzeichnis](/de/blog/config-reference/). Hier geht es um Blogarchiv, Tagverzeichnis, Artikel eines Tags und gemeinsame Seiteneinteilung. Maßgeblich ist der aktuelle Code, nicht Artikelzahlen oder Farben der Demo.
 
 Der chinesische Blog liegt unter `/zh/blog/`, Seite 2 unter `/zh/blog/2/`, das Tagverzeichnis unter `/zh/tags/`. Verwende erzeugte Links zu einzelnen Tags. Andere Sprachen ersetzen zh. Der Startseitenmodus entfernt diese Sprachpräfixe nicht.
 
-Vereinige TypeScript-Beispiele mit bestehendem defineThemeConfig in `src/site.config.ts`. Ändere vorhandene theme-, i18n- oder pagination-Felder und erhalte andere Werte, ohne Objekte zu verdoppeln.
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ## 1. Artikel je Seite
 
@@ -23,14 +21,14 @@ Vereinige TypeScript-Beispiele mit bestehendem defineThemeConfig in `src/site.co
 ### `theme.blogPageSize`
 
 - **Typ:** `number`.
-- **Theme-Standard:** `10`.
 - **Wirkung:** Gemeinsame Artikelanzahl pro Blogarchiv- und Taglistenseite. Zuerst Sprachfilter, dann pubDate absteigend.
 - **Status:** wirksam.
 - **Grenzen:** Muss eine positive sichere Ganzzahl sein. 0, negative Zahlen, Brüche, NaN, Infinity und Werte außerhalb des sicheren Ganzzahlbereichs führen beim Auflösen der Konfiguration ausdrücklich zu einem Fehler. Keine Abrundung oder Rücksetzung auf den Standard; 0 deaktiviert die Paginierung nicht.
 - **Umfang:** Weder Startseitenartikel noch Fragments betroffen; das Tagverzeichnis selbst wird hiermit nicht paginiert.
 
 ```ts
-theme: { blogPageSize: 12 },
+// src/settings/theme.ts → theme
+blogPageSize: 8,
 ```
 
 Ohne Blogartikel entsteht trotzdem Seite 1. Bei nur einer Seite gibt es keine Pagination-Komponente. Größenänderungen brauchen Build und Deployment. Höhere alte Seiten können verschwinden, ohne automatische Weiterleitung.

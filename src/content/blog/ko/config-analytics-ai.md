@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 첫 배포는 [배포 가이드](/ko/blog/starter-guide-deployment/)를 읽으세요. 통계 ID 취득과 공개 텍스트 용도를 안내합니다. 설정 위치는 [설치와 사이트 정보](/ko/blog/starter-guide-1-configure-your-site/), 다른 모듈은 [설정 사전 시작 페이지](/ko/blog/config-reference/)에 있습니다.
 
-두 설정은 `src/site.config.ts` 최상위에서 site, theme와 같은 수준에 있습니다. analytics는 방문 통계, aiReadableContent는 공개 사이트 보충 문구입니다. 서로 독립적이므로 통계에 AI 보충을 넣거나 공개 텍스트에 통계 ID를 넣을 필요는 없습니다.
+`analytics` → `src/settings/site.ts` · `aiReadableContent` → `src/site.config.ts`
 
 <a id="analytics"></a>
 
@@ -24,18 +24,17 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 GA4 웹 데이터 스트림의 Measurement ID입니다. 숫자 속성 ID, GTM 컨테이너 ID, 옛 UA ID, API 키가 아닙니다. 예시는 형식만 보여 주므로 실제 값을 넣으세요. 고정 길이를 요구하지 않으며 온라인으로 스트림의 유효성을 확인하지 않습니다. “정규식 통과”는 “통계 수신”이 아닙니다.
 
 ```ts
-analytics: {
-  googleAnalyticsId: 'G-XXXXXXXXXX',
-},
+// src/settings/site.ts → analytics
+googleAnalyticsId: 'G-XXXXXXXXXX',
 ```
 
 끄려면 합치세요.
 
 ```ts
-analytics: { googleAnalyticsId: '' },
+googleAnalyticsId: '',
 ```
 
-기존 `defineThemeConfig({...})`에 합치고 analytics를 중복 생성하지 마세요. 하나의 ID를 공용 프레임워크의 모든 언어 페이지에 사용하며 언어·페이지별 ID 필드는 없습니다.
+`analytics.googleAnalyticsId` → `src/settings/site.ts`
 
 ### 언제 로드하나요?
 

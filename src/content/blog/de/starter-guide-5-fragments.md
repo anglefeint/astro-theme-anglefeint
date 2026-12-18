@@ -8,25 +8,18 @@ updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-Ab 0.38.0 zeigen unterstützte Browser neben Kopieren auch systemweites Teilen, meist mit HTTPS. Beide verwenden wie der Datumslink die stabile `#ID`-URL der Feed-Wurzel, auch auf nummerierten Seiten. Geteilt wird der Fragmenttitel oder der Website-Titel; die Vorschau bleibt die des Feeds. Abbrechen bleibt still, andere Fehler verweisen auf Kopieren. Kein SDK, keine Kontoverknüpfung und kein neuer Schalter. Texte: `messages.linkActions.share/shareFailed`; bestehende Kopiertexte bleiben erhalten.
-
-Dies ist Teil 4 von 8 der Einführung. [Reihenfolge aller Tutorials](/de/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Konfiguration nach Feldern](/de/blog/config-reference/).
-
 Für einen Gedanken, ein Bild oder ein Stück Code brauchst du keinen vollständigen Artikel. Fragments ordnet solche Inhalte zeitlich in einer eigenen Liste und bietet auf der Startseite eine Vorschau aktueller Einträge.
-
-Dieses Tutorial gilt für den integrierten Starter. Fehlen in einem vorhandenen Projekt Befehle oder Funktionen, aktualisiere es zuerst nach [Blog installieren und eigene Angaben eintragen](/de/blog/starter-guide-1-configure-your-site/).
 
 ## 1. Fragment-Liste aktivieren
 
-Öffne `src/site.config.ts` und vereinige `fragments` mit dem vorhandenen `theme`. Ergänze oder ändere dessen Felder, statt gleichnamige Objekte doppelt anzulegen:
+Bearbeite das Objekt `theme` in `src/settings/theme.ts`.
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    pageSize: 20,
-    comments: { enabled: false },
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  pageSize: 20,
+  comments: { enabled: false },
 },
 ```
 
@@ -51,14 +44,6 @@ Ohne `--locales` oder `ANGLEFEINT_LOCALES` erzeugt der Befehl Gerüste desselben
 Für nur Chinesisch verwende alternativ `npm run new-fragment -- --locales zh`, für mehrere Sprachen `--locales en,zh`. Wähle eine passende Variante, führe nicht alle aus. Die Befehle aktivieren keine Sprachen. Entferne unfertige fremdsprachige Gerüste vor der Veröffentlichung aus dem Fragment-Verzeichnis.
 
 **Jeder Aufruf erstellt ein neues Fragment.** Für bestehende Inhalte bearbeite die Originaldatei, statt den Erstellungsbefehl erneut aufzurufen. Ein Slug ist nicht nötig und vorhandene Dateien werden nicht überschrieben.
-
-Der aktuelle Starter enthält `new-fragment`. Fehlt das Skript in einem älteren Projekt, prüfe zuerst das Upgrade und verwende dann die Projekt-CLI:
-
-```bash
-npx @anglefeint/astro-theme new-fragment
-```
-
-Dies ersetzt den vorherigen Befehl. Führe nicht beide aus, um vermeintlich denselben Eintrag zu erstellen.
 
 ## 3. Platzhaltertext ersetzen, ID erhalten
 
@@ -86,7 +71,7 @@ Ergänze für einen Titel etwa `title: 'Ein kleiner Fortschritt'` im selben fron
 
 Die Liste sortiert nach `pubDate` absteigend und bei gleicher Zeit nach ID, nicht Dateinamen. Angezeigt wird UTC, möglicherweise abweichend von deiner lokalen Zeit. Nur Text oder Dateiname zu ändern ändert weder Kommentar- noch Freigabeidentität. Datumsänderungen beeinflussen Reihenfolge und Seite.
 
-**Erhalte veröffentlichte IDs.** Doppelte IDs innerhalb einer Sprache sind Fehler. Verschiedene Fragments dürfen sie nicht wiederverwenden. Alte UUIDs und lange IDs entsprechen nicht dem aktuellen Format. Sichere Originalinhalte vor einer Kompatibilitätsanpassung; das Theme migriert alte IDs, Links und Kommentare nicht automatisch. Massenänderungen von IDs sind keine gewöhnliche Dateiaufräumaktion.
+**Erhalte veröffentlichte IDs.** Doppelte IDs innerhalb einer Sprache sind Fehler. Verschiedene Fragments dürfen sie nicht wiederverwenden.
 
 Gesammelt werden nur `.md`-Dateien unter `src/content/fragments/`, keine `.mdx`. Es gibt keine Filter für Entwürfe oder zukünftige Daten: `draft: true` und zukünftige Zeiten verstecken nichts. Nicht öffentliche Inhalte gehören außerhalb dieses Ordners.
 
@@ -116,8 +101,6 @@ Bei global aktivierter Mathematik funktionieren `$x_1$` inline und eigenständig
 
 Normale Aufrufe von dev, build und doctor, auch in CI, verwenden korrekte Bildvarianten wieder und ergänzen oder reparieren fehlende, veraltete oder veränderte Dateien automatisch. Committe Inhalte und referenzierte Originalbilder. Das Committen von `src/assets/blog/covers/manifest.json` und `generated/` wird zur Wiederverwendung empfohlen, ist aber keine Voraussetzung für die automatische Vorbereitung. Fehlende Originale, unsichere Pfade und ungültige Eingaben führen weiterhin zu Fehlern. Vergiss keine referenzierten Originalbilder.
 
-**Versionshinweis:** Die automatische Bildvorbereitung bei normalen Builds und doctor in CI erfordert mindestens 0.36.2. Führe mit 0.36.1 zuerst dev oder `prepare-covers` aus, um Bildvarianten vorzubereiten. Explizites `prepare-covers --check` und Konfigurations-Sync bleiben schreibgeschützt.
-
 ## 5. Startseitenvorschau und Seiteneinteilung
 
 Bei aktivierten Fragmenten mit Inhalten der aktuellen Sprache zeigt der Startseiten-Avatar zunächst die neuesten sechs Einträge. Die Vorschau blättert in Sechserseiten: Pfeile verwenden oder eine Seitenzahl eingeben und Enter beziehungsweise das Rückpfeil-Symbol anklicken. Ein blinkender Blockcursor zeigt die Bearbeitbarkeit; bei Eingabe wird der native Cursor verwendet, bei reduzierter Bewegung bleibt die Dekoration statisch. Alle → öffnet die vollständige Liste. Weitere Seiten werden bei Bedarf geladen und für den Besuch zwischengespeichert; Fehler lassen vorhandene Inhalte stehen. Ohne JavaScript bleiben erste Vorschau und Listenlink nutzbar, die Seitensteuerung ist verborgen.
@@ -127,8 +110,6 @@ Die Vorschau begrenzt Text, erstes Bild und ersten Codeauszug; Einträge öffnen
 ## 6. Ein Fragment teilen
 
 Jedes Fragment erhält aus derselben Markdown-Datei eine eigene Seite. Datum und Kopieren/Teilen verwenden `https://your-domain.example/de/fragments/q8Lm3XzP/`; Domain, Sprache und ID ersetzen. Die Seite zeigt die vollständige Karte, einen Link zurück zur Liste und dieselbe Diskussion. Neue Beiträge oder eine andere Seitengröße ändern die URL nicht. Titel bleiben optional; Suchmetadaten stammen ersatzweise aus dem Text. Hreflang enthält nur vorhandene Übersetzungen derselben ID; fehlende Sprachen führen im Menü zur Liste. Eigene Canonical-URLs und Sitemap-Einträge garantieren keine Indexierung.
-
-Alte `/de/fragments/#q8Lm3XzP`-Links und Startseitenvorschauen bleiben gültig. Seitenübergreifende Hash-Sprünge benötigen JavaScript, direkte Detail-Links nicht. Gelöschte IDs liefern 404. Das Vorschaubild bleibt der Website-/Theme-Standard; bei Kopierfehlern erscheint eine auswählbare URL.
 
 ## 7. Übersetzungen desselben Fragments ergänzen
 
@@ -149,17 +130,16 @@ Für eine spätere englische Fassung eines chinesischen Fragments kopiere die Or
 Zum reinen Notieren können Kommentare aus bleiben. Bereite bei Bedarf nach dem [Giscus-Tutorial](/de/blog/starter-guide-4-giscus-comments/) ein öffentliches Repository, Discussions, die Giscus-App und eine Kategorie vor. Trage die echten IDs in die vorhandene Konfiguration ein:
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

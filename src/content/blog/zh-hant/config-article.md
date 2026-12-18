@@ -12,19 +12,13 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 文章與 Fragments 提供獨立的複製和分享按鈕。複製使用文章 canonical 網址或片段穩定連結，成功顯示勾號，剪貼簿不可用時提供手動複製欄位。分享優先開啟系統面板，不支援時展開平台連結；取消原生分享不報錯，主題不需要 SDK 或帳號綁定。
 
-在 `src/site.config.ts` 中，`theme.sharing.platforms` 決定備援選單的平台與順序，預設為 `['x', 'telegram', 'email']`。至少保留一項；重複或未知值會使設定驗證失敗。此清單不改變原生分享或獨立複製按鈕。請將範例合併至既有 theme 物件。選單文案為 `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`，既有複製及分享回饋仍有效。
+在 `src/settings/theme.ts` 中，`theme.sharing.platforms` 決定備援選單的平台與順序，預設為 `['x', 'telegram', 'email']`。至少保留一項；重複或未知值會使設定驗證失敗。此清單不改變原生分享或獨立複製按鈕。請將範例合併至既有 theme 物件。選單文案為 `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`，既有複製及分享回饋仍有效。
 
 ```ts
-defineThemeConfig({
-  theme: {
-    sharing: { platforms: ['x', 'telegram', 'email'] },
-  },
-});
+sharing: { platforms: ['x', 'telegram', 'email'] },
 ```
 
-**版本說明：** 即時回應減少動態效果，以及作者與自動分享圖鍵一致性的修正，從 0.36.1 起提供，0.36.0 未包含。
-
-[返回設定字典總入口](/zh-hant/blog/config-reference/)。先確認欄位寫在哪個檔案：全站功能與文字放在 `src/site.config.ts`，單篇標題、日期、圖片和統計放在 Markdown／MDX 頂部的 frontmatter。不要把兩者互換。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 本文基于包提供的標準文章路由。它為啟用語言生成文章頁，依實際內容提供目錄、統計、譯文連結及最多三篇其他文章；自訂直接呼叫 BlogPost 的頁面需要自己傳入相應組件屬性，不能期待它自動具有所有路由行為。
 

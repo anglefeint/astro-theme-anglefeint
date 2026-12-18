@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Для первой записи прочитайте [публикацию заметки](/ru/blog/starter-guide-5-fragments/); здесь справочные поля. Установка и файл — в [первом руководстве](/ru/blog/starter-guide-1-configure-your-site/), остальные модули — в [общем справочнике](/ru/blog/config-reference/).
 
-Стандарты относятся к пакету, не текущему demo. Объединяйте фрагменты с существующим `defineThemeConfig({...})` в `src/site.config.ts` без повторных theme/i18n.
+[Файлы настроек](/ru/blog/config-reference/#settings-files)
 
 ## Найдите нужную область
 
@@ -36,8 +36,6 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 Первая страница — `/<locale>/fragments/`, далее `/<locale>/fragments/2/` и т. д.; `/1/` не добавляйте. Язык должен быть включён: [языковое руководство](/ru/blog/starter-guide-languages/).
 
 При `theme.fragments.enabled: false` dev, build и prepare-covers/doctor пропускают ссылки на изображения в тексте Fragments. Для изображений, включённых в обработку только этими ссылками, оригиналы и производные файлы больше не требуются. Ссылки на обложки и пулы `src/assets/blog/default-covers/`, `src/assets/blog/covers/originals/` по-прежнему обрабатываются и проверяются, даже если изображение используется только в Fragments. Файлы не удаляются; повторное включение возобновляет обработку Fragments.
-
-**Примечание о версии:** Изоляция изображений при отключении доступна с 0.36.1 и отсутствует в 0.36.0. Не считайте её доступной в старых версиях.
 
 <a id="page-size"></a>
 

@@ -4,7 +4,7 @@ title: 'Konfigurationsverzeichnis: Decoder'
 subtitle: 'Seitenschalter, Text- und Aufgabentexte sowie weiterführende Lesekarten.'
 description: 'Alle Decoder-Felder mit Typen, Vorgaben, vollständigen Standardkarten und Grenzen lokaler Verarbeitung.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -29,8 +29,6 @@ Den Konfigurationsort erklärt [Installation](/de/blog/starter-guide-1-configure
 | Lesekarten und Würdigung        | Ja                        | Nein                                             |
 | Gemeinsame Werkzeugtexte        | messages.decoder          | messages.decoder                                 |
 | Titel und Einstiege             | messages.decoderPage usw. | About sidebar.decryptor / modals.decryptor.title |
-
-Alte About-header, keysLabel, currentPassphraseLabel, masterKeyLabel und transientKeyLabel bleiben typakzeptiert, werden aber nicht gelesen, siehe [About-Werkzeugfelder](/de/blog/config-about/#modal-fields). Änderungen wirken hier nicht.
 
 <a id="text-messages"></a>
 
@@ -202,7 +200,7 @@ Alle Standardkarten in tatsächlicher Reihenfolge; leere Autor-/Jahreswerte sind
 
 ## Beispiel zum Vereinigen
 
-Vereinige mit bestehendem `defineThemeConfig({...})` in `src/site.config.ts`. Erhalte import, export und persönliche Werte ohne doppeltes theme/i18n. Das Beispiel ändert nur Deutsch; andere Sprachen folgen eigenen Werten und Fallbacks, siehe [Sprachentutorial](/de/blog/starter-guide-languages/).
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableDecoderPage: true },
@@ -246,4 +244,4 @@ i18n: {
 - **Netzwerk und Privatsphäre:** Dekodierung lädt kein RPC und keine Eingaben hoch. Module, CSS, Bilder und Website-Statistik können trotzdem Netzwerk brauchen. Lokal bedeutet keine komplette Offline-Seite. Kopieren braucht Browser-Zwischenablage, Export enthält ursprüngliche Ein-/Ausgaben der aktuellen Schritte.
 - **UI-Vorgaben:** Textaufgabe und Autoformat, EVM, Bitcoin Mainnet. Keine defaultTask, defaultFormat, maxSteps, RPC-URL, Chainliste, Beispielliste oder Hintergrundschalter. Reduzierte Bewegung folgt Systemeinstellung.
 
-Alle hier beschriebenen Decoder-Felder haben Verbraucher. Keine zusätzlichen Kompatibilitätsfelder nötig. Alte ungenutzte About-Texte sind gesondert benannt. Texte sind keine Algorithmusparameter. Weitere Module im [Gesamtverzeichnis](/de/blog/config-reference/).
+Texte sind keine Algorithmusparameter. Weitere Module im [Gesamtverzeichnis](/de/blog/config-reference/).

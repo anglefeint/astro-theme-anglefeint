@@ -1,16 +1,16 @@
 ---
 tags: ['anglefeint', 'config']
 title: 'Configuration Reference: About'
-subtitle: 'Profile content, contact links, tool panels, window controls and current compatibility fields.'
-description: 'Types, defaults, examples and limitations for About content and messages, including unused legacy decoder labels and fallback-only fields.'
+subtitle: 'Profile content, contact links, tool panels and window controls.'
+description: 'Configure About content, tool panels and effects with examples and defaults.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 To replace your introduction, start with [Customize pages and features](/en/blog/starter-guide-3-comments-about-and-theme-toggles/). For installation and the config location, see the [first tutorial](/en/blog/starter-guide-1-configure-your-site/). Other modules are in the [configuration index](/en/blog/config-reference/).
 
-About does not read its body from a Markdown article. Content lives in `i18n.locales.<locale>.about` in `src/site.config.ts`; page and section headings live in that language's `messages.about`. Defaults below are package defaults, not the demo author's profile.
+About does not read its body from a Markdown article. Content lives in `i18n.locales.<locale>.about` in `src/settings/locales/<code>.ts`; page and section headings live in that language's `messages.about`. Defaults below are package defaults, not the demo author's profile.
 
 <a id="page-enabled"></a>
 
@@ -85,23 +85,16 @@ Strings have no universal length or URL-format validation: enter suitable short 
 
 ### Tool dialogs
 
-| Field                                     | Type     | Simplified Chinese / English defaults                  | Status, purpose and limits                                                                                                                | Example value                               |
-| ----------------------------------------- | -------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                     | Unused compatibility field; DL Data now has an independent page.                                                                          | `"Data transfer"`                           |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                      | Unused compatibility field; DL Data now has an independent page.                                                                          | `"Demo data"`                               |
-| `modals.ai.title`                         | string   | `"AI"`                                                 | Conditional: AI text-panel title.                                                                                                         | `"Tools and workflows"`                     |
-| `modals.ai.lines`                         | string[] | See [array defaults](#array-defaults): modals.ai.lines | Conditional: static plain text joined with line breaks, without an AI request. Empty arrays leave an empty pre but the panel still opens. | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                   | Conditional: current decoder dialog title; still consumed.                                                                                | `"Local decoder"`                           |
-| `modals.decryptor.header`                 | string   | `"Calculating Hashes"`                                 | Currently unused: old calculator body text, not read by DecoderForm.                                                                      | `"Calculating"`                             |
-| `modals.decryptor.keysLabel`              | string   | `"keys tested"`                                        | Currently unused; does not change the current decoder.                                                                                    | `"Keys tried"`                              |
-| `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                                | Currently unused; does not change the current decoder.                                                                                    | `"Current passphrase"`                      |
-| `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                         | Currently unused; does not change the current decoder.                                                                                    | `"Master key"`                              |
-| `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                      | Currently unused; does not change the current decoder.                                                                                    | `"Transient key"`                           |
-| `modals.help.title`                       | string   | `"Help"`                                               | Guide title                                                                                                                               | `"Site guide"`                              |
-| `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                               | Conditional: keyboard statistics heading; empty strings fall back to built-in English.                                                    | `"Typing statistics"`                       |
-| `modals.help.typedPrefix`                 | string   | `"You typed:"`                                         | Conditional: typed-character count prefix; empty strings fall back to built-in English.                                                   | `"Typed:"`                                  |
-| `modals.help.typedSuffix`                 | string   | `"characters"`                                         | Conditional: typed-character count suffix; empty strings fall back to built-in English.                                                   | `"characters"`                              |
-| `modals.allScripts.title`                 | string   | `"/root/bash/scripts"`                                 | Conditional: article-directory dialog title, independent of scriptsPath; not synchronized automatically.                                  | `"Article directory"`                       |
+| Field                     | Type     | Simplified Chinese / English defaults                  | Status, purpose and limits                                                                                                                | Example value                               |
+| ------------------------- | -------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`         | string   | `"AI"`                                                 | Conditional: AI text-panel title.                                                                                                         | `"Tools and workflows"`                     |
+| `modals.ai.lines`         | string[] | See [array defaults](#array-defaults): modals.ai.lines | Conditional: static plain text joined with line breaks, without an AI request. Empty arrays leave an empty pre but the panel still opens. | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                   | Conditional: current decoder dialog title; still consumed.                                                                                | `"Local decoder"`                           |
+| `modals.help.title`       | string   | `"Help"`                                               | Guide title                                                                                                                               | `"Site guide"`                              |
+| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                               | Conditional: keyboard statistics heading; empty strings fall back to built-in English.                                                    | `"Typing statistics"`                       |
+| `modals.help.typedPrefix` | string   | `"You typed:"`                                         | Conditional: typed-character count prefix; empty strings fall back to built-in English.                                                   | `"Typed:"`                                  |
+| `modals.help.typedSuffix` | string   | `"characters"`                                         | Conditional: typed-character count suffix; empty strings fall back to built-in English.                                                   | `"characters"`                              |
+| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                                 | Conditional: article-directory dialog title, independent of scriptsPath; not synchronized automatically.                                  | `"Article directory"`                       |
 
 <a id="effect-fields"></a>
 
@@ -216,7 +209,7 @@ These go under `i18n.locales.<locale>.messages`, outside the about content objec
 
 ## A configuration example to merge
 
-Merge into existing `defineThemeConfig({...})` in `src/site.config.ts`, retaining imports, exports and personal settings. Do not duplicate theme or i18n objects.
+[Where to edit settings](/en/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableAboutPage: true },
@@ -259,9 +252,7 @@ The language fallback chain merges recursively from lower to higher priority. Th
 ## Related settings and unavailable controls
 
 - **Navigation and contents:** `i18n.locales.<locale>.messages.nav.about` controls the public About entry and reopening entry after closing the window. Type string; Simplified Chinese default “关于” / English “About”; example “About me”. `messages.blog.toc` names the About contents heading and accessible name: string, Simplified Chinese default “文章目录” / English “On this page”; example “Page contents”. It also affects article contents; see [article messages](/en/blog/config-article/#article-messages).
-- **Full decoder page:** `theme.enableDecoderPage` is boolean, default true. `theme: { enableDecoderPage: false }` disables the standalone Decoder page and full-tool link from the dialog, without disabling the embedded About decoder. Tool internals use `messages.decoder` and `messages.decoderPage`; see the [Decoder reference](/en/blog/config-decoder/). They do not use the five old decryptor body fields above.
+- **Full decoder page:** `theme.enableDecoderPage` is boolean, default true. `theme: { enableDecoderPage: false }` disables the standalone Decoder page and full-tool link from the dialog, without disabling the embedded About decoder. Tool internals use `messages.decoder` and `messages.decoderPage`; see the [Decoder reference](/en/blog/config-decoder/).
 - **Terminal:** `messages.terminal` holds shared interaction messages, independently of `about.effects.backgroundLines`. The terminal is a bounded browser virtual filesystem; configuration cannot authorize local programs. Its sixteen fields, placeholders and unused status are covered in the [terminal reference](/en/blog/config-terminal/).
 - **Windows and animation:** There are no public About-specific panel-size, initially-closed, body-fade, tool-hiding, contents-order, Oracle-renaming or independent shutdown settings. Runtime/local storage manages window state. Without JavaScript the body remains readable, but tools are not guaranteed. Body text is visible immediately without a scroll observer. Runtime handles reduced-motion preferences; this article does not add a switch.
 - **Contact:** About contact is independent of `social.links`. Changing footer social links does not update the About paragraph.
-
-The five old decryptor body fields remain accepted by types but are unused. `backgroundLines` has only a fallback consumer; `modalOutput` is an initial placeholder. These statuses are explicit above. Do not use these fields to configure current tools or change the implementation to match obsolete text.

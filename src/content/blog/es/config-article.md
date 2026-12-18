@@ -12,19 +12,13 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 Los artículos y Fragments tienen botones independientes para copiar y compartir. Se copia la URL canonical o el enlace permanente del Fragment, con confirmación o campo de copia manual. Compartir abre el panel del sistema cuando está disponible; en caso contrario, muestra enlaces a plataformas. Cancelar no muestra errores. El tema no requiere SDK ni cuentas vinculadas.
 
-En `src/site.config.ts`, `theme.sharing.platforms` selecciona los destinos alternativos y su orden. El valor predeterminado es `['x', 'telegram', 'email']`. Debe haber al menos uno; los valores repetidos o desconocidos generan un error de configuración. No cambia el uso compartido nativo ni el botón de copia. Combina el ejemplo con el objeto theme existente. Textos: `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`; se conservan los mensajes de resultado existentes.
+En `src/settings/theme.ts`, `theme.sharing.platforms` selecciona los destinos alternativos y su orden. El valor predeterminado es `['x', 'telegram', 'email']`. Debe haber al menos uno; los valores repetidos o desconocidos generan un error de configuración. No cambia el uso compartido nativo ni el botón de copia. Combina el ejemplo con el objeto theme existente. Textos: `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`; se conservan los mensajes de resultado existentes.
 
 ```ts
-defineThemeConfig({
-  theme: {
-    sharing: { platforms: ['x', 'telegram', 'email'] },
-  },
-});
+sharing: { platforms: ['x', 'telegram', 'email'] },
 ```
 
-**Nota de versión:** La respuesta en vivo al movimiento reducido y la coherencia entre autor y clave de imagen social requieren 0.36.1 o posterior; no están en 0.36.0.
-
-[Vuelve al índice](/es/blog/config-reference/). Distingue archivos: funciones/textos globales en `src/site.config.ts`; títulos, fechas, imágenes y estadísticas individuales en frontmatter Markdown/MDX. No los intercambies.
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 Describe rutas estándar del paquete. En idiomas activos proporcionan índice, estadísticas, traducciones y hasta tres entradas más según contenido. Llamadas BlogPost personalizadas deben aportar props pertinentes, no esperan toda la conducta de rutas automáticamente.
 

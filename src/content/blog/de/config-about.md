@@ -2,15 +2,15 @@
 tags: ['anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: About'
 subtitle: 'Vorstellung, Kontakt, Werkzeugdialoge, Effekte und Seitentexte.'
-description: 'Alle About-Felder einschließlich exakter Standardarrays, Fallbacks und derzeit ungenutzter Kompatibilitätstexte.'
+description: 'Inhalte, Werkzeuge und Effekte der About-Seite mit Beispielen und Standardwerten konfigurieren.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 Für eine eigene Vorstellung lies [Seiten und Funktionen anpassen](/de/blog/starter-guide-3-comments-about-and-theme-toggles/), für Installation und Konfigurationsort [Teil 1](/de/blog/starter-guide-1-configure-your-site/). Andere Module im [Gesamtverzeichnis](/de/blog/config-reference/).
 
-About liest seinen Text nicht aus einem Markdown-Artikel. Inhalte stehen unter `i18n.locales.<Sprachcode>.about` in `src/site.config.ts`, Seiten-/Kapiteltitel unter derselben Sprache in `messages.about`. Vorgaben stammen aus dem Paket, nicht der persönlichen Demo.
+About liest seinen Text nicht aus einem Markdown-Artikel. Inhalte stehen unter `i18n.locales.<Sprachcode>.about` in `src/settings/locales/<code>.ts`, Seiten-/Kapiteltitel unter derselben Sprache in `messages.about`. Vorgaben stammen aus dem Paket, nicht der persönlichen Demo.
 
 <a id="page-enabled"></a>
 
@@ -85,23 +85,16 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 
 ### Werkzeugdialoge
 
-| Feld                                      | Typ      | Standard zh/en                                          | Status, Wirkung und Grenzen                                                                    | Beispiel                                    |
-| ----------------------------------------- | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.dlData.title`                     | string   | `"Downloading..."`                                      | Nur zur Kompatibilität; auf der eigenständigen Seite ungenutzt.                                | `"Datenübertragung"`                        |
-| `modals.dlData.subtitle`                  | string   | `"Critical Data"`                                       | Nur zur Kompatibilität; auf der eigenständigen Seite ungenutzt.                                | `"Demodaten"`                               |
-| `modals.ai.title`                         | string   | `"AI"`                                                  | Bedingt: KI-Textpanel-Titel                                                                    | `"Werkzeuge und Arbeitsabläufe"`            |
-| `modals.ai.lines`                         | string[] | modals.ai.lines unter [Array-Vorgaben](#array-defaults) | Bedingt: statischer Klartext zeilenweise, keine KI. [] ergibt leeres pre, Panel bleibt öffnbar | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`                  | string   | `"Hacker Decryptor"`                                    | Bedingt: aktueller Decoder-Dialogtitel, weiterhin verwendet                                    | `"Lokaler Decoder"`                         |
-| `modals.decryptor.header`                 | string   | `"Calculating Hashes"`                                  | Derzeit ungenutzt: alter Rechnertext, DecoderForm liest nicht                                  | `"Wird berechnet"`                          |
-| `modals.decryptor.keysLabel`              | string   | `"keys tested"`                                         | Derzeit ungenutzt, ändert Decoder nicht                                                        | `"Getestete Schlüssel"`                     |
-| `modals.decryptor.currentPassphraseLabel` | string   | `"Current passphrase:"`                                 | Derzeit ungenutzt, ändert Decoder nicht                                                        | `"Aktuelle Passphrase"`                     |
-| `modals.decryptor.masterKeyLabel`         | string   | `"Master key"`                                          | Derzeit ungenutzt, ändert Decoder nicht                                                        | `"Hauptschlüssel"`                          |
-| `modals.decryptor.transientKeyLabel`      | string   | `"Transient key"`                                       | Derzeit ungenutzt, ändert Decoder nicht                                                        | `"Temporärer Schlüssel"`                    |
-| `modals.help.title`                       | string   | `"Help"`                                                | Titel der Hilfe                                                                                | `"Website-Hilfe"`                           |
-| `modals.help.statsLabel`                  | string   | `"Stats & Achievements"`                                | Bedingt: Statistiküberschrift, leer fällt auf Englisch zurück                                  | `"Eingabestatistik"`                        |
-| `modals.help.typedPrefix`                 | string   | `"You typed:"`                                          | Bedingt: Eingabezählpräfix, leer fällt auf Englisch zurück                                     | `"Eingegeben:"`                             |
-| `modals.help.typedSuffix`                 | string   | `"characters"`                                          | Bedingt: Eingabezählsuffix, leer fällt auf Englisch zurück                                     | `"Zeichen"`                                 |
-| `modals.allScripts.title`                 | string   | `"/root/bash/scripts"`                                  | Bedingt: Artikeldialog-Titel unabhängig von scriptsPath, kein automatisches Mitändern          | `"Artikelverzeichnis"`                      |
+| Feld                      | Typ      | Standard zh/en                                          | Status, Wirkung und Grenzen                                                                    | Beispiel                                    |
+| ------------------------- | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`         | string   | `"AI"`                                                  | Bedingt: KI-Textpanel-Titel                                                                    | `"Werkzeuge und Arbeitsabläufe"`            |
+| `modals.ai.lines`         | string[] | modals.ai.lines unter [Array-Vorgaben](#array-defaults) | Bedingt: statischer Klartext zeilenweise, keine KI. [] ergibt leeres pre, Panel bleibt öffnbar | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                    | Bedingt: aktueller Decoder-Dialogtitel, weiterhin verwendet                                    | `"Lokaler Decoder"`                         |
+| `modals.help.title`       | string   | `"Help"`                                                | Titel der Hilfe                                                                                | `"Website-Hilfe"`                           |
+| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                                | Bedingt: Statistiküberschrift, leer fällt auf Englisch zurück                                  | `"Eingabestatistik"`                        |
+| `modals.help.typedPrefix` | string   | `"You typed:"`                                          | Bedingt: Eingabezählpräfix, leer fällt auf Englisch zurück                                     | `"Eingegeben:"`                             |
+| `modals.help.typedSuffix` | string   | `"characters"`                                          | Bedingt: Eingabezählsuffix, leer fällt auf Englisch zurück                                     | `"Zeichen"`                                 |
+| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                                  | Bedingt: Artikeldialog-Titel unabhängig von scriptsPath, kein automatisches Mitändern          | `"Artikelverzeichnis"`                      |
 
 <a id="effect-fields"></a>
 
@@ -216,7 +209,7 @@ Unter `i18n.locales.<Sprachcode>.messages`, nicht im about-Inhaltsobjekt. Option
 
 ## Ein Beispiel zum Vereinigen
 
-Vereinige mit bestehendem `defineThemeConfig({...})` in `src/site.config.ts`, erhalte import, export und persönliche Werte. Kein doppeltes theme/i18n.
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableAboutPage: true },
@@ -259,9 +252,7 @@ Konfiguration wird entlang der Sprachkette von niedriger zu hoher Priorität rek
 ## Verwandte und nicht verfügbare Einstellungen
 
 - **Navigation und Verzeichnis:** `i18n.locales.<Sprachcode>.messages.nav.about` steuert öffentlichen Einstieg und Wiederöffnen nach Schließen. string, Standard vereinfachtes Chinesisch „关于“/Englisch „About“, etwa „Über mich“. `messages.blog.toc` steuert Verzeichnistitel und zugänglichen Namen: string, „文章目录“/„On this page“, etwa „Seiteninhalt“. Gilt auch für Artikel, siehe [Artikeltexte](/de/blog/config-article/#article-messages).
-- **Vollständiger Decoder:** `theme.enableDecoderPage` ist boolean, Standard true. `theme: { enableDecoderPage: false }` entfernt eigenständige Seite und Dialoglink zum vollständigen Tool, nicht den eingebetteten About-Decoder. Interne Texte verwenden messages.decoder/messages.decoderPage im [Decoder-Verzeichnis](/de/blog/config-decoder/), nicht die fünf alten decryptor-Textfelder.
+- **Vollständiger Decoder:** `theme.enableDecoderPage` ist boolean, Standard true. `theme: { enableDecoderPage: false }` entfernt eigenständige Seite und Dialoglink zum vollständigen Tool, nicht den eingebetteten About-Decoder. Interne Texte verwenden messages.decoder/messages.decoderPage im [Decoder-Verzeichnis](/de/blog/config-decoder/).
 - **Terminal:** messages.terminal ist gemeinsame Interaktionssprache, nicht about.effects.backgroundLines. Das Terminal ist ein begrenztes virtuelles Webdateisystem; Konfiguration autorisiert keine lokalen Programme. Sechzehn Felder, Platzhalter und Status im [Terminalverzeichnis](/de/blog/config-terminal/).
 - **Fenster und Animationen:** Keine öffentlichen About-Panelmaße, Anfangs-Schließzustände, Text-Fade-ins, Werkzeugverstecken, Verzeichnisreihenfolge oder Oracle-Umbenennung/-Einzelschalter. Laufzeit und lokaler Speicher verwalten Fenster. Ohne JavaScript bleibt Text lesbar, Werkzeuge nicht garantiert nutzbar. Text ist sofort sichtbar ohne Scrollobserver. System-Reduced-Motion folgt der Laufzeit, kein neuer Schalter hier.
 - **Kontakt:** About-contact ist unabhängig von social.links. Fußzeilenänderungen ersetzen keine About-Kontakte.
-
-Fünf alte decryptor-Textfelder sind typakzeptiert, aber ungenutzt. backgroundLines hat nur Fallback-Verwendung, modalOutput ist initialer Platzhalter. Konfiguriere aktuelle Werkzeuge nicht über diese Werte und ändere die Implementierung nicht zur Anpassung an alte Texte.

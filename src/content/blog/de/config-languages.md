@@ -160,7 +160,7 @@ Typen, Vorgaben, Validierung und Beispiele unter [KI-Leseergänzungen](/de/blog/
 
 ## Beispiele zum Vereinigen
 
-Vereinige mit bestehendem defineThemeConfig({...}) in src/site.config.ts, erhalte persönliche Werte, ohne i18n zu duplizieren. Die Beispiele mischen weiter rekursiv mit neun Vorgabesprachen. Nur zwei anzugeben schaltet andere nicht aus.
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ### Nur chinesische Seiten
 

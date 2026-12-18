@@ -8,17 +8,9 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
-Esta es la parte 1 de 8. [Consulta el orden completo de los tutoriales](/es/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Busca campos de configuración](/es/blog/config-reference/).
-
-Al terminar, podrás abrir el blog en tu equipo, cambiar el nombre del sitio, la presentación de inicio y los datos de contacto, y localizar dónde escribir tu primera entrada. La música, los comentarios y la personalización de páginas pueden esperar hasta que los necesites.
-
-Si ya tienes un proyecto Anglefeint, modifica ese proyecto. Para actualizar el tema, utiliza «Actualizar un proyecto existente» más abajo; no necesitas instalarlo otra vez.
-
 <a id="tutorial-order"></a>
 
 ## ¿En qué orden debo leer los ocho tutoriales?
-
-Para una primera instalación, sigue este orden. Fragments, los comentarios y los cambios de idioma son opcionales; instalar el blog no exige activarlos. El idioma de la documentación no determina el idioma predeterminado del sitio. Consulta la sección de idiomas cuando quieras cambiarlo. Para buscar un campo concreto después, abre el [índice de configuración](/es/blog/config-reference/).
 
 | Orden | Tutorial                                                                                                 | Qué podrás hacer después                                                                    |
 | ----- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -30,8 +22,6 @@ Para una primera instalación, sigue este orden. Fragments, los comentarios y lo
 | 6     | [Permitir comentarios de lectores](/es/blog/starter-guide-4-giscus-comments/)                            | Conectar Giscus y elegir cómo comparten discusiones las entradas, fragments y traducciones. |
 | 7     | [Ofrecer el blog en más idiomas](/es/blog/starter-guide-languages/)                                      | Elegir idiomas, ajustar las direcciones de inicio y añadir traducciones.                    |
 | 8     | [Publicar el blog en tu dominio](/es/blog/starter-guide-deployment/)                                     | Comprobar los archivos compilados, desplegarlos completos y conectar un dominio.            |
-
-Los enlaces al principio y al final de cada tutorial vuelven aquí para que puedas continuar o buscar un tema concreto.
 
 ## 1. Instalar y abrir el blog
 
@@ -60,9 +50,9 @@ Los ejemplos usan npm. Con pnpm, ejecuta `pnpm install` y `pnpm dev`. Usa un sol
 
 ## 2. Cambiar la información del sitio y los textos de inicio
 
-Los nuevos starters mantienen `src/site.config.ts` como entrada única y separan los valores editables en `src/settings/`. **Empieza por `src/settings/site.ts` para cambiar nombre, autor, dominio y descripción.**
+Edita el objeto `site` en `src/settings/site.ts`.
 
-Edita el objeto `site` ya exportado siguiendo el ejemplo; conserva los imports y la anotación de tipo. Las funciones están en `src/settings/theme.ts`, las redes en `social.ts`, la música en `music.ts` y los textos de idioma, inicio y About en `locales/<locale>.ts`. Los proyectos anteriores pueden seguir editando su sección `site` en `src/site.config.ts`, sin migración.
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ```ts
 export const site = {
@@ -91,14 +81,9 @@ Los campos cumplen estas funciones:
 Configura la presentación visible y la descripción de metadatos bajo el idioma correspondiente. Este ejemplo utiliza el inicio inglés predeterminado del proyecto. Añade o combina `i18n` dentro del objeto existente; si ya está, modifica sus campos:
 
 ```ts
-i18n: {
-  locales: {
-    en: {
-      site: { hero: 'Notes on projects, reading and everyday life.' },
-      messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
-    },
-  },
-},
+// src/settings/locales/en.ts → en
+site: { hero: 'Notes on projects, reading and everyday life.' },
+messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
 ```
 
 `i18n.locales.en.site.hero` controla la presentación visible bajo el título del inicio inglés; `messages.siteDescription` controla la descripción SEO. Poner `''` en el primero vacía la presentación sin borrar el segundo. Sustituye en por otro código de idioma activo para editar sus textos. Esto no cambia el idioma predeterminado ni traduce los demás.
@@ -106,6 +91,7 @@ i18n: {
 El título de inicio usa por defecto el nombre global. Para uno diferente, añade `homeTitle` al mismo `en.site`, conservando `hero`:
 
 ```ts
+// src/settings/locales/en.ts → en
 site: {
   homeTitle: "Lin's Digital Garden",
   hero: 'Notes on projects, reading and everyday life.',
@@ -119,9 +105,8 @@ Este `site` está dentro de `i18n.locales.en`, no en el `site` superior. `homeTi
 Añade o edita `social.links` en el objeto existente y sustituye `yourname` por tu cuenta:
 
 ```ts
-social: {
-  links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
-},
+// src/settings/social.ts → social
+links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }],
 ```
 
 Cada elemento necesita `href` (destino) y `label` (nombre accesible). `icon` es un nombre opcional de icono integrado. Se admiten `github`, `twitter`, `mastodon`, `youtube`, `bluesky`, `linkedin`, `discord`, `telegram`, `instagram`, `facebook`, `whatsapp` y `line`.
@@ -183,8 +168,6 @@ El `doctor` local prepara las imágenes adaptativas ausentes o desactualizadas, 
 
 Para desplegar, usa `npm run build`, salida `dist` y todos sus archivos. Las imágenes locales utilizadas se preparan automáticamente en dev, build y doctor, también en CI: los derivados correctos se reutilizan y solo se regeneran los ausentes, obsoletos o dañados. Conserva los originales; guardar también `src/assets/blog/covers/` permite reutilizarlos sin depender de la caché del alojamiento. Los cambios requieren recompilar y desplegar.
 
-**Nota de versión:** La preparación automática de imágenes durante build y doctor en CI requiere 0.36.2 o posterior. Con 0.36.1, ejecuta primero dev o `prepare-covers` para preparar los derivados. `prepare-covers --check` y la sincronización de configuración siguen siendo comprobaciones de solo lectura.
-
 ## Actualizar un proyecto existente
 
 Omite esta sección en una instalación nueva. En un proyecto existente, guarda primero los cambios, por ejemplo con Git, detén dev y preview y ejecuta desde su raíz original:
@@ -199,13 +182,13 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-El actualizador 0.47.0 admite proyectos independientes de esquema 1 con npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) o Bun (`bun.lock`, con Node.js). Usa un único archivo de bloqueo correspondiente. `--check` solo comprueba. Tras una interrupción, guarda tus cambios y revisa la recuperación antes de confirmarla.
+El actualizador admite proyectos independientes de esquema 1 con npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) o Bun (`bun.lock`, con Node.js). Usa un único archivo de bloqueo correspondiente. `--check` solo comprueba. Tras una interrupción, guarda tus cambios y revisa la recuperación antes de confirmarla.
 
 El actualizador cambia la dependencia del tema y ejecuta doctor sin reescribir entradas, configuración, música, imágenes ni páginas personalizadas. Guarda `package.json` y el archivo de bloqueo correspondiente en `.anglefeint/backups/`; no es una copia completa del sitio. Si falla la instalación o doctor, restaura ambos archivos e intenta reinstalar las dependencias anteriores. Si la restauración también falla, resuelve el error y ejecuta correctamente `npm run doctor`. La salida compilada anterior no se restaura: no publiques `dist/` tras un fallo.
 
 Una incompatibilidad de Node.js, Astro o schema detiene la actualización; las migraciones Astro no son automáticas. `--to` elige una versión explícita compatible del tema, pero no admite bajar automáticamente de versión. Consulta los cambios en [GitHub Releases](https://github.com/anglefeint/astro-theme-anglefeint/releases). Tras actualizar, usa `npm run preview` para revisar el resultado ya compilado y despliega normalmente; no hace falta compilar inmediatamente otra vez.
 
-Los esqueletos copiados anteriores a 0.27 no se actualizan en el mismo directorio. Instala un starter nuevo en otro directorio, conserva el proyecto antiguo, migra entradas y recursos y combina los valores personales en el nuevo `src/site.config.ts`. No copies rutas estándar, adaptadores ni helpers antiguos de defaults/schema/runtime. Comprueba slugs, rutas de idioma, música, imágenes, dominio y alojamiento; completa después las verificaciones locales y el despliegue.
+[UPGRADING.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md)
 
 ## Navegación de tutoriales y diccionario de configuración
 

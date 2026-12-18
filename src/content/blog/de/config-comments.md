@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Für die Einrichtung lies [Lesern Kommentare ermöglichen](/de/blog/starter-guide-4-giscus-comments/) mit Repository-Vorbereitung und Parametern. Den Konfigurationsort erklärt [Installation](/de/blog/starter-guide-1-configure-your-site/), andere Module das [Gesamtverzeichnis](/de/blog/config-reference/).
 
-Gemeinsame Werte stehen unter theme.comments in src/site.config.ts. Kommentare sind standardmäßig aus. Vorgaben stammen aus dem Paket, nicht dem persönlichen Demo-Repository. IDs und Repository-Angaben werden öffentlich im HTML ausgegeben; keine GitHub-Tokens oder Geheimnisse eintragen.
+Gemeinsame Werte stehen unter theme.comments in src/settings/theme.ts. Kommentare sind standardmäßig aus. Vorgaben stammen aus dem Paket, nicht dem persönlichen Demo-Repository. IDs und Repository-Angaben werden öffentlich im HTML ausgegeben; keine GitHub-Tokens oder Geheimnisse eintragen.
 
 <a id="controls"></a>
 
@@ -108,7 +108,7 @@ Ohne Teilen lässt specific mit festem term alle betroffenen Artikel dieselbe Di
 
 ## Beispiele zum Vereinigen
 
-Vereinige mit bestehendem defineThemeConfig({...}) in src/site.config.ts; erhalte import, export und persönliche Werte ohne doppeltes theme. Die vier Verbindungswerte müssen aus deinem Giscus kommen. Platzhalter zeigen nur Struktur und validieren keine Online-Verbindung.
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 ### Artikel nach Pfad trennen
 

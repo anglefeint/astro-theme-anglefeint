@@ -82,7 +82,7 @@ search: false
 
 ### 可合并的配置示例
 
-合并到 src/site.config.ts 现有 defineThemeConfig({...})，保留 import、export 与其他个人配置，不重复创建 theme 或 i18n：
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ```ts
 theme: { search: { enabled: true } },
@@ -140,8 +140,6 @@ preview 使用构建产物；编辑文章、语言元数据、单篇收录开关
 
 | 配置路径或位置                                  | 类型 / 默认值                           | 实际作用与限制、示例                                                                                    | 详细说明                                              |
 | ----------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| theme.homeLatestCount                           | number / 3                              | 首页最新文章数量；如 theme: { homeLatestCount: 5 }。不改变搜索结果批次或文章底部相关文章数量            | [首页数量](/zh/blog/config-home/#latest-count)        |
-| theme.blogPageSize                              | number / 10                             | Blog List 与标签文章列表每页数量；如 theme: { blogPageSize: 8 }。不是搜索结果数量                       | [列表分页](/zh/blog/config-blog-list/#page-size)      |
 | theme.tags.enabled                              | boolean / true                          | 标签入口与标准标签页；如 theme: { tags: { enabled: false } }。关闭不删除文章 tags，也不关闭站内全文搜索 | [标签开关](/zh/blog/config-blog-list/#tags-enabled)   |
 | 文章 frontmatter.tags                           | string[]，可省略 / 未设置               | 用于标签归档与页面标签显示；例值 ['Astro', '随笔']。不参与当前“相关文章”的相关度计算，也不是搜索白名单  | [文章字段](/zh/blog/config-article/#frontmatter)      |
 | `i18n.locales.<语言>.messages.blog.related`     | string / 内置当前语言，中文与英文见下表 | 文章底部相关文章标题，只改文案；例值 '继续阅读'                                                         | [文章文案](/zh/blog/config-article/#article-messages) |

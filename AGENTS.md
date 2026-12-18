@@ -1,14 +1,3 @@
----
-doc_id: starter_agent_guide
-doc_role: user-guide
-doc_purpose: Instructions for AI assistants working on this personal blog.
-doc_scope: [agent-guidance, setup, commands, config]
-update_triggers: [workflow-change, command-change, config-change]
-source_of_truth: true
-depends_on: [README.md]
-sync_targets: [CLAUDE.md, .cursor/rules/00-repo.mdc]
----
-
 # Working on this blog
 
 This is a personal blog built from the Anglefeint starter. Help its owner configure the site, write content and customize pages. Follow the owner's requests, preserve their existing work, and reply in their language.
@@ -32,36 +21,31 @@ The same guides exist under `src/content/blog/<locale>/`. Actual local configura
 | Social links, playlist and DL Data           | `src/settings/social.ts`, `music.ts`, `dl-data.ts`                         |
 | DL Data topics, translations and relations   | `src/settings/dl-data/*.json`                                              |
 | Languages, homepage and About copy           | `src/settings/locales/index.ts` and `<locale>.ts`                          |
-| Unified entry; older single-file setups      | `src/site.config.ts`                                                       |
+| Unified entry      | `src/site.config.ts`                                                       |
 | Articles                                     | `src/content/blog/<locale>/<slug>.md` or `.mdx`                            |
 | Article-relative images                      | Beside the article                                                         |
 | Public images, icons and audio               | `public/`; URLs omit `public`, e.g. `/music/song.mp3`                      |
 | New custom pages                             | `npm run new-page -- projects --theme cyber`, then edit the generated page |
 
-Keep configuration imports/exports. Inspect the entry before editing: new starters assemble user-owned settings modules; older single-file configurations remain valid. Edit the existing object in the matching module instead of declaring duplicate keys in the entry. Resolve defaults only once through defineThemeConfig at the entry; never import that entry back into settings modules. Arrays replace earlier arrays: preserve entries when adding tracks or links. Inspect `.env` and hosting overrides when site identity behaves differently from the file.
+Keep configuration imports/exports. The entry assembles user-owned settings modules. Edit the existing object in the matching module instead of declaring duplicate keys in the entry. Resolve defaults only once through defineThemeConfig at the entry; never import that entry back into settings modules. Arrays replace earlier arrays: preserve entries when adding tracks or links. Inspect `.env` and hosting overrides when site identity behaves differently from the file.
 
 Builds generate llms indexes and article Markdown automatically. Do not add a conflicting public/llms.txt placeholder.
 
 The theme package owns standard routes, configuration defaults/types, i18n, effects and build integrations. Do not copy those implementations into this project or edit node_modules. Use src/site.config.ts and its personal src/settings modules, custom CSS and new custom pages for personal changes. Standard Home, Blog, Tags, About, Decoder, RSS and terminal paths are reserved; choose other paths for custom pages. Public configuration comes from @anglefeint/astro-theme/config.
 
-For 0.48.2 or later, inspect built files locally with `npx @anglefeint/astro-theme@0.48.2 doctor ai --json`. Add `--full` for all indexed documents. Only add `--live` if the owner requests a deployed-site check. Report static WebMCP checks separately from tool execution or actual search indexing. Deploy the generated `_headers` with the site.
+After building, use `npx astro-theme doctor ai --json` for local AI discovery diagnostics. Only use `--live` when the owner explicitly requests a live check. Deploy the complete output, including `_headers`.
 
-When upgrading, read the version notes in the CLI output and summarize relevant choices in the owner's language. From 0.44.1, consult `node_modules/@anglefeint/astro-theme/migrations.json` and the adjacent README if you missed the output. Use `npm run upgrade -- --check` for a read-only check. The guide selects notes by version alone. Check the owner’s settings before recommending changes. An upgrade request alone does not authorize optional changes.
+## Upgrades
 
-- `npx @anglefeint/astro-theme@latest config split --dry-run` previews moving supported inline settings into `src/settings/`. Keeping a single file is supported.
-- `npx @anglefeint/astro-theme@latest data init --dry-run` previews four editable DL Data topics. It does not require config split. Preserve personal DL Data files and stop on legacy content conflicts.
+Save work and stop local servers. Preserve the project's package manager, lockfile and custom scripts. Preview with `npm run upgrade -- --check` or the equivalent command for that manager. Explain the applicable actions from the CLI in the owner's language. Apply only authorized changes. An upgrade does not authorize optional imports.
 
-Prefer the exact version printed by the CLI. Review previews with the owner before applying either command without `--dry-run`. Retain backups.
-
-Preserve the manager and matching lockfile. For standalone schema-1 projects with the 0.47.0 upgrader, preview using `npm run upgrade -- --check`, `pnpm run upgrade --check`, `yarn run upgrade --check` (Classic or Yarn 4 node_modules) or `bun run upgrade --check` (bun.lock, Node runtime). Apply with the same manager's `run upgrade` after approval. Existing npx scripts remain valid. Keep user scripts, content and configuration intact. Avoid mixing locks or converting projects. For pre-0.27 copies migrate to a fresh starter.
-
-If interrupted, stop all installers. Save recent changes and preview using `npx @anglefeint/astro-theme@latest upgrade --recover`. Review the dependency backup and ask before using its confirmation command. Never deploy partial dist. Run the project's doctor after recovery.
+If interrupted, save recent edits and preview recovery with `npx @anglefeint/astro-theme@latest upgrade --recover`. Review the backup before confirming. Never deploy a partial build.
 
 ## Site search
 
 The header, DL Data terminal and WebMCP `search_site` use one language-specific Pagefind index. Configure `theme.search.enabled` and `theme.search.sources` (`articles`, `fragments`, `dlData`). Each defaults to true. Respect post-level `search: false`. Run `npm run build` to refresh the index used by dev and preview. Search settings do not restrict public access.
 
-## WebMCP and ARD (0.45.0+)
+## WebMCP and ARD
 
 Explain the two independent options in the owner's language. An upgrade preserves the existing settings. New starters enable both, omitted fields stay off. To opt in, edit the existing `site` object in `src/settings/site.ts` or the inline `src/site.config.ts`. Set `webMcp: { enabled: true }` for public tools in supported browsers and `ard: { enabled: true }` for discovery. Preserve the owner's choices and other fields. Build and preview locally to verify. Check `/.well-known/ard.json` and its links to `_agents/<module>/SKILL.md`. Deploy the full output, including dot directories. Do not edit generated guides.
 

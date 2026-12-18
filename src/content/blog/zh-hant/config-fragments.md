@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 想先發一條內容，讀[發佈一條碎片](/zh-hant/blog/starter-guide-5-fragments/)；這裡用於查設定。安裝與設定檔案的位置見[第一篇教學](/zh-hant/blog/starter-guide-1-configure-your-site/)，所有模組從[設定字典總入口](/zh-hant/blog/config-reference/)進入。
 
-本文預設值指主題套件預設值，不是展示站目前設定。所有設定片段都合併進 `src/site.config.ts` 現有的 `defineThemeConfig({...})`；不要重複建立 theme 或 i18n。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ## 先找到要改的位置
 
@@ -36,8 +36,6 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 列表首頁是 `/<locale>/fragments/`，第二頁起是 `/<locale>/fragments/2/` 等；不要自行添加首頁 `/1/`。語言必須先啟用，見[多語言教學](/zh-hant/blog/starter-guide-languages/)。
 
 `theme.fragments.enabled: false` 時，dev、build 和 prepare-covers／doctor 跳過碎片正文的圖片引用；僅透過這些引用納入處理的圖片不再要求原圖或衍生檔案存在。文章封面引用，以及 `src/assets/blog/default-covers/`、`src/assets/blog/covers/originals/` 兩個來源池仍會準備與驗證，即使圖片只用於碎片。關閉不刪檔，重新開啟後恢復碎片圖片處理。
-
-**版本說明：** 上述圖片隔離從 0.36.1 起提供，0.36.0 未包含；不要視為舊版已有的行為。
 
 <a id="page-size"></a>
 

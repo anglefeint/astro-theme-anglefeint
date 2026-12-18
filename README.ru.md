@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://demo.anglefeint.com/ru/">
-    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint — Matrix / Cyberpunk / Hacker / AI" width="1600" />
+    <img src="public/images/theme-previews/anglefeint-brand.webp" alt="Anglefeint" width="1600" />
   </a>
 </p>
 
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="#ai-assistant">AI-помощник</a> · <a href="#installation">Установка</a> · <a href="#setup">Настройка сайта</a> · <a href="#writing">Статьи</a> · <a href="#upgrade">Обновление</a> · <a href="#deployment">Сборка и публикация</a>
+  <a href="#installation">Установка</a> · <a href="#ai-assistant">AI-помощник</a> · <a href="#setup">Настройка сайта</a> · <a href="#writing">Статьи</a> · <a href="#upgrade">Обновление</a> · <a href="#deployment">Сборка и публикация</a>
 </p>
 
 <p align="center">
@@ -31,12 +31,6 @@
 </p>
 
 [оглавления руководств](https://demo.anglefeint.com/ru/blog/start-here/) · [справочнике конфигурации](https://demo.anglefeint.com/ru/blog/config-reference/)
-
-<a id="ai-assistant"></a>
-
-## Работа с AI-помощником
-
-Перед редактированием блога попросите ИИ-ассистента прочитать [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md) в новом проекте.
 
 <a id="installation"></a>
 
@@ -52,11 +46,14 @@ npm run dev
 
 Выберите **Yes** для установки зависимостей и откройте адрес из терминала. Если вы пропустили установку, выполните `npm install` перед запуском. В шаблоне уже есть инструкции для ИИ, поэтому `--no-ai` пропускает создание общих инструкций.
 
+<a id="ai-assistant"></a>
+Перед редактированием блога попросите ИИ-ассистента прочитать [AGENTS.md](https://github.com/anglefeint/astro-theme-anglefeint/blob/starter/AGENTS.md) в новом проекте.
+
 <a id="setup"></a>
 
 ## 2. Первая настройка: свои данные
 
-Измените `site` в `src/settings/site.ts` (в старых однофайловых проектах — в `src/site.config.ts`). Сохраните остальные поля и импорты. В новых блогах WebMCP и ARD включены по умолчанию. В существующих можно добавить любую из этих настроек.
+Измените объект `site` в `src/settings/site.ts`.
 
 ```ts
 export const site = {
@@ -148,35 +145,24 @@ npm run new-page -- projects
 
 ### DL Data
 
-Новый шаблон содержит четыре редактируемые темы и 45 записей. Обновление сохраняет ваш архив. Каждый файл JSON в `src/settings/dl-data/` содержит материалы, представления и переводы одной темы. Импортируйте файлы в `src/settings/dl-data.ts` и задайте порядок в массиве `topics`. При отсутствии перевода отображается оригинал.
-
-Обновив пакет до версии с поддержкой тем JSON, проверьте изменения и при желании импортируйте примеры. Существующие файлы пропускаются. Перезапустите сервер разработки.
-
-```bash
-npx @anglefeint/astro-theme@latest data init --dry-run
-npx @anglefeint/astro-theme@latest data init
-```
+Каждый JSON-файл в `src/settings/dl-data/` задаёт одну тему. Импортируйте файлы в `src/settings/dl-data.ts` и расположите их в `topics` в порядке показа в меню.
 
 <a id="upgrade"></a>
 
 ## 7. Обновление существующего блога
 
-Сохраните свои изменения, например в Git, остановите dev/preview. В корне прежнего проекта сначала совместимость, затем обновление:
+Сохраните изменения и остановите локальные серверы. Перед обновлением проверьте совместимость.
 
 ```bash
 npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-Обновление с помощью CLI доступно отдельным проектам схемы 1 с npm, pnpm, Yarn 1, Yarn 4 (`node_modules`) и Bun (`bun.lock`, среда Node.js). Нужен один соответствующий файл блокировки. `--check` только проверяет проект. После прерывания сохраните изменения и проверьте план восстановления перед подтверждением.
+Сохраните копию сайта отдельно. В `.anglefeint/backups/` хранятся только файлы зависимостей. При прерывании обновления проверьте план восстановления командой
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
-Обновление меняет зависимость темы и запускает doctor, сохраняя статьи, настройки, музыку, изображения и свои страницы. Два файла зависимостей копируются в `.anglefeint/backups/`, не весь сайт. Ошибка установки/проверки восстанавливает их и пытается переустановить старое. После сбоя не размещайте остатки `dist/`.
-
-Скопированный каркас до 0.27 требует нового starter с сохранением старого и переносом личного контента/ресурсов; обновление на месте не поддерживается. Старые стандартные маршруты/adapter не копируйте.
-
-[обновление проекта](https://demo.anglefeint.com/ru/blog/starter-guide-1-configure-your-site/) · [UPGRADING](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [выпуски](https://github.com/anglefeint/astro-theme-anglefeint/releases)
+[UPGRADING](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) · [выпуски](https://github.com/anglefeint/astro-theme-anglefeint/releases)
 
 <a id="deployment"></a>
 
@@ -189,13 +175,11 @@ npm run doctor
 npm run preview
 ```
 
-Для первой публикации на статическом хостинге:
-
 1. Задайте окончательный `site.url`/`PUBLIC_SITE_URL`, сохраните исходники, оригиналы/варианты изображений.
 2. Команда платформы `npm run build`, выход `dist`. При ручной загрузке — **всё содержимое успешно собранного dist**.
-3. Сохраните `_astro/`, `_agents/`, `.well-known/`, `pagefind/`, `_social/`, публичные тексты и прочие результаты, не один HTML.
-4. Корень домена и directory-index маршруты. Произвольный подпуть требует адаптации; одного Astro base недостаточно.
-5. Подключите домен/HTTPS на платформе и проверьте главную, статьи, языки, картинки и поиск.
+
+3. Корень домена и directory-index маршруты. Произвольный подпуть требует адаптации; одного Astro base недостаточно.
+4. Подключите домен/HTTPS на платформе и проверьте главную, статьи, языки, картинки и поиск.
 
 [публикация на своём домене](https://demo.anglefeint.com/ru/blog/starter-guide-deployment/)
 
@@ -216,7 +200,7 @@ npm run preview
 
 ## Превью
 
-![Anglefeint — Four cinematic worlds](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
 

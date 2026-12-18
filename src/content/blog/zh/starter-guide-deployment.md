@@ -8,22 +8,17 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 ---
 
-**版本说明：** 正常 build／CI doctor 自动补齐图片需要主题 0.36.2 或更新版本；0.36.1 需先运行 dev 或 prepare-covers。显式 `prepare-covers --check` 保持只读。
-
-本篇是入门教程的第 8 / 8 篇。[查看完整教程顺序](/zh/blog/starter-guide-1-configure-your-site/#tutorial-order) · [按字段查配置字典](/zh/blog/config-reference/)。
-
 本地已经能打开博客后，发布需要做三件事：确认最终域名、生成完整静态文件、让托管服务用这个域名提供这些文件。主题不会替你购买域名、修改 DNS 或自动登录托管平台。
 
 当前 starter 默认构建静态网站，不需要生产环境一直运行 Node.js，也不需要为了发布静态页面添加 SSR adapter。下面以 npm 项目和默认输出目录 `dist/` 为例。
 
 ## 1. 先确定正式网站地址
 
-准备一个由自己管理的域名，例如 `https://blog.example.com`。在 `src/site.config.ts` 现有顶层 `site` 中合并：
+准备一个由自己管理的域名，例如 `https://blog.example.com`。在 `src/settings/site.ts` 现有顶层 `site` 中合并：
 
 ```ts
-site: {
-  url: 'https://blog.example.com',
-},
+// src/settings/site.ts → site
+url: 'https://blog.example.com',
 ```
 
 填写最终对外访问的地址，不填 localhost、某篇文章的网址或托管控制台地址。其他站点信息保留不变。
@@ -48,7 +43,7 @@ site: {
 
 新增或替换本地封面、碎片图片后，先在本地 dev 或 doctor 中准备响应式文件，再提交：
 
-- 文章、碎片、自建页面和 `src/site.config.ts`。
+- 文章、碎片、自建页面和 `src/settings/`, `src/site.config.ts`。
 - 文章引用的原图、public 图片、图标和实际需要的音乐等资源。
 - 整个 `src/assets/blog/covers/`，包括 manifest.json、generated/ 和使用到的 originals/。
 - `package.json`、`package-lock.json`，以及项目原有 Astro 配置和托管设置。

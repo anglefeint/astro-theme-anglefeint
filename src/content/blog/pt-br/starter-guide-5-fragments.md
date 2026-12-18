@@ -8,25 +8,18 @@ updatedDate: '2026-12-05'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-A partir de 0.38.0, navegadores compatíveis mostram compartilhar ao lado de copiar, geralmente com HTTPS. Ambos usam a mesma URL estável `#ID` da raiz do feed que a data, mesmo em páginas numeradas. O título compartilhado é o do fragmento ou do site; a prévia continua sendo a do feed. Cancelar não mostra erro; outras falhas orientam copiar. Não exige SDK, conta vinculada ou nova opção. Textos: `messages.linkActions.share/shareFailed`; os textos de cópia existentes são mantidos.
-
-Esta é a parte 4 de 8 do guia inicial. [Veja a ordem completa](/pt-br/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Consulte a referência por campo](/pt-br/blog/config-reference/).
-
 Para registrar uma ideia curta, uma imagem ou código, não é preciso escrever um artigo inteiro. Fragments organiza esses registros em uma lista cronológica e oferece uma prévia dos mais recentes na página inicial.
-
-Este guia considera o starter integrado atual. Se seu projeto não tiver os comandos ou recursos descritos, siga primeiro as instruções de atualização em [instalar o blog e colocar suas informações](/pt-br/blog/starter-guide-1-configure-your-site/).
 
 ## 1. Habilitar a lista de Fragments
 
-Abra `src/site.config.ts` e mescle `fragments` no `theme` existente. Adicione ou altere os campos desse objeto, sem criar outro com o mesmo nome:
+Edite o objeto `theme` em `src/settings/theme.ts`.
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    pageSize: 20,
-    comments: { enabled: false },
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  pageSize: 20,
+  comments: { enabled: false },
 },
 ```
 
@@ -51,14 +44,6 @@ Sem `--locales` nem `ANGLEFEINT_LOCALES`, o comando cria o esqueleto do mesmo Fr
 Para criar apenas chinês simplificado, use `npm run new-fragment -- --locales zh`; para idiomas específicos, `--locales en,zh`. São alternativas: escolha uma, sem executar todas, e habilite os idiomas separadamente. Antes de publicar, retire da coleção os esqueletos de outros idiomas ainda incompletos.
 
 **Cada execução cria um novo Fragment.** Para continuar escrevendo um existente, edite o arquivo original em vez de executar o comando novamente. O comando não pede slug nem sobrescreve arquivos existentes.
-
-O starter atual inclui o script `new-fragment`. Se um projeto antigo não o tiver, confirme que o tema foi atualizado e use a CLI instalada no projeto:
-
-```bash
-npx @anglefeint/astro-theme new-fragment
-```
-
-Essa é uma alternativa ao comando anterior, não outro passo para criar “o mesmo” Fragment.
 
 ## 3. Substituir o texto provisório e preservar o ID
 
@@ -86,7 +71,7 @@ Para adicionar um título, acrescente `title: 'Um pequeno avanço'` ao mesmo fro
 
 A ordenação usa `pubDate` do mais recente ao mais antigo e depois ID em caso de empate, não o nome do arquivo. As datas aparecem em UTC e podem diferir do horário local informado. Alterar só o corpo ou o nome não muda a identidade de compartilhamento ou comentários; alterar a data muda a ordenação e a página.
 
-**Preserve o ID depois de publicar.** Repetir ID dentro do mesmo idioma gera erro; registros diferentes não devem reutilizá-lo. UUIDs e IDs antigos longos não são válidos no formato atual. Faça backup antes de tratar a compatibilidade: o tema não migra automaticamente IDs, links ou comentários antigos. Não considere uma troca de IDs em massa uma simples organização de arquivos.
+**Preserve o ID depois de publicar.** Repetir ID dentro do mesmo idioma gera erro; registros diferentes não devem reutilizá-lo.
 
 A coleção lê apenas `.md` em `src/content/fragments/`, não `.mdx`. Não há filtro de rascunhos nem de datas futuras: `draft: true` e horários futuros não ocultam conteúdo. Mantenha fora desse diretório o que não estiver pronto para ser público.
 
@@ -116,8 +101,6 @@ Com matemática global habilitada, Fragments aceita fórmulas em linha como `$x_
 
 Dev, build e doctor, inclusive em CI, preparam as imagens locais compatíveis, reutilizando derivados válidos e gerando os ausentes, desatualizados ou danificados. Faça commit do Markdown e dos originais; incluir também `src/assets/blog/covers/` permite reutilizar os derivados. Não envie só o texto deixando os originais de fora.
 
-**Requer 0.36.2 ou posterior:** Dev, build e doctor (inclusive em CI) reutilizam derivados válidos e geram os ausentes, desatualizados ou danificados. Na versão 0.36.1, prepare as imagens primeiro com dev ou `prepare-covers` antes de build/CI. `prepare-covers --check` e a sincronização da configuração continuam sendo verificações somente de leitura.
-
 ## 5. Prévia inicial e paginação da lista
 
 Com Fragments ativo e conteúdo no idioma atual, o avatar da página inicial mostra primeiro as seis entradas mais recentes. A prévia tem páginas de seis: use as setas ou informe a página e pressione Enter ou o ícone de retorno. O cursor em bloco piscante indica edição; durante a digitação usa o cursor nativo e, com movimento reduzido, a decoração fica estática. Tudo → abre a lista completa. As demais páginas carregam sob demanda e ficam em cache durante a visita; falhas preservam o conteúdo atual. Sem JavaScript, a primeira prévia e o link geral funcionam, com os controles ocultos.
@@ -127,8 +110,6 @@ A prévia limita texto, primeira imagem e primeiro trecho de código; cada entra
 ## 6. Compartilhar um Fragment
 
 Cada fragmento também gera uma página individual a partir do mesmo Markdown. Data e copiar/compartilhar usam `https://your-domain.example/pt-br/fragments/q8Lm3XzP/`; substitua domínio, idioma e ID. A página mostra o cartão completo, retorno à lista e a mesma discussão. Novas notas ou outra paginação não alteram a URL. O título continua opcional; os metadados usam o texto quando necessário. Hreflang inclui apenas traduções existentes do mesmo ID; sem tradução, o menu abre a lista do idioma. Canonical e sitemap não garantem indexação.
-
-Links antigos `/pt-br/fragments/#q8Lm3XzP` e prévias da página inicial continuam funcionando. Saltos entre páginas por hash exigem JavaScript; links individuais não. IDs removidos retornam 404. A imagem compartilhada mantém o padrão do site/tema; falhas de cópia oferecem uma URL selecionável.
 
 ## 7. Adicionar uma tradução do mesmo Fragment
 
@@ -149,17 +130,16 @@ Traduções com ID igual compartilham comentários. Texto ou nome de arquivo igu
 Se quiser apenas registrar conteúdo, mantenha comentários desabilitados. Para receber respostas, siga primeiro o [guia Giscus](/pt-br/blog/starter-guide-4-giscus-comments/) e prepare repositório público, Discussions, aplicativo e categoria. Obtenha os IDs reais e mescle na configuração existente:
 
 ```ts
-theme: {
-  fragments: {
-    enabled: true,
-    comments: { enabled: true },
-  },
-  comments: {
-    repo: 'yourname/your-repository',
-    repoId: 'REPLACE_WITH_REPO_ID',
-    category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID',
-  },
+// src/settings/theme.ts → theme
+fragments: {
+  enabled: true,
+  comments: { enabled: true },
+},
+comments: {
+  repo: 'yourname/your-repository',
+  repoId: 'REPLACE_WITH_REPO_ID',
+  category: 'Announcements',
+  categoryId: 'REPLACE_WITH_CATEGORY_ID',
 },
 ```
 

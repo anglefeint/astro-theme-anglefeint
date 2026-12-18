@@ -12,19 +12,13 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 Artikel und Fragments haben getrennte Schaltflächen zum Kopieren und Teilen. Kopiert wird die canonical-URL bzw. der stabile Fragment-Link, mit Häkchen oder einem Feld zum manuellen Kopieren. Teilen öffnet bei Unterstützung den Systemdialog, sonst Links zu Plattformen. Abbrechen bleibt ohne Fehlermeldung. Das Theme benötigt weder SDK noch Kontoverknüpfung.
 
-In `src/site.config.ts` legt `theme.sharing.platforms` die Ersatzziele und deren Reihenfolge fest. Standard: `['x', 'telegram', 'email']`. Mindestens ein Ziel ist erforderlich; doppelte oder unbekannte Werte führen zu einem Konfigurationsfehler. Natives Teilen und die Kopierschaltfläche bleiben unverändert. Das Beispiel in das vorhandene theme-Objekt einfügen. Menütexte: `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`; bestehende Rückmeldungen bleiben gültig.
+In `src/settings/theme.ts` legt `theme.sharing.platforms` die Ersatzziele und deren Reihenfolge fest. Standard: `['x', 'telegram', 'email']`. Mindestens ein Ziel ist erforderlich; doppelte oder unbekannte Werte führen zu einem Konfigurationsfehler. Natives Teilen und die Kopierschaltfläche bleiben unverändert. Das Beispiel in das vorhandene theme-Objekt einfügen. Menütexte: `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`; bestehende Rückmeldungen bleiben gültig.
 
 ```ts
-defineThemeConfig({
-  theme: {
-    sharing: { platforms: ['x', 'telegram', 'email'] },
-  },
-});
+sharing: { platforms: ['x', 'telegram', 'email'] },
 ```
 
-**Versionshinweis:** Live-Anpassung an reduzierte Bewegung und einheitliche Autoren-/Vorschaubildschlüssel erfordern mindestens 0.36.1; die Korrekturen fehlen in 0.36.0.
-
-[Zurück zum Gesamtverzeichnis](/de/blog/config-reference/). Prüfe zuerst den Ort: Globale Funktionen/Texte gehören nach `src/site.config.ts`, Titel, Datum, Bilder und Kennzahlen eines Artikels ins Markdown-/MDX-frontmatter. Vertausche sie nicht.
+[Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 Grundlage sind die Standardartikelrouten des Pakets. Sie erzeugen aktive Sprachseiten und liefern je Inhalt Verzeichnis, Kennzahlen, Übersetzungslinks und bis zu drei andere Artikel. Eigene direkte BlogPost-Aufrufe müssen passende Eigenschaften selbst liefern und erhalten nicht automatisch alle Routenfunktionen.
 

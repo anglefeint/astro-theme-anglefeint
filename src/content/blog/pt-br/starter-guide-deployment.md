@@ -10,20 +10,17 @@ heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 
 As expressões chinesas nos exemplos de `locales.zh` são intencionais: mostram como personalizar o conteúdo em chinês sem alterar os outros idiomas. Os valores padrão em chinês/inglês nas tabelas são citações do tema, não traduções pendentes.
 
-Esta é a parte 8 de 8 do guia inicial. [Veja a ordem completa](/pt-br/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Consulte a referência por campo](/pt-br/blog/config-reference/).
-
 Com o blog funcionando localmente, publicar exige três coisas: confirmar o domínio final, gerar todos os arquivos estáticos e configurar a hospedagem para servi-los nesse domínio. O tema não compra domínio, altera DNS nem entra automaticamente na plataforma.
 
 O starter atual gera um site estático. Não precisa manter Node.js rodando em produção nem adicionar um adapter SSR para publicar páginas estáticas. Os exemplos abaixo usam npm e o diretório padrão `dist/`.
 
 ## 1. Definir o endereço público final
 
-Escolha um domínio administrado por você, como `https://blog.example.com`. Mescle no `site` de nível superior existente em `src/site.config.ts`:
+Escolha um domínio administrado por você, como `https://blog.example.com`. Mescle no `site` de nível superior existente em `src/settings/site.ts`:
 
 ```ts
-site: {
-  url: 'https://blog.example.com',
-},
+// src/settings/site.ts → site
+url: 'https://blog.example.com',
 ```
 
 Use o endereço público final, não localhost, URL de um artigo ou painel da hospedagem. Preserve as outras informações.
@@ -48,7 +45,7 @@ Publique seu próprio projeto e o ramo que contém seus artigos. Não use o cont
 
 Após adicionar ou trocar capas locais e imagens de Fragments, prepare os responsivos em dev ou doctor local e faça commit de:
 
-- Artigos, Fragments, páginas próprias e `src/site.config.ts`.
+- Artigos, Fragments, páginas próprias e `src/settings/`, `src/site.config.ts`.
 - Originais referenciados, imagens public, ícones, músicas usadas e outros recursos.
 - Todo `src/assets/blog/covers/`, incluindo manifest.json, generated/ e os originals/ usados.
 - `package.json`, `package-lock.json`, configuração Astro e arquivos de hospedagem existentes.
@@ -56,8 +53,6 @@ Após adicionar ou trocar capas locais e imagens de Fragments, prepare os respon
 Originais podem ficar junto do artigo ou em public, não apenas originals. Inclua esses arquivos também. A preparação é explicada em [adicionar imagens a artigos e Fragments](/pt-br/blog/starter-guide-images/).
 
 **O build comum na hospedagem prepara as imagens responsivas utilizadas**, assim como dev e doctor, inclusive em CI. Os derivados válidos são reutilizados; os ausentes, desatualizados ou danificados são gerados. Preservar os derivados no Git permite reutilizá-los sem depender do cache da plataforma. Originais ausentes ou inválidos continuam interrompendo a preparação.
-
-**Requer 0.36.2 ou posterior:** Dev, build e doctor (inclusive em CI) reutilizam derivados válidos e geram os ausentes, desatualizados ou danificados. Na versão 0.36.1, prepare as imagens primeiro com dev ou `prepare-covers` antes de build/CI. `prepare-covers --check` e a sincronização da configuração continuam sendo verificações somente de leitura.
 
 Em publicação por Git, não versione node_modules, `.astro` nem dist: a plataforma instala e constrói. Não envie dependências locais como site estático. Se arquivos de ambiente não estiverem no repositório, configure as variáveis necessárias na plataforma. Variáveis PUBLIC_ são para dados públicos, não segredos.
 

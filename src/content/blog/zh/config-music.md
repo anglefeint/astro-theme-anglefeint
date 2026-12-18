@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 想先放一首自己的歌，读[音乐设置教程](/zh/blog/starter-guide-3-comments-about-and-theme-toggles/)。配置文件位置见[安装与站点信息](/zh/blog/starter-guide-1-configure-your-site/)，其他模块从[配置字典总入口](/zh/blog/config-reference/)进入。
 
-播放器设置写在 `src/site.config.ts` 的 `theme.music` 下。主题默认关闭播放器，歌单为空，不附带默认歌曲。下面说明主题包的默认值，不以 demo 的个人歌单为准。
+播放器设置写在 `src/settings/music.ts` 的 `music` 下。主题默认关闭播放器，歌单为空，不附带默认歌曲。下面说明主题包的默认值，不以 demo 的个人歌单为准。
 
 <a id="enabled"></a>
 
@@ -62,21 +62,18 @@ src 的限制需要分清：
 
 ## 可合并的歌单示例
 
-先自行准备 `public/music/my-song.mp3`。下面的路径是示例，主题不会替你生成音频文件。将片段合并到 `src/site.config.ts` 现有的 `defineThemeConfig({...})`，保留 import、export 和其他个人配置，不要重复创建 theme。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [
-      {
-        title: '我的一首歌',
-        artist: '作者',
-        src: '/music/my-song.mp3',
-      },
-    ],
+// src/settings/music.ts → music
+enabled: true,
+tracks: [
+  {
+    title: '我的一首歌',
+    artist: '作者',
+    src: '/music/my-song.mp3',
   },
-},
+],
 ```
 
 只关闭播放器时设置 `enabled: false`；不必清空歌单。修改配置后开发服务需要重新读取配置，线上网站则需重新构建部署；仅上传音频但未登记 tracks 不会自动加入歌单。

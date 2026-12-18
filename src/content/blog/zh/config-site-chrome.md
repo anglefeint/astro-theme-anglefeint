@@ -14,7 +14,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 
 第一次替换自己的信息，先看[安装与站点信息](/zh/blog/starter-guide-1-configure-your-site/)；域名部署操作见[发布教程](/zh/blog/starter-guide-deployment/)。其他模块从[配置字典总入口](/zh/blog/config-reference/)进入。
 
-以下配置写在 src/site.config.ts，默认值来自主题包，不是 demo 的个人名称、账号或域名。保留现有 defineThemeConfig({...}) 的 import、export 和其他模块，合并片段即可。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 <a id="identity"></a>
 

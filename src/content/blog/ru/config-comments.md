@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 Для первой настройки прочитайте [комментарии читателей](/ru/blog/starter-guide-4-giscus-comments/) с подготовкой репозитория и получением параметров. Файл — в [установке](/ru/blog/starter-guide-1-configure-your-site/), остальные модули — в [общем справочнике](/ru/blog/config-reference/).
 
-Общие настройки — theme.comments в src/site.config.ts; стандартно отключены. Ниже стандарты пакета, не подключённый личный репозиторий demo. ID и repo выводятся в страницу и публичны; не помещайте GitHub access token или секреты.
+Общие настройки — theme.comments в src/settings/theme.ts; стандартно отключены. Ниже стандарты пакета, не подключённый личный репозиторий demo. ID и repo выводятся в страницу и публичны; не помещайте GitHub access token или секреты.
 
 <a id="controls"></a>
 
@@ -108,7 +108,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 ## Примеры для объединения
 
-Добавьте в существующий defineThemeConfig({...}) src/site.config.ts, сохранив import/export и личные настройки без второго theme. Четыре значения подключения получите своим Giscus: заполнители показывают структуру, не пригодны для онлайн-проверки.
+[Файлы настроек](/ru/blog/config-reference/#settings-files)
 
 ### Отдельные обсуждения статей по пути
 

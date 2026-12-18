@@ -8,13 +8,11 @@ updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-**Nota de versión:** La validación estricta de `blogPageSize` requiere 0.36.1 o posterior; no está en 0.36.0. En versiones anteriores, introduce igualmente un entero positivo razonable.
-
 [Vuelve al índice](/es/blog/config-reference/). Esta página cubre archivo de blog, directorio y listas de etiquetas y paginación compartida. Sigue el código actual; cantidades y colores del demo no son valores predeterminados.
 
 El blog chino está en `/zh/blog/`, segunda página `/zh/blog/2/` y etiquetas `/zh/tags/`. Usa enlaces generados para etiquetas. Sustituye zh para otro idioma; la dirección de inicio predeterminada no quita prefijos de estas rutas.
 
-Combina ejemplos en defineThemeConfig de `src/site.config.ts`. Actualiza theme, i18n y pagination existentes conservando valores, sin duplicar objetos.
+[Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
 ## 1. Entradas por página
 
@@ -23,14 +21,14 @@ Combina ejemplos en defineThemeConfig de `src/site.config.ts`. Actualiza theme, 
 ### `theme.blogPageSize`
 
 - **Tipo:** `number`.
-- **Predeterminado:** `10`.
 - **Función:** cantidad compartida de archivo y listas por etiqueta. Filtra por idioma y ordena pubDate descendente.
 - **Estado:** activo.
 - **Límites:** Debe ser un entero positivo seguro. Cero, negativos, fracciones, NaN, Infinity y valores fuera del rango seguro fallan explícitamente al resolver la configuración; no se truncan ni restauran al valor predeterminado. Cero no desactiva la paginación.
 - **Alcance:** no cambia recientes de inicio ni tamaño Fragments. El directorio de etiquetas no pagina con este campo.
 
 ```ts
-theme: { blogPageSize: 12 },
+// src/settings/theme.ts → theme
+blogPageSize: 8,
 ```
 
 Un blog vacío genera primera página. Con una sola página se oculta paginación. Recompila/despliega al cambiar tamaño; páginas altas pueden desaparecer sin redirecciones automáticas.

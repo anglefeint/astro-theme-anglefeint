@@ -8,11 +8,9 @@ updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
-Dies ist Teil 5 von 8 der Einführung. [Reihenfolge aller Tutorials](/de/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Konfiguration nach Feldern](/de/blog/config-reference/).
-
 Wenn dein Blog läuft, beginne mit dem Bereich, den du ändern möchtest. Du musst nicht alle Einstellungen ausfüllen oder sämtliche Beispiele kopieren.
 
-Alle TypeScript-Ausschnitte gehören in das bestehende `defineThemeConfig({...})` von `src/site.config.ts`. Behalte jeweils nur ein `theme`, `i18n` und `social`. Ändere vorhandene Felder und erhalte andere persönliche Werte. Objekte werden mit Vorgaben vereinigt, Arrays dagegen vollständig ersetzt. Erhalte beim Ergänzen von Links, Liedern oder Einträgen alle weiterhin gewünschten Elemente.
+Die Beispiele zeigen vollständige Pfade. Ändere im exportierten Objekt nur die benötigten Felder. Arrays werden vollständig ersetzt. [Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
 Diese Anleitung zeigt häufige Aufgaben, kein vollständiges Feldverzeichnis. Suche den sichtbaren Bereich und lies den passenden Abschnitt.
 
@@ -21,12 +19,11 @@ Diese Anleitung zeigt häufige Aufgaben, kein vollständiges Feldverzeichnis. Su
 Website-Name, großer Startseitentitel und Einführung werden in [Teil 1](/de/blog/starter-guide-1-configure-your-site/) unterschieden. Hier geht es um Hinweisabschnitte und Interaktionen:
 
 ```ts
-theme: {
-  home: {
-    showInitialize: true,
-    showFollow: true,
-    showTrace: true,
-  },
+// src/settings/theme.ts → theme
+home: {
+  showInitialize: true,
+  showFollow: true,
+  showTrace: true,
 },
 ```
 
@@ -135,12 +132,11 @@ Typen, integrierte Titelbilder und Standardlisten stehen im [Decoder-Verzeichnis
 `social.links` definiert gemeinsame Konten oben und unten in Array-Reihenfolge. Für ein eigenes Symbol lege zuerst `public/icons/community.svg` ab:
 
 ```ts
-social: {
-  links: [
-    { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
-    { href: 'https://example.com/community', label: 'Meine Community', iconSrc: '/icons/community.svg' },
-  ],
-},
+// src/settings/social.ts → social
+links: [
+  { href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' },
+  { href: 'https://example.com/community', label: 'Meine Community', iconSrc: '/icons/community.svg' },
+],
 ```
 
 `iconSrc` unterstützt lokale SVG-, PNG- und WebP-Dateien in public. Pfade beginnen mit `/`, ohne Remote-URL, Query, Fragment oder kodierte Zeichen. Es hat Vorrang vor `icon` und erhält die Bildfarben. Ohne beides erscheint Text. `label` ist der zugängliche Name. Fehlende Dateien oder nicht unterstützte integrierte Symbolnamen sind Konfigurationsfehler.
@@ -174,12 +170,9 @@ Pfad- und Linkregeln stehen unter [soziale Felder](/de/blog/config-site-chrome/#
 Lege deine Audiodatei unter `public/music/my-song.mp3` ab und vereinige:
 
 ```ts
-theme: {
-  music: {
-    enabled: true,
-    tracks: [{ title: 'Ein Lied von mir', artist: 'Autor', src: '/music/my-song.mp3' }],
-  },
-},
+// src/settings/music.ts → music
+enabled: true,
+tracks: [{ title: 'Ein Lied von mir', artist: 'Autor', src: '/music/my-song.mp3' }],
 ```
 
 Musik ist standardmäßig deaktiviert, das Theme enthält keine Lieder. Jede Spur braucht `title` und `src`, `artist` ist optional. Eine leere Liste zeigt keinen Player. Erhalte beim Hinzufügen alte Einträge. URLs enthalten kein `public` und sind weder lokale Laufwerkspfade noch Plattform-Freigabeseiten. Direkte HTTPS-Audioadressen funktionieren; keine Leerzeichen oder Backslashes im Pfad. Leere Titel und ungültige Formate verursachen Fehler. Ein korrektes Format garantiert keine erreichbare Datei.
@@ -195,27 +188,12 @@ Spurfelder, Statustexte und Fortsetzungsgrenzen erklärt das [Musikverzeichnis](
 ## 6. Listenanzahl und Seiteneinteilung ändern
 
 ```ts
-theme: {
-  homeLatestCount: 3,
-  blogPageSize: 10,
-  pagination: {
-    windowSize: 7,
-    showJumpThreshold: 12,
-    jump: { enabled: true, enterToGo: true },
-    style: { enabled: true, mode: 'fixed', variants: 9, fixedVariant: 1 },
-  },
-},
+// src/settings/theme.ts → theme
+homeLatestCount: 5,
+blogPageSize: 8,
 ```
 
-`homeLatestCount` ist standardmäßig 3 für neueste Startseitenartikel. `blogPageSize` ist 10 für Blog- und Taglisten. Verwende sinnvolle positive Ganzzahlen. Beide steuern weder die Fragment-Vorschau mit sechs Einträgen pro Seite und höchstens drei gleichzeitig sichtbaren Einträgen noch die Fragment-Seitengröße `theme.fragments.pageSize`.
-
-`windowSize` ist standardmäßig 7 und begrenzt das sichtbare Seitenfenster beim Rendern auf 5–21, nicht Artikel pro Seite. Der Sprungeinstieg braucht `jump.enabled` und mehr Seiten als `showJumpThreshold`. Standardmäßig erscheint er oberhalb 12 Seiten. `enterToGo` erlaubt oder verhindert Enter zum Springen.
-
-Der Standardstil ist `random`. Das Beispiel nutzt `fixed` für eine feste Variante. `sequential` folgt der Seitenreihenfolge, `random` wählt bei Client-Initialisierung erneut zufällig und kann Wiederholungen ergeben. Ohne JavaScript bleibt ein statischer Build-Stil. `variants` begrenzt die Auswahl beim Rendern auf 1–12, `fixedVariant` auf den vorhandenen Bereich.
-
-`style.enabled: false` verwendet den Basisstil, deaktiviert aber keine Seiteneinteilung. Blog, Tags und Fragments teilen diese Einstellungen; beachte alle drei.
-
-Vollständige Bereiche, Varianten und Texte stehen im [Listenverzeichnis](/de/blog/config-blog-list/#pagination-window).
+[`homeLatestCount`](/de/blog/config-home/#latest-count) · [`blogPageSize`](/de/blog/config-blog-list/#page-size) · [`pagination`](/de/blog/config-blog-list/#pagination-window) · [`fragments.pageSize`](/de/blog/config-fragments/#page-size)
 
 ## 7. Nur nicht benötigte Funktionen deaktivieren
 

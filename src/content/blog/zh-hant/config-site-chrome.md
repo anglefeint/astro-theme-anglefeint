@@ -14,7 +14,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 
 第一次替換自己的資訊，先看[安裝與網站資訊](/zh-hant/blog/starter-guide-1-configure-your-site/)；網域部署操作見[發佈教學](/zh-hant/blog/starter-guide-deployment/)。其他模組從[設定字典總入口](/zh-hant/blog/config-reference/)進入。
 
-以下設定寫在 src/site.config.ts，預設值來自主題套件，不是 demo 的個人名稱、帳號或網域。保留現有 defineThemeConfig({...}) 的 import、export 和其他模組，合併片段即可。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 <a id="identity"></a>
 

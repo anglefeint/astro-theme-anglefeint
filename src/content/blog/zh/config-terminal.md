@@ -51,7 +51,7 @@ readerTitle 是当前未使用字段，不是控制读者界面标题的开关�
 
 ## 可合并的中文示例
 
-合并进 src/site.config.ts 现有 defineThemeConfig({...})，保留其他配置，不重复创建 i18n。只覆盖中文时，不会自动改其他语言；语言回退规则见[语言字典](/zh/blog/config-languages/#fallback)。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ```ts
 i18n: {

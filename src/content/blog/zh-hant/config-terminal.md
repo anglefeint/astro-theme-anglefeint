@@ -51,7 +51,7 @@ readerTitle 是目前未使用欄位，不是控制讀者介面標題的開關�
 
 ## 可合併的繁體中文範例
 
-合併進 src/site.config.ts 現有 defineThemeConfig({...})，保留其他設定，不重複建立 i18n。只覆寫繁體中文時，不會自動改其他語言；語言回退規則見[語言字典](/zh-hant/blog/config-languages/#fallback)。
+[設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
 ```ts
 i18n: {

@@ -8,9 +8,7 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-Esta é a parte 2 de 8 do guia inicial. [Veja a ordem completa](/pt-br/blog/starter-guide-1-configure-your-site/#tutorial-order) · [Consulte a referência por campo](/pt-br/blog/config-reference/).
-
-Depois da [instalação e configuração do site](/pt-br/blog/starter-guide-1-configure-your-site/), o trabalho diário consiste principalmente em editar os arquivos de `src/content/blog/`. Título, datas e informações individuais ficam no frontmatter, no início do arquivo; nome do site, autor padrão e opções globais continuam em `src/site.config.ts`.
+Depois da [instalação e configuração do site](/pt-br/blog/starter-guide-1-configure-your-site/), o trabalho diário consiste principalmente em editar os arquivos de `src/content/blog/`. Título, datas e informações individuais ficam no frontmatter, no início do arquivo; nome do site, autor padrão e opções globais continuam em `src/settings/`.
 
 Primeiro vamos criar e visualizar artigos pelo fluxo padrão do projeto e depois escolher idiomas quando necessário. As tabelas de campos no final servem para consulta.
 
@@ -105,7 +103,7 @@ Para dispensar o sumário em um artigo, adicione ao frontmatter existente:
 toc: false
 ```
 
-Sem `toc`, o artigo herda `theme.toc.enabled` de `src/site.config.ts`, habilitado por padrão. `toc: true` pode sobrescrever a opção global desabilitada. O sumário usa os títulos Markdown fornecidos pelo compilador; títulos dentro de componentes MDX ou gerados por HTML/JSX bruto não são coletados automaticamente.
+Sem `toc`, o artigo herda `theme.toc.enabled` de `src/settings/theme.ts`, habilitado por padrão. `toc: true` pode sobrescrever a opção global desabilitada. O sumário usa os títulos Markdown fornecidos pelo compilador; títulos dentro de componentes MDX ou gerados por HTML/JSX bruto não são coletados automaticamente.
 
 ### Organizar artigos com tags
 
@@ -140,7 +138,7 @@ $$
 
 Quando um cifrão comum for ambíguo, escreva `\$`; o conteúdo de código em linha e de blocos permanece intacto. O build renderiza fórmulas com KaTeX e sua sintaxe matemática, não documentos LaTeX completos. Fórmulas inválidas fazem a compilação ou o build falhar, indicando a origem. Fórmulas destacadas longas podem rolar horizontalmente.
 
-Mescle `math: { enabled: false }` no `theme` existente em `src/site.config.ts` para desabilitar matemática globalmente. Mantenha títulos e descrições em texto simples; não dependa de marcadores matemáticos nesses campos.
+Mescle `math: { enabled: false }` no `theme` existente em `src/settings/theme.ts` para desabilitar matemática globalmente. Mantenha títulos e descrições em texto simples; não dependa de marcadores matemáticos nesses campos.
 
 ### Quando usar MDX?
 
@@ -165,8 +163,6 @@ Para trocar a capa, coloque `cover.jpg` junto do artigo e defina `heroImage: ./c
 Imagens comuns do corpo podem ser ampliadas ao clicar ou ao focar e pressionar Enter/espaço. Esc, o botão de fechar ou a máscara fecham a prévia. Capas e imagens dentro de links ou botões não participam. A ampliação reutiliza a fonte escolhida pelo navegador, sem buscar um original de maior resolução nem oferecer navegação de galeria.
 
 Dev, build e doctor, inclusive em CI, reutilizam as capas derivadas válidas e completam as ausentes, desatualizadas ou danificadas. Preserve os originais; versionar também `src/assets/blog/covers/`, com manifest.json e generated/, permite reutilizar os arquivos. Essa preparação cobre capas e imagens locais compatíveis de Fragments; imagens comuns de artigos seguem o processamento Markdown/MDX existente.
-
-**Requer 0.36.2 ou posterior:** Dev, build e doctor (inclusive em CI) reutilizam derivados válidos e geram os ausentes, desatualizados ou danificados. Na versão 0.36.1, prepare as imagens primeiro com dev ou `prepare-covers` antes de build/CI. `prepare-covers --check` e a sincronização da configuração continuam sendo verificações somente de leitura.
 
 ## 6. Visualizar localmente e preparar a publicação
 
@@ -193,7 +189,7 @@ Para tipos, valores padrão e campos não usados, consulte a [referência de art
 
 ## Consulta opcional: outros campos de artigos
 
-Todos os campos abaixo pertencem ao frontmatter do artigo, não aos objetos `site` ou `theme` de `src/site.config.ts`. Artigos comuns não precisam preencher todos.
+Todos os campos abaixo pertencem ao frontmatter do artigo, não aos objetos `site` ou `theme` de `src/settings/`. Artigos comuns não precisam preencher todos.
 
 ### Área do título e imagens
 
@@ -219,14 +215,6 @@ Artigos sem `ogImage` recebem por padrão uma imagem 1200×630 com título, auto
 Sem valores manuais, o tema estima a contagem pelo texto fonte: caracteres Han CJK, kana e hangul contam individualmente; o restante é dividido principalmente por espaços. Tokens padrão são `round(max(contagem automática, 1) × 1.3)`, uma estimativa, não o resultado de um tokenizador de modelo. Sobrescrever só `wordCount` não recalcula tokens; preencha ambos quando necessário.
 
 A contagem remove parte do Markdown, mas não mede exatamente o texto visível; fórmulas e código MDX podem influenciá-la. Valores a partir de 1.000 aparecem com uma casa decimal e `k`. Modelo, modo e estado apenas exibem texto, sem conectar serviços de IA, verificar a origem do artigo ou executar tarefas.
-
-### Campos compatíveis ou sem efeito visual atual
-
-- `readMinutes`, `aiLatencyMs` e `aiConfidence`: dados antigos continuam aceitos, mas o artigo não mostra tempo de leitura, latência ou confiança. Se mantidos, seus tipos são respectivamente inteiro positivo, inteiro não negativo e número entre 0 e 1. Artigos novos não precisam deles.
-- `canonicalTopic`: string aceita, atualmente sem uso na página, canonical ou exportação. Não cria tópicos nem muda a URL.
-- `sourceLinks`: array de endereços, aceita HTTP(S) e adiciona `https://` a domínios sem protocolo. Atualmente só valida os dados, sem mostrar referências ou adicioná-las ao conteúdo exportado. Para exibir fontes aos leitores, escreva links Markdown no corpo.
-
-Campos desconhecidos não viram recursos automaticamente; por exemplo, `draft` não implementa rascunhos. Prefira os campos disponíveis e o corpo do artigo.
 
 ## Navegação e referência de configuração
 

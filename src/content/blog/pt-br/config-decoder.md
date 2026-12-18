@@ -4,7 +4,7 @@ title: 'Referência de configuração: Decoder'
 subtitle: 'Textos das ferramentas, tarefas e leitura adicional'
 description: 'Campos Decoder, padrões de interface e leitura, limites de processamento e configurações antigas.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-18'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -29,8 +29,6 @@ Para localizar a configuração, veja [instalação e informações do site](/pt
 | Cards de leitura e homenagem          | Sim                           | Não                                                 |
 | Textos gerais da ferramenta           | messages.decoder              | messages.decoder                                    |
 | Título e entrada                      | messages.decoderPage e outros | sidebar.decryptor / modals.decryptor.title de About |
-
-header, keysLabel, currentPassphraseLabel, masterKeyLabel e transientKeyLabel antigos do About ainda são aceitos pelo tipo, mas não lidos pelo Decoder atual. Veja [campos de ferramentas About](/pt-br/blog/config-about/#modal-fields). Alterá-los não muda esta página.
 
 <a id="text-messages"></a>
 
@@ -202,7 +200,7 @@ Todos os cards seguem na ordem real. Autor ou ano em branco significa não defin
 
 ## Exemplo para mesclar
 
-Mescle ao `defineThemeConfig({...})` existente em `src/site.config.ts`; preserve import, export e configurações pessoais, sem duplicar theme ou i18n. O exemplo altera só português brasileiro; outros idiomas usam configurações e fallback próprios. Veja o [tutorial multilíngue](/pt-br/blog/starter-guide-languages/).
+[Onde editar as configurações](/pt-br/blog/config-reference/#settings-files)
 
 ```ts
 theme: { enableDecoderPage: true },
@@ -246,4 +244,4 @@ i18n: {
 - **Rede e privacidade:** decodificação não solicita RPC nem envia entradas. Módulos, estilos, imagens e estatísticas do site ainda podem usar rede. “Processamento local” não garante página inteira offline. Cópia depende do clipboard do navegador; exportações incluem entrada original e saída das etapas atuais.
 - **Interface padrão:** começa em tarefa de texto e identificação automática; ecossistema EVM e rede Bitcoin Mainnet. Sem defaultTask, defaultFormat, maxSteps, RPC URL, lista de redes, exemplos personalizados ou controle de fundo públicos. Redução de movimento segue o sistema.
 
-Todos os campos Decoder deste dicionário são consumidos. Não há configuração adicional de compatibilidade a preencher. Os campos antigos não usados do About foram distinguidos acima. Textos são apresentação, não parâmetros algorítmicos. Volte ao [índice de configuração](/pt-br/blog/config-reference/).
+Textos são apresentação, não parâmetros algorítmicos. Volte ao [índice de configuração](/pt-br/blog/config-reference/).

@@ -1,12 +1,3 @@
----
-doc_id: starter_claude_entry
-doc_role: adapter-entry
-doc_purpose: Claude Code entry for the personal blog instructions.
-doc_scope: [agent-guidance]
-update_triggers: [workflow-change]
-depends_on: [AGENTS.md]
----
-
 # Blog instructions
 
 @AGENTS.md

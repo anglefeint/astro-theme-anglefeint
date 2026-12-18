@@ -12,19 +12,13 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 文章和 Fragments 提供独立的复制与分享按钮。复制使用文章 canonical 地址或片段稳定详情链接，成功显示勾号，剪贴板不可用时提供手动复制框。分享优先打开系统面板，不支持时展开平台链接菜单；取消原生分享不报错，主题不需要 SDK 或账号绑定。
 
-在 `src/site.config.ts` 中，`theme.sharing.platforms` 决定回退菜单的平台与顺序，默认 `['x', 'telegram', 'email']`。至少保留一项；重复或未知值会在读取配置时报错。只影响回退菜单，不改变原生分享或独立复制按钮。把示例合并到已有 theme 对象，勿重复定义。菜单文案为 `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`，现有复制、分享反馈文案继续有效。
+在 `src/settings/theme.ts` 中，`theme.sharing.platforms` 决定回退菜单的平台与顺序，默认 `['x', 'telegram', 'email']`。至少保留一项；重复或未知值会在读取配置时报错。只影响回退菜单，不改变原生分享或独立复制按钮。把示例合并到已有 theme 对象，勿重复定义。菜单文案为 `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`，现有复制、分享反馈文案继续有效。
 
 ```ts
-defineThemeConfig({
-  theme: {
-    sharing: { platforms: ['x', 'telegram', 'email'] },
-  },
-});
+sharing: { platforms: ['x', 'telegram', 'email'] },
 ```
 
-**版本说明：** 实时响应减弱动画设置，以及文章作者与自动分享图键一致性的修复，从 0.36.1 起提供，0.36.0 不包含。
-
-[返回配置字典总入口](/zh/blog/config-reference/)。先确认字段写在哪个文件：全站功能与文案放在 `src/site.config.ts`，单篇标题、日期、图片和统计放在 Markdown／MDX 顶部的 frontmatter。不要把两者互换。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 本文基于包提供的标准文章路由。它为启用语言生成文章页，按实际内容提供目录、统计、译文链接及最多三篇其他文章；自定义直接调用 BlogPost 的页面需要自己传入相应组件属性，不能期待它自动具有所有路由行为。
 

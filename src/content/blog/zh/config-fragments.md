@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 想先发一条内容，读[发布一条碎片](/zh/blog/starter-guide-5-fragments/)；这里用于查配置。安装与配置文件的位置见[第一篇教程](/zh/blog/starter-guide-1-configure-your-site/)，所有模块从[配置字典总入口](/zh/blog/config-reference/)进入。
 
-本文默认值指主题包默认值，不是演示站当前配置。所有配置片段都合并进 `src/site.config.ts` 现有的 `defineThemeConfig({...})`；不要重复创建 theme 或 i18n。
+[配置文件位置](/zh/blog/config-reference/#settings-files)
 
 ## 先找到要改的位置
 
@@ -36,8 +36,6 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 列表首页是 `/<语言>/fragments/`，第二页起是 `/<语言>/fragments/2/` 等；不要自行添加首页 `/1/`。语言必须先启用，见[多语言教程](/zh/blog/starter-guide-languages/)。
 
 `theme.fragments.enabled: false` 时，dev、build 和 prepare-covers／doctor 跳过碎片正文中的图片引用；仅由这些引用纳入处理的图片不再要求原图或派生文件存在。文章封面引用，以及 `src/assets/blog/default-covers/`、`src/assets/blog/covers/originals/` 两个来源池仍正常准备和校验，即使某张图只用于碎片。关闭不会删除文件，重新开启后恢复碎片图片准备与检查。
-
-**版本说明：** 上述关闭后的图片隔离从 0.36.1 起提供，0.36.0 不包含；不要视为旧版本已有的行为。
 
 <a id="page-size"></a>
 
