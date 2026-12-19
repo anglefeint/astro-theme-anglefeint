@@ -3,7 +3,7 @@ import { createNavigation, resolveRoute } from './navigation/index.js';
 import { getDataLabels } from './labels.js';
 import { readPreferences } from './personal/preferences.js';
 import { createPersonalWorkspace } from './personal/workspace.js';
-import { createDataTerminalSession, directoryPath } from './session.js';
+import { createDataTerminalSession } from './session.js';
 import { createSourceTabs } from './tabs.js';
 import { opensExternally, sourceUrl, launchSource } from './opening.js';
 import { createNativeExplorer } from './explorer.js';
@@ -77,27 +77,7 @@ export function initDataTerminal({ searchIndex } = {}) {
   startPage(page, live, { render, actions, navigation });
 }
 
-function startPage({ root, events, on }, live, { render, actions, navigation }) {
-  on(root, 'click', (event) => {
-    const directory = event.target.closest('[data-select-category]');
-    if (directory) {
-      event.preventDefault();
-      const category = directory.dataset.selectCategory;
-      actions.applyState(
-        {
-          ...live.state,
-          mode: 'browse',
-          query: '',
-          category,
-          cwd: directoryPath(category),
-          nodeId: '',
-          recordFilter: undefined,
-        },
-        { pane: 'files' }
-      );
-      void live.session.sync(live.state).then(() => live.terminal?.setPrompt(live.session.prompt));
-    }
-  });
+function startPage({ events, on }, live, { render, actions, navigation }) {
   render();
   // Show a real directory listing, without a simulated connection or startup delay.
   void live.personal.ready.then(() => {

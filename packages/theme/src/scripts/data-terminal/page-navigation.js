@@ -76,7 +76,7 @@ export function createPageNavigation(
 
     const change = planTransition(next, pane, live, { records, preserveSection });
     pushTransition(change, live, model, { panes, navigation, root });
-    render();
+    render({ revealSelection: options.revealSelection });
     updateHead();
 
     if (loading) {

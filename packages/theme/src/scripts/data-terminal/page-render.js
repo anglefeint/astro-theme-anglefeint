@@ -10,7 +10,7 @@ export function createPageRenderer({ root, $, base, locale, labels }, records, l
       button.disabled = reading;
     });
   }
-  function render() {
+  function render({ revealSelection = true } = {}) {
     const { state } = live;
     const record = records.find((r) => r.recordId === live.state.currentId);
     if (record && live.opening) {
@@ -43,14 +43,14 @@ export function createPageRenderer({ root, $, base, locale, labels }, records, l
     // Reveal the selected work's ancestors only when navigation changes selection.
     // Rendering unrelated state must not reset folders opened by the user.
     const treeSelection = `${state.category}/${state.currentId}`;
-    if (treeSelection !== revealedTreeSelection) {
+    if (revealSelection && treeSelection !== revealedTreeSelection) {
       root.querySelectorAll('[data-menu-folder]').forEach((details) => {
         if (JSON.parse(details.dataset.menuRecords).includes(state.currentId)) {
           details.open = true;
         }
       });
-      revealedTreeSelection = treeSelection;
     }
+    revealedTreeSelection = treeSelection;
     root.querySelectorAll('[data-open]').forEach((a) => {
       if (a.dataset.open === state.currentId) {
         a.setAttribute('aria-current', 'page');

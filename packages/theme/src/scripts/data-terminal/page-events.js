@@ -6,7 +6,18 @@ export function bindPageEvents(
   { panes, selectRecord, applyState, exitSearch },
   model
 ) {
-  on(root, 'click', (event) => click(event, live, { panes, selectRecord, exitSearch }));
+  on(root, 'click', (event) => {
+    const summary = event.target.closest('[data-menu-folder] > summary');
+    const folder = summary?.parentElement;
+    const topic = event.target.closest('[data-select-category]')?.dataset.selectCategory;
+    const category = topic || (panes.mobile && folder?.dataset.category);
+    if (category || folder?.dataset.topicSection) {
+      event.preventDefault();
+      selectFolder(live, model, applyState, { folder, category, mobile: panes.mobile });
+      return;
+    }
+    click(event, live, { panes, selectRecord, exitSearch });
+  });
   on(document, 'keydown', (event) => {
     if (
       event.key !== 'Escape' ||
@@ -36,7 +47,6 @@ export function bindPageEvents(
       openLink(event, live);
     }
   });
-  on($('[data-tree]'), 'click', (event) => selectFolder(event, live.state, model, applyState));
 }
 
 function plainClick(event) {
@@ -79,27 +89,49 @@ function click(event, live, { panes, selectRecord, exitSearch }) {
   }
 }
 
-function selectFolder(event, state, { records, knowledge }, applyState) {
-  const summary = event.target.closest('summary');
-  if (!summary) {
+function selectFolder(live, model, applyState, { folder, category, mobile }) {
+  const { state } = live;
+  const section = folder?.dataset.topicSection;
+  const inTree = mobile && Boolean(folder);
+  if (inTree) {
+    folder.open = !folder.open;
+    // Closing an unrelated branch must not change the active file list.
+    if (!folder.open && (!section || state.nodeId !== section)) {
+      return;
+    }
+  }
+  if (section) {
+    selectSection(state, model, applyState, { folder, section, mobile });
     return;
   }
-  const section = summary.parentElement.dataset.topicSection;
-  if (section) {
-    event.preventDefault();
-    const category =
-      summary.parentElement.closest('[data-category]')?.dataset.category || state.category;
-    const closing = state.category === category && state.nodeId === section;
-    applyState(
-      {
-        ...state,
-        category,
-        cwd: directoryPath(category),
-        nodeId: closing ? '' : section,
-        recordFilter: closing ? undefined : recordsForNode(records, knowledge, section),
-      },
-      { preserveSection: true }
-    );
-    summary.parentElement.open = !closing;
-  }
+
+  applyState(
+    {
+      ...state,
+      mode: 'browse',
+      query: '',
+      category,
+      cwd: directoryPath(category),
+      nodeId: '',
+      recordFilter: undefined,
+    },
+    { pane: inTree ? 'directory' : 'files', revealSelection: !inTree }
+  );
+  void live.session.sync(live.state).then(() => live.terminal?.setPrompt(live.session.prompt));
+}
+
+function selectSection(state, { records, knowledge }, applyState, { folder, section, mobile }) {
+  const category = folder.closest('[data-category]')?.dataset.category || state.category;
+  const closing = mobile ? !folder.open : state.category === category && state.nodeId === section;
+  applyState(
+    {
+      ...state,
+      category,
+      cwd: directoryPath(category),
+      nodeId: closing ? '' : section,
+      recordFilter: closing ? undefined : recordsForNode(records, knowledge, section),
+    },
+    { preserveSection: true, revealSelection: !mobile }
+  );
+  folder.open = !closing;
 }
