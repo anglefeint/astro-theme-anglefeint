@@ -58,7 +58,7 @@ export function createNpmOperations(
           '--access',
           'public',
           ...(opts.tag ? ['--tag', opts.tag] : []),
-          ...(opts.dryRun ? ['--dry-run'] : []),
+          ...(opts.dryRun ? ['--dry-run'] : ['--loglevel=warn']),
         ],
         { cwd: path.join(repoRoot, 'packages/theme'), env: npmEnv, interactive: true }
       );
@@ -96,7 +96,6 @@ export async function runNpmTools(
 
 export async function executeNpmOperations(plan, operations, beforeUpload) {
   await executeNpmToolPlan(plan, async (name) => {
-    console.log('[tool] ' + name);
     if (name === 'npm-upload') {
       await beforeUpload?.();
     }
@@ -174,7 +173,6 @@ async function cleanupTarball(tarballName) {
 
   try {
     await rm(tarballPath, { force: true });
-    console.log(`\n[release] Cleaned up ${tarballName}.`);
   } catch (error) {
     console.warn(
       `\n[release] Warning: failed to remove ${tarballName}: ${error instanceof Error ? error.message : String(error)}`
@@ -268,7 +266,6 @@ function parseSemver(version) {
 }
 
 function verifyRegistryVersion(pkg, env, capture = runCapture) {
-  console.log('\n[release] Checking npm registry version...');
   const latestVersion = capture('npm', ['view', pkg.name, 'version'], { env });
 
   if (compareSemver(pkg.version, latestVersion) <= 0) {

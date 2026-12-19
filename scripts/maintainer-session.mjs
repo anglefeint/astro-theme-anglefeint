@@ -25,7 +25,7 @@ export async function createMaintainerSession(name, { root = process.cwd() } = {
   }
   const started = Date.now();
   const stages = [];
-  console.log(`[maintainer] ${name}; logs: ${directory}`);
+  console.log(`[maintainer] ${name}`);
 
   return { stage, run, close };
   async function stage(
@@ -37,8 +37,7 @@ export async function createMaintainerSession(name, { root = process.cwd() } = {
   }
   async function run(command, args, { cwd = root, env = process.env, interactive = false } = {}) {
     return stage(
-      [command, ...args].join(' '),
-
+      [path.basename(command), ...args.slice(0, args[1]?.startsWith('-') ? 1 : 2)].join(' '),
       (record) =>
         runLoggedCommand(
           record,
@@ -134,9 +133,10 @@ async function recordStage(stages, label, operation, { cwd, env, artifacts }) {
   stages.push(record);
   const start = Date.now();
   let evidenceMs = 0;
-  console.log(`[stage ${stages.length}] START ${label}`);
+  const step = `[${stages.length}]`;
+  console.log(`${step} ${label}`);
   const heartbeat = setInterval(() => {
-    console.log(`[stage] RUNNING ${label} (${((Date.now() - start) / 1000).toFixed(1)}s)`);
+    console.log(`${step} ${label} running (${((Date.now() - start) / 1000).toFixed(1)}s)`);
   }, 30_000);
   try {
     const beforeStarted = performance.now();
@@ -163,9 +163,7 @@ async function recordStage(stages, label, operation, { cwd, env, artifacts }) {
     clearInterval(heartbeat);
     record.seconds = Number(((Date.now() - start) / 1000).toFixed(2));
     record.endedAt = new Date().toISOString();
-    console.log(
-      `[stage] ${record.status.toUpperCase()} ${label} (${record.seconds}s)${record.log ? `; log: ${record.log}` : ''}`
-    );
+    console.log(`${step} ${record.status} (${record.seconds}s)`);
   }
 }
 

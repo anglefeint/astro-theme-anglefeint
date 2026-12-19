@@ -245,20 +245,8 @@ export async function prepareCloseout(
   const { version, source, starter } = options;
   const observedAt = now();
   let notes = announcementBody(markdown, identity.repository, version);
-  notes += `\n\n## Observed delivery identities\n\n- npm: ${packageName}@${version}\n- Exact npm source / v${version} tag target: ${source}\n- Main: ${identity.main}\n- Delivered starter: ${starter} (range ^${version}, lock ${version})\n- SHA1: ${identity.registry.dist.shasum}\n- Integrity: ${identity.registry.dist.integrity}\n- Observed at: ${observedAt}\n`;
-  const starterTemplate = `${new URL(identity.repository.url).pathname.slice(1)}#starter`;
-  if (!notes.includes(`--template ${starterTemplate}`)) {
-    notes += `\nCreate a consumer from the generated starter, not the GitHub source archive:\n\n\x60\x60\x60bash\nnpm create astro@latest -- --template ${starterTemplate}\n\x60\x60\x60\n`;
-  }
-  if (sessions.length) {
-    notes +=
-      '\nSession timings supplied by the operator (observational; failures remain recorded):\n\n| Evidence | Wall s | Command s | Explicit wait s | Between stages s | Passed | Failed |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n';
-    sessions.forEach((summary, i) => {
-      notes += `| ${i + 1} | ${summary.seconds} | ${summary.timing?.commandSeconds ?? 'not recorded'} | ${summary.timing?.explicitWaitSeconds ?? 'not recorded'} | ${summary.timing?.betweenStagesSeconds ?? 'not recorded'} | ${summary.stages.filter((s) => s.status === 'passed').length} | ${summary.stages.filter((s) => s.status === 'failed').length} |\n`;
-    });
-  }
-  notes +=
-    '\nWall time includes operations, evidence and between-stage coordination. Command time is measured child-process time, not CPU time; explicit wait records verifier backoff only. These are not additive independent categories. Legacy missing timings are not estimated. This identity collection does not rerun or replace technical checks, audits or the canonical npm download verifier. Historical summaries do not authorize skipping checks. Demo/browser acceptance remains user-owned.\n';
+  const { url } = identity.repository;
+  notes += `\n\n[${packageName}@${version}](https://www.npmjs.com/package/${packageName}/v/${version}) · [Source](${url}/commit/${source}) · [Starter](${url}/commit/${starter})\n`;
   const parent = await evidenceParent(root);
   const output = await mkdtemp(path.join(parent, `release-closeout-${version}-`));
   const receipt = {

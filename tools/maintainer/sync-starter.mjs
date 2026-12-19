@@ -168,21 +168,6 @@ async function sanitizeStarterPackageJson(repoRoot, sourceRef, expectedRange) {
   return false;
 }
 
-async function syncStarterThemeDependency(repoRoot, expectedRange) {
-  const pkgPath = path.join(repoRoot, STARTER_PACKAGE_JSON);
-  const raw = await readFile(pkgPath, 'utf8');
-  const pkg = JSON.parse(raw);
-  pkg.dependencies = pkg.dependencies || {};
-  const prev = pkg.dependencies['@anglefeint/astro-theme'];
-  pkg.dependencies['@anglefeint/astro-theme'] = expectedRange;
-  const next = `${JSON.stringify(pkg, null, 2)}\n`;
-  if (next !== raw) {
-    await writeFile(pkgPath, next, 'utf8');
-    return prev !== expectedRange;
-  }
-  return false;
-}
-
 export async function commitStarterIfNeeded(sourceRef, changedFiles, repoRoot) {
   const status = (
     await runSilent('git', ['status', '--porcelain'], { cwd: repoRoot })
@@ -294,7 +279,6 @@ export function starterOperations(root) {
     writeManagedFilesFromRef,
     cleanupUnexpectedStarterContent,
     sanitizeStarterPackageJson,
-    syncStarterThemeDependency,
     commitStarterIfNeeded,
   };
 }
@@ -323,9 +307,6 @@ export async function syncStarter(
       ...(await operations.cleanupUnexpectedStarterContent(directory)),
     ];
     if (await operations.sanitizeStarterPackageJson(directory, source, range)) {
-      changed.push(STARTER_PACKAGE_JSON);
-    }
-    if (await operations.syncStarterThemeDependency(directory, range)) {
       changed.push(STARTER_PACKAGE_JSON);
     }
     await operations.run('npm', ['update', '--prefer-online'], { cwd: directory });
