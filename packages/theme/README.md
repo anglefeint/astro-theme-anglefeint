@@ -42,7 +42,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-The upgrader supports standalone schema-1 projects using npm, pnpm, Yarn 1, Yarn 4 with `node_modules`, or Bun with `bun.lock`. Keep one lockfile. It backs up dependency files and runs the project checks. Keep a separate backup of your content and settings.
+The upgrader supports standalone schema-1 projects using npm, pnpm, Yarn 1, Yarn 4 with `node_modules`, or Bun with `bun.lock`. Keep one lockfile. It backs up dependency files and selected default covers, refreshes only unchanged official originals and runs the project checks. Use `upgrade --check` to preview cover updates. Keep a separate backup of your content and settings.
 
 If interrupted, preview recovery with `npx @anglefeint/astro-theme@latest upgrade --recover`. For migration steps and version-specific changes see the [upgrade guide](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) and [releases](https://github.com/anglefeint/astro-theme-anglefeint/releases).
 

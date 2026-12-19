@@ -1,3 +1,4 @@
+import { backupCovers, restoreCovers, coverFingerprint } from './covers.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile, link, rename, unlink } from 'node:fs/promises';
@@ -18,7 +19,7 @@ export async function guard(root, doctor = false) {
   }
 }
 
-export async function snapshot(root, manager, versions) {
+export async function snapshot(root, manager, versions, changes = []) {
   const id = randomUUID(),
     backup = backupPath(root, id);
   for (const dir of [path.dirname(statePath(root)), path.dirname(backup), backup]) {
@@ -44,6 +45,7 @@ export async function snapshot(root, manager, versions) {
     lock: manager.lockfile,
     upgrader: UPGRADER,
     ...versions,
+    covers: await backupCovers(backup, changes),
     files,
   };
   const file = path.join(backup, 'snapshot.json');
@@ -65,6 +67,7 @@ export async function rollback(root, state, manager) {
   for (const [name, data] of saved) {
     await replace(path.join(root, name), data);
   }
+  await restoreCovers(root, state);
   await manager.restore();
   for (const [name, data] of saved) {
     const file = path.join(root, name);
@@ -104,6 +107,10 @@ export async function recover(root, confirmation, log) {
 
   const token = await recoveryToken(root, state, saved);
   if (confirmation === true) {
+    const names = Object.keys(state.covers ?? {});
+    if (names.length) {
+      log('Restore only unchanged replacements: ' + names.join(', '));
+    }
     log(
       'Backup: ' +
         state.backup +
@@ -137,7 +144,7 @@ export async function recover(root, confirmation, log) {
 }
 
 async function recoveryToken(root, state, saved) {
-  const hashes = [state.id, state.files];
+  const hashes = [state.id, state.files, await coverFingerprint(root, state)];
   for (const name of saved.keys()) {
     const data = await bytes(path.join(root, name));
     hashes.push(data ? digest(data) : 'missing');

@@ -230,6 +230,11 @@ test('upgrade guide uses only the open-closed version range and pins full comman
     assert.deepEqual(versions(topics), ['0.49.1']);
     assert.match(topics, /@anglefeint\/astro-theme\/data\//);
     assert.ok(versions(await report('0.42.0', '0.49.1')).includes('0.49.1'));
+    const covers = await report('0.49.2', '0.49.3');
+    assert.deepEqual(versions(covers), ['0.49.3']);
+    assert.match(covers, /default-covers/);
+    assert.deepEqual(versions(await report('0.49.0', '0.49.3')), ['0.49.1', '0.49.3']);
+    assert.equal(await report('0.49.3', '0.49.3'), '');
     const preview = await report('0.47.0', '0.48.2');
     assert.deepEqual(versions(preview), ['0.48.0', '0.48.2']);
     assert.doesNotMatch(preview, /\{version\}|@latest/);

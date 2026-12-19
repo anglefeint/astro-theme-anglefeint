@@ -158,7 +158,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-请另行备份网站。`.anglefeint/backups/` 只备份依赖文件。升级中断时，先预览恢复方案。
+请另行备份网站。`.anglefeint/backups/` 会备份依赖文件和待更新的默认封面原图。升级会保留你修改过的图片，也不会补回已删除的图片。升级中断时，先预览恢复方案。
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 

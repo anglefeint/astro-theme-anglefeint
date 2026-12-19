@@ -158,7 +158,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-Sichere die Website separat. `.anglefeint/backups/` enthält nur Abhängigkeitsdateien. Prüfe bei einem Abbruch die Wiederherstellung mit
+Sichere die Website separat. `.anglefeint/backups/` enthält die Abhängigkeitsdateien und die Originale der zu aktualisierenden Standardbilder. Bearbeitete Bilder bleiben erhalten, gelöschte werden nicht wiederhergestellt. Prüfe bei einem Abbruch die Wiederherstellung mit
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 

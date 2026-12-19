@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.49.3] - 2026-12-20
+
+[Release notes](docs/releases/0.49.3.md)
+
+- Refresh unchanged official default covers during upgrades, including six artwork fixes from 0.42.0. Preserve edited, added and deleted images. See [cover upgrades](UPGRADING.md#default-cover-updates).
+
 ## [0.49.2] - 2026-12-19
 
 - Keep the DL Data directory open when tapping a topic or chapter on mobile. Chapter dates now appear beneath titles on mobile and desktop. See [release notes](docs/releases/0.49.2.md).

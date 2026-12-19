@@ -158,7 +158,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-Back up your site separately. `.anglefeint/backups/` only protects dependency files. If interrupted, preview recovery with
+Back up your site separately. `.anglefeint/backups/` stores dependency files and originals of default covers selected for refresh. Edited and deleted covers stay untouched. If interrupted, preview recovery with
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 

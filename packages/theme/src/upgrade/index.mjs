@@ -1,3 +1,4 @@
+import { planCovers, applyCovers } from './covers.mjs';
 import process from 'node:process';
 import { packageManager } from '../package-manager/index.mjs';
 import {
@@ -30,11 +31,15 @@ export async function upgradeProject({
   log(
     `Anglefeint ${from} -> ${to}; project schema ${PROJECT_SCHEMA}. Upgrader ${UPGRADER}; ${manager.name} ${manager.version}. User configuration and content are retained.`
   );
+  const covers = await planCovers(root, to);
+  if (covers.length) {
+    log('Default covers eligible for refresh: ' + covers.map(({ name }) => name).join(', '));
+  }
   if (check) {
     guide(from, to);
     return { version: to, changed: false };
   }
-  const state = await snapshot(root, manager, versions);
+  const state = await snapshot(root, manager, versions, covers);
   log('Dependency backup: ' + state.backup);
   try {
     await manager.installExact(PACKAGE, to);
@@ -42,6 +47,7 @@ export async function upgradeProject({
     if (updated.dependencies[PACKAGE] !== to || (await installed(root)) !== to) {
       throw new Error('Installed theme does not match ' + to);
     }
+    await applyCovers(root, covers, log);
     await manager.runScript('doctor', { ANGLEFEINT_UPGRADE_ID: state.id });
   } catch (error) {
     const warning =

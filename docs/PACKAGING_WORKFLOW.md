@@ -18,7 +18,7 @@ The package exports `./integration`, `./config`, `./env`, `./runtime/*` and exis
 
 Pre-0.27 projects intentionally cross a breaking boundary by creating a fresh starter separately and migrating site-config values, articles, music/images, custom pages and hosting settings. Do not pretend npm update can migrate the old copied skeleton. See [UPGRADING](../UPGRADING.md#0270-integration-starter-breaking-not-yet-published).
 
-For schema-1 integration projects, the updater performs compatible dependency upgrades, exact target resolution, backup, doctor and recoverable dependency rollback. It never copies template files over user files, calls maintainer starter sync, pushes or deploys. Unknown schemas and incompatible Node/Astro versions require deliberate migration; skipped package versions within the supported schema are allowed. Project marker/type/runtime helpers are internal contracts, not personal settings.
+For schema-1 integration projects, the updater performs compatible dependency upgrades, exact target resolution, backup, doctor and recoverable dependency rollback. It also handles [verified default cover updates](../UPGRADING.md#default-cover-updates). It never calls maintainer starter sync, pushes or deploys. Unknown schemas and incompatible Node/Astro versions require deliberate migration; skipped package versions within the supported schema are allowed. Project marker/type/runtime helpers are internal contracts, not personal settings.
 
 ## Validation and delivery
 

@@ -72,6 +72,10 @@
     "0.49.1": {
       "title": "Choose which DL Data topics follow theme updates",
       "summary": "In src/settings/dl-data.ts, change imports for unmodified official topics from ./dl-data/<name>.json to @anglefeint/astro-theme/data/<name>.json to receive updates. Keep edited and personal topics local. No files are changed automatically."
+    },
+    "0.49.3": {
+      "title": "Review refreshed default covers",
+      "summary": "If the upgrader lists default covers, review and commit the refreshed originals in src/assets/blog/default-covers/ and generated changes in src/assets/blog/covers/ after doctor succeeds. Edited and deleted images are preserved."
     }
   }
 }

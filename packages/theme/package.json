@@ -1,6 +1,6 @@
 {
   "name": "@anglefeint/astro-theme",
-  "version": "0.49.2",
+  "version": "0.49.3",
   "type": "module",
   "description": "Anglefeint core theme package for Astro",
   "keywords": [
@@ -32,6 +32,12 @@
     "src/styles",
     "src/utils",
     "src/assets/theme",
+    "src/assets/blog/default-covers/ai-01.webp",
+    "src/assets/blog/default-covers/ai-03.webp",
+    "src/assets/blog/default-covers/cyber-01.webp",
+    "src/assets/blog/default-covers/cyber-03.webp",
+    "src/assets/blog/default-covers/hacker-01.webp",
+    "src/assets/blog/default-covers/matrix-03.webp",
     "src/cli-new-post.mjs",
     "src/cli-new-page.mjs",
     "src/search.mjs",

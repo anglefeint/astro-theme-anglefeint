@@ -5,7 +5,12 @@ import { spawnSync } from 'node:child_process';
 import { basename, join } from 'node:path';
 import { tmpdir } from 'node:os';
 
+import coverHistory from '../packages/theme/src/upgrade/cover-history.json' with { type: 'json' };
+
 const requiredEntries = [
+  'package/src/upgrade/cover-history.json',
+  'package/src/upgrade/covers.mjs',
+  ...Object.keys(coverHistory).map((name) => 'package/src/assets/blog/default-covers/' + name),
   'package/tsconfig.json',
   'package/src/integration.mjs',
   'package/src/search.mjs',

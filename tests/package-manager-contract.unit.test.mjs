@@ -17,7 +17,7 @@ const configs = [
   ['bun', '1.4.5', 'bun.lock', 'install', 'bun x --package'],
 ];
 const from = '0.42.0',
-  to = '0.47.0',
+  to = '0.48.2',
   astro = '7.4.12';
 async function fixture(t, [name, version, lock]) {
   const root = await mkdtemp(path.join(tmpdir(), 'anglefeint-contract-'));
@@ -44,6 +44,7 @@ async function fixture(t, [name, version, lock]) {
     'src/site.config.ts': 'personal',
     'src/content/blog/en/post.md': 'keep me',
     'src/settings/dl-data/mine.json': '{"title":"Personal topic"}',
+    'src/assets/blog/default-covers/ai-03.webp': 'personal artwork',
     'public/music/track.mp3': 'user media',
     'src/pages/projects.astro': '<h1>My custom page</h1>',
     'astro.config.mjs': '@anglefeint/astro-theme/integration',
@@ -129,7 +130,8 @@ for (const config of configs) {
           const result = await attempt;
           const guide = lines.join('\n');
           assert.ok(guide.includes(launcher + ' ' + PACKAGE + '@' + to));
-          assert.ok(guide.includes(name + ' run build'));
+          assert.ok(guide.includes(name + ' install'));
+          assert.ok(guide.includes('doctor ai --json'));
           if (mode === 'check') {
             assert.equal(calls.length, 1);
             await assert.rejects(readdir(path.join(root, '.anglefeint')), { code: 'ENOENT' });

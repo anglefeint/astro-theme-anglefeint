@@ -1,5 +1,13 @@
 # Upgrading Anglefeint
 
+## Default cover updates
+
+With the 0.49.3 or later upgrader, run `upgrade --check` to preview eligible filenames. Run `upgrade` to apply them, even if your theme is already current. Updating the dependency alone skips this step.
+
+For targets from 0.42.0 onward, the upgrader can refresh `ai-01`, `ai-03`, `cyber-01`, `cyber-03`, `hacker-01` and `matrix-03` in `src/assets/blog/default-covers/`. Each WebP must match a known older official file of the same name byte for byte. Custom, missing and linked files are skipped.
+
+Review and commit the refreshed originals and the derivatives prepared by doctor. Backups in `.anglefeint/backups/` include the selected originals. Automatic rollback and interrupted upgrade recovery restore a cover only while its bytes still match the replacement. Rerun doctor after recovery to regenerate derivatives before deploying.
+
 ## 0.49.1 — Official DL Data topics
 
 For automatic topic updates, change the import in `src/settings/dl-data.ts` after upgrading. For example, replace `./dl-data/communist-espionage.json` with `@anglefeint/astro-theme/data/communist-espionage.json`. Keep the existing `topics` entry. The same applies to `intelligence.json`, `cypherpunk.json` and `cyberpunk.json`.

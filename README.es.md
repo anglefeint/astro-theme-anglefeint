@@ -158,7 +158,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-Haz una copia del sitio. `.anglefeint/backups/` solo guarda archivos de dependencias. Si se interrumpe la actualización, revisa la recuperación con
+Haz una copia del sitio. `.anglefeint/backups/` guarda los archivos de dependencias y los originales de las portadas predeterminadas que se van a actualizar. Las portadas editadas se conservan y las eliminadas no se restauran. Si se interrumpe la actualización, revisa la recuperación con
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 

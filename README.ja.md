@@ -158,7 +158,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-サイト全体は別途バックアップしてください。`.anglefeint/backups/` には依存関係のファイルのみ保存されます。更新が中断した場合は復旧内容を確認してください。
+サイト全体は別途バックアップしてください。`.anglefeint/backups/` には依存関係のファイルと更新対象の既定のカバー画像が保存されます。編集した画像は上書きせず、削除した画像も復元しません。更新が中断した場合は復旧内容を確認してください。
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
