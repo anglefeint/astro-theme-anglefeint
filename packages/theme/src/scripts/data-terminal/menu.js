@@ -5,6 +5,7 @@
  * @property {import('astro:content').CollectionEntry<'dlData'>['data']} [record]
  * @property {string} [category]
  * @property {string} [sectionNodeId]
+ * @property {string} [period]
  * @property {DataMenuEntry[]} [children]
  * @property {string[]} recordIds
  */
@@ -52,6 +53,7 @@ export function resolveDataMenu(registry, topics, records, locale = 'en') {
       title: folderTitle(node, root, section, locale),
       category: root?.category,
       sectionNodeId: section?.nodeId,
+      period: section?.period?.trim(),
       children: resolved,
       recordIds,
     };

@@ -39,7 +39,7 @@ The [Starter](../scripts/starter-templates/settings/dl-data.ts.template) imports
 - The package derives membership and order from `records` and `entities`. Use HTTPS for `sourceUrl`. The JSON adapter also accepts `id`, `url` and a numeric `year` in place of `recordId`, `sourceUrl` and `published`. Use the canonical fields for a full date.
 - For topics with a `collection` value, Files shows the optional `subtitle` beside the title. Keep it short so it fits on one line.
 - Each topic can translate `title`, `subtitle`, `viewTitles`, `stageTitles`, `sectionTitles` and `sectionDescriptions` inside `translations[locale]`. Use view and section IDs as keys, and original stage headings for stages. Records accept `title`, `summary` and `note`. Entity translations use `label`. Set `titleDisplay` to `original-first` for bilingual work titles. The global locale list controls route generation and the theme supplies interface labels.
-- Each section lists its record IDs. Sections must partition the topic. Omit `children` to derive folders from sections or list works directly. Simple topics need no entities or relations. The adapter supplies a timeline and never infers historical influence.
+- Each section lists its record IDs. Its optional `period` appears beneath the chapter title in the directory on desktop and mobile. Sections must partition the topic. Omit `children` to derive folders from sections or list works directly. Simple topics need no entities or relations. The adapter supplies a timeline and never infers historical influence.
 
 ## Topic directories
 

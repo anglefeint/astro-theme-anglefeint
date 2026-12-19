@@ -39,7 +39,7 @@
 - `records` 和 `entities` 决定归属与顺序。`sourceUrl` 使用 HTTPS。JSON 也接受 `id`、`url`、数字 `year` 作为 `recordId`、`sourceUrl`、`published` 的简写。完整日期使用 `published`。
 - 专题设有 `collection` 时，文件列表会在标题旁显示可选的 `subtitle`。副标题过长会截断，建议用简短的关键词。
 - 专题的 `translations[locale]` 支持 `title`、`subtitle`、`viewTitles`、`stageTitles`、`sectionTitles`、`sectionDescriptions`。视图和章节用 ID 作键，阶段用原始标题作键。资料可翻译 `title`、`summary`、`note`，实体可翻译 `label`。需要原名加译名时设 `titleDisplay` 为 `original-first`。全局语言列表决定生成哪些路由，主题提供操作界面译文。
-- 使用章节时，每份资料必须且只能归入一章。省略 `children` 时自动按章节展开，没有章节就直接列出资料。简单专题无需实体或关系，默认时间轴不会推断历史影响。
+- 使用章节时，每份资料必须且只能归入一章。填写章节的 `period` 后，手机和桌面端的档案目录都会在章节标题下方显示年代。省略 `children` 时自动按章节展开，没有章节就直接列出资料。简单专题无需实体或关系，默认时间轴不会推断历史影响。
 
 ## 专题目录
 

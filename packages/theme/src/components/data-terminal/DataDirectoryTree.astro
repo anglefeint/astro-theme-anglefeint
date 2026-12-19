@@ -58,7 +58,10 @@ function recordRun(start: number) {
               {node.title}
             </button>
           ) : (
-            <span class="dt-node-title">{node.title}</span>
+            <span class="dt-node-title">
+              {node.title}
+              {node.period && <small>{node.period}</small>}
+            </span>
           )}
           <span class="dt-count">{String(node.recordIds.length).padStart(2, '0')}</span>
         </summary>

@@ -104,6 +104,10 @@ details[open] > summary .dt-folder-bits {
 .dt-directory :is(details[open] > summary, summary:hover, summary:focus-visible) svg {
   filter: drop-shadow(0 0 3px var(--dt-line-strong));
 }
+.dt-node-title small {
+  display: block;
+}
+.dt-node-title small,
 .dt-count {
   color: var(--dt-muted);
   font: 11px var(--dt-font);
