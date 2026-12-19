@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.49.2] - 2026-12-19
+
+- Keep the DL Data directory open when tapping a topic or chapter on mobile. Chapter dates now appear beneath titles on mobile and desktop. See [release notes](docs/releases/0.49.2.md).
+
 ## [0.49.1] - 2026-12-19
 
 - Official DL Data topics now update with the theme. [Switch existing imports](UPGRADING.md#0491--official-dl-data-topics) to opt in. Local files stay untouched. Click a folder icon to toggle it or its name to switch topics. See [release notes](docs/releases/0.49.1.md).
