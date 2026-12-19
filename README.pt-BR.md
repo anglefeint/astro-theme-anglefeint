@@ -158,7 +158,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-Faça um backup do site. `.anglefeint/backups/` só guarda arquivos de dependências. Se a atualização parar, confira a recuperação com
+Faça um backup do site. `.anglefeint/backups/` guarda os arquivos de dependências e os originais das capas padrão que serão atualizadas. As capas editadas são preservadas e as excluídas não são restauradas. Se a atualização parar, confira a recuperação com
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 

@@ -158,7 +158,7 @@ npx @anglefeint/astro-theme@latest upgrade --check
 npx @anglefeint/astro-theme@latest upgrade
 ```
 
-사이트를 별도로 백업하세요. `.anglefeint/backups/`에는 의존성 파일만 저장됩니다. 업그레이드가 중단되면 복구 내용을 먼저 확인하세요.
+사이트를 별도로 백업하세요. `.anglefeint/backups/`에는 의존성 파일과 업데이트할 기본 표지 원본이 저장됩니다. 수정한 이미지는 덮어쓰지 않으며 삭제한 이미지도 복원하지 않습니다. 업그레이드가 중단되면 복구 내용을 먼저 확인하세요.
 
 `npx @anglefeint/astro-theme@latest upgrade --recover`
 
