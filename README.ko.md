@@ -200,6 +200,10 @@ npm run preview
 
 ## 미리보기
 
+**[블로그 목록](https://demo.anglefeint.com/ko/blog/) · [태그 목록](https://demo.anglefeint.com/ko/tags/)**
+
+블로그 스크린샷은 카드와 목록 보기를 전환할 수 있었던 이전 디자인입니다.
+
 ![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)

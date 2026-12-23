@@ -4,7 +4,7 @@ title: 'Referencia de configuración: Blog List y etiquetas'
 subtitle: 'Listas, paginación y textos compartidos'
 description: 'Tipos, valores, límites y ejemplos del archivo, etiquetas y paginación.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -45,7 +45,7 @@ No ordena por updatedDate, nombre ni clics. No hay filtro de borradores/fechas f
 - **Predeterminado:** `true`.
 - **Función:** controla entradas del tema, directorio, listas y enlaces de etiquetas en vistas previas y artículos.
 - **Estado:** activo.
-- **Límites:** false no borra tags, entradas ni archivos publicados; no filtra blog por etiqueta. El atajo de blog necesita etiquetas del idioma actual. Un directorio activo vacío muestra su aviso.
+- **Límites:** El valor `false` desactiva los filtros y las páginas de etiquetas. Conserva los artículos, las etiquetas del frontmatter y los archivos ya publicados.
 
 ```ts
 theme: { tags: { enabled: false } },
@@ -177,9 +177,9 @@ Prefijo completo `i18n.locales.<locale>.messages.blog`. Cada campo es sustituci�
 
 | Campo                | Predeterminado chino simplificado / inglés                                                                       | Función y límites                                                                                                          |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `title`              | 博客 / Blog                                                                                                      | Título de primera página y sección oculta; no renombra entradas ni botones fijos de vista                                  |
+| `title`              | 博客 / Blog                                                                                                      | Título de la primera página del blog y encabezado oculto de la sección                                                     |
 | `pageTitle`          | 博客 - 第 / Blog - Page                                                                                          | Prefijo de título de páginas posteriores de blog/etiquetas; añade número, sin procesar marcadores personalizados           |
-| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metadescripción de primera página y directorio de etiquetas, no extractos de tarjetas                                      |
+| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metadescripción de la primera página del blog y del directorio de etiquetas                                                |
 | `pageDescription`    | 博客归档页 / Blog archive page                                                                                   | Prefijo de metadescripción posterior; añade número y punto. No se usa en el mismo lugar de listas de artículos de etiqueta |
 
 ```ts
@@ -239,12 +239,12 @@ i18n: {
 
 También usan `i18n.locales.<locale>.messages.blog`, strings opcionales y respaldo normal. Sus zonas deben existir:
 
-| Campo         | Predeterminado chino simplificado / inglés | Función y límites                                                                     |
-| ------------- | ------------------------------------------ | ------------------------------------------------------------------------------------- |
-| `tags`        | 标签 / Tags                                | Atajo, títulos y nombres accesibles de directorio/lista; no cambia etiquetas ni slugs |
-| `allPosts`    | 全部文章 / All posts                       | Texto para volver a todas, también en inicio; no cambia cantidad                      |
-| `noTags`      | 暂无标签 / No tags yet.                    | Mensaje de directorio vacío, no blog vacío                                            |
-| `taggedPosts` | 文章 / Posts                               | Descripción de cantidad y página de etiqueta; no fija cantidad manual                 |
+| Campo         | Predeterminado chino simplificado / inglés | Función y límites                                                          |
+| ------------- | ------------------------------------------ | -------------------------------------------------------------------------- |
+| `tags`        | 标签 / Tags                                | Menú de etiquetas, título de la página del directorio y nombres accesibles |
+| `allPosts`    | 全部文章 / All posts                       | Texto para volver a todas, también en inicio; no cambia cantidad           |
+| `noTags`      | 暂无标签 / No tags yet.                    | Mensaje de directorio vacío, no blog vacío                                 |
+| `taggedPosts` | 文章 / Posts                               | Descripción de cantidad y página de etiqueta; no fija cantidad manual      |
 
 ```ts
 i18n: {
@@ -272,11 +272,11 @@ Vacío no desactiva funciones y puede dejar enlaces vacíos o descripciones inco
 Esto describe implementación, no campos adicionales:
 
 - El blog y las páginas de etiquetas usan listas en todos los dispositivos. En el blog, un clic en el título muestra la vista previa y un doble clic abre el artículo en otra ventana. Los enlaces funcionan sin JavaScript.
+- Elige una etiqueta en la barra desplazable o en el menú para recorrer los resultados del idioma actual sin salir del blog. «Todas» restaura la página original. La búsqueda y la navegación por mes solo afectan a la página visible.
+- En teléfonos, el blog y el directorio de etiquetas usan fondos estáticos y omiten la descarga de recursos de animación.
 - [imágenes](/es/blog/starter-guide-images/).
 - Cambiar idioma en blog mantiene página si existe, si no primera. En etiquetas busca mismo texto: primera página de esa etiqueta o directorio si no existe. No traduce ni asocia sinónimos.
 - Cantidad y transición de inicio están en [inicio](/es/blog/config-home/). Navegación, búsqueda, pie y comentarios no se redefinen aquí.
-
-No se encontraron campos solo de compatibilidad específicos. blogView, showExcerpt y cardTheme no existen; claves arbitrarias no crean funciones.
 
 ## Cómo comprobar cambios
 

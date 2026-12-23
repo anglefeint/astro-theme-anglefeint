@@ -200,6 +200,10 @@ npm run preview
 
 ## 預覽
 
+**[部落格列表](https://demo.anglefeint.com/zh-hant/blog/) · [標籤目錄](https://demo.anglefeint.com/zh-hant/tags/)**
+
+下方部落格截圖保留了舊版卡片和列表兩種檢視方式。目前統一使用列表。
+
 ![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)

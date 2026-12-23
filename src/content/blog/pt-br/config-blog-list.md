@@ -4,7 +4,7 @@ title: 'Referência de configuração: Blog List e listas de tags'
 subtitle: 'Paginação, tags, textos e limites da visualização'
 description: 'Campos de listas e tags, padrões de paginação, variantes e textos compartilhados.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -45,7 +45,7 @@ A ordem não usa updatedDate, nome de arquivo ou cliques. Não há filtro de dra
 - **Padrão do tema:** `true`.
 - **Efeito:** controla entrada, diretório e listas por tag do tema, incluindo links de tags em prévias e publicações.
 - **Estado:** ativo.
-- **Limites:** false não apaga tags do frontmatter, publicações ou arquivos já publicados. Não filtra a lista do blog por tag. A entrada rápida na lista também exige tags no idioma atual; ativado sem tags, o diretório mostra aviso vazio.
+- **Limites:** O valor `false` desativa os filtros e as páginas de tags. Os artigos, as tags do frontmatter e os arquivos já publicados são preservados.
 
 ```ts
 theme: { tags: { enabled: false } },
@@ -177,9 +177,9 @@ Prefixo completo: `i18n.locales.<locale>.messages.blog`. Todos são substituiç�
 
 | Campo                | Padrão em chinês simplificado / inglês                                                                           | Efeito e limites                                                                                                                           |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`              | 博客 / Blog                                                                                                      | Título da primeira página do blog e título oculto da seção; não é o título de uma publicação nem o texto fixo de troca de visualização     |
+| `title`              | 博客 / Blog                                                                                                      | Título da primeira página do blog e cabeçalho oculto da seção                                                                              |
 | `pageTitle`          | 博客 - 第 / Blog - Page                                                                                          | Prefixo de título das páginas seguintes do blog e de tags; o código acrescenta o número, sem processar marcadores personalizados           |
-| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metadescrição da primeira página do blog e do diretório de tags; não é o resumo de cada card                                               |
+| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metadescrição da primeira página do blog e do diretório de tags                                                                            |
 | `pageDescription`    | 博客归档页 / Blog archive page                                                                                   | Prefixo da metadescrição das páginas seguintes do blog; acrescenta número e ponto. Não ocupa a mesma posição descritiva nas listas por tag |
 
 ```ts
@@ -239,12 +239,12 @@ i18n: {
 
 Usam `i18n.locales.<locale>.messages.blog`, com substituições opcionais string e fallback normal. Dependem da existência da área correspondente:
 
-| Campo         | Padrão em chinês simplificado / inglês | Efeito e limites                                                                                                               |
-| ------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `tags`        | 标签 / Tags                            | Entrada rápida, diretório, título de listas por tag e nomes acessíveis relacionados; não altera textos ou slugs das tags reais |
-| `allPosts`    | 全部文章 / All posts                   | Texto para voltar a todas as publicações, também usado na página inicial; não altera a contagem                                |
-| `noTags`      | 暂无标签 / No tags yet.                | Aviso sem tags válidas no diretório; não é o aviso sem publicações no blog                                                     |
-| `taggedPosts` | 文章 / Posts                           | Texto da quantidade por tag e da descrição da página; não define contagem manual                                               |
+| Campo         | Padrão em chinês simplificado / inglês | Efeito e limites                                                                                |
+| ------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `tags`        | 标签 / Tags                            | Menu de tags, título da página do diretório e nomes acessíveis                                  |
+| `allPosts`    | 全部文章 / All posts                   | Texto para voltar a todas as publicações, também usado na página inicial; não altera a contagem |
+| `noTags`      | 暂无标签 / No tags yet.                | Aviso sem tags válidas no diretório; não é o aviso sem publicações no blog                      |
+| `taggedPosts` | 文章 / Posts                           | Texto da quantidade por tag e da descrição da página; não define contagem manual                |
 
 ```ts
 i18n: {
@@ -272,11 +272,11 @@ Esvaziar texto não desativa funções; pode deixar links vazios ou descrições
 São comportamentos atuais, não novos campos:
 
 - O blog e as páginas de tags usam listas em todos os dispositivos. No blog, clique no título para ver a prévia ou clique duas vezes para abrir o artigo em outra janela. Os links funcionam sem JavaScript.
+- Escolha uma tag na barra deslizante ou no menu para percorrer os resultados do idioma atual sem sair do blog. A opção de exibir tudo restaura a página original. A busca e a navegação por mês valem apenas para a página exibida.
+- Em celulares, o blog e o diretório de tags usam fundos estáticos e dispensam o download dos recursos de animação.
 - [tutorial de imagens](/pt-br/blog/starter-guide-images/).
 - Ao trocar idioma na paginação principal, preserva a página se existir no destino; caso contrário, abre a primeira. Em listas por tag, procura o mesmo texto da tag e abre sua primeira página; sem correspondência, abre o diretório do destino. Não traduz tags nem busca sinônimos.
 - Quantidade de recentes e efeito de travessia da página inicial estão no [dicionário da página inicial](/pt-br/blog/config-home/). Navegação, busca, rodapé e comentários não são redefinidos aqui.
-
-Não há campos específicos de lista que precisem ser documentados como compatibilidade. blogView, showExcerpt e cardTheme não são campos aceitos. Adicionar chaves arbitrárias não ativa recursos visuais sem configuração pública.
 
 ## Como confirmar as alterações?
 

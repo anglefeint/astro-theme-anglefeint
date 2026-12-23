@@ -200,6 +200,10 @@ npm run preview
 
 ## Превью
 
+**[Архив блога](https://demo.anglefeint.com/ru/blog/) · [Теги](https://demo.anglefeint.com/ru/tags/)**
+
+На снимках блога показан прежний дизайн с режимами карточек и списка.
+
 ![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)

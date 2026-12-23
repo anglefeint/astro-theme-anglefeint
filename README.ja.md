@@ -200,6 +200,10 @@ npm run preview
 
 ## プレビュー
 
+**[ブログ一覧](https://demo.anglefeint.com/ja/blog/) · [タグ一覧](https://demo.anglefeint.com/ja/tags/)**
+
+ブログの画像は、カード表示とリスト表示を切り替えられた旧デザインです。
+
 ![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)

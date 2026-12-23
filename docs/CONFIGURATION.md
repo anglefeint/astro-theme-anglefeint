@@ -1,6 +1,6 @@
 # Configuring your site
 
-Edit the matching module below. A field omitted from your site inherits the [package default](../packages/theme/src/project/defaults.ts) through `defineThemeConfig`. For example, set `theme.blogPageSize` to customize both Blog and tag lists. Remove that field to follow future defaults. The demo has its own override.
+Edit the matching module below. A field omitted from your site inherits the [package default](../packages/theme/src/project/defaults.ts) through `defineThemeConfig`. For example, `theme.blogPageSize` sets the number of posts per page in Blog, filtered results and individual tag archives. The Tags directory lists all tags. Remove the field to follow future defaults. The demo has its own override.
 
 | File                             | What to edit                                                                |
 | -------------------------------- | --------------------------------------------------------------------------- |

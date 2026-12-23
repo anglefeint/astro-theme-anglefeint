@@ -2,7 +2,9 @@
 
 ## Promotional gallery
 
-Five AI-composed promotional images based on real demo screenshots form the promotional gallery. The first four were created with the built-in image-generation tool on 2026-11-05; the Fragments companion was added on 2026-11-14 using the current local screenshot and existing promotional artwork as composition references. They are marketing compositions, rather than unmodified browser captures. Each is a 1600×900 (16:9) JPEG; together they total 1,341,914 bytes. All nine READMEs retain the original brand hero and directly display all five promotional images followed by the full browser screenshot gallery, without folding the screenshots.
+Five AI-composed promotional images based on real demo screenshots form the promotional gallery. The first four were created with the built-in image-generation tool on 2026-11-05; the Fragments companion was added on 2026-11-14 using the current local screenshot and existing promotional artwork as composition references. They are marketing compositions, rather than unmodified browser captures. Each is a 1600×900 (16:9) JPEG; together they total 1,341,914 bytes. All nine READMEs display the promotional gallery and put browser screenshots in an expandable section.
+
+The archive artwork and screenshots predate the harbor redesign. They show the retired card and list switch. For the current layouts, see the [Blog archive](https://demo.anglefeint.com/en/blog/) and [tag directory](https://demo.anglefeint.com/en/tags/).
 
 | File                  | Content                                                                                         |
 | --------------------- | ----------------------------------------------------------------------------------------------- |

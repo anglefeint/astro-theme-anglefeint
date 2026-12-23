@@ -29,9 +29,9 @@ Output writes are atomic within the project; linked output/source paths cannot e
 
 ## Rendering and priority
 
-The Blog list uses [ArticlePreview](../packages/theme/src/components/harbor/ArticlePreview.astro) for the selected post. It reads the ordinary responsive cover through `blogCover`. Only the selected preview leaves its template. The harbor background is a separate static theme asset. The preview uses lazy image loading and async decoding. Standalone tag lists display text rows.
+For each nonempty page, [HarborResults](../packages/theme/src/components/harbor/HarborResults.astro) renders the first [ArticlePreview](../packages/theme/src/components/harbor/ArticlePreview.astro) in the HTML and keeps the rest in inert templates. The [archive controller](../packages/theme/src/components/harbor/archive.ts) reuses that first preview and moves each subsequent preview into place on selection. It moves the same preview below the selected row on narrow screens. Covers use `blogCover`, lazy loading and async decoding. The harbor scene loads its own assets separately. Standalone tag pages display text rows and keep the archive results in a template for in-place filtering.
 
-博客列表只加载选中文章的预览封面，独立标签列表使用文字行。
+博客列表首篇预览随页面 HTML 输出，其余预览选中时才从模板移入。窄屏下同一份预览移到选中行下方。独立标签页展示文字行，供博客原地筛选的预览保留在模板中。
 
 The package article route passes `post.filePath` to `BlogPost.astro`, which renders the primary cover with persisted srcset/sizes, reserved original dimensions and eager/high priority. The compact article monitor uses desktop 3:1 and mobile 2:1 frames with object-fit: fill, stretching the full source to the frame without cropping or letterboxing; aspect-ratio distortion is intentional. The scan reuses the selected image with a matching optional edge overlay.
 
@@ -74,7 +74,7 @@ The image integration owns preparation, its cached manifest snapshot, the virtua
 | Persist variants and hashes in the project                       | Missing files can be repaired locally; deployment copies validated bytes without relying on a host cache | Commit originals, manifest and generated files together; this applies to these image paths, not every media pipeline in the site |
 | Preserve original/variant aspect ratio; let callers size display | One source serves archive, detail and Fragment contexts without destructive source crops                 | Article monitors intentionally use nonuniform fill; archive/Fragment layouts retain their own fit rules                          |
 | WebP quality 80, capped at 1200px                                | Reuse the existing modest-size encoding target with a bounded candidate set                              | Resizing/re-encoding is lossy; high-DPR large displays are bounded by the maximum candidate; originals remain available          |
-| Share selection and encoding, keep layout/priority in callers    | Feed, article and thumbnail layouts have different needs                                                 | Two archive candidates or one feed candidate are heuristics, not a guarantee of Lighthouse's chosen LCP element                  |
+| Share selection and encoding, keep layout/priority in callers    | Feed, article and thumbnail layouts have different needs                                                 | The archive preview loads lazily. The first feed image gets high priority. Neither determines the LCP element.                   |
 | Render stable Fragment markers against current data              | Replacing an image need not change Markdown to get the new hashed URL                                    | Pages must use the renderer; a marker is an internal compilation detail, never a public image URL                                |
 | Reuse the DOM hero image                                         | Avoid a second original download                                                                         | Animate a separate outline layer over the responsive image                                                                       |
 

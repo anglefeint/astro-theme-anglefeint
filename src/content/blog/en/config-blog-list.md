@@ -4,7 +4,7 @@ title: 'Configuration Reference: Blog List and Tag Lists'
 subtitle: 'Archive size, tags, shared pagination, interface text and current view boundaries.'
 description: 'Types, defaults, behavior and limitations for blog archives, tag directories, pagination windows, jump forms and visual variants.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -45,7 +45,7 @@ Sorting does not use updatedDate, filenames or clicks. There is currently no dra
 - **Theme default:** `true`.
 - **Purpose:** Controls theme-provided tag entries, the tag directory and tag article lists, including theme tag links in previews and article pages.
 - **Status:** Active.
-- **Limits:** false does not delete frontmatter tags, articles or deployed files. It does not filter the blog by tag. The blog tag shortcut also requires tags in the current language. An enabled directory with no tags shows its empty message.
+- **Limits:** Setting `false` removes tag filters and tag pages. Posts, frontmatter tags and previously deployed files remain intact.
 
 ```ts
 theme: { tags: { enabled: false } },
@@ -177,9 +177,9 @@ The full prefix is `i18n.locales.<locale>.messages.blog`. Each field is an optio
 
 | Field                | Simplified Chinese / English defaults                                                                            | Purpose and limits                                                                                                                                 |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`              | 博客 / Blog                                                                                                      | First blog page title and hidden section title; does not rename articles or the fixed view-switch buttons.                                         |
+| `title`              | 博客 / Blog                                                                                                      | First blog page title and hidden section heading                                                                                                   |
 | `pageTitle`          | 博客 - 第 / Blog - Page                                                                                          | Title prefix for later blog pages and later tag pages; code appends the page number, without custom placeholder processing.                        |
-| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Meta description for the first blog page and tag directory, not card excerpts.                                                                     |
+| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Meta description for the first blog page and tag directory                                                                                         |
 | `pageDescription`    | 博客归档页 / Blog archive page                                                                                   | Meta description prefix for later blog pages; code appends the page number and a period. Not used in the equivalent position on tag article lists. |
 
 ```ts
@@ -239,12 +239,12 @@ i18n: {
 
 These also use `i18n.locales.<locale>.messages.blog`, optional string overrides and ordinary interface-message fallback. Their areas must exist for them to appear:
 
-| Field         | Simplified Chinese / English defaults | Purpose and limits                                                                                     |
-| ------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `tags`        | 标签 / Tags                           | Tag shortcut, directory and tag-list headings and accessible names; does not change tag text or slugs. |
-| `allPosts`    | 全部文章 / All posts                  | Text for returning to all articles, also used on the homepage; does not change the count.              |
-| `noTags`      | 暂无标签 / No tags yet.               | Empty tag-directory message, not the empty-blog message.                                               |
-| `taggedPosts` | 文章 / Posts                          | Description of the article count and tag-page description, not a manually set count.                   |
+| Field         | Simplified Chinese / English defaults | Purpose and limits                                                                        |
+| ------------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `tags`        | 标签 / Tags                           | Tag menu, directory page title and accessible labels                                      |
+| `allPosts`    | 全部文章 / All posts                  | Text for returning to all articles, also used on the homepage; does not change the count. |
+| `noTags`      | 暂无标签 / No tags yet.               | Empty tag-directory message, not the empty-blog message.                                  |
+| `taggedPosts` | 文章 / Posts                          | Description of the article count and tag-page description, not a manually set count.      |
 
 ```ts
 i18n: {
@@ -272,11 +272,11 @@ Empty text does not disable a feature and can leave blank links or incomplete de
 The following describe current implementation, not additional configuration fields:
 
 - Blog and tag pages use lists on desktop and mobile. In Blog, click a title to preview an article or double-click to open it in a new window. Article links work without JavaScript.
+- Choose a tag in the draggable strip or menu to page through matching posts in the current language without leaving Blog. All restores the original page. Search and month navigation apply only to the displayed page.
+- On phones, Blog and the tag directory use static backgrounds and skip animation assets.
 - [image tutorial](/en/blog/starter-guide-images/) for preparation and size control.
 - Switching language on a main blog page retains the page number if it exists in the target language, otherwise returns to its first page. On tag lists, the same tag text is sought: the target tag's first page if present, otherwise the target tag directory. Tags are not translated or matched by synonyms.
 - Homepage latest-post count and passage effects are covered in the [homepage reference](/en/blog/config-home/). Public navigation, search, footer and comments are not redefined here.
-
-No list-specific compatibility-only fields were found. Nonexistent blogView, showExcerpt and cardTheme are not supported; arbitrary keys do not enable unconfigured capabilities.
 
 ## How to verify changes
 

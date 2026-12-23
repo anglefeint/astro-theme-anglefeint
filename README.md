@@ -200,6 +200,10 @@ This theme uses the [MIT License](LICENSE).
 
 ## Previews
 
+**[Blog archive](https://demo.anglefeint.com/en/blog/) · [Tags](https://demo.anglefeint.com/en/tags/)**
+
+The blog screenshots show the previous design with card and list views.
+
 ![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
 
 ![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)

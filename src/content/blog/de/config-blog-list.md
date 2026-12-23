@@ -4,7 +4,7 @@ title: 'Konfigurationsverzeichnis: Blog List und Taglisten'
 subtitle: 'Artikelanzahl, Tags, Seiteneinteilung und gemeinsame Listentexte.'
 description: 'Alle öffentlichen Listen- und Pagination-Felder, Vorgaben, Grenzen und Listenansichten.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -45,7 +45,7 @@ Sortierung nutzt nicht updatedDate, Dateiname oder Klickzahl. Es gibt keine Entw
 - **Theme-Standard:** `true`.
 - **Wirkung:** Theme-Tag-Einstiege, Verzeichnis, Taglisten sowie Taglinks in der Vorschau und im Artikel.
 - **Status:** wirksam.
-- **Grenzen:** false löscht weder frontmatter-tags noch Artikel oder bereits veröffentlichte Dateien. Kein Filter für die Blogliste. Der Blog-Schnelleinstieg braucht tatsächliche Tags der aktuellen Sprache. Aktiv ohne Tags zeigt das Verzeichnis einen Leerhinweis.
+- **Grenzen:** Bei `false` entfallen Tagfilter und Tagseiten. Artikel, Tags im Frontmatter und bereits veröffentlichte Dateien bleiben erhalten.
 
 ```ts
 theme: { tags: { enabled: false } },
@@ -177,9 +177,9 @@ Präfix `i18n.locales.<Sprachcode>.messages.blog`. Alle sind optionale `string`-
 
 | Feld                 | Standard vereinfachtes Chinesisch / Englisch                                                                     | Wirkung und Grenzen                                                                                                           |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `title`              | 博客 / Blog                                                                                                      | Seitentitel der ersten Blogseite und versteckte Bereichsüberschrift, kein Artikeltitel                                        |
+| `title`              | 博客 / Blog                                                                                                      | Seitentitel der ersten Blogseite und ausgeblendete Abschnittsüberschrift                                                      |
 | `pageTitle`          | 博客 - 第 / Blog - Page                                                                                          | Titelpräfix späterer Blog- und Tagseiten; Code hängt Seitenzahl an, ohne eigene Platzhalter                                   |
-| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metabeschreibung der ersten Blogseite und des Tagverzeichnisses, kein Karten-Auszug                                           |
+| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metabeschreibung der ersten Blogseite und des Tagverzeichnisses                                                               |
 | `pageDescription`    | 博客归档页 / Blog archive page                                                                                   | Metabeschreibungspräfix späterer Blogseiten mit angehängter Zahl und Punkt; nicht dieselbe Beschreibungsposition der Tagliste |
 
 ```ts
@@ -239,12 +239,12 @@ i18n: {
 
 Weiterhin `i18n.locales.<Sprachcode>.messages.blog` mit optionalen string-Überschreibungen und normalen Fallbacks. Wirkung setzt den jeweiligen Bereich voraus:
 
-| Feld          | Standard vereinfachtes Chinesisch / Englisch | Wirkung und Grenzen                                                                                    |
-| ------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `tags`        | 标签 / Tags                                  | Tag-Schnelleinstieg, Verzeichnis, Listenüberschrift und zugängliche Namen; ändert keine Tagtexte/Slugs |
-| `allPosts`    | 全部文章 / All posts                         | Zurück-zu-allen-Einstieg und Startseitenbeschreibung, keine Gesamtzahländerung                         |
-| `noTags`      | 暂无标签 / No tags yet.                      | Keine gültigen Tags im Verzeichnis, nicht keine Blogartikel                                            |
-| `taggedPosts` | 文章 / Posts                                 | Anzahlbeschreibung und Tagseitenbeschreibung, kein manuell gesetzter Zähler                            |
+| Feld          | Standard vereinfachtes Chinesisch / Englisch | Wirkung und Grenzen                                                            |
+| ------------- | -------------------------------------------- | ------------------------------------------------------------------------------ |
+| `tags`        | 标签 / Tags                                  | Tagmenü, Seitentitel des Verzeichnisses und zugängliche Namen                  |
+| `allPosts`    | 全部文章 / All posts                         | Zurück-zu-allen-Einstieg und Startseitenbeschreibung, keine Gesamtzahländerung |
+| `noTags`      | 暂无标签 / No tags yet.                      | Keine gültigen Tags im Verzeichnis, nicht keine Blogartikel                    |
+| `taggedPosts` | 文章 / Posts                                 | Anzahlbeschreibung und Tagseitenbeschreibung, kein manuell gesetzter Zähler    |
 
 ```ts
 i18n: {
@@ -272,11 +272,11 @@ Leere Texte deaktivieren nichts und können leere Links oder unvollständige Bes
 Implementiertes Verhalten, keine neuen Felder:
 
 - Blog und Tag-Seiten zeigen auf allen Geräten Listen. Im Blog öffnet ein Klick die Vorschau und ein Doppelklick auf den Titel den Artikel in einem neuen Fenster. Die Links funktionieren ohne JavaScript.
+- Wähle in der verschiebbaren Leiste oder im Menü ein Tag. Das Archiv zeigt alle Treffer der aktuellen Sprache seitenweise an. „Alle“ stellt die ursprüngliche Seite wieder her. Suche und Monatsauswahl gelten nur für die angezeigte Seite.
+- Auf Smartphones verwenden Blog und Tagverzeichnis statische Hintergründe und laden keine Animationsbilder.
 - [Bildertutorial](/de/blog/starter-guide-images/).
 - Blog-Sprachwechsel erhält die Seitennummer, wenn vorhanden, sonst erste Zielseite. Tagwechsel sucht denselben Tagtext und öffnet dessen erste Seite, sonst das Zielverzeichnis. Keine Tagübersetzung oder Synonymerkennung.
 - Anzahl und Passage der Startseite stehen im [Startseitenverzeichnis](/de/blog/config-home/). Navigation, Suche, Fußzeile und Kommentare werden hier nicht neu definiert.
-
-Es gibt keine zusätzlich aufzunehmenden alten listenspezifischen Kompatibilitätsfelder. blogView, showExcerpt und cardTheme sind keine akzeptierten Optionen. Beliebige Schlüssel aktivieren keine nicht konfigurierbaren Effekte.
 
 ## Wie Änderungen prüfen?
 
