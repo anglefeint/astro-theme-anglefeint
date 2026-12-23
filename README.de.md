@@ -202,15 +202,13 @@ Dieses Theme steht unter der [MIT License](LICENSE).
 
 **[Blogarchiv](https://demo.anglefeint.com/de/blog/) · [Tags](https://demo.anglefeint.com/de/tags/)**
 
-Die Blog-Screenshots zeigen das frühere Design mit Karten- und Listenansicht.
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
-
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -221,13 +219,13 @@ Die Blog-Screenshots zeigen das frühere Design mit Karten- und Listenansicht.
 <details>
 <summary>Seitenansichten</summary>
 
-| Startseite                                                     | Blogliste                                                                 |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| Startseite                                                     | Blogliste                                                         |
+| -------------------------------------------------------------- | ----------------------------------------------------------------- |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blogarchiv](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · Listenansicht                                                       |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| Tags                                                   |
+| ------------------------------------------------------ |
+| ![Tags](public/images/theme-previews/preview-tags.jpg) |
 
 | Artikelseite                                                             |
 | ------------------------------------------------------------------------ |

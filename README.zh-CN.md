@@ -202,15 +202,13 @@ npm run preview
 
 **[博客列表](https://demo.anglefeint.com/zh/blog/) · [标签目录](https://demo.anglefeint.com/zh/tags/)**
 
-下方博客截图保留了旧版卡片和列表两种视图。当前版本统一使用列表。
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
-
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -221,13 +219,13 @@ npm run preview
 <details>
 <summary>页面截图</summary>
 
-| 首页                                                           | 博客列表                                                                  |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| 首页                                                           | 博客列表                                                        |
+| -------------------------------------------------------------- | --------------------------------------------------------------- |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![博客列表](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · 列表模式                                                            |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| 标签目录                                                   |
+| ---------------------------------------------------------- |
+| ![标签目录](public/images/theme-previews/preview-tags.jpg) |
 
 | 文章页                                                                   |
 | ------------------------------------------------------------------------ |

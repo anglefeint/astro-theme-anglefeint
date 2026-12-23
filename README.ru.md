@@ -202,15 +202,13 @@ npm run preview
 
 **[Архив блога](https://demo.anglefeint.com/ru/blog/) · [Теги](https://demo.anglefeint.com/ru/tags/)**
 
-На снимках блога показан прежний дизайн с режимами карточек и списка.
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
-
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -221,13 +219,13 @@ npm run preview
 <details>
 <summary>Скриншоты страниц</summary>
 
-| Главная                                                        | Список блога                                                              |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| Главная                                                        | Список блога                                                       |
+| -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Архив блога](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · Режим списка                                                        |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| Теги                                                   |
+| ------------------------------------------------------ |
+| ![Теги](public/images/theme-previews/preview-tags.jpg) |
 
 | Статья                                                                   |
 | ------------------------------------------------------------------------ |

@@ -202,15 +202,13 @@ npm run preview
 
 **[블로그 목록](https://demo.anglefeint.com/ko/blog/) · [태그 목록](https://demo.anglefeint.com/ko/tags/)**
 
-블로그 스크린샷은 카드와 목록 보기를 전환할 수 있었던 이전 디자인입니다.
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
-
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -221,13 +219,13 @@ npm run preview
 <details>
 <summary>페이지 스크린샷</summary>
 
-| 홈                                                             | 블로그 목록                                                               |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| 홈                                                             | 블로그 목록                                                        |
+| -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![블로그 목록](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · 목록 보기                                                           |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| 태그 목록                                                   |
+| ----------------------------------------------------------- |
+| ![태그 목록](public/images/theme-previews/preview-tags.jpg) |
 
 | 글 페이지                                                                |
 | ------------------------------------------------------------------------ |

@@ -202,15 +202,13 @@ npm run preview
 
 **[ブログ一覧](https://demo.anglefeint.com/ja/blog/) · [タグ一覧](https://demo.anglefeint.com/ja/tags/)**
 
-ブログの画像は、カード表示とリスト表示を切り替えられた旧デザインです。
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
-
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -221,13 +219,13 @@ npm run preview
 <details>
 <summary>ページスクリーンショット</summary>
 
-| ホーム                                                         | ブログ一覧                                                                |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| ホーム                                                         | ブログ一覧                                                        |
+| -------------------------------------------------------------- | ----------------------------------------------------------------- |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![ブログ一覧](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · リスト表示                                                          |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| タグ一覧                                                   |
+| ---------------------------------------------------------- |
+| ![タグ一覧](public/images/theme-previews/preview-tags.jpg) |
 
 | 記事ページ                                                               |
 | ------------------------------------------------------------------------ |

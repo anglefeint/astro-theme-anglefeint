@@ -202,15 +202,13 @@ npm run preview
 
 **[部落格列表](https://demo.anglefeint.com/zh-hant/blog/) · [標籤目錄](https://demo.anglefeint.com/zh-hant/tags/)**
 
-下方部落格截圖保留了舊版卡片和列表兩種檢視方式。目前統一使用列表。
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
-
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -221,13 +219,13 @@ npm run preview
 <details>
 <summary>頁面擷圖</summary>
 
-| 首頁                                                           | 部落格列表                                                                |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| 首頁                                                           | 部落格列表                                                        |
+| -------------------------------------------------------------- | ----------------------------------------------------------------- |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![部落格列表](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · 列表模式                                                            |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| 標籤目錄                                                   |
+| ---------------------------------------------------------- |
+| ![標籤目錄](public/images/theme-previews/preview-tags.jpg) |
 
 | 文章頁                                                                   |
 | ------------------------------------------------------------------------ |
