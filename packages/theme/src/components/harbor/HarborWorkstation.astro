@@ -101,23 +101,15 @@ import background from '../../assets/theme/backgrounds/harbor/workstation/backgr
   }
 </style>
 <script>
-  import { bindRoomAtmosphere } from '../../scripts/cyber-atmosphere-lifecycle.js';
-  import { createRain } from '../../effects/glass-rain/scene';
-  import { createWorkstation } from '../../effects/harbor-environment/workstation';
+  import { bindRoomMotion } from './room-motion';
   class HarborWorkstation extends HTMLElement {
     private dispose?: () => void;
     connectedCallback() {
       if (this.dispose) return;
       const playback = { elapsedMs: 0 };
-      this.dispose = bindRoomAtmosphere(() => {
-        const scene = this.querySelector<HTMLElement>('.scene')!;
-        const workstation = createWorkstation(scene, playback);
-        const rain = createRain(scene.querySelector('glass-rain')!, {
-          lit: scene.querySelector('img')!,
-        });
-        return {
-          controllers: rain ? [workstation, rain] : [workstation],
-        };
+      this.dispose = bindRoomMotion(async () => {
+        const { mountWorkstation } = await import('./workstation-motion');
+        return () => mountWorkstation(this, playback);
       });
     }
     disconnectedCallback() {

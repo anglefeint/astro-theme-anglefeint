@@ -29,31 +29,21 @@ interface Props {
   }
 </style>
 <script>
-  import { createTrain } from '../../effects/harbor-train/train';
-  import { bindRoomAtmosphere } from '../../scripts/cyber-atmosphere-lifecycle.js';
-  import { createRain } from '../../effects/glass-rain/scene';
-  import { createHarborEnvironment } from '../../effects/harbor-environment/environment';
-  import { lampStrength, lensLight } from './lamp-lighting';
-  import { bindLamp } from './lamp';
+  import { bindRoomMotion } from './room-motion';
+  import { bindStaticLamp } from './lamp';
 
   class HarborSkyline extends HTMLElement {
     private dispose?: () => void;
     connectedCallback() {
       if (this.dispose) return;
       const playback = { elapsedMs: 0, trainSeconds: 0 };
-      this.dispose = bindRoomAtmosphere(() => {
-        const environment = createHarborEnvironment(this, playback);
-        const lamp = bindLamp(this.querySelector('harbor-lamp')!, environment);
-        const rain = createRain(
-          this.querySelector('glass-rain')!,
-          { lit: lamp.lit, dark: lamp.dark, sample: lamp.sample, warmth: lampStrength, lensLight },
-          createTrain(playback)
-        );
-        return {
-          controllers: rain ? [environment, rain] : [environment],
-          onDispose: lamp.dispose,
-        };
-      });
+      this.dispose = bindRoomMotion(
+        async () => {
+          const { mountArchive } = await import('./archive-motion');
+          return () => mountArchive(this, playback);
+        },
+        () => bindStaticLamp(this.querySelector('harbor-lamp')!)
+      );
     }
     disconnectedCallback() {
       this.dispose?.();

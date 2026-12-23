@@ -6,6 +6,26 @@ interface LampScene {
   setDark: (dark: boolean, settled: boolean) => void;
 }
 
+function saveLamp(button: HTMLButtonElement, on: boolean) {
+  button.setAttribute('aria-checked', String(on));
+  try {
+    localStorage.setItem(button.dataset.storageKey!, on ? 'on' : 'off');
+  } catch {
+    // The switch still works for this visit without persistent storage.
+  }
+}
+
+export function bindStaticLamp(root: HTMLElement) {
+  const button = root.querySelector('button')!;
+  const toggle = () => saveLamp(button, button.getAttribute('aria-checked') === 'false');
+  button.disabled = false;
+  button.addEventListener('click', toggle);
+  return () => {
+    button.removeEventListener('click', toggle);
+    button.disabled = true;
+  };
+}
+
 export function bindLamp(root: HTMLElement, scene: LampScene) {
   const button = root.querySelector('button')!;
   const lit = root.querySelector<HTMLImageElement>('.photos > img')!;
@@ -53,13 +73,8 @@ export function bindLamp(root: HTMLElement, scene: LampScene) {
   function toggle() {
     on = !on;
     button.dataset.toggled = '';
-    button.setAttribute('aria-checked', String(on));
+    saveLamp(button, on);
     transition();
-    try {
-      localStorage.setItem(button.dataset.storageKey!, on ? 'on' : 'off');
-    } catch {
-      // The switch still works for this visit without persistent storage.
-    }
   }
 
   button.disabled = true;
