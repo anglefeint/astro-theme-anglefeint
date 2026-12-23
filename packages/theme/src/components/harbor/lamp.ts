@@ -82,6 +82,8 @@ export function bindLamp(root: HTMLElement, scene: LampScene) {
     sample,
     dispose() {
       disposed = true;
+      button.disabled = true;
+      delete button.dataset.toggled;
       button.removeEventListener('click', toggle);
       reduced.removeEventListener('change', transition);
       fade.onfinish = null;

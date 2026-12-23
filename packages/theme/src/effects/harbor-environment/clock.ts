@@ -1,16 +1,20 @@
-import { step, type FrameLayer } from './player';
+import type { FrameLayer } from './player';
 
-export function createClock(lit: FrameLayer, dark?: FrameLayer) {
+export interface Playback {
+  elapsedMs: number;
+}
+
+export function createClock(playback: Playback, lit: FrameLayer, dark?: FrameLayer) {
+  const { step } = lit;
   const layers = dark ? [lit, dark] : [lit];
   const active = new Set<typeof lit>();
   let selected = lit;
   let transitioning = false;
   let running = false;
   let timer = 0;
-  let saved = 0;
   let started = 0;
 
-  const elapsed = () => saved + performance.now() - started;
+  const elapsed = () => playback.elapsedMs + performance.now() - started;
 
   // One wake-up per frame pair. The browser interpolates between steps.
   function schedule() {
@@ -18,7 +22,7 @@ export function createClock(lit: FrameLayer, dark?: FrameLayer) {
     timer = window.setTimeout(() => {
       if (!running) return;
       const time = elapsed();
-      for (const layer of active) void layer.show(time, started - saved);
+      for (const layer of active) void layer.show(time, started - playback.elapsedMs);
       schedule();
     }, Math.ceil(delay));
   }
@@ -29,7 +33,7 @@ export function createClock(lit: FrameLayer, dark?: FrameLayer) {
       if (running && (transitioning || selected === layer)) {
         if (!active.has(layer)) {
           active.add(layer);
-          void layer.show(time, started - saved);
+          void layer.show(time, started - playback.elapsedMs);
         }
       } else if (active.delete(layer)) {
         layer.clear();
@@ -39,7 +43,7 @@ export function createClock(lit: FrameLayer, dark?: FrameLayer) {
 
   function pause() {
     if (!running) return;
-    saved = elapsed();
+    playback.elapsedMs = elapsed();
     running = false;
     window.clearTimeout(timer);
     sync();

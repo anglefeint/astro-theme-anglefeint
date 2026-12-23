@@ -1,25 +1,50 @@
-export const step = 800;
 const count = 16;
 export interface FrameLayer {
+  readonly step: number;
   show(time: number, origin: number): Promise<void>;
   clear(): void;
 }
 
-export async function decode(url: string) {
-  const image = new Image();
-  image.alt = '';
-  image.src = url;
-  await image.decode();
-  return image;
+type Frame = { images: HTMLImageElement[]; ready: Promise<boolean> };
+
+function prepare(urls: string[], previous?: Frame): Frame {
+  const images = previous?.images ?? urls.map(() => new Image());
+  const pending = images.map((image, i) => {
+    image.alt = '';
+    image.src = urls[i];
+    return image.decode();
+  });
+  return {
+    images,
+    ready: Promise.all(pending).then(
+      () => true,
+      () => false
+    ),
+  };
 }
 
-export function createPlayer<T extends object>(
+function release(frame: Frame) {
+  for (const image of frame.images) image.removeAttribute('src');
+}
+
+// Keep the incoming image mounted when it becomes the base of the next blend.
+export function mountPair(target: HTMLElement, current: HTMLImageElement, next: HTMLImageElement) {
+  if (target.lastElementChild === current) {
+    target.firstElementChild?.remove();
+    target.append(next);
+  } else {
+    target.replaceChildren(current, next);
+  }
+}
+
+export function createPlayer(
   target: HTMLElement,
-  load: (index: number) => Promise<T | null>,
-  draw: (a: T, b: T) => Animation[],
+  step: number,
+  sources: (index: number) => string[],
+  draw: (a: HTMLImageElement[], b: HTMLImageElement[]) => Animation[],
   reset: () => void
 ): FrameLayer {
-  const cache = new Map<number, Promise<T | null>>();
+  const cache = new Map<number, Frame>();
   let animations: Animation[] = [];
   let generation = 0;
 
@@ -31,33 +56,58 @@ export function createPlayer<T extends object>(
   function clear() {
     generation++;
     clearAnimations();
-    cache.clear();
     reset();
+    for (const frame of cache.values()) release(frame);
+    cache.clear();
     target.removeAttribute('data-ready');
+  }
+
+  function get(index: number, previous?: Frame) {
+    let frame = cache.get(index);
+    if (!frame) {
+      frame = prepare(sources(index), previous);
+      cache.set(index, frame);
+    }
+    return frame;
   }
 
   async function show(time: number, origin: number) {
     const token = ++generation;
     const index = Math.floor(time / step) % count;
-    const ids = [index, (index + 1) % count, (index + 2) % count];
-    for (const key of cache.keys()) {
-      if (!ids.includes(key)) cache.delete(key);
+    const next = (index + 1) % count;
+    const ahead = (index + 2) % count;
+    // Keep the displayed pair intact while a slow or skipped frame decodes.
+    for (const [key, frame] of cache) {
+      if (key !== index && key !== next && key !== ahead && !frame.images[0].isConnected) {
+        cache.delete(key);
+        release(frame);
+      }
     }
-    for (const key of ids) {
-      if (!cache.has(key)) cache.set(key, load(key));
-    }
-    const [a, b] = await Promise.all([cache.get(ids[0]), cache.get(ids[1])]);
+    const a = get(index);
+    const b = get(next);
+    if (cache.size === 2) get(ahead);
+    const ready = await Promise.all([a.ready, b.ready]);
     if (token !== generation) return;
-    if (!a || !b) {
-      target.removeAttribute('data-ready');
+    if (!ready.every(Boolean)) {
+      clear();
       return;
     }
     clearAnimations();
-    animations = draw(a, b);
+    animations = draw(a.images, b.images);
     // Both exposures share a document timeline even if their images decode apart.
     const start = origin + Math.floor(time / step) * step;
     for (const animation of animations) animation.startTime = start;
     target.setAttribute('data-ready', '');
+
+    // Only retarget detached images, after the new pair is on screen.
+    let spare: Frame | undefined;
+    for (const [key, frame] of cache) {
+      if (key === index || key === next || key === ahead) continue;
+      cache.delete(key);
+      if (!spare && !cache.has(ahead)) spare = frame;
+      else release(frame);
+    }
+    get(ahead, spare);
   }
-  return { show, clear };
+  return { step, show, clear };
 }

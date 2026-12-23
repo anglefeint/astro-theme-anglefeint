@@ -30,8 +30,8 @@ export function createRain(
   let running = false;
   let width = 0,
     height = 0;
-  let showers: ReturnType<typeof createShowers>;
-  let glass: ReturnType<typeof createGlass>;
+  let showers: ReturnType<typeof createShowers> | undefined;
+  let glass: ReturnType<typeof createGlass> | undefined;
   let density = 0;
   const observer = new ResizeObserver(resize);
   photo.addEventListener('load', resize);
@@ -59,6 +59,7 @@ export function createRain(
     }
   }
   function draw(time: number) {
+    if (!running || !showers || !glass) return;
     frame = requestAnimationFrame(draw);
     if (time < next - 1) {
       return;
@@ -87,10 +88,13 @@ export function createRain(
     }
     running = true;
     observer.observe(canvas);
+    resize();
   }
   function dispose() {
     pause();
     photo.removeEventListener('load', resize);
+    showers = glass = undefined;
+    canvas.width = beads.width = 0;
   }
   return { pause, resume, dispose };
 }

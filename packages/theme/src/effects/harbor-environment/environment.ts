@@ -1,6 +1,6 @@
 import { createLayer } from './sequence';
-import { createClock } from './clock';
+import { createClock, type Playback } from './clock';
 
-export function createHarborEnvironment(scene: HTMLElement) {
-  return createClock(createLayer(scene, 'on'), createLayer(scene, 'off'));
+export function createHarborEnvironment(scene: HTMLElement, playback: Playback) {
+  return createClock(playback, createLayer(scene, 'on'), createLayer(scene, 'off'));
 }

@@ -1,4 +1,6 @@
-import { createPlayer, decode, step } from './player';
+import { createPlayer, mountPair } from './player';
+
+const step = 1200;
 const sources = import.meta.glob<string>(
   [
     '../../assets/theme/backgrounds/harbor/sky/lamp-{on,off}/v5/sky-*.webp',
@@ -28,21 +30,16 @@ function animateWater(current: HTMLImageElement, next: HTMLImageElement, masked:
   ];
 }
 
-async function loadFrame(light: Light, index: number) {
+function frameSources(light: Light, index: number) {
   const number = String(index + 1).padStart(2, '0');
   const root = '../../assets/theme/backgrounds/harbor';
   const waterVersion = light === 'on' ? 'v5' : 'v3';
   const skyPath = `sky/lamp-${light}/v5`;
   const waterPath = `water/lamp-${light}/${waterVersion}`;
-  try {
-    const [sky, water] = await Promise.all([
-      decode(sources[`${root}/${skyPath}/sky-${number}.webp`]),
-      decode(sources[`${root}/${waterPath}/water-${number}.webp`]),
-    ]);
-    return { sky, water };
-  } catch {
-    return null;
-  }
+  return [
+    sources[`${root}/${skyPath}/sky-${number}.webp`],
+    sources[`${root}/${waterPath}/water-${number}.webp`],
+  ];
 }
 
 export function createLayer(scene: HTMLElement, light: Light) {
@@ -53,13 +50,14 @@ export function createLayer(scene: HTMLElement, light: Light) {
   const masked = CSS.supports('mask-image', 'url("")');
   return createPlayer(
     target,
-    (index) => loadFrame(light, index),
-    (a, b) => {
-      if (masked && !water.style.maskImage) water.style.maskImage = `url("${a.water.src}")`;
-      sky.replaceChildren(a.sky, b.sky);
-      water.replaceChildren(a.water, b.water);
-      const fade = b.sky.animate([{ opacity: 0 }, { opacity: 1 }], timing);
-      return [fade, ...animateWater(a.water, b.water, masked)];
+    step,
+    (index) => frameSources(light, index),
+    ([skyA, waterA], [skyB, waterB]) => {
+      if (masked && !water.style.maskImage) water.style.maskImage = `url("${waterA.src}")`;
+      mountPair(sky, skyA, skyB);
+      mountPair(water, waterA, waterB);
+      const fade = skyB.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+      return [fade, ...animateWater(waterA, waterB, masked)];
     },
     () => {
       sky.replaceChildren();

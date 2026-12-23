@@ -14,9 +14,8 @@ import {
 const nearBase = 36;
 const farBase = 92;
 
-export function createTrain() {
+export function createTrain(playback: { trainSeconds: number }) {
   let photo: HTMLImageElement | undefined;
-  let seconds = 0;
 
   return function paintTrain(
     ctx: CanvasRenderingContext2D,
@@ -38,8 +37,8 @@ export function createTrain() {
       return;
     }
 
-    seconds = (seconds + elapsedSeconds) % departureInterval;
-    drawTrain(ctx, photo, width, height, scale, left, seconds);
+    playback.trainSeconds = (playback.trainSeconds + elapsedSeconds) % departureInterval;
+    drawTrain(ctx, photo, width, height, scale, left, playback.trainSeconds);
   };
 }
 
