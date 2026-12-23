@@ -18,6 +18,7 @@ const [heading, all, search] = archiveLabels(locale);
 
 <harbor-archive
   aria-label={heading}
+  data-room-link={THEME.tags.enabled ? '' : undefined}
   role="region"
   style={`--archive-page-size: ${THEME.blogPageSize}`}
 >

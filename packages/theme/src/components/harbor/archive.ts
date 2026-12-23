@@ -23,11 +23,14 @@ export class HarborArchive extends HTMLElement {
   }
 
   private refresh = () => {
-    this.selected = undefined;
     this.filterRows = indexArchive(this.querySelectorAll<HTMLLIElement>('li[data-month]'));
     this.preview = this.querySelector<HTMLElement>('.harbor-preview')!;
     this.jumps = this.querySelectorAll<HTMLButtonElement>('[data-jump]');
-    this.querySelector('.harbor-row[aria-current]')?.removeAttribute('aria-current');
+    // Adopt the rendered preview, including when returning from filtered results.
+    this.selected = this.querySelector('.harbor-row[aria-current]')?.closest('li') ?? undefined;
+    if (this.selected && this.preview.firstElementChild) {
+      this.previews.set(this.selected, this.preview.firstElementChild);
+    }
     this.filter();
   };
 

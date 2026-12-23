@@ -1,11 +1,18 @@
 @import './frame.css';
 
 body.cyber-page main:has(harbor-archive) {
+  /* Match the header before its ResizeObserver supplies the measured height. */
+  --archive-nav: var(--cyber-nav-height, 78px);
   z-index: auto;
   box-sizing: border-box;
   width: clamp(1100px, 80vw, 1400px);
   max-width: 96%;
-  padding: max(calc(var(--cyber-nav-height, 56px) + 20px), 11.1vh) 1rem 2rem;
+  padding: max(calc(var(--archive-nav) + 20px), 11.1vh) 1rem 2rem;
+}
+@media (max-width: 720px) {
+  body.cyber-page main:has(harbor-archive) {
+    --archive-nav: var(--cyber-nav-height, 56px);
+  }
 }
 body.cyber-page main:has(harbor-archive) .pagination-wrap {
   position: relative;
@@ -23,10 +30,7 @@ body.cyber-page:has(harbor-archive) header {
   z-index: 8;
 }
 harbor-archive:not(:defined) :is(.harbor-browse, .harbor-tools label, .harbor-timeline) {
-  display: none;
-}
-harbor-archive:not(:defined) .harbor-body {
-  display: block;
+  visibility: hidden;
 }
 harbor-archive {
   --ice: #70faff;
@@ -150,7 +154,7 @@ harbor-archive :is(a, button):focus-visible {
   text-wrap: balance;
 }
 .harbor-row {
-  scroll-margin-top: calc(var(--cyber-nav-height, 56px) + 0.6rem);
+  scroll-margin-top: calc(var(--archive-nav) + 0.6rem);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -270,7 +274,7 @@ harbor-archive :is(a, button):focus-visible {
 }
 @media (min-width: 801px) and (max-width: 1150px) {
   body.cyber-page main:has(harbor-archive) {
-    padding-top: calc(var(--cyber-nav-height, 56px) + 2.5vh);
+    padding-top: calc(var(--archive-nav) + 2.5vh);
   }
   .harbor-frame {
     padding: 0.8rem 1.35rem 1rem;
@@ -320,12 +324,13 @@ harbor-archive :is(a, button):focus-visible {
   }
 }
 @media (max-width: 800px) {
-  body.cyber-page:has(.room-navigation) main:has(harbor-archive) {
+  /* The navigation link itself arrives after main in the HTML stream. */
+  body.cyber-page main:has(harbor-archive[data-room-link]) {
     max-width: calc(98% - 36px);
     margin-right: 36px;
   }
   body.cyber-page main:has(harbor-archive) {
-    padding: calc(var(--cyber-nav-height, 100px) + 1rem) 0 2rem;
+    padding: calc(var(--archive-nav) + 1rem) 0 2rem;
   }
   .harbor-frame {
     padding: 1rem 0.8rem;
@@ -361,6 +366,17 @@ harbor-archive :is(a, button):focus-visible {
   .harbor-body ul {
     padding: 0;
   }
+  /* Reserve the inline preview's exact position until it moves into the selected row. */
+  .harbor-body:has(> .harbor-preview:not(:empty)) {
+    display: flex;
+    flex-direction: column;
+  }
+  .harbor-body:has(> .harbor-preview:not(:empty)) ul {
+    display: contents;
+  }
+  .harbor-body:has(> .harbor-preview:not(:empty)) li:not(:first-child) {
+    order: 1;
+  }
   .harbor-preview {
     border: 0;
     padding: 0.8rem 0.25rem;
@@ -369,7 +385,7 @@ harbor-archive :is(a, button):focus-visible {
     padding: 0.6rem 0.5rem 0.6rem 1.3rem;
     grid-template-columns: 1fr auto;
     gap: 0.3rem;
-    scroll-margin-top: calc(var(--cyber-nav-height, 100px) + 0.6rem);
+    scroll-margin-top: calc(var(--archive-nav) + 0.6rem);
   }
   .harbor-row strong {
     grid-column: 1 / -1;

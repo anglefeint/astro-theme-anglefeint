@@ -31,6 +31,7 @@ const entries = posts.map((post) => ({
   month: monthFormat.format(post.data.pubDate),
 }));
 const months = [...new Set(entries.map((entry) => entry.month))].reverse();
+const first = entries[0];
 ---
 
 <div class="harbor-results">
@@ -50,15 +51,23 @@ const months = [...new Set(entries.map((entry) => entry.month))].reverse();
               <strong>{post.data.title}</strong>
               <time datetime={date.toISOString()}>{dateFormat.format(date)}</time>
             </a>
-            <template>
-              <ArticlePreview {post} {tags} {locale} {href} {read} />
-            </template>
+            {index > 0 && (
+              <template>
+                <ArticlePreview {post} {tags} {locale} {href} {read} />
+              </template>
+            )}
           </li>
         ))
       }
     </ul>
     <p role="status" hidden={entries.length > 0}>{empty}</p>
-    <div class="harbor-preview" aria-live="polite"></div>
+    <div class="harbor-preview" aria-live="polite">
+      {
+        first && (
+          <ArticlePreview post={first.post} tags={first.tags} href={first.href} {locale} {read} />
+        )
+      }
+    </div>
   </div>
   {
     months.length > 0 && (
@@ -79,7 +88,11 @@ const months = [...new Set(entries.map((entry) => entry.month))].reverse();
         </svg>
         <div>
           {months.map((month) => (
-            <button type="button" data-jump={month}>
+            <button
+              type="button"
+              data-jump={month}
+              aria-current={month === first?.month ? 'true' : 'false'}
+            >
               {month}
             </button>
           ))}
