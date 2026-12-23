@@ -51,7 +51,7 @@ Explain the two independent options in the owner's language. An upgrade preserve
 
 ## Content and languages
 
-- Create one article with `npm run new-post -- my-post --locales en` (use the requested locale). Without `--locales`, it creates skeletons for all enabled languages, not translations.
+- Run `npm run new-post -- my-post` for all enabled languages by default. For a requested language, use `npm run new-post -- my-post --locales en` with its locale code. For articles and Fragments, explicit `--locales` takes precedence over `ANGLEFEINT_LOCALES`, which overrides the enabled language list. Translate the generated files separately.
 - Required article frontmatter: `title`, `description`, `pubDate`. Slugs use lowercase letters, numbers and hyphens. Matching translations use the same slug.
 - Omitted locale settings inherit defaults. Disable unwanted languages with `meta.enabled: false`; keep the default locale enabled. `--locales` does not enable languages.
 - There is no draft or future-date publication filter. Keep unfinished articles outside `src/content/blog/`.
@@ -79,4 +79,4 @@ After building, check the detail page's `og:image`, `twitter:image`, dimensions 
 
 ## Fragments
 
-Read `src/content/blog/en/starter-guide-5-fragments.md` (or its localized version). This optional feature and its popup comments default off. User Markdown belongs in `src/content/fragments/<locale>/`; preserve stable frontmatter IDs and all user files. Use `npx @anglefeint/astro-theme@latest new-fragment` to create skeletons for all enabled project languages by default; `--locales en,zh` selects specific languages. Files created together share one ID and timestamp; content is not translated automatically. New starters also offer `npm run new-fragment`. Enable through existing `theme.fragments`; do not copy standard routes into this project. Comment mapping is independent of article comments. Rebuild/redeploy after changes.
+Read `src/content/blog/en/starter-guide-5-fragments.md` (or its localized version). This optional feature and its popup comments default off. User Markdown belongs in `src/content/fragments/<locale>/`. Preserve stable frontmatter IDs and all user files. Use `npm run new-fragment` for all enabled languages by default or `npm run new-fragment -- --locales en,zh` for English and Chinese. Older starters without that script can use `npx @anglefeint/astro-theme@latest new-fragment`. Files created together share one ID and timestamp. Each new invocation creates another Fragment. Enable through existing `theme.fragments`. Keep standard routes in the package. Comment mapping is independent of article comments. Rebuild and redeploy after changes.

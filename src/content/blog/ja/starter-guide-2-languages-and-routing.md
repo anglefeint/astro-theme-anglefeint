@@ -4,7 +4,7 @@ title: 'ユーザーガイド2：最初の記事を書く'
 subtitle: '記事を作成し、タイトルと日付、本文を記入し、目次・タグ・コード・数式で内容を整理します。'
 description: '既定の手順での記事作成からローカルプレビューまで。対応する記事項目、Markdown と MDX、目次、タグ、検索、統計を説明します。'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -32,13 +32,17 @@ npm run new-post -- my-first-post
 
 ### 特定の言語だけに作成する場合
 
-次は既定コマンドの選択肢です。簡体中国語のみなら zh、英語と簡体中国語なら en,zh を指定します。例をすべて順に実行する必要はありません。
+新しい記事の言語を指定する場合は、既定のコマンドの代わりに次のどちらかを使います。
+
+**日本語のみ**
 
 ```bash
-# 簡体中国語だけを作成
-npm run new-post -- my-first-post --locales zh
+npm run new-post -- my-first-post --locales ja
+```
 
-# 英語と簡体中国語を作成
+**英語と簡体字中国語**
+
+```bash
 npm run new-post -- my-first-post --locales en,zh
 ```
 

@@ -76,11 +76,21 @@ export const site = {
 
 ## 3. Первая статья
 
+**Все включённые языки (по умолчанию 9 файлов)**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**Или только русский**
+
 ```bash
 npm run new-post -- my-first-post --locales ru
 ```
 
-Измените `src/content/blog/ru/my-first-post.md` и откройте `/ru/blog/my-first-post/`. Для русского и английского используйте `--locales ru,en`. По умолчанию команда создаёт файл для каждого включённого языка без перевода текста.
+Измените `src/content/blog/ru/my-first-post.md` и откройте `/ru/blog/my-first-post/`. Для русского и английского используйте `--locales ru,en`.
+
+Обе команды создают файлы без автоматического перевода. Если задана переменная `ANGLEFEINT_LOCALES`, обе команды используют её список языков при отсутствии `--locales`.
 
 ```md
 ---
@@ -99,6 +109,14 @@ pubDate: '2026-11-13'
 ## 4. Публикация заметки
 
 По умолчанию Fragments отключены. Установите `fragments.enabled` в `true` в файле `src/settings/theme.ts` и создайте запись.
+
+**Все включённые языки (по умолчанию 9 файлов)**
+
+```bash
+npm run new-fragment
+```
+
+**Или только русский**
 
 ```bash
 npm run new-fragment -- --locales ru
@@ -200,13 +218,15 @@ npm run preview
 
 ## Превью
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+**[Архив блога](https://demo.anglefeint.com/ru/blog/) · [Теги](https://demo.anglefeint.com/ru/tags/)**
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
+
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -217,13 +237,13 @@ npm run preview
 <details>
 <summary>Скриншоты страниц</summary>
 
-| Главная                                                        | Список блога                                                              |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| Главная                                                        | Список блога                                                       |
+| -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Архив блога](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · Режим списка                                                        |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| Теги                                                   |
+| ------------------------------------------------------ |
+| ![Теги](public/images/theme-previews/preview-tags.jpg) |
 
 | Статья                                                                   |
 | ------------------------------------------------------------------------ |

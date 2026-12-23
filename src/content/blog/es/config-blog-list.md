@@ -4,7 +4,7 @@ title: 'Referencia de configuración: Blog List y etiquetas'
 subtitle: 'Listas, paginación y textos compartidos'
 description: 'Tipos, valores, límites y ejemplos del archivo, etiquetas y paginación.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -43,9 +43,9 @@ No ordena por updatedDate, nombre ni clics. No hay filtro de borradores/fechas f
 
 - **Tipo:** `boolean`.
 - **Predeterminado:** `true`.
-- **Función:** controla entradas del tema, directorio, listas y enlaces de etiquetas en tarjetas/artículos.
+- **Función:** controla entradas del tema, directorio, listas y enlaces de etiquetas en vistas previas y artículos.
 - **Estado:** activo.
-- **Límites:** false no borra tags, entradas ni archivos publicados; no filtra blog por etiqueta. El atajo de blog necesita etiquetas del idioma actual. Un directorio activo vacío muestra su aviso.
+- **Límites:** El valor `false` desactiva los filtros y las páginas de etiquetas. Conserva los artículos, las etiquetas del frontmatter y los archivos ya publicados.
 
 ```ts
 theme: { tags: { enabled: false } },
@@ -55,7 +55,7 @@ Proceden de arrays `tags` de frontmatter, sin registro site.config. Se recortan 
 
 El directorio ordena cantidad descendente y después texto en empate. Caracteres especiales, chino, nombres reservados y largos usan codificación estable; sigue enlaces generados. Renombrar puede cambiar ruta sin conservar URL anterior.
 
-Las tarjetas muestran hasta dos etiquetas, sin campo de cantidad. No limita tags por entrada ni las válidas del directorio.
+Las filas de la lista de etiquetas muestran hasta dos etiquetas, sin campo de cantidad. No limita tags por entrada ni las válidas del directorio.
 
 ## 3. Ventana de páginas y formulario de salto
 
@@ -120,7 +120,7 @@ Fragments comparte conducta, pero usa su pageSize para cantidad. No se aplican s
 - **Tipo:** `boolean`.
 - **Predeterminado:** `true`.
 - **Función:** activa variantes del contenedor y botones.
-- **Estado y límites:** condicional. false usa base 1, sin quitar paginación, cambiar cantidades ni desactivar efectos Cyberpunk. No controla tarjetas ni colores aleatorios de Cards/List.
+- **Estado y límites:** condicional. false usa base 1, sin quitar paginación, cambiar cantidades ni desactivar efectos Cyberpunk.
 
 <a id="style-mode"></a>
 
@@ -177,9 +177,9 @@ Prefijo completo `i18n.locales.<locale>.messages.blog`. Cada campo es sustituci�
 
 | Campo                | Predeterminado chino simplificado / inglés                                                                       | Función y límites                                                                                                          |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `title`              | 博客 / Blog                                                                                                      | Título de primera página y sección oculta; no renombra entradas ni botones fijos de vista                                  |
+| `title`              | 博客 / Blog                                                                                                      | Título de la primera página del blog y encabezado oculto de la sección                                                     |
 | `pageTitle`          | 博客 - 第 / Blog - Page                                                                                          | Prefijo de título de páginas posteriores de blog/etiquetas; añade número, sin procesar marcadores personalizados           |
-| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metadescripción de primera página y directorio de etiquetas, no extractos de tarjetas                                      |
+| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metadescripción de la primera página del blog y del directorio de etiquetas                                                |
 | `pageDescription`    | 博客归档页 / Blog archive page                                                                                   | Prefijo de metadescripción posterior; añade número y punto. No se usa en el mismo lugar de listas de artículos de etiqueta |
 
 ```ts
@@ -239,12 +239,12 @@ i18n: {
 
 También usan `i18n.locales.<locale>.messages.blog`, strings opcionales y respaldo normal. Sus zonas deben existir:
 
-| Campo         | Predeterminado chino simplificado / inglés | Función y límites                                                                     |
-| ------------- | ------------------------------------------ | ------------------------------------------------------------------------------------- |
-| `tags`        | 标签 / Tags                                | Atajo, títulos y nombres accesibles de directorio/lista; no cambia etiquetas ni slugs |
-| `allPosts`    | 全部文章 / All posts                       | Texto para volver a todas, también en inicio; no cambia cantidad                      |
-| `noTags`      | 暂无标签 / No tags yet.                    | Mensaje de directorio vacío, no blog vacío                                            |
-| `taggedPosts` | 文章 / Posts                               | Descripción de cantidad y página de etiqueta; no fija cantidad manual                 |
+| Campo         | Predeterminado chino simplificado / inglés | Función y límites                                                          |
+| ------------- | ------------------------------------------ | -------------------------------------------------------------------------- |
+| `tags`        | 标签 / Tags                                | Menú de etiquetas, título de la página del directorio y nombres accesibles |
+| `allPosts`    | 全部文章 / All posts                       | Texto para volver a todas, también en inicio; no cambia cantidad           |
+| `noTags`      | 暂无标签 / No tags yet.                    | Mensaje de directorio vacío, no blog vacío                                 |
+| `taggedPosts` | 文章 / Posts                               | Descripción de cantidad y página de etiqueta; no fija cantidad manual      |
 
 ```ts
 i18n: {
@@ -265,20 +265,18 @@ i18n: {
 
 Vacío no desactiva funciones y puede dejar enlaces vacíos o descripciones incompletas. Desactiva con theme.tags.enabled, no false ni string vacía en messages.
 
-## 7. Cards/List, portadas y otros límites
+## 7. Portadas y otros límites
 
 <a id="view-and-limits"></a>
 
 Esto describe implementación, no campos adicionales:
 
-- Blog y etiquetas comparten Cards/List. Sin preferencia guardada, cards es inicial. JavaScript permite cambiar; localStorage se comparte entre blog, etiquetas e idiomas. Sin almacenamiento cambia, sin garantizar persistencia.
-- No hay campos para vista inicial, ocultar selector, sus textos, columnas ni colores. Selector y barra usan tablas locales del componente, con inglés para idiomas nuevos sin entrada. messages.blog.title no los cambia.
-- Las tarjetas muestran título, fecha, portada y hasta dos etiquetas. Sin ajustes de extracto, candidatos prioritarios de portada ni ordenar por updatedDate. Cambiar metadescripción no añade description a tarjetas.
-- Las dos primeras portadas activadas usan eager/high; las demás, lazy. Con JavaScript, la vista List guardada mantiene las plantillas inactivas hasta cambiar a Cards; las imágenes ya cargadas permanecen. Sin JavaScript, Cards muestra imágenes alternativas. [imágenes](/es/blog/starter-guide-images/).
+- El blog y las páginas de etiquetas usan listas en todos los dispositivos. En el blog, un clic en el título muestra la vista previa y un doble clic abre el artículo en otra ventana. Los enlaces funcionan sin JavaScript.
+- Elige una etiqueta en la barra desplazable o en el menú para recorrer los resultados del idioma actual sin salir del blog. «Todas» restaura la página original. La búsqueda y la navegación por mes solo afectan a la página visible.
+- En teléfonos, el blog y el directorio de etiquetas usan fondos estáticos y omiten la descarga de recursos de animación.
+- [imágenes](/es/blog/starter-guide-images/).
 - Cambiar idioma en blog mantiene página si existe, si no primera. En etiquetas busca mismo texto: primera página de esa etiqueta o directorio si no existe. No traduce ni asocia sinónimos.
 - Cantidad y transición de inicio están en [inicio](/es/blog/config-home/). Navegación, búsqueda, pie y comentarios no se redefinen aquí.
-
-No se encontraron campos solo de compatibilidad específicos. blogView, showExcerpt y cardTheme no existen; claves arbitrarias no crean funciones.
 
 ## Cómo comprobar cambios
 

@@ -76,11 +76,21 @@ Alle neun Sprachen sind aktiviert, Englisch ist voreingestellt. Wähle die Sprac
 
 ## 3. Den ersten Beitrag schreiben
 
+**Alle aktivierten Sprachen (standardmäßig 9 Dateien)**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**Oder nur Deutsch**
+
 ```bash
 npm run new-post -- my-first-post --locales de
 ```
 
-Bearbeite `src/content/blog/de/my-first-post.md` und öffne `/de/blog/my-first-post/`. Für Deutsch und Englisch verwende `--locales de,en`. Standardmäßig entsteht eine Datei pro aktivierter Sprache. Den Text übersetzt du selbst.
+Bearbeite `src/content/blog/de/my-first-post.md` und öffne `/de/blog/my-first-post/`. Für Deutsch und Englisch verwende `--locales de,en`.
+
+Artikel und Kurzbeiträge werden nicht automatisch übersetzt. Ohne `--locales` gilt für beide Befehle die Sprachliste aus `ANGLEFEINT_LOCALES`, falls gesetzt.
 
 ```md
 ---
@@ -99,6 +109,14 @@ Hier beginnt dein Text.
 ## 4. Ein Fragment veröffentlichen
 
 Fragments ist standardmäßig deaktiviert. Setze `fragments.enabled` in `src/settings/theme.ts` auf `true` und erstelle einen Eintrag.
+
+**Alle aktivierten Sprachen (standardmäßig 9 Dateien)**
+
+```bash
+npm run new-fragment
+```
+
+**Oder nur Deutsch**
 
 ```bash
 npm run new-fragment -- --locales de
@@ -200,13 +218,15 @@ Dieses Theme steht unter der [MIT License](LICENSE).
 
 ## Vorschau
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+**[Blogarchiv](https://demo.anglefeint.com/de/blog/) · [Tags](https://demo.anglefeint.com/de/tags/)**
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
+
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -217,13 +237,13 @@ Dieses Theme steht unter der [MIT License](LICENSE).
 <details>
 <summary>Seitenansichten</summary>
 
-| Startseite                                                     | Blogliste                                                                 |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| Startseite                                                     | Blogliste                                                         |
+| -------------------------------------------------------------- | ----------------------------------------------------------------- |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blogarchiv](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · Listenansicht                                                       |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| Tags                                                   |
+| ------------------------------------------------------ |
+| ![Tags](public/images/theme-previews/preview-tags.jpg) |
 
 | Artikelseite                                                             |
 | ------------------------------------------------------------------------ |

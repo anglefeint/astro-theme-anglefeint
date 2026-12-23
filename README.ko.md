@@ -76,11 +76,21 @@ export const site = {
 
 ## 3. 첫 글 쓰기
 
+**활성화된 모든 언어(기본 설정에서 파일 9개)**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**또는 한국어만**
+
 ```bash
 npm run new-post -- my-first-post --locales ko
 ```
 
-`src/content/blog/ko/my-first-post.md` 파일을 편집하고 `/ko/blog/my-first-post/` 에서 확인하세요. 한국어와 영어는 `--locales ko,en`을 사용하세요. 기본적으로 활성화된 모든 언어에 파일을 만들며 본문은 직접 번역해야 합니다.
+`src/content/blog/ko/my-first-post.md` 파일을 편집하고 `/ko/blog/my-first-post/` 에서 확인하세요. 한국어와 영어는 `--locales ko,en`을 사용하세요.
+
+두 명령 모두 내용을 자동 번역하지 않습니다. `ANGLEFEINT_LOCALES`를 설정하면 두 명령에서 `--locales`를 생략할 때 해당 언어 목록을 사용합니다.
 
 ```md
 ---
@@ -99,6 +109,14 @@ pubDate: '2026-11-13'
 ## 4. Fragment 게시하기
 
 Fragments는 기본적으로 꺼져 있습니다. `src/settings/theme.ts`에서 `fragments.enabled`를 `true`로 바꾼 후 작성하세요.
+
+**활성화된 모든 언어(기본 설정에서 파일 9개)**
+
+```bash
+npm run new-fragment
+```
+
+**또는 한국어만**
 
 ```bash
 npm run new-fragment -- --locales ko
@@ -200,13 +218,15 @@ npm run preview
 
 ## 미리보기
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+**[블로그 목록](https://demo.anglefeint.com/ko/blog/) · [태그 목록](https://demo.anglefeint.com/ko/tags/)**
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
+
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -217,13 +237,13 @@ npm run preview
 <details>
 <summary>페이지 스크린샷</summary>
 
-| 홈                                                             | 블로그 목록                                                               |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| 홈                                                             | 블로그 목록                                                        |
+| -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![블로그 목록](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · 목록 보기                                                           |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| 태그 목록                                                   |
+| ----------------------------------------------------------- |
+| ![태그 목록](public/images/theme-previews/preview-tags.jpg) |
 
 | 글 페이지                                                                |
 | ------------------------------------------------------------------------ |

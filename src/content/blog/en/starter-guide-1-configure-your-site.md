@@ -4,7 +4,7 @@ title: 'User Guide 1: Install the Blog and Make It Yours'
 subtitle: 'Run the blog locally, replace your information, create a post using the default workflow, and optionally adjust languages and homepage text.'
 description: 'Installation, personal information, the default publishing workflow and local checks; existing projects can use the upgrade section at the end.'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -145,9 +145,15 @@ npm run new-post -- my-first-post
 
 Without `--locales` or `ANGLEFEINT_LOCALES`, the command creates matching skeletons for every enabled language: nine files with the initial configuration. It does not translate content. Existing files are skipped rather than overwritten.
 
-Open `src/content/blog/<locale>/my-first-post.md` and edit the title, description and body. Its address is `/<locale>/blog/my-first-post/`. For example, the English file is in en and uses `/en/blog/my-first-post/`; Chinese uses zh and `/zh/blog/my-first-post/`. Before publication, move unfinished skeletons you do not want public outside the content directory; they are not automatically hidden drafts.
+**Or English only**
 
-To create only one language, optionally use `npm run new-post -- my-first-post --locales zh`; use `--locales en,zh` for selected languages. Choose the form you need rather than running all examples. `--locales` itself does not enable a language.
+```bash
+npm run new-post -- my-first-post --locales en
+```
+
+For multiple languages, use a comma-separated list such as `--locales en,zh`. This option does not enable languages.
+
+Open `src/content/blog/<locale>/my-first-post.md` and edit the title, description and body. Its address is `/<locale>/blog/my-first-post/`. For example, the English file is in en and uses `/en/blog/my-first-post/`; Chinese uses zh and `/zh/blog/my-first-post/`. Before publication, move unfinished skeletons you do not want public outside the content directory; they are not automatically hidden drafts.
 
 See [writing and managing content](/en/blog/starter-guide-2-languages-and-routing/) for post fields, covers, code and formulas.
 

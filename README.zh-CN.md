@@ -76,11 +76,21 @@ export const site = {
 
 ## 3. 写第一篇文章
 
+**所有已启用的语言（默认生成 9 份文件）**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**或只生成简体中文**
+
 ```bash
 npm run new-post -- my-first-post --locales zh
 ```
 
-编辑 `src/content/blog/zh/my-first-post.md`，打开 `/zh/blog/my-first-post/` 查看文章。中英双语可用 `--locales en,zh`。默认会为所有启用的语言创建文件，正文需要自行翻译。
+编辑 `src/content/blog/zh/my-first-post.md`，打开 `/zh/blog/my-first-post/` 查看文章。中英双语可用 `--locales en,zh`。
+
+文章和碎片都需要自行翻译。如果设置了环境变量 `ANGLEFEINT_LOCALES`，两条命令在省略 `--locales` 时都会使用该变量指定的语言。
 
 ```md
 ---
@@ -99,6 +109,14 @@ pubDate: '2026-11-13'
 ## 4. 发布一条碎片
 
 碎片默认关闭。先在 `src/settings/theme.ts` 中将 `fragments.enabled` 设为 `true`，再创建一条碎片。
+
+**所有已启用的语言（默认生成 9 份文件）**
+
+```bash
+npm run new-fragment
+```
+
+**或只生成简体中文**
 
 ```bash
 npm run new-fragment -- --locales zh
@@ -200,13 +218,15 @@ npm run preview
 
 ## 预览
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+**[博客列表](https://demo.anglefeint.com/zh/blog/) · [标签目录](https://demo.anglefeint.com/zh/tags/)**
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
+
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -217,13 +237,13 @@ npm run preview
 <details>
 <summary>页面截图</summary>
 
-| 首页                                                           | 博客列表                                                                  |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| 首页                                                           | 博客列表                                                        |
+| -------------------------------------------------------------- | --------------------------------------------------------------- |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![博客列表](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · 列表模式                                                            |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| 标签目录                                                   |
+| ---------------------------------------------------------- |
+| ![标签目录](public/images/theme-previews/preview-tags.jpg) |
 
 | 文章页                                                                   |
 | ------------------------------------------------------------------------ |

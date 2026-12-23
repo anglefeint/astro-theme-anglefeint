@@ -4,7 +4,7 @@ title: 'Guia 2: escrever o primeiro artigo'
 subtitle: 'Crie o artigo, preencha título e data e organize o corpo com sumário, tags, código e fórmulas.'
 description: 'Da criação pelo fluxo padrão ao preview local: campos suportados, Markdown, MDX, sumário, tags, pesquisa e estatísticas.'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -32,13 +32,17 @@ O comando preenche título, descrição, data UTC do dia e corpo provisório. Se
 
 ### Criar apenas os idiomas escolhidos
 
-Estas são alternativas ao comando padrão. Para apenas chinês simplificado, use zh; para inglês e chinês, en,zh. Não é necessário executar todos os exemplos:
+Para uma nova publicação, escolha uma destas opções no lugar do comando padrão.
+
+**Apenas português do Brasil**
 
 ```bash
-# Criar apenas em chinês
-npm run new-post -- my-first-post --locales zh
+npm run new-post -- my-first-post --locales pt-br
+```
 
-# Criar em inglês e chinês
+**Inglês e chinês simplificado**
+
+```bash
 npm run new-post -- my-first-post --locales en,zh
 ```
 

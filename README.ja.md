@@ -76,11 +76,21 @@ export const site = {
 
 ## 3. 最初の記事を書く
 
+**有効な全言語（初期設定では 9 ファイル）**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**または日本語のみ**
+
 ```bash
 npm run new-post -- my-first-post --locales ja
 ```
 
-`src/content/blog/ja/my-first-post.md` を編集して `/ja/blog/my-first-post/` を開きます。日英両方なら `--locales ja,en` を指定します。既定では有効な全言語のファイルを作成します。本文は自動翻訳されません。
+`src/content/blog/ja/my-first-post.md` を編集して `/ja/blog/my-first-post/` を開きます。日英両方なら `--locales ja,en` を指定します。
+
+記事もフラグメントも自動翻訳されません。`ANGLEFEINT_LOCALES` を設定すると、どちらのコマンドも `--locales` を省略した場合にその言語リストを使います。
 
 ```md
 ---
@@ -99,6 +109,14 @@ pubDate: '2026-11-13'
 ## 4. Fragment を投稿する
 
 Fragments は既定で無効です。`src/settings/theme.ts` の `fragments.enabled` を `true` にしてから投稿を作成します。
+
+**有効な全言語（初期設定では 9 ファイル）**
+
+```bash
+npm run new-fragment
+```
+
+**または日本語のみ**
 
 ```bash
 npm run new-fragment -- --locales ja
@@ -200,13 +218,15 @@ npm run preview
 
 ## プレビュー
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+**[ブログ一覧](https://demo.anglefeint.com/ja/blog/) · [タグ一覧](https://demo.anglefeint.com/ja/tags/)**
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
+
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -217,13 +237,13 @@ npm run preview
 <details>
 <summary>ページスクリーンショット</summary>
 
-| ホーム                                                         | ブログ一覧                                                                |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| ホーム                                                         | ブログ一覧                                                        |
+| -------------------------------------------------------------- | ----------------------------------------------------------------- |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![ブログ一覧](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · リスト表示                                                          |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| タグ一覧                                                   |
+| ---------------------------------------------------------- |
+| ![タグ一覧](public/images/theme-previews/preview-tags.jpg) |
 
 | 記事ページ                                                               |
 | ------------------------------------------------------------------------ |

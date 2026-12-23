@@ -4,7 +4,7 @@ title: 'Guía 2: escribir tu primera entrada'
 subtitle: 'Crear, escribir y previsualizar contenido'
 description: 'Crea una entrada con el flujo predeterminado y aprende frontmatter, etiquetas, código, fórmulas e imágenes.'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -32,13 +32,17 @@ El comando añade título, descripción, fecha UTC actual y cuerpo de ejemplo. S
 
 ### Crear solo determinados idiomas
 
-Son alternativas opcionales al comando predeterminado. zh crea solo chino; en,zh crea inglés y chino. No necesitas ejecutar todos los ejemplos:
+Para una entrada nueva, elige una de estas opciones en lugar del comando predeterminado.
+
+**Solo español**
 
 ```bash
-# Crear solo en chino
-npm run new-post -- my-first-post --locales zh
+npm run new-post -- my-first-post --locales es
+```
 
-# Crear en inglés y chino
+**Inglés y chino simplificado**
+
+```bash
 npm run new-post -- my-first-post --locales en,zh
 ```
 

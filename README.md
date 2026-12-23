@@ -76,11 +76,21 @@ English is the default and all nine languages are enabled. Set your published la
 
 ## 3. Write your first article
 
+**All enabled languages (9 files by default)**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**Or English only**
+
 ```bash
 npm run new-post -- my-first-post --locales en
 ```
 
-Edit `src/content/blog/en/my-first-post.md` and visit `/en/blog/my-first-post/`. Use `--locales en,zh` for two languages. By default the command creates a file for every enabled language. It does not translate the text.
+Edit `src/content/blog/en/my-first-post.md` and visit `/en/blog/my-first-post/`. Use `--locales en,zh` for two languages.
+
+Neither command translates the content. If you set `ANGLEFEINT_LOCALES`, both commands use that list when you omit `--locales`.
 
 ```md
 ---
@@ -99,6 +109,14 @@ Start writing here.
 ## 4. Publish a fragment
 
 Fragments are off by default. Set `fragments.enabled` to `true` in `src/settings/theme.ts`, then create one entry.
+
+**All enabled languages (9 files by default)**
+
+```bash
+npm run new-fragment
+```
+
+**Or English only**
 
 ```bash
 npm run new-fragment -- --locales en
@@ -200,13 +218,15 @@ This theme uses the [MIT License](LICENSE).
 
 ## Previews
 
-![Anglefeint — Theme overview](public/images/theme-previews/promo-overview.jpg)
+**[Blog archive](https://demo.anglefeint.com/en/blog/) · [Tags](https://demo.anglefeint.com/en/tags/)**
 
-![Anglefeint — Cyberpunk Cards and List](public/images/theme-previews/promo-cyberpunk.jpg)
+![Anglefeint — Matrix Home](public/images/theme-previews/promo-overview.jpg)
 
-![Anglefeint — Hacker About and Decoder Lab](public/images/theme-previews/promo-hacker.jpg)
+![Anglefeint — Harbor archive and tag directory](public/images/theme-previews/promo-cyberpunk.jpg)
 
-![Anglefeint — AI reading and GEO](public/images/theme-previews/promo-ai.jpg)
+![Anglefeint — Decoder Lab and cypherpunk resources](public/images/theme-previews/promo-hacker.jpg)
+
+![Anglefeint — Articles and related posts](public/images/theme-previews/promo-ai.jpg)
 
 ![Anglefeint — Fragments, a Brood War atmosphere](public/images/theme-previews/promo-fragments.jpg)
 
@@ -217,13 +237,13 @@ This theme uses the [MIT License](LICENSE).
 <details>
 <summary>Screenshots</summary>
 
-| Home                                                           | Blog cards                                                                |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog Cards preview](public/images/theme-previews/preview-blog-list.jpg) |
+| Home                                                           | Blog archive                                                        |
+| -------------------------------------------------------------- | ------------------------------------------------------------------- |
+| ![Home preview](public/images/theme-previews/preview-home.jpg) | ![Blog archive](public/images/theme-previews/preview-blog-list.jpg) |
 
-| Blog · List view                                                           |
-| -------------------------------------------------------------------------- |
-| ![Blog List view](public/images/theme-previews/preview-blog-list-mode.jpg) |
+| Tags                                                   |
+| ------------------------------------------------------ |
+| ![Tags](public/images/theme-previews/preview-tags.jpg) |
 
 | Article                                                                  |
 | ------------------------------------------------------------------------ |

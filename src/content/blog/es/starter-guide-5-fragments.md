@@ -4,7 +4,7 @@ title: 'Guía 4: publicar un fragment'
 subtitle: 'Notas breves con imágenes, código e identidad estable'
 description: 'Activa Fragments, crea contenido, comparte enlaces estables y configura comentarios opcionales.'
 pubDate: '2026-11-11'
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -33,6 +33,8 @@ Ejecuta `npm run dev` local y abre `/<locale>/fragments/`, por ejemplo `/en/frag
 
 ## 2. Crear fragments con el flujo predeterminado
 
+**Cada ejecución crea un fragment nuevo.** Para continuar uno existente, edita el archivo original en vez de repetir la creación. No necesita argumento slug y no sobrescribe archivos existentes.
+
 Desde la raíz, ejecuta:
 
 ```bash
@@ -41,9 +43,13 @@ npm run new-fragment
 
 Sin `--locales` ni `ANGLEFEINT_LOCALES`, crea las estructuras de un fragment en todos los idiomas activos: nueve archivos inicialmente. Están en `src/content/fragments/<locale>/` y comparten ID y hora de publicación por ejecución, sin traducirse. La terminal muestra las rutas reales. Los nombres se parecen a `2026-11-13-q8Lm3XzP.md`, con fecha UTC e ID aleatorio. Abre el archivo generado en vez de recrear ese nombre de ejemplo.
 
-Para chino únicamente, puedes usar `npm run new-fragment -- --locales zh`; para varios idiomas, `--locales en,zh`. Elige una alternativa, no todas. Esos argumentos no activan idiomas. Antes de publicar, mueve las estructuras sin terminar fuera del directorio de fragments.
+Para crear un fragment solo en español, usa este comando en lugar del predeterminado.
 
-**Cada ejecución crea un fragment nuevo.** Para continuar uno existente, edita el archivo original en vez de repetir la creación. No necesita argumento slug y no sobrescribe archivos existentes.
+```bash
+npm run new-fragment -- --locales es
+```
+
+Para varios idiomas, usa una lista como `--locales en,zh`. Esta opción no activa idiomas. Antes de publicar, mueve las traducciones incompletas fuera del directorio de contenido de Fragments.
 
 ## 3. Sustituir el cuerpo de ejemplo y conservar el ID
 

@@ -4,7 +4,7 @@ title: '使用指南 4：發佈一條碎片'
 subtitle: '用 Markdown 記錄簡短想法，添加圖片或程式碼，再分享穩定連結；需要時開啟評論。'
 description: '從開啟 Fragments、建立和編輯 Markdown，到首頁預覽、分頁分享、多語言與選用 Giscus 評論。'
 pubDate: '2026-11-11'
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -33,6 +33,8 @@ fragments: {
 
 ## 2. 按預設流程建立碎片
 
+**每執行一次指令都會建立一條新碎片。** 修改現有內容時直接編輯原檔案，不要為了繼續寫同一條內容再執行建立指令。指令不要求給碎片起 slug，也不會覆寫已有檔案。
+
 在專案根目錄執行：
 
 ```bash
@@ -41,9 +43,13 @@ npm run new-fragment
 
 未指定 `--locales` 或 `ANGLEFEINT_LOCALES` 時，指令為專案全部已啟用語言生成同一條碎片的範本；初始設定會生成九份。檔案位於 `src/content/fragments/<locale>/`，同次呼叫共用 ID 和發佈時間，但不會自動翻譯。終端機會印出實際路徑，檔案名類似 `2026-11-13-q8Lm3XzP.md`，包含 UTC 日期和隨機 ID；打開自己剛生成的檔案，不必手動建立這個範例檔案名。
 
-只想建立中文時，可改用 `npm run new-fragment -- --locales zh`；指定多種語言可用 `--locales en,zh`。這些是替代用法，依需求選擇一個，不必全部執行，也不會自動啟用相應語言。發佈前將未完成的其他語言範本移出碎片內容目錄。
+若只想建立繁體中文碎片，請用下列指令取代預設指令。
 
-**每執行一次指令都會建立一條新碎片。** 修改現有內容時直接編輯原檔案，不要為了繼續寫同一條內容再執行建立指令。指令不要求給碎片起 slug，也不會覆寫已有檔案。
+```bash
+npm run new-fragment -- --locales zh-hant
+```
+
+指定多種語言時，請用逗號分隔語言代碼，例如 `--locales en,zh`。這個參數不會啟用網站語言。發佈前，請將未完成的譯文移出碎片內容目錄。
 
 ## 3. 替換佔位內文，保留 ID
 

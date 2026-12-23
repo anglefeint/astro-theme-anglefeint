@@ -4,7 +4,7 @@ title: 'Anleitung 1: Blog installieren und eigene Angaben eintragen'
 subtitle: 'Den Blog lokal starten, persönliche Angaben ändern und den Standardablauf für Beiträge kennenlernen.'
 description: 'Von Installation und persönlichen Angaben bis zu Standardablauf, lokaler Prüfung und optionalen Sprach- und Startseiteneinstellungen.'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -145,9 +145,15 @@ npm run new-post -- my-first-post
 
 Ohne `--locales` oder `ANGLEFEINT_LOCALES` erzeugt der Befehl gleichnamige Gerüste für alle aktivierten Sprachen; die Anfangskonfiguration ergibt neun Dateien. Er übersetzt nicht automatisch. Vorhandene gleichnamige Dateien werden übersprungen, nicht überschrieben.
 
-Öffne `src/content/blog/<Sprachcode>/my-first-post.md` und fülle Titel, Beschreibung und Text aus. Die URL lautet `/<Sprachcode>/blog/my-first-post/`. Die englische Datei im Ordner en hat etwa `/en/blog/my-first-post/`, die chinesische im Ordner zh `/zh/blog/my-first-post/`. Entferne unfertige, nicht zur Veröffentlichung bestimmte Gerüste vor dem Deployment aus dem Inhaltsverzeichnis. Sie sind keine automatisch versteckten Entwürfe.
+**Oder nur Deutsch**
 
-Für nur eine Sprache kannst du `npm run new-post -- my-first-post --locales zh` verwenden; für mehrere `--locales en,zh`. Das sind optionale Varianten, die du nicht alle ausführen musst. `--locales` aktiviert selbst keine Sprache.
+```bash
+npm run new-post -- my-first-post --locales de
+```
+
+Für mehrere Sprachen verwende etwa `--locales en,zh`. Die Option aktiviert keine Sprachen.
+
+Öffne `src/content/blog/<Sprachcode>/my-first-post.md` und fülle Titel, Beschreibung und Text aus. Die URL lautet `/<Sprachcode>/blog/my-first-post/`. Die englische Datei im Ordner en hat etwa `/en/blog/my-first-post/`, die chinesische im Ordner zh `/zh/blog/my-first-post/`. Entferne unfertige, nicht zur Veröffentlichung bestimmte Gerüste vor dem Deployment aus dem Inhaltsverzeichnis. Sie sind keine automatisch versteckten Entwürfe.
 
 Felder, Titelbilder, Code und Formeln erklärt [Beiträge schreiben und Inhalte verwalten](/de/blog/starter-guide-2-languages-and-routing/).
 

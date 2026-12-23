@@ -4,7 +4,7 @@ title: 'Anleitung 4: Ein Fragment veröffentlichen'
 subtitle: 'Kurze Gedanken, Bilder und Code mit stabilen IDs und optionalen Kommentaren veröffentlichen.'
 description: 'Fragments aktivieren, erstellen, übersetzen und teilen; Bilder, Startseitenvorschau, Seiteneinteilung und Kommentare.'
 pubDate: '2026-11-11'
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -33,6 +33,8 @@ Starte lokal `npm run dev` und öffne `/<Sprachcode>/fragments/` unter der Termi
 
 ## 2. Ein Fragment nach dem Standardablauf erstellen
 
+**Jeder Aufruf erstellt ein neues Fragment.** Für bestehende Inhalte bearbeite die Originaldatei, statt den Erstellungsbefehl erneut aufzurufen. Ein Slug ist nicht nötig und vorhandene Dateien werden nicht überschrieben.
+
 Führe im Projektstamm aus:
 
 ```bash
@@ -41,9 +43,13 @@ npm run new-fragment
 
 Ohne `--locales` oder `ANGLEFEINT_LOCALES` erzeugt der Befehl Gerüste desselben Fragments für alle aktiven Sprachen, anfangs neun. Sie liegen in `src/content/fragments/<Sprachcode>/` und teilen bei einem Aufruf ID und Veröffentlichungszeit, werden aber nicht übersetzt. Das Terminal nennt die tatsächlichen Pfade. Ein Dateiname wie `2026-11-13-q8Lm3XzP.md` enthält UTC-Datum und Zufalls-ID. Öffne deine erzeugte Datei, statt diesen Beispielnamen manuell anzulegen.
 
-Für nur Chinesisch verwende alternativ `npm run new-fragment -- --locales zh`, für mehrere Sprachen `--locales en,zh`. Wähle eine passende Variante, führe nicht alle aus. Die Befehle aktivieren keine Sprachen. Entferne unfertige fremdsprachige Gerüste vor der Veröffentlichung aus dem Fragment-Verzeichnis.
+Für ein neues Fragment nur auf Deutsch verwende stattdessen diesen Befehl.
 
-**Jeder Aufruf erstellt ein neues Fragment.** Für bestehende Inhalte bearbeite die Originaldatei, statt den Erstellungsbefehl erneut aufzurufen. Ein Slug ist nicht nötig und vorhandene Dateien werden nicht überschrieben.
+```bash
+npm run new-fragment -- --locales de
+```
+
+Für mehrere Sprachen verwende etwa `--locales en,zh`. Die Option aktiviert keine Sprachen. Verschiebe unfertige Übersetzungen vor der Veröffentlichung aus dem Inhaltsverzeichnis für Fragmente.
 
 ## 3. Platzhaltertext ersetzen, ID erhalten
 

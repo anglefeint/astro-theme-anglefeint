@@ -4,7 +4,7 @@ title: '사용 가이드 2: 첫 글 쓰기'
 subtitle: '글을 만들고 제목과 날짜, 본문을 작성한 뒤 목차, 태그, 코드, 수식으로 내용을 정리합니다.'
 description: '기본 흐름에 따른 글 생성부터 로컬 미리보기까지, 현재 지원하는 글 필드와 Markdown, MDX, 목차, 태그, 검색, 통계를 설명합니다.'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -32,13 +32,17 @@ npm run new-post -- my-first-post
 
 ### 특정 언어만 만들고 싶다면
 
-아래는 기본 명령의 선택적인 사용법입니다. 중국어 간체만 만들려면 zh, 영어와 중국어 간체는 en,zh를 지정합니다. 모든 예시를 차례로 실행할 필요는 없습니다.
+새 글의 언어를 지정하려면 기본 명령 대신 다음 중 하나를 사용하세요.
+
+**한국어만**
 
 ```bash
-# 중국어 파일만 생성
-npm run new-post -- my-first-post --locales zh
+npm run new-post -- my-first-post --locales ko
+```
 
-# 영어와 중국어 파일 생성
+**영어와 중국어 간체**
+
+```bash
 npm run new-post -- my-first-post --locales en,zh
 ```
 
