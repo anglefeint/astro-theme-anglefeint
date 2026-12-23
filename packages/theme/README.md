@@ -1,12 +1,25 @@
-# @anglefeint/astro-theme
+# Anglefeint
 
-Anglefeint is a multilingual Astro blog theme with six visual styles, full-text search and AI-readable exports. Publish Markdown or MDX articles, short Fragments and curated DL Data collections.
+[![npm version](https://img.shields.io/npm/v/%40anglefeint%2Fastro-theme)](https://www.npmjs.com/package/@anglefeint/astro-theme)
+![Node.js 22.23.4 or newer](https://img.shields.io/badge/Node.js-22.23.4%2B-339933?logo=node.js&logoColor=white)
+![Nine languages](https://img.shields.io/badge/i18n-9%20languages-0A7EA4)
+![MIT license](https://img.shields.io/badge/License-MIT-2EA043)
+
+Build a multilingual Astro blog with six visual styles, from a Matrix-inspired home page to a rain-soaked harbor. Write in Markdown or MDX, publish short Fragments and curate DL Data collections.
 
 [Live demo](https://demo.anglefeint.com/) · [Tutorials](https://demo.anglefeint.com/en/blog/start-here/) · [Configuration](https://demo.anglefeint.com/en/blog/config-reference/) · [GitHub](https://github.com/anglefeint/astro-theme-anglefeint)
 
+[![Matrix home page](https://raw.githubusercontent.com/anglefeint/astro-theme-anglefeint/main/public/images/theme-previews/promo-overview.jpg)](https://demo.anglefeint.com/en/)
+
+- **Nine languages** are enabled by default. Choose which ones to keep and search published posts with built-in full-text search.
+- **AI-readable exports** include `llms.txt` and Markdown versions of articles.
+- **Connected scenes** let readers move between the [blog archive](https://demo.anglefeint.com/en/blog/) and [tag directory](https://demo.anglefeint.com/en/tags/). Small screens and reduced-motion users get static backgrounds without downloading the animated scenes.
+
+![Harbor blog archive and five-screen tag directory](https://raw.githubusercontent.com/anglefeint/astro-theme-anglefeint/main/public/images/theme-previews/promo-cyberpunk.jpg)
+
 ## Start a blog
 
-Use Node.js 22.12 or newer. Choose **Yes** when Astro asks to install dependencies.
+Use **Node.js 22.23.4 or newer**. Choose **Yes** when Astro asks to install dependencies.
 
 ```bash
 npm create astro@latest -- my-blog --template anglefeint/astro-theme-anglefeint#starter --no-ai
@@ -18,7 +31,7 @@ Edit `src/settings/site.ts` to set your site name, author and public URL. Choose
 
 ## Publish
 
-Choose one command per row. The starter enables nine languages by default. Enable `theme.fragments.enabled` before publishing Fragments.
+Choose one command per row. Enable `theme.fragments.enabled` before publishing Fragments.
 
 | Create   | All enabled languages       | English only                             |
 | -------- | --------------------------- | ---------------------------------------- |

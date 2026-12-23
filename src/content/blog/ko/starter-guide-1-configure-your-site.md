@@ -25,7 +25,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 
 ## 1. 블로그 설치하고 열기
 
-먼저 Node.js 22.12.0 이상과 npm을 준비하세요. 터미널에서 다음 두 명령을 실행해 버전 번호가 나오는지 확인합니다.
+먼저 Node.js 22.23.4 이상과 npm을 준비하세요. 터미널에서 다음 두 명령을 실행해 버전 번호가 나오는지 확인합니다.
 
 ```bash
 node --version

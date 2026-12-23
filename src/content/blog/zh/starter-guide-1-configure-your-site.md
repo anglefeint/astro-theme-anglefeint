@@ -25,7 +25,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 
 ## 1. 安装并打开博客
 
-先准备 Node.js 22.12.0 或更新版本和 npm。在终端运行下面两条命令，确认它们能输出版本号：
+先准备 Node.js 22.23.4 或更新版本和 npm。在终端运行下面两条命令，确认它们能输出版本号：
 
 ```bash
 node --version

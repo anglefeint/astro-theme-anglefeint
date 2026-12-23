@@ -80,7 +80,7 @@ Agent integrations that called `search_records` should call `search_site` with `
 
 ## 0.47.0 — Multi-package manager support
 
-Use Node.js 22.12+ and one standalone schema-1 integration starter. Save your work and stop other installs, builds and development servers first. Keep the project's original manager and one matching lockfile. Never delete an existing project's lock to force detection. If a fresh template includes an npm lock, choose the intended manager before the first installation. Resolve conflicting files with the owner.
+Use Node.js 22.23.4+ and one standalone schema-1 integration starter. Save your work and stop other installs, builds and development servers first. Keep the project's original manager and one matching lockfile. Never delete an existing project's lock to force detection. If a fresh template includes an npm lock, choose the intended manager before the first installation. Resolve conflicting files with the owner.
 
 | Manager                                          | Lockfile            | Preview with the new Starter | Apply              |
 | ------------------------------------------------ | ------------------- | ---------------------------- | ------------------ |

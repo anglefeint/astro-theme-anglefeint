@@ -89,7 +89,7 @@ Verbinde dein Repository und konfiguriere:
 | ------------- | ------------------------------------------------------------------------------- |
 | Build-Branch  | Der Branch mit deinen tatsächlichen Bloginhalten                                |
 | Projektstamm  | Ordner mit der Blog-package.json, nicht zwingend der äußere Repository-Stamm    |
-| Node.js       | Projekt- und Abhängigkeitsanforderungen erfüllen; Starter aktuell ab 22.12.0    |
+| Node.js       | Projekt- und Abhängigkeitsanforderungen erfüllen; Starter aktuell ab 22.23.4    |
 | Installation  | Für npm `npm ci` mit eingecheckter, zu package.json passender package-lock.json |
 | Build-Befehl  | `npm run build`                                                                 |
 | Ausgabeordner | `dist` relativ zum Projektstamm                                                 |
