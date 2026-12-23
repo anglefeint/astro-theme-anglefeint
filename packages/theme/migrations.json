@@ -80,6 +80,10 @@
     "0.50.0": {
       "title": "Review SVGO and custom archive imports",
       "summary": "For npm projects using SVGO 4.1.0, merge the root override for css-select 7.0.0 from UPGRADING.md (0.50.0). Check custom pages for retired BlogCards.astro, BlogCover.astro, archive styles and scripts. Standard routes need no changes."
+    },
+    "0.50.1": {
+      "title": "Check Node.js on your development machine and build host",
+      "summary": "Use Node.js 22.23.4 or newer for local builds and deployment. Update any older version pins before upgrading. The new default share image requires no configuration changes."
     }
   }
 }

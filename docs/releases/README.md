@@ -6,7 +6,9 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.50.0](./0.50.0.md), connected harbor scenes for Blog and Tags. Delivery identities belong to the GitHub Release.
+Current release source: [0.50.1](./0.50.1.md), harbor share image, npm previews and Node.js requirements. Delivery identities belong to the GitHub Release.
+
+Previous release source: [0.50.0](./0.50.0.md), connected harbor scenes for Blog and Tags.
 
 Previous release source: [0.49.3](./0.49.3.md), verified default cover updates.
 

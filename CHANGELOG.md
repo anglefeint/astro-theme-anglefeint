@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.50.1] - 2026-12-24
+
+[Release notes](docs/releases/0.50.1.md)
+
+- Use the harbor artwork for the default share image and add previews to the npm README.
+- Align the declared Node.js minimum with the Starter's Astro dependency. [Check local and hosted builds](UPGRADING.md#0501--nodejs-and-sharing) before upgrading.
+
 ## [0.50.0] - 2026-12-24
 
 [Release notes](docs/releases/0.50.0.md)

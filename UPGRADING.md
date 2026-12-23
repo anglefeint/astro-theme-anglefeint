@@ -1,5 +1,11 @@
 # Upgrading Anglefeint
 
+## 0.50.1 — Node.js and sharing
+
+Check `node --version` locally and check the Node.js version on your build host. Update any pins below **22.23.4** before upgrading. This matches the requirement of Astro 7.5.3 in the Starter lockfile.
+
+Pages that use the default share image will show the harbor artwork after you rebuild and deploy. Keep your existing `site.ogImage` or frontmatter `ogImage` to use your own image.
+
 ## 0.50.0 — Harbor archives
 
 **Existing npm projects using SVGO 4.1.0** should merge the following entry into the root `package.json` under `overrides`. Keep existing overrides, including `fflate` and `css-what`. If you already override SVGO, check for conflicts first.
