@@ -1,0 +1,157 @@
+body.cyber-page main.page-main:has(harbor-directory) {
+  pointer-events: none;
+  box-sizing: border-box;
+  width: clamp(340px, 30vw, 560px);
+  max-width: none;
+  padding: max(calc(var(--cyber-nav-height, 56px) + 2rem), 14dvh) 0 2rem;
+  margin-inline: auto 7vw;
+}
+harbor-directory {
+  pointer-events: auto;
+  --cut: 20px;
+  --line: 1px solid #6de2ec55;
+  --ice: #79f5ff;
+  --gold: #ffc35b;
+  display: block;
+  color: #ecfaff;
+}
+harbor-directory .harbor-frame {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: max(22rem, 68dvh);
+  padding: clamp(1.4rem, 1.65vw, 2rem);
+}
+harbor-directory :is(.directory-head, .directory-tools, .directory-tools div, label, h1) {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+harbor-directory .directory-head {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 1.4rem;
+}
+harbor-directory h1 {
+  position: relative;
+  margin: 0;
+  font-size: clamp(1.7rem, 2.25vw, 2.6rem);
+  line-height: 1.2;
+  color: inherit;
+}
+harbor-directory h1::after {
+  content: '';
+  position: absolute;
+  bottom: -0.45rem;
+  width: 1.3em;
+  height: 3px;
+  background: var(--gold);
+  box-shadow: 0 0 10px #ffac36;
+}
+harbor-directory output,
+harbor-directory small,
+harbor-directory .directory-list span {
+  font:
+    1rem ui-monospace,
+    monospace;
+  color: var(--ice);
+}
+harbor-directory label {
+  gap: 0.65rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+  border: 1px solid #6eaeb6;
+  border-radius: 2rem;
+  background: #00101780;
+}
+harbor-directory input {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 0.93rem;
+  width: 100%;
+  min-width: 0;
+  outline: none;
+}
+harbor-directory input::placeholder {
+  color: #b8d2de;
+}
+harbor-directory .directory-tools {
+  justify-content: space-between;
+  margin: 0.45rem 0;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  font-size: 0.93rem;
+}
+harbor-directory :is(a, button) {
+  color: inherit;
+  text-decoration: none;
+}
+harbor-directory button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  font: inherit;
+  color: #c0dae4;
+}
+harbor-directory button[aria-pressed='true'],
+harbor-directory :is(button, a):hover {
+  color: var(--gold);
+}
+harbor-directory :is(a, button):focus-visible,
+harbor-directory label:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+harbor-directory .directory-list {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #65dfe866 transparent;
+  scrollbar-gutter: stable;
+  padding-right: 0.35rem;
+  border-top: var(--line);
+}
+harbor-directory .directory-list:is(:hover, :focus-within) {
+  scrollbar-color: #79f5ffbf transparent;
+}
+harbor-directory .directory-list a:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 0.8rem;
+  min-height: clamp(44px, 5.3dvh, 56px);
+  box-sizing: border-box;
+}
+harbor-directory .directory-list a:not(:hover, :focus-visible) {
+  box-shadow: inset 0 -1px #6de2ec40;
+}
+harbor-directory .directory-list strong {
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 1.12vw, 1.18rem);
+}
+harbor-directory small {
+  margin-left: auto;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+harbor-directory .directory-list a:is(:hover, :focus-visible) {
+  color: var(--gold);
+  outline-offset: -4px;
+}
+harbor-directory .directory-list a:is(:hover, :focus-visible) :is(small, span) {
+  color: inherit;
+}
+harbor-directory:not(:defined) :is(label, .directory-tools div) {
+  display: none;
+}
+@media (max-width: 680px) {
+  body.cyber-page main.page-main:has(harbor-directory) {
+    margin-inline: max(36px, calc(50% - 195px)) auto;
+    padding-top: calc(var(--cyber-nav-height, 90px) + 1.25rem);
+    width: min(calc(98% - 36px), 390px);
+  }
+}

@@ -1,6 +1,6 @@
 ---
 import MusicDeck from './MusicDeck.astro';
-import { resolveMusicScene } from './music-scenes';
+import { resolveMusicScene, type MusicScene } from './music-scenes';
 import GoogleAnalytics from './GoogleAnalytics.astro';
 import { THEME } from '@anglefeint/site-config/theme';
 import BaseHead from '../BaseHead.astro';
@@ -36,6 +36,7 @@ interface Props {
   localeHrefs?: Partial<Record<Locale, string>>;
   seoLocaleHrefs?: Partial<Record<Locale, string>>;
   musicInitiallyCollapsed?: boolean;
+  musicScene?: MusicScene;
 }
 
 const rawLocale = Astro.props.locale ?? DEFAULT_LOCALE;
@@ -59,6 +60,7 @@ const {
   localeHrefs,
   seoLocaleHrefs,
   musicInitiallyCollapsed,
+  musicScene = resolveMusicScene(bodyClass),
 } = Astro.props as Props;
 const messages = getMessages(locale);
 ---
@@ -116,7 +118,7 @@ const messages = getMessages(locale);
           <MusicDeck
             tracks={THEME.music.tracks}
             labels={messages.music}
-            scene={resolveMusicScene(bodyClass)}
+            scene={musicScene}
             initiallyCollapsed={musicInitiallyCollapsed}
           />
         )

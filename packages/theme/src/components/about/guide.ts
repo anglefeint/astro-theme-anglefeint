@@ -21,8 +21,6 @@ const en = {
     'Tap the typing avatar to preview notes. Use the arrows or enter a page number and press ↵.',
   door: 'On wide screens, click the key to preview the Matrix passage.',
   music: 'Play, pause or skip tracks. Expand the player to pick a track or adjust volume.',
-  views:
-    'Cards show previews. List fits more titles and dates on screen. This browser remembers your choice.',
   tags: 'Select a tag to find other posts on the same topic.',
   jump: 'Enter a page number and use the jump button.',
   search: 'Use the magnifying glass to search the site by keyword.',
@@ -61,7 +59,6 @@ const translations: Record<string, typeof en> = {
     notes: '点打字头像预览，用箭头翻页或输入页码按 ↵。',
     door: '宽屏上点钥匙，预览穿越代码隧道的动画。',
     music: '播放、暂停或切歌。展开播放器可选歌、调音量。',
-    views: '卡片看预览，列表查标题和日期。浏览器会记住选择。',
     tags: '点文章标签，查看同一主题的其他文章。',
     jump: '输入页码，点跳转按钮直达该页。',
     search: '点放大镜，输入关键词查文章。',
@@ -98,7 +95,6 @@ const translations: Record<string, typeof en> = {
     notes: '點打字頭像預覽碎片。用箭頭翻頁，或輸入頁碼按 ↵ 跳轉。',
     door: '寬螢幕上點鑰匙，預覽穿越程式碼隧道的動畫。',
     music: '播放、暫停或切歌。展開播放器可選歌、調整音量。',
-    views: '卡片可預覽內容，列表方便快速瀏覽標題和日期。瀏覽器會記住你的選擇。',
     tags: '點標籤查看同主題的其他文章。',
     jump: '輸入頁碼，點跳轉按鈕直達該頁。',
     search: '點放大鏡，輸入關鍵字搜尋全站。',
@@ -136,8 +132,6 @@ const translations: Record<string, typeof en> = {
       'タイピングするアイコンで短文をプレビュー。矢印で移動するかページ番号を入力して ↵ を押します。',
     door: '広い画面では鍵を押すと文字のトンネルを体験できます。',
     music: '再生、一時停止、曲送りができます。展開すると選曲と音量調整ができます。',
-    views:
-      'カードで内容をプレビューし、リストでタイトルと日付を一覧できます。選択はブラウザーに保存されます。',
     tags: 'タグで同じテーマの記事を探せます。',
     jump: 'ページ番号を入力して移動ボタンを押します。',
     search: '虫眼鏡からキーワードでサイトを検索できます。',
@@ -177,8 +171,6 @@ const translations: Record<string, typeof en> = {
       '타이핑하는 아바타를 눌러 짧은 글을 미리 보세요. 화살표로 넘기거나 페이지 번호를 입력하고 ↵를 누르세요.',
     door: '넓은 화면에서 열쇠를 눌러 문자 터널을 미리 보세요.',
     music: '재생, 일시 정지, 곡 이동이 가능합니다. 펼쳐서 곡을 고르거나 음량을 조절하세요.',
-    views:
-      '카드로 내용을 미리 보고 목록으로 제목과 날짜를 훑어보세요. 브라우저가 선택을 기억합니다.',
     tags: '태그를 눌러 같은 주제의 글을 찾으세요.',
     jump: '페이지 번호를 입력하고 이동 버튼을 누르세요.',
     search: '돋보기를 눌러 키워드로 사이트를 검색하세요.',
@@ -218,8 +210,6 @@ const translations: Record<string, typeof en> = {
       'Klicke auf den tippenden Avatar. Blättere mit den Pfeilen oder gib eine Seitenzahl ein und drücke ↵.',
     door: 'Auf breiten Bildschirmen startet der Schlüssel eine Fahrt durch den Zeichentunnel.',
     music: 'Wiedergabe, Pause und Titelwechsel. Aufgeklappt kannst du Titel und Lautstärke wählen.',
-    views:
-      'Karten zeigen Vorschauen, die Liste zeigt Titel und Datum kompakt. Der Browser merkt sich die Auswahl.',
     tags: 'Ein Tag zeigt weitere Beiträge zum Thema.',
     jump: 'Seitenzahl eingeben und die Sprungtaste drücken.',
     search: 'Suche über die Lupe nach Stichwörtern auf der Website.',
@@ -260,8 +250,6 @@ const translations: Record<string, typeof en> = {
     door: 'En pantallas anchas, pulsa la llave para recorrer el túnel de caracteres.',
     music:
       'Reproduce, pausa o cambia de pista. Amplía el reproductor para elegir música o ajustar el volumen.',
-    views:
-      'Las tarjetas muestran vistas previas y la lista reúne títulos y fechas. El navegador recuerda tu elección.',
     tags: 'Pulsa una etiqueta para ver entradas del mismo tema.',
     jump: 'Escribe el número de página y pulsa el botón de salto.',
     search: 'Usa la lupa para buscar palabras en el sitio.',
@@ -301,8 +289,6 @@ const translations: Record<string, typeof en> = {
     notes: 'Toque no avatar que digita. Use as setas ou digite a página e pressione ↵.',
     door: 'Em telas largas, toque na chave para percorrer o túnel de caracteres.',
     music: 'Reproduza, pause ou pule faixas. Expanda para escolher músicas e ajustar o volume.',
-    views:
-      'Os cartões mostram prévias e a lista reúne títulos e datas. O navegador lembra sua escolha.',
     tags: 'Toque em uma tag para ver textos sobre o mesmo assunto.',
     jump: 'Digite a página e toque no botão de salto.',
     search: 'Use a lupa para pesquisar palavras no site.',
@@ -344,8 +330,6 @@ const translations: Record<string, typeof en> = {
     door: 'На широком экране нажмите ключ для полёта через тоннель символов.',
     music:
       'Включайте музыку, ставьте на паузу и листайте треки. Разверните плеер для выбора трека и настройки громкости.',
-    views:
-      'Карточки показывают превью, список компактно выводит заголовки и даты. Браузер запомнит выбор.',
     tags: 'Нажмите тег для просмотра других записей по теме.',
     jump: 'Введите номер страницы и нажмите кнопку перехода.',
     search: 'Нажмите лупу для поиска по ключевым словам на сайте.',

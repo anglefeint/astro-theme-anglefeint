@@ -5,7 +5,7 @@ import { dlData } from './dl-data';
 // Feature switches and shared presentation. Omitted fields use package defaults.
 export const theme = {
   homeLatestCount: 8,
-  blogPageSize: 12, // Demo grid override. Omit to inherit the package default.
+  blogPageSize: 11, // Demo archive override. Omit to inherit the package default.
   fragments: { enabled: true, comments: { enabled: true } },
   comments: {
     enabled: true,

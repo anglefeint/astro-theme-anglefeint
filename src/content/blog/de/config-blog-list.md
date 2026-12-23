@@ -2,7 +2,7 @@
 tags: ['anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Blog List und Taglisten'
 subtitle: 'Artikelanzahl, Tags, Seiteneinteilung und gemeinsame Listentexte.'
-description: 'Alle öffentlichen Listen- und Pagination-Felder, Vorgaben, Grenzen und Cards/List-Verhalten.'
+description: 'Alle öffentlichen Listen- und Pagination-Felder, Vorgaben, Grenzen und Listenansichten.'
 pubDate: '2026-11-13'
 updatedDate: '2026-12-06'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
@@ -43,7 +43,7 @@ Sortierung nutzt nicht updatedDate, Dateiname oder Klickzahl. Es gibt keine Entw
 
 - **Typ:** `boolean`.
 - **Theme-Standard:** `true`.
-- **Wirkung:** Theme-Tag-Einstiege, Verzeichnis, Taglisten sowie Taglinks auf Artikelkarten und im Artikel.
+- **Wirkung:** Theme-Tag-Einstiege, Verzeichnis, Taglisten sowie Taglinks in der Vorschau und im Artikel.
 - **Status:** wirksam.
 - **Grenzen:** false löscht weder frontmatter-tags noch Artikel oder bereits veröffentlichte Dateien. Kein Filter für die Blogliste. Der Blog-Schnelleinstieg braucht tatsächliche Tags der aktuellen Sprache. Aktiv ohne Tags zeigt das Verzeichnis einen Leerhinweis.
 
@@ -55,7 +55,7 @@ Tags stammen aus frontmatter-`tags`, ohne manuell gepflegtes site.config-Registe
 
 Das Verzeichnis sortiert nach Artikelanzahl absteigend und bei Gleichstand nach Tagstring. Sonderzeichen, Chinesisch, reservierte und lange Namen erhalten stabile Kodierung. Verwende die erzeugten Links. Umbenennung kann Pfade ändern, ohne alte Adressen zu erhalten.
 
-Karten zeigen derzeit höchstens zwei Tags, ohne Anzahlkonfiguration. Das begrenzt weder tatsächliche Artikel-Tags noch gültige Tags im Verzeichnis.
+Zeilen der Tagliste zeigen derzeit höchstens zwei Tags, ohne Anzahlkonfiguration. Das begrenzt weder tatsächliche Artikel-Tags noch gültige Tags im Verzeichnis.
 
 ## 3. Seitenfenster und Seitensprung
 
@@ -120,7 +120,7 @@ Diese Einstellungen gelten auch für Fragments, deren pageSize bleibt eigenstän
 - **Typ:** `boolean`.
 - **Theme-Standard:** `true`.
 - **Wirkung:** Variantenstrategie für Container und Knöpfe.
-- **Status und Grenzen:** bedingt. false nutzt Basisvariante 1, entfernt keine Pagination, ändert keine Artikelzahl und deaktiviert keine gesamten Cyberpunk-Effekte. Karten- und Cards/List-Zufallsfarben sind unabhängig.
+- **Status und Grenzen:** bedingt. false nutzt Basisvariante 1, entfernt keine Pagination, ändert keine Artikelzahl und deaktiviert keine gesamten Cyberpunk-Effekte.
 
 <a id="style-mode"></a>
 
@@ -177,7 +177,7 @@ Präfix `i18n.locales.<Sprachcode>.messages.blog`. Alle sind optionale `string`-
 
 | Feld                 | Standard vereinfachtes Chinesisch / Englisch                                                                     | Wirkung und Grenzen                                                                                                           |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `title`              | 博客 / Blog                                                                                                      | Seitentitel der ersten Blogseite und versteckte Bereichsüberschrift, kein Artikeltitel und keine Cards/List-Beschriftung      |
+| `title`              | 博客 / Blog                                                                                                      | Seitentitel der ersten Blogseite und versteckte Bereichsüberschrift, kein Artikeltitel                                        |
 | `pageTitle`          | 博客 - 第 / Blog - Page                                                                                          | Titelpräfix späterer Blog- und Tagseiten; Code hängt Seitenzahl an, ohne eigene Platzhalter                                   |
 | `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metabeschreibung der ersten Blogseite und des Tagverzeichnisses, kein Karten-Auszug                                           |
 | `pageDescription`    | 博客归档页 / Blog archive page                                                                                   | Metabeschreibungspräfix späterer Blogseiten mit angehängter Zahl und Punkt; nicht dieselbe Beschreibungsposition der Tagliste |
@@ -265,16 +265,14 @@ i18n: {
 
 Leere Texte deaktivieren nichts und können leere Links oder unvollständige Beschreibungen hinterlassen. Verwende theme.tags.enabled, nicht false oder leer als Textwert.
 
-## 7. Cards/List, Titelbilder und weitere Grenzen
+## 7. Titelbilder und weitere Grenzen
 
 <a id="view-and-limits"></a>
 
 Implementiertes Verhalten, keine neuen Felder:
 
-- Blog und Taglisten teilen Cards/List. Ohne gespeicherte Auswahl gilt cards. JavaScript erlaubt Wechsel; derselbe localStorage-Schlüssel teilt die Wahl über Blog, Tags und Sprachen. Ohne Speicher bleibt Wechsel möglich, Speicherung ungewiss.
-- Keine site.config-Felder für Startansicht, Abschalten des Schalters, Ansichtstexte, Spaltennamen oder Kartenfarben. Schalter und Archivleiste nutzen eine interne Sprachtabelle mit Englisch-Fallback für neue Sprachen, nicht messages.blog.title.
-- Karten zeigen Titel, Datum, Titelbild und höchstens zwei Tags. Keine Auszugsschalter, Zahl bevorzugter Bildkandidaten oder updatedDate-Sortierung. Eine Listen-Metabeschreibung macht description nicht zum Kartenauszug.
-- Die ersten zwei aktivierten Titelbilder laden eager/high, weitere lazy. Mit JavaScript bleiben Bildvorlagen in der gespeicherten List-Ansicht bis zum Wechsel zu Cards inaktiv; bereits geladene Bilder bleiben erhalten. Ohne JavaScript zeigt Cards Ersatzbilder. [Bildertutorial](/de/blog/starter-guide-images/).
+- Blog und Tag-Seiten zeigen auf allen Geräten Listen. Im Blog öffnet ein Klick die Vorschau und ein Doppelklick auf den Titel den Artikel in einem neuen Fenster. Die Links funktionieren ohne JavaScript.
+- [Bildertutorial](/de/blog/starter-guide-images/).
 - Blog-Sprachwechsel erhält die Seitennummer, wenn vorhanden, sonst erste Zielseite. Tagwechsel sucht denselben Tagtext und öffnet dessen erste Seite, sonst das Zielverzeichnis. Keine Tagübersetzung oder Synonymerkennung.
 - Anzahl und Passage der Startseite stehen im [Startseitenverzeichnis](/de/blog/config-home/). Navigation, Suche, Fußzeile und Kommentare werden hier nicht neu definiert.
 

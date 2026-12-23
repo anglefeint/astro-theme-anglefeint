@@ -1,4 +1,3 @@
-/* Tag-result composition only. BlogCards and the main Blog archive keep their defaults. */
 body.cyber-page main.page-main:has(> .tag-results) {
   width: 1040px;
   max-width: calc(100% - 3rem);
@@ -60,15 +59,8 @@ body.cyber-page .tag-results .tag-results-heading h1 span {
   font-family: var(--font-mono, monospace);
   font-weight: 400;
 }
-body.cyber-page .tag-results .blog-controls {
-  position: static;
-  display: flex;
-  justify-content: space-between;
-  max-width: none;
-  margin: 0;
-  padding: 0.85rem 0;
-}
 body.cyber-page .tag-results .tag-results-count {
+  padding: 0.85rem 0;
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
@@ -82,20 +74,6 @@ body.cyber-page .tag-results .tag-results-count strong {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-body.cyber-page .tag-results .blog-view-toolbar {
-  border-color: rgba(148, 185, 209, 0.22);
-  background: rgba(8, 17, 30, 0.65);
-  box-shadow: none;
-}
-body.cyber-page .tag-results .blog-view-toolbar button {
-  min-height: 40px;
-  background: transparent;
-  box-shadow: none;
-}
-body.cyber-page .tag-results .blog-view-toolbar button[aria-pressed='true'] {
-  background: var(--neon-bg);
-  text-shadow: 0 0 6px var(--neon-glow);
-}
 @media (max-width: 720px) {
   body.cyber-page main.page-main:has(> .tag-results) {
     max-width: calc(100% - 2rem);
@@ -107,7 +85,4 @@ body.cyber-page .tag-results .blog-view-toolbar button[aria-pressed='true'] {
   body.cyber-page .tag-results .tag-results-heading {
     padding-bottom: 0.9rem;
   }
-}
-body.cyber-page .tag-results .blog-browser > .archive-panel > .archive-heading {
-  display: none;
 }

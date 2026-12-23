@@ -27,15 +27,15 @@ import homeCss from '${source('packages/theme/src/styles/home-page.css')}?url';
 import cyberCss from '${source('packages/theme/src/styles/theme-cyber.css')}?url';
 import aiCss from '${source('packages/theme/src/styles/theme-ai.css')}?url';
 import hackerCss from '${source('packages/theme/src/styles/about-page.css')}?url';
-const palettes: Record<string, [string, string]> = {home:['page-home',homeCss],list:['cyber-page',cyberCss],detail:['ai-page',aiCss],about:['hacker-page',hackerCss]};
-export function getStaticPaths() { return ['en','zh','ja','ko','es','off','empty','removed','home','list','detail','about','expanded','collapsed'].map(slug => ({params:{slug}})); }
+const palettes: Record<string, [string, string]> = {home:['page-home',homeCss],list:['cyber-page',cyberCss],tags:['cyber-page',cyberCss],detail:['ai-page',aiCss],about:['hacker-page',hackerCss]};
+export function getStaticPaths() { return ['en','zh','ja','ko','es','off','empty','removed','home','list','tags','detail','about','expanded','collapsed'].map(slug => ({params:{slug}})); }
 const slug = Astro.params.slug;
 const labels = (DEFAULT_MESSAGES[slug] ?? DEFAULT_MESSAGES.en).music;
 const tracks = [{title:'Test tone',src: slug === 'removed' ? '/music/other.wav' : '/music/tone.wav'}];
 ---
 <!doctype html><html lang={slug}><head><meta charset="utf-8"/><title>Music fixture</title>{palettes[slug] && <link rel="stylesheet" href={palettes[slug][1]} />}</head><body class={palettes[slug]?.[0]}>
 <a href="/en/">English</a><a href="/zh/">中文</a><a href="/ja/">日本語</a>
-{!['off','empty'].includes(slug) && <MusicDeck tracks={tracks} labels={labels} scene={resolveMusicScene(palettes[slug]?.[0] || '')} initiallyCollapsed={slug === 'expanded' ? false : slug === 'collapsed' ? true : undefined}/>}
+{!['off','empty'].includes(slug) && <MusicDeck tracks={tracks} labels={labels} scene={slug === 'list' ? 'harbor' : slug === 'tags' ? 'workstation' : resolveMusicScene(palettes[slug]?.[0] || '')} initiallyCollapsed={slug === 'expanded' ? false : slug === 'collapsed' ? true : undefined}/>}
 </body></html>`
 );
 // 30 seconds of a quiet generated tone, no external/copyrighted music.
@@ -78,7 +78,7 @@ try {
   browser = await chromium.launch(); // No autoplay-policy override.
   const noScript = await browser.newContext({ javaScriptEnabled: false });
   const initialPage = await noScript.newPage();
-  for (const route of ['home', 'list', 'detail', 'about']) {
+  for (const route of ['home', 'list', 'tags', 'detail', 'about']) {
     await initialPage.goto(`${baseURL}/${route}/`);
     assert.equal(
       await initialPage.locator('[data-music-deck]').getAttribute('data-collapsed'),
@@ -94,7 +94,7 @@ try {
   }
   await noScript.close();
   checks.push(
-    'all four scenes render compact before JavaScript, with matching title and OPEN state'
+    'all five scenes render compact before JavaScript, with matching title and OPEN state'
   );
   for (const width of [1440, 390]) {
     for (const [route, collapsed] of [
@@ -302,7 +302,7 @@ try {
   await denied.close();
   checks.push('mobile compact controls work without storage; missing source reports media error');
   const colors = [];
-  for (const route of ['home', 'list', 'detail', 'about']) {
+  for (const route of ['home', 'list', 'tags', 'detail', 'about']) {
     const themeContext = await browser.newContext();
     await themeContext.addInitScript(() => {
       sessionStorage.setItem(
@@ -325,12 +325,25 @@ try {
       const style = getComputedStyle(el);
       return { radius: style.borderRadius, border: style.borderColor, font: style.fontFamily };
     });
-    assert.equal(frame.radius, route === 'about' ? '8px' : '16px');
+    if (route === 'list') {
+      assert.equal(frame.border, 'rgb(117, 250, 255)');
+      assert.equal(color, 'rgb(86, 237, 244)');
+    } else if (route === 'tags') {
+      assert.equal(color, 'rgb(118, 220, 226)');
+      assert.notEqual(
+        await themed
+          .locator('[data-action="play"]')
+          .evaluate((el) => getComputedStyle(el).backgroundColor),
+        color
+      );
+    } else {
+      assert.equal(frame.radius, route === 'about' ? '8px' : '16px');
+    }
     if (route === 'about') {
       assert.equal(frame.border, 'rgba(255, 255, 255, 0.2)');
       assert.match(frame.font, /monospace/);
     }
-    // Changing the inherited shell token must propagate to the LED, including Hacker's override.
+    // Both harbor rooms have independent palettes.
     await themed.evaluate(() => {
       document.body.style.setProperty('--chrome-active', 'rgb(230, 100, 40)');
       document.body.style.setProperty('--chrome-link-hover', 'rgb(230, 100, 40)');
@@ -340,7 +353,7 @@ try {
         .locator('.music-deck__led')
         .first()
         .evaluate((el) => getComputedStyle(el).backgroundColor),
-      'rgb(230, 100, 40)'
+      route === 'list' || route === 'tags' ? color : 'rgb(230, 100, 40)'
     );
     await themed.setViewportSize({ width: 390, height: 844 });
     await themed.waitForFunction(
@@ -352,10 +365,8 @@ try {
     assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= 391);
     await themeContext.close();
   }
-  assert.equal(new Set(colors).size, 4);
-  checks.push(
-    'four real shell styles: distinct palettes, live CSS inheritance and mobile expansion'
-  );
+  assert.equal(new Set(colors).size, 5);
+  checks.push('five player scenes: distinct palettes, live CSS inheritance and mobile expansion');
   assert.deepEqual(errors, []);
   success = true;
   console.log(

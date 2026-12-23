@@ -4,6 +4,7 @@ import CyberAtmosphere from '@anglefeint/astro-theme/components/CyberAtmosphere.
 import { getCollection } from 'astro:content';
 import CyberShell from '@anglefeint/astro-theme/layouts/shells/CyberShell.astro';
 import TagResults from '@anglefeint/astro-theme/components/TagResults.astro';
+import HarborResults from '@anglefeint/astro-theme/components/harbor/HarborResults.astro';
 import CyberPagination from '@anglefeint/astro-theme/components/pagination/CyberPagination.astro';
 import { groupTags } from '@anglefeint/astro-theme/utils/tags';
 import { buildPaginationModel } from '@anglefeint/astro-theme/utils/pagination';
@@ -30,6 +31,8 @@ const locale = Astro.params.lang as Locale;
 const labels = getMessages(locale).blog;
 const root = localePath(locale, `/tags/${Astro.params.tag}/`);
 const all = await getCollection('blog');
+const localized = postsForLocale(all, locale);
+const numbers = new Map(localized.map((post, i) => [post.id, localized.length - i]));
 const localeHrefs = Object.fromEntries(
   ENABLED_LOCALES.map((target) => {
     const tag = groupTags(postsForLocale(all, target)).find((tag) => tag.label === label);
@@ -51,8 +54,15 @@ const title = `${labels.tags}: ${label}${page.currentPage > 1 ? ` · ${labels.pa
   localeHrefs={localeHrefs}
   includeAlternateLinks={false}
 >
-  <CyberAtmosphere slot="body-start" variant="tags" />
-  <TagResults {locale} {label} posts={page.data} startIndex={page.start} totalPosts={page.total} />
+  <CyberAtmosphere slot="body-start" />
+  <TagResults {locale} {label} posts={page.data} totalPosts={page.total} />
+  <template data-harbor-tag>
+    <HarborResults
+      {locale}
+      posts={page.data}
+      numbers={page.data.map((post) => numbers.get(post.id)!)}
+    />
+  </template>
   {
     page.lastPage > 1 && (
       <CyberPagination

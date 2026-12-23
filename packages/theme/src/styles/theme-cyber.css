@@ -15,16 +15,6 @@ body.cyber-page {
   --chrome-active: rgba(var(--cyber-secondary-rgb), 0.9);
   --chrome-text-muted: rgba(156, 188, 224, 0.76);
 }
-body.cyber-page .cyber-rain {
-  --cyber-rain-layer: 6;
-}
-/* AI page: scanlines only on header and footer; fade on hover */
-body.cyber-page .cyber-spotlight {
-  --spotlight-layer: 5;
-}
-body.cyber-page .cyber-dust {
-  --cyber-dust-layer: 2;
-}
 body.cyber-page header {
   position: fixed;
   top: 0;
@@ -50,8 +40,6 @@ body.cyber-page footer {
     padding-top: calc(0.5em + var(--cyber-nav-height, 100px));
   }
 }
-
-/* This follows an explicit user motion preference, never a screen-size gate. */
 
 /* Replace warm pink variants only inside Cyber archives; shared palettes stay intact. */
 body.cyber-page :is(.neon-v1, .neon-v3, .neon-v8) {

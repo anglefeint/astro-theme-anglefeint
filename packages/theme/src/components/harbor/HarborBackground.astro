@@ -1,0 +1,61 @@
+---
+import harbor from '../../assets/theme/backgrounds/harbor.webp?url';
+import night from '../../assets/theme/backgrounds/harbor-off.webp?url';
+import HarborLamp from './HarborLamp.astro';
+import GlassRain from '../../effects/glass-rain/GlassRain.astro';
+import HarborEnvironment from '../../effects/harbor-environment/HarborEnvironment.astro';
+
+interface Props {
+  locale: string;
+}
+---
+
+<harbor-skyline>
+  <HarborLamp locale={Astro.props.locale} source={harbor} off={night}>
+    <HarborEnvironment slot="lit" light="on" />
+    <HarborEnvironment slot="dark" light="off" />
+  </HarborLamp>
+  <div class="rain-layer"><GlassRain /></div>
+</harbor-skyline>
+<style>
+  harbor-skyline {
+    display: contents;
+  }
+  .rain-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+</style>
+<script>
+  import { createTrain } from '../../effects/harbor-train/train';
+  import { bindCyberAtmosphere } from '../../scripts/cyber-atmosphere-lifecycle.js';
+  import { createRain } from '../../effects/glass-rain/scene';
+  import { createHarborEnvironment } from '../../effects/harbor-environment/environment';
+  import { lampStrength, lensLight } from './lamp-lighting';
+  import { bindLamp } from './lamp';
+
+  class HarborSkyline extends HTMLElement {
+    private dispose?: () => void;
+    connectedCallback() {
+      const environment = createHarborEnvironment(this);
+      const lamp = bindLamp(this.querySelector('harbor-lamp')!, environment);
+      const rain = createRain(
+        this.querySelector('glass-rain')!,
+        { lit: lamp.lit, dark: lamp.dark, sample: lamp.sample, warmth: lampStrength, lensLight },
+        createTrain()
+      );
+      this.dispose = bindCyberAtmosphere({
+        controllers: rain ? [environment, rain] : [environment],
+        onDispose: lamp.dispose,
+      });
+    }
+    disconnectedCallback() {
+      this.dispose?.();
+    }
+  }
+  if (!customElements.get('harbor-skyline')) {
+    customElements.define('harbor-skyline', HarborSkyline);
+  }
+</script>

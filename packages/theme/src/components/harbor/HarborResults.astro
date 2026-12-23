@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { THEME } from '@anglefeint/site-config/theme';
+import { localePath, blogIdToSlugAnyLocale, type Locale } from '@anglefeint/site-i18n/config';
+import { cleanTags } from '../../utils/tags';
+import { archiveLabels } from './labels';
+import ArticlePreview from './ArticlePreview.astro';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  numbers: number[];
+  locale: Locale;
+}
+const { posts, numbers, locale } = Astro.props;
+const [, , , read, empty] = archiveLabels(locale);
+const dateFormat = new Intl.DateTimeFormat(locale, {
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+const monthFormat = new Intl.DateTimeFormat(locale, {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const entries = posts.map((post) => ({
+  post,
+  tags: THEME.tags.enabled ? cleanTags(post.data.tags) : [],
+  href: localePath(locale, `/blog/${blogIdToSlugAnyLocale(post.id)}`),
+  date: post.data.pubDate,
+  month: monthFormat.format(post.data.pubDate),
+}));
+const months = [...new Set(entries.map((entry) => entry.month))].reverse();
+---
+
+<div class="harbor-results">
+  <div class="harbor-body">
+    <ul>
+      {
+        entries.map(({ post, tags, date, month, href }, index) => (
+          <li data-month={month} data-tags={JSON.stringify(tags)}>
+            <a
+              class="harbor-row"
+              href={href}
+              target="_blank"
+              rel="noopener"
+              aria-current={index === 0 ? 'true' : undefined}
+            >
+              <span aria-hidden="true">AF-{String(numbers[index]).padStart(3, '0')}</span>
+              <strong>{post.data.title}</strong>
+              <time datetime={date.toISOString()}>{dateFormat.format(date)}</time>
+            </a>
+            <template>
+              <ArticlePreview {post} {tags} {locale} {href} {read} />
+            </template>
+          </li>
+        ))
+      }
+    </ul>
+    <p role="status" hidden={entries.length > 0}>{empty}</p>
+    <div class="harbor-preview" aria-live="polite"></div>
+  </div>
+  {
+    months.length > 0 && (
+      <div class="harbor-timeline">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <>
+            <rect x="2" y="5" width="20" height="17" rx="2" />
+            <path d="M2 10h20M7 2v6m10-6v6M6 14h2m3 0h2m3 0h2M6 18h2m3 0h2m3 0h2" />
+          </>
+        </svg>
+        <div>
+          {months.map((month) => (
+            <button type="button" data-jump={month}>
+              {month}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+</div>

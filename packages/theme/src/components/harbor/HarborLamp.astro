@@ -1,0 +1,165 @@
+---
+import { lampKey } from './lamp';
+interface Props {
+  locale: string;
+  source: string;
+  off: string;
+}
+const { off } = Astro.props;
+const labels: Record<string, string> = {
+  zh: '窗边台灯',
+  'zh-hant': '窗邊檯燈',
+  en: 'Window lamp',
+  ja: '窓辺のランプ',
+  ko: '창가 조명',
+  de: 'Lampe am Fenster',
+  es: 'Lámpara de la ventana',
+  'pt-br': 'Luminária da janela',
+  ru: 'Лампа у окна',
+};
+---
+
+<harbor-lamp>
+  <button
+    type="button"
+    role="switch"
+    data-storage-key={lampKey}
+    aria-label={labels[Astro.props.locale] ?? labels.en}
+    aria-checked="true"
+    disabled></button>
+  <script is:inline>
+    // Restore before the photos are parsed so a dark visit never starts lit.
+    try {
+      const lampSwitch = document.currentScript.previousElementSibling;
+      if (localStorage.getItem(lampSwitch.dataset.storageKey) === 'off') {
+        lampSwitch.setAttribute('aria-checked', 'false');
+      }
+    } catch {
+      // Storage can be blocked. Keep the default light on.
+    }
+  </script>
+  <div class="photos" aria-hidden="true">
+    <img src={Astro.props.source} alt="" fetchpriority="high" />
+    <slot name="lit" />
+    <div class="night">
+      <img src={off} alt="" fetchpriority="low" decoding="async" />
+      <slot name="dark" />
+    </div>
+    <div class="lamp-light" style={`--lit: url("${Astro.props.source}"); --off: url("${off}")`}>
+    </div>
+  </div>
+</harbor-lamp>
+
+<style>
+  harbor-lamp {
+    display: contents;
+  }
+  .photos {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: #03161d;
+    container-type: size;
+    overflow: hidden;
+  }
+  img,
+  .lamp-light {
+    --scene-height: max(50cqw, 100cqh);
+    position: absolute;
+    right: 0;
+    top: 80%;
+  }
+  img {
+    transform: translateY(-80%);
+    width: max(100cqw, 200cqh);
+    height: var(--scene-height);
+    max-width: none;
+    border-radius: 0;
+  }
+  .night {
+    position: absolute;
+    inset: 0;
+    background: #03161d;
+    opacity: 0;
+  }
+  button[aria-checked='false'] ~ .photos .night {
+    opacity: 1;
+  }
+  /* Reuse the bottom right of each photo, aligned to the same cover crop. */
+  .lamp-light {
+    width: calc(var(--scene-height) * 0.44);
+    height: calc(var(--scene-height) * 0.5);
+    transform: translateY(-60%);
+  }
+  .lamp-light::before,
+  .lamp-light::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--lit) right bottom / auto var(--scene-height) no-repeat;
+    mask-image: radial-gradient(ellipse 82% 60% at 83.5% 60%, black 24%, transparent);
+    opacity: 0;
+  }
+  .lamp-light::after {
+    background-image: var(--off);
+  }
+  button[data-toggled][aria-checked='true'] ~ .photos .lamp-light::before,
+  button[data-toggled][aria-checked='false'] ~ .photos .lamp-light::after {
+    animation: bulb 1200ms linear;
+  }
+  /* Hand the bulb back to the moving scene once the room catches up. */
+  @keyframes bulb {
+    8%,
+    55% {
+      opacity: 1;
+    }
+  }
+  button {
+    /* Bulb center (1709, 710) in the 1774 × 887 photos. */
+    position: fixed;
+    z-index: 4;
+    right: max(3.66vw, 7.33dvh);
+    top: 80%;
+    transform: translate(50%, -50%);
+    width: max(44px, 4.95vw, 9.9dvh);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor:
+      url('./lamp-cursor.svg') 12 12,
+      pointer;
+  }
+  button:disabled {
+    visibility: hidden;
+  }
+  button:focus-visible {
+    outline: 2px solid #ffce77;
+    outline-offset: 4px;
+  }
+  @media (hover: hover) {
+    button:hover {
+      box-shadow:
+        0 0 18px #ffba544d,
+        inset 0 0 12px #ffdb8366;
+      animation: breathe 2.4s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes breathe {
+    to {
+      box-shadow:
+        0 0 32px #ffad4277,
+        inset 0 0 19px #ffda8a88;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lamp-light {
+      display: none;
+    }
+    button:hover {
+      animation: none;
+    }
+  }
+</style>

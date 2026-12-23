@@ -1,39 +1,36 @@
 ---
 import CyberRain from '../effects/cyber-rain/CyberRain.astro';
-interface Props {
-  variant?: 'blog' | 'tags';
-}
-const { variant = 'blog' } = Astro.props;
 ---
 
-<CyberRain sizing="viewport" data-atmosphere={variant} />
+<tag-result-rain>
+  <CyberRain sizing="viewport" />
+</tag-result-rain>
 
 <script>
-  import { initCyberRainAndDust } from '../scripts/cyber-rain-dust.js';
-  initCyberRainAndDust();
-  document.addEventListener('astro:page-load', initCyberRainAndDust);
-</script>
+  import { mountCyberRain } from '../effects/cyber-rain/cyber-rain.js';
+  import { bindCyberAtmosphere } from '../scripts/cyber-atmosphere-lifecycle.js';
 
-<style is:global>
-  /* Both tag routes share this palette; the blog keeps its original atmosphere. */
-  body:has([data-atmosphere='tags']) {
-    .cyber-rain {
-      opacity: 0.7;
-      --cyber-rain-row: -40px;
+  class TagResultRain extends HTMLElement {
+    private dispose?: () => void;
+    connectedCallback() {
+      const rain = mountCyberRain(this.querySelector('[data-cyber-rain]'));
+      if (rain) this.dispose = bindCyberAtmosphere({ controllers: [rain] });
     }
-    .cyber-dust {
-      opacity: 0.45;
-      --cyber-dust-color: rgba(195, 197, 234, 0.6);
-      --cyber-dust-shadow: 0 0 8px rgba(158, 186, 225, 0.24);
+    disconnectedCallback() {
+      this.dispose?.();
     }
   }
+  if (!customElements.get('tag-result-rain'))
+    customElements.define('tag-result-rain', TagResultRain);
+</script>
 
-  @media (prefers-reduced-motion: reduce) {
-    body:has([data-atmosphere='tags']) {
-      .cyber-rain,
-      .cyber-dust {
-        display: none;
-      }
-    }
+<style>
+  tag-result-rain {
+    display: contents;
+  }
+  tag-result-rain :global(.cyber-rain) {
+    opacity: 0.7;
+    --cyber-rain-row: -40px;
+    --cyber-rain-layer: 6;
   }
 </style>

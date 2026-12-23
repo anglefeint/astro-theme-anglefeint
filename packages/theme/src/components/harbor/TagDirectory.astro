@@ -1,0 +1,118 @@
+---
+import { localePath, type Locale } from '@anglefeint/site-i18n/config';
+import { getMessages } from '@anglefeint/site-i18n/messages';
+import HarborEdge from './HarborEdge.astro';
+import './frame.css';
+import './directory.css';
+
+interface Props {
+  locale: Locale;
+  tags: { label: string; slug: string; count: number }[];
+}
+const { locale, tags } = Astro.props;
+const { blog, search } = getMessages(locale);
+const archive = localePath(locale, '/blog/');
+const names: Record<string, [string, string, string]> = {
+  zh: ['搜索标签', '文章数', '名称'],
+  'zh-hant': ['搜尋標籤', '文章數', '名稱'],
+  en: ['Search tags', 'Posts', 'Name'],
+  ja: ['タグを検索', '記事数', '名前'],
+  ko: ['태그 검색', '글 수', '이름'],
+  de: ['Tags suchen', 'Beiträge', 'Name'],
+  es: ['Buscar etiquetas', 'Artículos', 'Nombre'],
+  'pt-br': ['Buscar tags', 'Artigos', 'Nome'],
+  ru: ['Поиск тегов', 'Статьи', 'Название'],
+};
+const [placeholder, byPosts, byName] = names[locale] ?? names.en;
+---
+
+<harbor-directory role="region" aria-labelledby="tags-title">
+  <div class="harbor-frame">
+    <HarborEdge />
+    <div class="directory-head">
+      <h1 id="tags-title">
+        {locale === 'zh' ? '标签索引' : locale === 'zh-hant' ? '標籤索引' : blog.tags}
+      </h1>
+      <output aria-label={blog.tags}>{tags.length}</output>
+      <label>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+          ><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg
+        >
+        <input type="search" placeholder={placeholder + '…'} aria-label={placeholder} />
+      </label>
+    </div>
+    <div class="directory-tools">
+      <a href={archive}><span aria-hidden="true">←</span> {blog.allPosts}</a>
+      <div>
+        <button type="button" aria-pressed="true"
+          >{byPosts} <span aria-hidden="true">↓</span></button
+        >
+        <button type="button" aria-pressed="false"
+          >{byName} <span aria-hidden="true">↑</span></button
+        >
+      </div>
+    </div>
+    <div class="directory-list">
+      {
+        tags.map(({ slug, label, count }) => (
+          <a
+            href={localePath(locale, `/tags/${slug}/`)}
+            data-filter={archive + '?tag=' + encodeURIComponent(slug)}
+          >
+            <span aria-hidden="true">#</span>
+            <strong>{label}</strong>
+            <small aria-label={blog.taggedPosts + ' ' + count}>{count}</small>
+          </a>
+        ))
+      }
+    </div>
+    <p role="status" hidden={tags.length > 0}>{tags.length ? search.empty : blog.noTags}</p>
+  </div>
+</harbor-directory>
+<script>
+  class HarborDirectory extends HTMLElement {
+    connectedCallback() {
+      const list = this.querySelector('.directory-list')!;
+      const links = Array.from(list.querySelectorAll('a'));
+      const input = this.querySelector('input')!;
+      const total = this.querySelector('output')!;
+      const empty = this.querySelector('p')!;
+      const [posts, name] = this.querySelectorAll('button');
+      const label = (a: HTMLAnchorElement) => a.querySelector('strong')!.textContent!;
+      const collator = new Intl.Collator(document.documentElement.lang, { numeric: true });
+      for (const link of links) link.href = link.dataset.filter!;
+      const sort = (alphabetical: boolean) => {
+        name.setAttribute('aria-pressed', String(alphabetical));
+        posts.setAttribute('aria-pressed', String(!alphabetical));
+        list.replaceChildren(
+          ...(alphabetical
+            ? [...links].sort((a, b) => collator.compare(label(a), label(b)))
+            : links)
+        );
+        list.scrollTop = 0;
+      };
+      posts.onclick = () => sort(false);
+      name.onclick = () => sort(true);
+      input.oninput = () => {
+        const query = input.value.trim().toLowerCase();
+        let count = 0;
+        for (const link of links) {
+          link.hidden = !label(link).toLowerCase().includes(query);
+          if (!link.hidden) count++;
+        }
+        total.value = String(count);
+        list.scrollTop = 0;
+        empty.hidden = count > 0;
+      };
+    }
+  }
+  if (!customElements.get('harbor-directory'))
+    customElements.define('harbor-directory', HarborDirectory);
+</script>

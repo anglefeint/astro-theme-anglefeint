@@ -1,0 +1,24 @@
+<glass-rain aria-hidden="true">
+  <canvas class="motion"></canvas>
+  <canvas class="beads"></canvas>
+</glass-rain>
+<style>
+  glass-rain {
+    display: block;
+  }
+  glass-rain,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    canvas {
+      display: none;
+    }
+  }
+</style>

@@ -6,7 +6,7 @@ export function digest(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
-// Disposable caches for card tones and edge maps only. Persistent covers use their own manifest.
+// Disposable cache for edge maps. Persistent covers use their own manifest.
 export async function openCache(root, name, label) {
   const directory = path.join(root, '.astro', name);
   await mkdir(directory, { recursive: true });

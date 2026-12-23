@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import GlassRain from '../../effects/glass-rain/GlassRain.astro';
+import background from '../../assets/theme/backgrounds/harbor/workstation/background.png';
+---
+
+<harbor-workstation aria-hidden="true">
+  <div class="scene">
+    <Image
+      src={background}
+      alt=""
+      format="webp"
+      quality={92}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="sky"></div>
+    <div class="water"></div>
+    <div class="screens"></div>
+    <div class="window"><div class="visible-glass"><GlassRain /></div></div>
+  </div>
+</harbor-workstation>
+<style>
+  harbor-workstation {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: size;
+  }
+  .scene {
+    position: absolute;
+    width: max(100cqw, 200cqh);
+    aspect-ratio: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .scene :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 0;
+  }
+  .scene > :is(.sky, .screens, .water) {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.24s ease-out;
+  }
+  .scene[data-ready] > :is(.sky, .screens, .water) {
+    opacity: 1;
+  }
+  /* Clip in photo coordinates, following the monitor, desk leg and sill. */
+  .window {
+    position: absolute;
+    inset: 0 0 0 50%;
+    clip-path: polygon(
+      1% 0,
+      100% 0,
+      100% 100%,
+      45% 100%,
+      15% 92%,
+      15% 74.5%,
+      2.5% 72%,
+      3.5% 37%,
+      1% 37%
+    );
+  }
+  .visible-glass {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50cqw;
+    height: 100cqh;
+  }
+  .sky {
+    right: 0;
+    top: 0;
+    width: calc(878 / 1774 * 100%);
+    height: calc(570 / 887 * 100%);
+  }
+  .water {
+    right: 0;
+    bottom: 0;
+    width: calc(874 / 1774 * 100%);
+    height: calc(317 / 887 * 100%);
+  }
+  .screens {
+    left: calc(76 / 1774 * 100%);
+    top: calc(112 / 887 * 100%);
+    width: calc(840 / 1774 * 100%);
+    height: calc(528 / 887 * 100%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene > :is(.sky, .screens, .water) {
+      display: none;
+    }
+  }
+</style>
+<script>
+  import { bindCyberAtmosphere } from '../../scripts/cyber-atmosphere-lifecycle.js';
+  import { createRain } from '../../effects/glass-rain/scene';
+  import { createWorkstation } from '../../effects/harbor-environment/workstation';
+  class HarborWorkstation extends HTMLElement {
+    private dispose?: () => void;
+    connectedCallback() {
+      const scene = this.querySelector<HTMLElement>('.scene')!;
+      const workstation = createWorkstation(scene);
+      const rain = createRain(scene.querySelector('glass-rain')!, {
+        lit: scene.querySelector('img')!,
+      });
+      this.dispose = bindCyberAtmosphere({
+        controllers: rain ? [workstation, rain] : [workstation],
+      });
+    }
+    disconnectedCallback() {
+      this.dispose?.();
+    }
+  }
+  if (!customElements.get('harbor-workstation'))
+    customElements.define('harbor-workstation', HarborWorkstation);
+</script>

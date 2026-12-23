@@ -43,7 +43,7 @@ A ordem não usa updatedDate, nome de arquivo ou cliques. Não há filtro de dra
 
 - **Tipo:** `boolean`.
 - **Padrão do tema:** `true`.
-- **Efeito:** controla entrada, diretório e listas por tag do tema, incluindo links de tags em cards e publicações.
+- **Efeito:** controla entrada, diretório e listas por tag do tema, incluindo links de tags em prévias e publicações.
 - **Estado:** ativo.
 - **Limites:** false não apaga tags do frontmatter, publicações ou arquivos já publicados. Não filtra a lista do blog por tag. A entrada rápida na lista também exige tags no idioma atual; ativado sem tags, o diretório mostra aviso vazio.
 
@@ -55,7 +55,7 @@ Tags vêm do array `tags` no frontmatter, sem cadastro em site.config. Remove es
 
 O diretório ordena por número de publicações decrescente e desempata pelo texto da tag. Caracteres especiais, chinês, nomes reservados e tags longas têm codificação estável. Use os links gerados. Renomear pode mudar o caminho sem preservar a URL antiga.
 
-Cards mostram no máximo duas tags, sem opção de quantidade. Isso não limita tags reais nem a inclusão de todas as tags válidas no diretório.
+As linhas da lista de tags mostram no máximo duas tags, sem opção de quantidade. Isso não limita tags reais nem a inclusão de todas as tags válidas no diretório.
 
 ## 3. Janela de páginas e salto
 
@@ -120,7 +120,7 @@ A paginação também atende aos Fragments, cuja quantidade continua controlada 
 - **Tipo:** `boolean`.
 - **Padrão do tema:** `true`.
 - **Efeito:** ativa variantes do contêiner e botões de página.
-- **Estado e limites:** condicional. false usa a variante base 1, sem apagar paginação ou mudar quantidades. Não desativa todo o Cyberpunk nem controla cores aleatórias dos cards ou controles Cards/List.
+- **Estado e limites:** condicional. false usa a variante base 1, sem apagar paginação ou mudar quantidades.
 
 <a id="style-mode"></a>
 
@@ -265,16 +265,14 @@ i18n: {
 
 Esvaziar texto não desativa funções; pode deixar links vazios ou descrições incompletas. Desative tags com theme.tags.enabled, não com false ou string vazia no texto tags.
 
-## 7. Cards/List, capas e outros limites
+## 7. Capas e outros limites
 
 <a id="view-and-limits"></a>
 
 São comportamentos atuais, não novos campos:
 
-- Blog e listas por tag compartilham Cards/List. Sem preferência salva, começa em cards. JavaScript permite trocar; localStorage usa a mesma chave entre blog, tags e idiomas. Sem armazenamento, ainda troca, mas pode não lembrar.
-- Não há campo em site.config para visão padrão, desativar a troca, textos da visão, nomes de colunas ou cores de cards. Controles e barra de arquivo usam tabelas de idioma internas do componente e inglês para idiomas personalizados sem entrada própria. messages.blog.title não os altera.
-- Cards mostram título, data, capa e até duas tags. Sem opção para resumos, quantidade de candidatos prioritários de capa ou ordem por updatedDate. Alterar a metadescrição não transforma description em resumo do card.
-- As duas primeiras capas ativadas usam eager/high; as demais, lazy. Com JavaScript, a visualização List salva mantém os modelos inativos até mudar para Cards; imagens já carregadas permanecem. Sem JavaScript, Cards mostra imagens alternativas. [tutorial de imagens](/pt-br/blog/starter-guide-images/).
+- O blog e as páginas de tags usam listas em todos os dispositivos. No blog, clique no título para ver a prévia ou clique duas vezes para abrir o artigo em outra janela. Os links funcionam sem JavaScript.
+- [tutorial de imagens](/pt-br/blog/starter-guide-images/).
 - Ao trocar idioma na paginação principal, preserva a página se existir no destino; caso contrário, abre a primeira. Em listas por tag, procura o mesmo texto da tag e abre sua primeira página; sem correspondência, abre o diretório do destino. Não traduz tags nem busca sinônimos.
 - Quantidade de recentes e efeito de travessia da página inicial estão no [dicionário da página inicial](/pt-br/blog/config-home/). Navegação, busca, rodapé e comentários não são redefinidos aqui.
 

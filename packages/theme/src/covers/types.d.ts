@@ -6,8 +6,6 @@ export type ResponsiveImage = {
     width: number;
     height: number;
     edgeSrc?: string;
-    cardSrc?: string;
-    cardHoverSrc?: string;
   }[];
 };
 

@@ -1,6 +1,6 @@
 # Persistent content image assets
 
-The persistent image format was introduced in 0.36.0; see the [delivery record](releases/0.36.0.md) for actual publication status. It is not included in 0.35.0. No new site-config fields or dependency are added. Blog List, tag archives sharing `BlogCards`, the article's main cover, and local Fragment images use the same persistent store. Homepage avatar GIFs, article-body images, related-card images and unrelated media keep their existing processing.
+The persistent image format was introduced in 0.36.0; see the [delivery record](releases/0.36.0.md) for actual publication status. It is not included in 0.35.0. No new site-config fields or dependency are added. Blog List, the article's main cover, and local Fragment images use the same persistent store. Homepage avatar GIFs, article-body images, related-card images and unrelated media keep their existing processing.
 
 Normal build/CI doctor preparation requires 0.36.2 or later; see the [delivery record](releases/0.36.2.md). It is not included in 0.36.1. The explicit `prepare-covers --check` and config-sync paths remain read-only. No new setting, dependency or directory is required.
 
@@ -21,7 +21,7 @@ The CLI follows the standard `src/` and `public/` project layout; the integratio
 
 ## Recipe, validity and lifecycle
 
-The initial recipe generates widths 400/640/800/960/1200 plus a capped source width when needed, never enlarging a small source. It auto-orients raster pixels from EXIF and preserves the original aspect ratio; the uniform 2:1 card frame and object-fit: fill show the complete artwork with intentional non-proportional scaling. WebP quality 80/effort 4 retains the existing encoder-quality target; it is not a claim of lossless resize or compression. Originals are never recompressed or replaced. SVG and multi-frame images remain passthrough originals to avoid rasterizing vectors or flattening animation.
+The initial recipe generates widths 400/640/800/960/1200 plus a capped source width when needed, never enlarging a small source. It auto-orients raster pixels from EXIF and preserves the original aspect ratio. WebP quality 80/effort 4 retains the existing encoder-quality target; it is not a claim of lossless resize or compression. Originals are never recompressed or replaced. SVG and multi-frame images remain passthrough originals to avoid rasterizing vectors or flattening animation.
 
 Names include a sanitized basename, source-path hash, original-content hash, recipe hash and width. Identical basenames in different directories cannot collide; content or recipe changes get different URLs. The manifest records SHA-256 of each output. Normal preparation reads hashes and reuses valid variants without touching bytes/mtime; it regenerates only missing/corrupted variants, or the affected source's variants after source/recipe changes. A check never repairs files and does not need the Astro cache. Unreferenced/older generated files are not automatically deleted, and checks ignore obsolete entries not needed by current sources. Remove unused generated files deliberately rather than deleting user-owned source directories automatically.
 
@@ -29,11 +29,9 @@ Output writes are atomic within the project; linked output/source paths cannot e
 
 ## Rendering and priority
 
-`BlogCards.astro` resolves each entry through its public collection `filePath`, using a build-only virtual manifest. Activated `<img>` elements use the persisted URLs, `srcset`, layout-specific `sizes`, async decode and reserved dimensions; they do not call Astro Image for a second conversion. The first two actual covers on each archive page are native eager/high-priority candidates, retaining the existing priority policy across desktop and mobile without a featured first-card layout. Remaining images stay lazy/auto. This is limited to two candidates, not a guarantee of which image Lighthouse will select.
+The Blog list uses [ArticlePreview](../packages/theme/src/components/harbor/ArticlePreview.astro) for the selected post. It reads the ordinary responsive cover through `blogCover`. Only the selected preview leaves its template. The harbor background is a separate static theme asset. The preview uses lazy image loading and async decoding. Standalone tag lists display text rows.
 
-`BlogCover.astro` now places each recipe in an inert template and a matching noscript fallback. The existing inline preference read precedes cover markup. A parse-time bootstrap activates Cards immediately; a restored List view leaves all cover templates inert, including eager/high candidates. `blog-cover-loading.js` activates remaining templates when switching to Cards, without recreating already loaded images on later switches. No JavaScript defaults to Cards and uses the noscript images. This trades direct HTML-preloader discovery for early parser-time activation on JS-enabled Cards; no LCP or network improvement percentage is claimed without browser measurement. Source URLs, srcsets, priorities, cropping, view preference, pagination and tags remain unchanged. Synthetic callers without a collection filePath and SVG/animated covers use the supplied original URL.
-
-封面激活组件将图片属性放入惰性模板，并提供属性相同的无 JavaScript 后备图片。已有视图偏好读取先于封面：默认卡片在解析阶段激活，已记住的列表不激活任何封面，切到卡片才补加载，已加载图片不重复创建。该方案改变原生预加载扫描器的直接发现时机，不承诺未经浏览器测量的 LCP 或下载提升比例；原 URL、srcset、优先级及布局偏好保持。
+博客列表只加载选中文章的预览封面，独立标签列表使用文字行。
 
 The package article route passes `post.filePath` to `BlogPost.astro`, which renders the primary cover with persisted srcset/sizes, reserved original dimensions and eager/high priority. The compact article monitor uses desktop 3:1 and mobile 2:1 frames with object-fit: fill, stretching the full source to the frame without cropping or letterboxing; aspect-ratio distortion is intentional. The scan reuses the selected image with a matching optional edge overlay.
 
@@ -67,7 +65,7 @@ The image integration owns preparation, its cached manifest snapshot, the virtua
 | `covers/responsive.mjs` and `covers/types.d.ts` | Shared image selection/srcset and manifest types                    | No page markup, route queries or encoding; callers retain layout/priority   |
 | `covers/integration.mjs`                        | Coordinate the above at Astro/Vite lifecycle boundaries             | State stays private; pages consume virtual data and rendering helpers       |
 
-`utils/blog-cover.ts` remains the collection-filePath adapter for BlogCards/BlogPost and delegates selection to the same responsive helper. Feed priority remains in `utils/fragment-html.ts`; thumbnail sizes remain in FragmentSignal. These policies differ by context and do not belong in the encoder. The shared image store/encoder and its persisted-file contract remain unchanged.
+`utils/blog-cover.ts` remains the collection-filePath adapter for ArticlePreview/BlogPost and delegates selection to the same responsive helper. Feed priority remains in `utils/fragment-html.ts`; thumbnail sizes remain in FragmentSignal. These policies differ by context and do not belong in the encoder. The shared image store/encoder and its persisted-file contract remain unchanged.
 
 ## Decisions and limits
 
@@ -97,15 +95,15 @@ Read-only diagnosis: `npx @anglefeint/astro-theme prepare-covers --check`. A che
 
 ## Ownership and technical evidence
 
-| Responsibility                                           | Source                                                                                                                             | Checks                                                  |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Inventory, recipe, reuse and strict read-only validation | `packages/theme/src/covers/sources.mjs`, `packages/theme/src/covers/prepare.mjs`                                                   | `tests/blog-covers.unit.test.mjs`                       |
-| Dev hook, virtual data, static asset copy                | `packages/theme/src/covers/integration.mjs`                                                                                        | build hooks and focused local inspection                |
-| Native image selection, dimensions and base URLs         | `packages/theme/src/utils/blog-cover.ts`, `components/BlogCards.astro`, `layouts/BlogPost.astro`, `scripts/blogpost/hero/index.js` | Focused local inspection                                |
-| Fragment source/compiler/HTML boundaries                 | `packages/theme/src/covers/fragment-sources.mjs`, `fragment-markdown.mjs`, `fragment-render.mjs`, `utils/fragment-html.ts`         | `tests/fragment-images.unit.test.mjs`                   |
-| Homepage candidate extraction and thumbnails             | `packages/theme/src/utils/fragment-preview.ts`, `layouts/HomePage.astro`, `components/FragmentSignal.astro`                        | `tests/fragment-preview.test.mjs`                       |
-| Local command and doctor/upgrade preparation             | `packages/theme/src/cli.mjs`                                                                                                       | CLI checks and installed starter validation             |
-| Generated starter content ownership and explicit staging | `scripts/starter-manifest.mjs`, `tools/maintainer/sync-starter.mjs`                                                                | starter focused tests and packed independent validation |
+| Responsibility                                           | Source                                                                                                                                         | Checks                                                  |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Inventory, recipe, reuse and strict read-only validation | `packages/theme/src/covers/sources.mjs`, `packages/theme/src/covers/prepare.mjs`                                                               | `tests/blog-covers.unit.test.mjs`                       |
+| Dev hook, virtual data, static asset copy                | `packages/theme/src/covers/integration.mjs`                                                                                                    | build hooks and focused local inspection                |
+| Native image selection, dimensions and base URLs         | `packages/theme/src/utils/blog-cover.ts`, `components/harbor/ArticlePreview.astro`, `layouts/BlogPost.astro`, `scripts/blogpost/hero/index.js` | Focused local inspection                                |
+| Fragment source/compiler/HTML boundaries                 | `packages/theme/src/covers/fragment-sources.mjs`, `fragment-markdown.mjs`, `fragment-render.mjs`, `utils/fragment-html.ts`                     | `tests/fragment-images.unit.test.mjs`                   |
+| Homepage candidate extraction and thumbnails             | `packages/theme/src/utils/fragment-preview.ts`, `layouts/HomePage.astro`, `components/FragmentSignal.astro`                                    | `tests/fragment-preview.test.mjs`                       |
+| Local command and doctor/upgrade preparation             | `packages/theme/src/cli.mjs`                                                                                                                   | CLI checks and installed starter validation             |
+| Generated starter content ownership and explicit staging | `scripts/starter-manifest.mjs`, `tools/maintainer/sync-starter.mjs`                                                                            | starter focused tests and packed independent validation |
 
 The npm package ships `src/covers` and the repair images listed in `src/upgrade/cover-history.json`. For a new repair, retain earlier SHA-256 values under `previous`, record the new `current` hash and first applicable target in `since`, and include the replacement in the package file list. Keep package and Starter originals identical. See [upgrade behavior](../UPGRADING.md#default-cover-updates).
 
@@ -122,11 +120,3 @@ The existing cover integration serves/copies these bytes through `_blog-covers/`
 Only scan and combined intros request edge images. Tile and power-on intros use the base image alone.
 
 仅扫描和通电叠加扫描会请求边缘图。分区重建与单独通电只使用基础图片。
-
-## Prepared card color
-
-During dev/build, `covers/card-tones.mjs` prepares normal and hover tones for referenced raster article-cover variants, with the normal endpoint reusing the prepared original bytes without dimming, desaturation, sepia, hue shift or an additional encode. The hover endpoint uses saturation 1.05, contrast 1.02 and brightness 1.03, encoded at WebP quality 85/effort 4; that endpoint is lossy. The disposable `.astro/anglefeint-card-tones` cache checks recipe/input/output hashes, repairs missing/corrupt bytes and rejects escaping cache paths. Neither originals nor the persistent cover manifest are rewritten; config sync and explicit cover check do not generate this cache. The existing integration serves/exports hashed derivatives, and package directory exports already include the module. No starter file/configuration is added.
-
-`blogCardCover` supplies paired responsive images only to Blog/Tag cards. Article covers, their matching edge maps and Fragment images retain the ordinary variants. SVG/multi-frame/transparent assets retain the original CSS filter path; transparent covers use one image to preserve background coverage. Normal and hover images share geometry/cropping. `BlogCover.astro` keeps both recipes in the same inert List template, activating them only for Cards; noscript supplies matching images. Primary priorities stay unchanged, hover images are lazy/low-priority, and each visible card may download/decode two images. CSS crossfades the hover image over 0.3s, with reduced-motion transitions disabled. The CSS fallback also preserves original colors at rest and uses the same mild hover parameters. GPU savings and visual equivalence require separate browser validation; static build checks establish wiring and export only.
-
-开发／构建时为文章引用的栅格封面生成常态、悬停态调色，常态直接复用普通派生的原始字节，不压暗、不降饱和、不泛黄、不偏色，也不二次编码；悬停态仅使用饱和度 1.05、对比度 1.02、亮度 1.03，以 WebP 85／effort 4 有损编码。缓存检查配方、输入和输出哈希，缺失／损坏重建、路径不能越界，不改原图与持久清单，配置同步及显式检查不编码。仅 Blog／标签卡片选择双态图，文章封面、边缘图与片段仍用普通派生，SVG／动态图及透明图片保留单图 CSS 回退。两态图同尺寸／裁剪，列表模板保持惰性，无脚本有对应图片；主图优先级不变，悬停图原生懒加载、低优先级，每个可见卡片可能请求及解码两张图。0.3 秒交叉淡变在减少动画时禁用，CSS 回退也保持默认原色并使用同样轻微的悬停参数；静态构建仅验证资源连接与导出，不代替视觉或 GPU 验证。

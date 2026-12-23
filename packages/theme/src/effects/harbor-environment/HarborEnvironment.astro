@@ -1,0 +1,61 @@
+---
+interface Props {
+  light: 'on' | 'off';
+}
+---
+
+<div class="harbor-environment" data-light={Astro.props.light} aria-hidden="true">
+  <div class="harbor-sky"></div>
+  <div class="harbor-water"></div>
+</div>
+
+<style>
+  /* Match the active room's cover crop. */
+  .harbor-environment {
+    position: absolute;
+    right: 0;
+    top: 80%;
+    transform: translateY(-80%);
+    width: max(100cqw, 200cqh);
+    height: max(50cqw, 100cqh);
+    pointer-events: none;
+  }
+  .harbor-sky {
+    position: absolute;
+    left: calc(78 / 1774 * 100%);
+    top: 0;
+    width: calc(1658 / 1774 * 100%);
+    height: calc(518 / 887 * 100%);
+  }
+  .harbor-water {
+    position: absolute;
+    left: calc(76 / 1774 * 100%);
+    top: calc(518 / 887 * 100%);
+    width: calc(1664 / 1774 * 100%);
+    height: calc(306 / 887 * 100%);
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    mask-mode: alpha;
+  }
+  .harbor-sky,
+  .harbor-water {
+    opacity: 0;
+    transition: opacity 240ms ease-out;
+  }
+  [data-ready] > :is(.harbor-sky, .harbor-water) {
+    opacity: 1;
+  }
+  .harbor-environment :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;
+    border-radius: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .harbor-environment {
+      display: none;
+    }
+  }
+</style>

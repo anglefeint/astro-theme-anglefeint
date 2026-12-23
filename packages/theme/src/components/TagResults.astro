@@ -1,8 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { localePath, type Locale } from '@anglefeint/site-i18n/config';
+import { blogIdToSlugAnyLocale, localePath, type Locale } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
-import BlogCards from './BlogCards.astro';
+import { cleanTags, tagSlug } from '../utils/tags';
+import '../styles/tag-result-rows.css';
 import siteIcon from '../assets/theme/icons/favicon.svg?url';
 import '../styles/tag-results.css';
 
@@ -10,10 +11,9 @@ interface Props {
   locale: Locale;
   label: string;
   posts: CollectionEntry<'blog'>[];
-  startIndex: number;
   totalPosts: number;
 }
-const { locale, label, posts, startIndex, totalPosts } = Astro.props;
+const { locale, label, posts, totalPosts } = Astro.props;
 const labels = getMessages(locale).blog;
 ---
 
@@ -38,9 +38,41 @@ const labels = getMessages(locale).blog;
   <div class="tag-results-heading">
     <h1 id="tag-results-title"><span aria-hidden="true">#</span>{label}</h1>
   </div>
-  <BlogCards {posts} {locale} {startIndex} {totalPosts}>
-    <p class="tag-results-count" slot="controls">
-      <span>{labels.taggedPosts}</span><strong>{totalPosts}</strong>
-    </p>
-  </BlogCards>
+  <p class="tag-results-count">
+    <span>{labels.taggedPosts}</span><strong>{totalPosts}</strong>
+  </p>
+  <ul class="archive-panel">
+    {
+      posts.map(({ id, data }) => (
+        <li class="blog-entry">
+          <span class="archive-row-surface" aria-hidden="true" />
+          <div class="archive-copy">
+            <h2 class="title">
+              <a
+                class="archive-post-link"
+                href={localePath(locale, `/blog/${blogIdToSlugAnyLocale(id)}`)}
+              >
+                {data.title}
+              </a>
+            </h2>
+            <div class="archive-tags">
+              {cleanTags(data.tags)
+                .slice(0, 2)
+                .map((tag) => (
+                  <a rel="tag" href={localePath(locale, `/tags/${tagSlug(tag)}/`)}>
+                    {tag}
+                  </a>
+                ))}
+            </div>
+          </div>
+          <time class="date" datetime={data.pubDate.toISOString()}>
+            {data.pubDate.toISOString().slice(0, 10).replaceAll('-', '.')}
+          </time>
+          <span class="archive-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </li>
+      ))
+    }
+  </ul>
 </section>

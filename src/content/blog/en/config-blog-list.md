@@ -43,7 +43,7 @@ Sorting does not use updatedDate, filenames or clicks. There is currently no dra
 
 - **Type:** `boolean`.
 - **Theme default:** `true`.
-- **Purpose:** Controls theme-provided tag entries, the tag directory and tag article lists, including theme tag links on cards and article pages.
+- **Purpose:** Controls theme-provided tag entries, the tag directory and tag article lists, including theme tag links in previews and article pages.
 - **Status:** Active.
 - **Limits:** false does not delete frontmatter tags, articles or deployed files. It does not filter the blog by tag. The blog tag shortcut also requires tags in the current language. An enabled directory with no tags shows its empty message.
 
@@ -55,7 +55,7 @@ Tags come from article frontmatter `tags` arrays; there is no site.config regist
 
 The directory sorts by article count descending, then tag string for ties. Special characters, Chinese, reserved names and long tags use stable encoding; follow generated links. Renaming a tag can change its path, without preserving its old URL.
 
-Cards show at most two tags, with no configuration for that count. This does not limit tags per article or valid tags in the directory.
+Tag list rows show at most two tags, with no configuration for that count. This does not limit tags per article or valid tags in the directory.
 
 ## 3. Page window and jump form
 
@@ -120,7 +120,7 @@ Fragments also uses this pagination behavior, but its own pageSize controls entr
 - **Type:** `boolean`.
 - **Theme default:** `true`.
 - **Purpose:** Enables appearance variants for the pagination container and page buttons.
-- **Status and limits:** Conditional. false uses base variant 1; it does not remove pagination, change counts or disable the page's Cyberpunk effects. It does not control article cards or random colors on the Cards/List switch.
+- **Status and limits:** Conditional. false uses base variant 1; it does not remove pagination, change counts or disable the page's Cyberpunk effects.
 
 <a id="style-mode"></a>
 
@@ -265,16 +265,14 @@ i18n: {
 
 Empty text does not disable a feature and can leave blank links or incomplete descriptions. Disable tags with theme.tags.enabled, not false or an empty string in a message.
 
-## 7. Cards/List, covers and other boundaries
+## 7. Covers and other boundaries
 
 <a id="view-and-limits"></a>
 
 The following describe current implementation, not additional configuration fields:
 
-- Blog and tag lists share the Cards/List switch. With no saved preference, cards is the default. JavaScript enables switching; the same localStorage preference is shared across blogs, tags and languages. Switching still works without storage, but persistence is not guaranteed.
-- There are no site.config fields for default view, disabling the switch, switch text, list column names or card colors. The switch and archive bar use built-in component locale tables, falling back to English for custom languages without an entry. messages.blog.title cannot change them.
-- Cards render title, date, cover and at most two tags. There are no settings for card excerpts, cover-priority candidate count or updatedDate sorting. Changing the archive meta description does not make article description a card excerpt.
-- The first two activated covers use eager/high; others are lazy. With JavaScript, a restored List view leaves cover templates inactive until switching to Cards; covers already loaded in Cards remain mounted. Without JavaScript, Cards uses fallback images. [image tutorial](/en/blog/starter-guide-images/) for preparation and size control.
+- Blog and tag pages use lists on desktop and mobile. In Blog, click a title to preview an article or double-click to open it in a new window. Article links work without JavaScript.
+- [image tutorial](/en/blog/starter-guide-images/) for preparation and size control.
 - Switching language on a main blog page retains the page number if it exists in the target language, otherwise returns to its first page. On tag lists, the same tag text is sought: the target tag's first page if present, otherwise the target tag directory. Tags are not translated or matched by synonyms.
 - Homepage latest-post count and passage effects are covered in the [homepage reference](/en/blog/config-home/). Public navigation, search, footer and comments are not redefined here.
 

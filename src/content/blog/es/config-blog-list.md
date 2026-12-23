@@ -43,7 +43,7 @@ No ordena por updatedDate, nombre ni clics. No hay filtro de borradores/fechas f
 
 - **Tipo:** `boolean`.
 - **Predeterminado:** `true`.
-- **Función:** controla entradas del tema, directorio, listas y enlaces de etiquetas en tarjetas/artículos.
+- **Función:** controla entradas del tema, directorio, listas y enlaces de etiquetas en vistas previas y artículos.
 - **Estado:** activo.
 - **Límites:** false no borra tags, entradas ni archivos publicados; no filtra blog por etiqueta. El atajo de blog necesita etiquetas del idioma actual. Un directorio activo vacío muestra su aviso.
 
@@ -55,7 +55,7 @@ Proceden de arrays `tags` de frontmatter, sin registro site.config. Se recortan 
 
 El directorio ordena cantidad descendente y después texto en empate. Caracteres especiales, chino, nombres reservados y largos usan codificación estable; sigue enlaces generados. Renombrar puede cambiar ruta sin conservar URL anterior.
 
-Las tarjetas muestran hasta dos etiquetas, sin campo de cantidad. No limita tags por entrada ni las válidas del directorio.
+Las filas de la lista de etiquetas muestran hasta dos etiquetas, sin campo de cantidad. No limita tags por entrada ni las válidas del directorio.
 
 ## 3. Ventana de páginas y formulario de salto
 
@@ -120,7 +120,7 @@ Fragments comparte conducta, pero usa su pageSize para cantidad. No se aplican s
 - **Tipo:** `boolean`.
 - **Predeterminado:** `true`.
 - **Función:** activa variantes del contenedor y botones.
-- **Estado y límites:** condicional. false usa base 1, sin quitar paginación, cambiar cantidades ni desactivar efectos Cyberpunk. No controla tarjetas ni colores aleatorios de Cards/List.
+- **Estado y límites:** condicional. false usa base 1, sin quitar paginación, cambiar cantidades ni desactivar efectos Cyberpunk.
 
 <a id="style-mode"></a>
 
@@ -265,16 +265,14 @@ i18n: {
 
 Vacío no desactiva funciones y puede dejar enlaces vacíos o descripciones incompletas. Desactiva con theme.tags.enabled, no false ni string vacía en messages.
 
-## 7. Cards/List, portadas y otros límites
+## 7. Portadas y otros límites
 
 <a id="view-and-limits"></a>
 
 Esto describe implementación, no campos adicionales:
 
-- Blog y etiquetas comparten Cards/List. Sin preferencia guardada, cards es inicial. JavaScript permite cambiar; localStorage se comparte entre blog, etiquetas e idiomas. Sin almacenamiento cambia, sin garantizar persistencia.
-- No hay campos para vista inicial, ocultar selector, sus textos, columnas ni colores. Selector y barra usan tablas locales del componente, con inglés para idiomas nuevos sin entrada. messages.blog.title no los cambia.
-- Las tarjetas muestran título, fecha, portada y hasta dos etiquetas. Sin ajustes de extracto, candidatos prioritarios de portada ni ordenar por updatedDate. Cambiar metadescripción no añade description a tarjetas.
-- Las dos primeras portadas activadas usan eager/high; las demás, lazy. Con JavaScript, la vista List guardada mantiene las plantillas inactivas hasta cambiar a Cards; las imágenes ya cargadas permanecen. Sin JavaScript, Cards muestra imágenes alternativas. [imágenes](/es/blog/starter-guide-images/).
+- El blog y las páginas de etiquetas usan listas en todos los dispositivos. En el blog, un clic en el título muestra la vista previa y un doble clic abre el artículo en otra ventana. Los enlaces funcionan sin JavaScript.
+- [imágenes](/es/blog/starter-guide-images/).
 - Cambiar idioma en blog mantiene página si existe, si no primera. En etiquetas busca mismo texto: primera página de esa etiqueta o directorio si no existe. No traduce ni asocia sinónimos.
 - Cantidad y transición de inicio están en [inicio](/es/blog/config-home/). Navegación, búsqueda, pie y comentarios no se redefinen aquí.
 

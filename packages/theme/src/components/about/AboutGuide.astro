@@ -5,7 +5,6 @@ import { getAboutConfig } from '@anglefeint/site-config/about';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import { localePath, type Locale } from '@anglefeint/site-i18n/config';
 import { aboutGuide } from './guide';
-import { blogViewLabels } from '../../i18n/blog-view';
 import { getDataLabels } from '../../scripts/data-terminal/labels.js';
 interface Props {
   locale: Locale;
@@ -29,7 +28,6 @@ const {
   imagePreview,
   windowControls,
 } = getMessages(locale);
-const [, cards, list] = blogViewLabels(locale);
 const data = getDataLabels(locale);
 type Entry = { title: string; description: string; path?: string; href?: string };
 const sections: { title: string; entries: (Entry | false | undefined)[] }[] = [
@@ -54,7 +52,6 @@ const sections: { title: string; entries: (Entry | false | undefined)[] }[] = [
   {
     title: nav.blog,
     entries: [
-      { title: cards + ' / ' + list, description: guide.views },
       THEME.tags.enabled && {
         title: blog.tags,
         description: guide.tags,

@@ -4,7 +4,6 @@ import { digest } from './cache.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepareCoverEdges } from './edges.mjs';
-import { prepareCardTones } from './card-tones.mjs';
 import { prepareCovers, coverData, coverFiles } from './prepare.mjs';
 import markdown from '../markdown.mjs';
 import { fragmentImagePlugin } from './fragment-markdown.mjs';
@@ -33,7 +32,6 @@ export default function blogCovers({
         });
         if (['dev', 'build'].includes(command)) {
           await prepareCoverEdges(state);
-          await prepareCardTones(state);
         }
 
         runtime.state = state;
@@ -116,7 +114,6 @@ function setupServer(runtime, server, logger) {
       fragmentsEnabled,
     });
     await prepareCoverEdges(updated);
-    await prepareCardTones(updated);
     const updatedData = coverData(updated, base);
     const differs =
       updated.encoded > 0 || JSON.stringify(updatedData) !== JSON.stringify(runtime.data);
@@ -197,7 +194,7 @@ async function copyFiles(state, dir) {
 }
 
 function filesFor(state) {
-  return [...coverFiles(state), ...(state.edgeFiles ?? []), ...(state.cardFiles ?? [])];
+  return [...coverFiles(state), ...(state.edgeFiles ?? [])];
 }
 
 function filePath(state, item) {

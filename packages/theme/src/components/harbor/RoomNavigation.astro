@@ -1,0 +1,146 @@
+---
+import { localePath, type Locale } from '@anglefeint/site-i18n/config';
+import { getMessages } from '@anglefeint/site-i18n/messages';
+import { getImage } from 'astro:assets';
+import workstation from '../../assets/theme/backgrounds/harbor/workstation/background.png';
+import lit from '../../assets/theme/backgrounds/harbor.webp?url';
+import dark from '../../assets/theme/backgrounds/harbor-off.webp?url';
+import { lampKey } from './lamp';
+import './room-transition.css';
+
+interface Props {
+  locale: Locale;
+  destination: 'blog' | 'tags';
+}
+
+const { locale, destination } = Astro.props;
+const { blog } = getMessages(locale);
+const previous =
+  destination === 'blog'
+    ? lit
+    : (await getImage({ src: workstation, format: 'webp', quality: 92 })).src;
+---
+
+<a
+  class="room-navigation"
+  data-side={destination === 'blog' ? 'left' : 'right'}
+  data-previous={previous}
+  data-dark={destination === 'blog' ? dark : undefined}
+  data-lamp-key={lampKey}
+  href={localePath(locale, `/${destination}/`)}
+  aria-label={destination === 'blog' ? blog.title : blog.tags}
+>
+  <svg viewBox="0 0 32 40" width="32" height="40" fill="none" aria-hidden="true">
+    <path d="m5 7 12 13L5 33" opacity="0.8"></path>
+    <path d="m15 7 12 13-12 13"></path>
+  </svg>
+</a>
+<script is:inline>
+  (() => {
+    const link = document.currentScript.previousElementSibling;
+    function enter(restored) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const activation = Reflect.get(window, 'navigation')?.activation;
+      if (activation?.navigationType === 'reload') return;
+      const from = activation ? activation.from?.url : !restored && document.referrer;
+      if (!from) return;
+      const source = new URL(from);
+      const path = source.pathname.replace(/\/$/, '');
+      const other = link.pathname.replace(/\/$/, '');
+      const fromBlog = link.dataset.side === 'left';
+      const paged =
+        fromBlog && path.startsWith(other + '/') && /^\d+$/.test(path.slice(other.length + 1));
+      if (source.origin !== location.origin || (path !== other && !paged)) return;
+
+      // Reuse the cached photo without running the previous room's animations.
+      const outgoing = new Image();
+      outgoing.alt = '';
+      outgoing.className = 'room-departure';
+      let photo = link.dataset.previous;
+      try {
+        if (fromBlog && localStorage.getItem(link.dataset.lampKey) === 'off')
+          photo = link.dataset.dark;
+      } catch {
+        // A blocked preference store uses the lit photo.
+      }
+      outgoing.src = photo;
+      // Match the fixed backgrounds' width, excluding any desktop scrollbar.
+      const distance = document.documentElement.clientWidth * (fromBlog ? 1 : -1);
+      document.body.style.setProperty('--entry-offset', distance + 'px');
+      document.body.append(outgoing);
+      document.body.dataset.roomEntry = fromBlog ? 'right' : 'left';
+      const finish = () => {
+        delete document.body.dataset.roomEntry;
+        document.body.style.removeProperty('--entry-offset');
+        outgoing.remove();
+        window.removeEventListener('pagehide', finish);
+        clearTimeout(timer);
+      };
+      const timer = setTimeout(finish, 800);
+      outgoing.onanimationend = finish;
+      outgoing.onanimationcancel = finish;
+      window.addEventListener('pagehide', finish);
+    }
+    enter(false);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) enter(true);
+    });
+  })();
+</script>
+
+<style>
+  .room-navigation {
+    position: fixed;
+    top: 50%;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: clamp(44px, 4vw, 72px);
+    height: 96px;
+    transform: translateY(-50%);
+    color: #a4faff;
+  }
+  [data-side='right'] {
+    right: 0;
+  }
+  [data-side='left'] {
+    left: 0;
+    transform: translateY(-50%) scaleX(-1);
+  }
+  svg {
+    width: min(64%, 34px);
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.72;
+    filter: drop-shadow(0 1px 2px #001218) drop-shadow(0 0 3px #001218);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+  .room-navigation:is(:hover, :focus-visible) svg {
+    opacity: 1;
+    filter: drop-shadow(0 1px 2px #001218) drop-shadow(0 0 5px #56edff);
+  }
+  .room-navigation:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .room-navigation:is(:hover, :focus-visible) svg {
+      transform: translateX(5px) scale(1.25);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      transition: none;
+    }
+  }
+  @media (max-width: 800px) {
+    .room-navigation {
+      width: 36px;
+      height: 72px;
+    }
+  }
+</style>

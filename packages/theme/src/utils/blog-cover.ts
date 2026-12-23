@@ -34,20 +34,3 @@ export function blogCover(
     }
   );
 }
-
-/** Card-only prepared tones; articles and passthrough images retain their own path. */
-export function blogCardCover(
-  data: Pick<ImageManifest, 'root' | 'posts' | 'sources'>,
-  filePath: string | undefined,
-  original: { src: string; width: number; height: number }
-) {
-  const cover = resolveCover(data, filePath);
-  if (!cover?.variants.length || !cover.variants.every((v) => v.cardSrc && v.cardHoverSrc))
-    return { normal: blogCover(data, filePath, original), hover: undefined };
-  const toned = (hover: boolean) =>
-    responsiveImage({
-      ...cover,
-      variants: cover.variants.map((v) => ({ ...v, src: (hover ? v.cardHoverSrc : v.cardSrc)! })),
-    })!;
-  return { normal: toned(false), hover: toned(true) };
-}

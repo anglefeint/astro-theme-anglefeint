@@ -32,7 +32,15 @@ export function bindPaginationJump(form) {
       return;
     }
     const target = Math.max(1, Math.min(totalPages, Math.round(value)));
-    window.location.assign(toHref(target));
+    const href = toHref(target);
+    const jump = new CustomEvent('pagination-jump', {
+      detail: href,
+      bubbles: true,
+      cancelable: true,
+    });
+    if (form.dispatchEvent(jump)) {
+      window.location.assign(href);
+    }
   }
 
   form.addEventListener('submit', (event) => {

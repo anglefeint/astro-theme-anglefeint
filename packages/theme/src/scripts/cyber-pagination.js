@@ -2,6 +2,7 @@ import { bindPaginationJump } from './pagination-jump.js';
 import { randomUnit, selectVisualVariant } from '../utils/random/index.js';
 import { applyNeonVariant } from './effects/neon-palette.js';
 
+/** @param {ParentNode} [root] */
 export function initCyberPagination(root = document, random = randomUnit) {
   root.querySelectorAll('[data-pagination-component="cyber"]').forEach((wrap) => {
     if (!(wrap instanceof HTMLElement)) {

@@ -290,7 +290,7 @@ const hasCommentsConfig = Boolean(
             )
           }
         </div>
-        {THEME.tags.enabled && <TagLinks locale={resolvedLocale} tags={tags ?? []} article />}
+        {THEME.tags.enabled && <TagLinks locale={resolvedLocale} tags={tags ?? []} />}
         <div
           class="ai-prose-body ai-prose-fade"
           data-code-copy={JSON.stringify(messages.codeCopy)}

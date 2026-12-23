@@ -6,141 +6,60 @@ import { NEON_COLOR_COUNT } from '../scripts/effects/neon-palette.js';
 import '../styles/neon-palette.css';
 interface Props {
   locale: Locale;
-  active?: 'posts' | 'tags';
-  article?: boolean;
   tags?: string[];
 }
-const { locale, active, article = false, tags = [] } = Astro.props;
+const { locale, tags = [] } = Astro.props;
 const labels = getMessages(locale).blog;
 const items = cleanTags(tags);
 ---
 
 {
-  (!article || items.length > 0) && (
-    <nav
-      class:list={[
-        'tag-links',
-        { 'article-tags': article, 'tag-shortcut': !article && active === 'posts' },
-      ]}
-      aria-label={labels.tags}
-      data-pagefind-ignore
-      data-neon-tags={article ? '' : undefined}
-    >
-      {article ? (
-        items.map((label, index) => (
-          <a
-            class={`neon-v${(index % NEON_COLOR_COUNT) + 1}`}
-            rel="tag"
-            href={localePath(locale, `/tags/${tagSlug(label)}/`)}
-          >
-            {label}
-          </a>
-        ))
-      ) : (
-        <>
-          {active !== 'posts' && <a href={localePath(locale, '/blog/')}>{labels.allPosts}</a>}
-          <a
-            href={localePath(locale, '/tags/')}
-            data-tag-shortcut={active === 'posts' ? '' : undefined}
-            aria-current={active === 'tags' ? 'page' : undefined}
-          >
-            {labels.tags}
-            {active === 'posts' && <span aria-hidden="true">↗</span>}
-          </a>
-        </>
-      )}
+  items.length > 0 && (
+    <nav class="article-tags" aria-label={labels.tags} data-pagefind-ignore data-neon-tags>
+      {items.map((label, index) => (
+        <a
+          class={`neon-v${(index % NEON_COLOR_COUNT) + 1}`}
+          rel="tag"
+          href={localePath(locale, `/tags/${tagSlug(label)}/`)}
+        >
+          {label}
+        </a>
+      ))}
     </nav>
   )
 }
 <script>
   import { initTagColors } from '../scripts/tag-colors.js';
   initTagColors();
-  import { initTagShortcut } from '../scripts/tag-shortcut.js';
-  initTagShortcut();
-  document.addEventListener('astro:page-load', initTagShortcut);
 </script>
 <style>
-  .tag-links {
+  .article-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin: 0 0 1.5rem;
+    margin: 0.75rem 0 1.5rem;
   }
-  .tag-links a {
+  .article-tags a {
     display: inline-flex;
     align-items: center;
     min-height: 2.5rem;
     padding: 0.15rem 0.85rem;
-    border: 1px solid rgba(198, 156, 224, 0.3);
+    border: 1px solid rgba(142, 218, 255, 0.3);
     border-radius: 6px;
-    background: rgba(126, 67, 142, 0.07);
-    color: var(--chrome-link, #d4c4e8);
+    background: rgba(14, 34, 54, 0.35);
+    color: #aadcf4;
     text-decoration: none;
     font-size: 0.85rem;
     overflow-wrap: anywhere;
     max-width: 100%;
     box-sizing: border-box;
   }
-  .tag-links a:hover,
-  .tag-links a[aria-current] {
+  .article-tags a:hover {
     background: rgba(126, 67, 142, 0.2);
     border-color: currentColor;
   }
-  .tag-links a:focus-visible {
+  .article-tags a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
-  }
-  .tag-links.article-tags {
-    margin: 0.75rem 0 1.5rem;
-  }
-  .tag-links:not(.article-tags) {
-    margin-bottom: 0.75rem;
-  }
-  .tag-links:not(.article-tags) a {
-    min-height: 0;
-    padding: 0.075rem 0.425rem;
-  }
-  .tag-links.article-tags a {
-    border-color: rgba(142, 218, 255, 0.3);
-    background: rgba(14, 34, 54, 0.35);
-    color: #aadcf4;
-  }
-  .tag-links.tag-shortcut {
-    justify-content: flex-end;
-    margin: 0 0 0.35rem;
-  }
-  .tag-links.tag-shortcut a {
-    gap: 0.35rem;
-    padding: 0.15rem 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    color: var(--neon-accent, #a2f5d4);
-    font-weight: 600;
-    line-height: 1.4;
-    text-decoration: none;
-    transform-origin: right center;
-    transition: transform 160ms ease;
-  }
-  .tag-links.tag-shortcut a span {
-    display: inline-block;
-  }
-  .tag-links.tag-shortcut a:hover,
-  .tag-links.tag-shortcut a:focus-visible {
-    background: none;
-    color: var(--neon-accent, #a2f5d4);
-    transform: scale(1.06);
-    text-shadow: 0 0 8px var(--neon-glow, rgba(120, 245, 196, 0.45));
-    text-decoration: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tag-links.tag-shortcut a {
-      transition: none;
-    }
-  }
-  @media (max-width: 720px) {
-    .tag-links:not(.article-tags):not(.tag-shortcut) {
-      margin-top: 1.75rem;
-    }
   }
 </style>

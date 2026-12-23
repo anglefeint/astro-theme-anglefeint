@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { THEME } from '@anglefeint/site-config/theme';
+import type { Locale } from '@anglefeint/site-i18n/config';
+import { archiveLabels, tagLoadError } from './labels';
+import HarborEdge from './HarborEdge.astro';
+import HarborResults from './HarborResults.astro';
+import './harbor.css';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  firstNumber: number;
+  locale: Locale;
+}
+const { posts, firstNumber, locale } = Astro.props;
+const [heading, all, search] = archiveLabels(locale);
+---
+
+<harbor-archive
+  aria-label={heading}
+  role="region"
+  style={`--archive-page-size: ${THEME.blogPageSize}`}
+>
+  <div class="harbor-frame">
+    <HarborEdge />
+    <div class="harbor-tools">
+      <h2>{heading}</h2>
+      <div class="harbor-browse">
+        <button type="button" class="harbor-all bevel" data-tag-url="" aria-pressed="true"
+          >{all}</button
+        >
+        <slot />
+      </div>
+      <label>
+        <svg
+          viewBox="0 0 24 24"
+          width="19"
+          height="19"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+          ><circle cx="10" cy="10" r="7"></circle><path d="M15 15l6 6"></path></svg
+        >
+        <input type="search" aria-label={search} placeholder={search + '…'} />
+      </label>
+    </div>
+    <p role="alert" hidden>{tagLoadError(locale)}</p>
+    <HarborResults {posts} {locale} numbers={posts.map((_, index) => firstNumber - index)} />
+  </div>
+</harbor-archive>
+<script>
+  import { HarborArchive } from './archive';
+  if (!customElements.get('harbor-archive')) {
+    customElements.define('harbor-archive', HarborArchive);
+  }
+</script>

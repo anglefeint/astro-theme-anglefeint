@@ -1,0 +1,130 @@
+<harbor-edge aria-hidden="true">
+  <span class="top"></span>
+  <span class="right"></span>
+  <span class="bottom"></span>
+  <span class="left"></span>
+</harbor-edge>
+
+<style>
+  harbor-edge {
+    --lap: 4.8s;
+    --mark-inset: clamp(12px, calc(0.91vw + 2px), 18px);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  span {
+    position: absolute;
+    overflow: hidden;
+    contain: paint;
+  }
+  .top,
+  .bottom {
+    inset-inline: var(--cut);
+    height: 2px;
+    --direction: right;
+  }
+  .right,
+  .left {
+    inset-block: var(--cut);
+    width: 2px;
+    --direction: bottom;
+  }
+  .top {
+    top: 0;
+    --phase: 0;
+  }
+  .right {
+    right: 0;
+    --phase: 0.32;
+  }
+  .bottom {
+    bottom: 0;
+    transform: rotate(180deg);
+    --phase: 0.5;
+  }
+  .left {
+    left: 0;
+    transform: rotate(180deg);
+    --phase: 0.82;
+  }
+  harbor-edge::after {
+    content: '';
+    position: absolute;
+    inset: var(--mark-inset);
+    opacity: 0.4;
+    --line: linear-gradient(#79efff, #79efff);
+    background:
+      var(--line) left 4px top / 1px 9px,
+      var(--line) left top 4px / 9px 1px,
+      var(--line) right 4px top / 1px 9px,
+      var(--line) right top 4px / 9px 1px,
+      var(--line) left 4px bottom / 1px 9px,
+      var(--line) left bottom 4px / 9px 1px,
+      var(--line) right 4px bottom / 1px 9px,
+      var(--line) right bottom 4px / 9px 1px;
+    background-repeat: no-repeat;
+  }
+  /* Only the last quarter of each moving strip is lit. */
+  span::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to var(--direction),
+      transparent 75%,
+      #00dfff55 85%,
+      #36f4ff 95%,
+      #eeffff 99%,
+      transparent
+    );
+    animation: sweep-across var(--lap) linear calc((var(--phase) - 1) * var(--lap)) infinite;
+  }
+  .left::before,
+  .right::before {
+    animation-name: sweep-down;
+  }
+  /* Head reaches the next corner at 32% horizontally, 18% vertically. */
+  @keyframes sweep-across {
+    from {
+      transform: translateX(-100%);
+    }
+    40%,
+    100% {
+      transform: translateX(25%);
+    }
+  }
+  @keyframes sweep-down {
+    from {
+      transform: translateY(-100%);
+    }
+    22.5%,
+    100% {
+      transform: translateY(25%);
+    }
+  }
+  harbor-edge[data-motion-paused] span::before {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    span {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { mountAnimationVisibility } from '../../scripts/effects/animation-visibility.js';
+  class HarborEdge extends HTMLElement {
+    private animation?: ReturnType<typeof mountAnimationVisibility>;
+    connectedCallback() {
+      this.animation = mountAnimationVisibility([this]);
+    }
+    disconnectedCallback() {
+      this.animation?.dispose();
+    }
+  }
+  if (!customElements.get('harbor-edge')) {
+    customElements.define('harbor-edge', HarborEdge);
+  }
+</script>

@@ -1,11 +1,13 @@
 ---
 import type { Locale } from '@anglefeint/site-i18n/config';
 import ThemeFrame from '../../components/shared/ThemeFrame.astro';
+import type { MusicScene } from '../../components/shared/music-scenes';
 import themeCyberCssUrl from '../../styles/theme-cyber.css?url';
-import blogListCssUrl from '../../styles/blog-list.css?url';
+import paginationCssUrl from '../../styles/cyber-pagination.css?url';
 import CyberEnvironment from '../../effects/cyber-environment/CyberEnvironment.astro';
 
 interface Props {
+  musicScene?: MusicScene;
   locale?: Locale;
   title: string;
   description: string;
@@ -37,13 +39,16 @@ const {
   publishedTime={publishedTime}
   seoLocaleHrefs={seoLocaleHrefs}
   bodyClass="cyber-page"
+  musicScene={Astro.props.musicScene}
   mainClass="page-main cyber-content"
   localeHrefs={localeHrefs}
 >
   <link slot="head" rel="stylesheet" href={themeCyberCssUrl} />
-  <link slot="head" rel="stylesheet" href={blogListCssUrl} />
+  <link slot="head" rel="stylesheet" href={paginationCssUrl} />
   <Fragment slot="body-start">
-    <CyberEnvironment sizing="viewport" />
+    <slot name="environment">
+      <CyberEnvironment sizing="viewport" />
+    </slot>
     <slot name="body-start" />
   </Fragment>
   <slot name="head" slot="head" />

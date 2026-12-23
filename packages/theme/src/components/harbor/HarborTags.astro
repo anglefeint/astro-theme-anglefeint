@@ -1,0 +1,189 @@
+---
+import { localePath, type Locale } from '@anglefeint/site-i18n/config';
+import { getMessages } from '@anglefeint/site-i18n/messages';
+
+interface Props {
+  locale: Locale;
+  tags: { label: string; slug: string; count: number }[];
+}
+const { locale, tags } = Astro.props;
+const labels = getMessages(locale).blog;
+const links = tags.map(({ label, slug, count }) => ({
+  label,
+  slug,
+  count,
+  href: localePath(locale, `/tags/${slug}/`),
+}));
+---
+
+<harbor-tag-strip role="group" aria-label={labels.tags}>
+  {
+    links.map(({ label, href, slug }) => (
+      <button type="button" data-tag-url={href} data-tag-slug={slug} aria-pressed="false">
+        {label}
+      </button>
+    ))
+  }
+</harbor-tag-strip>
+
+<div class="tag-picker">
+  <button type="button" popovertarget="harbor-tags">
+    <span aria-hidden="true">#</span>
+    {labels.tags}
+    <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+      <path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+    </svg>
+  </button>
+  <div role="group" id="harbor-tags" popover="auto" aria-label={labels.tags}>
+    <button type="button" class="reset" data-tag-url="" aria-pressed="true"
+      >{labels.allPosts}</button
+    >
+    {
+      links.map(({ label, href, count }) => (
+        <button type="button" data-tag-url={href} aria-pressed="false">
+          <span>{label}</span>
+          <small aria-label={`${labels.taggedPosts}: ${count}`}>{count}</small>
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import { HarborTagStrip } from './tag-strip';
+  if (!customElements.get('harbor-tag-strip')) {
+    customElements.define('harbor-tag-strip', HarborTagStrip);
+  }
+</script>
+
+<style>
+  harbor-tag-strip {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin-inline-end: clamp(3.5rem, 5vw, 5rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    user-select: none;
+    cursor: grab;
+  }
+  @media (max-width: 800px) {
+    harbor-tag-strip {
+      margin-inline-end: 1rem;
+    }
+  }
+  harbor-tag-strip button {
+    position: relative;
+    scroll-margin-top: calc(var(--cyber-nav-height, 56px) + 1rem);
+    flex: none;
+    padding: 0.45rem clamp(0.8rem, 1.28vw, 1.6rem);
+    white-space: nowrap;
+    text-decoration: none;
+    color: inherit;
+    cursor: inherit;
+  }
+  harbor-tag-strip button[aria-pressed='false'] + button[aria-pressed='false']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 1.1rem;
+    width: 1px;
+    transform: translateY(-50%);
+    background: #33717a;
+    pointer-events: none;
+  }
+  harbor-tag-strip button[aria-pressed='false']:is(:hover, :focus-visible) {
+    color: var(--ice);
+  }
+  harbor-tag-strip[data-dragging] {
+    cursor: grabbing;
+  }
+  .tag-picker {
+    flex: none;
+    font-size: 0.94em;
+  }
+  .tag-picker > button,
+  [popover] {
+    display: none;
+  }
+  @supports selector(:popover-open) {
+    .tag-picker > button {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.34em 0.8em;
+      border: var(--line);
+      border-radius: 5px;
+      background: #0a293466;
+      anchor-name: --harbor-tags;
+    }
+    .tag-picker > button :is(span, svg) {
+      color: var(--ice);
+    }
+    .tag-picker > button:is(:hover, :focus-visible) {
+      border-color: var(--ice);
+    }
+    .tag-picker:has(:popover-open) > button {
+      border-color: var(--gold);
+      background: #302111;
+      color: #ffe0a9;
+    }
+    .tag-picker:has(:popover-open) svg {
+      transform: rotate(180deg);
+    }
+    [popover]:popover-open {
+      display: block;
+      box-sizing: border-box;
+      width: min(17rem, 92vw);
+      max-height: min(23rem, 55dvh);
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #31717b transparent;
+      padding: 0.4rem;
+      background: #03151bf7;
+      border: 1px solid #59c6ce;
+      border-radius: 7px;
+      box-shadow:
+        0 10px 28px #0009,
+        inset 0 0 20px #1dcddd14;
+    }
+  }
+  @supports (top: anchor(bottom)) {
+    [popover]:popover-open {
+      position-anchor: --harbor-tags;
+      inset: calc(anchor(bottom) + 7px) anchor(right) auto auto;
+      position-try-fallbacks: flip-inline, flip-block;
+      margin: 0;
+    }
+  }
+  .tag-picker [popover] button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    white-space: normal;
+    text-align: start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.58rem 0.75rem;
+    color: #e3f4f7;
+    overflow-wrap: anywhere;
+    border-radius: 3px;
+  }
+  .tag-picker [popover] .reset {
+    border-bottom: var(--line);
+    color: var(--ice);
+    margin-bottom: 0.25rem;
+  }
+  small {
+    color: var(--ice);
+    font: 0.85rem var(--font-mono, monospace);
+  }
+  .tag-picker [popover] button:is(:hover, :focus-visible, [aria-pressed='true']) {
+    color: var(--gold);
+    background: #382716;
+    box-shadow: inset 2px 0 var(--gold);
+  }
+</style>
