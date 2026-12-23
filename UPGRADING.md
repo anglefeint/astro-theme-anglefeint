@@ -1,5 +1,31 @@
 # Upgrading Anglefeint
 
+## 0.50.0 — Harbor archives
+
+**Existing npm projects using SVGO 4.1.0** should merge the following entry into the root `package.json` under `overrides`. Keep existing overrides, including `fflate` and `css-what`. If you already override SVGO, check for conflicts first.
+
+```json
+{
+  "svgo@4.1.0": {
+    "css-select": "7.0.0"
+  }
+}
+```
+
+Run `npm install`, then `npm ls svgo css-select domutils` and `npm audit`. Check that the SVGO branch resolves to `domutils` 4.0.3 or later. Commit the lockfile with the manifest. The matching Starter includes the override. Installing a dependency cannot apply its overrides to your project.
+
+The standard Blog and Tags routes need no configuration changes. Blog now uses one list layout on all screen sizes. The old view preference is ignored. Keep your existing `theme.blogPageSize` if you set one.
+
+Before upgrading a custom page, check imports from `@anglefeint/astro-theme/` for these retired paths:
+
+- `components/BlogCards.astro`, `components/BlogCover.astro`, `effects/cyber-card-feedback/` and `i18n/blog-view.ts`
+- `scripts/blog-cover-loading.js`, `scripts/cyber-rain-dust.js` and `scripts/tag-shortcut.js`
+- `styles/blog-card-base.css`, `styles/blog-city.css`, `styles/blog-cover.css`, `styles/blog-list-rows.css` and `styles/blog-list.css`
+
+Link to `/<locale>/blog/` or `/<locale>/tags/` for the standard experience. For a custom list, render your own article links or adapt the [archive route](packages/theme/src/routes/%5Blang%5D/blog/%5B...page%5D.astro) and its pagination. Remove obsolete view controls and their imports. The new archive expects `posts`, `locale` and `firstNumber` for descending numbering.
+
+After publication, preview with `npx @anglefeint/astro-theme@0.50.0 upgrade --check`, then run `npx @anglefeint/astro-theme@0.50.0 upgrade` and review your custom pages before deploying.
+
 ## Default cover updates
 
 With the 0.49.3 or later upgrader, run `upgrade --check` to preview eligible filenames. Run `upgrade` to apply them, even if your theme is already current. Updating the dependency alone skips this step.

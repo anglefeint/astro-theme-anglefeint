@@ -23,7 +23,9 @@ export function buildStarterPackage(source, previous, themeRange) {
   result.dependencies = { astro: source.dependencies.astro, '@anglefeint/astro-theme': themeRange };
   // Only distribute runtime fixes. ESLint overrides belong to the maintainer root.
   const runtimeOverrides = Object.fromEntries(
-    Object.entries(source.overrides ?? {}).filter(([key]) => ['fflate', 'css-what'].includes(key))
+    Object.entries(source.overrides ?? {}).filter(([key]) =>
+      ['fflate', 'css-what', 'svgo@4.1.0'].includes(key)
+    )
   );
   if (Object.keys(runtimeOverrides).length) {
     result.overrides = runtimeOverrides;

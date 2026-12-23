@@ -76,6 +76,10 @@
     "0.49.3": {
       "title": "Review refreshed default covers",
       "summary": "If the upgrader lists default covers, review and commit the refreshed originals in src/assets/blog/default-covers/ and generated changes in src/assets/blog/covers/ after doctor succeeds. Edited and deleted images are preserved."
+    },
+    "0.50.0": {
+      "title": "Review SVGO and custom archive imports",
+      "summary": "For npm projects using SVGO 4.1.0, merge the root override for css-select 7.0.0 from UPGRADING.md (0.50.0). Check custom pages for retired BlogCards.astro, BlogCover.astro, archive styles and scripts. Standard routes need no changes."
     }
   }
 }

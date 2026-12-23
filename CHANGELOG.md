@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.50.0] - 2026-12-24
+
+[Release notes](docs/releases/0.50.0.md)
+
+- Browse Blog and Tags as connected harbor scenes. Preview articles in the list, filter by tag across pages and switch the desk lamp on or off.
+- Render the first preview in the page HTML, release background effects on page exit and skip animation assets on compact screens.
+- Retire the card view. Sites with custom archive imports should review the [upgrade guide](UPGRADING.md#0500--harbor-archives).
+- Update the Starter's SVGO dependency chain and the maintainer HTML parser. Existing npm projects should check the [root override](UPGRADING.md#0500--harbor-archives).
+
 ## [0.49.3] - 2026-12-20
 
 [Release notes](docs/releases/0.49.3.md)
