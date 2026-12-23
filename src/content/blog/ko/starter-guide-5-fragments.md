@@ -4,7 +4,7 @@ title: '사용 가이드 4: Fragment 게시하기'
 subtitle: 'Markdown으로 짧은 생각을 기록하고 이미지나 코드를 넣어 안정적인 링크로 공유합니다. 댓글은 필요할 때 켜세요.'
 description: 'Fragments 활성화와 Markdown 생성·편집부터 홈 미리보기, 페이지 나누기와 공유, 다국어, 선택적인 Giscus 댓글까지 안내합니다.'
 pubDate: '2026-11-11'
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -33,6 +33,8 @@ fragments: {
 
 ## 2. 기본 흐름으로 Fragment 만들기
 
+**명령을 실행할 때마다 새 Fragment를 만듭니다.** 기존 내용을 수정할 때는 원래 파일을 편집하세요. 같은 내용을 계속 쓰려고 생성 명령을 다시 실행하지 마세요. slug를 정할 필요는 없으며 기존 파일을 덮어쓰지 않습니다.
+
 프로젝트 루트에서 실행하세요.
 
 ```bash
@@ -41,9 +43,13 @@ npm run new-fragment
 
 `--locales`나 `ANGLEFEINT_LOCALES`를 지정하지 않으면 모든 활성 언어에 같은 Fragment의 뼈대를 만듭니다. 초기 설정에서는 아홉 개를 만듭니다. 파일은 `src/content/fragments/<locale>/`에 있으며 같은 호출에서 ID와 게시 시간을 공유하지만 자동 번역하지는 않습니다. 터미널이 실제 경로를 출력합니다. 파일 이름은 `2026-11-13-q8Lm3XzP.md`처럼 UTC 날짜와 무작위 ID를 포함합니다. 이 예시 이름으로 직접 만들지 말고 방금 생성된 파일을 여세요.
 
-중국어 간체만 만들려면 `npm run new-fragment -- --locales zh`, 여러 언어는 `--locales en,zh`를 사용할 수 있습니다. 대체 사용법이므로 필요한 하나를 고르고 모두 실행하지 마세요. 해당 언어를 자동 활성화하지 않습니다. 공개 전에 미완성 다른 언어 뼈대는 Fragment 콘텐츠 디렉터리 밖으로 옮기세요.
+한국어로만 새 Fragment를 만들려면 기본 명령 대신 아래 명령을 사용하세요.
 
-**명령을 실행할 때마다 새 Fragment를 만듭니다.** 기존 내용을 수정할 때는 원래 파일을 편집하세요. 같은 내용을 계속 쓰려고 생성 명령을 다시 실행하지 마세요. slug를 정할 필요는 없으며 기존 파일을 덮어쓰지 않습니다.
+```bash
+npm run new-fragment -- --locales ko
+```
+
+여러 언어는 `--locales en,zh`처럼 쉼표로 구분하세요. 이 옵션은 언어를 활성화하지 않습니다. 공개하기 전에 미완성 번역 파일을 Fragment 콘텐츠 디렉터리 밖으로 옮기세요.
 
 ## 3. 임시 본문을 바꾸고 ID 유지하기
 

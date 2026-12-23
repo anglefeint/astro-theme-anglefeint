@@ -18,18 +18,22 @@ Edit `src/settings/site.ts` to set your site name, author and public URL. Choose
 
 ## Publish
 
-```bash
-npm run new-post -- hello --locales en
-```
+Choose one command per row. The starter enables nine languages by default. Enable `theme.fragments.enabled` before publishing Fragments.
 
-Edit `src/content/blog/en/hello.md` and visit `/en/blog/hello/`. Omit `--locales` to create files for all enabled languages. Review every generated file before publishing. Future dates and `draft: true` do not hide posts.
+| Create   | All enabled languages       | English only                             |
+| -------- | --------------------------- | ---------------------------------------- |
+| Article  | `npm run new-post -- hello` | `npm run new-post -- hello --locales en` |
+| Fragment | `npm run new-fragment`      | `npm run new-fragment -- --locales en`   |
 
-| Task                                                       | Command                                      |
-| ---------------------------------------------------------- | -------------------------------------------- |
-| Create a Fragment after enabling `theme.fragments.enabled` | `npm run new-fragment -- --locales en`       |
-| Create a custom page                                       | `npm run new-page -- projects --theme cyber` |
-| Check and build locally                                    | `npm run doctor`                             |
-| Preview the built site and test search                     | `npm run preview`                            |
+Both commands create one file per language without translating the text. If you set `ANGLEFEINT_LOCALES`, it supplies the language list when you omit `--locales`. Fragment files created together share an ID. Running the command again creates a new Fragment.
+
+For the English article, edit `src/content/blog/en/hello.md` and visit `/en/blog/hello/`. Review every generated file before publishing. Future dates and `draft: true` do not hide posts.
+
+| Task                                   | Command                                      |
+| -------------------------------------- | -------------------------------------------- |
+| Create a custom page                   | `npm run new-page -- projects --theme cyber` |
+| Check and build locally                | `npm run doctor`                             |
+| Preview the built site and test search | `npm run preview`                            |
 
 Set your host's build command to `npm run build` and publish the entire `dist/` directory at the domain root. Include hidden directories such as `.well-known/` for discovery files.
 

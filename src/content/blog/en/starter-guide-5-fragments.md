@@ -4,7 +4,7 @@ title: 'User Guide 4: Publish a Fragment'
 subtitle: 'Record short thoughts in Markdown, add images or code, share stable links, and optionally enable comments.'
 description: 'Enable Fragments, create and edit Markdown, use homepage previews, pagination and stable IDs, and optionally connect Giscus comments.'
 pubDate: '2026-11-11'
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -33,6 +33,8 @@ Run local `npm run dev` and open `/<locale>/fragments/`, for example `/en/fragme
 
 ## 2. Create fragments using the default workflow
 
+**Every invocation creates a new fragment.** Edit the original file to continue an existing fragment instead of rerunning creation. No slug argument is needed, and existing files are not overwritten.
+
 From the project root, run:
 
 ```bash
@@ -41,9 +43,13 @@ npm run new-fragment
 
 Without `--locales` or `ANGLEFEINT_LOCALES`, the command creates skeletons of one fragment in all enabled languages: nine files initially. They live under `src/content/fragments/<locale>/`, sharing one ID and publication time per invocation, without automatic translation. The terminal prints actual paths. Names resemble `2026-11-13-q8Lm3XzP.md`, containing a UTC date and random ID. Open the generated file rather than manually recreating this example filename.
 
-For Chinese only, optionally use `npm run new-fragment -- --locales zh`; use `--locales en,zh` for selected languages. Choose one alternative, not every example. These arguments do not enable languages. Before publication, move unfinished language skeletons outside the fragment content directory.
+For a new Fragment in English only, use this command instead of the default.
 
-**Every invocation creates a new fragment.** Edit the original file to continue an existing fragment instead of rerunning creation. No slug argument is needed, and existing files are not overwritten.
+```bash
+npm run new-fragment -- --locales en
+```
+
+For multiple languages, use a comma-separated list such as `--locales en,zh`. This option does not enable languages. Before publishing, move unfinished translations outside the Fragments content directory.
 
 ## 3. Replace the placeholder body and keep the ID
 

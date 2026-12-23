@@ -4,7 +4,7 @@ title: '사용 가이드 1: 블로그 설치와 내 정보 설정'
 subtitle: '블로그를 로컬에서 실행하고 내 정보를 설정한 뒤 기본 흐름에 따라 글을 만들고 필요하면 언어와 홈 문구를 조정합니다.'
 description: '설치와 실행부터 개인 정보, 기본 글 생성 흐름, 로컬 확인까지 안내합니다. 홈 문구와 언어는 필요할 때 조정하며 기존 프로젝트의 업그레이드는 글 끝에서 설명합니다.'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -143,9 +143,15 @@ npm run new-post -- my-first-post
 
 `--locales`나 `ANGLEFEINT_LOCALES`를 지정하지 않으면 프로젝트의 모든 활성 언어에 같은 이름의 뼈대 파일을 만듭니다. 초기 설정에서는 아홉 개가 생깁니다. 자동 번역은 하지 않으며 같은 이름의 파일이 있으면 건너뛰고 기존 내용을 덮어쓰지 않습니다.
 
-`src/content/blog/<locale>/my-first-post.md`를 열어 제목, 소개, 본문을 작성하세요. 주소는 `/<locale>/blog/my-first-post/`입니다. 예를 들어 영어 파일은 en 디렉터리에 있으며 주소는 `/en/blog/my-first-post/`, 중국어 간체는 zh 디렉터리와 `/zh/blog/my-first-post/`입니다. 공개 전에 미완성 파일이나 공개할 생각이 없는 뼈대는 콘텐츠 디렉터리 밖으로 옮기세요. 자동으로 숨겨지는 초안이 아닙니다.
+**또는 한국어만**
 
-특정 언어만 만들고 싶다면 `npm run new-post -- my-first-post --locales zh`를 사용할 수 있고 여러 언어는 `--locales en,zh`로 지정합니다. 선택적인 사용법이므로 모든 예시를 반복 실행할 필요는 없습니다. `--locales` 자체는 언어를 활성화하지 않습니다.
+```bash
+npm run new-post -- my-first-post --locales ko
+```
+
+여러 언어는 `--locales en,zh`처럼 쉼표로 구분하세요. 이 옵션은 언어를 활성화하지 않습니다.
+
+`src/content/blog/<locale>/my-first-post.md`를 열어 제목, 소개, 본문을 작성하세요. 주소는 `/<locale>/blog/my-first-post/`입니다. 예를 들어 영어 파일은 en 디렉터리에 있으며 주소는 `/en/blog/my-first-post/`, 중국어 간체는 zh 디렉터리와 `/zh/blog/my-first-post/`입니다. 공개 전에 미완성 파일이나 공개할 생각이 없는 뼈대는 콘텐츠 디렉터리 밖으로 옮기세요. 자동으로 숨겨지는 초안이 아닙니다.
 
 글 필드, 표지, 코드와 수식의 자세한 작성법은 [글 쓰기와 콘텐츠 관리](/ko/blog/starter-guide-2-languages-and-routing/)를 참고하세요.
 

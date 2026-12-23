@@ -4,7 +4,7 @@ title: '使用指南 1：安裝部落格，換成自己的資訊'
 subtitle: '在本機執行部落格，修改自己的資訊，按預設流程建立文章，再依需求調整語言和首頁文字。'
 description: '從安裝啟動到個人資訊、預設建立流程和本機驗證；首頁文字與語言依需求調整，已有專案可檢視文末升級說明。'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -143,9 +143,15 @@ npm run new-post -- my-first-post
 
 沒有指定 `--locales` 或 `ANGLEFEINT_LOCALES` 時，指令會為專案全部已啟用語言生成同名範本；初始設定會生成九份。它不會自動翻譯，同名檔案已存在時會跳過，不覆寫已有內容。
 
-打開 `src/content/blog/<locale>/my-first-post.md`，填寫標題、簡介和內文；對應網址是 `/<locale>/blog/my-first-post/`。例如英文檔案在 en 目錄、網址為 `/en/blog/my-first-post/`，中文對應 zh 目錄和 `/zh/blog/my-first-post/`。發佈前把未完成、不準備公開的範本移出內容目錄，不能把它們當作自動隱藏的草稿。
+**或只建立繁體中文版本**
 
-如果只想建立某種語言，可以改用 `npm run new-post -- my-first-post --locales zh`；指定多種語言可用 `--locales en,zh`。這些是選用用法，不必重複執行全部範例；`--locales` 本身不會啟用語言。
+```bash
+npm run new-post -- my-first-post --locales zh-hant
+```
+
+指定多種語言時，請用逗號分隔語言代碼，例如 `--locales en,zh`。這個參數不會啟用網站語言。
+
+打開 `src/content/blog/<locale>/my-first-post.md`，填寫標題、簡介和內文；對應網址是 `/<locale>/blog/my-first-post/`。例如英文檔案在 en 目錄、網址為 `/en/blog/my-first-post/`，中文對應 zh 目錄和 `/zh/blog/my-first-post/`。發佈前把未完成、不準備公開的範本移出內容目錄，不能把它們當作自動隱藏的草稿。
 
 文章欄位、封面、程式碼和數學公式的詳細寫法見[寫文章與管理內容](/zh-hant/blog/starter-guide-2-languages-and-routing/)。
 

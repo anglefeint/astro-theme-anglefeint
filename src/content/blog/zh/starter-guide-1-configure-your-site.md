@@ -4,7 +4,7 @@ title: '使用指南 1：安装博客，换成自己的信息'
 subtitle: '在本地运行博客，修改自己的信息，按默认流程创建文章，再按需调整语言和首页文案。'
 description: '从安装启动到个人信息、默认创建流程和本地验证；首页文案与语言按需调整，已有项目可查看文末升级说明。'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -145,9 +145,15 @@ npm run new-post -- my-first-post
 
 没有指定 `--locales` 或 `ANGLEFEINT_LOCALES` 时，命令会为项目全部已启用语言生成同名骨架；初始配置会生成九份。它不会自动翻译，同名文件已存在时会跳过，不覆盖已有内容。
 
-打开 `src/content/blog/<语言代码>/my-first-post.md`，填写标题、简介和正文；对应网址是 `/<语言代码>/blog/my-first-post/`。例如英文文件在 en 目录、网址为 `/en/blog/my-first-post/`，中文对应 zh 目录和 `/zh/blog/my-first-post/`。发布前把未完成、不准备公开的骨架移出内容目录，不能把它们当作自动隐藏的草稿。
+**或只生成简体中文**
 
-如果只想创建某种语言，可以改用 `npm run new-post -- my-first-post --locales zh`；指定多种语言可用 `--locales en,zh`。这些是可选用法，不必重复执行全部示例；`--locales` 本身不会启用语言。
+```bash
+npm run new-post -- my-first-post --locales zh
+```
+
+指定多种语言时，用逗号分隔语言代码，例如 `--locales en,zh`。这个参数不会启用站点语言。
+
+打开 `src/content/blog/<语言代码>/my-first-post.md`，填写标题、简介和正文；对应网址是 `/<语言代码>/blog/my-first-post/`。例如英文文件在 en 目录、网址为 `/en/blog/my-first-post/`，中文对应 zh 目录和 `/zh/blog/my-first-post/`。发布前把未完成、不准备公开的骨架移出内容目录，不能把它们当作自动隐藏的草稿。
 
 文章字段、封面、代码和数学公式的详细写法见[写文章与管理内容](/zh/blog/starter-guide-2-languages-and-routing/)。
 

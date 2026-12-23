@@ -4,7 +4,7 @@ title: '使用指南 2：寫第一篇文章'
 subtitle: '建立文章、填寫標題和日期、寫內文，再用目錄、標籤、程式碼和公式組織內容。'
 description: '從按預設流程建立文章到本機預覽，說明目前支援的文章欄位、Markdown 與 MDX、目錄、標籤、搜尋和統計。'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -32,13 +32,17 @@ npm run new-post -- my-first-post
 
 ### 只想建立指定語言時
 
-以下是預設指令的選用用法。只建立中文時指定 zh，建立英文和中文時指定 en,zh；不必把這些範例逐條執行：
+若尚未建立文章，可從下列指令中選一個來取代預設指令。
+
+**僅繁體中文**
 
 ```bash
-# 只創建中文
-npm run new-post -- my-first-post --locales zh
+npm run new-post -- my-first-post --locales zh-hant
+```
 
-# 創建英文和中文
+**英文和簡體中文**
+
+```bash
 npm run new-post -- my-first-post --locales en,zh
 ```
 

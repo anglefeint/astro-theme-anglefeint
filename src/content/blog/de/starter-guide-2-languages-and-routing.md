@@ -4,7 +4,7 @@ title: 'Anleitung 2: Den ersten Beitrag schreiben'
 subtitle: 'Beiträge erstellen, Titel und Datum ausfüllen und Inhalte mit Überschriften, Tags, Code und Formeln strukturieren.'
 description: 'Vom Standardbefehl zur lokalen Vorschau: Beitragsfelder, Markdown und MDX, Inhaltsverzeichnis, Tags, Suche und Kennzahlen.'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -32,13 +32,17 @@ Der Befehl setzt Titel, Beschreibung, das aktuelle UTC-Datum und Platzhaltertext
 
 ### Nur bestimmte Sprachen erstellen
 
-Die folgenden Befehle sind optionale Varianten. zh erstellt nur Chinesisch, en,zh Englisch und Chinesisch. Du musst nicht alle Beispiele ausführen:
+Wähle für einen neuen Beitrag eine Variante anstelle des Standardbefehls.
+
+**Nur Deutsch**
 
 ```bash
-# Nur Chinesisch erstellen
-npm run new-post -- my-first-post --locales zh
+npm run new-post -- my-first-post --locales de
+```
 
-# Englisch und Chinesisch erstellen
+**Englisch und vereinfachtes Chinesisch**
+
+```bash
 npm run new-post -- my-first-post --locales en,zh
 ```
 

@@ -4,7 +4,7 @@ title: 'Guia 4: publicar um Fragment'
 subtitle: 'Registre ideias curtas em Markdown, acrescente imagens ou código e compartilhe um link estável; habilite comentários quando precisar.'
 description: 'Da habilitação e criação de Fragments à edição, prévia inicial, paginação, compartilhamento, traduções e comentários Giscus opcionais.'
 pubDate: '2026-11-11'
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ---
 
@@ -33,6 +33,8 @@ Execute `npm run dev` e abra `/<locale>/fragments/`, como `/en/fragments/` ou `/
 
 ## 2. Criar Fragments pelo fluxo padrão
 
+**Cada execução cria um novo Fragment.** Para continuar escrevendo um existente, edite o arquivo original em vez de executar o comando novamente. O comando não pede slug nem sobrescreve arquivos existentes.
+
 Na raiz do projeto, execute:
 
 ```bash
@@ -41,9 +43,13 @@ npm run new-fragment
 
 Sem `--locales` nem `ANGLEFEINT_LOCALES`, o comando cria o esqueleto do mesmo Fragment para todos os idiomas habilitados; na configuração inicial, são nove arquivos em `src/content/fragments/<locale>/`. Eles compartilham ID e data da mesma execução, sem tradução automática. O terminal mostra os caminhos reais. O nome se parece com `2026-11-13-q8Lm3XzP.md`, com data UTC e ID aleatório: abra o arquivo realmente gerado, sem criar manualmente esse nome de exemplo.
 
-Para criar apenas chinês simplificado, use `npm run new-fragment -- --locales zh`; para idiomas específicos, `--locales en,zh`. São alternativas: escolha uma, sem executar todas, e habilite os idiomas separadamente. Antes de publicar, retire da coleção os esqueletos de outros idiomas ainda incompletos.
+Para criar um novo Fragment apenas em português do Brasil, use este comando no lugar do padrão.
 
-**Cada execução cria um novo Fragment.** Para continuar escrevendo um existente, edite o arquivo original em vez de executar o comando novamente. O comando não pede slug nem sobrescreve arquivos existentes.
+```bash
+npm run new-fragment -- --locales pt-br
+```
+
+Para vários idiomas, use uma lista como `--locales en,zh`. Essa opção não habilita idiomas. Antes de publicar, mova as traduções incompletas para fora do diretório de conteúdo de Fragments.
 
 ## 3. Substituir o texto provisório e preservar o ID
 

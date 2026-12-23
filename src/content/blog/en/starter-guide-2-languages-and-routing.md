@@ -4,7 +4,7 @@ title: 'User Guide 2: Write Your First Post'
 subtitle: 'Create a post, set its title and date, write the body, and organize it with headings, tags, code and formulas.'
 description: 'Create posts using the default workflow and preview them locally; reference supported fields, Markdown and MDX, contents, tags, search and statistics.'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-13'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
@@ -32,13 +32,17 @@ The command supplies a title, description, current UTC date and placeholder body
 
 ### Create only selected languages
 
-These are optional alternatives to the default command. Select zh for Chinese only, or en,zh for English and Chinese. You do not need to run every example:
+For a new article, choose one of these alternatives to the default command.
+
+**English only**
 
 ```bash
-# Create Chinese only
-npm run new-post -- my-first-post --locales zh
+npm run new-post -- my-first-post --locales en
+```
 
-# Create English and Chinese
+**English and Simplified Chinese**
+
+```bash
 npm run new-post -- my-first-post --locales en,zh
 ```
 

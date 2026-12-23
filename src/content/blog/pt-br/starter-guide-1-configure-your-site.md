@@ -4,7 +4,7 @@ title: 'Guia 1: instalar o blog e colocar suas informações'
 subtitle: 'Execute o blog localmente, personalize suas informações e crie artigos pelo fluxo padrão; ajuste idiomas e textos quando precisar.'
 description: 'Da instalação e das informações pessoais à criação padrão e verificação local, com opções de idiomas e instruções para atualizar projetos existentes.'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -145,9 +145,15 @@ npm run new-post -- my-first-post
 
 Sem `--locales` nem `ANGLEFEINT_LOCALES`, o comando cria um esqueleto de mesmo nome para todos os idiomas habilitados; na configuração inicial, são nove arquivos. Ele não traduz o conteúdo e ignora arquivos existentes, sem sobrescrevê-los.
 
-Abra `src/content/blog/<locale>/my-first-post.md` e preencha título, descrição e corpo. A URL é `/<locale>/blog/my-first-post/`. Por exemplo, o arquivo em inglês fica em en e usa `/en/blog/my-first-post/`; em chinês simplificado, fica em zh e usa `/zh/blog/my-first-post/`. Antes de publicar, mova os esqueletos incompletos e não públicos para fora da coleção. Eles não são rascunhos ocultados automaticamente.
+**Ou apenas português do Brasil**
 
-Se quiser criar apenas um idioma, use `npm run new-post -- my-first-post --locales zh`. Para idiomas específicos, use `--locales en,zh`. São alternativas opcionais, não etapas para executar todas; `--locales` não habilita um idioma.
+```bash
+npm run new-post -- my-first-post --locales pt-br
+```
+
+Para vários idiomas, use uma lista como `--locales en,zh`. Essa opção não habilita idiomas.
+
+Abra `src/content/blog/<locale>/my-first-post.md` e preencha título, descrição e corpo. A URL é `/<locale>/blog/my-first-post/`. Por exemplo, o arquivo em inglês fica em en e usa `/en/blog/my-first-post/`; em chinês simplificado, fica em zh e usa `/zh/blog/my-first-post/`. Antes de publicar, mova os esqueletos incompletos e não públicos para fora da coleção. Eles não são rascunhos ocultados automaticamente.
 
 Para campos, capas, código e fórmulas, consulte [escrever artigos e gerenciar conteúdo](/pt-br/blog/starter-guide-2-languages-and-routing/).
 

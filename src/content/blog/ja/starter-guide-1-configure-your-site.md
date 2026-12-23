@@ -4,7 +4,7 @@ title: 'ユーザーガイド1：ブログをインストールして自分の�
 subtitle: 'ブログをローカルで起動し、自分の情報に変え、既定の手順で記事を作成してから、必要に応じて言語やホームの文面を調整します。'
 description: 'インストール、個人情報の設定、既定の記事作成、ローカル確認まで。ホームの文面と言語は必要に応じて調整し、既存プロジェクトの更新方法は記事末尾で説明します。'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -143,9 +143,15 @@ npm run new-post -- my-first-post
 
 `--locales` も `ANGLEFEINT_LOCALES` も指定しなければ、有効な全言語に同名のひな形を生成します。初期設定なら9ファイルです。自動翻訳は行わず、同名の既存ファイルは上書きせずにスキップします。
 
-`src/content/blog/<locale>/my-first-post.md` を開き、タイトル、説明、本文を記入します。URL は `/<locale>/blog/my-first-post/` です。英語は en ディレクトリと `/en/blog/my-first-post/`、簡体中国語は zh と `/zh/blog/my-first-post/` に対応します。未完成で公開しないひな形は公開前にコンテンツディレクトリの外へ移してください。自動的に隠れる下書きではありません。
+**または日本語のみ**
 
-特定の言語だけに作成する場合は `npm run new-post -- my-first-post --locales zh`、複数言語なら `--locales en,zh` を使えます。これらは選択肢であり、すべての例を繰り返す必要はありません。`--locales` 自体は言語を有効にしません。
+```bash
+npm run new-post -- my-first-post --locales ja
+```
+
+複数の言語は `--locales en,zh` のようにカンマで区切ります。この指定で言語が有効になることはありません。
+
+`src/content/blog/<locale>/my-first-post.md` を開き、タイトル、説明、本文を記入します。URL は `/<locale>/blog/my-first-post/` です。英語は en ディレクトリと `/en/blog/my-first-post/`、簡体中国語は zh と `/zh/blog/my-first-post/` に対応します。未完成で公開しないひな形は公開前にコンテンツディレクトリの外へ移してください。自動的に隠れる下書きではありません。
 
 記事項目、カバー、コード、数式の詳細は[記事とコンテンツの管理](/ja/blog/starter-guide-2-languages-and-routing/)を参照してください。
 

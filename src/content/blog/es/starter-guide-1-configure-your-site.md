@@ -4,7 +4,7 @@ title: 'Guía 1: instalar el blog y poner tus datos'
 subtitle: 'Instalación, información personal y flujo predeterminado'
 description: 'Instala Anglefeint, configura tus datos y conoce los pasos iniciales y la actualización.'
 pubDate: '2026-03-07'
-updatedDate: '2026-11-14'
+updatedDate: '2026-12-24'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -145,9 +145,15 @@ npm run new-post -- my-first-post
 
 Sin `--locales` ni `ANGLEFEINT_LOCALES`, crea estructuras equivalentes para todos los idiomas activos: nueve archivos en la configuración inicial. No traduce contenido. Omite los archivos existentes en lugar de sobrescribirlos.
 
-Abre `src/content/blog/<locale>/my-first-post.md` y edita título, descripción y cuerpo. Su dirección es `/<locale>/blog/my-first-post/`. Por ejemplo, el archivo inglés está en en y usa `/en/blog/my-first-post/`; el chino está en zh y usa `/zh/blog/my-first-post/`. Antes de publicar, mueve fuera del directorio de contenido los borradores que no quieras hacer públicos: no se ocultan automáticamente.
+**O solo español**
 
-Para crear solo un idioma, puedes usar `npm run new-post -- my-first-post --locales zh`; para varios, `--locales en,zh`. Elige el formato que necesites en lugar de ejecutar todos los ejemplos. `--locales` no activa un idioma por sí mismo.
+```bash
+npm run new-post -- my-first-post --locales es
+```
+
+Para varios idiomas, usa una lista como `--locales en,zh`. Esta opción no activa idiomas.
+
+Abre `src/content/blog/<locale>/my-first-post.md` y edita título, descripción y cuerpo. Su dirección es `/<locale>/blog/my-first-post/`. Por ejemplo, el archivo inglés está en en y usa `/en/blog/my-first-post/`; el chino está en zh y usa `/zh/blog/my-first-post/`. Antes de publicar, mueve fuera del directorio de contenido los borradores que no quieras hacer públicos: no se ocultan automáticamente.
 
 Consulta [escribir y gestionar contenido](/es/blog/starter-guide-2-languages-and-routing/) para campos, portadas, código y fórmulas.
 
