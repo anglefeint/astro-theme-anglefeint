@@ -76,11 +76,21 @@ Los nueve idiomas están habilitados y el inglés es el predeterminado. Elige lo
 
 ## 3. Escribir tu primera entrada
 
+**Todos los idiomas habilitados (9 archivos por defecto)**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**O solo español**
+
 ```bash
 npm run new-post -- my-first-post --locales es
 ```
 
-Edita `src/content/blog/es/my-first-post.md` y abre `/es/blog/my-first-post/`. Para español e inglés, usa `--locales es,en`. Por defecto se crea un archivo por idioma habilitado, sin traducir el texto.
+Edita `src/content/blog/es/my-first-post.md` y abre `/es/blog/my-first-post/`. Para español e inglés, usa `--locales es,en`.
+
+Ninguno de los dos comandos traduce el contenido. Si defines `ANGLEFEINT_LOCALES`, ambos usan esa lista cuando omites `--locales`.
 
 ```md
 ---
@@ -99,6 +109,14 @@ Escribe el contenido aquí.
 ## 4. Publicar un fragment
 
 Fragments está desactivado por defecto. Cambia `fragments.enabled` a `true` en `src/settings/theme.ts` y crea una entrada.
+
+**Todos los idiomas habilitados (9 archivos por defecto)**
+
+```bash
+npm run new-fragment
+```
+
+**O solo español**
 
 ```bash
 npm run new-fragment -- --locales es

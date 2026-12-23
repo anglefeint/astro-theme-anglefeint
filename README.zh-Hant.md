@@ -76,11 +76,21 @@ export const site = {
 
 ## 3. 寫第一篇文章
 
+**所有已啟用的語言（預設建立 9 份檔案）**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**或只建立繁體中文版本**
+
 ```bash
 npm run new-post -- my-first-post --locales zh-hant
 ```
 
-編輯 `src/content/blog/zh-hant/my-first-post.md`，開啟 `/zh-hant/blog/my-first-post/` 查看文章。繁中與英文可用 `--locales zh-hant,en`。預設會為所有啟用的語言建立檔案，內文需自行翻譯。
+編輯 `src/content/blog/zh-hant/my-first-post.md`，開啟 `/zh-hant/blog/my-first-post/` 查看文章。繁中與英文可用 `--locales zh-hant,en`。
+
+文章和碎片都需要自行翻譯。如果設定了環境變數 `ANGLEFEINT_LOCALES`，兩個指令在省略 `--locales` 時都會使用該變數指定的語言。
 
 ```md
 ---
@@ -99,6 +109,14 @@ pubDate: '2026-11-13'
 ## 4. 發佈一條碎片
 
 碎片預設關閉。先在 `src/settings/theme.ts` 中將 `fragments.enabled` 設為 `true`，再建立一則碎片。
+
+**所有已啟用的語言（預設建立 9 份檔案）**
+
+```bash
+npm run new-fragment
+```
+
+**或只建立繁體中文版本**
 
 ```bash
 npm run new-fragment -- --locales zh-hant

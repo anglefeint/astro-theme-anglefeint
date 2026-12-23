@@ -76,11 +76,21 @@ Os nove idiomas vêm ativados, com inglês como padrão. Escolha os idiomas em `
 
 ## 3. Escreva sua primeira publicação
 
+**Todos os idiomas ativos (9 arquivos por padrão)**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**Ou apenas português do Brasil**
+
 ```bash
 npm run new-post -- my-first-post --locales pt-br
 ```
 
-Edite `src/content/blog/pt-br/my-first-post.md` e abra `/pt-br/blog/my-first-post/`. Para português e inglês, use `--locales pt-br,en`. Por padrão, o comando cria um arquivo por idioma ativo, sem traduzir o texto.
+Edite `src/content/blog/pt-br/my-first-post.md` e abra `/pt-br/blog/my-first-post/`. Para português e inglês, use `--locales pt-br,en`.
+
+Nenhum dos comandos traduz o conteúdo. Se você definir `ANGLEFEINT_LOCALES`, ambos usarão essa lista quando você omitir `--locales`.
 
 ```md
 ---
@@ -99,6 +109,14 @@ Comece a escrever aqui.
 ## 4. Publique um fragment
 
 Fragments vem desativado. Defina `fragments.enabled` como `true` em `src/settings/theme.ts` e crie uma publicação.
+
+**Todos os idiomas ativos (9 arquivos por padrão)**
+
+```bash
+npm run new-fragment
+```
+
+**Ou apenas português do Brasil**
 
 ```bash
 npm run new-fragment -- --locales pt-br

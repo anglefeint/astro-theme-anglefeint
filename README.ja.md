@@ -76,11 +76,21 @@ export const site = {
 
 ## 3. 最初の記事を書く
 
+**有効な全言語（初期設定では 9 ファイル）**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**または日本語のみ**
+
 ```bash
 npm run new-post -- my-first-post --locales ja
 ```
 
-`src/content/blog/ja/my-first-post.md` を編集して `/ja/blog/my-first-post/` を開きます。日英両方なら `--locales ja,en` を指定します。既定では有効な全言語のファイルを作成します。本文は自動翻訳されません。
+`src/content/blog/ja/my-first-post.md` を編集して `/ja/blog/my-first-post/` を開きます。日英両方なら `--locales ja,en` を指定します。
+
+記事もフラグメントも自動翻訳されません。`ANGLEFEINT_LOCALES` を設定すると、どちらのコマンドも `--locales` を省略した場合にその言語リストを使います。
 
 ```md
 ---
@@ -99,6 +109,14 @@ pubDate: '2026-11-13'
 ## 4. Fragment を投稿する
 
 Fragments は既定で無効です。`src/settings/theme.ts` の `fragments.enabled` を `true` にしてから投稿を作成します。
+
+**有効な全言語（初期設定では 9 ファイル）**
+
+```bash
+npm run new-fragment
+```
+
+**または日本語のみ**
 
 ```bash
 npm run new-fragment -- --locales ja

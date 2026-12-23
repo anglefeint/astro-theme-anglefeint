@@ -76,11 +76,21 @@ Alle neun Sprachen sind aktiviert, Englisch ist voreingestellt. Wähle die Sprac
 
 ## 3. Den ersten Beitrag schreiben
 
+**Alle aktivierten Sprachen (standardmäßig 9 Dateien)**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**Oder nur Deutsch**
+
 ```bash
 npm run new-post -- my-first-post --locales de
 ```
 
-Bearbeite `src/content/blog/de/my-first-post.md` und öffne `/de/blog/my-first-post/`. Für Deutsch und Englisch verwende `--locales de,en`. Standardmäßig entsteht eine Datei pro aktivierter Sprache. Den Text übersetzt du selbst.
+Bearbeite `src/content/blog/de/my-first-post.md` und öffne `/de/blog/my-first-post/`. Für Deutsch und Englisch verwende `--locales de,en`.
+
+Artikel und Kurzbeiträge werden nicht automatisch übersetzt. Ohne `--locales` gilt für beide Befehle die Sprachliste aus `ANGLEFEINT_LOCALES`, falls gesetzt.
 
 ```md
 ---
@@ -99,6 +109,14 @@ Hier beginnt dein Text.
 ## 4. Ein Fragment veröffentlichen
 
 Fragments ist standardmäßig deaktiviert. Setze `fragments.enabled` in `src/settings/theme.ts` auf `true` und erstelle einen Eintrag.
+
+**Alle aktivierten Sprachen (standardmäßig 9 Dateien)**
+
+```bash
+npm run new-fragment
+```
+
+**Oder nur Deutsch**
 
 ```bash
 npm run new-fragment -- --locales de

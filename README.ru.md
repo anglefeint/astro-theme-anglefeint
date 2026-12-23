@@ -76,11 +76,21 @@ export const site = {
 
 ## 3. Первая статья
 
+**Все включённые языки (по умолчанию 9 файлов)**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**Или только русский**
+
 ```bash
 npm run new-post -- my-first-post --locales ru
 ```
 
-Измените `src/content/blog/ru/my-first-post.md` и откройте `/ru/blog/my-first-post/`. Для русского и английского используйте `--locales ru,en`. По умолчанию команда создаёт файл для каждого включённого языка без перевода текста.
+Измените `src/content/blog/ru/my-first-post.md` и откройте `/ru/blog/my-first-post/`. Для русского и английского используйте `--locales ru,en`.
+
+Обе команды создают файлы без автоматического перевода. Если задана переменная `ANGLEFEINT_LOCALES`, обе команды используют её список языков при отсутствии `--locales`.
 
 ```md
 ---
@@ -99,6 +109,14 @@ pubDate: '2026-11-13'
 ## 4. Публикация заметки
 
 По умолчанию Fragments отключены. Установите `fragments.enabled` в `true` в файле `src/settings/theme.ts` и создайте запись.
+
+**Все включённые языки (по умолчанию 9 файлов)**
+
+```bash
+npm run new-fragment
+```
+
+**Или только русский**
 
 ```bash
 npm run new-fragment -- --locales ru

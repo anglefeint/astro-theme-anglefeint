@@ -76,11 +76,21 @@ English is the default and all nine languages are enabled. Set your published la
 
 ## 3. Write your first article
 
+**All enabled languages (9 files by default)**
+
+```bash
+npm run new-post -- my-first-post
+```
+
+**Or English only**
+
 ```bash
 npm run new-post -- my-first-post --locales en
 ```
 
-Edit `src/content/blog/en/my-first-post.md` and visit `/en/blog/my-first-post/`. Use `--locales en,zh` for two languages. By default the command creates a file for every enabled language. It does not translate the text.
+Edit `src/content/blog/en/my-first-post.md` and visit `/en/blog/my-first-post/`. Use `--locales en,zh` for two languages.
+
+Neither command translates the content. If you set `ANGLEFEINT_LOCALES`, both commands use that list when you omit `--locales`.
 
 ```md
 ---
@@ -99,6 +109,14 @@ Start writing here.
 ## 4. Publish a fragment
 
 Fragments are off by default. Set `fragments.enabled` to `true` in `src/settings/theme.ts`, then create one entry.
+
+**All enabled languages (9 files by default)**
+
+```bash
+npm run new-fragment
+```
+
+**Or English only**
 
 ```bash
 npm run new-fragment -- --locales en
