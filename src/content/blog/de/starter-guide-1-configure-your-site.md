@@ -25,7 +25,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 
 ## 1. Blog installieren und öffnen
 
-Installiere Node.js ab 22.12.0 und npm. Prüfe im Terminal, ob beide Befehle eine Versionsnummer ausgeben:
+Installiere Node.js ab 22.23.4 und npm. Prüfe im Terminal, ob beide Befehle eine Versionsnummer ausgeben:
 
 ```bash
 node --version

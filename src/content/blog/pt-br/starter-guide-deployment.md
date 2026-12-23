@@ -91,7 +91,7 @@ Conecte seu repositório e configure:
 | ------------------- | -------------------------------------------------------------------------------------- |
 | Ramo de build       | O ramo em que você mantém seu blog.                                                    |
 | Raiz do projeto     | Pasta com o package.json do blog, não necessariamente a raiz do repositório.           |
-| Node.js             | Versão compatível com o projeto e dependências; o starter declara 22.12.0 ou superior. |
+| Node.js             | Versão compatível com o projeto e dependências; o starter declara 22.23.4 ou superior. |
 | Instalação          | Em npm, `npm ci`, com package-lock.json versionado e compatível com package.json.      |
 | Comando de build    | `npm run build`                                                                        |
 | Diretório publicado | `dist`, relativo à raiz do projeto.                                                    |

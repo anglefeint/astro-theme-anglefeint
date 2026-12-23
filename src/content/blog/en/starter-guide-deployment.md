@@ -89,7 +89,7 @@ Connect your repository and configure:
 | ---------------- | ------------------------------------------------------------------------------------------- |
 | Build branch     | The branch where you maintain blog content.                                                 |
 | Project root     | Directory containing the blog's package.json, not necessarily repository root.              |
-| Node.js          | Meets project/dependency requirements; current starter specifies 22.12.0 or newer.          |
+| Node.js          | Meets project/dependency requirements; current starter specifies 22.23.4 or newer.          |
 | Installation     | npm projects can use `npm ci`, requiring committed package-lock.json matching package.json. |
 | Build command    | `npm run build`                                                                             |
 | Output directory | `dist`, relative to project root.                                                           |

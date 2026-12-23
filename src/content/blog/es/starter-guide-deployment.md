@@ -91,7 +91,7 @@ Conecta el repositorio y configura:
 | ---------------------- | ------------------------------------------------------------------------------------------ |
 | Rama                   | La que mantiene tu contenido.                                                              |
 | Raíz del proyecto      | Directorio de package.json del blog, no necesariamente raíz del repositorio.               |
-| Node.js                | Compatible con proyecto/dependencias; el starter exige actualmente 22.12.0 o posterior.    |
+| Node.js                | Compatible con proyecto/dependencias; el starter exige actualmente 22.23.4 o posterior.    |
 | Instalación            | npm puede usar `npm ci`; requiere package-lock.json guardado y coherente con package.json. |
 | Comando de compilación | `npm run build`                                                                            |
 | Directorio de salida   | `dist`, relativo a la raíz del proyecto.                                                   |

@@ -25,7 +25,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 
 ## 1. Instalar y abrir el blog
 
-Prepara Node.js 22.12.0 o posterior y npm. Ejecuta estos comandos en una terminal y comprueba que ambos muestran una versión:
+Prepara Node.js 22.23.4 o posterior y npm. Ejecuta estos comandos en una terminal y comprueba que ambos muestran una versión:
 
 ```bash
 node --version
