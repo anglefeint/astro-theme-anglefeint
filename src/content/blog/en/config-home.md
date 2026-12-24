@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Homepage'
 subtitle: 'Look up homepage titles, introduction, latest posts, prompts, widescreen terminal and passage navigation.'
 description: 'Types, theme defaults, scope, limits and mergeable examples for homepage fields, with shared settings and unsupported controls.'

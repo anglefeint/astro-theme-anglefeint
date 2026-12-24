@@ -1,3 +1,8 @@
+body.cyber-page main:has(harbor-archive, harbor-directory) {
+  /* Keep both edges clear regardless of which side the room link occupies. */
+  --harbor-mobile-width: calc(100% - 2 * 25px);
+}
+
 body.cyber-page:has(harbor-archive, harbor-directory) > :is(header, footer) {
   background: transparent;
   border: 0;

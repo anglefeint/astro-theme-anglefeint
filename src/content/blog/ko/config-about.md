@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: About'
 subtitle: '개인 소개, 연락처, 도구 패널과 Hacker 터미널입니다.'
 description: 'About 페이지의 소개, 도구 패널, 효과 설정과 기본값을 예시와 함께 살펴봅니다.'

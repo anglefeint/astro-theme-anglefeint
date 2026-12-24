@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: detalhes da publicação'
 subtitle: 'Recursos, frontmatter, estatísticas e textos da publicação'
 description: 'Tipos, padrões, prioridade, compatibilidade e limites da página de publicação.'
@@ -44,6 +44,8 @@ theme: { toc: { enabled: false } },
 ```
 
 h3 podem ficar sob h2 no sumário; h3 isolados também viram entradas. h4 e níveis mais profundos não entram. O corpo aparece diretamente; o sumário não é uma etapa de carregamento obrigatória.
+
+Acima de 1300px de largura, com animações ativas, só o botão de reprodução aparece à esquerda. O clique carrega o vídeo da Red Queen. O monitor se recolhe após uma reprodução.
 
 ## 2. Autor, créditos, imagens sociais e comentários
 
@@ -143,40 +145,40 @@ Prefixo: `i18n.locales.<locale>.messages.blog`. Todos são substituições opcio
 
 Textos ativos são condicionais à área correspondente. String vazia pode limpar rótulos, mas não ocultar o recurso inteiro; não esvazie nomes acessíveis. Campos marcados como não usados não produzem efeito na página.
 
-| Campo                | Padrão em chinês simplificado / inglês | Efeito e limites                                                    | Estado               | Exemplo de membro                            |
-| -------------------- | -------------------------------------- | ------------------------------------------------------------------- | -------------------- | -------------------------------------------- |
-| `rqBadge`            | 监视器信号 / monitor feed              | Selo do monitor, só com Red Queen ativo; sem monitoramento real     | Condicional          | `rqBadge: "Sinal do monitor"`                |
-| `rqReplayAria`       | 重放监视器信号 / Replay monitor feed   | Nome de replay do monitor; não altera arquivos ou estratégia        | Condicional          | `rqReplayAria: "Repetir sinal do monitor"`   |
-| `backToTop`          | 返回顶部 / Back to top                 | Nome do botão de topo, cuja exibição depende da rolagem             | Condicional          | `backToTop: "Voltar ao topo"`                |
-| `toastP10`           | 语境解析 10% / context parsed 10%      | Aviso inicial de progresso de leitura, não de solicitação IA        | Condicional          | `toastP10: "Contexto analisado: 10%"`        |
-| `toastP30`           | 语境解析 30% / context parsed 30%      | Progresso de leitura, não resultado de análise semântica            | Condicional          | `toastP30: "Contexto analisado: 30%"`        |
-| `toastP60`           | 推理稳定 60% / inference stable 60%    | Progresso de leitura, não estado de inferência do modelo            | Condicional          | `toastP60: "Inferência estável: 60%"`        |
-| `toastDone`          | 输出完成 / output finalized            | Aviso ao concluir leitura; não comprova geração ou validação        | Condicional          | `toastDone: "Saída concluída"`               |
-| `metaPublished`      | 发布 / published                       | Rótulo da data de publicação, sem alterar a data                    | Condicional          | `metaPublished: "Publicado"`                 |
-| `metaAuthor`         | 作者 / by                              | Rótulo do autor, sem alterar seu valor                              | Condicional          | `metaAuthor: "Autor"`                        |
-| `metaUpdated`        | 更新 / updated                         | Rótulo de atualização, exige updatedDate                            | Condicional          | `metaUpdated: "Atualizado"`                  |
-| `systemStatusAria`   | 模型状态 / Model status                | Nome acessível da área de estado, exige ao menos um campo de estado | Condicional          | `systemStatusAria: "Estado do modelo"`       |
-| `systemModelLabel`   | 模型 / model                           | Rótulo de modelo, exige aiModel; também no OUTPUT                   | Condicional          | `systemModelLabel: "Modelo"`                 |
-| `systemModeLabel`    | 模式 / mode                            | Rótulo de modo, exige aiMode                                        | Condicional          | `systemModeLabel: "Modo"`                    |
-| `systemStateLabel`   | 状态 / state                           | Rótulo de estado, exige aiState                                     | Condicional          | `systemStateLabel: "Estado"`                 |
-| `promptContextLabel` | 语境 / Context                         | Rótulo do contexto, exige contexto não vazio                        | Condicional          | `promptContextLabel: "Contexto"`             |
-| `heroMonitor`        | 神经监视器 / neural monitor            | Texto do monitor de capa, exige heroImage                           | Condicional          | `heroMonitor: "Monitor neural"`              |
-| `heroSignalSync`     | 信号同步中 / signal sync active        | Decoração estática de sinal, sem consultar sincronização            | Condicional          | `heroSignalSync: "Sincronizando sinal"`      |
-| `heroModelOnline`    | 模型在线 / model online                | Decoração estática de modelo, sem consultar serviço                 | Condicional          | `heroModelOnline: "Modelo conectado"`        |
-| `toc`                | 文章目录 / On this page                | Nome do sumário, exige ativação e títulos disponíveis               | Condicional          | `toc: "Índice de artigos"`                   |
-| `responseOutput`     | 输出 / Output                          | Nome da barra OUTPUT, sem controlar o corpo                         | Condicional          | `responseOutput: "Saída"`                    |
-| `statsWords`         | 词 / words                             | Rótulo de palavras, sem alterar a contagem                          | Condicional          | `statsWords: "Palavras"`                     |
-| `statsTokens`        | 令牌 / tokens                          | Rótulo de tokens, sem alterar a estimativa                          | Condicional          | `statsTokens: "Tokens"`                      |
-| `copySectionLink`    | 复制本节链接 / Copy section link       | Nome da cópia de links h2/h3, sem mudar algoritmo de âncoras        | Condicional          | `copySectionLink: "Copiar link desta seção"` |
-| `regenerate`         | 重播扫描 / Replay scan                 | Botão de repetir varredura, só efeito visual                        | Condicional          | `regenerate: "Repetir varredura"`            |
-| `relatedAria`        | 相关文章 / Related posts               | Nome acessível dos relacionados, exige outras publicações           | Condicional          | `relatedAria: "Artigos relacionados"`        |
-| `related`            | 相关文章 / Related                     | Título dos relacionados, sem controlar algoritmo                    | Condicional          | `related: "Artigos relacionados"`            |
-| `backToBlogAria`     | 返回博客 / Back to blog                | Nome acessível do retorno ao blog                                   | Condicional          | `backToBlogAria: "Voltar ao blog"`           |
-| `backToBlog`         | 返回博客 / Back to blog                | Texto visível do retorno, sem alterar destino                       | Condicional          | `backToBlog: "Voltar ao blog"`               |
-| `comments`           | 评论 / Comments                        | Nome acessível dos comentários, exige configuração válida           | Condicional          | `comments: "Comentários"`                    |
-| `metaReadMinutes`    | 分钟阅读 / min read                    | Não usado atualmente; alterar não restaura duração de leitura       | Não usado atualmente | `metaReadMinutes: "minutos de leitura"`      |
-| `latencyLabel`       | 延迟估计 / latency est                 | Não usado atualmente; alterar não restaura latência                 | Não usado atualmente | `latencyLabel: "Latência estimada"`          |
-| `confidenceLabel`    | 置信度 / confidence                    | Não usado atualmente; alterar não restaura confiança                | Não usado atualmente | `confidenceLabel: "Confiança"`               |
+| Campo                | Padrão em chinês simplificado / inglês | Efeito e limites                                                    | Estado               | Exemplo de membro                             |
+| -------------------- | -------------------------------------- | ------------------------------------------------------------------- | -------------------- | --------------------------------------------- |
+| `rqBadge`            | 监视器信号 / monitor feed              | Selo do monitor, só com Red Queen ativo; sem monitoramento real     | Condicional          | `rqBadge: "Sinal do monitor"`                 |
+| `rqReplayAria`       | 播放监视器信号 / Play monitor feed     | Nome acessível do botão de reprodução do monitor                    | Condicional          | `rqReplayAria: "Reproduzir sinal do monitor"` |
+| `backToTop`          | 返回顶部 / Back to top                 | Nome do botão de topo, cuja exibição depende da rolagem             | Condicional          | `backToTop: "Voltar ao topo"`                 |
+| `toastP10`           | 语境解析 10% / context parsed 10%      | Aviso inicial de progresso de leitura, não de solicitação IA        | Condicional          | `toastP10: "Contexto analisado: 10%"`         |
+| `toastP30`           | 语境解析 30% / context parsed 30%      | Progresso de leitura, não resultado de análise semântica            | Condicional          | `toastP30: "Contexto analisado: 30%"`         |
+| `toastP60`           | 推理稳定 60% / inference stable 60%    | Progresso de leitura, não estado de inferência do modelo            | Condicional          | `toastP60: "Inferência estável: 60%"`         |
+| `toastDone`          | 输出完成 / output finalized            | Aviso ao concluir leitura; não comprova geração ou validação        | Condicional          | `toastDone: "Saída concluída"`                |
+| `metaPublished`      | 发布 / published                       | Rótulo da data de publicação, sem alterar a data                    | Condicional          | `metaPublished: "Publicado"`                  |
+| `metaAuthor`         | 作者 / by                              | Rótulo do autor, sem alterar seu valor                              | Condicional          | `metaAuthor: "Autor"`                         |
+| `metaUpdated`        | 更新 / updated                         | Rótulo de atualização, exige updatedDate                            | Condicional          | `metaUpdated: "Atualizado"`                   |
+| `systemStatusAria`   | 模型状态 / Model status                | Nome acessível da área de estado, exige ao menos um campo de estado | Condicional          | `systemStatusAria: "Estado do modelo"`        |
+| `systemModelLabel`   | 模型 / model                           | Rótulo de modelo, exige aiModel; também no OUTPUT                   | Condicional          | `systemModelLabel: "Modelo"`                  |
+| `systemModeLabel`    | 模式 / mode                            | Rótulo de modo, exige aiMode                                        | Condicional          | `systemModeLabel: "Modo"`                     |
+| `systemStateLabel`   | 状态 / state                           | Rótulo de estado, exige aiState                                     | Condicional          | `systemStateLabel: "Estado"`                  |
+| `promptContextLabel` | 语境 / Context                         | Rótulo do contexto, exige contexto não vazio                        | Condicional          | `promptContextLabel: "Contexto"`              |
+| `heroMonitor`        | 神经监视器 / neural monitor            | Texto do monitor de capa, exige heroImage                           | Condicional          | `heroMonitor: "Monitor neural"`               |
+| `heroSignalSync`     | 信号同步中 / signal sync active        | Decoração estática de sinal, sem consultar sincronização            | Condicional          | `heroSignalSync: "Sincronizando sinal"`       |
+| `heroModelOnline`    | 模型在线 / model online                | Decoração estática de modelo, sem consultar serviço                 | Condicional          | `heroModelOnline: "Modelo conectado"`         |
+| `toc`                | 文章目录 / On this page                | Nome do sumário, exige ativação e títulos disponíveis               | Condicional          | `toc: "Índice de artigos"`                    |
+| `responseOutput`     | 输出 / Output                          | Nome da barra OUTPUT, sem controlar o corpo                         | Condicional          | `responseOutput: "Saída"`                     |
+| `statsWords`         | 词 / words                             | Rótulo de palavras, sem alterar a contagem                          | Condicional          | `statsWords: "Palavras"`                      |
+| `statsTokens`        | 令牌 / tokens                          | Rótulo de tokens, sem alterar a estimativa                          | Condicional          | `statsTokens: "Tokens"`                       |
+| `copySectionLink`    | 复制本节链接 / Copy section link       | Nome da cópia de links h2/h3, sem mudar algoritmo de âncoras        | Condicional          | `copySectionLink: "Copiar link desta seção"`  |
+| `regenerate`         | 重播扫描 / Replay scan                 | Botão de repetir varredura, só efeito visual                        | Condicional          | `regenerate: "Repetir varredura"`             |
+| `relatedAria`        | 相关文章 / Related posts               | Nome acessível dos relacionados, exige outras publicações           | Condicional          | `relatedAria: "Artigos relacionados"`         |
+| `related`            | 相关文章 / Related                     | Título dos relacionados, sem controlar algoritmo                    | Condicional          | `related: "Artigos relacionados"`             |
+| `backToBlogAria`     | 返回博客 / Back to blog                | Nome acessível do retorno ao blog                                   | Condicional          | `backToBlogAria: "Voltar ao blog"`            |
+| `backToBlog`         | 返回博客 / Back to blog                | Texto visível do retorno, sem alterar destino                       | Condicional          | `backToBlog: "Voltar ao blog"`                |
+| `comments`           | 评论 / Comments                        | Nome acessível dos comentários, exige configuração válida           | Condicional          | `comments: "Comentários"`                     |
+| `metaReadMinutes`    | 分钟阅读 / min read                    | Não usado atualmente; alterar não restaura duração de leitura       | Não usado atualmente | `metaReadMinutes: "minutos de leitura"`       |
+| `latencyLabel`       | 延迟估计 / latency est                 | Não usado atualmente; alterar não restaura latência                 | Não usado atualmente | `latencyLabel: "Latência estimada"`           |
+| `confidenceLabel`    | 置信度 / confidence                    | Não usado atualmente; alterar não restaura confiança                | Não usado atualmente | `confidenceLabel: "Confiança"`                |
 
 Estados, marcas de capa e avisos de rolagem expressam principalmente a atmosfera. Não comprovam modelo IA online, sincronização ou precisão reais. O botão regenerate apenas repete a varredura visual, sem reescrever o artigo ou solicitar IA.
 
@@ -233,7 +235,7 @@ Só h2/h3 do corpo com id recebem botão de link de seção; sucesso/falha reuti
 
 ## 5. Limites e validação atuais
 
-A página da publicação acompanha mudanças na preferência de movimento reduzido do sistema sem recarregar. Ao ativar, capa e rede de fundo ficam estáticas e Red Queen para e se oculta; ao desativar, os efeitos voltam com os tempos de início existentes. Não redefine o progresso de leitura nem reconecta cópia de código, links de seção ou prévia de imagens. Não há novo controle em site.config.
+A página da publicação acompanha mudanças na preferência de movimento reduzido do sistema sem recarregar. Ao ativar, capa e rede de fundo ficam estáticas e Red Queen para e se oculta; ao desativar, os efeitos voltam e o monitor aguarda um clique. Não redefine o progresso de leitura nem reconecta cópia de código, links de seção ou prévia de imagens. Não há novo controle em site.config.
 
 Corpo e painel aparecem diretamente e ficam estáticos; rede de fundo, faixa luminosa do título e efeitos da capa são independentes. Não há opções públicas de troca global do tema AI, duração de entrada do corpo, respiração do painel, quantidade de relacionados, enabled de prévia ou cópia. Adicionar chaves com esses nomes não produz efeito.
 

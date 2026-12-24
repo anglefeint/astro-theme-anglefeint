@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Справочник настроек: виртуальный терминал'
 subtitle: 'Подсказки команд, ошибки и доступность режима чтения About.'
 description: 'Все шестнадцать полей messages.terminal, маркеры, пустые строки, неиспользуемый readerTitle и границы виртуального терминала.'

@@ -1,5 +1,6 @@
 import { indexArchive } from './archive-index';
 import { bindTagResults } from './tag-results';
+import { bindArchiveHistory, type ArchiveState } from './archive-history';
 
 export class HarborArchive extends HTMLElement {
   private controller?: AbortController;
@@ -14,15 +15,16 @@ export class HarborArchive extends HTMLElement {
   connectedCallback() {
     this.controller = new AbortController();
     const { signal } = this.controller;
-    bindTagResults(this, this.refresh, signal);
+    const saved = bindArchiveHistory(this, signal);
     this.addEventListener('click', this.onClick, { signal });
     this.querySelector('input')!.addEventListener('input', this.filter, { signal });
     this.addEventListener('keydown', this.onKey, { signal });
-    this.compact.addEventListener('change', this.placePreview, { signal });
-    this.refresh();
+    this.compact.addEventListener('change', this.syncLayout, { signal });
+    this.refresh(saved?.tag ? undefined : saved);
+    bindTagResults(this, this.refresh, signal, saved);
   }
 
-  private refresh = () => {
+  private refresh = (saved?: ArchiveState) => {
     this.filterRows = indexArchive(this.querySelectorAll<HTMLLIElement>('li[data-month]'));
     this.preview = this.querySelector<HTMLElement>('.harbor-preview')!;
     this.jumps = this.querySelectorAll<HTMLButtonElement>('[data-jump]');
@@ -31,7 +33,16 @@ export class HarborArchive extends HTMLElement {
     if (this.selected && this.preview.firstElementChild) {
       this.previews.set(this.selected, this.preview.firstElementChild);
     }
+    if (saved) this.querySelector('input')!.value = saved.query;
     this.filter();
+    this.syncLayout();
+    if (!saved) return;
+    const row = this.results.visible.find(
+      (item) => item.querySelector('a')?.href === saved.article
+    );
+    if (row) this.select(row);
+    this.querySelector('harbor-tag-strip')?.scrollTo(saved.stripLeft, 0);
+    this.querySelector('.harbor-timeline div')?.scrollTo(saved.monthsLeft, 0);
   };
 
   disconnectedCallback() {
@@ -57,15 +68,17 @@ export class HarborArchive extends HTMLElement {
     }
     const row = event.target.closest('.harbor-row')?.closest('li');
     if (row) {
+      if (this.compact.matches) {
+        // Preserve the selection for Back and let the native link navigate.
+        this.select(row);
+        return;
+      }
       // Let the link navigate on the second click without delaying the first preview.
       if (event.detail === 2 && this.selected === row && event.target.closest('strong')) {
         return;
       }
       event.preventDefault();
       this.select(row);
-      if (this.compact.matches) {
-        row.querySelector('a')?.scrollIntoView({ block: 'start' });
-      }
     }
   };
 
@@ -101,25 +114,11 @@ export class HarborArchive extends HTMLElement {
   };
 
   private select(row?: HTMLLIElement) {
-    if (row && this.selected === row) {
-      this.placePreview();
-      return;
-    }
+    if (row && this.selected === row) return;
     this.selected?.querySelector('a')?.removeAttribute('aria-current');
     this.selected = row;
     row?.querySelector('a')?.setAttribute('aria-current', 'true');
-    if (row) {
-      // Move the template's article on first use and retain it for repeat selections.
-      let content = this.previews.get(row);
-      if (!content) {
-        content = row.querySelector('template')!.content.firstElementChild!;
-        this.previews.set(row, content);
-      }
-      this.preview.replaceChildren(content);
-    } else {
-      this.preview.replaceChildren();
-    }
-    this.placePreview();
+    this.renderPreview();
     for (const jump of this.jumps) {
       const current = String(jump.dataset.jump === row?.dataset.month);
       if (jump.getAttribute('aria-current') !== current) {
@@ -128,11 +127,26 @@ export class HarborArchive extends HTMLElement {
     }
   }
 
-  private placePreview = () => {
-    const parent =
-      this.compact.matches && this.selected ? this.selected : this.querySelector('.harbor-body')!;
-    if (this.preview.parentElement !== parent) {
-      parent.append(this.preview);
+  private syncLayout = () => {
+    const target = this.compact.matches ? '_self' : '_blank';
+    for (const link of this.querySelectorAll<HTMLAnchorElement>('.harbor-row')) {
+      link.target = target;
     }
+    this.renderPreview();
   };
+
+  private renderPreview() {
+    const row = this.compact.matches ? undefined : this.selected;
+    if (row) {
+      // Move the template's article on first use and retain it for repeat selections.
+      let content = this.previews.get(row);
+      if (!content) {
+        content = row.querySelector('template')!.content.firstElementChild!;
+        this.previews.set(row, content);
+      }
+      if (this.preview.firstElementChild !== content) this.preview.replaceChildren(content);
+    } else if (this.preview.firstElementChild) {
+      this.preview.replaceChildren();
+    }
+  }
 }

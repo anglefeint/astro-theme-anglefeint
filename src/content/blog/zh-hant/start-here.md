@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '從這裡開始：Anglefeint 使用指南'
 description: '從安裝、寫作到設定參考和設計理念，按自己的進度建立部落格。'
 pubDate: '2026-11-17T09:01:21Z'

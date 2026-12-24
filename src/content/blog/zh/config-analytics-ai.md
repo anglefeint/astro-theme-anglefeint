@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '配置字典：GA4 访问统计、AI 阅读补充说明'
 subtitle: '统计 ID、生产加载条件，以及公开机器阅读文本中的站点补充。'
 description: '以实际代码说明 GA4 和 AI 阅读补充字段的类型、默认值、校验、输出位置、语言覆盖与配置边界。'

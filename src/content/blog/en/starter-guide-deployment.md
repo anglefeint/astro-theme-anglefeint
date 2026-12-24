@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'User Guide 8: Publish the Blog on Your Own Domain'
 subtitle: 'Confirm the public address, finish local checks and image preparation, deploy static files and connect your domain.'
 description: 'Static deployment, domains and environment overrides, build/image files, search and public exports, plus optional GA4.'

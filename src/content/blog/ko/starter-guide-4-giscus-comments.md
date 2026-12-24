@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '사용 가이드 6: 독자에게 댓글 받기'
 subtitle: 'Giscus를 연결해 글이나 Fragment 댓글을 켜고 다국어 버전의 토론 공유 여부를 선택합니다.'
 description: 'Giscus 준비, 테마 설정, 글 토론 매핑, 다국어 공유, Fragment 댓글의 차이와 자주 발생하는 설정·로드 문제를 설명합니다.'

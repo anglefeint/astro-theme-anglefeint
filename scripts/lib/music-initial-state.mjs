@@ -33,6 +33,19 @@ export async function checkInitialState(browser, baseURL, { route, collapsed, wi
       });
       assert.equal(await tab.locator('[data-music-deck]').getAttribute('data-collapsed'), 'false');
     }
+    const hide = tab.locator('[data-action="hide"]');
+    if (tab.viewportSize().width === 390) {
+      await tab.locator('.music-tab').click();
+      await hide.click();
+      assert.equal(await tab.locator('.music-tab').getAttribute('aria-expanded'), 'false');
+      await tab.locator('.music-tab').click();
+      assert.equal(
+        await tab.locator('[data-music-deck]').getAttribute('data-collapsed'),
+        String(collapsed)
+      );
+    } else {
+      assert.equal(await hide.isVisible(), false);
+    }
     await tab.locator('[data-action="expand"]').click();
     assert.equal(
       await tab.locator('[data-music-deck]').getAttribute('data-collapsed'),

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Bienvenido a Anglefeint'
 description: 'Conoce el tema y crea tu blog con ocho tutoriales.'
 pubDate: '2026-02-17'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Suche und Inhaltsentdeckung'
 subtitle: 'Suchindex, Sprachregeln und weitere öffentliche Inhaltseinstiege.'
 description: 'Suchfelder, Texte, Indexgrenzen, lokale Vorschau und Abgrenzung zu RSS und Maschinenexporten.'

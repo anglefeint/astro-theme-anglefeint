@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'User Guide 6: Let Readers Leave Comments'
 subtitle: 'Connect Giscus, enable article or fragment comments, and choose whether translations share discussions.'
 description: 'Prepare Giscus and configure mappings, multilingual discussion sharing and fragment-specific behavior, with troubleshooting for configuration and loading.'

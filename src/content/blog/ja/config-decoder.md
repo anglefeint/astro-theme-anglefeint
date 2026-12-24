@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：Decoder'
 subtitle: '独立デコードページ、About 内蔵ツール、参考資料カード。'
 description: 'Decoder のスイッチ、文面、タスク、資料とカバーの設定を実装に基づいて調べ、既定値・制約・適用範囲を示します。'

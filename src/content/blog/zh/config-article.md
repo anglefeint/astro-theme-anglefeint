@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '配置字典：文章详情页'
 subtitle: '区分全站开关、文章字段和界面文案，查询目录、数学、监视器、OUTPUT 与阅读交互。'
 description: '说明文章详情配置的类型、默认值、作用和限制，完整标记文章 frontmatter 中的兼容与当前未使用字段。'
@@ -44,6 +44,8 @@ theme: { toc: { enabled: false } },
 ```
 
 目录中的三级标题可嵌在二级标题下，孤立三级标题也能作为目录条目。四级及更深标题不进入此目录。正文仍然直接显示，目录不是必须等待的加载步骤。
+
+屏宽超过 1300px 且允许动画时，文章左侧只显示播放按钮。点击后才加载 Red Queen 视频，播放一次后自动收起。
 
 ## 2. 作者、署名、分享图和评论的关联设置
 
@@ -143,40 +145,40 @@ aiState: 'edited'
 
 所有有效文案均为条件生效，要求对应区域实际出现。空字符串可能清空标签但不会隐藏整个功能；可访问名称不应清空。标记为当前未使用的字段则没有页面效果。
 
-| 字段                 | 中文默认 / 英文默认                  | 作用与限制                                          | 状态       | 成员示例                          |
-| -------------------- | ------------------------------------ | --------------------------------------------------- | ---------- | --------------------------------- |
-| `rqBadge`            | 监视器信号 / monitor feed            | 监视器徽标；仅 Red Queen 开启时出现，不代表真实监测 | 条件生效   | `rqBadge: "监视器信号"`           |
-| `rqReplayAria`       | 重放监视器信号 / Replay monitor feed | 监视器重播按钮名称；不修改素材或播放策略            | 条件生效   | `rqReplayAria: "重放监视器信号"`  |
-| `backToTop`          | 返回顶部 / Back to top               | 返回顶部按钮名称；按钮显示受滚动状态影响            | 条件生效   | `backToTop: "返回顶部"`           |
-| `toastP10`           | 语境解析 10% / context parsed 10%    | 阅读进度早期提示，不是 AI 请求进度                  | 条件生效   | `toastP10: "语境解析 10%"`        |
-| `toastP30`           | 语境解析 30% / context parsed 30%    | 阅读进度提示，不是语义解析结果                      | 条件生效   | `toastP30: "语境解析 30%"`        |
-| `toastP60`           | 推理稳定 60% / inference stable 60%  | 阅读进度提示，不是模型推理状态                      | 条件生效   | `toastP60: "推理稳定 60%"`        |
-| `toastDone`          | 输出完成 / output finalized          | 阅读完成阶段提示，不证明生成或校验完成              | 条件生效   | `toastDone: "输出完成"`           |
-| `metaPublished`      | 发布 / published                     | 发布时间前的标签，不修改日期                        | 条件生效   | `metaPublished: "发布"`           |
-| `metaAuthor`         | 作者 / by                            | 作者前的标签，不改变作者值                          | 条件生效   | `metaAuthor: "作者"`              |
-| `metaUpdated`        | 更新 / updated                       | 更新日期前的标签，只有提供 updatedDate 才显示       | 条件生效   | `metaUpdated: "更新"`             |
-| `systemStatusAria`   | 模型状态 / Model status              | 标题状态区可访问名称，需要至少一个状态字段          | 条件生效   | `systemStatusAria: "模型状态"`    |
-| `systemModelLabel`   | 模型 / model                         | 模型标签，aiModel 存在时使用，也用于 OUTPUT         | 条件生效   | `systemModelLabel: "模型"`        |
-| `systemModeLabel`    | 模式 / mode                          | 模式标签，需要 aiMode                               | 条件生效   | `systemModeLabel: "模式"`         |
-| `systemStateLabel`   | 状态 / state                         | 状态标签，需要 aiState                              | 条件生效   | `systemStateLabel: "状态"`        |
-| `promptContextLabel` | 语境 / Context                       | 上下文前的标签，需要有非空上下文                    | 条件生效   | `promptContextLabel: "语境"`      |
-| `heroMonitor`        | 神经监视器 / neural monitor          | 封面监视器文字，需要 heroImage                      | 条件生效   | `heroMonitor: "神经监视器"`       |
-| `heroSignalSync`     | 信号同步中 / signal sync active      | 封面信号标记，静态装饰文字，不查询同步状态          | 条件生效   | `heroSignalSync: "信号同步中"`    |
-| `heroModelOnline`    | 模型在线 / model online              | 封面模型标记，静态装饰文字，不查询服务              | 条件生效   | `heroModelOnline: "模型在线"`     |
-| `toc`                | 文章目录 / On this page              | 目录名称，需要目录启用且有可用标题                  | 条件生效   | `toc: "文章目录"`                 |
-| `responseOutput`     | 输出 / Output                        | 正文 OUTPUT 栏名称，不控制正文内容                  | 条件生效   | `responseOutput: "输出"`          |
-| `statsWords`         | 词 / words                           | 字词数标签，不修改统计值                            | 条件生效   | `statsWords: "词"`                |
-| `statsTokens`        | 令牌 / tokens                        | tokens 标签，不修改估算                             | 条件生效   | `statsTokens: "令牌"`             |
-| `copySectionLink`    | 复制本节链接 / Copy section link     | 正文 h2／h3 章节链接复制名称，不改变锚点算法        | 条件生效   | `copySectionLink: "复制本节链接"` |
-| `regenerate`         | 重播扫描 / Replay scan               | 重播扫描按钮文字，仅触发视觉效果                    | 条件生效   | `regenerate: "重播扫描"`          |
-| `relatedAria`        | 相关文章 / Related posts             | 相关文章区域的可访问名称，需要有其他文章            | 条件生效   | `relatedAria: "相关文章"`         |
-| `related`            | 相关文章 / Related                   | 相关文章区标题，不控制推荐算法                      | 条件生效   | `related: "相关文章"`             |
-| `backToBlogAria`     | 返回博客 / Back to blog              | 返回博客导航的可访问名称                            | 条件生效   | `backToBlogAria: "返回博客"`      |
-| `backToBlog`         | 返回博客 / Back to blog              | 返回博客链接的可见文字，不改变链接目标              | 条件生效   | `backToBlog: "返回博客"`          |
-| `comments`           | 评论 / Comments                      | 评论区域可访问名称，需要文章评论配置有效            | 条件生效   | `comments: "评论"`                |
-| `metaReadMinutes`    | 分钟阅读 / min read                  | 当前未使用；改此文案不会恢复阅读时长                | 当前未使用 | `metaReadMinutes: "分钟阅读"`     |
-| `latencyLabel`       | 延迟估计 / latency est               | 当前未使用；改此文案不会恢复延迟                    | 当前未使用 | `latencyLabel: "延迟估计"`        |
-| `confidenceLabel`    | 置信度 / confidence                  | 当前未使用；改此文案不会恢复置信度                  | 当前未使用 | `confidenceLabel: "置信度"`       |
+| 字段                 | 中文默认 / 英文默认                 | 作用与限制                                          | 状态       | 成员示例                          |
+| -------------------- | ----------------------------------- | --------------------------------------------------- | ---------- | --------------------------------- |
+| `rqBadge`            | 监视器信号 / monitor feed           | 监视器徽标；仅 Red Queen 开启时出现，不代表真实监测 | 条件生效   | `rqBadge: "监视器信号"`           |
+| `rqReplayAria`       | 播放监视器信号 / Play monitor feed  | 监视器播放按钮的无障碍名称                          | 条件生效   | `rqReplayAria: "播放监视器信号"`  |
+| `backToTop`          | 返回顶部 / Back to top              | 返回顶部按钮名称；按钮显示受滚动状态影响            | 条件生效   | `backToTop: "返回顶部"`           |
+| `toastP10`           | 语境解析 10% / context parsed 10%   | 阅读进度早期提示，不是 AI 请求进度                  | 条件生效   | `toastP10: "语境解析 10%"`        |
+| `toastP30`           | 语境解析 30% / context parsed 30%   | 阅读进度提示，不是语义解析结果                      | 条件生效   | `toastP30: "语境解析 30%"`        |
+| `toastP60`           | 推理稳定 60% / inference stable 60% | 阅读进度提示，不是模型推理状态                      | 条件生效   | `toastP60: "推理稳定 60%"`        |
+| `toastDone`          | 输出完成 / output finalized         | 阅读完成阶段提示，不证明生成或校验完成              | 条件生效   | `toastDone: "输出完成"`           |
+| `metaPublished`      | 发布 / published                    | 发布时间前的标签，不修改日期                        | 条件生效   | `metaPublished: "发布"`           |
+| `metaAuthor`         | 作者 / by                           | 作者前的标签，不改变作者值                          | 条件生效   | `metaAuthor: "作者"`              |
+| `metaUpdated`        | 更新 / updated                      | 更新日期前的标签，只有提供 updatedDate 才显示       | 条件生效   | `metaUpdated: "更新"`             |
+| `systemStatusAria`   | 模型状态 / Model status             | 标题状态区可访问名称，需要至少一个状态字段          | 条件生效   | `systemStatusAria: "模型状态"`    |
+| `systemModelLabel`   | 模型 / model                        | 模型标签，aiModel 存在时使用，也用于 OUTPUT         | 条件生效   | `systemModelLabel: "模型"`        |
+| `systemModeLabel`    | 模式 / mode                         | 模式标签，需要 aiMode                               | 条件生效   | `systemModeLabel: "模式"`         |
+| `systemStateLabel`   | 状态 / state                        | 状态标签，需要 aiState                              | 条件生效   | `systemStateLabel: "状态"`        |
+| `promptContextLabel` | 语境 / Context                      | 上下文前的标签，需要有非空上下文                    | 条件生效   | `promptContextLabel: "语境"`      |
+| `heroMonitor`        | 神经监视器 / neural monitor         | 封面监视器文字，需要 heroImage                      | 条件生效   | `heroMonitor: "神经监视器"`       |
+| `heroSignalSync`     | 信号同步中 / signal sync active     | 封面信号标记，静态装饰文字，不查询同步状态          | 条件生效   | `heroSignalSync: "信号同步中"`    |
+| `heroModelOnline`    | 模型在线 / model online             | 封面模型标记，静态装饰文字，不查询服务              | 条件生效   | `heroModelOnline: "模型在线"`     |
+| `toc`                | 文章目录 / On this page             | 目录名称，需要目录启用且有可用标题                  | 条件生效   | `toc: "文章目录"`                 |
+| `responseOutput`     | 输出 / Output                       | 正文 OUTPUT 栏名称，不控制正文内容                  | 条件生效   | `responseOutput: "输出"`          |
+| `statsWords`         | 词 / words                          | 字词数标签，不修改统计值                            | 条件生效   | `statsWords: "词"`                |
+| `statsTokens`        | 令牌 / tokens                       | tokens 标签，不修改估算                             | 条件生效   | `statsTokens: "令牌"`             |
+| `copySectionLink`    | 复制本节链接 / Copy section link    | 正文 h2／h3 章节链接复制名称，不改变锚点算法        | 条件生效   | `copySectionLink: "复制本节链接"` |
+| `regenerate`         | 重播扫描 / Replay scan              | 重播扫描按钮文字，仅触发视觉效果                    | 条件生效   | `regenerate: "重播扫描"`          |
+| `relatedAria`        | 相关文章 / Related posts            | 相关文章区域的可访问名称，需要有其他文章            | 条件生效   | `relatedAria: "相关文章"`         |
+| `related`            | 相关文章 / Related                  | 相关文章区标题，不控制推荐算法                      | 条件生效   | `related: "相关文章"`             |
+| `backToBlogAria`     | 返回博客 / Back to blog             | 返回博客导航的可访问名称                            | 条件生效   | `backToBlogAria: "返回博客"`      |
+| `backToBlog`         | 返回博客 / Back to blog             | 返回博客链接的可见文字，不改变链接目标              | 条件生效   | `backToBlog: "返回博客"`          |
+| `comments`           | 评论 / Comments                     | 评论区域可访问名称，需要文章评论配置有效            | 条件生效   | `comments: "评论"`                |
+| `metaReadMinutes`    | 分钟阅读 / min read                 | 当前未使用；改此文案不会恢复阅读时长                | 当前未使用 | `metaReadMinutes: "分钟阅读"`     |
+| `latencyLabel`       | 延迟估计 / latency est              | 当前未使用；改此文案不会恢复延迟                    | 当前未使用 | `latencyLabel: "延迟估计"`        |
+| `confidenceLabel`    | 置信度 / confidence                 | 当前未使用；改此文案不会恢复置信度                  | 当前未使用 | `confidenceLabel: "置信度"`       |
 
 这些状态、封面标记和滚动提示主要表达界面氛围，不能当作真实 AI 模型在线、网络同步或准确率检测结果。regenerate 对应的按钮只重播扫描视觉效果，不改写文章、不请求 AI 服务。
 
@@ -233,7 +235,7 @@ i18n: {
 
 ## 5. 当前配置边界与验证
 
-文章页会实时响应系统的“减弱动画”偏好，无需刷新。开启后，封面与背景网络使用静态呈现，Red Queen 停止并隐藏；关闭后按原有启动节奏恢复。切换不会重置阅读进度或重绑代码复制、章节链接和图片预览，也没有新增 site.config 开关。
+文章页会实时响应系统的“减弱动画”偏好，无需刷新。开启后，封面与背景网络使用静态呈现，Red Queen 停止并隐藏；关闭后恢复特效，监视器仍需点击播放。切换不会重置阅读进度或重绑代码复制、章节链接和图片预览，也没有新增 site.config 开关。
 
 正文和正文面板直接出现并保持静止；背景网络、标题光带和封面效果独立存在。当前没有全站 AI 主题切换、正文入场时长、面板呼吸、相关文章数量、图片预览 enabled 或代码复制 enabled 等公开配置。不要靠添加任意同名键期待生效。
 

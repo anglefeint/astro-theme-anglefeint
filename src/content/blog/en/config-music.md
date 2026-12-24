@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Music Player'
 subtitle: 'Enable music, configure tracks, audio paths and interface messages.'
 description: 'Player switches, track types, defaults, loading and multilingual messages, including validation and session-resume limits.'
@@ -80,7 +80,7 @@ Set `enabled: false` to stop the player without deleting tracks. Development con
 
 <a id="music-messages"></a>
 
-## messages.music: nineteen interface/accessibility messages
+## messages.music: twenty interface/accessibility messages
 
 Full prefix: `i18n.locales.<locale>.messages.music.`. Each is an optional **string** using built-in language text/fallback. The table lists Simplified Chinese / English defaults and sample values. Effects require a rendered player and the relevant state/control. Empty text overrides messages rather than hiding functionality, and may remove useful accessible names.
 
@@ -93,6 +93,7 @@ Full prefix: `i18n.locales.<locale>.messages.music.`. Each is an optional **stri
 | `next`     | 下一首 / Next                                                                                                   | Next-button accessible name; visible NEXT.                                        | `"Next"`                                 |
 | `open`     | 展开播放器 / Open player                                                                                        | Collapsed open-button accessible name; visible OPEN.                              | `"Open player"`                          |
 | `close`    | 收起播放器 / Collapse player                                                                                    | Expanded collapse-button accessible name; visible MIN. Collapsing does not pause. | `"Collapse player"`                      |
+| `hide`     | 将播放器收回侧边 / Hide player in side tab                                                                      | Accessible name of the button that hides the player in the side tab               | `"Hide player in side tab"`              |
 | `progress` | 播放进度 / Progress                                                                                             | Progress-slider accessible name; does not change seeking range.                   | `"Progress"`                             |
 | `volume`   | 音量 / Volume                                                                                                   | Volume-slider accessible name; does not set initial volume. Visible label LVL.    | `"Volume"`                               |
 | `queue`    | 歌单 / Playlist                                                                                                 | Playlist-toggle accessible name; QUEUE and SHOW/HIDE stay fixed.                  | `"Expand or collapse playlist"`          |
@@ -155,8 +156,10 @@ Remote downloads need successful responses and CORS. There are no proxy, authori
 | Page atmosphere               | Shared framework selects Matrix/Cyber/Hacker/AI/base by page, not music genre.                                                             | No theme.music.scene.                   |
 | Animation                     | Matrix effects depend on playback, page visibility and collapse state, respecting reduced motion. Effect failure should not stop audio.    | No dedicated music-effect switch.       |
 
+On phones, tap the music note on the left to open the player. Tap the button on the right or wait 6 seconds without interacting to tuck it away while music keeps playing. When reopened, the drawer reads the last Mini or full mode you chose from localStorage. Phones and touch tablets use an opaque background.
+
 sessionStorage is session state, not permanent cloud storage or cross-tab synchronization. Playback can work without saving but cannot guarantee restoration or uninterrupted navigation. Without JavaScript, noScript appears and interaction is unavailable.
 
 Component/layout parameters `initiallyCollapsed`, `musicInitiallyCollapsed` and `scene` are not public site.config fields. Adding them under `theme.music` has no effect. Standard pages start collapsed; users expand them. Track titles do not switch page atmosphere.
 
-Both configuration fields, three track fields and nineteen messages have consumers. There are no extra compatibility/retired music settings to fill. Accessible labels, fixed English text and session state are distinguished above. Return to the [reference index](/en/blog/config-reference/).
+Both configuration fields, three track fields and twenty messages have consumers. There are no extra compatibility/retired music settings to fill. Accessible labels, fixed English text and session state are distinguished above. Return to the [reference index](/en/blog/config-reference/).

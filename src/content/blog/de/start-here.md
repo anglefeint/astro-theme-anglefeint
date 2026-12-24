@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Hier beginnen: Dein Anglefeint-Leitfaden'
 description: 'Ein Lesepfad von Installation und Schreiben bis zu Konfiguration und Gestaltungsideen.'
 pubDate: '2026-11-17T09:01:21Z'

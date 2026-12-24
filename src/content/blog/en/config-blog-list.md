@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Blog List and Tag Lists'
 subtitle: 'Archive size, tags, shared pagination, interface text and current view boundaries.'
 description: 'Types, defaults, behavior and limitations for blog archives, tag directories, pagination windows, jump forms and visual variants.'
@@ -271,7 +271,7 @@ Empty text does not disable a feature and can leave blank links or incomplete de
 
 The following describe current implementation, not additional configuration fields:
 
-- Blog and tag pages use lists on desktop and mobile. In Blog, click a title to preview an article or double-click to open it in a new window. Article links work without JavaScript.
+- Blog and tag pages use lists on all devices. On narrow screens, tap a blog title to read the article in the same tab. On wide screens, click a title to preview the article or double-click to open it in a new tab. Clicking the cover, title or Read article link in the preview also opens the article in a new tab. Article links work without JavaScript.
 - Choose a tag in the draggable strip or menu to page through matching posts in the current language without leaving Blog. All restores the original page. Search and month navigation apply only to the displayed page.
 - On phones, Blog and the tag directory use static backgrounds and skip animation assets.
 - [image tutorial](/en/blog/starter-guide-images/) for preparation and size control.

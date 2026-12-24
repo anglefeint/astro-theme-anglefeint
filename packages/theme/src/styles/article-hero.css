@@ -1,6 +1,6 @@
 .hero-shell {
   width: 100%;
-  margin: 0 auto 1rem;
+  margin: 0 auto var(--article-header-gap);
   position: relative;
   box-sizing: border-box;
 }
@@ -38,29 +38,32 @@
   object-fit: fill;
   display: block;
 }
-.hero-frame {
+.hero-frame,
+.hero-threat-bar {
   position: absolute;
-  top: 0.65rem;
-  left: 0.8rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.52rem;
-  padding: 0.26rem 0.62rem;
-  border: 1px solid rgba(164, 206, 232, 0.44);
-  background: rgba(8, 18, 30, 0.8);
-  border-radius: 6px;
+  inset-inline: clamp(0.625rem, 1.2vw, 1rem);
+  display: flex;
+  gap: 0.6rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
-  color: rgba(208, 236, 254, 0.9);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  color: #98d8ff;
+  text-shadow:
+    0 1px 2px #020c14,
+    0 0 4px #020c14;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
   pointer-events: none;
   z-index: 2;
-  box-shadow:
-    0 0 0 1px rgba(176, 216, 240, 0.14),
-    0 0 14px rgba(20, 54, 84, 0.4);
+}
+.hero-frame {
+  top: 0.65rem;
+  align-items: center;
 }
 .hero-frame-dot {
+  flex-shrink: 0;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -69,23 +72,13 @@
   animation: hero-frame-alert 1.1s ease-in-out 2;
 }
 .hero-threat-bar {
-  width: 100%;
-  margin: 0;
-  display: flex;
+  bottom: 0.65rem;
+  align-items: end;
   justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.24rem 0.5rem;
-  box-sizing: border-box;
-  border-top: 1px solid rgba(164, 206, 232, 0.24);
-  background: linear-gradient(90deg, rgba(10, 22, 38, 0.7), rgba(8, 16, 28, 0.76));
-  border-radius: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
-  color: rgba(188, 226, 248, 0.82);
-  text-transform: uppercase;
-  pointer-events: none;
-  z-index: 1;
+}
+.hero-threat-bar span:last-child {
+  color: #7ce7ed;
+  text-align: right;
 }
 @keyframes hero-frame-alert {
   0%,
@@ -102,13 +95,10 @@
   .hero-stack {
     aspect-ratio: 2 / 1;
   }
-  .hero-frame {
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-  }
+  .hero-frame,
   .hero-threat-bar {
-    font-size: 0.52rem;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
   }
 }
 .hero-outline,

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Начните здесь: руководство по Anglefeint'
 description: 'Путь от установки и написания статей до настроек и идей, лежащих в основе темы.'
 pubDate: '2026-11-17T09:01:21Z'

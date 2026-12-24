@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '사용 가이드 2: 첫 글 쓰기'
 subtitle: '글을 만들고 제목과 날짜, 본문을 작성한 뒤 목차, 태그, 코드, 수식으로 내용을 정리합니다.'
 description: '기본 흐름에 따른 글 생성부터 로컬 미리보기까지, 현재 지원하는 글 필드와 Markdown, MDX, 목차, 태그, 검색, 통계를 설명합니다.'

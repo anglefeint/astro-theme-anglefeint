@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '配置字典：首页'
 subtitle: '查询首页标题、介绍、最新文章、提示文字、宽屏终端和点击穿越的实际配置。'
 description: '首页配置字段的类型、主题默认值、生效范围、限制和可合并示例，并说明共享设置和当前没有提供的开关。'

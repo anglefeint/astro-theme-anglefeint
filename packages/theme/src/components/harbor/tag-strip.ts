@@ -1,5 +1,21 @@
 export class HarborTagStrip extends HTMLElement {
+  private observer?: ResizeObserver;
+
+  private updateEdges = () => {
+    this.toggleAttribute('data-before', this.scrollLeft > 1);
+    this.toggleAttribute('data-after', this.scrollWidth - this.clientWidth - this.scrollLeft > 1);
+  };
+
+  disconnectedCallback() {
+    this.observer?.disconnect();
+    this.onscroll = null;
+  }
+
   connectedCallback() {
+    this.onscroll = this.updateEdges;
+    this.observer = new ResizeObserver(this.updateEdges);
+    this.observer.observe(this);
+    if (this.lastElementChild) this.observer.observe(this.lastElementChild);
     let startX = 0;
     let left = 0;
     let pointer: number | undefined;

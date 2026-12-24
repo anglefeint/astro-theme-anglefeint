@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: About'
 subtitle: 'Vorstellung, Kontakt, Werkzeugdialoge, Effekte und Seitentexte.'
 description: 'Inhalte, Werkzeuge und Effekte der About-Seite mit Beispielen und Standardwerten konfigurieren.'

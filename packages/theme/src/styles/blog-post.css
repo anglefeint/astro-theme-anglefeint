@@ -1,6 +1,7 @@
 @import './article-dock.css';
 @import './article-hero.css';
 @import './article-tables.css';
+@import './article-reading.css';
 
 body.ai-page main {
   width: calc(100% - 2em);
@@ -8,21 +9,26 @@ body.ai-page main {
   margin: 0;
 }
 body.ai-page main.ai-content {
-  --article-content-width: 780px;
-  --article-padding-inline: 0.625rem;
   padding-top: calc(var(--article-nav-height, 56px) + 1rem);
 }
 body.ai-page .ai-title-heading {
   display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr) 6rem;
+  --title-actions-width: 4rem;
+  grid-template-columns: var(--title-actions-width) minmax(0, 1fr) var(--title-actions-width);
   align-items: start;
   gap: 0.5rem;
+}
+@media (pointer: coarse) {
+  body.ai-page .ai-title-heading {
+    --title-actions-width: 6rem;
+  }
 }
 body.ai-page .ai-title-heading h1 {
   grid-column: 2;
   grid-row: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 body.ai-page .ai-title-heading > .link-actions {
   grid-column: 3;
@@ -149,38 +155,9 @@ body.ai-page .prose {
   padding: 1em;
   color: rgb(var(--text));
 }
-/* Reclaim space inside the existing 802px reading panel rather than shrinking it. */
-body.ai-page .ai-content .ai-article > .prose {
-  width: var(--article-content-width);
-  padding: 0.75rem var(--article-padding-inline) 0.55rem;
-}
-body.ai-page .ai-content > .ai-related {
-  box-sizing: border-box;
-  width: calc(var(--article-content-width) + 2 * var(--article-padding-inline) + 2px);
-  max-width: 100%;
-}
-@media (min-width: 721px) {
-  body.ai-page .ai-content .ai-article > .prose {
-    max-width: calc(100% - 1.25rem - 2px);
-  }
-}
-@media (max-width: 720px) {
-  body.ai-page .ai-content > .ai-related {
-    width: var(--article-content-width);
-    max-width: 100%;
-  }
-  body.ai-page .ai-content .ai-article > .prose {
-    max-width: 100%;
-    padding: 0.625rem 0.375rem 0.5rem;
-  }
-  body.ai-page .ai-content .ai-response-wrap {
-    padding-inline: 0.625rem;
-  }
-}
 .rq-tv[data-placement='article'] {
   position: fixed;
-  --content-w: 720px;
-  --gutter: max(0px, (100vw - var(--content-w)) / 2);
+  --gutter: max(0px, (100vw - var(--article-panel-width)) / 2);
   left: max(1rem, calc(var(--gutter) * 0.18));
   top: 25vh;
 }
@@ -192,28 +169,35 @@ body.ai-page .ai-content > .ai-related {
     display: none;
   }
 }
+.ai-article {
+  --article-header-gap: 0.25rem;
+}
 body.ai-page .title {
-  margin-bottom: 0.85rem;
+  margin-bottom: var(--article-header-gap);
   padding: 0;
   text-align: center;
   line-height: 1;
 }
 body.ai-page .title h1 {
-  margin: 0 0 0.65rem;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 0;
+  font-size: clamp(1.6rem, 2.5vw, 1.875rem);
   line-height: 1.2;
 }
-.ai-subtitle-text {
-  margin: -0.15rem 0 0.85rem;
+.ai-title .ai-subtitle-text {
+  margin: -0.15rem 0 0;
   font-size: 1rem;
   line-height: 1.5;
   color: rgba(210, 240, 255, 0.86);
   text-wrap: balance;
 }
+.ai-title > .ai-title-heading,
+.ai-title > :has(+ .ai-title-flow) {
+  margin-bottom: var(--article-header-gap);
+}
 .ai-title-flow {
   position: relative;
   height: 3px;
-  margin: 0.75rem 0 0.1rem;
+  margin: 0;
   border-radius: 999px;
   overflow: hidden;
   background: linear-gradient(

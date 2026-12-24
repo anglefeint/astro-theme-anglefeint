@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Anleitung 5: Seiten und Funktionen anpassen'
 subtitle: 'Startseite, About, Decoder, soziale Links, Musik und Listen nach eigenen Wünschen gestalten.'
 description: 'Häufige Anpassungen, Funktionsschalter und eigene Seiten ohne Änderungen an den Standardabläufen.'
@@ -178,6 +178,8 @@ tracks: [{ title: 'Ein Lied von mir', artist: 'Autor', src: '/music/my-song.mp3'
 Musik ist standardmäßig deaktiviert, das Theme enthält keine Lieder. Jede Spur braucht `title` und `src`, `artist` ist optional. Eine leere Liste zeigt keinen Player. Erhalte beim Hinzufügen alte Einträge. URLs enthalten kein `public` und sind weder lokale Laufwerkspfade noch Plattform-Freigabeseiten. Direkte HTTPS-Audioadressen funktionieren; keine Leerzeichen oder Backslashes im Pfad. Leere Titel und ungültige Formate verursachen Fehler. Ein korrektes Format garantiert keine erreichbare Datei.
 
 Der Player erscheint auf Seiten mit öffentlichem Theme-Layout, ohne Schalter pro Seite. Neue Seiten beginnen eingeklappt. Beim Erstbesuch lädt Audio erst nach PLAY. Nach dem aktuellen Lied folgt das nächste, nach dem letzten wieder das erste. Auf Mobilgeräten verbirgt der aufgeklappte Player vorübergehend den Nach-oben-Knopf.
+
+Tippe auf dem Smartphone links auf die Note, um den Player zu öffnen. Mit der Taste rechts oder nach 6 Sekunden ohne Eingabe verschwindet er wieder am Rand. Die Musik läuft weiter.
 
 Innerhalb derselben Tab-Sitzung bleiben Spur, Position und Lautstärke erhalten. Nach zuvor laufender Wiedergabe versucht der Player nach Navigation oder Reload fortzusetzen; manuelle Pause bleibt Pause. Das ist keine lückenlose Wiedergabe, und Browser können Autoplay blockieren. Ohne Speicher funktioniert manuelles Abspielen, aber keine Sitzungsfortsetzung.
 

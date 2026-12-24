@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'User Guide 4: Publish a Fragment'
 subtitle: 'Record short thoughts in Markdown, add images or code, share stable links, and optionally enable comments.'
 description: 'Enable Fragments, create and edit Markdown, use homepage previews, pagination and stable IDs, and optionally connect Giscus comments.'

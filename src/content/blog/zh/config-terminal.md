@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '配置字典：终端提示与只读阅读器'
 subtitle: 'About 虚拟终端的十六项文案、占位符和配置边界。'
 description: '按实际代码解释终端文案的类型、默认值、占位符、空值回退和生效状态，标明 readerTitle 当前未使用。'

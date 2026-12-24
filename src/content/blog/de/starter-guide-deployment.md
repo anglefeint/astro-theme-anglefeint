@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Anleitung 8: Den Blog auf der eigenen Domain veröffentlichen'
 subtitle: 'Domain festlegen, statische Dateien prüfen und vollständig bereitstellen.'
 description: 'Quellen, lokale Prüfung, Hosting, DNS, öffentliche Ausgaben, optionale KI-Ergänzungen und GA4.'

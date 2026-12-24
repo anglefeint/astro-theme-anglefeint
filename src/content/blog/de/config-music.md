@@ -1,8 +1,8 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Musikplayer'
 subtitle: 'Playlist, Audioquellen, zugängliche Texte und Sitzungsfortsetzung.'
-description: 'Alle Musik- und Spurfelder mit Vorgaben, Ladeverhalten, Grenzen und neunzehn Oberflächentexten.'
+description: 'Alle Musik- und Spurfelder mit Vorgaben, Ladeverhalten, Grenzen und zwanzig Oberflächentexten.'
 pubDate: '2026-11-13'
 updatedDate: '2026-11-13'
 heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
@@ -80,7 +80,7 @@ Zum Abschalten reicht `enabled: false`; die Liste muss nicht leer werden. Die En
 
 <a id="music-messages"></a>
 
-## messages.music: neunzehn Oberflächen- und zugängliche Texte
+## messages.music: zwanzig Oberflächen- und zugängliche Texte
 
 Präfix: `i18n.locales.<Sprachcode>.messages.music.`. Alle sind optionale **string** mit integrierter aktueller Sprache und Fallback-Kette. Die Tabelle zeigt vereinfachtes Chinesisch/Englisch, die Beispielspalte Feldwerte. Voraussetzung sind gerenderter Player und entsprechender Zustand. Leer überschreibt Text, verbirgt keine Funktion und kann zugängliche Namen entfernen.
 
@@ -93,6 +93,7 @@ Präfix: `i18n.locales.<Sprachcode>.messages.music.`. Alle sind optionale **stri
 | `next`     | 下一首 / Next                                                                                                   | Zugänglicher Nächste-Spur-Name; sichtbar NEXT                                | `"Weiter"`                                                        |
 | `open`     | 展开播放器 / Open player                                                                                        | Zugänglicher Aufklappname; sichtbar OPEN                                     | `"Player öffnen"`                                                 |
 | `close`    | 收起播放器 / Collapse player                                                                                    | Zugänglicher Einklappname; sichtbar MIN. Einklappen pausiert nicht           | `"Player einklappen"`                                             |
+| `hide`     | 将播放器收回侧边 / Hide player in side tab                                                                      | Zugänglicher Name der Taste zum Ausblenden des Players                       | `"Player ausblenden"`                                             |
 | `progress` | 播放进度 / Progress                                                                                             | Zugänglicher Fortschrittsreglername; ändert keine Position oder Sprungspanne | `"Fortschritt"`                                                   |
 | `volume`   | 音量 / Volume                                                                                                   | Zugänglicher Lautstärkereglername; setzt keine Startlautstärke. Sichtbar LVL | `"Lautstärke"`                                                    |
 | `queue`    | 歌单 / Playlist                                                                                                 | Zugänglicher Playlist-Knopf; QUEUE, SHOW/HIDE sind fest                      | `"Wiedergabeliste öffnen oder schließen"`                         |
@@ -155,8 +156,10 @@ Externe Quellen brauchen CORS und erfolgreiche Antworten. Es gibt keine Proxy-, 
 | Seitenstil         | Öffentlicher Rahmen wählt Matrix/Cyber/Hacker/AI oder Basis anhand der Seite, nicht des Liedtyps                                                                                                         | Nein, kein theme.music.scene          |
 | Animation          | Matrix-eigene Effekte folgen Wiedergabe, Sichtbarkeit und Panelzustand sowie reduzierter Bewegung. Effektfehler sollen Audio nicht blockieren                                                            | Nein, kein Musik-Effektschalter       |
 
+Tippe auf dem Smartphone links auf die Note, um den Player zu öffnen. Mit der Taste rechts oder nach 6 Sekunden ohne Eingabe verschwindet er wieder am Rand. Die Musik läuft weiter. Beim Öffnen liest der Player die letzte manuelle Auswahl zwischen Mini- und Vollansicht aus localStorage. Auf Smartphones und Touch-Tablets ist der Hintergrund undurchsichtig.
+
 sessionStorage ist Sitzungszustand, keine dauerhafte Cloudaufzeichnung und keine Tab-Synchronisierung. Bei eingeschränktem Speicher funktioniert der Player weiterhin, ohne garantierte Wiederherstellung. Seitenwechsel sind nicht garantiert lückenlos. Ohne JavaScript erscheint noScript, Interaktionen fehlen.
 
 Komponentenparameter wie `initiallyCollapsed`, `musicInitiallyCollapsed` und `scene` sind keine öffentlichen site.config-Felder. Ergänze sie nicht in `theme.music`. Standardseiten beginnen eingeklappt und lassen sich öffnen. Spur- und Titeltexte wechseln keine Atmosphäre automatisch.
 
-Beide Musikfelder, drei Spurfelder und neunzehn Texte haben Verbraucher. Es gibt keine weiteren Kompatibilitäts- oder stillgelegten Felder zu setzen. Zugängliche Namen, festes Englisch und Sitzung wurden oben unterschieden. Weitere Module im [Gesamtverzeichnis](/de/blog/config-reference/).
+Beide Musikfelder, drei Spurfelder und zwanzig Texte haben Verbraucher. Es gibt keine weiteren Kompatibilitäts- oder stillgelegten Felder zu setzen. Zugängliche Namen, festes Englisch und Sitzung wurden oben unterschieden. Weitere Module im [Gesamtverzeichnis](/de/blog/config-reference/).

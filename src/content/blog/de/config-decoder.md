@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Decoder'
 subtitle: 'Seitenschalter, Text- und Aufgabentexte sowie weiterführende Lesekarten.'
 description: 'Alle Decoder-Felder mit Typen, Vorgaben, vollständigen Standardkarten und Grenzen lokaler Verarbeitung.'

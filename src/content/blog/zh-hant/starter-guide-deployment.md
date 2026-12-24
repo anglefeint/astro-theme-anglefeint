@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 8：把部落格發佈到自己的網域'
 subtitle: '確認網站地址，完成本機檢查和圖片準備，再部署靜態檔案、綁定網域並核對結果。'
 description: '說明 Anglefeint 的靜態部署、網域與環境覆寫、建置和圖片檔案、搜尋及公開導出，以及選用 GA4 整合。'

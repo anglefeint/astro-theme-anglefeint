@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'User Guide 1: Install the Blog and Make It Yours'
 subtitle: 'Run the blog locally, replace your information, create a post using the default workflow, and optionally adjust languages and homepage text.'
 description: 'Installation, personal information, the default publishing workflow and local checks; existing projects can use the upgrade section at the end.'

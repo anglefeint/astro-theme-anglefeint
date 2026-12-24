@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'ユーザーガイド8：自分のドメインでブログを公開する'
 subtitle: 'URL を確認し、ローカル検証と画像準備を済ませ、静的ファイルの配備、ドメイン設定、結果確認を行います。'
 description: '静的配備、ドメインと環境変数、ビルドと画像、検索と公開エクスポート、任意の GA4 接続を説明します。'

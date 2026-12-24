@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Anleitung 3: Bilder zu Beiträgen und Fragments hinzufügen'
 subtitle: 'Originale ablegen, Titelbilder setzen, responsive Varianten vorbereiten und Dateien bereitstellen.'
 description: 'Bildpfade, Titelbilder, Fragment-Bilder, persistente responsive Dateien, Freigabebilder und Fehlersuche.'

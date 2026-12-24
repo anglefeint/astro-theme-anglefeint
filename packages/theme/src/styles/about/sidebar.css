@@ -82,6 +82,27 @@
   overflow-wrap: anywhere;
   text-align: left;
 }
+/* Allow 13.2rem for the fixed contents, 11rem for labels and 2rem for gaps. */
+@media (900px < width < calc(720px + 26rem)), (calc(720px + 40rem) <= width < calc(720px + 53rem)) {
+  .hacker-sidebar .hacker-folder {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  .hacker-sidebar .hacker-folder span {
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    width: max-content;
+    max-width: 12rem;
+    padding: 0.4rem 0.65rem;
+    background: var(--hacker-surface);
+    pointer-events: none;
+    clip-path: inset(50%);
+  }
+  .hacker-sidebar .hacker-folder:is(:hover, :focus-visible) span {
+    clip-path: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hacker-folder,
   .hacker-folder::before,

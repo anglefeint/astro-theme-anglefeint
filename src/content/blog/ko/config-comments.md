@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: Giscus 댓글과 다국어 토론 공유'
 subtitle: '글과 Fragments의 독립 스위치, 토론 매핑, 언어, 공유 규칙입니다.'
 description: '실제 코드로 모든 Giscus 공통 설정을 조회하고 기본값, 타입, 검증 조건, 글 번역 공유, Fragment 덮어쓰기 규칙을 설명합니다.'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guia 2: escrever o primeiro artigo'
 subtitle: 'Crie o artigo, preencha título e data e organize o corpo com sumário, tags, código e fórmulas.'
 description: 'Da criação pelo fluxo padrão ao preview local: campos suportados, Markdown, MDX, sumário, tags, pesquisa e estatísticas.'

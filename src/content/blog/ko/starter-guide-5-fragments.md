@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '사용 가이드 4: Fragment 게시하기'
 subtitle: 'Markdown으로 짧은 생각을 기록하고 이미지나 코드를 넣어 안정적인 링크로 공유합니다. 댓글은 필요할 때 켜세요.'
 description: 'Fragments 활성화와 Markdown 생성·편집부터 홈 미리보기, 페이지 나누기와 공유, 다국어, 선택적인 Giscus 댓글까지 안내합니다.'

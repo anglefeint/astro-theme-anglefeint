@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guía 5: ajustar páginas y funciones a tu gusto'
 subtitle: 'Personalizar el blog sin cambiar sus plantillas'
 description: 'Ajusta inicio, About, Decoder, música, redes, pie, paginación y páginas personalizadas.'
@@ -178,6 +178,8 @@ tracks: [{ title: 'Una canción mía', artist: 'Autor', src: '/music/my-song.mp3
 La música está apagada por defecto y no incluye pistas. Cada una necesita `title` y `src`; `artist` es opcional. Una lista vacía oculta el reproductor. Conserva los elementos deseados al ampliarla. Las URLs omiten `public`; no pueden ser rutas de disco o páginas de compartir de plataformas; sí URLs HTTPS directas. Evita espacios/barras invertidas. Títulos vacíos o formatos inválidos causan errores; formato válido no demuestra disponibilidad.
 
 El reproductor aparece en páginas con el layout compartido, sin controles por página. Cada página nueva empieza plegada. PLAY carga el audio al primer uso. Avanza en orden y vuelve al principio tras la última pista. Expandirlo en móvil oculta temporalmente volver arriba.
+
+En el móvil, toca la nota musical de la izquierda para abrir el reproductor. Se oculta al pulsar el botón derecho del panel o tras 6 segundos de inactividad. La música sigue sonando.
 
 La sesión de pestaña recuerda pista, posición y volumen. La reproducción activa intenta retomarse tras navegar/recargar; una pausa manual sigue en pausa. No es continua y el navegador puede bloquear reanudar automáticamente. Sin almacenamiento, la reproducción manual funciona sin restauración.
 

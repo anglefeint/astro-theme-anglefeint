@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'ユーザーガイド3：記事と Fragments に画像を追加する'
 subtitle: '原画像を置き、正しいパスを記入し、レスポンシブ画像を準備してカバーと共有画像を設定します。'
 description: '本文、カバー、Fragments、共有画像の処理の違いと、画像の準備、Git コミット、配備時の問題の調べ方を説明します。'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Languages, URLs, Messages and Fallback'
 subtitle: 'Register and enable languages, choose homepage addressing and understand each fallback mechanism.'
 description: 'Actual i18n field types, defaults, merge order, routing limits, content behavior and examples for built-in and custom languages.'

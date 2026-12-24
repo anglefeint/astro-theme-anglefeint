@@ -1,0 +1,40 @@
+/* Leave room for the side rails on laptops, then grow more slowly on wide displays. */
+body.ai-page {
+  --article-panel-width: clamp(862px, min(60vw + 22px, 20vw + 616px), 1200px);
+  --article-text-width: 960px;
+}
+
+body.ai-page .ai-content .ai-article > .prose,
+body.ai-page .ai-content > .ai-related {
+  box-sizing: border-box;
+  width: var(--article-panel-width);
+  max-width: 100%;
+}
+body.ai-page .ai-content .ai-article > .prose {
+  padding: 0.75rem 0.625rem 0.55rem;
+}
+
+/* Let tables, code blocks and standalone media use the full panel. */
+body.ai-page .ai-article .ai-prose-body {
+  font-size: clamp(1em, 0.7em + 0.3vw, 1.1em);
+}
+body.ai-page
+  .ai-article
+  .ai-prose-body
+  > :is(p, h1, h2, h3, h4, h5, h6, ul, ol, dl, blockquote, hr):not(:has(img, video, iframe)) {
+  box-sizing: border-box;
+  max-width: var(--article-text-width);
+  margin-inline: auto;
+}
+body.ai-page .ai-article .ai-block-cursor {
+  margin-left: calc(max(0px, (100% - var(--article-text-width)) / 2) + 2px);
+}
+
+@media (max-width: 720px) {
+  body.ai-page .ai-content .ai-article > .prose {
+    padding: 0.625rem 0.375rem 0.5rem;
+  }
+  body.ai-page .ai-content .ai-response-wrap {
+    padding-inline: 0.625rem;
+  }
+}

@@ -1,3 +1,5 @@
+@import './music-placement.css';
+
 /* Resolve the shell palette locally so derived colors follow page and mood overrides. */
 .music-deck {
   --music-accent: var(--chrome-active, #74ffd7);
@@ -83,6 +85,10 @@
 .music-deck__footer {
   position: relative;
   z-index: 1;
+}
+
+.music-deck__hide {
+  display: none;
 }
 
 .music-deck__topbar {

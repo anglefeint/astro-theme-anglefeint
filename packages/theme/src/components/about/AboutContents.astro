@@ -191,7 +191,8 @@ const { label, headings } = Astro.props;
     }
   }
 
-  @media (min-width: 1360px) {
+  /* Each gutter needs space for the contents, icon rail and gaps. */
+  @media (width >= calc(720px + 40rem)) {
     .about-navigation {
       position: fixed;
       top: 6rem;
@@ -221,7 +222,7 @@ const { label, headings } = Astro.props;
       padding: 0.35rem 0.4rem;
     }
   }
-  @media (max-width: 1359px) {
+  @media (width < calc(720px + 40rem)) {
     .about-navigation {
       display: contents;
     }

@@ -217,10 +217,10 @@ async function checkSearchAndTags(root, read, locale) {
     /data-anglefeint-search/
   );
   const tagDirectory = await read(`dist/${locale}/tags/index.html`);
-  assert.match(tagDirectory, /anglefeint/);
+  assert.match(tagDirectory, /Anglefeint/);
   assert.doesNotMatch(tagDirectory, /hreflang=/);
-  const tagPage = await read(`dist/${locale}/tags/anglefeint/2/index.html`);
-  assert.ok(tagPage.includes(`href="/${locale}/tags/anglefeint/"`));
+  const tagPage = await read(`dist/${locale}/tags/~416e676c656665696e74/2/index.html`);
+  assert.ok(tagPage.includes(`href="/${locale}/tags/~416e676c656665696e74/"`));
   assert.doesNotMatch(tagPage, /data-anglefeint-search|hreflang=/);
   for (const slug of ['~432b2b', '~4323', '~e4b8ade69687', '~417374726f', 'astro']) {
     assert.match(await read(`dist/en/tags/${slug}/index.html`), /Special tag fixture/);

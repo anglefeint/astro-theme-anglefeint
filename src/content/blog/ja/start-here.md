@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'ここから始める：Anglefeint ガイド'
 description: 'インストールと執筆から設定リファレンス、テーマの設計思想までの読み方ガイド。'
 pubDate: '2026-11-17T09:01:21Z'

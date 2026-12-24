@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Search and Content Discovery'
 subtitle: 'Search entry, article inclusion, language indexes and other discovery routes.'
 description: 'Actual search settings, messages and per-article inclusion, distinguished from latest posts, related posts, tags, RSS and machine-readable exports.'

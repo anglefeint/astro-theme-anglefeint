@@ -324,12 +324,9 @@ harbor-archive :is(a, button):focus-visible {
   }
 }
 @media (max-width: 800px) {
-  /* The navigation link itself arrives after main in the HTML stream. */
-  body.cyber-page main:has(harbor-archive[data-room-link]) {
-    max-width: calc(98% - 36px);
-    margin-right: 36px;
-  }
   body.cyber-page main:has(harbor-archive) {
+    max-width: var(--harbor-mobile-width);
+    margin-inline: auto;
     padding: calc(var(--archive-nav) + 1rem) 0 2rem;
   }
   .harbor-frame {
@@ -366,20 +363,8 @@ harbor-archive :is(a, button):focus-visible {
   .harbor-body ul {
     padding: 0;
   }
-  /* Reserve the inline preview's exact position until it moves into the selected row. */
-  .harbor-body:has(> .harbor-preview:not(:empty)) {
-    display: flex;
-    flex-direction: column;
-  }
-  .harbor-body:has(> .harbor-preview:not(:empty)) ul {
-    display: contents;
-  }
-  .harbor-body:has(> .harbor-preview:not(:empty)) li:not(:first-child) {
-    order: 1;
-  }
   .harbor-preview {
-    border: 0;
-    padding: 0.8rem 0.25rem;
+    display: none;
   }
   .harbor-row {
     padding: 0.6rem 0.5rem 0.6rem 1.3rem;

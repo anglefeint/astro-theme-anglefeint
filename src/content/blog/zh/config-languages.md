@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '配置字典：语言启停、地址、界面翻译和回退'
 subtitle: '语言登记、默认语言、页面地址与不同内容的回退规则。'
 description: '以实际代码说明 i18n 字段的类型、默认值、启停规则、首页前缀、界面翻译、回退链及内容和 SEO 边界。'

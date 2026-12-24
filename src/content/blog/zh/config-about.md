@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '配置字典：About'
 subtitle: '个人介绍、联系方式、工具面板与 Hacker 终端。'
 description: '查阅 About 页的个人介绍、工具面板与终端效果配置，以及默认值和示例。'

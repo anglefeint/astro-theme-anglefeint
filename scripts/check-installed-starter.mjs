@@ -249,7 +249,7 @@ async function prepareBuildFixtures() {
   }
   await writeFile(
     path.join(project, 'src/content/blog/en/tag-special.md'),
-    '---\ntitle: Special tag fixture\ndescription: Tag routing fixture\npubDate: 2026-01-01\ntags: ["C++", "C#", "中文", "Astro", "astro", "anglefeint"]\n---\nTag fixture.\n'
+    '---\ntitle: Special tag fixture\ndescription: Tag routing fixture\npubDate: 2026-01-01\ntags: ["C++", "C#", "中文", "Astro", "astro", "Anglefeint"]\n---\nTag fixture.\n'
   );
   await sharp(path.join(project, customCover))
     .png()
@@ -309,7 +309,7 @@ async function checkDisabledFeatures() {
     /property="og:image" content="[^"]+\/_social\/custom\/[a-f0-9]{24}\.jpg"/
   );
   await assert.rejects(read('dist/en/tags/index.html'), { code: 'ENOENT' });
-  await assert.rejects(read('dist/en/tags/anglefeint/index.html'), { code: 'ENOENT' });
+  await assert.rejects(read('dist/en/tags/~416e676c656665696e74/index.html'), { code: 'ENOENT' });
   assert.doesNotMatch(await read('dist/en/blog/index.html'), /class="tag-links/);
   assert.doesNotMatch(await read('dist/en/blog/tag-special/index.html'), /rel="tag"/);
   await assert.rejects(read('dist/pagefind/anglefeint.json'), { code: 'ENOENT' });

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：検索とコンテンツの発見'
 subtitle: '検索入口、記事の収録、言語別索引、その他の入口。'
 description: 'サイト内検索の設定・文面・記事収録を説明し、最新記事、関連記事、タグ、RSS、機械可読出力との違いを示します。'

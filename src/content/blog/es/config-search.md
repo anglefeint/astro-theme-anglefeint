@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referencia de configuración: búsqueda y descubrimiento'
 subtitle: 'Índice de artículos y otras entradas de contenido'
 description: 'Tipos, valores, textos, idiomas y límites de la búsqueda interna y el descubrimiento de contenido.'

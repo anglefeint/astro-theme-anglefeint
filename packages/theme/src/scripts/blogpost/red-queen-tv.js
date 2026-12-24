@@ -19,7 +19,7 @@ export function initRedQueenTv(prefersReducedMotion) {
       return;
     }
     if (media.matches) {
-      disposePlayer ??= mountRedQueen(root, { reducedMotion: false, autoPlay: true });
+      disposePlayer ??= mountRedQueen(root, { reducedMotion: false });
     } else {
       disposePlayer?.();
       disposePlayer = undefined;

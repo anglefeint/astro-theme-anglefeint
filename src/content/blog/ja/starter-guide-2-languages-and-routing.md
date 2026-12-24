@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'ユーザーガイド2：最初の記事を書く'
 subtitle: '記事を作成し、タイトルと日付、本文を記入し、目次・タグ・コード・数式で内容を整理します。'
 description: '既定の手順での記事作成からローカルプレビューまで。対応する記事項目、Markdown と MDX、目次、タグ、検索、統計を説明します。'

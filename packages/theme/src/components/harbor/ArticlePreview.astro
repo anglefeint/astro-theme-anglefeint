@@ -18,7 +18,7 @@ const image = heroImage && blogCover(coverData, post.filePath, heroImage);
 ---
 
 <article>
-  <a class="feature" href={href}>
+  <a class="feature" href={href} target="_blank" rel="noopener">
     {
       image && (
         <img
@@ -43,7 +43,9 @@ const image = heroImage && blogCover(coverData, post.filePath, heroImage);
     }
   </div>
   <p>{description}</p>
-  <a class="read bevel" href={href}>{read}<span aria-hidden="true"> →</span></a>
+  <a class="read bevel" href={href} target="_blank" rel="noopener">
+    {read}<span aria-hidden="true"> →</span>
+  </a>
 </article>
 <style>
   article {

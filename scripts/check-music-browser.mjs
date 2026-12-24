@@ -289,12 +289,14 @@ try {
   });
   const mobile = await denied.newPage();
   await mobile.goto(`${baseURL}/zh/`);
+  await mobile.locator('.music-tab').click();
   await mobile.locator('[data-action="play"]').click();
   await mobile.waitForFunction(
     () => document.querySelector('[data-music-deck]')?.dataset.status === 'playing'
   );
   assert.equal(await mobile.locator('[data-music-deck]').getAttribute('data-collapsed'), 'true');
   await mobile.goto(`${baseURL}/removed/`);
+  await mobile.locator('.music-tab').click();
   await mobile.locator('[data-action="play"]').click();
   await mobile.waitForFunction(
     () => document.querySelector('[data-music-deck]')?.dataset.status === 'error'
@@ -360,6 +362,7 @@ try {
       () => document.querySelector('[data-music-deck]')?.dataset.collapsed === 'true'
     );
     assert.equal(await themed.locator('[data-music-deck]').getAttribute('data-collapsed'), 'true');
+    await themed.locator('.music-tab').click();
     await themed.locator('[data-action="expand"]').click();
     const bounds = await themed.locator('[data-music-deck]').boundingBox();
     assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= 391);

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Blog List und Taglisten'
 subtitle: 'Artikelanzahl, Tags, Seiteneinteilung und gemeinsame Listentexte.'
 description: 'Alle öffentlichen Listen- und Pagination-Felder, Vorgaben, Grenzen und Listenansichten.'
@@ -271,7 +271,7 @@ Leere Texte deaktivieren nichts und können leere Links oder unvollständige Bes
 
 Implementiertes Verhalten, keine neuen Felder:
 
-- Blog und Tag-Seiten zeigen auf allen Geräten Listen. Im Blog öffnet ein Klick die Vorschau und ein Doppelklick auf den Titel den Artikel in einem neuen Fenster. Die Links funktionieren ohne JavaScript.
+- Blog und Tag-Seiten zeigen auf allen Geräten Listen. Auf schmalen Bildschirmen öffnet ein Tipp auf den Beitragstitel den Artikel direkt im selben Tab. Auf breiten Bildschirmen öffnet ein Klick die Vorschau und ein Doppelklick den Artikel in einem neuen Tab. Ein Klick auf das Cover, den Titel oder den Leselink in der Vorschau öffnet den Beitrag ebenfalls in einem neuen Tab. Die Links funktionieren ohne JavaScript.
 - Wähle in der verschiebbaren Leiste oder im Menü ein Tag. Das Archiv zeigt alle Treffer der aktuellen Sprache seitenweise an. „Alle“ stellt die ursprüngliche Seite wieder her. Suche und Monatsauswahl gelten nur für die angezeigte Seite.
 - Auf Smartphones verwenden Blog und Tagverzeichnis statische Hintergründe und laden keine Animationsbilder.
 - [Bildertutorial](/de/blog/starter-guide-images/).

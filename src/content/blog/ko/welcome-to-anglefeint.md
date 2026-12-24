@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Anglefeint에 오신 것을 환영합니다'
 description: '테마를 알아보고 여덟 편의 튜토리얼로 나만의 블로그를 만듭니다.'
 pubDate: '2026-02-17'

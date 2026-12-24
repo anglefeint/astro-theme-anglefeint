@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 6：让读者留下评论'
 subtitle: '连接 Giscus，开启文章或碎片评论，并选择多语言版本是否共用讨论。'
 description: '说明 Giscus 准备、主题配置、文章讨论映射、多语言共享、碎片评论差异，以及常见配置和加载问题。'

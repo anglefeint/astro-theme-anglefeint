@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Anleitung 1: Blog installieren und eigene Angaben eintragen'
 subtitle: 'Den Blog lokal starten, persönliche Angaben ändern und den Standardablauf für Beiträge kennenlernen.'
 description: 'Von Installation und persönlichen Angaben bis zu Standardablauf, lokaler Prüfung und optionalen Sprach- und Startseiteneinstellungen.'

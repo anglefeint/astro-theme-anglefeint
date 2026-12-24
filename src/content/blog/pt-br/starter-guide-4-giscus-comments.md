@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guia 6: permitir comentários dos leitores'
 subtitle: 'Conecte Giscus, habilite comentários de artigos ou Fragments e escolha se traduções compartilham discussões.'
 description: 'Preparação do Giscus, configuração, associação de artigos, compartilhamento entre idiomas, diferenças dos Fragments e diagnóstico de carregamento.'

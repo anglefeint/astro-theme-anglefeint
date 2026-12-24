@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '配置字典：站点名称、域名、公共导航、社交和页脚'
 subtitle: '全站身份、环境覆盖、固定导航与公共链接。'
 description: '以实际代码查阅 site、social、footer 和导航文案，列出类型、默认值、限制、环境覆盖以及兼容和未生效设置。'

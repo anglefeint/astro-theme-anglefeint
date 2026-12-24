@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: 터미널 안내와 읽기 전용 리더'
 subtitle: 'About 가상 터미널의 문구 16개, 자리표시자, 설정 범위입니다.'
 description: '실제 코드를 기준으로 터미널 문구의 타입, 기본값, 자리표시자, 빈 값 대체와 적용 상태를 설명하고 현재 readerTitle 미사용을 표시합니다.'

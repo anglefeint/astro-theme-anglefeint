@@ -1,7 +1,5 @@
 import { bindRoomAtmosphere } from '../../scripts/cyber-atmosphere-lifecycle.js';
-
-// Short touch viewports include phones turned sideways.
-const compactQuery = '(max-width: 767px), (max-height: 767px) and (pointer: coarse)';
+import { compactQuery } from '../../utils/compact-viewport';
 
 interface Controller {
   pause(): void;

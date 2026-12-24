@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: virtuelles Terminal'
 subtitle: 'Befehlshinweise, Fehlertexte und schreibgeschützter Artikelreader.'
 description: 'Alle Terminaltexte mit Typen, Vorgaben, Platzhaltern, ungenutzten Feldern und festen Grenzen.'

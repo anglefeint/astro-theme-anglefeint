@@ -1,6 +1,8 @@
 ---
 import MusicMatrixEffect from './MusicMatrixEffect.astro';
 import styleUrl from '../../styles/music-deck.css?url&no-inline';
+import compactStyle from '../../styles/music-mobile.css?url&no-inline';
+import { compactQuery } from '../../utils/compact-viewport';
 import type { MusicTrack } from '../../utils/music';
 import type { Messages } from '../../i18n/messages';
 import { musicSceneStyles, type MusicScene } from './music-scenes';
@@ -13,6 +15,8 @@ interface Props {
 const { tracks, labels, scene = 'base', initiallyCollapsed = true } = Astro.props;
 const sceneStyle = musicSceneStyles[scene];
 const sceneEffect = scene === 'matrix' ? 'matrix' : undefined;
+// Touch tablets share the opaque surface, but only compact screens use the drawer.
+const opaquePlayerQuery = `${compactQuery}, (pointer: coarse)`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const resolvedTracks = tracks.map((track) => ({
   ...track,
@@ -22,7 +26,36 @@ const resolvedTracks = tracks.map((track) => ({
 
 <link rel="stylesheet" href={styleUrl} />
 {sceneStyle && <link rel="stylesheet" href={sceneStyle} />}
+<template data-music-mobile
+  ><link rel="stylesheet" media={opaquePlayerQuery} href={compactStyle} /></template
+>
+<button
+  type="button"
+  class="music-tab"
+  hidden
+  aria-expanded="false"
+  aria-controls="music-player"
+  aria-label={labels.label}
+  data-pagefind-ignore
+>
+  <svg
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9 17V5l12-2v12M9 9l12-2"></path>
+    <ellipse cx="6" cy="17.5" rx="3" ry="2.5" fill="currentColor"></ellipse>
+    <ellipse cx="18" cy="15.5" rx="3" ry="2.5" fill="currentColor"></ellipse>
+  </svg>
+</button>
 <aside
+  id="music-player"
+  data-compact-query={compactQuery}
   class="music-deck"
   data-music-deck
   data-scene={scene}
@@ -61,6 +94,27 @@ const resolvedTracks = tracks.map((track) => ({
         aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7"></path></svg
       ></button
     >
+    <button
+      type="button"
+      class="music-deck__hide"
+      data-action="hide"
+      aria-label={labels.hide}
+      disabled
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 5v14M17 6l-6 6 6 6"></path>
+      </svg>
+    </button>
   </div>
   <div class="music-deck__header">
     <p class="music-deck__eyebrow" data-eyebrow>
@@ -228,6 +282,9 @@ const resolvedTracks = tracks.map((track) => ({
 {sceneEffect === 'matrix' && <MusicMatrixEffect />}
 <script>
   import { initMusicDeck } from '../../scripts/music/controller.js';
+  import { initMobileStyle } from './music-mobile';
+  initMobileStyle();
+  document.addEventListener('astro:page-load', initMobileStyle);
   initMusicDeck();
   document.addEventListener('astro:page-load', initMusicDeck);
 </script>

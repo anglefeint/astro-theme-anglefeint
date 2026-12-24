@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'ユーザーガイド7：より多くの言語の読者に届ける'
 subtitle: '言語とホーム URL を選び、ローカライズした文面と記事・Fragments の翻訳を追加します。'
 description: '言語の有効・無効、既定言語、ホームのルート、フォールバック、新言語、記事と Fragments の翻訳の対応を実際の設定で説明します。'

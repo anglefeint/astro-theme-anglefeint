@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referencia de configuración: idiomas, direcciones y respaldo'
 subtitle: 'Registro, traducciones de interfaz y prioridades'
 description: 'Tipos, valores, restricciones y ejemplos de activación de idiomas, URLs y resolución de textos.'

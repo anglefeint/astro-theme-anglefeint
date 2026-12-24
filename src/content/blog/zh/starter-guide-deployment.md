@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 8：把博客发布到自己的域名'
 subtitle: '确认网站地址，完成本地检查和图片准备，再部署静态文件、绑定域名并核对结果。'
 description: '说明 Anglefeint 的静态部署、域名与环境覆盖、构建和图片文件、搜索及公开导出，以及可选 GA4 接入。'

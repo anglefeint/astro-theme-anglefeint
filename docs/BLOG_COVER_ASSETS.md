@@ -29,9 +29,9 @@ Output writes are atomic within the project; linked output/source paths cannot e
 
 ## Rendering and priority
 
-For each nonempty page, [HarborResults](../packages/theme/src/components/harbor/HarborResults.astro) renders the first [ArticlePreview](../packages/theme/src/components/harbor/ArticlePreview.astro) in the HTML and keeps the rest in inert templates. The [archive controller](../packages/theme/src/components/harbor/archive.ts) reuses that first preview and moves each subsequent preview into place on selection. It moves the same preview below the selected row on narrow screens. Covers use `blogCover`, lazy loading and async decoding. The harbor scene loads its own assets separately. Standalone tag pages display text rows and keep the archive results in a template for in-place filtering.
+For each nonempty page, [HarborResults](../packages/theme/src/components/harbor/HarborResults.astro) renders the first [ArticlePreview](../packages/theme/src/components/harbor/ArticlePreview.astro) in the HTML and keeps the rest in inert templates. The [archive controller](../packages/theme/src/components/harbor/archive.ts) reuses that first preview and moves each subsequent preview into place on selection. At 800px and below, CSS hides the preview before hydration and the controller detaches it until the wide layout returns. Covers use `blogCover`, lazy loading and async decoding. The harbor scene loads its own assets separately. Standalone tag pages display text rows and keep the archive results in a template for in-place filtering.
 
-博客列表首篇预览随页面 HTML 输出，其余预览选中时才从模板移入。窄屏下同一份预览移到选中行下方。独立标签页展示文字行，供博客原地筛选的预览保留在模板中。
+博客列表首篇预览随页面 HTML 输出，其余预览选中时才从模板移入。屏宽不超过 800px 时隐藏预览，点按文章行直接进入阅读页。独立标签页展示文字行，供博客原地筛选的预览保留在模板中。
 
 The package article route passes `post.filePath` to `BlogPost.astro`, which renders the primary cover with persisted srcset/sizes, reserved original dimensions and eager/high priority. The compact article monitor uses desktop 3:1 and mobile 2:1 frames with object-fit: fill, stretching the full source to the frame without cropping or letterboxing; aspect-ratio distortion is intentional. The scan reuses the selected image with a matching optional edge overlay.
 

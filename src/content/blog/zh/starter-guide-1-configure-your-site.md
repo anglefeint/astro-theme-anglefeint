@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 1：安装博客，换成自己的信息'
 subtitle: '在本地运行博客，修改自己的信息，按默认流程创建文章，再按需调整语言和首页文案。'
 description: '从安装启动到个人信息、默认创建流程和本地验证；首页文案与语言按需调整，已有项目可查看文末升级说明。'

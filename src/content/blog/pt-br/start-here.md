@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Comece aqui: guia do Anglefeint'
 description: 'Um caminho da instalação e escrita até as configurações e as ideias por trás do tema.'
 pubDate: '2026-11-17T09:01:21Z'

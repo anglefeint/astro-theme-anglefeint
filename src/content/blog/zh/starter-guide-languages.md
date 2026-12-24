@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 7：让更多语言的读者使用博客'
 subtitle: '选择语言、调整首页地址、填写本地化文案，再为文章和碎片补上译文。'
 description: '按实际配置解释语言启停、默认语言、首页路由、回退行为、新语言接入及文章和碎片的多语言关联。'

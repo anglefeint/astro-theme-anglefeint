@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：Fragments'
 subtitle: '一覧、ホームプレビュー、独立コメント、安定リンク。'
 description: 'スイッチ、ページ分割、コメント、文面、内容項目を実装に沿って調べ、有効設定と未使用項目を区別します。'
@@ -128,7 +128,7 @@ i18n: {
 | `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string、内蔵現在言語                                                                                              | ホーム下部リンク名は Fragment 見出しと組合せ。例 `viewAll: 'すべて表示'`。[ホーム文面](/ja/blog/config-home/#home-messages)。           |
 | `theme.math.enabled`                                                                                           | boolean / `true`                                                                                                  | 各ページ内容で数学 CSS を判断。例 `theme: { math: { enabled: false } }`。[数学](/ja/blog/config-article/#feature-switches)。            |
 
-Giscus の全項目は[コメント辞書](/ja/blog/config-comments/)にあります。ここは接続と差異だけで、記事 mapping を Fragment 設定と見なしません。記事の目次、OUTPUT、Red Queen は一覧を制御せず、Cards/List 切替もありません。
+Giscus の全項目は[コメント辞書](/ja/blog/config-comments/)にあります。ここは接続と差異だけで、記事 mapping を Fragment 設定と見なしません。記事の目次、OUTPUT、Red Queen は一覧を制御しません。
 
 <a id="content-fields"></a>
 

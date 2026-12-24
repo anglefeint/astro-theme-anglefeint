@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referencia de configuración: terminal'
 subtitle: 'Terminal virtual y lector de solo lectura de About'
 description: 'Tipos, valores, marcadores y límites de los textos de terminal, incluidos los campos sin uso.'

@@ -4,6 +4,8 @@ import {
   writeMusicState as defaultWriteState,
 } from './storage.js';
 import { createDeckView } from './deck-view.js';
+import { bindDeckPlacement } from './placement.js';
+import { bindMusicDrawer } from './drawer.js';
 
 export async function mountMusicDeck(
   root,
@@ -22,7 +24,7 @@ export async function mountMusicDeck(
   const saved = readMusicState(storage);
   const player = createPlayer(tracks);
   // Explicit initialization wins over viewport and saved presentation.
-  const narrowScreen = window.matchMedia('(max-width: 720px)');
+  const narrowScreen = window.matchMedia(root.dataset.compactQuery);
   const initialCollapse = root.dataset.initiallyCollapsed;
 
   const deck = initialDeck(initialCollapse, narrowScreen, saved);
@@ -51,7 +53,9 @@ export async function mountMusicDeck(
     target.addEventListener(event, handler, { signal: abort.signal });
   }
   const actions = { on, persist, renderCollapse };
+  bindDeckPlacement(root, abort.signal, () => minimize(deck, actions));
   bindControls(root, deck, { player, tracks }, actions);
+  bindMusicDrawer(root, narrowScreen, deck, { ...actions, signal: abort.signal });
   bindRestoration(
     deck,
     { player, tracks, narrowScreen, initialCollapse },
@@ -83,6 +87,14 @@ export async function mountMusicDeck(
   }
   root.addEventListener('music:destroy', dispose, { once: true });
   return dispose;
+}
+
+function minimize(deck, { renderCollapse, persist }) {
+  if (!deck.collapsed) {
+    deck.collapsed = true;
+    renderCollapse();
+    persist();
+  }
 }
 
 function subscribePlayer(player, deck, view, persist) {
@@ -154,7 +166,7 @@ function bindControls(root, deck, { player, tracks }, { on, persist, renderColla
     persist();
   });
   on(root, 'keydown', (event) => {
-    if (event.key === 'Escape' && !deck.collapsed) {
+    if (event.key === 'Escape' && !deck.collapsed && !root.dataset.drawer) {
       deck.collapsed = true;
       renderCollapse();
       expand.focus();

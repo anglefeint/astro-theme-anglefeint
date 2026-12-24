@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 4：发布一条碎片'
 subtitle: '用 Markdown 记录简短想法，添加图片或代码，再分享稳定链接；需要时开启评论。'
 description: '从开启 Fragments、创建和编辑 Markdown，到首页预览、分页分享、多语言与可选 Giscus 评论。'

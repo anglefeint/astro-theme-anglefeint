@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guia 1: instalar o blog e colocar suas informações'
 subtitle: 'Execute o blog localmente, personalize suas informações e crie artigos pelo fluxo padrão; ajuste idiomas e textos quando precisar.'
 description: 'Da instalação e das informações pessoais à criação padrão e verificação local, com opções de idiomas e instruções para atualizar projetos existentes.'

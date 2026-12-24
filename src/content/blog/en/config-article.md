@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Article Detail Pages'
 subtitle: 'Global article controls, all frontmatter fields, output labels and interaction messages.'
 description: 'Types, defaults, limits and examples for article pages, including sharing priority, compatibility-only metrics and current unsupported settings.'
@@ -44,6 +44,8 @@ theme: { toc: { enabled: false } },
 ```
 
 Third-level headings can nest under second-level headings; standalone third-level headings also become entries. Level four and deeper are excluded. Body text remains immediately visible; contents is not a loading prerequisite.
+
+Above 1300px with motion enabled, the left side initially shows only a play button. Clicking it loads the Red Queen video. The monitor collapses after one play.
 
 ## 2. Related author, attribution, share-image and comment controls
 
@@ -146,7 +148,7 @@ Active messages are conditional on their area appearing. Empty strings may clear
 | Field                | Simplified Chinese / English defaults | Purpose and limits                                                        | Status           | Member example                         |
 | -------------------- | ------------------------------------- | ------------------------------------------------------------------------- | ---------------- | -------------------------------------- |
 | `rqBadge`            | 监视器信号 / monitor feed             | Monitor badge; requires Red Queen and does not represent real monitoring. | Conditional      | `rqBadge: "monitor feed"`              |
-| `rqReplayAria`       | 重放监视器信号 / Replay monitor feed  | Monitor replay accessible name; does not change assets/playback strategy. | Conditional      | `rqReplayAria: "Replay monitor feed"`  |
+| `rqReplayAria`       | 播放监视器信号 / Play monitor feed    | Accessible name of the monitor play button                                | Conditional      | `rqReplayAria: "Play monitor feed"`    |
 | `backToTop`          | 返回顶部 / Back to top                | Back-to-top accessible name; visibility depends on scroll state.          | Conditional      | `backToTop: "Back to top"`             |
 | `toastP10`           | 语境解析 10% / context parsed 10%     | Early reading-progress toast, not AI request progress.                    | Conditional      | `toastP10: "context parsed 10%"`       |
 | `toastP30`           | 语境解析 30% / context parsed 30%     | Reading-progress toast, not semantic parsing results.                     | Conditional      | `toastP30: "context parsed 30%"`       |
@@ -233,7 +235,7 @@ Section-copy buttons attach only to body h2/h3 headings with IDs and reuse codeC
 
 ## 5. Current boundaries and verification
 
-Article pages respond to changes in the system reduced-motion preference without a reload. Enabling it makes the cover and background network static and stops/hides Red Queen; disabling it restores effects with their existing startup timing. Switching does not reset reading progress or rebind code copying, section links or image previews. No site.config switch is added.
+Article pages respond to changes in the system reduced-motion preference without a reload. Enabling it makes the cover and background network static and stops/hides Red Queen; disabling it restores the effects and leaves the monitor ready for manual playback. Switching does not reset reading progress or rebind code copying, section links or image previews. No site.config switch is added.
 
 Body and body panel appear directly and remain still. Background networks, title light bands and cover effects are independent. There are no public global AI-scene switch, body-entry duration, panel-breathing, related-count, image-preview enabled or code-copy enabled settings. Arbitrary keys do not activate them.
 

@@ -68,6 +68,21 @@ const links = tags.map(({ label, slug, count }) => ({
     user-select: none;
     cursor: grab;
   }
+  harbor-tag-strip[data-before] {
+    --fade-left: 1.25rem;
+  }
+  harbor-tag-strip[data-after] {
+    --fade-right: 1.25rem;
+  }
+  harbor-tag-strip:is([data-before], [data-after]) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--fade-left, 0px),
+      black calc(100% - var(--fade-right, 0px)),
+      transparent
+    );
+  }
   @media (max-width: 800px) {
     harbor-tag-strip {
       margin-inline-end: 1rem;

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '配置字典：搜索与内容发现'
 subtitle: '搜索入口、文章收录、语言索引与其他内容入口。'
 description: '以实际代码说明站内搜索配置、文案和单篇收录规则，区分搜索、最新文章、相关文章、标签、RSS 与机器阅读出口。'

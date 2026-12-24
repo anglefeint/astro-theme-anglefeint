@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guía 3: añadir imágenes a entradas y fragments'
 subtitle: 'Originales, portadas, archivos adaptativos e imágenes compartidas'
 description: 'Añade imágenes, prepara derivados persistentes localmente y publica todos los recursos necesarios.'

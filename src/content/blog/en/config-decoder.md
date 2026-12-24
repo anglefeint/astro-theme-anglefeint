@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Decoder'
 subtitle: 'Standalone and embedded tools, localized messages, reading cards and fixed processing limits.'
 description: 'Decoder settings and exact defaults, including all tool messages, custom reading cards and algorithm boundaries.'

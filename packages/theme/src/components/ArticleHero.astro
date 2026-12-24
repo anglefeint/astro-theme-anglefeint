@@ -16,7 +16,7 @@ const { cover, labels } = Astro.props;
           <img
             class="hero-base-image"
             {...cover}
-            sizes="(max-width: 720px) calc(100vw - 1.75rem - 2px), (max-width: 820px) calc(100vw - 3rem), 780px"
+            sizes="(max-width: 720px) calc(100vw - 1.75rem - 2px), min(100vw - 3rem, clamp(840px, min(60vw, 20vw + 594px), 1178px))"
             alt=""
             loading="eager"
             decoding="async"

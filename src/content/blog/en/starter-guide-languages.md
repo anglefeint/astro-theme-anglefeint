@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'User Guide 7: Make the Blog Available in More Languages'
 subtitle: 'Choose languages, adjust homepage addresses, provide localized text, and translate posts and fragments.'
 description: 'Language switches, default-language routing, fallback rules, new languages, and multilingual article and fragment identities.'

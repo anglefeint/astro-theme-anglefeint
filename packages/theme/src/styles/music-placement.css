@@ -1,0 +1,51 @@
+/* Share the existing controls and keep the scene's colors. */
+@media (min-width: 721px) {
+  .music-deck[data-placement='vertical'][data-collapsed='true'] {
+    flex-direction: column;
+    max-width: 54px;
+  }
+  .music-deck:is([data-placement='capsule'], [data-placement='vertical'])[data-collapsed='true'] {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 104px;
+    padding: 4px;
+    gap: 6px;
+    & :is(.music-deck__topbar, .music-deck__body, .music-deck__controls) {
+      display: contents;
+    }
+    &
+      :is(
+        .music-deck__header,
+        .music-deck__chrome,
+        .music-deck__progress,
+        [data-control-label],
+        [data-action='prev'],
+        [data-action='next'],
+        .music-deck__pause-glyph
+      ) {
+      display: none;
+    }
+    & :is([data-action='play'], [data-action='expand']) {
+      display: grid;
+      flex: 0 0 44px;
+      place-items: center;
+      box-sizing: border-box;
+      min-width: 0;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+    }
+    & .music-deck__compact-icon {
+      display: block;
+    }
+    &:is([data-status='playing'], [data-status='loading']) {
+      & .music-deck__play-glyph {
+        display: none;
+      }
+      & .music-deck__pause-glyph {
+        display: block;
+      }
+    }
+  }
+}

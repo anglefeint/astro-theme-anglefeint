@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '사용 가이드 3: 글과 Fragments에 이미지 넣기'
 subtitle: '원본을 넣고 올바른 경로를 쓴 뒤 반응형 파일을 준비하고 표지와 공유 미리보기를 설정합니다.'
 description: '글 본문, 표지, Fragments, 공유 이미지의 실제 처리 차이와 이미지 준비, Git 커밋, 배포 문제 해결을 설명합니다.'

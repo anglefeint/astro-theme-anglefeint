@@ -1,3 +1,11 @@
+/* Frame the harbor through the right window in both the scene and the exit still. */
+@media (max-width: 767px), (max-height: 767px) and (pointer: coarse) {
+  harbor-workstation,
+  body[data-room-entry='left'] .room-departure {
+    --workstation-x: 90%;
+  }
+}
+
 /* Keep the shared chrome still while both rooms travel together. */
 @media (prefers-reduced-motion: no-preference) {
   html:has(body[data-room-entry]) {
@@ -27,6 +35,9 @@
   }
   body[data-room-entry='right'] .room-departure {
     object-position: right 80%;
+  }
+  body[data-room-entry='left'] .room-departure {
+    object-position: var(--workstation-x, 50%) center;
   }
   @keyframes harbor-pan {
     from {

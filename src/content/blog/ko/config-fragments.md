@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: Fragments'
 subtitle: 'Fragment 목록, 홈 미리보기, 독립 댓글, 안정적인 링크입니다.'
 description: '실제 구현으로 Fragments 스위치, 페이지 나누기, 댓글, UI 문구, 콘텐츠 필드를 조회하고 유효·현재 미사용 설정을 구분합니다.'
@@ -128,7 +128,7 @@ i18n: {
 | `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string, 현재 언어 내장 문구                                                                                        | 홈 하단 보관함 링크 이름은 Fragment 제목도 함께 씁니다. 예: `viewAll: '전체 보기'`. [홈 문구](/ko/blog/config-home/#home-messages)를 참고하세요.                            |
 | `theme.math.enabled`                                                                                           | boolean / `true`                                                                                                   | 현재 페이지 내용에 따라 수식 스타일 필요 여부를 정합니다. 예: `theme: { math: { enabled: false } }`. [수식 스위치](/ko/blog/config-article/#feature-switches)를 참고하세요. |
 
-`theme.comments` 전체는 [Giscus 사전](/ko/blog/config-comments/)에 있습니다. 글 매핑을 Fragment 설정으로 취급하지 마세요. `theme.toc.enabled`, 글 OUTPUT, Red Queen은 목록을 제어하지 않으며 Cards/List 전환도 없습니다.
+`theme.comments` 전체는 [Giscus 사전](/ko/blog/config-comments/)에 있습니다. 글 매핑을 Fragment 설정으로 취급하지 마세요. `theme.toc.enabled`, 글 OUTPUT, Red Queen은 목록을 제어하지 않습니다.
 
 <a id="content-fields"></a>
 

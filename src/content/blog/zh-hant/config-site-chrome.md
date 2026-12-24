@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定字典：網站名稱、網域、公共導覽、社交和頁尾'
 subtitle: '全站身分、環境覆寫、固定導覽與公共連結。'
 description: '以實際程式碼查閱 site、social、footer 和導覽文字，列出型別、預設值、限制、環境覆寫以及相容和未生效設定。'

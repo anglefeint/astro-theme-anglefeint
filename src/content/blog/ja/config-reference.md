@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：変更したい項目はどこにある？'
 subtitle: 'ページ、機能、完全な設定パスから site.config の項目を探します。'
 description: '設定位置、既定値、有効状態を区別し、整理済みモジュールへの全項目索引を提供する Anglefeint 設定の総合案内。'
@@ -303,6 +303,7 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.messages.music.next`                          | [音楽プレーヤー文面](/ja/blog/config-music/#music-messages)                  |
 | `i18n.locales.<locale>.messages.music.open`                          | [音楽プレーヤー文面](/ja/blog/config-music/#music-messages)                  |
 | `i18n.locales.<locale>.messages.music.close`                         | [音楽プレーヤー文面](/ja/blog/config-music/#music-messages)                  |
+| `i18n.locales.<locale>.messages.music.hide`                          | [音楽プレーヤー文面](/ja/blog/config-music/#music-messages)                  |
 | `i18n.locales.<locale>.messages.music.progress`                      | [音楽プレーヤー文面](/ja/blog/config-music/#music-messages)                  |
 | `i18n.locales.<locale>.messages.music.volume`                        | [音楽プレーヤー文面](/ja/blog/config-music/#music-messages)                  |
 | `i18n.locales.<locale>.messages.music.queue`                         | [音楽プレーヤー文面](/ja/blog/config-music/#music-messages)                  |

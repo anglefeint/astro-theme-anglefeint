@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referencia de configuración: reproductor de música'
 subtitle: 'Lista global, textos y límites de reproducción'
 description: 'Tipos, valores, validación, carga y restauración del reproductor de música.'
@@ -80,7 +80,7 @@ tracks: [
 
 <a id="music-messages"></a>
 
-## messages.music: diecinueve textos de interfaz y accesibilidad
+## messages.music: veinte textos de interfaz y accesibilidad
 
 Prefijo completo: `i18n.locales.<locale>.messages.music.`. Todos son **string** opcionales con textos integrados/respaldo. La tabla muestra chino simplificado / inglés y ejemplos. Necesitan reproductor renderizado y estado/control correspondiente. Vacío sustituye texto sin ocultar función y puede quitar nombres accesibles útiles.
 
@@ -93,6 +93,7 @@ Prefijo completo: `i18n.locales.<locale>.messages.music.`. Todos son **string** 
 | `next`     | 下一首 / Next                                                                                                   | Nombre accesible de siguiente; visible NEXT                            | `"Pista siguiente"`                             |
 | `open`     | 展开播放器 / Open player                                                                                        | Nombre accesible de abrir plegado; visible OPEN                        | `"Abrir reproductor"`                           |
 | `close`    | 收起播放器 / Collapse player                                                                                    | Nombre accesible de plegar; visible MIN. No pausa                      | `"Contraer reproductor"`                        |
+| `hide`     | 将播放器收回侧边 / Hide player in side tab                                                                      | Nombre accesible del botón para ocultar el reproductor                 | `"Ocultar reproductor"`                         |
 | `progress` | 播放进度 / Progress                                                                                             | Nombre accesible de progreso; no cambia rango de búsqueda              | `"Progreso de reproducción"`                    |
 | `volume`   | 音量 / Volume                                                                                                   | Nombre accesible de volumen; no fija volumen inicial. Visible LVL      | `"Volumen"`                                     |
 | `queue`    | 歌单 / Playlist                                                                                                 | Nombre accesible de lista; QUEUE y SHOW/HIDE son fijos                 | `"Abrir o cerrar la lista"`                     |
@@ -155,8 +156,10 @@ Descargas remotas exigen respuesta correcta y CORS. No hay proxy, cabeceras de a
 | Atmósfera                | El framework elige Matrix/Cyber/Hacker/AI/base según página, no género musical                                                     | Sin theme.music.scene                     |
 | Animación                | Los efectos Matrix dependen de reproducción, visibilidad y plegado, respetando movimiento reducido; su fallo no debe detener audio | Sin control dedicado de efectos de música |
 
+En el móvil, toca la nota musical de la izquierda para abrir el reproductor. Se oculta al pulsar el botón derecho del panel o tras 6 segundos de inactividad. La música sigue sonando. Al abrirse, el panel recupera de localStorage la última vista elegida, Mini o completa. Los móviles y las tabletas táctiles usan un fondo opaco.
+
 sessionStorage es estado de sesión, no nube permanente ni sincronización entre pestañas. Sin guardado puede reproducir, sin garantizar restauración ni continuidad al navegar. Sin JavaScript aparece noScript y no hay interacción.
 
 Los parámetros de componente/layout `initiallyCollapsed`, `musicInitiallyCollapsed` y `scene` no son campos públicos site.config. Añadirlos bajo `theme.music` no hace nada. Las páginas estándar empiezan plegadas; el usuario expande. Los títulos no cambian la atmósfera.
 
-Los dos campos, tres campos de pista y diecinueve textos tienen consumidores. No hay ajustes extra de compatibilidad/retirados que rellenar. Arriba se distinguen nombres accesibles, inglés fijo y sesión. Vuelve al [índice](/es/blog/config-reference/).
+Los dos campos, tres campos de pista y veinte textos tienen consumidores. No hay ajustes extra de compatibilidad/retirados que rellenar. Arriba se distinguen nombres accesibles, inglés fijo y sesión. Vuelve al [índice](/es/blog/config-reference/).

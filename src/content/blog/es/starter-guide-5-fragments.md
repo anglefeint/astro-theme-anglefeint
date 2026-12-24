@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guía 4: publicar un fragment'
 subtitle: 'Notas breves con imágenes, código e identidad estable'
 description: 'Activa Fragments, crea contenido, comparte enlaces estables y configura comentarios opcionales.'

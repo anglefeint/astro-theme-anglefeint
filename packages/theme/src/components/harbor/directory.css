@@ -1,4 +1,5 @@
 body.cyber-page main.page-main:has(harbor-directory) {
+  --directory-height: max(22rem, 68dvh);
   pointer-events: none;
   box-sizing: border-box;
   width: clamp(340px, 30vw, 560px);
@@ -19,7 +20,7 @@ harbor-directory .harbor-frame {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  height: max(22rem, 68dvh);
+  height: var(--directory-height);
   padding: clamp(1.4rem, 1.65vw, 2rem);
 }
 harbor-directory :is(.directory-head, .directory-tools, .directory-tools div, label, h1) {
@@ -150,8 +151,13 @@ harbor-directory:not(:defined) :is(label, .directory-tools div) {
 }
 @media (max-width: 680px) {
   body.cyber-page main.page-main:has(harbor-directory) {
-    margin-inline: max(36px, calc(50% - 195px)) auto;
-    padding-top: calc(var(--cyber-nav-height, 90px) + 1.25rem);
-    width: min(calc(98% - 36px), 390px);
+    margin-inline: auto;
+    /* Center in the visible viewport, keeping short screens clear of the fixed header. */
+    padding-block: max(
+        calc(var(--cyber-nav-height, 56px) + 1.25rem),
+        (100dvh - var(--directory-height)) / 2
+      )
+      0;
+    width: min(var(--harbor-mobile-width), 390px);
   }
 }

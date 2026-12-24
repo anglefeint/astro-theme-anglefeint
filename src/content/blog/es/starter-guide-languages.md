@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guía 7: ofrecer el blog en más idiomas'
 subtitle: 'Idiomas activos, direcciones, textos y traducciones'
 description: 'Elige idiomas y direcciones y añade traducciones conservando el flujo predeterminado.'

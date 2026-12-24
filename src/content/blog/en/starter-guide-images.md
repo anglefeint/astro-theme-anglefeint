@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'User Guide 3: Add Images to Posts and Fragments'
 subtitle: 'Add originals, use the correct paths, prepare responsive files, and choose covers and sharing previews.'
 description: 'Understand the separate pipelines for article body images, covers, fragments and social images, including preparation, Git commits and deployment troubleshooting.'

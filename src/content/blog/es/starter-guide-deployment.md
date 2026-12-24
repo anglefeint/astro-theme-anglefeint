@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guía 8: publicar el blog en tu dominio'
 subtitle: 'Compilación estática, alojamiento y dominio público'
 description: 'Verifica el blog, despliega todos los recursos y configura dominio, estadísticas y contexto público para IA.'

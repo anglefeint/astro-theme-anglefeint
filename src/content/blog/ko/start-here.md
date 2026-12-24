@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '여기서 시작하세요: Anglefeint 가이드'
 description: '설치와 글쓰기부터 설정 참고 문서와 테마의 디자인 배경까지 이어지는 읽기 안내.'
 pubDate: '2026-11-17T09:01:21Z'

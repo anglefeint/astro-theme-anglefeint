@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: 바꾸고 싶은 항목은 어디에 있나요?'
 subtitle: '페이지, 기능, 전체 경로로 site.config 설정을 찾으세요.'
 description: 'Anglefeint 설정 참조의 시작 페이지입니다. 위치, 기본값, 적용 상태를 구분하고 정리된 모듈의 필드 인덱스를 제공합니다.'
@@ -303,6 +303,7 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.messages.music.next`                          | [음악 플레이어 문구](/ko/blog/config-music/#music-messages)                |
 | `i18n.locales.<locale>.messages.music.open`                          | [음악 플레이어 문구](/ko/blog/config-music/#music-messages)                |
 | `i18n.locales.<locale>.messages.music.close`                         | [음악 플레이어 문구](/ko/blog/config-music/#music-messages)                |
+| `i18n.locales.<locale>.messages.music.hide`                          | [음악 플레이어 문구](/ko/blog/config-music/#music-messages)                |
 | `i18n.locales.<locale>.messages.music.progress`                      | [음악 플레이어 문구](/ko/blog/config-music/#music-messages)                |
 | `i18n.locales.<locale>.messages.music.volume`                        | [음악 플레이어 문구](/ko/blog/config-music/#music-messages)                |
 | `i18n.locales.<locale>.messages.music.queue`                         | [음악 플레이어 문구](/ko/blog/config-music/#music-messages)                |

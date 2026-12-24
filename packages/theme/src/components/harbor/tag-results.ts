@@ -1,4 +1,5 @@
 import { initCyberPagination } from '../../scripts/cyber-pagination.js';
+import { savedTagPage, type ArchiveState } from './archive-history';
 
 // Reuse the tag route's rendered controls and results from the same response.
 async function loadResults(url: string, signal: AbortSignal) {
@@ -16,11 +17,20 @@ async function loadResults(url: string, signal: AbortSignal) {
 function revealTag(strip: HTMLElement, button: HTMLButtonElement) {
   const bounds = strip.getBoundingClientRect();
   const item = button.getBoundingClientRect();
-  if (item.left < bounds.left) strip.scrollBy(item.left - bounds.left, 0);
-  else if (item.right > bounds.right) strip.scrollBy(item.right - bounds.right, 0);
+  const inset = Math.min(
+    parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.25,
+    Math.max(0, (bounds.width - item.width) / 2)
+  );
+  if (item.left < bounds.left + inset) strip.scrollBy(item.left - bounds.left - inset, 0);
+  else if (item.right > bounds.right - inset) strip.scrollBy(item.right - bounds.right + inset, 0);
 }
 
-export function bindTagResults(host: HTMLElement, refresh: () => void, signal: AbortSignal) {
+export function bindTagResults(
+  host: HTMLElement,
+  refresh: (state?: ArchiveState) => void,
+  signal: AbortSignal,
+  saved?: ArchiveState
+) {
   const error = host.querySelector<HTMLElement>('[role="alert"]')!;
   const strip = host.querySelector<HTMLElement>('harbor-tag-strip');
   if (!strip) return;
@@ -38,7 +48,7 @@ export function bindTagResults(host: HTMLElement, refresh: () => void, signal: A
   let pending: AbortController | undefined;
   signal.addEventListener('abort', () => pending?.abort(), { once: true });
 
-  async function choose(url: string, paging = false) {
+  async function choose(url: string, paging = false, restore?: ArchiveState) {
     pending?.abort();
     const request = new AbortController();
     pending = request;
@@ -46,7 +56,8 @@ export function bindTagResults(host: HTMLElement, refresh: () => void, signal: A
     error.hidden = true;
     host.querySelector<HTMLElement>('#harbor-tags')?.hidePopover?.();
     host.setAttribute('aria-busy', 'true');
-    const next = tag ? await loadResults(url, request.signal).catch(() => null) : original;
+    const page = savedTagPage(url, restore);
+    const next = tag ? await loadResults(page, request.signal).catch(() => null) : original;
     if (request.signal.aborted) return;
     host.removeAttribute('aria-busy');
     if (!next) {
@@ -60,6 +71,7 @@ export function bindTagResults(host: HTMLElement, refresh: () => void, signal: A
     }
     current = next;
     active = tag;
+    host.dataset.tagPage = page;
     if (requested && !paging) {
       const slug = tags.find((choice) => choice.dataset.tagUrl === tag)?.dataset.tagSlug;
       const url = new URL(location.href);
@@ -79,7 +91,7 @@ export function bindTagResults(host: HTMLElement, refresh: () => void, signal: A
     if (selectedButton && strip) revealTag(strip, selectedButton);
     else if (!tag) strip?.scrollTo(0, 0);
     host.querySelector('input')!.value = '';
-    refresh();
+    refresh(restore);
     if (paging) next.rows.querySelector<HTMLElement>('.harbor-row')?.focus();
   }
 
@@ -108,8 +120,8 @@ export function bindTagResults(host: HTMLElement, refresh: () => void, signal: A
 
   host.addEventListener('click', onClick, { signal });
   // Resolve directory links only through the current locale's known tag routes.
-  const initial = tags.find((choice) => choice.dataset.tagSlug === requested);
-  if (initial) void choose(initial.dataset.tagUrl!);
+  const initial = tags.find((choice) => choice.dataset.tagSlug === (saved?.tag ?? requested));
+  if (initial) void choose(initial.dataset.tagUrl!, false, saved);
   pager.addEventListener('click', onClick, { signal });
   pager.addEventListener(
     'pagination-jump',

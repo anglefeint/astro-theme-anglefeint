@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'User Guide 2: Write Your First Post'
 subtitle: 'Create a post, set its title and date, write the body, and organize it with headings, tags, code and formulas.'
 description: 'Create posts using the default workflow and preview them locally; reference supported fields, Markdown and MDX, contents, tags, search and statistics.'

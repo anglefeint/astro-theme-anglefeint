@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referencia de configuración: sitio, navegación, redes y pie'
 subtitle: 'Identidad global y componentes públicos compartidos'
 description: 'Tipos, valores, entorno y límites de site, social, navegación y footer.'

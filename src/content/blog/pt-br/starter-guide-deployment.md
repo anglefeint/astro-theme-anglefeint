@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guia 8: publicar o blog no seu domínio'
 subtitle: 'Confirme o endereço público, prepare imagens e verifique o build antes de publicar arquivos estáticos e conectar o domínio.'
 description: 'Publicação estática, domínio e variáveis, arquivos de build e imagens, busca e exportações públicas, além do GA4 opcional.'

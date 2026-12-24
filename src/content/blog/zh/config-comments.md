@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '配置字典：Giscus 评论和多语言讨论共享'
 subtitle: '文章与碎片的独立开关、讨论映射、语言和共享规则。'
 description: '按实际代码查阅全部 Giscus 公共配置，说明默认值、类型、校验条件、文章译文共享和碎片评论覆盖规则。'
