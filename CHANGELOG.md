@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.51.0] - 2026-12-24
+
+[Release notes](docs/releases/0.51.0.md)
+
+- Open the music player from the left edge on phones and remember the last Mini or full view.
+- Keep archive selections on return, open desktop previews in a new tab and go straight to articles on narrow screens.
+- Give articles more room, load Red Queen on demand and keep About tools clear of the contents.
+
 ## [0.50.1] - 2026-12-24
 
 [Release notes](docs/releases/0.50.1.md)
