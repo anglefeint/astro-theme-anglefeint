@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: Giscus e discussões compartilhadas'
 subtitle: 'Comentários de publicações, traduções e fragments'
 description: 'Conexão, mapeamento, padrões, limites e compartilhamento de discussões Giscus entre idiomas.'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: Blog List e listas de tags'
 subtitle: 'Paginação, tags, textos e limites da visualização'
 description: 'Campos de listas e tags, padrões de paginação, variantes e textos compartilhados.'
@@ -271,7 +271,7 @@ Esvaziar texto não desativa funções; pode deixar links vazios ou descrições
 
 São comportamentos atuais, não novos campos:
 
-- O blog e as páginas de tags usam listas em todos os dispositivos. No blog, clique no título para ver a prévia ou clique duas vezes para abrir o artigo em outra janela. Os links funcionam sem JavaScript.
+- O blog e as páginas de tags usam listas em todos os dispositivos. Em telas estreitas, toque no título para ler o artigo na mesma aba. Em telas largas, clique no título para ver a prévia ou clique duas vezes para abrir o artigo em outra aba. Clicar na capa, no título ou no link de leitura da prévia também abre o artigo em outra aba. Os links funcionam sem JavaScript.
 - Escolha uma tag na barra deslizante ou no menu para percorrer os resultados do idioma atual sem sair do blog. A opção de exibir tudo restaura a página original. A busca e a navegação por mês valem apenas para a página exibida.
 - Em celulares, o blog e o diretório de tags usam fundos estáticos e dispensam o download dos recursos de animação.
 - [tutorial de imagens](/pt-br/blog/starter-guide-images/).

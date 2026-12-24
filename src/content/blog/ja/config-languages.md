@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：言語の有効化、URL、UI 翻訳、フォールバック'
 subtitle: '言語登録、既定言語、ページ URL、内容ごとの補完規則。'
 description: 'i18n の型、既定値、スイッチ、ホーム接頭辞、翻訳、補完チェーン、内容・SEO の範囲を実装で説明します。'

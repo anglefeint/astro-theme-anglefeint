@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Anleitung 4: Ein Fragment veröffentlichen'
 subtitle: 'Kurze Gedanken, Bilder und Code mit stabilen IDs und optionalen Kommentaren veröffentlichen.'
 description: 'Fragments aktivieren, erstellen, übersetzen und teilen; Bilder, Startseitenvorschau, Seiteneinteilung und Kommentare.'

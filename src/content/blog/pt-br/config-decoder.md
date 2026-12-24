@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: Decoder'
 subtitle: 'Textos das ferramentas, tarefas e leitura adicional'
 description: 'Campos Decoder, padrões de interface e leitura, limites de processamento e configurações antigas.'

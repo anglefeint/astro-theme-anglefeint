@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Справочник настроек: Fragments'
 subtitle: 'Список заметок, превью главной, постоянные ID и комментарии.'
 description: 'Типы, стандарты, ограничения и примеры всех настроек Fragments, сообщений и frontmatter, включая неиспользуемые поля.'
@@ -128,7 +128,7 @@ i18n: {
 | `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string, встроенный текущего языка                                                               | Доступное имя архива окна главной вместе с названием заметок; `viewAll: 'Посмотреть всё'`, [главная](/ru/blog/config-home/#home-messages)                                |
 | `theme.math.enabled`                                                                                           | boolean / `true`                                                                                | Полный список определяет нужные математические стили по текущей странице; `theme: { math: { enabled: false } }`, [математика](/ru/blog/config-article/#feature-switches) |
 
-Общие параметры `theme.comments` — в [Giscus](/ru/blog/config-comments/); здесь нужны подключение и отличия связи, а не mapping статей. `theme.toc.enabled`, OUTPUT, Red Queen и прочие функции статей списком заметок не управляют. Переключателя Cards/List Blog List у заметок нет.
+Общие параметры `theme.comments` — в [Giscus](/ru/blog/config-comments/); здесь нужны подключение и отличия связи, а не mapping статей. `theme.toc.enabled`, OUTPUT, Red Queen и прочие функции статей списком заметок не управляют.
 
 <a id="content-fields"></a>
 

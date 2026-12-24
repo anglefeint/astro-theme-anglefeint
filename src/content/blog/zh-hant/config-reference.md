@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定字典：我想改的東西在哪裡？'
 subtitle: '按頁面、功能或完整設定路徑，找到 site.config 中的設定。'
 description: 'Anglefeint 設定參考總入口，區分設定位置、預設值和生效狀態，並提供已整理模組的欄位索引。'
@@ -303,6 +303,7 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.messages.music.next`                          | [音樂播放器文字](/zh-hant/blog/config-music/#music-messages)                 |
 | `i18n.locales.<locale>.messages.music.open`                          | [音樂播放器文字](/zh-hant/blog/config-music/#music-messages)                 |
 | `i18n.locales.<locale>.messages.music.close`                         | [音樂播放器文字](/zh-hant/blog/config-music/#music-messages)                 |
+| `i18n.locales.<locale>.messages.music.hide`                          | [音樂播放器文字](/zh-hant/blog/config-music/#music-messages)                 |
 | `i18n.locales.<locale>.messages.music.progress`                      | [音樂播放器文字](/zh-hant/blog/config-music/#music-messages)                 |
 | `i18n.locales.<locale>.messages.music.volume`                        | [音樂播放器文字](/zh-hant/blog/config-music/#music-messages)                 |
 | `i18n.locales.<locale>.messages.music.queue`                         | [音樂播放器文字](/zh-hant/blog/config-music/#music-messages)                 |

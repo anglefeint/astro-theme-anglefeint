@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 2：写第一篇文章'
 subtitle: '创建文章、填写标题和日期、写正文，再用目录、标签、代码和公式组织内容。'
 description: '从按默认流程创建文章到本地预览，说明当前支持的文章字段、Markdown 与 MDX、目录、标签、搜索和统计。'

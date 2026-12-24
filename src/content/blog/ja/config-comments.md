@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：Giscus コメントと翻訳間の議論共有'
 subtitle: '記事・Fragments の独立スイッチ、議論の対応、言語と共有規則。'
 description: '全 Giscus 公開設定の既定値、型、検証条件、記事翻訳の共有、Fragments の上書き規則を実装で確認します。'

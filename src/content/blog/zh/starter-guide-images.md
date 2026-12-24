@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 3：给文章和碎片添加图片'
 subtitle: '放入原图，写对路径，准备响应式文件，再设置封面和分享预览。'
 description: '说明文章正文、封面、Fragments 和分享图的实际处理区别，以及图片准备、Git 提交和部署排错。'

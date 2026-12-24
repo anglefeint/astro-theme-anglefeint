@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: About'
 subtitle: 'Profile content, contact links, tool panels and window controls.'
 description: 'Configure About content, tool panels and effects with examples and defaults.'

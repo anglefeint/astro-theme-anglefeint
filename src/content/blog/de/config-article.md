@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Artikeldetailseite'
 subtitle: 'Funktionsschalter, 22 Beitragsfelder und Texte der Artikeloberfläche.'
 description: 'Typen, Vorgaben, Grenzen und Kompatibilitätsstatus von frontmatter, OUTPUT, Bildern und Artikelinteraktionen.'
@@ -44,6 +44,8 @@ theme: { toc: { enabled: false } },
 ```
 
 h3 können unter h2 verschachtelt oder einzeln erscheinen; tiefere Ebenen fehlen im Verzeichnis. Text erscheint weiterhin direkt und wartet nicht auf das Verzeichnis.
+
+Bei mehr als 1300px Breite und aktivierten Animationen erscheint links zunächst nur die Wiedergabetaste. Erst ein Klick lädt das Red-Queen-Video. Nach einmaliger Wiedergabe klappt der Monitor ein.
 
 ## 2. Gemeinsame Autor-, Nennungs-, Bild- und Kommentarwerte
 
@@ -143,40 +145,40 @@ Präfix `i18n.locales.<Sprachcode>.messages.blog`, optionale string-Überschreib
 
 Wirksame Texte brauchen ihren Bereich. Leer kann Labels leeren, verbirgt nicht die ganze Funktion; zugängliche Namen nicht leeren. Ungenutzte Felder haben keinen Seiteneffekt.
 
-| Feld                 | Standard vereinfachtes Chinesisch / Englisch | Wirkung und Grenzen                                          | Status            | Mitgliedsbeispiel                                |
-| -------------------- | -------------------------------------------- | ------------------------------------------------------------ | ----------------- | ------------------------------------------------ |
-| `rqBadge`            | 监视器信号 / monitor feed                    | Monitor-Badge bei Red Queen, kein echtes Monitoring          | Bedingt wirksam   | `rqBadge: "Monitorsignal"`                       |
-| `rqReplayAria`       | 重放监视器信号 / Replay monitor feed         | Replay-Knopfname ohne Material-/Strategiewechsel             | Bedingt wirksam   | `rqReplayAria: "Monitorsignal erneut abspielen"` |
-| `backToTop`          | 返回顶部 / Back to top                       | Nach-oben-Name, sichtbar nach Scrollzustand                  | Bedingt wirksam   | `backToTop: "Nach oben"`                         |
-| `toastP10`           | 语境解析 10% / context parsed 10%            | Früher Lesehinweis, kein KI-Fortschritt                      | Bedingt wirksam   | `toastP10: "Kontext analysiert: 10 %"`           |
-| `toastP30`           | 语境解析 30% / context parsed 30%            | Lesehinweis, kein Semantikergebnis                           | Bedingt wirksam   | `toastP30: "Kontext analysiert: 30 %"`           |
-| `toastP60`           | 推理稳定 60% / inference stable 60%          | Lesehinweis, kein Modellzustand                              | Bedingt wirksam   | `toastP60: "Analyse stabil: 60 %"`               |
-| `toastDone`          | 输出完成 / output finalized                  | Leseabschluss, keine Erzeugungs-/Validierungsgarantie        | Bedingt wirksam   | `toastDone: "Ausgabe abgeschlossen"`             |
-| `metaPublished`      | 发布 / published                             | Veröffentlichungslabel, keine Datumsänderung                 | Bedingt wirksam   | `metaPublished: "Veröffentlicht"`                |
-| `metaAuthor`         | 作者 / by                                    | Autorenlabel, kein Wertwechsel                               | Bedingt wirksam   | `metaAuthor: "Autor"`                            |
-| `metaUpdated`        | 更新 / updated                               | Aktualisierungslabel nur mit updatedDate                     | Bedingt wirksam   | `metaUpdated: "Aktualisiert"`                    |
-| `systemStatusAria`   | 模型状态 / Model status                      | Zugänglicher Titelstatusname mit mindestens einem Statusfeld | Bedingt wirksam   | `systemStatusAria: "Modellstatus"`               |
-| `systemModelLabel`   | 模型 / model                                 | Modelllabel mit aiModel, auch OUTPUT                         | Bedingt wirksam   | `systemModelLabel: "Modell"`                     |
-| `systemModeLabel`    | 模式 / mode                                  | Moduslabel mit aiMode                                        | Bedingt wirksam   | `systemModeLabel: "Modus"`                       |
-| `systemStateLabel`   | 状态 / state                                 | Statuslabel mit aiState                                      | Bedingt wirksam   | `systemStateLabel: "Status"`                     |
-| `promptContextLabel` | 语境 / Context                               | Kontextlabel mit nichtleerem Kontext                         | Bedingt wirksam   | `promptContextLabel: "Kontext"`                  |
-| `heroMonitor`        | 神经监视器 / neural monitor                  | Titelbild-Monitor mit heroImage                              | Bedingt wirksam   | `heroMonitor: "Neuronaler Monitor"`              |
-| `heroSignalSync`     | 信号同步中 / signal sync active              | Statische Titelbildmarkierung, keine Synchronabfrage         | Bedingt wirksam   | `heroSignalSync: "Signal wird synchronisiert"`   |
-| `heroModelOnline`    | 模型在线 / model online                      | Statische Titelbildmarkierung, keine Dienstabfrage           | Bedingt wirksam   | `heroModelOnline: "Modell online"`               |
-| `toc`                | 文章目录 / On this page                      | Verzeichnisname bei aktivem Verzeichnis und Überschriften    | Bedingt wirksam   | `toc: "Artikelverzeichnis"`                      |
-| `responseOutput`     | 输出 / Output                                | Name der OUTPUT-Leiste, kein Inhaltswechsel                  | Bedingt wirksam   | `responseOutput: "Ausgabe"`                      |
-| `statsWords`         | 词 / words                                   | Zähllabel ohne Zahlenänderung                                | Bedingt wirksam   | `statsWords: "Wörter"`                           |
-| `statsTokens`        | 令牌 / tokens                                | Tokenlabel ohne Schätzungsänderung                           | Bedingt wirksam   | `statsTokens: "Tokens"`                          |
-| `copySectionLink`    | 复制本节链接 / Copy section link             | h2/h3-Linkkopiername ohne Ankeralgorithmuswechsel            | Bedingt wirksam   | `copySectionLink: "Abschnittslink kopieren"`     |
-| `regenerate`         | 重播扫描 / Replay scan                       | Scan-Replaytext, nur visueller Effekt                        | Bedingt wirksam   | `regenerate: "Scan wiederholen"`                 |
-| `relatedAria`        | 相关文章 / Related posts                     | Zugänglicher Empfehlungsname bei anderen Artikeln            | Bedingt wirksam   | `relatedAria: "Ähnliche Artikel"`                |
-| `related`            | 相关文章 / Related                           | Empfehlungsüberschrift ohne Algorithmuswechsel               | Bedingt wirksam   | `related: "Ähnliche Artikel"`                    |
-| `backToBlogAria`     | 返回博客 / Back to blog                      | Zugänglicher Zurück-zum-Blog-Name                            | Bedingt wirksam   | `backToBlogAria: "Zurück zum Blog"`              |
-| `backToBlog`         | 返回博客 / Back to blog                      | Sichtbarer Bloglink ohne Zielwechsel                         | Bedingt wirksam   | `backToBlog: "Zurück zum Blog"`                  |
-| `comments`           | 评论 / Comments                              | Zugänglicher Kommentarname bei gültiger Einrichtung          | Bedingt wirksam   | `comments: "Kommentare"`                         |
-| `metaReadMinutes`    | 分钟阅读 / min read                          | Derzeit ungenutzt, stellt Lesedauer nicht wieder her         | Derzeit ungenutzt | `metaReadMinutes: "Minuten Lesezeit"`            |
-| `latencyLabel`       | 延迟估计 / latency est                       | Derzeit ungenutzt, stellt Latenz nicht wieder her            | Derzeit ungenutzt | `latencyLabel: "Geschätzte Latenz"`              |
-| `confidenceLabel`    | 置信度 / confidence                          | Derzeit ungenutzt, stellt Konfidenz nicht wieder her         | Derzeit ungenutzt | `confidenceLabel: "Konfidenz"`                   |
+| Feld                 | Standard vereinfachtes Chinesisch / Englisch | Wirkung und Grenzen                                          | Status            | Mitgliedsbeispiel                              |
+| -------------------- | -------------------------------------------- | ------------------------------------------------------------ | ----------------- | ---------------------------------------------- |
+| `rqBadge`            | 监视器信号 / monitor feed                    | Monitor-Badge bei Red Queen, kein echtes Monitoring          | Bedingt wirksam   | `rqBadge: "Monitorsignal"`                     |
+| `rqReplayAria`       | 播放监视器信号 / Play monitor feed           | Zugänglicher Name der Wiedergabetaste am Monitor             | Bedingt wirksam   | `rqReplayAria: "Monitorsignal abspielen"`      |
+| `backToTop`          | 返回顶部 / Back to top                       | Nach-oben-Name, sichtbar nach Scrollzustand                  | Bedingt wirksam   | `backToTop: "Nach oben"`                       |
+| `toastP10`           | 语境解析 10% / context parsed 10%            | Früher Lesehinweis, kein KI-Fortschritt                      | Bedingt wirksam   | `toastP10: "Kontext analysiert: 10 %"`         |
+| `toastP30`           | 语境解析 30% / context parsed 30%            | Lesehinweis, kein Semantikergebnis                           | Bedingt wirksam   | `toastP30: "Kontext analysiert: 30 %"`         |
+| `toastP60`           | 推理稳定 60% / inference stable 60%          | Lesehinweis, kein Modellzustand                              | Bedingt wirksam   | `toastP60: "Analyse stabil: 60 %"`             |
+| `toastDone`          | 输出完成 / output finalized                  | Leseabschluss, keine Erzeugungs-/Validierungsgarantie        | Bedingt wirksam   | `toastDone: "Ausgabe abgeschlossen"`           |
+| `metaPublished`      | 发布 / published                             | Veröffentlichungslabel, keine Datumsänderung                 | Bedingt wirksam   | `metaPublished: "Veröffentlicht"`              |
+| `metaAuthor`         | 作者 / by                                    | Autorenlabel, kein Wertwechsel                               | Bedingt wirksam   | `metaAuthor: "Autor"`                          |
+| `metaUpdated`        | 更新 / updated                               | Aktualisierungslabel nur mit updatedDate                     | Bedingt wirksam   | `metaUpdated: "Aktualisiert"`                  |
+| `systemStatusAria`   | 模型状态 / Model status                      | Zugänglicher Titelstatusname mit mindestens einem Statusfeld | Bedingt wirksam   | `systemStatusAria: "Modellstatus"`             |
+| `systemModelLabel`   | 模型 / model                                 | Modelllabel mit aiModel, auch OUTPUT                         | Bedingt wirksam   | `systemModelLabel: "Modell"`                   |
+| `systemModeLabel`    | 模式 / mode                                  | Moduslabel mit aiMode                                        | Bedingt wirksam   | `systemModeLabel: "Modus"`                     |
+| `systemStateLabel`   | 状态 / state                                 | Statuslabel mit aiState                                      | Bedingt wirksam   | `systemStateLabel: "Status"`                   |
+| `promptContextLabel` | 语境 / Context                               | Kontextlabel mit nichtleerem Kontext                         | Bedingt wirksam   | `promptContextLabel: "Kontext"`                |
+| `heroMonitor`        | 神经监视器 / neural monitor                  | Titelbild-Monitor mit heroImage                              | Bedingt wirksam   | `heroMonitor: "Neuronaler Monitor"`            |
+| `heroSignalSync`     | 信号同步中 / signal sync active              | Statische Titelbildmarkierung, keine Synchronabfrage         | Bedingt wirksam   | `heroSignalSync: "Signal wird synchronisiert"` |
+| `heroModelOnline`    | 模型在线 / model online                      | Statische Titelbildmarkierung, keine Dienstabfrage           | Bedingt wirksam   | `heroModelOnline: "Modell online"`             |
+| `toc`                | 文章目录 / On this page                      | Verzeichnisname bei aktivem Verzeichnis und Überschriften    | Bedingt wirksam   | `toc: "Artikelverzeichnis"`                    |
+| `responseOutput`     | 输出 / Output                                | Name der OUTPUT-Leiste, kein Inhaltswechsel                  | Bedingt wirksam   | `responseOutput: "Ausgabe"`                    |
+| `statsWords`         | 词 / words                                   | Zähllabel ohne Zahlenänderung                                | Bedingt wirksam   | `statsWords: "Wörter"`                         |
+| `statsTokens`        | 令牌 / tokens                                | Tokenlabel ohne Schätzungsänderung                           | Bedingt wirksam   | `statsTokens: "Tokens"`                        |
+| `copySectionLink`    | 复制本节链接 / Copy section link             | h2/h3-Linkkopiername ohne Ankeralgorithmuswechsel            | Bedingt wirksam   | `copySectionLink: "Abschnittslink kopieren"`   |
+| `regenerate`         | 重播扫描 / Replay scan                       | Scan-Replaytext, nur visueller Effekt                        | Bedingt wirksam   | `regenerate: "Scan wiederholen"`               |
+| `relatedAria`        | 相关文章 / Related posts                     | Zugänglicher Empfehlungsname bei anderen Artikeln            | Bedingt wirksam   | `relatedAria: "Ähnliche Artikel"`              |
+| `related`            | 相关文章 / Related                           | Empfehlungsüberschrift ohne Algorithmuswechsel               | Bedingt wirksam   | `related: "Ähnliche Artikel"`                  |
+| `backToBlogAria`     | 返回博客 / Back to blog                      | Zugänglicher Zurück-zum-Blog-Name                            | Bedingt wirksam   | `backToBlogAria: "Zurück zum Blog"`            |
+| `backToBlog`         | 返回博客 / Back to blog                      | Sichtbarer Bloglink ohne Zielwechsel                         | Bedingt wirksam   | `backToBlog: "Zurück zum Blog"`                |
+| `comments`           | 评论 / Comments                              | Zugänglicher Kommentarname bei gültiger Einrichtung          | Bedingt wirksam   | `comments: "Kommentare"`                       |
+| `metaReadMinutes`    | 分钟阅读 / min read                          | Derzeit ungenutzt, stellt Lesedauer nicht wieder her         | Derzeit ungenutzt | `metaReadMinutes: "Minuten Lesezeit"`          |
+| `latencyLabel`       | 延迟估计 / latency est                       | Derzeit ungenutzt, stellt Latenz nicht wieder her            | Derzeit ungenutzt | `latencyLabel: "Geschätzte Latenz"`            |
+| `confidenceLabel`    | 置信度 / confidence                          | Derzeit ungenutzt, stellt Konfidenz nicht wieder her         | Derzeit ungenutzt | `confidenceLabel: "Konfidenz"`                 |
 
 Status-, Titelbild- und Scrollhinweise dienen der Atmosphäre, nicht echtem KI-Onlinestatus, Netzwerksynchronisation oder Genauigkeitsmessung. regenerate spielt nur Scan-Effekte ab, schreibt keinen Artikel um und ruft keine KI auf.
 
@@ -233,7 +235,7 @@ Abschnittslinks bekommen nur h2/h3 mit id. Erfolg/Fehler teilen codeCopy.copied/
 
 ## 5. Konfigurationsgrenzen und Prüfung
 
-Beitragsseiten reagieren ohne Neuladen auf Änderungen der systemweiten Einstellung für reduzierte Bewegung. Aktiviert bleiben Cover und Hintergrundnetz statisch und Red Queen stoppt und wird ausgeblendet. Nach dem Deaktivieren starten die Effekte wieder mit dem bisherigen Zeitablauf. Lesefortschritt, Code-Kopieren, Abschnittslinks und Bildvorschau werden nicht zurückgesetzt oder neu gebunden. Es gibt keinen neuen site.config-Schalter.
+Beitragsseiten reagieren ohne Neuladen auf Änderungen der systemweiten Einstellung für reduzierte Bewegung. Aktiviert bleiben Cover und Hintergrundnetz statisch und Red Queen stoppt und wird ausgeblendet. Nach dem Deaktivieren kehren die Effekte zurück. Der Monitor wartet auf einen Klick. Lesefortschritt, Code-Kopieren, Abschnittslinks und Bildvorschau werden nicht zurückgesetzt oder neu gebunden. Es gibt keinen neuen site.config-Schalter.
 
 Text und Panel erscheinen direkt und bleiben still. Netz, Titellichtband und Titelbildeffekte sind unabhängig. Keine öffentlichen Felder für globalen AI-Theme-Wechsel, Texteingangsdauer, Panelatmen, Empfehlungsanzahl, Bildvorschau-enabled oder Codecopy-enabled. Erfunden gleichnamige Schlüssel wirken nicht.
 

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Anglefeint へようこそ'
 description: 'テーマを知り、8 本のチュートリアルで自分のブログを作ります。'
 pubDate: '2026-02-17'

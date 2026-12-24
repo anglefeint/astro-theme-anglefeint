@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定字典：首頁'
 subtitle: '查詢首頁標題、介紹、最新文章、提示文字、寬屏終端機和點選穿越的實際設定。'
 description: '首頁設定欄位的型別、主題預設值、生效範圍、限制和可合併範例，並說明共享設定和目前沒有提供的開關。'

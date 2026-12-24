@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定字典：Fragments'
 subtitle: '碎片列表、首頁預覽、獨立評論與穩定連結。'
 description: '依實際實作查閱 Fragments 開關、分頁、評論、介面文字和內容欄位，區分有效設定與目前未使用欄位。'
@@ -128,7 +128,7 @@ i18n: {
 | `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string，內建目前語言文字                                                             | 首頁視窗底部歸檔連結的無障礙名稱還會結合碎片標題；如 `viewAll: '查看全部'`，見[首頁文字](/zh-hant/blog/config-home/#home-messages)                                 |
 | `theme.math.enabled`                                                                                           | boolean / `true`                                                                     | 完整列表按目前頁內容決定是否需要數學樣式；如 `theme: { math: { enabled: false } }`，見[數學開關](/zh-hant/blog/config-article/#feature-switches)                   |
 
-`theme.comments` 的完整公共參數見[Giscus 評論字典](/zh-hant/blog/config-comments/)；本篇明確列出碎片需要的連線欄位和綁定差異，不把文章的映射設定當成碎片設定。`theme.toc.enabled`、文章 OUTPUT、Red Queen 等文章功能不控制碎片列表；碎片也沒有 Blog List 的 Cards/List 切換。
+`theme.comments` 的完整公共參數見[Giscus 評論字典](/zh-hant/blog/config-comments/)；本篇明確列出碎片需要的連線欄位和綁定差異，不把文章的映射設定當成碎片設定。`theme.toc.enabled`、文章 OUTPUT、Red Queen 等文章功能不控制碎片列表。
 
 <a id="content-fields"></a>
 

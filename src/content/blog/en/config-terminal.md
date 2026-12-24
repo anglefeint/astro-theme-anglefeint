@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Terminal Prompts and Read-Only Reader'
 subtitle: 'Sixteen About terminal messages, placeholders and configuration boundaries.'
 description: 'Types, defaults, placeholders, empty-value fallback and current usage of terminal text, including unused readerTitle.'

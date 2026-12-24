@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: 글 상세 페이지'
 subtitle: '전역 스위치, 글 필드, UI 문구를 구분하고 목차, 수식, 모니터, OUTPUT, 읽기 상호작용을 조회합니다.'
 description: '글 상세 설정의 타입, 기본값, 역할, 제한과 frontmatter의 호환·현재 미사용 필드를 빠짐없이 설명합니다.'
@@ -44,6 +44,8 @@ theme: { toc: { enabled: false } },
 ```
 
 3단계는 2단계 아래 중첩하며 독립 3단계도 항목이 됩니다. 4단계 이하는 제외입니다. 본문은 바로 나타나며 목차 로드를 기다리지 않습니다.
+
+화면 너비가 1300px를 넘고 애니메이션이 켜져 있으면 왼쪽에 재생 버튼만 표시됩니다. 클릭하면 Red Queen 영상을 불러오고 한 번 재생한 뒤 모니터가 자동으로 접힙니다.
 
 ## 2. 작성자·크레딧·공유 이미지·댓글의 연결 설정
 
@@ -143,40 +145,40 @@ aiState: 'edited'
 
 유효 문구는 해당 영역이 있어야 하는 조건부 적용입니다. 빈 문자열은 라벨만 비울 수 있고 기능을 숨기지 않습니다. 접근성 이름은 비우지 마세요. 미사용 필드는 효과가 없습니다.
 
-| 필드                 | 중국어 간체 기본값 / 영어 기본값     | 역할·제한                                                   | 상태        | 한국어 멤버 예시                        |
-| -------------------- | ------------------------------------ | ----------------------------------------------------------- | ----------- | --------------------------------------- |
-| `rqBadge`            | 监视器信号 / monitor feed            | Red Queen이 켜졌을 때 모니터 배지이며 실제 감시가 아닙니다. | 조건부 적용 | `rqBadge: "모니터 신호"`                |
-| `rqReplayAria`       | 重放监视器信号 / Replay monitor feed | 모니터 재생 버튼 이름이며 자원·재생 전략은 안 바꿉니다.     | 조건부 적용 | `rqReplayAria: "모니터 신호 다시 재생"` |
-| `backToTop`          | 返回顶部 / Back to top               | 스크롤 상태에 따른 맨 위로 버튼 이름입니다.                 | 조건부 적용 | `backToTop: "맨 위로"`                  |
-| `toastP10`           | 语境解析 10% / context parsed 10%    | 읽기 초기 안내이며 AI 요청 진행이 아닙니다.                 | 조건부 적용 | `toastP10: "맥락 분석 10%"`             |
-| `toastP30`           | 语境解析 30% / context parsed 30%    | 읽기 진행 안내이며 의미 분석 결과가 아닙니다.               | 조건부 적용 | `toastP30: "맥락 분석 30%"`             |
-| `toastP60`           | 推理稳定 60% / inference stable 60%  | 읽기 진행 안내이며 모델 추론 상태가 아닙니다.               | 조건부 적용 | `toastP60: "추론 안정화 60%"`           |
-| `toastDone`          | 输出完成 / output finalized          | 읽기 완료 안내이며 생성·검증 완료의 증거가 아닙니다.        | 조건부 적용 | `toastDone: "출력 완료"`                |
-| `metaPublished`      | 发布 / published                     | 게시일 앞 라벨이며 날짜는 안 바꿉니다.                      | 조건부 적용 | `metaPublished: "게시"`                 |
-| `metaAuthor`         | 作者 / by                            | 작성자 라벨이며 값은 안 바꿉니다.                           | 조건부 적용 | `metaAuthor: "작성자"`                  |
-| `metaUpdated`        | 更新 / updated                       | updatedDate가 있을 때 수정일 라벨입니다.                    | 조건부 적용 | `metaUpdated: "업데이트"`               |
-| `systemStatusAria`   | 模型状态 / Model status              | 상태 필드가 하나 이상일 때 제목 상태 영역 이름입니다.       | 조건부 적용 | `systemStatusAria: "모델 상태"`         |
-| `systemModelLabel`   | 模型 / model                         | aiModel이 있을 때 모델 라벨이며 OUTPUT에도 씁니다.          | 조건부 적용 | `systemModelLabel: "모델"`              |
-| `systemModeLabel`    | 模式 / mode                          | aiMode가 있을 때 모드 라벨입니다.                           | 조건부 적용 | `systemModeLabel: "모드"`               |
-| `systemStateLabel`   | 状态 / state                         | aiState가 있을 때 상태 라벨입니다.                          | 조건부 적용 | `systemStateLabel: "상태"`              |
-| `promptContextLabel` | 语境 / Context                       | 비어 있지 않은 맥락 앞 라벨입니다.                          | 조건부 적용 | `promptContextLabel: "맥락"`            |
-| `heroMonitor`        | 神经监视器 / neural monitor          | heroImage가 있을 때 표지 모니터 문구입니다.                 | 조건부 적용 | `heroMonitor: "신경망 모니터"`          |
-| `heroSignalSync`     | 信号同步中 / signal sync active      | 고정 장식 동기화 문구이며 실제 상태 조회가 아닙니다.        | 조건부 적용 | `heroSignalSync: "신호 동기화 중"`      |
-| `heroModelOnline`    | 模型在线 / model online              | 고정 장식 모델 문구이며 서비스 조회가 아닙니다.             | 조건부 적용 | `heroModelOnline: "모델 온라인"`        |
-| `toc`                | 文章目录 / On this page              | 목차가 켜지고 제목이 있을 때 이름입니다.                    | 조건부 적용 | `toc: "글 목차"`                        |
-| `responseOutput`     | 输出 / Output                        | 본문 OUTPUT 이름이며 본문을 제어하지 않습니다.              | 조건부 적용 | `responseOutput: "출력"`                |
-| `statsWords`         | 词 / words                           | 단어·문자 수 라벨이며 값은 안 바꿉니다.                     | 조건부 적용 | `statsWords: "단어"`                    |
-| `statsTokens`        | 令牌 / tokens                        | tokens 라벨이며 추정은 안 바꿉니다.                         | 조건부 적용 | `statsTokens: "토큰"`                   |
-| `copySectionLink`    | 复制本节链接 / Copy section link     | 본문 h2／h3 링크 복사 이름이며 앵커 알고리즘은 안 바꿉니다. | 조건부 적용 | `copySectionLink: "이 절 링크 복사"`    |
-| `regenerate`         | 重播扫描 / Replay scan               | 스캔 재생 버튼 문구이며 시각 효과만 실행합니다.             | 조건부 적용 | `regenerate: "스캔 다시 재생"`          |
-| `relatedAria`        | 相关文章 / Related posts             | 다른 글이 있을 때 관련 글 접근성 이름입니다.                | 조건부 적용 | `relatedAria: "관련 글"`                |
-| `related`            | 相关文章 / Related                   | 관련 글 제목이며 알고리즘을 제어하지 않습니다.              | 조건부 적용 | `related: "관련 글"`                    |
-| `backToBlogAria`     | 返回博客 / Back to blog              | 블로그로 돌아가기의 접근성 이름입니다.                      | 조건부 적용 | `backToBlogAria: "블로그로 돌아가기"`   |
-| `backToBlog`         | 返回博客 / Back to blog              | 블로그 링크의 가시 문구이며 목적지는 유지합니다.            | 조건부 적용 | `backToBlog: "블로그로 돌아가기"`       |
-| `comments`           | 评论 / Comments                      | 유효한 글 댓글 설정이 있을 때 영역 이름입니다.              | 조건부 적용 | `comments: "댓글"`                      |
-| `metaReadMinutes`    | 分钟阅读 / min read                  | 현재 미사용이며 읽기 시간을 복구하지 않습니다.              | 현재 미사용 | `metaReadMinutes: "분 읽기"`            |
-| `latencyLabel`       | 延迟估计 / latency est               | 현재 미사용이며 지연을 복구하지 않습니다.                   | 현재 미사용 | `latencyLabel: "예상 지연"`             |
-| `confidenceLabel`    | 置信度 / confidence                  | 현재 미사용이며 신뢰도를 복구하지 않습니다.                 | 현재 미사용 | `confidenceLabel: "신뢰도"`             |
+| 필드                 | 중국어 간체 기본값 / 영어 기본값    | 역할·제한                                                   | 상태        | 한국어 멤버 예시                      |
+| -------------------- | ----------------------------------- | ----------------------------------------------------------- | ----------- | ------------------------------------- |
+| `rqBadge`            | 监视器信号 / monitor feed           | Red Queen이 켜졌을 때 모니터 배지이며 실제 감시가 아닙니다. | 조건부 적용 | `rqBadge: "모니터 신호"`              |
+| `rqReplayAria`       | 播放监视器信号 / Play monitor feed  | 모니터 재생 버튼의 접근성 이름                              | 조건부 적용 | `rqReplayAria: "모니터 피드 재생"`    |
+| `backToTop`          | 返回顶部 / Back to top              | 스크롤 상태에 따른 맨 위로 버튼 이름입니다.                 | 조건부 적용 | `backToTop: "맨 위로"`                |
+| `toastP10`           | 语境解析 10% / context parsed 10%   | 읽기 초기 안내이며 AI 요청 진행이 아닙니다.                 | 조건부 적용 | `toastP10: "맥락 분석 10%"`           |
+| `toastP30`           | 语境解析 30% / context parsed 30%   | 읽기 진행 안내이며 의미 분석 결과가 아닙니다.               | 조건부 적용 | `toastP30: "맥락 분석 30%"`           |
+| `toastP60`           | 推理稳定 60% / inference stable 60% | 읽기 진행 안내이며 모델 추론 상태가 아닙니다.               | 조건부 적용 | `toastP60: "추론 안정화 60%"`         |
+| `toastDone`          | 输出完成 / output finalized         | 읽기 완료 안내이며 생성·검증 완료의 증거가 아닙니다.        | 조건부 적용 | `toastDone: "출력 완료"`              |
+| `metaPublished`      | 发布 / published                    | 게시일 앞 라벨이며 날짜는 안 바꿉니다.                      | 조건부 적용 | `metaPublished: "게시"`               |
+| `metaAuthor`         | 作者 / by                           | 작성자 라벨이며 값은 안 바꿉니다.                           | 조건부 적용 | `metaAuthor: "작성자"`                |
+| `metaUpdated`        | 更新 / updated                      | updatedDate가 있을 때 수정일 라벨입니다.                    | 조건부 적용 | `metaUpdated: "업데이트"`             |
+| `systemStatusAria`   | 模型状态 / Model status             | 상태 필드가 하나 이상일 때 제목 상태 영역 이름입니다.       | 조건부 적용 | `systemStatusAria: "모델 상태"`       |
+| `systemModelLabel`   | 模型 / model                        | aiModel이 있을 때 모델 라벨이며 OUTPUT에도 씁니다.          | 조건부 적용 | `systemModelLabel: "모델"`            |
+| `systemModeLabel`    | 模式 / mode                         | aiMode가 있을 때 모드 라벨입니다.                           | 조건부 적용 | `systemModeLabel: "모드"`             |
+| `systemStateLabel`   | 状态 / state                        | aiState가 있을 때 상태 라벨입니다.                          | 조건부 적용 | `systemStateLabel: "상태"`            |
+| `promptContextLabel` | 语境 / Context                      | 비어 있지 않은 맥락 앞 라벨입니다.                          | 조건부 적용 | `promptContextLabel: "맥락"`          |
+| `heroMonitor`        | 神经监视器 / neural monitor         | heroImage가 있을 때 표지 모니터 문구입니다.                 | 조건부 적용 | `heroMonitor: "신경망 모니터"`        |
+| `heroSignalSync`     | 信号同步中 / signal sync active     | 고정 장식 동기화 문구이며 실제 상태 조회가 아닙니다.        | 조건부 적용 | `heroSignalSync: "신호 동기화 중"`    |
+| `heroModelOnline`    | 模型在线 / model online             | 고정 장식 모델 문구이며 서비스 조회가 아닙니다.             | 조건부 적용 | `heroModelOnline: "모델 온라인"`      |
+| `toc`                | 文章目录 / On this page             | 목차가 켜지고 제목이 있을 때 이름입니다.                    | 조건부 적용 | `toc: "글 목차"`                      |
+| `responseOutput`     | 输出 / Output                       | 본문 OUTPUT 이름이며 본문을 제어하지 않습니다.              | 조건부 적용 | `responseOutput: "출력"`              |
+| `statsWords`         | 词 / words                          | 단어·문자 수 라벨이며 값은 안 바꿉니다.                     | 조건부 적용 | `statsWords: "단어"`                  |
+| `statsTokens`        | 令牌 / tokens                       | tokens 라벨이며 추정은 안 바꿉니다.                         | 조건부 적용 | `statsTokens: "토큰"`                 |
+| `copySectionLink`    | 复制本节链接 / Copy section link    | 본문 h2／h3 링크 복사 이름이며 앵커 알고리즘은 안 바꿉니다. | 조건부 적용 | `copySectionLink: "이 절 링크 복사"`  |
+| `regenerate`         | 重播扫描 / Replay scan              | 스캔 재생 버튼 문구이며 시각 효과만 실행합니다.             | 조건부 적용 | `regenerate: "스캔 다시 재생"`        |
+| `relatedAria`        | 相关文章 / Related posts            | 다른 글이 있을 때 관련 글 접근성 이름입니다.                | 조건부 적용 | `relatedAria: "관련 글"`              |
+| `related`            | 相关文章 / Related                  | 관련 글 제목이며 알고리즘을 제어하지 않습니다.              | 조건부 적용 | `related: "관련 글"`                  |
+| `backToBlogAria`     | 返回博客 / Back to blog             | 블로그로 돌아가기의 접근성 이름입니다.                      | 조건부 적용 | `backToBlogAria: "블로그로 돌아가기"` |
+| `backToBlog`         | 返回博客 / Back to blog             | 블로그 링크의 가시 문구이며 목적지는 유지합니다.            | 조건부 적용 | `backToBlog: "블로그로 돌아가기"`     |
+| `comments`           | 评论 / Comments                     | 유효한 글 댓글 설정이 있을 때 영역 이름입니다.              | 조건부 적용 | `comments: "댓글"`                    |
+| `metaReadMinutes`    | 分钟阅读 / min read                 | 현재 미사용이며 읽기 시간을 복구하지 않습니다.              | 현재 미사용 | `metaReadMinutes: "분 읽기"`          |
+| `latencyLabel`       | 延迟估计 / latency est              | 현재 미사용이며 지연을 복구하지 않습니다.                   | 현재 미사용 | `latencyLabel: "예상 지연"`           |
+| `confidenceLabel`    | 置信度 / confidence                 | 현재 미사용이며 신뢰도를 복구하지 않습니다.                 | 현재 미사용 | `confidenceLabel: "신뢰도"`           |
 
 상태·표지·스크롤 안내는 분위기이며 실제 모델 온라인·동기화·정확도 검사가 아닙니다. regenerate는 스캔 효과만 재생하며 글을 쓰거나 AI를 요청하지 않습니다.
 
@@ -233,7 +235,7 @@ i18n: {
 
 ## 5. 현재 범위와 확인
 
-글 페이지는 새로고침 없이 시스템의 동작 줄이기 설정 변경에 반응합니다. 켜면 표지와 배경 네트워크가 정지 상태가 되고 Red Queen은 멈추고 숨겨집니다. 끄면 기존 시작 타이밍으로 효과를 복원합니다. 읽기 진행률을 초기화하거나 코드 복사, 절 링크, 이미지 미리보기를 다시 연결하지 않습니다. 새로운 site.config 스위치는 없습니다.
+글 페이지는 새로고침 없이 시스템의 동작 줄이기 설정 변경에 반응합니다. 켜면 표지와 배경 네트워크가 정지 상태가 되고 Red Queen은 멈추고 숨겨집니다. 끄면 효과가 돌아오고 모니터는 재생 버튼을 누를 때까지 대기합니다. 읽기 진행률을 초기화하거나 코드 복사, 절 링크, 이미지 미리보기를 다시 연결하지 않습니다. 새로운 site.config 스위치는 없습니다.
 
 본문·패널은 바로 나타나 정지합니다. 배경 네트워크, 제목 광선, 표지 효과는 독립입니다. 전역 AI 전환, 본문 진입 시간, 패널 호흡, 관련 글 수, 이미지·코드 enabled 설정은 없습니다. 임의 키 추가로 적용되지 않습니다.
 

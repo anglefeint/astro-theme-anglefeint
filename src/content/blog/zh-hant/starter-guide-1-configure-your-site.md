@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 1：安裝部落格，換成自己的資訊'
 subtitle: '在本機執行部落格，修改自己的資訊，按預設流程建立文章，再依需求調整語言和首頁文字。'
 description: '從安裝啟動到個人資訊、預設建立流程和本機驗證；首頁文字與語言依需求調整，已有專案可檢視文末升級說明。'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：ターミナル案内と読み取り専用リーダー'
 subtitle: 'About 仮想ターミナルの16項目、プレースホルダー、設定の範囲。'
 description: '型、既定値、プレースホルダー、空値の補完、有効状態を実装に基づいて説明し、未使用の readerTitle も示します。'

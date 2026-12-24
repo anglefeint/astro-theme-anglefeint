@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 2：寫第一篇文章'
 subtitle: '建立文章、填寫標題和日期、寫內文，再用目錄、標籤、程式碼和公式組織內容。'
 description: '從按預設流程建立文章到本機預覽，說明目前支援的文章欄位、Markdown 與 MDX、目錄、標籤、搜尋和統計。'

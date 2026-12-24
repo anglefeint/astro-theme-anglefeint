@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: Fragments'
 subtitle: 'Lista, prévia inicial, comentários e campos do conteúdo'
 description: 'Tipos, padrões e limites das configurações de Fragments, textos, paginação e IDs estáveis.'
@@ -128,7 +128,7 @@ i18n: {
 | `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string, texto integrado do idioma atual                                                                 | O nome acessível do arquivo na janela inicial combina também o título dos fragments; exemplo `viewAll: 'Ver tudo'`, veja [textos da página inicial](/pt-br/blog/config-home/#home-messages)                       |
 | `theme.math.enabled`                                                                                           | boolean / `true`                                                                                        | A lista completa avalia se o conteúdo da página precisa de estilos matemáticos; exemplo `theme: { math: { enabled: false } }`, veja [ativar matemática](/pt-br/blog/config-article/#feature-switches)             |
 
-Veja todos os parâmetros compartilhados de `theme.comments` no [dicionário Giscus](/pt-br/blog/config-comments/). Este artigo distingue conexão e vínculo dos fragments, sem tratar mapeamentos de publicações como configurações de fragments. `theme.toc.enabled`, OUTPUT e Red Queen das publicações não controlam a lista de fragments, que também não tem a troca Cards/List do Blog List.
+Veja todos os parâmetros compartilhados de `theme.comments` no [dicionário Giscus](/pt-br/blog/config-comments/). Este artigo distingue conexão e vínculo dos fragments, sem tratar mapeamentos de publicações como configurações de fragments. `theme.toc.enabled`, OUTPUT e Red Queen das publicações não controlam a lista de fragments.
 
 <a id="content-fields"></a>
 

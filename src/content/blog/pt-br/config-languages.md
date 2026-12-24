@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: idiomas, endereços e fallback'
 subtitle: 'Registro de idiomas, traduções da interface e resolução'
 description: 'Tipos, padrões e limites de i18n, idiomas ativos, endereços, metadados e cadeia de fallback.'

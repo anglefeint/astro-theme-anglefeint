@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: GA4 e complementos de leitura por IA'
 subtitle: 'Estatísticas e informações públicas para leitura por máquinas'
 description: 'Tipos, padrões, validação, herança e limites de analytics e aiReadableContent.'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定字典：Decoder'
 subtitle: '獨立解碼頁面、About 內嵌工具與延伸閱讀卡片。'
 description: '以實際程式碼查閱 Decoder 開關、文字與任務文字、閱讀列表和封面設定，說明預設值、限制及目前生效範圍。'

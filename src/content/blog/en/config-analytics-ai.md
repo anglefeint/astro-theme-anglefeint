@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: GA4 Analytics and AI-Readable Context'
 subtitle: 'Measurement ID, production loading rules and public machine-readable site supplements.'
 description: 'Types, defaults, validation, output locations, language overrides and boundaries for GA4 and AI-readable context.'

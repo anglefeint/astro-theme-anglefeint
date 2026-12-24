@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: GA4 방문 통계와 AI 읽기 보충 설명'
 subtitle: '통계 ID와 운영 로드 조건, 공개 기계 읽기 텍스트의 사이트 보충 설명입니다.'
 description: '실제 코드로 GA4·AI 읽기 보충 필드의 타입, 기본값, 검증, 출력 위치, 언어별 덮어쓰기, 설정 범위를 설명합니다.'

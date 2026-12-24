@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guía 2: escribir tu primera entrada'
 subtitle: 'Crear, escribir y previsualizar contenido'
 description: 'Crea una entrada con el flujo predeterminado y aprende frontmatter, etiquetas, código, fórmulas e imágenes.'

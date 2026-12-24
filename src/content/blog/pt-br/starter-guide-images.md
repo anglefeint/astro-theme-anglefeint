@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guia 3: adicionar imagens a artigos e Fragments'
 subtitle: 'Coloque os originais, use os caminhos corretos e prepare arquivos responsivos, capas e prévias de compartilhamento.'
 description: 'Diferenças reais entre imagens de artigos, capas, Fragments e compartilhamento, com preparação, commits e diagnóstico de publicação.'

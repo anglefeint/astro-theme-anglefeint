@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referencia de configuración: Blog List y etiquetas'
 subtitle: 'Listas, paginación y textos compartidos'
 description: 'Tipos, valores, límites y ejemplos del archivo, etiquetas y paginación.'
@@ -271,7 +271,7 @@ Vacío no desactiva funciones y puede dejar enlaces vacíos o descripciones inco
 
 Esto describe implementación, no campos adicionales:
 
-- El blog y las páginas de etiquetas usan listas en todos los dispositivos. En el blog, un clic en el título muestra la vista previa y un doble clic abre el artículo en otra ventana. Los enlaces funcionan sin JavaScript.
+- El blog y las páginas de etiquetas usan listas en todos los dispositivos. En pantallas estrechas, toca el título para leer el artículo en la misma pestaña. En pantallas anchas, haz clic para ver la vista previa o doble clic para abrir el artículo en otra pestaña. La portada, el título y el enlace de lectura de la vista previa también abren el artículo en otra pestaña. Los enlaces funcionan sin JavaScript.
 - Elige una etiqueta en la barra desplazable o en el menú para recorrer los resultados del idioma actual sin salir del blog. «Todas» restaura la página original. La búsqueda y la navegación por mes solo afectan a la página visible.
 - En teléfonos, el blog y el directorio de etiquetas usan fondos estáticos y omiten la descarga de recursos de animación.
 - [imágenes](/es/blog/starter-guide-images/).

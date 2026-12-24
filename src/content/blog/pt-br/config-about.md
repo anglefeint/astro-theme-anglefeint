@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: About'
 subtitle: 'Apresentação, contato, ferramentas e textos das janelas'
 description: 'Configure o conteúdo, as ferramentas e os efeitos de About com exemplos e valores padrão.'

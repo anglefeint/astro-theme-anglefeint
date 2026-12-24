@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referencia de configuración: detalle de artículos'
 subtitle: 'Controles, frontmatter, OUTPUT y textos'
 description: 'Tipos, valores, límites y ejemplos de artículos, incluidos campos de compatibilidad o sin uso.'
@@ -44,6 +44,8 @@ theme: { toc: { enabled: false } },
 ```
 
 Los terceros niveles se anidan bajo segundos; terceros sueltos también entran. Cuarto y más no. El cuerpo aparece directamente; el índice no es requisito de carga.
+
+Con más de 1300px de ancho y las animaciones activadas, a la izquierda solo aparece el botón de reproducción. Al pulsarlo se carga el vídeo de Red Queen. El monitor se pliega tras una reproducción.
 
 ## 2. Autor, créditos, imagen compartida y comentarios relacionados
 
@@ -146,7 +148,7 @@ Los activos dependen de zona visible. Vacío puede quitar etiqueta sin función;
 | Campo                | Predeterminado chino simplificado / inglés | Función y límites                                              | Estado         | Ejemplo de miembro                                |
 | -------------------- | ------------------------------------------ | -------------------------------------------------------------- | -------------- | ------------------------------------------------- |
 | `rqBadge`            | 监视器信号 / monitor feed                  | Insignia requiere Red Queen; no monitorización real            | Condicional    | `rqBadge: "Señal del monitor"`                    |
-| `rqReplayAria`       | 重放监视器信号 / Replay monitor feed       | Nombre accesible de repetición, no cambia recursos/estrategia  | Condicional    | `rqReplayAria: "Repetir señal del monitor"`       |
+| `rqReplayAria`       | 播放监视器信号 / Play monitor feed         | Nombre accesible del botón de reproducción del monitor         | Condicional    | `rqReplayAria: "Reproducir señal del monitor"`    |
 | `backToTop`          | 返回顶部 / Back to top                     | Nombre accesible volver arriba; depende de scroll              | Condicional    | `backToTop: "Volver arriba"`                      |
 | `toastP10`           | 语境解析 10% / context parsed 10%          | Aviso temprano de lectura, no progreso IA                      | Condicional    | `toastP10: "Contexto analizado al 10 %"`          |
 | `toastP30`           | 语境解析 30% / context parsed 30%          | Progreso de lectura, no análisis semántico                     | Condicional    | `toastP30: "Contexto analizado al 30 %"`          |
@@ -233,7 +235,7 @@ Copiar sección solo se adjunta a h2/h3 del cuerpo con ID y reutiliza codeCopy.c
 
 ## 5. Límites actuales y verificación
 
-La página del artículo responde a cambios de la preferencia del sistema de movimiento reducido sin recargar. Al activarla, la portada y la red de fondo quedan estáticas y Red Queen se detiene y oculta; al desactivarla, los efectos vuelven con sus tiempos de inicio habituales. No se reinicia el progreso de lectura ni se vuelven a enlazar copia de código, enlaces de sección o vistas previas. No hay un nuevo interruptor site.config.
+La página del artículo responde a cambios de la preferencia del sistema de movimiento reducido sin recargar. Al activarla, la portada y la red de fondo quedan estáticas y Red Queen se detiene y oculta; al desactivarla, vuelven los efectos y el monitor espera a que pulses el botón. No se reinicia el progreso de lectura ni se vuelven a enlazar copia de código, enlaces de sección o vistas previas. No hay un nuevo interruptor site.config.
 
 Cuerpo y panel aparecen directamente y quedan estáticos. Redes de fondo, luces del título y portada son independientes. Sin controles públicos globales de escena IA, duración de entrada, respiración, cantidad relacionada, vista de imagen ni copia. Claves arbitrarias no los activan.
 

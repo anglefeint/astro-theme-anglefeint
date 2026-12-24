@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：ホーム'
 subtitle: '見出し、紹介文、最新記事、案内文、ワイド画面ターミナル、クリック時の演出を調べます。'
 description: 'ホーム設定の型、テーマ既定値、適用範囲、制約、統合用の例、共有項目、未提供スイッチを説明します。'

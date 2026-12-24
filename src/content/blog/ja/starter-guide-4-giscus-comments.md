@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'ユーザーガイド6：読者がコメントできるようにする'
 subtitle: 'Giscus を接続し、記事と Fragments のコメントを有効にして、多言語版で議論を共有するか選びます。'
 description: 'Giscus の準備、テーマ設定、記事と議論の対応、多言語共有、Fragments の違い、設定・読み込みの問題を説明します。'

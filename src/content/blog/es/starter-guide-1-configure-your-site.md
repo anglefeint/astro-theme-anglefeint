@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guía 1: instalar el blog y poner tus datos'
 subtitle: 'Instalación, información personal y flujo predeterminado'
 description: 'Instala Anglefeint, configura tus datos y conoce los pasos iniciales y la actualización.'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：About'
 subtitle: '自己紹介、連絡先、ツールパネル、Hacker ターミナル。'
 description: 'About ページの自己紹介、ツール、エフェクトの設定と既定値を例とともに紹介します。'

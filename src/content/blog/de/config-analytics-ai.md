@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: GA4 und KI-Leseergänzungen'
 subtitle: 'Zugriffsstatistik und öffentliche Hinweise für maschinenlesbare Ausgaben.'
 description: 'Typen, Vorgaben, Validierung, Vererbung und Grenzen von analytics und aiReadableContent.'

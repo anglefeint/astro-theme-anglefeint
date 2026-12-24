@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'ユーザーガイド4：Fragment を投稿する'
 subtitle: 'Markdown で短い考え、画像、コードを記録して安定したリンクで共有し、必要ならコメントを有効にします。'
 description: 'Fragments の有効化と Markdown の作成・編集から、ホームのプレビュー、ページ分割と共有、多言語、任意の Giscus コメントまで。'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '使用指南 7：讓更多語言的讀者使用部落格'
 subtitle: '選擇語言、調整首頁地址、填寫在地化文字，再為文章和碎片補上譯文。'
 description: '依實際設定解釋語言啟停、預設語言、首頁路由、回退行為、新語言整合及文章和碎片的多語言關聯。'

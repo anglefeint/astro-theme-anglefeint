@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guia 5: ajustar páginas e recursos ao seu gosto'
 subtitle: 'Encontre a área que deseja alterar: início, About, Decoder, redes sociais, rodapé, música e paginação.'
 description: 'Ajustes pontuais de conteúdo e recursos, com padrões reais, alcance, mesclagem e verificação local.'
@@ -178,6 +178,8 @@ tracks: [{ title: 'Uma música minha', artist: 'Autor', src: '/music/my-song.mp3
 Música vem desabilitada, sem faixas incluídas. Cada faixa exige `title` e `src`; `artist` é opcional. Uma lista vazia não mostra o player. Ao adicionar músicas, mantenha os itens desejados no array. A URL omite `public`, não aceita caminhos do computador nem páginas de compartilhamento. Links HTTPS diretos são suportados, sem espaços ou barras invertidas. Título vazio ou formato de endereço inválido causa erro; formato válido não prova que o arquivo está acessível.
 
 O player aparece nas páginas com o layout comum, sem opção por página. Cada página nova começa recolhida. Na primeira visita, PLAY inicia o carregamento. Ao terminar, passa à próxima faixa; a última volta à primeira. No celular, abrir o player oculta temporariamente o botão de voltar ao topo.
+
+No celular, toque na nota musical à esquerda para abrir o player. Toque no botão à direita ou aguarde 6 segundos sem interagir para recolher o painel sem interromper a música.
 
 A sessão da aba guarda faixa, posição e volume. Se tocava antes, navegar ou recarregar tenta retomar; uma pausa manual permanece pausada. Não é reprodução sem interrupções, e o navegador pode bloquear o início automático. Sem armazenamento, a reprodução manual continua, mas sem retomada de sessão.
 

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Giscus und gemeinsame Diskussionen'
 subtitle: 'Verbindung, Zuordnung, Sprache und getrennte Artikel- und Fragment-Kommentare.'
 description: 'Alle Giscus-Felder mit Typen, Vorgaben, Teilmodus-Regeln und Fragment-Überschreibungen.'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Guia 7: receber leitores de outros idiomas'
 subtitle: 'Escolha idiomas, ajuste o endereço inicial e os textos localizados e adicione traduções de artigos e Fragments.'
 description: 'Habilitação de idiomas, padrão, rotas iniciais, fallback, novos idiomas e associações de artigos e Fragments conforme a implementação.'

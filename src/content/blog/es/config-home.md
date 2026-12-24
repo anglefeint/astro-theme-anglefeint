@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referencia de configuración: inicio'
 subtitle: 'Título, presentación, entradas recientes y efectos Matrix'
 description: 'Tipos, valores, límites y ejemplos de los campos de inicio usados por el tema.'

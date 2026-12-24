@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Sprachen, Adressen und Fallback'
 subtitle: 'Sprachregister, Metadaten, Startseitenrouting und Textauflösung.'
 description: 'Alle i18n-Felder mit effektiven Vorgaben, direkter Fallback-Kette, Überschreibungsregeln und SEO-Grenzen.'

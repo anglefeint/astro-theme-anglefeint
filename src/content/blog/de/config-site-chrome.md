@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Website, Navigation, soziale Links und Fußzeile'
 subtitle: 'Globale Identität, Domain-Priorität, öffentliche Einstiege und Linkfelder.'
 description: 'Alle Website-, Social- und Fußzeilenfelder einschließlich Umgebung, Bildpfaden und ungenutztem siteTitle.'

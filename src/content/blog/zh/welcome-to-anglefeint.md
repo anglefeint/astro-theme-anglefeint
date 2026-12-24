@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '欢迎使用 Anglefeint'
 description: '认识主题，并从八篇教程开始建立自己的博客。'
 pubDate: '2026-02-17'

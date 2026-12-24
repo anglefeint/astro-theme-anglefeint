@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：サイト名、ドメイン、共通ナビゲーション、ソーシャル、フッター'
 subtitle: 'サイト情報、環境変数の上書き、固定ナビゲーションと共通リンク。'
 description: 'site、social、footer、ナビゲーション文面の型、既定値、制約、環境変数、互換・未使用項目を実装に基づいて説明します。'

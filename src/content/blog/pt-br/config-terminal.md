@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: avisos do terminal e leitor somente leitura'
 subtitle: 'Os dezesseis textos do terminal virtual de About, seus marcadores e limites de configuração.'
 description: 'Tipos, padrões reais, marcadores, fallback de valores vazios e estado dos textos do terminal, incluindo readerTitle sem uso atual.'

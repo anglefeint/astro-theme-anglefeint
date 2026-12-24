@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定字典：終端機提示與唯讀閱讀器'
 subtitle: 'About 虛擬終端機的十六項文字、佔位符和設定邊界。'
 description: '依實際程式碼解釋終端機文字的型別、預設值、佔位符、空值回退和生效狀態，標明 readerTitle 目前未使用。'

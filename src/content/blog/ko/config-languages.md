@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: 언어 활성화, 주소, UI 번역과 대체값'
 subtitle: '언어 등록, 기본 언어, 페이지 주소와 콘텐츠별 대체 규칙입니다.'
 description: '실제 코드로 i18n 필드의 타입, 기본값, 활성화 규칙, 홈 접두사, UI 번역, 대체 연결, 콘텐츠·SEO 범위를 설명합니다.'

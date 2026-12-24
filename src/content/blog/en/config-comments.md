@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Giscus Comments and Shared Discussions'
 subtitle: 'Article and fragment switches, connection values, mapping and multilingual sharing.'
 description: 'All comment fields with types, defaults, overrides, validation limits and examples, including shared article discussions and fragment IDs.'

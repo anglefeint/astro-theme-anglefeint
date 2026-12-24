@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Diccionario de configuración: ¿dónde cambio lo que necesito?'
 subtitle: 'Entrada por página, función y ruta completa'
 description: 'Índice de módulos de configuración, rutas completas, estados de los campos y reglas de combinación.'
@@ -303,6 +303,7 @@ El índice sigue los tipos públicos actuales e incluye campos sin uso. Abre su 
 | `i18n.locales.<locale>.messages.music.next`                          | [Textos de música](/es/blog/config-music/#music-messages)                                 |
 | `i18n.locales.<locale>.messages.music.open`                          | [Textos de música](/es/blog/config-music/#music-messages)                                 |
 | `i18n.locales.<locale>.messages.music.close`                         | [Textos de música](/es/blog/config-music/#music-messages)                                 |
+| `i18n.locales.<locale>.messages.music.hide`                          | [Textos de música](/es/blog/config-music/#music-messages)                                 |
 | `i18n.locales.<locale>.messages.music.progress`                      | [Textos de música](/es/blog/config-music/#music-messages)                                 |
 | `i18n.locales.<locale>.messages.music.volume`                        | [Textos de música](/es/blog/config-music/#music-messages)                                 |
 | `i18n.locales.<locale>.messages.music.queue`                         | [Textos de música](/es/blog/config-music/#music-messages)                                 |

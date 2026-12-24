@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'User Guide 5: Adjust Pages and Features to Your Liking'
 subtitle: 'Customize the homepage, About, Decoder, social links, footer, music and pagination by the area you want to change.'
 description: 'Make small configuration changes to page content and features, with actual defaults, scope, merging rules and local checks.'
@@ -178,6 +178,8 @@ tracks: [{ title: 'A song of mine', artist: 'Author', src: '/music/my-song.mp3' 
 Music defaults to off and includes no tracks. Every entry needs `title` and `src`; `artist` is optional. An empty playlist hides the player. Retain wanted entries when expanding the array. Audio URLs omit `public`, cannot be local disk paths or platform sharing pages, and may be direct HTTPS URLs. Avoid spaces/backslashes. Empty titles or invalid URL formats cause configuration errors; valid formatting does not prove file availability.
 
 The player appears on pages using the shared theme layout, without per-page visibility switches. Each new page starts collapsed. On first use, PLAY triggers audio loading. Tracks advance in order and wrap from last to first. Expanding the mobile player temporarily hides back-to-top.
+
+On phones, tap the music note on the left to open the player. Tap the button on the right or wait 6 seconds without interacting to tuck it away while music keeps playing.
 
 The tab session remembers track, position and volume. Active playback attempts to resume after navigation/reload; a manual pause remains paused. Playback is not seamless and browsers may block automatic resume. Without storage, manual playback works without session resume.
 

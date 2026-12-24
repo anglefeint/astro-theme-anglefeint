@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Anleitung 7: Den Blog für weitere Sprachen öffnen'
 subtitle: 'Sprachen wählen, Startseitenadressen und Oberflächentexte anpassen und Übersetzungen ergänzen.'
 description: 'Sprachaktivierung, Routing, Texte, Fallbacks sowie Artikel- und Fragment-Übersetzungen im tatsächlichen Standardablauf.'

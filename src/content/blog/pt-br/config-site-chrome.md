@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: identidade, navegação e rodapé'
 subtitle: 'Nome, domínio, redes sociais e elementos públicos'
 description: 'Campos de identidade do site, ambiente, navegação, links sociais, créditos e compatibilidade.'

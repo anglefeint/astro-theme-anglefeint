@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定字典：語言啟停、地址、介面翻譯和回退'
 subtitle: '語言登記、預設語言、頁面地址與不同內容的回退規則。'
 description: '以實際程式碼說明 i18n 欄位的型別、預設值、啟停規則、首頁前綴、介面翻譯、回退鏈及內容和 SEO 邊界。'

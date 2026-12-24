@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: onde alterar o que preciso?'
 subtitle: 'Índice de campos por página, função e caminho'
 description: 'Entrada dos dicionários de configuração, caminhos completos, estados de suporte e regras de mescla.'
@@ -303,6 +303,7 @@ O índice segue os tipos públicos atuais, incluindo campos não usados. Abra a 
 | `i18n.locales.<locale>.messages.music.next`                          | [Textos do player](/pt-br/blog/config-music/#music-messages)                                 |
 | `i18n.locales.<locale>.messages.music.open`                          | [Textos do player](/pt-br/blog/config-music/#music-messages)                                 |
 | `i18n.locales.<locale>.messages.music.close`                         | [Textos do player](/pt-br/blog/config-music/#music-messages)                                 |
+| `i18n.locales.<locale>.messages.music.hide`                          | [Textos do player](/pt-br/blog/config-music/#music-messages)                                 |
 | `i18n.locales.<locale>.messages.music.progress`                      | [Textos do player](/pt-br/blog/config-music/#music-messages)                                 |
 | `i18n.locales.<locale>.messages.music.volume`                        | [Textos do player](/pt-br/blog/config-music/#music-messages)                                 |
 | `i18n.locales.<locale>.messages.music.queue`                         | [Textos do player](/pt-br/blog/config-music/#music-messages)                                 |

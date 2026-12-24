@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: 홈'
 subtitle: '홈 제목, 소개, 최신 글, 안내 문구, 와이드스크린 터미널, 클릭 이동 효과의 실제 설정을 조회합니다.'
 description: '홈 필드의 타입, 테마 기본값, 적용 범위, 제한, 병합 가능한 예시와 공유 설정, 현재 제공하지 않는 스위치를 설명합니다.'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: página inicial'
 subtitle: 'Consulte título, apresentação, recentes, avisos, terminal de telas largas e passagem ao navegar.'
 description: 'Tipos, padrões reais, alcance, limites e exemplos dos campos iniciais, incluindo opções compartilhadas e controles ainda não disponíveis.'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referência de configuração: player de música'
 subtitle: 'Playlist, carregamento e textos do player'
 description: 'Tipos, padrões, limites de URLs, textos acessíveis e comportamento do player de música.'
@@ -80,7 +80,7 @@ Para desativar, use `enabled: false`, sem esvaziar a playlist. O servidor dev pr
 
 <a id="music-messages"></a>
 
-## messages.music: dezenove textos de interface e acessibilidade
+## messages.music: vinte textos de interface e acessibilidade
 
 Prefixo completo: `i18n.locales.<locale>.messages.music.`. Cada item é uma **string** opcional, com padrões integrados do idioma atual e fallback. A tabela mostra apenas padrões em chinês simplificado / inglês; os exemplos são valores de campo. Aplicam-se quando o player e o controle ou estado correspondente existem. String vazia substitui o texto, não oculta a função e pode remover um nome acessível claro.
 
@@ -93,6 +93,7 @@ Prefixo completo: `i18n.locales.<locale>.messages.music.`. Cada item é uma **st
 | `next`     | 下一首 / Next                                                                                                   | Nome acessível do botão seguinte; texto visível NEXT                                    | `"Próxima faixa"`                                        |
 | `open`     | 展开播放器 / Open player                                                                                        | Nome acessível do botão de abrir quando recolhido; texto visível OPEN                   | `"Abrir reprodutor"`                                     |
 | `close`    | 收起播放器 / Collapse player                                                                                    | Nome acessível do botão de recolher; texto visível MIN. Recolher não pausa              | `"Recolher reprodutor"`                                  |
+| `hide`     | 将播放器收回侧边 / Hide player in side tab                                                                      | Nome acessível do botão que oculta o reprodutor                                         | `"Ocultar reprodutor"`                                   |
 | `progress` | 播放进度 / Progress                                                                                             | Nome acessível do controle de progresso; não altera a posição nem o intervalo navegável | `"Progresso da reprodução"`                              |
 | `volume`   | 音量 / Volume                                                                                                   | Nome acessível do volume, sem definir volume padrão; rótulo visível LVL                 | `"Volume"`                                               |
 | `queue`    | 歌单 / Playlist                                                                                                 | Nome acessível do botão da playlist; QUEUE e SHOW / HIDE são fixos                      | `"Abrir ou recolher lista de músicas"`                   |
@@ -155,8 +156,10 @@ Fontes externas precisam permitir CORS e retornar sucesso. Não há opção de p
 | Estilo da página         | O framework escolhe Matrix / Cyber / Hacker / AI ou base pela página atual, não pelo gênero musical                                                                         | Não; sem theme.music.scene                      |
 | Animação                 | Matrix usa efeitos próprios conforme reprodução, visibilidade da página e recolhimento, respeitando redução de movimento do sistema. Falhas visuais não devem impedir áudio | Não; sem controle exclusivo de efeitos musicais |
 
+No celular, toque na nota musical à esquerda para abrir o player. Toque no botão à direita ou aguarde 6 segundos sem interagir para recolher o painel sem interromper a música. Ao reabrir, o painel recupera do localStorage a última opção escolhida, Mini ou completa. Celulares e tablets com tela sensível ao toque usam fundo opaco.
+
 sessionStorage guarda estado de sessão, sem registro permanente na nuvem ou sincronização entre abas. Restrições de armazenamento não impedem o player, mas a restauração não é garantida. Não há garantia de reprodução contínua e sem interrupções entre páginas. Sem JavaScript, aparece noScript e os controles não funcionam.
 
 Parâmetros de componentes e layouts como `initiallyCollapsed`, `musicInitiallyCollapsed` e `scene` não são campos públicos de site.config. Adicioná-los a `theme.music` não os ativa. Páginas padrão começam recolhidas e o usuário pode expandir. Títulos e faixas não mudam automaticamente a atmosfera.
 
-Os dois campos de música, três campos de faixa e dezenove textos são consumidos atualmente. Não há campos adicionais de compatibilidade ou desativados a preencher. As diferenças entre acessibilidade, inglês fixo e estado de sessão estão acima. Volte ao [índice de configuração](/pt-br/blog/config-reference/) para outros módulos.
+Os dois campos de música, três campos de faixa e vinte textos são consumidos atualmente. Não há campos adicionais de compatibilidade ou desativados a preencher. As diferenças entre acessibilidade, inglês fixo e estado de sessão estão acima. Volte ao [índice de configuração](/pt-br/blog/config-reference/) para outros módulos.

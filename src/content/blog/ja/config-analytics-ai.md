@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：GA4 アクセス解析と AI 向け補足説明'
 subtitle: '解析 ID、本番でのロード条件、公開機械可読テキストのサイト補足。'
 description: 'GA4 と AI 補足の型、既定値、検証、出力先、言語別上書き、設定範囲を実装に基づいて説明します。'

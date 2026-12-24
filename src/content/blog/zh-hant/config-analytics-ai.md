@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定字典：GA4 瀏覽統計、AI 閱讀補充說明'
 subtitle: '統計 ID、正式環境載入條件，以及公開機器閱讀文字中的網站補充。'
 description: '以實際程式碼說明 GA4 和 AI 閱讀補充欄位的型別、預設值、驗證、輸出位置、語言覆寫與設定邊界。'

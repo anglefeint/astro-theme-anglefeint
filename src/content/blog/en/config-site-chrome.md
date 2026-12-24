@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Site Identity, Navigation, Social Links and Footer'
 subtitle: 'Site name and domain, shared navigation messages, social icons and footer attribution.'
 description: 'Actual site fields, environment precedence, social-link validation, footer controls and unused localized siteTitle compatibility settings.'

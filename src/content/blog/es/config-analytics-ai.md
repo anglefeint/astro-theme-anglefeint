@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referencia de configuración: GA4 y contexto para IA'
 subtitle: 'Estadísticas y complementos públicos para máquinas'
 description: 'Tipos, valores, validación y herencia de analytics y aiReadableContent.'

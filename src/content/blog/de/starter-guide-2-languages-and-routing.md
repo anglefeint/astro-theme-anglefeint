@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Anleitung 2: Den ersten Beitrag schreiben'
 subtitle: 'Beiträge erstellen, Titel und Datum ausfüllen und Inhalte mit Überschriften, Tags, Code und Formeln strukturieren.'
 description: 'Vom Standardbefehl zur lokalen Vorschau: Beitragsfelder, Markdown und MDX, Inhaltsverzeichnis, Tags, Suche und Kennzahlen.'

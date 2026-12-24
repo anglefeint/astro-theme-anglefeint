@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: Decoder'
 subtitle: '독립 디코더 페이지, About 내장 도구와 더 읽기 카드입니다.'
 description: '실제 코드로 Decoder 스위치, 텍스트·작업 문구, 읽기 목록·표지의 기본값, 제한, 현재 적용 범위를 조회합니다.'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Startseite'
 subtitle: 'Titel, Einführung, neueste Artikel, Starthinweise und Matrix-Interaktionen.'
 description: 'Typen, Vorgaben, Fallbacks, Einschränkungen und Beispiele der tatsächlich verwendeten Startseitenfelder.'

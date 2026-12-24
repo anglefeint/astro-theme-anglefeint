@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Referencia de configuración: Fragments'
 subtitle: 'Lista, vistas previas, comentarios e identidad estable'
 description: 'Campos públicos, valores y límites de Fragments, con textos y comportamiento fijo.'
@@ -128,7 +128,7 @@ i18n: {
 | `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string, texto integrado                                                                                   | Nombre accesible del archivo en pie de inicio, combinado con título de fragments; ejemplo `viewAll: 'Ver todo'`. Consulta [inicio](/es/blog/config-home/#home-messages)                         |
 | `theme.math.enabled`                                                                                           | boolean / `true`                                                                                          | Las listas solo incluyen estilos matemáticos en páginas que los necesitan. Ejemplo `theme: { math: { enabled: false } }`; consulta [matemáticas](/es/blog/config-article/#feature-switches)     |
 
-Consulta [Giscus](/es/blog/config-comments/) para conexión/presentación. El mapping de artículos no controla asociación de fragments. Índice de contenido, OUTPUT y Red Queen no controlan estas listas, que tampoco tienen selector Cards/List de Blog List.
+Consulta [Giscus](/es/blog/config-comments/) para conexión/presentación. El mapping de artículos no controla asociación de fragments. Índice de contenido, OUTPUT y Red Queen no controlan estas listas.
 
 <a id="content-fields"></a>
 

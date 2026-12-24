@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Fragments'
 subtitle: 'Fragment lists, homepage previews, independent comments and stable links.'
 description: 'Actual Fragments switches, pagination, comments, interface text and content fields, including currently unused values.'
@@ -128,7 +128,7 @@ i18n: {
 | `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string, built-in language text.                                                                                       | Homepage footer archive accessible name also combines the fragment title; for example `viewAll: 'View all'`. See [homepage messages](/en/blog/config-home/#home-messages).                                  |
 | `theme.math.enabled`                                                                                           | boolean / `true`                                                                                                      | Full lists include mathematical styles only for pages that need them. Example `theme: { math: { enabled: false } }`; see [math switch](/en/blog/config-article/#feature-switches).                          |
 
-See the [Giscus reference](/en/blog/config-comments/) for all common connection/presentation parameters. Article mapping settings are not fragment binding settings. Article contents, OUTPUT and Red Queen do not control fragment lists; Fragments also lacks the Blog List Cards/List switch.
+See the [Giscus reference](/en/blog/config-comments/) for all common connection/presentation parameters. Article mapping settings are not fragment binding settings. Article contents, OUTPUT and Red Queen do not control fragment lists.
 
 <a id="content-fields"></a>
 

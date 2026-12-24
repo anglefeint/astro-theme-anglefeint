@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: 사이트 이름, 도메인, 공용 내비게이션, 소셜, 푸터'
 subtitle: '사이트 정체성, 환경 덮어쓰기, 고정 내비게이션과 공용 링크입니다.'
 description: '실제 코드로 site, social, footer, 내비게이션 문구의 타입, 기본값, 제한, 환경 덮어쓰기, 호환·미적용 설정을 조회합니다.'

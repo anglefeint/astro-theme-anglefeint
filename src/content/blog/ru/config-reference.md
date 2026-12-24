@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Справочник настроек: где изменить нужное?'
 subtitle: 'Поиск по странице, функции и полному пути'
 description: 'Указатель модулей настройки, полных путей, состояний полей и правил объединения.'
@@ -303,6 +303,7 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.messages.music.next`                          | [Тексты проигрывателя](/ru/blog/config-music/#music-messages)                            |
 | `i18n.locales.<locale>.messages.music.open`                          | [Тексты проигрывателя](/ru/blog/config-music/#music-messages)                            |
 | `i18n.locales.<locale>.messages.music.close`                         | [Тексты проигрывателя](/ru/blog/config-music/#music-messages)                            |
+| `i18n.locales.<locale>.messages.music.hide`                          | [Тексты проигрывателя](/ru/blog/config-music/#music-messages)                            |
 | `i18n.locales.<locale>.messages.music.progress`                      | [Тексты проигрывателя](/ru/blog/config-music/#music-messages)                            |
 | `i18n.locales.<locale>.messages.music.volume`                        | [Тексты проигрывателя](/ru/blog/config-music/#music-messages)                            |
 | `i18n.locales.<locale>.messages.music.queue`                         | [Тексты проигрывателя](/ru/blog/config-music/#music-messages)                            |

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: 'Anleitung 6: Lesern Kommentare ermöglichen'
 subtitle: 'Giscus verbinden und Diskussionen für Artikel, Fragments und Übersetzungen zuordnen.'
 description: 'Repository-Einrichtung, Zuordnungsarten, gemeinsame Diskussionen, Fragment-Dialoge und Fehlersuche.'

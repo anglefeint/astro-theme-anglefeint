@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '설정 사전: 검색과 콘텐츠 발견'
 subtitle: '검색 입구, 글 수록, 언어 인덱스와 다른 콘텐츠 입구입니다.'
 description: '실제 코드로 사이트 검색 설정, 문구, 개별 글 수록 규칙을 설명하며 검색, 최신 글, 관련 글, 태그, RSS, 기계 읽기 출력을 구분합니다.'

@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Configuration Reference: Where Is the Setting I Need?'
 subtitle: 'Find site.config settings by page, feature or full configuration path.'
 description: 'The configuration-reference entry point, distinguishing field locations, defaults and status, with complete module and field indexes.'
@@ -303,6 +303,7 @@ This index follows the current public configuration type, including unused field
 | `i18n.locales.<locale>.messages.music.next`                          | [Music messages](/en/blog/config-music/#music-messages)                              |
 | `i18n.locales.<locale>.messages.music.open`                          | [Music messages](/en/blog/config-music/#music-messages)                              |
 | `i18n.locales.<locale>.messages.music.close`                         | [Music messages](/en/blog/config-music/#music-messages)                              |
+| `i18n.locales.<locale>.messages.music.hide`                          | [Music messages](/en/blog/config-music/#music-messages)                              |
 | `i18n.locales.<locale>.messages.music.progress`                      | [Music messages](/en/blog/config-music/#music-messages)                              |
 | `i18n.locales.<locale>.messages.music.volume`                        | [Music messages](/en/blog/config-music/#music-messages)                              |
 | `i18n.locales.<locale>.messages.music.queue`                         | [Music messages](/en/blog/config-music/#music-messages)                              |

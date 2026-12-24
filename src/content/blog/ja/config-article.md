@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: '設定リファレンス：記事詳細ページ'
 subtitle: '全体スイッチ、記事項目、UI 文面を区別し、目次、数式、モニター、OUTPUT、読書操作を調べます。'
 description: '記事詳細設定の型、既定値、役割、制約を説明し、frontmatter の互換・未使用項目をすべて明記します。'
@@ -44,6 +44,8 @@ theme: { toc: { enabled: false } },
 ```
 
 レベル3はレベル2内に入り、独立したレベル3も項目になります。レベル4以降は対象外です。本文は直接表示し、目次ロードを待ちません。
+
+画面幅が 1300px を超え、アニメーションが有効な場合、左側には最初は再生ボタンだけが表示されます。クリックすると Red Queen の動画を読み込み、1 回再生するとモニターが自動で閉じます。
 
 ## 2. 著者、クレジット、共有画像、コメントの関連項目
 
@@ -143,40 +145,40 @@ aiState: 'edited'
 
 対応領域がある場合だけ有効です。空文字はラベルだけを消して機能を隠さず、アクセシブル名は消さないでください。未使用項目には表示効果がありません。
 
-| 項目                 | 簡体中国語既定 / 英語既定            | 役割と制約                                            | 状態           | メンバー例                                  |
-| -------------------- | ------------------------------------ | ----------------------------------------------------- | -------------- | ------------------------------------------- |
-| `rqBadge`            | 监视器信号 / monitor feed            | Red Queen 有効時のバッジ。実監視ではない。            | 条件付きで有効 | `rqBadge: "モニター信号"`                   |
-| `rqReplayAria`       | 重放监视器信号 / Replay monitor feed | 再生ボタン名。素材・再生方法は変えない。              | 条件付きで有効 | `rqReplayAria: "モニター信号を再生"`        |
-| `backToTop`          | 返回顶部 / Back to top               | トップへ戻る名前。表示はスクロール次第。              | 条件付きで有効 | `backToTop: "先頭に戻る"`                   |
-| `toastP10`           | 语境解析 10% / context parsed 10%    | 初期読書進捗で AI 要求進捗ではない。                  | 条件付きで有効 | `toastP10: "文脈を解析 10%"`                |
-| `toastP30`           | 语境解析 30% / context parsed 30%    | 読書進捗で意味解析結果ではない。                      | 条件付きで有効 | `toastP30: "文脈を解析 30%"`                |
-| `toastP60`           | 推理稳定 60% / inference stable 60%  | 読書進捗でモデル推論ではない。                        | 条件付きで有効 | `toastP60: "推論が安定 60%"`                |
-| `toastDone`          | 输出完成 / output finalized          | 読了案内で生成・検証完了の証明ではない。              | 条件付きで有効 | `toastDone: "出力完了"`                     |
-| `metaPublished`      | 发布 / published                     | 公開日前のラベル。日付は変えない。                    | 条件付きで有効 | `metaPublished: "公開"`                     |
-| `metaAuthor`         | 作者 / by                            | 著者のラベル。値は変えない。                          | 条件付きで有効 | `metaAuthor: "著者"`                        |
-| `metaUpdated`        | 更新 / updated                       | updatedDate がある場合のラベル。                      | 条件付きで有効 | `metaUpdated: "更新"`                       |
-| `systemStatusAria`   | 模型状态 / Model status              | 状態項目が1つ以上ある場合の領域名。                   | 条件付きで有効 | `systemStatusAria: "モデルの状態"`          |
-| `systemModelLabel`   | 模型 / model                         | aiModel のラベル。OUTPUT でも使用。                   | 条件付きで有効 | `systemModelLabel: "モデル"`                |
-| `systemModeLabel`    | 模式 / mode                          | aiMode のラベル。                                     | 条件付きで有効 | `systemModeLabel: "モード"`                 |
-| `systemStateLabel`   | 状态 / state                         | aiState のラベル。                                    | 条件付きで有効 | `systemStateLabel: "状態"`                  |
-| `promptContextLabel` | 语境 / Context                       | 非空 context の前ラベル。                             | 条件付きで有効 | `promptContextLabel: "文脈"`                |
-| `heroMonitor`        | 神经监视器 / neural monitor          | heroImage がある場合のモニター文字。                  | 条件付きで有効 | `heroMonitor: "ニューラルモニター"`         |
-| `heroSignalSync`     | 信号同步中 / signal sync active      | 静的信号装飾で同期状態は照会しない。                  | 条件付きで有効 | `heroSignalSync: "信号を同期中"`            |
-| `heroModelOnline`    | 模型在线 / model online              | 静的モデル装飾でサービスは照会しない。                | 条件付きで有効 | `heroModelOnline: "モデルはオンライン"`     |
-| `toc`                | 文章目录 / On this page              | 有効かつ見出しがある目次の名前。                      | 条件付きで有効 | `toc: "記事一覧"`                           |
-| `responseOutput`     | 输出 / Output                        | OUTPUT 見出しで本文は変えない。                       | 条件付きで有効 | `responseOutput: "出力"`                    |
-| `statsWords`         | 词 / words                           | 語数ラベル。値は変えない。                            | 条件付きで有効 | `statsWords: "語"`                          |
-| `statsTokens`        | 令牌 / tokens                        | tokens ラベル。推定は変えない。                       | 条件付きで有効 | `statsTokens: "トークン"`                   |
-| `copySectionLink`    | 复制本节链接 / Copy section link     | 本文 h2/h3 リンクのコピー名。アンカー算法は変えない。 | 条件付きで有効 | `copySectionLink: "この節のリンクをコピー"` |
-| `regenerate`         | 重播扫描 / Replay scan               | スキャン再生文字。視覚効果だけ。                      | 条件付きで有効 | `regenerate: "スキャンを再生"`              |
-| `relatedAria`        | 相关文章 / Related posts             | 他記事がある場合の領域名。                            | 条件付きで有効 | `relatedAria: "関連記事"`                   |
-| `related`            | 相关文章 / Related                   | 関連記事見出し。算法は変えない。                      | 条件付きで有効 | `related: "関連記事"`                       |
-| `backToBlogAria`     | 返回博客 / Back to blog              | 戻るナビのアクセシブル名。                            | 条件付きで有効 | `backToBlogAria: "ブログに戻る"`            |
-| `backToBlog`         | 返回博客 / Back to blog              | 戻るリンク文。行先は変えない。                        | 条件付きで有効 | `backToBlog: "ブログに戻る"`                |
-| `comments`           | 评论 / Comments                      | 有効コメント領域の名前。                              | 条件付きで有効 | `comments: "コメント"`                      |
-| `metaReadMinutes`    | 分钟阅读 / min read                  | 現在未使用。読了時間は復帰しない。                    | 現在未使用     | `metaReadMinutes: "分で読めます"`           |
-| `latencyLabel`       | 延迟估计 / latency est               | 現在未使用。遅延は復帰しない。                        | 現在未使用     | `latencyLabel: "推定待ち時間"`              |
-| `confidenceLabel`    | 置信度 / confidence                  | 現在未使用。信頼度は復帰しない。                      | 現在未使用     | `confidenceLabel: "信頼度"`                 |
+| 項目                 | 簡体中国語既定 / 英語既定           | 役割と制約                                            | 状態           | メンバー例                                  |
+| -------------------- | ----------------------------------- | ----------------------------------------------------- | -------------- | ------------------------------------------- |
+| `rqBadge`            | 监视器信号 / monitor feed           | Red Queen 有効時のバッジ。実監視ではない。            | 条件付きで有効 | `rqBadge: "モニター信号"`                   |
+| `rqReplayAria`       | 播放监视器信号 / Play monitor feed  | モニターの再生ボタンのアクセシブル名                  | 条件付きで有効 | `rqReplayAria: "モニターフィードを再生"`    |
+| `backToTop`          | 返回顶部 / Back to top              | トップへ戻る名前。表示はスクロール次第。              | 条件付きで有効 | `backToTop: "先頭に戻る"`                   |
+| `toastP10`           | 语境解析 10% / context parsed 10%   | 初期読書進捗で AI 要求進捗ではない。                  | 条件付きで有効 | `toastP10: "文脈を解析 10%"`                |
+| `toastP30`           | 语境解析 30% / context parsed 30%   | 読書進捗で意味解析結果ではない。                      | 条件付きで有効 | `toastP30: "文脈を解析 30%"`                |
+| `toastP60`           | 推理稳定 60% / inference stable 60% | 読書進捗でモデル推論ではない。                        | 条件付きで有効 | `toastP60: "推論が安定 60%"`                |
+| `toastDone`          | 输出完成 / output finalized         | 読了案内で生成・検証完了の証明ではない。              | 条件付きで有効 | `toastDone: "出力完了"`                     |
+| `metaPublished`      | 发布 / published                    | 公開日前のラベル。日付は変えない。                    | 条件付きで有効 | `metaPublished: "公開"`                     |
+| `metaAuthor`         | 作者 / by                           | 著者のラベル。値は変えない。                          | 条件付きで有効 | `metaAuthor: "著者"`                        |
+| `metaUpdated`        | 更新 / updated                      | updatedDate がある場合のラベル。                      | 条件付きで有効 | `metaUpdated: "更新"`                       |
+| `systemStatusAria`   | 模型状态 / Model status             | 状態項目が1つ以上ある場合の領域名。                   | 条件付きで有効 | `systemStatusAria: "モデルの状態"`          |
+| `systemModelLabel`   | 模型 / model                        | aiModel のラベル。OUTPUT でも使用。                   | 条件付きで有効 | `systemModelLabel: "モデル"`                |
+| `systemModeLabel`    | 模式 / mode                         | aiMode のラベル。                                     | 条件付きで有効 | `systemModeLabel: "モード"`                 |
+| `systemStateLabel`   | 状态 / state                        | aiState のラベル。                                    | 条件付きで有効 | `systemStateLabel: "状態"`                  |
+| `promptContextLabel` | 语境 / Context                      | 非空 context の前ラベル。                             | 条件付きで有効 | `promptContextLabel: "文脈"`                |
+| `heroMonitor`        | 神经监视器 / neural monitor         | heroImage がある場合のモニター文字。                  | 条件付きで有効 | `heroMonitor: "ニューラルモニター"`         |
+| `heroSignalSync`     | 信号同步中 / signal sync active     | 静的信号装飾で同期状態は照会しない。                  | 条件付きで有効 | `heroSignalSync: "信号を同期中"`            |
+| `heroModelOnline`    | 模型在线 / model online             | 静的モデル装飾でサービスは照会しない。                | 条件付きで有効 | `heroModelOnline: "モデルはオンライン"`     |
+| `toc`                | 文章目录 / On this page             | 有効かつ見出しがある目次の名前。                      | 条件付きで有効 | `toc: "記事一覧"`                           |
+| `responseOutput`     | 输出 / Output                       | OUTPUT 見出しで本文は変えない。                       | 条件付きで有効 | `responseOutput: "出力"`                    |
+| `statsWords`         | 词 / words                          | 語数ラベル。値は変えない。                            | 条件付きで有効 | `statsWords: "語"`                          |
+| `statsTokens`        | 令牌 / tokens                       | tokens ラベル。推定は変えない。                       | 条件付きで有効 | `statsTokens: "トークン"`                   |
+| `copySectionLink`    | 复制本节链接 / Copy section link    | 本文 h2/h3 リンクのコピー名。アンカー算法は変えない。 | 条件付きで有効 | `copySectionLink: "この節のリンクをコピー"` |
+| `regenerate`         | 重播扫描 / Replay scan              | スキャン再生文字。視覚効果だけ。                      | 条件付きで有効 | `regenerate: "スキャンを再生"`              |
+| `relatedAria`        | 相关文章 / Related posts            | 他記事がある場合の領域名。                            | 条件付きで有効 | `relatedAria: "関連記事"`                   |
+| `related`            | 相关文章 / Related                  | 関連記事見出し。算法は変えない。                      | 条件付きで有効 | `related: "関連記事"`                       |
+| `backToBlogAria`     | 返回博客 / Back to blog             | 戻るナビのアクセシブル名。                            | 条件付きで有効 | `backToBlogAria: "ブログに戻る"`            |
+| `backToBlog`         | 返回博客 / Back to blog             | 戻るリンク文。行先は変えない。                        | 条件付きで有効 | `backToBlog: "ブログに戻る"`                |
+| `comments`           | 评论 / Comments                     | 有効コメント領域の名前。                              | 条件付きで有効 | `comments: "コメント"`                      |
+| `metaReadMinutes`    | 分钟阅读 / min read                 | 現在未使用。読了時間は復帰しない。                    | 現在未使用     | `metaReadMinutes: "分で読めます"`           |
+| `latencyLabel`       | 延迟估计 / latency est              | 現在未使用。遅延は復帰しない。                        | 現在未使用     | `latencyLabel: "推定待ち時間"`              |
+| `confidenceLabel`    | 置信度 / confidence                 | 現在未使用。信頼度は復帰しない。                      | 現在未使用     | `confidenceLabel: "信頼度"`                 |
 
 状態・カバー・スクロール案内は主に雰囲気の演出で、AI オンライン、ネット同期、正確性の測定ではありません。regenerate はスキャン効果だけで記事を書き直したり AI を要求したりしません。
 
@@ -233,7 +235,7 @@ i18n: {
 
 ## 5. 設定範囲と確認
 
-記事ページはシステムの「視差効果を減らす」設定変更に、再読み込みなしで追従します。有効にするとカバーと背景ネットワークは静止し、Red Queen は停止して非表示になります。解除すると従来の起動タイミングで再開します。読書進捗はリセットせず、コードコピー・章リンク・画像プレビューも再登録しません。site.config の新しいスイッチはありません。
+記事ページはシステムの「視差効果を減らす」設定変更に、再読み込みなしで追従します。有効にするとカバーと背景ネットワークは静止し、Red Queen は停止して非表示になります。解除すると演出が戻り、モニターは再生ボタンを押すまで待機します。読書進捗はリセットせず、コードコピー・章リンク・画像プレビューも再登録しません。site.config の新しいスイッチはありません。
 
 本文とパネルは直接表示して静止します。背景ネット、光帯、カバー効果は独立です。AI 全体切替、本文入場時間、パネル呼吸、関連記事数、画像・コピー enabled の公開設定はありません。任意キーを加えても反映しません。
 

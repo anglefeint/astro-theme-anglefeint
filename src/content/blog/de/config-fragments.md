@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationsverzeichnis: Fragments'
 subtitle: 'Schalter, Seiteneinteilung, Texte, Kommentare und stabile Eintragsfelder.'
 description: 'Alle Fragment-Felder mit Typen, Standards, Grenzen und festen Vorschau- und Freigaberegeln.'
@@ -128,7 +128,7 @@ i18n: {
 | `i18n.locales.<Sprachcode>.messages.home.viewAll`                                                                  | string, integrierte Sprache                                                                                      | Zugänglicher Archivlink unten kombiniert den Fragment-Titel; etwa `viewAll: 'Alle anzeigen'`, [Startseitentexte](/de/blog/config-home/#home-messages)                                                |
 | `theme.math.enabled`                                                                                               | boolean / `true`                                                                                                 | Die aktuelle Listenseite bestimmt benötigte Math-Stile; etwa `theme: { math: { enabled: false } }`, [Mathematik](/de/blog/config-article/#feature-switches)                                          |
 
-Alle gemeinsamen `theme.comments`-Parameter stehen im [Giscus-Verzeichnis](/de/blog/config-comments/). Die Verbindungsfelder und Abweichungen hier machen Artikel-Mapping nicht zu Fragment-Konfiguration. `theme.toc.enabled`, OUTPUT, Red Queen und andere Artikelfunktionen steuern die Liste nicht. Fragments haben auch keinen Cards/List-Wechsel.
+Alle gemeinsamen `theme.comments`-Parameter stehen im [Giscus-Verzeichnis](/de/blog/config-comments/). Die Verbindungsfelder und Abweichungen hier machen Artikel-Mapping nicht zu Fragment-Konfiguration. `theme.toc.enabled`, OUTPUT, Red Queen und andere Artikelfunktionen steuern die Liste nicht.
 
 <a id="content-fields"></a>
 

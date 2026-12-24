@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'config']
+tags: ['Anglefeint', 'config']
 title: 'Konfigurationslexikon: Wo ändere ich was?'
 subtitle: 'Einstieg nach Seite, Funktion und vollständigem Pfad'
 description: 'Verzeichnis aller Konfigurationsmodule, vollständiger Pfade, Feldstatus und Regeln zum Zusammenführen.'
@@ -303,6 +303,7 @@ Der folgende Index folgt den öffentlichen Konfigurationstypen und enthält auch
 | `i18n.locales.<Sprachcode>.messages.music.next`                          | [Musikplayer-Texte](/de/blog/config-music/#music-messages)                                |
 | `i18n.locales.<Sprachcode>.messages.music.open`                          | [Musikplayer-Texte](/de/blog/config-music/#music-messages)                                |
 | `i18n.locales.<Sprachcode>.messages.music.close`                         | [Musikplayer-Texte](/de/blog/config-music/#music-messages)                                |
+| `i18n.locales.<Sprachcode>.messages.music.hide`                          | [Musikplayer-Texte](/de/blog/config-music/#music-messages)                                |
 | `i18n.locales.<Sprachcode>.messages.music.progress`                      | [Musikplayer-Texte](/de/blog/config-music/#music-messages)                                |
 | `i18n.locales.<Sprachcode>.messages.music.volume`                        | [Musikplayer-Texte](/de/blog/config-music/#music-messages)                                |
 | `i18n.locales.<Sprachcode>.messages.music.queue`                         | [Musikplayer-Texte](/de/blog/config-music/#music-messages)                                |

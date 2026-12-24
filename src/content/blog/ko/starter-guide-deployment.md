@@ -1,5 +1,5 @@
 ---
-tags: ['anglefeint', 'starter']
+tags: ['Anglefeint', 'starter']
 title: '사용 가이드 8: 내 도메인에 블로그 배포하기'
 subtitle: '사이트 주소를 확인하고 로컬 검사와 이미지 준비를 마친 뒤 정적 파일을 배포하고 도메인을 연결해 결과를 확인합니다.'
 description: 'Anglefeint 정적 배포, 도메인과 환경 덮어쓰기, 빌드·이미지 파일, 검색과 공개 내보내기, 선택적인 GA4 연결을 설명합니다.'
