@@ -62,7 +62,6 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/settings/loca
 | `sidebar.dlData`     | string | `"DL Data"`            | 生效；侧栏 DL Data 按钮及无障碍名称；改名不改变功能                          | `"数据面板"`       |
 | `sidebar.ai`         | string | `"AI"`                 | 生效；侧栏 AI 按钮及无障碍名称                                               | `"我的工具栈"`     |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | 生效；侧栏解码器入口；不是工具内部按钮文案                                   | `"解码工具"`       |
-| `sidebar.help`       | string | `"Help"`               | 站点功能指南                                                                 | `"站点功能指南"`   |
 | `sidebar.allScripts` | string | `"All Scripts"`        | 生效；侧栏当前语言文章目录入口                                               | `"全部文章"`       |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | 生效；文章目录显示路径、虚拟文件前缀及终端初始目录；不是服务器或本机磁盘路径 | `"/home/me/notes"` |
 
@@ -85,27 +84,25 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/settings/loca
 
 ### 工具弹窗
 
-| 字段                      | 类型     | zh / en 默认值                                      | 状态、作用与限制                                                            | 示例值                                      |
-| ------------------------- | -------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.ai.title`         | string   | `"AI"`                                              | 条件生效；AI 文本面板标题                                                   | `"工具与工作流"`                            |
-| `modals.ai.lines`         | string[] | 见[数组默认值](#array-defaults)中的 modals.ai.lines | 条件生效；按换行拼接的静态纯文字，不调用 AI；空数组产生空 pre，仍可打开面板 | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                | 条件生效；当前解码器弹窗标题，仍在使用                                      | `"本地解码工具"`                            |
-| `modals.help.title`       | string   | `"Help"`                                            | 指南标题                                                                    | `"站点功能指南"`                            |
-| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                            | 条件生效；键盘统计区标题；空字符串回退英文内置值                            | `"输入统计"`                                |
-| `modals.help.typedPrefix` | string   | `"You typed:"`                                      | 条件生效；输入计数前缀；空字符串回退英文内置值                              | `"已输入："`                                |
-| `modals.help.typedSuffix` | string   | `"characters"`                                      | 条件生效；输入计数后缀；空字符串回退英文内置值                              | `"个字符"`                                  |
-| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                              | 条件生效；文章目录弹窗标题，独立于 scriptsPath，不自动联动                  | `"文章目录"`                                |
+| 字段                          | 类型     | zh / en 默认值                                      | 状态、作用与限制                                                            | 示例值                                      |
+| ----------------------------- | -------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`             | string   | `"AI"`                                              | 条件生效；AI 文本面板标题                                                   | `"工具与工作流"`                            |
+| `modals.ai.lines`             | string[] | 见[数组默认值](#array-defaults)中的 modals.ai.lines | 条件生效；按换行拼接的静态纯文字，不调用 AI；空数组产生空 pre，仍可打开面板 | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`      | string   | `"Hacker Decryptor"`                                | 条件生效；当前解码器弹窗标题，仍在使用                                      | `"本地解码工具"`                            |
+| `modals.keyboard.statsLabel`  | string   | `"Stats & Achievements"`                            | 条件生效；键盘统计区标题                                                    | `"输入统计"`                                |
+| `modals.keyboard.typedPrefix` | string   | `"You typed:"`                                      | 条件生效；输入计数前缀                                                      | `"已输入："`                                |
+| `modals.keyboard.typedSuffix` | string   | `"characters"`                                      | 条件生效；输入计数后缀                                                      | `"个字符"`                                  |
+| `modals.allScripts.title`     | string   | `"/root/bash/scripts"`                              | 条件生效；文章目录弹窗标题，独立于 scriptsPath，不自动联动                  | `"文章目录"`                                |
 
 <a id="effect-fields"></a>
 
 ### 效果
 
-| 字段                       | 类型     | zh / en 默认值                                              | 状态、作用与限制                                                                     | 示例值                  |
-| -------------------------- | -------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------- |
-| `effects.backgroundLines`  | string[] | 见[数组默认值](#array-defaults)中的 effects.backgroundLines | 当前标准 About 页面不展示；仅在缺少交互终端 session 的降级代码分支使用，不是背景开关 | `["~ $ hello","ready"]` |
-| `effects.scrollToasts.p30` | string   | `"context parsed"`                                          | 条件生效；滚动进度达到 30% 时的提示；空字符串回退 context parsed                     | `"读到这里了"`          |
-| `effects.scrollToasts.p60` | string   | `"inference stable"`                                        | 条件生效；滚动进度达到 60% 时的提示；空字符串回退 inference stable                   | `"继续探索"`            |
-| `effects.scrollToasts.p90` | string   | `"output finalized"`                                        | 条件生效；滚动进度达到 90% 时的提示；空字符串回退 output finalized                   | `"感谢阅读"`            |
+| 字段                       | 类型   | zh / en 默认值       | 状态、作用与限制                                                   | 示例值         |
+| -------------------------- | ------ | -------------------- | ------------------------------------------------------------------ | -------------- |
+| `effects.scrollToasts.p30` | string | `"context parsed"`   | 条件生效；滚动进度达到 30% 时的提示；空字符串回退 context parsed   | `"读到这里了"` |
+| `effects.scrollToasts.p60` | string | `"inference stable"` | 条件生效；滚动进度达到 60% 时的提示；空字符串回退 inference stable | `"继续探索"`   |
+| `effects.scrollToasts.p90` | string | `"output finalized"` | 条件生效；滚动进度达到 90% 时的提示；空字符串回退 output finalized | `"感谢阅读"`   |
 
 正文字符串通过普通文本渲染，不解析 Markdown 或 HTML。段落的换行由样式保留；写 **粗体**、链接语法或 HTML 标签不会得到对应富文本。清空正文不自动删除章节标题和目录项；章节顺序与 who / what / ethos / now / contact 这五个锚点是固定的。
 
@@ -115,13 +112,13 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/settings/loca
 
 AI 面板中的 model、latency 等默认文字仍是静态展示，不是实时模型状态；请替换为真实信息，或明确说明为演示。
 
-Help 介绍本站功能。键盘仍使用 `modals.help` 下的三项统计文案，按纯文本显示，留空时回退到英文。
+键盘统计直接显示 `modals.keyboard` 下的三项纯文本。填入空字符串时，对应位置留空。
 
 滚动提示按整个文档的滚动进度计算；用户开始滚动后，每个阈值在一次初始化中最多触发一次。它不是已读字数统计，也不是 AI 处理进度；没有公开的阈值或时长配置。填空字符串不会关闭提示。
 
 <a id="array-defaults"></a>
 
-### 三个数组的默认值
+### 两个数组的默认值
 
 以下是 zh / en 实际使用的完整默认数组，顺序和空行均有含义；示例中替换数组会替换全部元素。
 
@@ -151,21 +148,6 @@ Help 介绍本站功能。键盘仍使用 `modals.help` 下的三项统计文案
   "",
   ">> system online",
   ">> ready for execution"
-]
-```
-
-**effects.backgroundLines**
-
-```json
-[
-  "~ $ ls -la",
-  "total 42",
-  "drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects",
-  "drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys",
-  "-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg",
-  "-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script",
-  "~ $ cat .motd",
-  ">> welcome | access granted"
 ]
 ```
 
@@ -253,6 +235,6 @@ i18n: {
 
 - **导航与目录：** `i18n.locales.<语言>.messages.nav.about` 控制公共 About 入口及关闭窗口后的重新打开入口，string，默认中文“关于” / 英文“About”；例值“关于我”。`messages.blog.toc` 控制 About 目录的标题与无障碍名称，string，默认中文“文章目录” / 英文“On this page”；例值“本页目录”，也影响文章目录，见[文章文案字典](/zh/blog/config-article/#article-messages)。
 - **完整解码页面：** `theme.enableDecoderPage` 是 boolean，默认 true；如 `theme: { enableDecoderPage: false }` 会关闭独立 Decoder 页面及弹窗的完整工具跳转入口，不会关闭 About 内嵌解码器。内部工具字段使用 `messages.decoder` 和 `messages.decoderPage`，具体字段见[Decoder 字典](/zh/blog/config-decoder/)。
-- **终端：** `messages.terminal` 是共用终端交互文案，不属于 `about.effects.backgroundLines`。终端是有界的网页虚拟文件系统；配置不能授权执行本机程序。十六项字段、占位符和未使用状态见[终端字典](/zh/blog/config-terminal/)。
+- **终端：** `messages.terminal` 是共用终端交互文案。终端是有界的网页虚拟文件系统；配置不能授权执行本机程序。十六项字段、占位符和未使用状态见[终端字典](/zh/blog/config-terminal/)。
 - **窗口和动画：** 没有公开的 About 专属面板尺寸、默认关闭状态、正文淡入、工具隐藏、目录排序、Oracle 改名或独立关停配置。窗口状态由运行时及本地存储管理；无 JavaScript 时正文仍可阅读，工具不保证可用。正文默认直接可见，不依赖滚动观察器才显示。系统减少动态效果偏好由运行时处理，不是本文新增开关。
 - **联系方式：** About 的 contact 对象与 `social.links` 独立。改页脚社交链接不会自动改 About 联系段落。

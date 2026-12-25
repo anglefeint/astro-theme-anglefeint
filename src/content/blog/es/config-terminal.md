@@ -86,7 +86,7 @@ i18n: {
 | `i18n.locales.<locale>.about.sections`    | La biografía pública contribuye a about.md virtual, no a errores de comandos.                               | [Cuerpo About](/es/blog/config-about/#body-fields)                   |
 | Entradas del idioma actual                | Rellenan el sistema virtual; JSON de artículos bajo demanda, sin registro manual en site.config.            | [Escribir entradas](/es/blog/starter-guide-2-languages-and-routing/) |
 
-sidebar.allScripts y modals.allScripts.title de About renombrarán entradas de herramienta/diálogos, no comandos. effects.backgroundLines no sustituye realmente la ayuda inicial interactiva; consulta su estado de solo respaldo en [efectos About](/es/blog/config-about/#effect-fields).
+sidebar.allScripts y modals.allScripts.title de About renombrarán entradas de herramienta/diálogos, no comandos.
 
 <a id="limits"></a>
 

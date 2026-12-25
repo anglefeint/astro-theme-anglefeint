@@ -86,7 +86,7 @@ i18n: {
 | `i18n.locales.<Sprachcode>.about.sections`    | Öffentliche Vorstellung wird Teil von virtuellem about.md, keine Terminalfehlertexte                                              | [About-Text](/de/blog/config-about/#body-fields)                      |
 | Artikel der aktuellen Sprache                 | Automatisch im virtuellen Verzeichnis; laden bei Bedarf generiertes Artikel-JSON ohne manuelle Einzelregistrierung in site.config | [Beiträge schreiben](/de/blog/starter-guide-2-languages-and-routing/) |
 
-About-sidebar.allScripts und modals.allScripts.title ändern nur Werkzeugeinstieg und Verzeichnisdialog, keine Terminalbefehle. effects.backgroundLines ersetzt in der aktuellen interaktiven session den Starthinweis nicht wirksam. Details zum Fallback stehen unter [About-Effekte](/de/blog/config-about/#effect-fields).
+About-sidebar.allScripts und modals.allScripts.title ändern nur Werkzeugeinstieg und Verzeichnisdialog, keine Terminalbefehle.
 
 <a id="limits"></a>
 

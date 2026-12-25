@@ -16,12 +16,17 @@ Los ejemplos muestran rutas completas. Edita solo los campos necesarios del obje
 
 - `site`, `analytics` → `src/settings/site.ts`
 - `theme` → `src/settings/theme.ts`
+- `help` → `src/settings/help.ts`
 - `theme.music` → `src/settings/music.ts`
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
 - `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
 - `aiReadableContent` → `src/site.config.ts`
+
+## Night Express
+
+Abre Help desde el menú superior o el tren del archivo del blog. Asigna `false` a `theme.enableHelpPage` para desactivar la página y ambos accesos. Configura el orden y los enlaces en `help.stations`, los iconos en `help.controls` y los textos de cada idioma en `messages.help`.
 
 ## WebMCP / ARD
 
@@ -115,6 +120,10 @@ El índice sigue los tipos públicos actuales e incluye campos sin uso. Abre su 
 | `theme.socialImage.enabled`                                          | [Funciones de artículos](/es/blog/config-article/#feature-switches)                       |
 | `site.author`                                                        | [Sitio e interfaz compartida](/es/blog/config-site-chrome/#identity)                      |
 | `site.ogImage`                                                       | [Sitio e interfaz compartida](/es/blog/config-site-chrome/#identity)                      |
+| `theme.enableHelpPage`                                               | [Night Express](#night-express)                                                           |
+| `help.stations`                                                      | [Night Express](#night-express)                                                           |
+| `help.controls`                                                      | [Night Express](#night-express)                                                           |
+| `i18n.locales.<locale>.messages.help`                                | [Night Express](#night-express)                                                           |
 | `theme.enableAboutPage`                                              | [Activar About](/es/blog/config-about/#page-enabled)                                      |
 | `theme.footer.showCredits`                                           | [Sitio e interfaz compartida](/es/blog/config-site-chrome/#footer)                        |
 | `theme.comments.enabled`                                             | [Comentarios Giscus](/es/blog/config-comments/#controls)                                  |
@@ -187,7 +196,6 @@ El índice sigue los tipos públicos actuales e incluye campos sin uso. Abre su 
 | `i18n.locales.<locale>.about.sidebar.dlData`                         | [Accesos a herramientas de About](/es/blog/config-about/#tool-fields)                     |
 | `i18n.locales.<locale>.about.sidebar.ai`                             | [Accesos a herramientas de About](/es/blog/config-about/#tool-fields)                     |
 | `i18n.locales.<locale>.about.sidebar.decryptor`                      | [Accesos a herramientas de About](/es/blog/config-about/#tool-fields)                     |
-| `i18n.locales.<locale>.about.sidebar.help`                           | [Accesos a herramientas de About](/es/blog/config-about/#tool-fields)                     |
 | `i18n.locales.<locale>.about.sidebar.allScripts`                     | [Accesos a herramientas de About](/es/blog/config-about/#tool-fields)                     |
 | `i18n.locales.<locale>.about.scriptsPath`                            | [Accesos a herramientas de About](/es/blog/config-about/#tool-fields)                     |
 | `i18n.locales.<locale>.about.labels.modalOutput`                     | [Textos generales de About: revisar estado](/es/blog/config-about/#label-fields)          |
@@ -201,12 +209,10 @@ El índice sigue los tipos públicos actuales e incluye campos sin uso. Abre su 
 | `i18n.locales.<locale>.about.modals.ai.title`                        | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
 | `i18n.locales.<locale>.about.modals.ai.lines`                        | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
 | `i18n.locales.<locale>.about.modals.decryptor.title`                 | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
-| `i18n.locales.<locale>.about.modals.help.title`                      | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
-| `i18n.locales.<locale>.about.modals.help.statsLabel`                 | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
-| `i18n.locales.<locale>.about.modals.help.typedPrefix`                | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
-| `i18n.locales.<locale>.about.modals.help.typedSuffix`                | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
+| `i18n.locales.<locale>.about.modals.keyboard.statsLabel`             | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
+| `i18n.locales.<locale>.about.modals.keyboard.typedPrefix`            | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
+| `i18n.locales.<locale>.about.modals.keyboard.typedSuffix`            | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
 | `i18n.locales.<locale>.about.modals.allScripts.title`                | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
-| `i18n.locales.<locale>.about.effects.backgroundLines`                | [Efectos de About: revisar estado](/es/blog/config-about/#effect-fields)                  |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p30`               | [Efectos de About](/es/blog/config-about/#effect-fields)                                  |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p60`               | [Efectos de About](/es/blog/config-about/#effect-fields)                                  |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p90`               | [Efectos de About](/es/blog/config-about/#effect-fields)                                  |

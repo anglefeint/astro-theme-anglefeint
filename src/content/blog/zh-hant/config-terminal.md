@@ -86,7 +86,7 @@ i18n: {
 | `i18n.locales.<locale>.about.sections`    | 公開個人介紹參與虛擬 about.md 的內容；不是終端機錯誤文字                               | [About 內文](/zh-hant/blog/config-about/#body-fields)          |
 | 目前語言文章                              | 自動進入虛擬檔案目錄，依需求讀取主題生成的文章 JSON，不需要在 site.config 手動登記每篇 | [寫文章](/zh-hant/blog/starter-guide-2-languages-and-routing/) |
 
-About 的 sidebar.allScripts、modals.allScripts.title 只改工具入口和目錄彈窗，不會重新命名終端機指令。effects.backgroundLines 在目前互動 session 中不是用於替換初始提示的有效設定；具體降級狀態見[About 效果欄位](/zh-hant/blog/config-about/#effect-fields)。
+About 的 sidebar.allScripts、modals.allScripts.title 只改工具入口和目錄彈窗，不會重新命名終端機指令。
 
 <a id="limits"></a>
 

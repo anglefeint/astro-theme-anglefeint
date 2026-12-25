@@ -86,7 +86,7 @@ i18n: {
 | `i18n.locales.<locale>.about.sections`    | 公開自己紹介が仮想 about.md に入り、エラー文面とは異なります。                                          | [About 本文](/ja/blog/config-about/#body-fields)              |
 | 現在言語の記事                            | 自動で仮想ディレクトリに入り、生成記事 JSON を必要時に読みます。記事ごとの手動登録は不要。              | [記事を書く](/ja/blog/starter-guide-2-languages-and-routing/) |
 
-About の sidebar.allScripts と modals.allScripts.title は入口・一覧ダイアログだけを変え、ターミナルコマンドは改名しません。effects.backgroundLines は現在の対話セッションの初期案内を置き換える有効設定ではありません。[About 効果](/ja/blog/config-about/#effect-fields)の状態を参照してください。
+About の sidebar.allScripts と modals.allScripts.title は入口・一覧ダイアログだけを変え、ターミナルコマンドは改名しません。
 
 <a id="limits"></a>
 

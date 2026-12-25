@@ -62,7 +62,6 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `sidebar.dlData`     | string | `"DL Data"`            | 有効。側欄 DL Data ボタンとアクセシブル名。改名で動作は変わらない。                | `"データパネル"`   |
 | `sidebar.ai`         | string | `"AI"`                 | 有効。側欄 AI ボタンと名前。                                                       | `"私のツール構成"` |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | 有効。デコーダー入口で内部ボタン文面ではない。                                     | `"デコードツール"` |
-| `sidebar.help`       | string | `"Help"`               | サイトの使い方                                                                     | `"サイトの使い方"` |
 | `sidebar.allScripts` | string | `"All Scripts"`        | 有効。現在言語の記事目次入口。                                                     | `"すべての記事"`   |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | 有効。目次表示パス、仮想接頭辞、初期ディレクトリ。本機・サーバーディスクではない。 | `"/home/me/notes"` |
 
@@ -85,27 +84,25 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ### ツールダイアログ
 
-| 項目                      | 型       | zh / en 既定値                                    | 状態・役割・制約                                                         | 例                                          |
-| ------------------------- | -------- | ------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------- |
-| `modals.ai.title`         | string   | `"AI"`                                            | 条件付き。AI テキストパネルのタイトル。                                  | `"ツールとワークフロー"`                    |
-| `modals.ai.lines`         | string[] | [配列の既定値](#array-defaults)： modals.ai.lines | 条件付き。改行接続の静的テキストで AI 要求なし。[] でも空 pre を開ける。 | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                              | 条件付き。現在のデコーダーのタイトルとして使用。                         | `"ローカルデコードツール"`                  |
-| `modals.help.title`       | string   | `"Help"`                                          | ガイドのタイトル                                                         | `"サイトの使い方"`                          |
-| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                          | 条件付き。統計見出し。空は内蔵英語へ戻る。                               | `"入力統計"`                                |
-| `modals.help.typedPrefix` | string   | `"You typed:"`                                    | 条件付き。入力数の接頭辞。空は内蔵英語。                                 | `"入力済み："`                              |
-| `modals.help.typedSuffix` | string   | `"characters"`                                    | 条件付き。入力数の接尾辞。空は内蔵英語。                                 | `"文字"`                                    |
-| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                            | 条件付き。目次ダイアログ名。scriptsPath と独立して自動連動しない。       | `"記事一覧"`                                |
+| 項目                          | 型       | zh / en 既定値                                    | 状態・役割・制約                                                         | 例                                          |
+| ----------------------------- | -------- | ------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------- |
+| `modals.ai.title`             | string   | `"AI"`                                            | 条件付き。AI テキストパネルのタイトル。                                  | `"ツールとワークフロー"`                    |
+| `modals.ai.lines`             | string[] | [配列の既定値](#array-defaults)： modals.ai.lines | 条件付き。改行接続の静的テキストで AI 要求なし。[] でも空 pre を開ける。 | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`      | string   | `"Hacker Decryptor"`                              | 条件付き。現在のデコーダーのタイトルとして使用。                         | `"ローカルデコードツール"`                  |
+| `modals.keyboard.statsLabel`  | string   | `"Stats & Achievements"`                          | 条件付き。統計見出し。                                                   | `"入力統計"`                                |
+| `modals.keyboard.typedPrefix` | string   | `"You typed:"`                                    | 条件付き。入力数の接頭辞。                                               | `"入力済み："`                              |
+| `modals.keyboard.typedSuffix` | string   | `"characters"`                                    | 条件付き。入力数の接尾辞。                                               | `"文字"`                                    |
+| `modals.allScripts.title`     | string   | `"/root/bash/scripts"`                            | 条件付き。目次ダイアログ名。scriptsPath と独立して自動連動しない。       | `"記事一覧"`                                |
 
 <a id="effect-fields"></a>
 
 ### 効果
 
-| 項目                       | 型       | zh / en 既定値                                            | 状態・役割・制約                                                                | 例                                     |
-| -------------------------- | -------- | --------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------- |
-| `effects.backgroundLines`  | string[] | [配列の既定値](#array-defaults)： effects.backgroundLines | 標準ページでは表示せず、対話 session がない縮退分岐のみ。背景スイッチではない。 | `["~ $ hello","ready"]`                |
-| `effects.scrollToasts.p30` | string   | `"context parsed"`                                        | 条件付き。スクロール30%案内。空は context parsed。                              | `"ここまで読みました"`                 |
-| `effects.scrollToasts.p60` | string   | `"inference stable"`                                      | 条件付き。スクロール60%案内。空は inference stable。                            | `"さらに探す"`                         |
-| `effects.scrollToasts.p90` | string   | `"output finalized"`                                      | 条件付き。スクロール90%案内。空は output finalized。                            | `"お読みいただきありがとうございます"` |
+| 項目                       | 型     | zh / en 既定値       | 状態・役割・制約                                     | 例                                     |
+| -------------------------- | ------ | -------------------- | ---------------------------------------------------- | -------------------------------------- |
+| `effects.scrollToasts.p30` | string | `"context parsed"`   | 条件付き。スクロール30%案内。空は context parsed。   | `"ここまで読みました"`                 |
+| `effects.scrollToasts.p60` | string | `"inference stable"` | 条件付き。スクロール60%案内。空は inference stable。 | `"さらに探す"`                         |
+| `effects.scrollToasts.p90` | string | `"output finalized"` | 条件付き。スクロール90%案内。空は output finalized。 | `"お読みいただきありがとうございます"` |
 
 本文はプレーンテキストで Markdown・HTML は解析しません。改行は CSS が維持しますが、**太字**、リンク、HTML はリッチ表示になりません。空でも章見出し・目次は自動削除せず、who / what / ethos / now / contact の順序とアンカーは固定です。
 
@@ -115,13 +112,13 @@ DL Data を有効にすると、About のサイドバーまたはメインナビ
 
 AI の model・latency は静的表示です。実際の情報に変えるかデモと明示してください。
 
-ヘルプはサイトの機能を紹介します。キーボードは引き続き `modals.help` の統計用の3項目をプレーンテキストで表示します。空欄の場合は英語を使います。
+キーボードの統計には `modals.keyboard` の3つの文字列がそのまま表示されます。空文字列を指定すると空欄になります。
 
 スクロール案内は文書全体の進捗で、スクロール開始後に各閾値が初期化ごと最大1回発火します。読んだ語数・AI 処理ではなく、閾値・時間の設定もありません。空文字でも止まりません。
 
 <a id="array-defaults"></a>
 
-### 3配列の既定値
+### 2配列の既定値
 
 以下は zh / en の正確な全配列で、順序と空行も意味を持ちます。例の配列指定は全要素を置換します。
 
@@ -151,21 +148,6 @@ AI の model・latency は静的表示です。実際の情報に変えるかデ
   "",
   ">> system online",
   ">> ready for execution"
-]
-```
-
-**effects.backgroundLines**
-
-```json
-[
-  "~ $ ls -la",
-  "total 42",
-  "drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects",
-  "drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys",
-  "-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg",
-  "-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script",
-  "~ $ cat .motd",
-  ">> welcome | access granted"
 ]
 ```
 
@@ -253,6 +235,6 @@ i18n: {
 
 - **ナビと目次：** `i18n.locales.<locale>.messages.nav.about` は共通 About とウィンドウ再表示入口。string、簡体中国語既定「关于」／英語既定「About」、例「私について」。messages.blog.toc は About 目次の見出し・名前で、簡体中国語既定「文章目录」／英語既定「On this page」、例「このページの目次」。記事にも適用します。[記事文面](/ja/blog/config-article/#article-messages)へ。
 - **完全 Decoder：** theme.enableDecoderPage は boolean、既定 true。`theme: { enableDecoderPage: false }` は独立ページと完全ツールへのリンクを止め、About 内蔵フォームは止めません。現在の内部文面は messages.decoder・messages.decoderPage です。[Decoder](/ja/blog/config-decoder/)へ。
-- **ターミナル：** messages.terminal は共通文面で backgroundLines ではありません。範囲を限った仮想ファイルシステムで、設定では本機実行を許可できません。16項目、置換、未使用状態は[ターミナル辞書](/ja/blog/config-terminal/)へ。
+- **ターミナル：** messages.terminal は共通文面です。範囲を限った仮想ファイルシステムで、設定では本機実行を許可できません。16項目、置換、未使用状態は[ターミナル辞書](/ja/blog/config-terminal/)へ。
 - **ウィンドウと効果：** About 専用サイズ、初期閉鎖、本文フェード、ツール非表示、目次順、Oracle 改名・独立停止はありません。状態は runtime とローカル保存で管理します。JS なしでも本文は読めますがツールは保証しません。本文は最初から可視で observer 待ちではありません。動き軽減は runtime が扱い、新スイッチではありません。
 - **連絡先：** contact と social.links は独立し、フッター変更で About を自動更新しません。

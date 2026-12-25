@@ -16,12 +16,17 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 - `site`, `analytics` → `src/settings/site.ts`
 - `theme` → `src/settings/theme.ts`
+- `help` → `src/settings/help.ts`
 - `theme.music` → `src/settings/music.ts`
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
 - `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
 - `aiReadableContent` → `src/site.config.ts`
+
+## Night Express
+
+從頂部選單開啟 Help，或點選部落格列表中的列車。將 `theme.enableHelpPage` 設為 `false` 可關閉頁面與兩個入口。用 `help.stations` 調整功能順序與連結，用 `help.controls` 更換按鈕圖示。各語言的文案在 `messages.help` 中設定。
 
 ## WebMCP / ARD
 
@@ -115,6 +120,10 @@ export const dlData = { topics: [espionage, research] };
 | `theme.socialImage.enabled`                                          | [文章功能開關](/zh-hant/blog/config-article/#feature-switches)               |
 | `site.author`                                                        | [網站與公共介面設定](/zh-hant/blog/config-site-chrome/#identity)             |
 | `site.ogImage`                                                       | [網站與公共介面設定](/zh-hant/blog/config-site-chrome/#identity)             |
+| `theme.enableHelpPage`                                               | [Night Express](#night-express)                                              |
+| `help.stations`                                                      | [Night Express](#night-express)                                              |
+| `help.controls`                                                      | [Night Express](#night-express)                                              |
+| `i18n.locales.<locale>.messages.help`                                | [Night Express](#night-express)                                              |
 | `theme.enableAboutPage`                                              | [About 頁面開關](/zh-hant/blog/config-about/#page-enabled)                   |
 | `theme.footer.showCredits`                                           | [網站與公共介面設定](/zh-hant/blog/config-site-chrome/#footer)               |
 | `theme.comments.enabled`                                             | [Giscus 評論設定](/zh-hant/blog/config-comments/#controls)                   |
@@ -187,7 +196,6 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.about.sidebar.dlData`                         | [About 工具入口](/zh-hant/blog/config-about/#tool-fields)                    |
 | `i18n.locales.<locale>.about.sidebar.ai`                             | [About 工具入口](/zh-hant/blog/config-about/#tool-fields)                    |
 | `i18n.locales.<locale>.about.sidebar.decryptor`                      | [About 工具入口](/zh-hant/blog/config-about/#tool-fields)                    |
-| `i18n.locales.<locale>.about.sidebar.help`                           | [About 工具入口](/zh-hant/blog/config-about/#tool-fields)                    |
 | `i18n.locales.<locale>.about.sidebar.allScripts`                     | [About 工具入口](/zh-hant/blog/config-about/#tool-fields)                    |
 | `i18n.locales.<locale>.about.scriptsPath`                            | [About 工具入口](/zh-hant/blog/config-about/#tool-fields)                    |
 | `i18n.locales.<locale>.about.labels.modalOutput`                     | [About 通用文字（注意生效狀態）](/zh-hant/blog/config-about/#label-fields)   |
@@ -201,12 +209,10 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.about.modals.ai.title`                        | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
 | `i18n.locales.<locale>.about.modals.ai.lines`                        | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
 | `i18n.locales.<locale>.about.modals.decryptor.title`                 | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
-| `i18n.locales.<locale>.about.modals.help.title`                      | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
-| `i18n.locales.<locale>.about.modals.help.statsLabel`                 | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
-| `i18n.locales.<locale>.about.modals.help.typedPrefix`                | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
-| `i18n.locales.<locale>.about.modals.help.typedSuffix`                | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
+| `i18n.locales.<locale>.about.modals.keyboard.statsLabel`             | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
+| `i18n.locales.<locale>.about.modals.keyboard.typedPrefix`            | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
+| `i18n.locales.<locale>.about.modals.keyboard.typedSuffix`            | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
 | `i18n.locales.<locale>.about.modals.allScripts.title`                | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
-| `i18n.locales.<locale>.about.effects.backgroundLines`                | [About 效果（注意生效狀態）](/zh-hant/blog/config-about/#effect-fields)      |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p30`               | [About 效果](/zh-hant/blog/config-about/#effect-fields)                      |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p60`               | [About 效果](/zh-hant/blog/config-about/#effect-fields)                      |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p90`               | [About 效果](/zh-hant/blog/config-about/#effect-fields)                      |

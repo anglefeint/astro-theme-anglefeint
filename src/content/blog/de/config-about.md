@@ -62,7 +62,6 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 | `sidebar.dlData`     | string | `"DL Data"`            | Wirksam: DL-Data-Knopf und zugänglicher Name, keine Funktionsänderung                              | `"Datenübersicht"`    |
 | `sidebar.ai`         | string | `"AI"`                 | Wirksam: AI-Knopf und zugänglicher Name                                                            | `"Meine Werkzeuge"`   |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | Wirksam: Decoder-Einstieg, keine internen Werkzeugtexte                                            | `"Decoder-Werkzeuge"` |
-| `sidebar.help`       | string | `"Help"`               | Website-Hilfe                                                                                      | `"Website-Hilfe"`     |
 | `sidebar.allScripts` | string | `"All Scripts"`        | Wirksam: Verzeichnis aktueller Sprachartikel                                                       | `"Alle Artikel"`      |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | Wirksam: sichtbarer Verzeichnispfad, virtueller Präfix und Startordner, kein Server-/Laufwerkspfad | `"/home/me/notes"`    |
 
@@ -85,27 +84,25 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 
 ### Werkzeugdialoge
 
-| Feld                      | Typ      | Standard zh/en                                          | Status, Wirkung und Grenzen                                                                    | Beispiel                                    |
-| ------------------------- | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.ai.title`         | string   | `"AI"`                                                  | Bedingt: KI-Textpanel-Titel                                                                    | `"Werkzeuge und Arbeitsabläufe"`            |
-| `modals.ai.lines`         | string[] | modals.ai.lines unter [Array-Vorgaben](#array-defaults) | Bedingt: statischer Klartext zeilenweise, keine KI. [] ergibt leeres pre, Panel bleibt öffnbar | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                    | Bedingt: aktueller Decoder-Dialogtitel, weiterhin verwendet                                    | `"Lokaler Decoder"`                         |
-| `modals.help.title`       | string   | `"Help"`                                                | Titel der Hilfe                                                                                | `"Website-Hilfe"`                           |
-| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                                | Bedingt: Statistiküberschrift, leer fällt auf Englisch zurück                                  | `"Eingabestatistik"`                        |
-| `modals.help.typedPrefix` | string   | `"You typed:"`                                          | Bedingt: Eingabezählpräfix, leer fällt auf Englisch zurück                                     | `"Eingegeben:"`                             |
-| `modals.help.typedSuffix` | string   | `"characters"`                                          | Bedingt: Eingabezählsuffix, leer fällt auf Englisch zurück                                     | `"Zeichen"`                                 |
-| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                                  | Bedingt: Artikeldialog-Titel unabhängig von scriptsPath, kein automatisches Mitändern          | `"Artikelverzeichnis"`                      |
+| Feld                          | Typ      | Standard zh/en                                          | Status, Wirkung und Grenzen                                                                    | Beispiel                                    |
+| ----------------------------- | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`             | string   | `"AI"`                                                  | Bedingt: KI-Textpanel-Titel                                                                    | `"Werkzeuge und Arbeitsabläufe"`            |
+| `modals.ai.lines`             | string[] | modals.ai.lines unter [Array-Vorgaben](#array-defaults) | Bedingt: statischer Klartext zeilenweise, keine KI. [] ergibt leeres pre, Panel bleibt öffnbar | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`      | string   | `"Hacker Decryptor"`                                    | Bedingt: aktueller Decoder-Dialogtitel, weiterhin verwendet                                    | `"Lokaler Decoder"`                         |
+| `modals.keyboard.statsLabel`  | string   | `"Stats & Achievements"`                                | Bedingt: Statistiküberschrift                                                                  | `"Eingabestatistik"`                        |
+| `modals.keyboard.typedPrefix` | string   | `"You typed:"`                                          | Bedingt: Eingabezählpräfix                                                                     | `"Eingegeben:"`                             |
+| `modals.keyboard.typedSuffix` | string   | `"characters"`                                          | Bedingt: Eingabezählsuffix                                                                     | `"Zeichen"`                                 |
+| `modals.allScripts.title`     | string   | `"/root/bash/scripts"`                                  | Bedingt: Artikeldialog-Titel unabhängig von scriptsPath, kein automatisches Mitändern          | `"Artikelverzeichnis"`                      |
 
 <a id="effect-fields"></a>
 
 ### Effekte
 
-| Feld                       | Typ      | Standard zh/en                                                  | Status, Wirkung und Grenzen                                                                                   | Beispiel                |
-| -------------------------- | -------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| `effects.backgroundLines`  | string[] | effects.backgroundLines unter [Array-Vorgaben](#array-defaults) | Standard-About zeigt es nicht. Nur Fallback-Zweig ohne interaktive Terminal-session, kein Hintergrundschalter | `["~ $ hello","ready"]` |
-| `effects.scrollToasts.p30` | string   | `"context parsed"`                                              | Bedingt: Hinweis bei 30% Scrollfortschritt, leer fällt auf context parsed                                     | `"Bis hierher gelesen"` |
-| `effects.scrollToasts.p60` | string   | `"inference stable"`                                            | Bedingt: Hinweis bei 60%, leer fällt auf inference stable                                                     | `"Weiter erkunden"`     |
-| `effects.scrollToasts.p90` | string   | `"output finalized"`                                            | Bedingt: Hinweis bei 90%, leer fällt auf output finalized                                                     | `"Danke fürs Lesen"`    |
+| Feld                       | Typ    | Standard zh/en       | Status, Wirkung und Grenzen                                               | Beispiel                |
+| -------------------------- | ------ | -------------------- | ------------------------------------------------------------------------- | ----------------------- |
+| `effects.scrollToasts.p30` | string | `"context parsed"`   | Bedingt: Hinweis bei 30% Scrollfortschritt, leer fällt auf context parsed | `"Bis hierher gelesen"` |
+| `effects.scrollToasts.p60` | string | `"inference stable"` | Bedingt: Hinweis bei 60%, leer fällt auf inference stable                 | `"Weiter erkunden"`     |
+| `effects.scrollToasts.p90` | string | `"output finalized"` | Bedingt: Hinweis bei 90%, leer fällt auf output finalized                 | `"Danke fürs Lesen"`    |
 
 Text wird als Klartext gerendert, nicht Markdown/HTML. Stile erhalten Zeilenumbrüche. **Fett**, Linksyntax und HTML ergeben keine entsprechenden Rich-Text-Elemente. Leerer Text entfernt weder Überschriften noch Inhaltsverzeichnis. Reihenfolge und Anker who/what/ethos/now/contact sind fest.
 
@@ -115,13 +112,13 @@ Wenn DL Data aktiviert ist, öffnest du es über die Seitenleiste von About oder
 
 model/latency im KI-Panel bleiben statisch. Ersetze sie durch tatsächliche Angaben oder kennzeichne sie als Demo.
 
-Die Hilfe erklärt die Website. Die Tastatur verwendet die drei Statistiktexte aus `modals.help` als Klartext. Bei leeren Feldern gilt Englisch.
+Die Tastaturstatistik zeigt die drei Texte aus `modals.keyboard` an. Leere Zeichenfolgen bleiben leer.
 
 Scrollhinweise folgen dem gesamten Dokumentfortschritt. Nach Scrollbeginn erscheint jede Schwelle höchstens einmal pro Initialisierung. Keine gelesenen Wörter oder KI-Verarbeitung. Keine öffentlichen Schwellen-/Dauerfelder; leer deaktiviert Hinweise nicht.
 
 <a id="array-defaults"></a>
 
-### Vorgaben der drei Arrays
+### Vorgaben der beiden Arrays
 
 Vollständige tatsächliche zh/en-Arrays. Reihenfolge und Leerzeilen haben Bedeutung; neue Arrays ersetzen alle Elemente.
 
@@ -151,21 +148,6 @@ Vollständige tatsächliche zh/en-Arrays. Reihenfolge und Leerzeilen haben Bedeu
   "",
   ">> system online",
   ">> ready for execution"
-]
-```
-
-**effects.backgroundLines**
-
-```json
-[
-  "~ $ ls -la",
-  "total 42",
-  "drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects",
-  "drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys",
-  "-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg",
-  "-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script",
-  "~ $ cat .motd",
-  ">> welcome | access granted"
 ]
 ```
 
@@ -253,6 +235,6 @@ Konfiguration wird entlang der Sprachkette von niedriger zu hoher Priorität rek
 
 - **Navigation und Verzeichnis:** `i18n.locales.<Sprachcode>.messages.nav.about` steuert öffentlichen Einstieg und Wiederöffnen nach Schließen. string, Standard vereinfachtes Chinesisch „关于“/Englisch „About“, etwa „Über mich“. `messages.blog.toc` steuert Verzeichnistitel und zugänglichen Namen: string, „文章目录“/„On this page“, etwa „Seiteninhalt“. Gilt auch für Artikel, siehe [Artikeltexte](/de/blog/config-article/#article-messages).
 - **Vollständiger Decoder:** `theme.enableDecoderPage` ist boolean, Standard true. `theme: { enableDecoderPage: false }` entfernt eigenständige Seite und Dialoglink zum vollständigen Tool, nicht den eingebetteten About-Decoder. Interne Texte verwenden messages.decoder/messages.decoderPage im [Decoder-Verzeichnis](/de/blog/config-decoder/).
-- **Terminal:** messages.terminal ist gemeinsame Interaktionssprache, nicht about.effects.backgroundLines. Das Terminal ist ein begrenztes virtuelles Webdateisystem; Konfiguration autorisiert keine lokalen Programme. Sechzehn Felder, Platzhalter und Status im [Terminalverzeichnis](/de/blog/config-terminal/).
+- **Terminal:** messages.terminal ist gemeinsame Interaktionssprache. Das Terminal ist ein begrenztes virtuelles Webdateisystem; Konfiguration autorisiert keine lokalen Programme. Sechzehn Felder, Platzhalter und Status im [Terminalverzeichnis](/de/blog/config-terminal/).
 - **Fenster und Animationen:** Keine öffentlichen About-Panelmaße, Anfangs-Schließzustände, Text-Fade-ins, Werkzeugverstecken, Verzeichnisreihenfolge oder Oracle-Umbenennung/-Einzelschalter. Laufzeit und lokaler Speicher verwalten Fenster. Ohne JavaScript bleibt Text lesbar, Werkzeuge nicht garantiert nutzbar. Text ist sofort sichtbar ohne Scrollobserver. System-Reduced-Motion folgt der Laufzeit, kein neuer Schalter hier.
 - **Kontakt:** About-contact ist unabhängig von social.links. Fußzeilenänderungen ersetzen keine About-Kontakte.

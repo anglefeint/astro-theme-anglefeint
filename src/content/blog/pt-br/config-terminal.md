@@ -86,7 +86,7 @@ i18n: {
 | `i18n.locales.<locale>.about.sections`    | A apresentação pública participa do about.md virtual; não são mensagens de erro do terminal.                              | [Corpo de About](/pt-br/blog/config-about/#body-fields)                |
 | Artigos do idioma atual                   | Entram automaticamente no diretório virtual; JSON de artigo é lido sob demanda, sem registrar cada artigo em site.config. | [Escrever artigos](/pt-br/blog/starter-guide-2-languages-and-routing/) |
 
-sidebar.allScripts e modals.allScripts.title de About alteram só a entrada da ferramenta e o popup de diretório, sem renomear comandos. effects.backgroundLines não substitui o aviso inicial na sessão interativa atual; seu uso de fallback está em [efeitos de About](/pt-br/blog/config-about/#effect-fields).
+sidebar.allScripts e modals.allScripts.title de About alteram só a entrada da ferramenta e o popup de diretório, sem renomear comandos.
 
 <a id="limits"></a>
 

@@ -62,7 +62,6 @@ Sin validación universal de longitud/URL: usa textos cortos y emails/enlaces v�
 | `sidebar.dlData`     | string | `"DL Data"`                                | Activo: botón DL Data y nombre accesible; renombrar no cambia conducta                           | `"Panel de datos"`                |
 | `sidebar.ai`         | string | `"AI"`                                     | Activo: botón IA y nombre accesible                                                              | `"Mis herramientas"`              |
 | `sidebar.decryptor`  | string | `"Decryptor"`                              | Activo: entrada de decoder, no botones internos                                                  | `"Herramienta de decodificación"` |
-| `sidebar.help`       | string | `"Help"`                                   | Guía del sitio                                                                                   | `"Guía del sitio"`                |
 | `sidebar.allScripts` | string | `"All Scripts"`                            | Activo: directorio de artículos del idioma                                                       | `"Todas las entradas"`            |
 | `scriptsPath`        | string | `"/root/bash/scripts"`                     | Activo: ruta mostrada, prefijo virtual y directorio inicial de terminal. No servidor/disco local | `"/home/me/notes"`                |
 
@@ -85,27 +84,25 @@ Sin validación universal de longitud/URL: usa textos cortos y emails/enlaces v�
 
 ### Diálogos de herramientas
 
-| Campo                     | Tipo     | Predeterminado chino simplificado / inglés                          | Estado, función y límites                                                                 | Ejemplo                                     |
-| ------------------------- | -------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.ai.title`         | string   | `"AI"`                                                              | Condicional: título de panel IA                                                           | `"Herramientas y flujos de trabajo"`        |
-| `modals.ai.lines`         | string[] | Consulta [arrays predeterminados](#array-defaults): modals.ai.lines | Condicional: texto estático unido por saltos, sin pedir IA. [] deja pre vacío, panel abre | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                                | Condicional: título actual de diálogo decoder, aún consumido                              | `"Decodificador local"`                     |
-| `modals.help.title`       | string   | `"Help"`                                                            | Título de la guía                                                                         | `"Guía del sitio"`                          |
-| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                                            | Condicional: título de estadísticas; vacío usa inglés integrado                           | `"Estadísticas de escritura"`               |
-| `modals.help.typedPrefix` | string   | `"You typed:"`                                                      | Condicional: prefijo de conteo; vacío usa inglés                                          | `"Has escrito:"`                            |
-| `modals.help.typedSuffix` | string   | `"characters"`                                                      | Condicional: sufijo de conteo; vacío usa inglés                                           | `"caracteres"`                              |
-| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                                              | Condicional: título de directorio independiente de scriptsPath, sin sincronía automática  | `"Índice de entradas"`                      |
+| Campo                         | Tipo     | Predeterminado chino simplificado / inglés                          | Estado, función y límites                                                                 | Ejemplo                                     |
+| ----------------------------- | -------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`             | string   | `"AI"`                                                              | Condicional: título de panel IA                                                           | `"Herramientas y flujos de trabajo"`        |
+| `modals.ai.lines`             | string[] | Consulta [arrays predeterminados](#array-defaults): modals.ai.lines | Condicional: texto estático unido por saltos, sin pedir IA. [] deja pre vacío, panel abre | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`      | string   | `"Hacker Decryptor"`                                                | Condicional: título actual de diálogo decoder, aún consumido                              | `"Decodificador local"`                     |
+| `modals.keyboard.statsLabel`  | string   | `"Stats & Achievements"`                                            | Condicional: título de estadísticas                                                       | `"Estadísticas de escritura"`               |
+| `modals.keyboard.typedPrefix` | string   | `"You typed:"`                                                      | Condicional: prefijo de conteo                                                            | `"Has escrito:"`                            |
+| `modals.keyboard.typedSuffix` | string   | `"characters"`                                                      | Condicional: sufijo de conteo                                                             | `"caracteres"`                              |
+| `modals.allScripts.title`     | string   | `"/root/bash/scripts"`                                              | Condicional: título de directorio independiente de scriptsPath, sin sincronía automática  | `"Índice de entradas"`                      |
 
 <a id="effect-fields"></a>
 
 ### Efectos
 
-| Campo                      | Tipo     | Predeterminado chino simplificado / inglés                                  | Estado, función y límites                                                               | Ejemplo                    |
-| -------------------------- | -------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------- |
-| `effects.backgroundLines`  | string[] | Consulta [arrays predeterminados](#array-defaults): effects.backgroundLines | No visible en About estándar; solo respaldo sin sesión interactiva. No control de fondo | `["~ $ hello","ready"]`    |
-| `effects.scrollToasts.p30` | string   | `"context parsed"`                                                          | Condicional: aviso al 30%; vacío usa context parsed                                     | `"Has llegado hasta aquí"` |
-| `effects.scrollToasts.p60` | string   | `"inference stable"`                                                        | Condicional: aviso al 60%; vacío usa inference stable                                   | `"Sigue explorando"`       |
-| `effects.scrollToasts.p90` | string   | `"output finalized"`                                                        | Condicional: aviso al 90%; vacío usa output finalized                                   | `"Gracias por leer"`       |
+| Campo                      | Tipo   | Predeterminado chino simplificado / inglés | Estado, función y límites                             | Ejemplo                    |
+| -------------------------- | ------ | ------------------------------------------ | ----------------------------------------------------- | -------------------------- |
+| `effects.scrollToasts.p30` | string | `"context parsed"`                         | Condicional: aviso al 30%; vacío usa context parsed   | `"Has llegado hasta aquí"` |
+| `effects.scrollToasts.p60` | string | `"inference stable"`                       | Condicional: aviso al 60%; vacío usa inference stable | `"Sigue explorando"`       |
+| `effects.scrollToasts.p90` | string | `"output finalized"`                       | Condicional: aviso al 90%; vacío usa output finalized | `"Gracias por leer"`       |
 
 El cuerpo es texto normal, no Markdown/HTML. Estilos conservan saltos; negrita, enlaces y etiquetas no se vuelven texto rico. Vaciar no quita encabezados/índice. Orden y anclas who / what / ethos / now / contact son fijos.
 
@@ -115,13 +112,13 @@ Si activas DL Data, puedes abrirlo desde la barra lateral de About o el menú pr
 
 Modelo/latencia del panel IA siguen siendo estáticos. Usa información veraz o indica demostración.
 
-La ayuda explica las funciones del sitio. El teclado usa las tres etiquetas de estadísticas de `modals.help` como texto sin formato. Los campos vacíos se muestran en inglés.
+Las estadísticas del teclado muestran las tres etiquetas de `modals.keyboard` como texto plano. Las cadenas vacías se muestran en blanco.
 
 Los avisos usan progreso de documento completo. Tras comenzar scroll, cada umbral aparece una vez por inicialización. No mide palabras leídas ni IA; sin umbral/duración públicos. Vacío no desactiva avisos.
 
 <a id="array-defaults"></a>
 
-### Valores de los tres arrays
+### Valores de los dos arrays
 
 Arrays reales completos de zh / en. Orden y líneas vacías importan. Una sustitución reemplaza todo.
 
@@ -151,21 +148,6 @@ Arrays reales completos de zh / en. Orden y líneas vacías importan. Una sustit
   "",
   ">> system online",
   ">> ready for execution"
-]
-```
-
-**effects.backgroundLines**
-
-```json
-[
-  "~ $ ls -la",
-  "total 42",
-  "drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects",
-  "drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys",
-  "-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg",
-  "-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script",
-  "~ $ cat .motd",
-  ">> welcome | access granted"
 ]
 ```
 
@@ -255,6 +237,6 @@ La cadena combina recursivamente de menor a mayor prioridad. Idioma actual super
 
 - **Navegación e índice:** `i18n.locales.<locale>.messages.nav.about` controla entrada pública y reabrir tras cerrar. string, chino «关于» / inglés «About»; ejemplo «Sobre mí». `messages.blog.toc` nombra índice y nombre accesible: string, chino «文章目录» / inglés «On this page»; ejemplo «En esta página». También artículos; consulta [textos](/es/blog/config-article/#article-messages).
 - **Decoder completo:** `theme.enableDecoderPage` boolean true. `theme: { enableDecoderPage: false }` quita página/enlace completo sin desactivar embebido About. Internos usan `messages.decoder`/`messages.decoderPage`; consulta [Decoder](/es/blog/config-decoder/).
-- **Terminal:** `messages.terminal` contiene interacción compartida, independiente de `about.effects.backgroundLines`. Sistema virtual acotado en navegador: config no autoriza programas locales. Dieciséis campos, marcadores y estado sin uso en [terminal](/es/blog/config-terminal/).
+- **Terminal:** `messages.terminal` contiene interacción compartida. Sistema virtual acotado en navegador: config no autoriza programas locales. Dieciséis campos, marcadores y estado sin uso en [terminal](/es/blog/config-terminal/).
 - **Ventanas/animación:** sin controles públicos About de tamaño, cerrado inicial, fade, ocultar herramientas, orden de índice, renombrar Oracle ni apagado independiente. Runtime/almacenamiento gestionan estado. Sin JavaScript el cuerpo se lee, herramientas no garantizadas. Texto visible inmediatamente sin observador de scroll. Runtime respeta movimiento reducido; aquí no se añade control.
 - **Contacto:** independiente de `social.links`; modificar redes del pie no actualiza párrafo.

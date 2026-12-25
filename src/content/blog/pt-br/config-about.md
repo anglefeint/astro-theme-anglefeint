@@ -62,7 +62,6 @@ Strings não têm validação universal de comprimento ou URL. Use textos curtos
 | `sidebar.dlData`     | string | `"DL Data"`            | Ativo: botão lateral DL Data e nome acessível; renomear não altera a função                                           | `"Painel de dados"`             |
 | `sidebar.ai`         | string | `"AI"`                 | Ativo: botão AI e nome acessível                                                                                      | `"Minhas ferramentas"`          |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | Ativo: entrada lateral do decoder, não os botões internos                                                             | `"Ferramenta de decodificação"` |
-| `sidebar.help`       | string | `"Help"`               | Guia do site                                                                                                          | `"Guia do site"`                |
 | `sidebar.allScripts` | string | `"All Scripts"`        | Ativo: entrada do diretório de publicações do idioma atual                                                            | `"Todos os artigos"`            |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | Ativo: caminho exibido, prefixo dos arquivos virtuais e diretório inicial do terminal. Não é disco local nem servidor | `"/home/me/notes"`              |
 
@@ -85,27 +84,25 @@ Strings não têm validação universal de comprimento ou URL. Use textos curtos
 
 ### Janelas de ferramentas
 
-| Campo                     | Tipo     | Padrão zh / en                                       | Estado, efeito e limites                                                                                      | Exemplo                                     |
-| ------------------------- | -------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.ai.title`         | string   | `"AI"`                                               | Condicional: título do painel de texto AI                                                                     | `"Ferramentas e fluxos de trabalho"`        |
-| `modals.ai.lines`         | string[] | modals.ai.lines nos [arrays padrão](#array-defaults) | Condicional: texto estático unido por quebras, sem chamar IA. Array vazio gera pre vazio; o painel ainda abre | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                 | Condicional: título atual da janela de decoder; ainda utilizado                                               | `"Decodificador local"`                     |
-| `modals.help.title`       | string   | `"Help"`                                             | Título do guia                                                                                                | `"Guia do site"`                            |
-| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                             | Condicional: título das estatísticas; string vazia usa inglês integrado                                       | `"Estatísticas de digitação"`               |
-| `modals.help.typedPrefix` | string   | `"You typed:"`                                       | Condicional: prefixo da contagem digitada; string vazia usa inglês integrado                                  | `"Você digitou:"`                           |
-| `modals.help.typedSuffix` | string   | `"characters"`                                       | Condicional: sufixo da contagem; string vazia usa inglês integrado                                            | `"caracteres"`                              |
-| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                               | Condicional: título do diretório, independente de scriptsPath e sem sincronização automática                  | `"Índice de artigos"`                       |
+| Campo                         | Tipo     | Padrão zh / en                                       | Estado, efeito e limites                                                                                      | Exemplo                                     |
+| ----------------------------- | -------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`             | string   | `"AI"`                                               | Condicional: título do painel de texto AI                                                                     | `"Ferramentas e fluxos de trabalho"`        |
+| `modals.ai.lines`             | string[] | modals.ai.lines nos [arrays padrão](#array-defaults) | Condicional: texto estático unido por quebras, sem chamar IA. Array vazio gera pre vazio; o painel ainda abre | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`      | string   | `"Hacker Decryptor"`                                 | Condicional: título atual da janela de decoder; ainda utilizado                                               | `"Decodificador local"`                     |
+| `modals.keyboard.statsLabel`  | string   | `"Stats & Achievements"`                             | Condicional: título das estatísticas                                                                          | `"Estatísticas de digitação"`               |
+| `modals.keyboard.typedPrefix` | string   | `"You typed:"`                                       | Condicional: prefixo da contagem digitada                                                                     | `"Você digitou:"`                           |
+| `modals.keyboard.typedSuffix` | string   | `"characters"`                                       | Condicional: sufixo da contagem                                                                               | `"caracteres"`                              |
+| `modals.allScripts.title`     | string   | `"/root/bash/scripts"`                               | Condicional: título do diretório, independente de scriptsPath e sem sincronização automática                  | `"Índice de artigos"`                       |
 
 <a id="effect-fields"></a>
 
 ### Efeitos
 
-| Campo                      | Tipo     | Padrão zh / en                                               | Estado, efeito e limites                                                                                        | Exemplo                   |
-| -------------------------- | -------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `effects.backgroundLines`  | string[] | effects.backgroundLines nos [arrays padrão](#array-defaults) | Não aparece no About padrão atual; só usado no fallback sem sessão de terminal interativo. Não controla o fundo | `["~ $ hello","ready"]`   |
-| `effects.scrollToasts.p30` | string   | `"context parsed"`                                           | Condicional: aviso ao atingir 30% de rolagem; vazio usa context parsed                                          | `"Você chegou até aqui"`  |
-| `effects.scrollToasts.p60` | string   | `"inference stable"`                                         | Condicional: aviso a 60%; vazio usa inference stable                                                            | `"Continue explorando"`   |
-| `effects.scrollToasts.p90` | string   | `"output finalized"`                                         | Condicional: aviso a 90%; vazio usa output finalized                                                            | `"Obrigado pela leitura"` |
+| Campo                      | Tipo   | Padrão zh / en       | Estado, efeito e limites                                               | Exemplo                   |
+| -------------------------- | ------ | -------------------- | ---------------------------------------------------------------------- | ------------------------- |
+| `effects.scrollToasts.p30` | string | `"context parsed"`   | Condicional: aviso ao atingir 30% de rolagem; vazio usa context parsed | `"Você chegou até aqui"`  |
+| `effects.scrollToasts.p60` | string | `"inference stable"` | Condicional: aviso a 60%; vazio usa inference stable                   | `"Continue explorando"`   |
+| `effects.scrollToasts.p90` | string | `"output finalized"` | Condicional: aviso a 90%; vazio usa output finalized                   | `"Obrigado pela leitura"` |
 
 O corpo é texto simples, sem interpretar Markdown/HTML. O estilo preserva quebras de parágrafo; sintaxes de **negrito**, links ou tags HTML não viram texto rico. Esvaziar o corpo não remove automaticamente títulos e sumário. A ordem e as cinco âncoras who / what / ethos / now / contact são fixas.
 
@@ -115,13 +112,13 @@ Quando ativado, o DL Data fica disponível na barra lateral de About e no menu p
 
 model/latency do painel AI continuam estáticos. Use informações verdadeiras ou identifique a demonstração.
 
-A ajuda apresenta os recursos do site. O teclado usa os três rótulos de estatísticas de `modals.help` em texto simples. Campos vazios usam inglês.
+As estatísticas do teclado exibem os três rótulos de `modals.keyboard` como texto simples. Strings vazias aparecem em branco.
 
 Avisos de rolagem usam o progresso do documento inteiro. Após iniciar a rolagem, cada limite dispara no máximo uma vez por inicialização. Não contam palavras lidas ou progresso IA. Sem limites/duração públicos; string vazia não desativa avisos.
 
 <a id="array-defaults"></a>
 
-### Padrões dos três arrays
+### Padrões dos dois arrays
 
 São os arrays completos efetivos de zh/en. Ordem e linhas vazias têm significado; substituir o array troca todos os itens.
 
@@ -151,21 +148,6 @@ São os arrays completos efetivos de zh/en. Ordem e linhas vazias têm significa
   "",
   ">> system online",
   ">> ready for execution"
-]
-```
-
-**effects.backgroundLines**
-
-```json
-[
-  "~ $ ls -la",
-  "total 42",
-  "drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects",
-  "drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys",
-  "-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg",
-  "-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script",
-  "~ $ cat .motd",
-  ">> welcome | access granted"
 ]
 ```
 
@@ -253,6 +235,6 @@ Mescla recursivamente a cadeia de idiomas da prioridade menor para maior; o idio
 
 - **Navegação e sumário:** `i18n.locales.<locale>.messages.nav.about` controla a entrada pública e reabertura após fechar, string, padrão chinês “关于” / inglês “About”; exemplo “Sobre mim”. `messages.blog.toc` define título e nome acessível do sumário About, string, padrão chinês “文章目录” / inglês “On this page”; exemplo “Nesta página”. Também afeta publicações; veja [textos de publicações](/pt-br/blog/config-article/#article-messages).
 - **Página completa do decoder:** `theme.enableDecoderPage` é boolean, padrão true. `theme: { enableDecoderPage: false }` desativa a página independente e o link de ferramenta completa da janela, sem desativar o decoder embutido. Usa messages.decoder e messages.decoderPage, detalhados no [dicionário Decoder](/pt-br/blog/config-decoder/).
-- **Terminal:** messages.terminal é texto compartilhado de interação, distinto de about.effects.backgroundLines. O terminal é um sistema virtual limitado no navegador; configuração não autoriza programas locais. Veja os dezesseis campos, placeholders e estados não usados no [dicionário do terminal](/pt-br/blog/config-terminal/).
+- **Terminal:** messages.terminal é texto compartilhado de interação. O terminal é um sistema virtual limitado no navegador; configuração não autoriza programas locais. Veja os dezesseis campos, placeholders e estados não usados no [dicionário do terminal](/pt-br/blog/config-terminal/).
 - **Janelas e animação:** sem opções públicas About para dimensões, fechamento inicial, fade do corpo, ocultar ferramentas, ordenar sumário, renomear ou desativar Oracle independentemente. Runtime e armazenamento local controlam janelas. O corpo é legível sem JavaScript, mas ferramentas podem não funcionar. O corpo fica visível desde o início, sem depender de observador de rolagem. Redução de movimento do sistema é tratada pelo runtime, não um novo controle desta página.
 - **Contato:** contact de About é independente de `social.links`. Mudar links do rodapé não muda automaticamente o contato.

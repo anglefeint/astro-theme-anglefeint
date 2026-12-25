@@ -16,12 +16,17 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 - `site`, `analytics` → `src/settings/site.ts`
 - `theme` → `src/settings/theme.ts`
+- `help` → `src/settings/help.ts`
 - `theme.music` → `src/settings/music.ts`
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
 - `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
 - `aiReadableContent` → `src/site.config.ts`
+
+## Night Express
+
+ヘッダーのメニューまたはブログ一覧の列車から Help を開けます。`theme.enableHelpPage` を `false` にするとページと両方の入口が無効になります。機能の順序とリンクは `help.stations`、ボタンのアイコンは `help.controls`、言語ごとの文言は `messages.help` で設定します。
 
 ## WebMCP / ARD
 
@@ -115,6 +120,10 @@ export const dlData = { topics: [espionage, research] };
 | `theme.socialImage.enabled`                                          | [記事機能スイッチ](/ja/blog/config-article/#feature-switches)                |
 | `site.author`                                                        | [サイトと共通 UI 設定](/ja/blog/config-site-chrome/#identity)                |
 | `site.ogImage`                                                       | [サイトと共通 UI 設定](/ja/blog/config-site-chrome/#identity)                |
+| `theme.enableHelpPage`                                               | [Night Express](#night-express)                                              |
+| `help.stations`                                                      | [Night Express](#night-express)                                              |
+| `help.controls`                                                      | [Night Express](#night-express)                                              |
+| `i18n.locales.<locale>.messages.help`                                | [Night Express](#night-express)                                              |
 | `theme.enableAboutPage`                                              | [About スイッチ](/ja/blog/config-about/#page-enabled)                        |
 | `theme.footer.showCredits`                                           | [サイトと共通 UI 設定](/ja/blog/config-site-chrome/#footer)                  |
 | `theme.comments.enabled`                                             | [Giscus 設定](/ja/blog/config-comments/#controls)                            |
@@ -187,7 +196,6 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.about.sidebar.dlData`                         | [About ツール入口](/ja/blog/config-about/#tool-fields)                       |
 | `i18n.locales.<locale>.about.sidebar.ai`                             | [About ツール入口](/ja/blog/config-about/#tool-fields)                       |
 | `i18n.locales.<locale>.about.sidebar.decryptor`                      | [About ツール入口](/ja/blog/config-about/#tool-fields)                       |
-| `i18n.locales.<locale>.about.sidebar.help`                           | [About ツール入口](/ja/blog/config-about/#tool-fields)                       |
 | `i18n.locales.<locale>.about.sidebar.allScripts`                     | [About ツール入口](/ja/blog/config-about/#tool-fields)                       |
 | `i18n.locales.<locale>.about.scriptsPath`                            | [About ツール入口](/ja/blog/config-about/#tool-fields)                       |
 | `i18n.locales.<locale>.about.labels.modalOutput`                     | [About 共通文面（有効状態に注意）](/ja/blog/config-about/#label-fields)      |
@@ -201,12 +209,10 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.about.modals.ai.title`                        | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
 | `i18n.locales.<locale>.about.modals.ai.lines`                        | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
 | `i18n.locales.<locale>.about.modals.decryptor.title`                 | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
-| `i18n.locales.<locale>.about.modals.help.title`                      | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
-| `i18n.locales.<locale>.about.modals.help.statsLabel`                 | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
-| `i18n.locales.<locale>.about.modals.help.typedPrefix`                | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
-| `i18n.locales.<locale>.about.modals.help.typedSuffix`                | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
+| `i18n.locales.<locale>.about.modals.keyboard.statsLabel`             | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
+| `i18n.locales.<locale>.about.modals.keyboard.typedPrefix`            | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
+| `i18n.locales.<locale>.about.modals.keyboard.typedSuffix`            | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
 | `i18n.locales.<locale>.about.modals.allScripts.title`                | [About ツールダイアログ](/ja/blog/config-about/#modal-fields)                |
-| `i18n.locales.<locale>.about.effects.backgroundLines`                | [About 効果（有効状態に注意）](/ja/blog/config-about/#effect-fields)         |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p30`               | [About 効果](/ja/blog/config-about/#effect-fields)                           |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p60`               | [About 効果](/ja/blog/config-about/#effect-fields)                           |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p90`               | [About 効果](/ja/blog/config-about/#effect-fields)                           |
