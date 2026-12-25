@@ -30,7 +30,7 @@ function animateWater(current: HTMLImageElement, next: HTMLImageElement, masked:
   ];
 }
 
-function frameSources(light: Light, index: number) {
+export function frameSources(light: Light, index: number) {
   const number = String(index + 1).padStart(2, '0');
   const root = '../../assets/theme/backgrounds/harbor';
   const waterVersion = light === 'on' ? 'v5' : 'v3';

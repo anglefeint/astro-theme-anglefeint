@@ -6,6 +6,7 @@ import { THEME_CONFIG } from '@anglefeint/user-config';
 import TrainAudio from './TrainAudio.astro';
 import type { Messages } from '../../i18n/messages';
 import type { MusicTrack } from '../../utils/music';
+import { frameSources } from '../../effects/harbor-environment/sequence';
 import GlassRain from '../../effects/glass-rain/GlassRain.astro';
 import { getImage } from 'astro:assets';
 import { compactQuery } from '../../utils/compact-viewport';
@@ -15,8 +16,9 @@ import frame from '../../assets/theme/backgrounds/night-express/frame.png';
 import rail from '../../assets/theme/backgrounds/night-express/rail.png';
 import './night-express.css';
 
-const [compactCity, panorama, compactTrim, trim, pillar, track] = await Promise.all([
+const [compactCity, desktopCity, panorama, compactTrim, trim, pillar, track] = await Promise.all([
   getImage({ src: city, width: 6912, format: 'avif', quality: 48 }),
+  getImage({ src: city, width: 8192, format: 'avif', quality: 60 }),
   getImage({ src: city, format: 'avif', quality: 60 }),
   getImage({
     src: frame,
@@ -64,6 +66,16 @@ const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.f
 ---
 
 <link rel="preload" as="image" href={track.src} fetchpriority="high" />
+{
+  frameSources('on', 0).map((href) => (
+    <link
+      rel="preload"
+      as="image"
+      {href}
+      media="(min-width: 768px) and (min-height: 768px) and (prefers-reduced-motion: no-preference)"
+    />
+  ))
+}
 <night-express
   style={{ '--count': stops.length, '--frame': 'url("' + trim.src + '")' }}
   data-play={play}
@@ -78,12 +90,10 @@ const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.f
 >
   <div id="view">
     <picture id="panorama"
-      ><source media={compactQuery} srcset={compactCity.src} /><img
-        id="city"
-        alt=""
-        src={panorama.src}
-        fetchpriority="high"
-      /></picture
+      ><source media={compactQuery} srcset={compactCity.src} /><source
+        media="(max-width: 1536px) and (max-height: 970px) and (max-resolution: 1dppx)"
+        srcset={desktopCity.src}
+      /><img id="city" alt="" src={panorama.src} decoding="async" fetchpriority="high" /></picture
     ><canvas id="sea" width="0" height="0"></canvas><div data-light="on">
       <div class="harbor-sky" id="sky"></div><div class="harbor-water" id="tide"></div>
     </div><div id="rail" style={{ backgroundImage: 'url("' + track.src + '")' }}></div><img
