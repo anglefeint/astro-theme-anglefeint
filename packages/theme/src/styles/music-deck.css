@@ -274,7 +274,7 @@
   transform: translate(-50%, -50%);
 }
 
-.music-deck__progress:hover::after::after {
+.music-deck__progress:hover::after {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.2),
     0 0 22px color-mix(in srgb, var(--music-accent) 56%, transparent);
