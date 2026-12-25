@@ -43,6 +43,8 @@ function reflection(city: HTMLImageElement, sea: HTMLCanvasElement) {
     if (!scale || sea.hidden || !city.naturalWidth) return;
     elapsed += dt;
     const start = Math.max(0, x - margin);
+    const sx = city.naturalWidth / cityWidth,
+      sy = city.naturalHeight / cityHeight;
     const a = elapsed * 1.45,
       b = elapsed * 2.1,
       c = elapsed * 0.91;
@@ -52,10 +54,10 @@ function reflection(city: HTMLImageElement, sea: HTMLCanvasElement) {
         Math.sin(0.37 * d + a) + 0.52 * Math.sin(0.83 * d - b) + 0.45 * Math.sin(0.147 * d - c);
       ctx.drawImage(
         city,
-        Math.max(0, Math.min(cityWidth - span, start + wave * row.drift)),
-        Math.min(cityHeight - sourceHeight, row.sourceY + wave * 1.35),
-        span,
-        sourceHeight,
+        Math.max(0, Math.min(cityWidth - span, start + wave * row.drift)) * sx,
+        Math.min(cityHeight - sourceHeight, row.sourceY + wave * 1.35) * sy,
+        span * sx,
+        sourceHeight * sy,
         0,
         row.y,
         sea.width,
@@ -143,15 +145,12 @@ export function scenery(root: HTMLElement, anchors: number[]) {
     speed(value: number) {
       targetWind = 0.045 + 0.16 * Math.tanh(value * 0.4);
     },
-    weather(active: boolean) {
+    weather(active: boolean, compact: boolean) {
       sea.hidden = !active;
-      if (active) {
-        atmosphere.resume();
-        rain?.resume();
-      } else {
-        atmosphere.pause();
-        rain?.pause();
-      }
+      if (active && !compact) atmosphere.resume();
+      else atmosphere.pause();
+      if (active) rain?.resume();
+      else rain?.pause();
     },
     dispose() {
       observer.disconnect();

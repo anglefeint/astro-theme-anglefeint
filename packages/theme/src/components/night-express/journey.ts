@@ -1,3 +1,4 @@
+import { compactQuery } from '../../utils/compact-viewport';
 import { bindGuide } from './guide';
 import { scenery } from './scenery';
 
@@ -18,6 +19,7 @@ export function mountJourney(root: HTMLElement) {
     car = el('marker'),
     passed = el('passed'),
     distance = el('distance');
+  const compact = matchMedia(compactQuery);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let position = 0,
     station = 0,
@@ -137,7 +139,7 @@ export function mountJourney(root: HTMLElement) {
       frame = 0;
     }
     last = 0;
-    scene.weather(!document.hidden && !reduced.matches);
+    scene.weather(!document.hidden && !reduced.matches, compact.matches);
     schedule();
   }
   function jump(value: number) {
@@ -240,6 +242,7 @@ export function mountJourney(root: HTMLElement) {
     options
   );
   document.addEventListener('visibilitychange', sync, options);
+  compact.addEventListener('change', sync, options);
   reduced.addEventListener(
     'change',
     () => {

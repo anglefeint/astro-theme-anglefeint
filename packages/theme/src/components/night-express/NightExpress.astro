@@ -7,10 +7,22 @@ import TrainAudio from './TrainAudio.astro';
 import type { Messages } from '../../i18n/messages';
 import type { MusicTrack } from '../../utils/music';
 import GlassRain from '../../effects/glass-rain/GlassRain.astro';
-import city from '../../assets/theme/backgrounds/night-express/city.webp?url';
-import post from '../../assets/theme/backgrounds/night-express/post.png?url';
-import frame from '../../assets/theme/backgrounds/night-express/frame.png?url';
+import { getImage } from 'astro:assets';
+import { compactQuery } from '../../utils/compact-viewport';
+import city from '../../assets/theme/backgrounds/night-express/city.webp';
+import post from '../../assets/theme/backgrounds/night-express/post.png';
+import frame from '../../assets/theme/backgrounds/night-express/frame.png';
+import rail from '../../assets/theme/backgrounds/night-express/rail.png';
 import './night-express.css';
+
+const [compactCity, panorama, trim, pillar, track] = await Promise.all([
+  getImage({ src: city, width: 6912, format: 'avif', quality: 48 }),
+  getImage({ src: city, format: 'avif', quality: 60 }),
+  getImage({ src: frame, format: 'webp', quality: 86 }),
+  getImage({ src: post, width: 96, format: 'webp', quality: 75 }),
+  getImage({ src: rail, width: 1280, format: 'webp', quality: 75 }),
+]);
+
 // Landmark centers in city.webp, in the direction of travel.
 const landmarks = [
   ['home', 'Home', 8600],
@@ -44,7 +56,7 @@ const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.f
 ---
 
 <night-express
-  style={{ '--count': stops.length }}
+  style={{ '--count': stops.length, '--frame': 'url("' + trim.src + '")' }}
   data-play={play}
   data-pause={pause}
   data-replay={help.replay}
@@ -56,14 +68,23 @@ const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.f
   data-features={help.features}
 >
   <div id="view">
-    <div id="panorama"><img id="city" alt="" src={city} /></div><canvas id="sea"></canvas><div
-      data-light="on"
-    >
+    <picture id="panorama"
+      ><source media={compactQuery} srcset={compactCity.src} /><img
+        id="city"
+        alt=""
+        src={panorama.src}
+        fetchpriority="high"
+      /></picture
+    ><canvas id="sea"></canvas><div data-light="on">
       <div class="harbor-sky" id="sky"></div><div class="harbor-water" id="tide"></div>
-    </div><div id="rail"></div><img id="post" alt="" src={post} /><div id="tunnel" hidden>
-    </div><GlassRain />
+    </div><div id="rail" style={{ backgroundImage: 'url("' + track.src + '")' }}></div><img
+      id="post"
+      alt=""
+      src={pillar.src}
+      fetchpriority="low"
+    /><div id="tunnel" hidden></div><GlassRain />
   </div>
-  <div id="shade"></div><img id="frame" alt="" src={frame} /><div class="route">
+  <div id="shade"></div><img id="frame" alt="" src={trim.src} /><div class="route">
     <div class="dest">{help.brand}<small>{help.destination}</small></div><nav
       aria-label={help.route}
     >

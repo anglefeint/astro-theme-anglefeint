@@ -286,7 +286,7 @@ night-express {
     width: 200%;
     height: 15.74%;
     top: 84.26%;
-    background: url(../../assets/theme/backgrounds/night-express/rail.png) 0 0/50% 100% repeat-x;
+    background-size: 50% 100%;
     filter: blur(0.65px);
   }
   #post {
@@ -525,8 +525,7 @@ night-express {
     content: '';
     position: absolute;
     inset: 0;
-    background: url(../../assets/theme/backgrounds/night-express/frame.png) calc(50% - 0.23cqw)
-      calc(50% - 38.5cqh) / 100cqw 100cqh no-repeat;
+    background: var(--frame) calc(50% - 0.23cqw) calc(50% - 38.5cqh) / 100cqw 100cqh no-repeat;
     mask-image: radial-gradient(ellipse, black 27%, transparent 68%);
   }
   &.cruising #frame {
