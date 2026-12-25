@@ -98,12 +98,11 @@ About 不從某篇 Markdown 文章讀取內文。內容寫在 `src/settings/loca
 
 ### 效果
 
-| 欄位                       | 型別     | zh（簡體中文） / en（英文） 預設值                          | 狀態、作用與限制                                                                         | 範例值                  |
-| -------------------------- | -------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------- |
-| `effects.backgroundLines`  | string[] | 見[陣列預設值](#array-defaults)中的 effects.backgroundLines | 目前標準 About 頁面不顯示；僅在缺少互動終端機 session 的降級程式碼分支使用，不是背景開關 | `["~ $ hello","ready"]` |
-| `effects.scrollToasts.p30` | string   | `"context parsed"`                                          | 條件生效；滾動進度達到 30% 時的提示；空字串回退 context parsed                           | `"讀到這里了"`          |
-| `effects.scrollToasts.p60` | string   | `"inference stable"`                                        | 條件生效；滾動進度達到 60% 時的提示；空字串回退 inference stable                         | `"繼續探索"`            |
-| `effects.scrollToasts.p90` | string   | `"output finalized"`                                        | 條件生效；滾動進度達到 90% 時的提示；空字串回退 output finalized                         | `"感謝閱讀"`            |
+| 欄位                       | 型別   | zh（簡體中文） / en（英文） 預設值 | 狀態、作用與限制                                                 | 範例值         |
+| -------------------------- | ------ | ---------------------------------- | ---------------------------------------------------------------- | -------------- |
+| `effects.scrollToasts.p30` | string | `"context parsed"`                 | 條件生效；滾動進度達到 30% 時的提示；空字串回退 context parsed   | `"讀到這里了"` |
+| `effects.scrollToasts.p60` | string | `"inference stable"`               | 條件生效；滾動進度達到 60% 時的提示；空字串回退 inference stable | `"繼續探索"`   |
+| `effects.scrollToasts.p90` | string | `"output finalized"`               | 條件生效；滾動進度達到 90% 時的提示；空字串回退 output finalized | `"感謝閱讀"`   |
 
 內文字串通過一般文字呈現，不解析 Markdown 或 HTML。段落的換行由樣式保留；寫 **粗體**、連結語法或 HTML 標籤不會得到對應富文字。清空內文不自動刪除章節標題和目錄項；章節順序與 who / what / ethos / now / contact 這五個錨點是固定的。
 
@@ -119,7 +118,7 @@ AI 面板的 model、latency 等文字仍為靜態顯示，請改為真實資訊
 
 <a id="array-defaults"></a>
 
-### 三個陣列的預設值
+### 兩個陣列的預設值
 
 以下是 zh / en 實際使用的完整預設陣列，順序和空行均有含義；範例中替換陣列會替換全部元素。
 
@@ -149,21 +148,6 @@ AI 面板的 model、latency 等文字仍為靜態顯示，請改為真實資訊
   "",
   ">> system online",
   ">> ready for execution"
-]
-```
-
-**effects.backgroundLines**
-
-```json
-[
-  "~ $ ls -la",
-  "total 42",
-  "drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects",
-  "drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys",
-  "-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg",
-  "-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script",
-  "~ $ cat .motd",
-  ">> welcome | access granted"
 ]
 ```
 
@@ -251,6 +235,6 @@ i18n: {
 
 - **導覽與目錄：** `i18n.locales.<locale>.messages.nav.about` 控制公共 About 入口及關閉視窗後的重新打開入口，string，預設中文“关于” / 英文“About”；例值「關於我」。`messages.blog.toc` 控制 About 目錄的標題與無障礙名稱，string，預設中文“文章目录” / 英文“On this page”；例值「本頁目錄」，也影響文章目錄，見[文章文字字典](/zh-hant/blog/config-article/#article-messages)。
 - **完整解碼頁面：** `theme.enableDecoderPage` 是 boolean，預設 true；如 `theme: { enableDecoderPage: false }` 會關閉獨立 Decoder 頁面及彈窗的完整工具跳轉入口，不會關閉 About 內嵌解碼器。內部工具欄位使用 `messages.decoder` 和 `messages.decoderPage`，具體欄位見[Decoder 字典](/zh-hant/blog/config-decoder/)。
-- **終端機：** `messages.terminal` 是共用終端機互動文字，不屬於 `about.effects.backgroundLines`。終端機是有界的網頁虛擬檔案系統；設定不能授權執行本機程序。十六項欄位、佔位符和未使用狀態見[終端機字典](/zh-hant/blog/config-terminal/)。
+- **終端機：** `messages.terminal` 是共用終端機互動文字。終端機是有界的網頁虛擬檔案系統；設定不能授權執行本機程序。十六項欄位、佔位符和未使用狀態見[終端機字典](/zh-hant/blog/config-terminal/)。
 - **視窗和動畫：** 沒有公開的 About 專屬面板尺寸、預設關閉狀態、內文淡入、工具隱藏、目錄排序、Oracle 改名或獨立關停設定。視窗狀態由執行時及本機存儲管理；無 JavaScript 時內文仍可閱讀，工具不保證可用。內文預設直接可見，不相依滾動觀察器才顯示。系統減少動態效果偏好由執行時處理，不是本文新增開關。
 - **聯絡方式：** About 的 contact 物件與 `social.links` 獨立。改頁尾社交連結不會自動改 About 聯絡段落。

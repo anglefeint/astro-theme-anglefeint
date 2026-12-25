@@ -98,12 +98,11 @@ Strings have no universal length or URL-format validation: enter suitable short 
 
 ### Effects
 
-| Field                      | Type     | Simplified Chinese / English defaults                          | Status, purpose and limits                                                                                                                | Example value            |
-| -------------------------- | -------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| `effects.backgroundLines`  | string[] | See [array defaults](#array-defaults): effects.backgroundLines | Not displayed on the standard About page; only consumed by the fallback without an interactive terminal session. Not a background switch. | `["~ $ hello","ready"]`  |
-| `effects.scrollToasts.p30` | string   | `"context parsed"`                                             | Conditional: toast at 30% scroll progress; empty strings fall back to context parsed.                                                     | `"You made it this far"` |
-| `effects.scrollToasts.p60` | string   | `"inference stable"`                                           | Conditional: toast at 60% scroll progress; empty strings fall back to inference stable.                                                   | `"Keep exploring"`       |
-| `effects.scrollToasts.p90` | string   | `"output finalized"`                                           | Conditional: toast at 90% scroll progress; empty strings fall back to output finalized.                                                   | `"Thanks for reading"`   |
+| Field                      | Type   | Simplified Chinese / English defaults | Status, purpose and limits                                                              | Example value            |
+| -------------------------- | ------ | ------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------ |
+| `effects.scrollToasts.p30` | string | `"context parsed"`                    | Conditional: toast at 30% scroll progress; empty strings fall back to context parsed.   | `"You made it this far"` |
+| `effects.scrollToasts.p60` | string | `"inference stable"`                  | Conditional: toast at 60% scroll progress; empty strings fall back to inference stable. | `"Keep exploring"`       |
+| `effects.scrollToasts.p90` | string | `"output finalized"`                  | Conditional: toast at 90% scroll progress; empty strings fall back to output finalized. | `"Thanks for reading"`   |
 
 Body strings render as ordinary text, not Markdown or HTML. Styles preserve paragraph line breaks. Bold, link syntax and HTML tags do not become rich text. Clearing body text does not remove headings or contents entries. Section order and the five anchors who / what / ethos / now / contact are fixed.
 
@@ -119,7 +118,7 @@ Scroll toasts use whole-document progress. Once scrolling begins, each threshold
 
 <a id="array-defaults"></a>
 
-### Defaults for the three arrays
+### Defaults for the two arrays
 
 These are complete actual zh / en default arrays. Order and blank lines are meaningful. An override replaces every element.
 
@@ -149,21 +148,6 @@ These are complete actual zh / en default arrays. Order and blank lines are mean
   "",
   ">> system online",
   ">> ready for execution"
-]
-```
-
-**effects.backgroundLines**
-
-```json
-[
-  "~ $ ls -la",
-  "total 42",
-  "drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects",
-  "drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys",
-  "-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg",
-  "-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script",
-  "~ $ cat .motd",
-  ">> welcome | access granted"
 ]
 ```
 
@@ -251,6 +235,6 @@ The language fallback chain merges recursively from lower to higher priority. Th
 
 - **Navigation and contents:** `i18n.locales.<locale>.messages.nav.about` controls the public About entry and reopening entry after closing the window. Type string; Simplified Chinese default “关于” / English “About”; example “About me”. `messages.blog.toc` names the About contents heading and accessible name: string, Simplified Chinese default “文章目录” / English “On this page”; example “Page contents”. It also affects article contents; see [article messages](/en/blog/config-article/#article-messages).
 - **Full decoder page:** `theme.enableDecoderPage` is boolean, default true. `theme: { enableDecoderPage: false }` disables the standalone Decoder page and full-tool link from the dialog, without disabling the embedded About decoder. Tool internals use `messages.decoder` and `messages.decoderPage`; see the [Decoder reference](/en/blog/config-decoder/).
-- **Terminal:** `messages.terminal` holds shared interaction messages, independently of `about.effects.backgroundLines`. The terminal is a bounded browser virtual filesystem; configuration cannot authorize local programs. Its sixteen fields, placeholders and unused status are covered in the [terminal reference](/en/blog/config-terminal/).
+- **Terminal:** `messages.terminal` holds shared interaction messages. The terminal is a bounded browser virtual filesystem; configuration cannot authorize local programs. Its sixteen fields, placeholders and unused status are covered in the [terminal reference](/en/blog/config-terminal/).
 - **Windows and animation:** There are no public About-specific panel-size, initially-closed, body-fade, tool-hiding, contents-order, Oracle-renaming or independent shutdown settings. Runtime/local storage manages window state. Without JavaScript the body remains readable, but tools are not guaranteed. Body text is visible immediately without a scroll observer. Runtime handles reduced-motion preferences; this article does not add a switch.
 - **Contact:** About contact is independent of `social.links`. Changing footer social links does not update the About paragraph.

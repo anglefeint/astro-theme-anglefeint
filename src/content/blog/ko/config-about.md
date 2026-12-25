@@ -98,12 +98,11 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/set
 
 ### 효과
 
-| 필드                       | 타입     | zh / en 기본값                                                | 상태·역할·제한                                                                                               | 한국어 예시 값             |
-| -------------------------- | -------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------- |
-| `effects.backgroundLines`  | string[] | [배열 기본값](#array-defaults)의 effects.backgroundLines 참조 | 현재 표준 About은 표시하지 않습니다. 상호작용 session이 없을 때 대체 분기만 사용하며 배경 스위치가 아닙니다. | `["~ $ hello","ready"]`    |
-| `effects.scrollToasts.p30` | string   | `"context parsed"`                                            | 조건부: 스크롤 30% 안내이며 빈값은 context parsed입니다.                                                     | `"여기까지 읽었습니다"`    |
-| `effects.scrollToasts.p60` | string   | `"inference stable"`                                          | 조건부: 스크롤 60% 안내이며 빈값은 inference stable입니다.                                                   | `"계속 둘러보기"`          |
-| `effects.scrollToasts.p90` | string   | `"output finalized"`                                          | 조건부: 스크롤 90% 안내이며 빈값은 output finalized입니다.                                                   | `"읽어 주셔서 감사합니다"` |
+| 필드                       | 타입   | zh / en 기본값       | 상태·역할·제한                                             | 한국어 예시 값             |
+| -------------------------- | ------ | -------------------- | ---------------------------------------------------------- | -------------------------- |
+| `effects.scrollToasts.p30` | string | `"context parsed"`   | 조건부: 스크롤 30% 안내이며 빈값은 context parsed입니다.   | `"여기까지 읽었습니다"`    |
+| `effects.scrollToasts.p60` | string | `"inference stable"` | 조건부: 스크롤 60% 안내이며 빈값은 inference stable입니다. | `"계속 둘러보기"`          |
+| `effects.scrollToasts.p90` | string | `"output finalized"` | 조건부: 스크롤 90% 안내이며 빈값은 output finalized입니다. | `"읽어 주셔서 감사합니다"` |
 
 본문은 일반 텍스트이며 Markdown·HTML을 해석하지 않습니다. 줄바꿈은 스타일로 유지합니다. **굵게**, 링크 문법, HTML 태그를 써도 서식이 되지 않습니다. 본문을 비워도 절 제목·목차는 남으며 순서와 who / what / ethos / now / contact 앵커는 고정입니다.
 
@@ -119,7 +118,7 @@ AI의 model·latency는 정적 표시입니다. 실제 정보로 바꾸거나 �
 
 <a id="array-defaults"></a>
 
-### 세 배열의 기본값
+### 두 배열의 기본값
 
 zh / en의 실제 전체 배열이며 순서·빈 줄에도 의미가 있습니다. 배열 교체는 모든 요소를 바꿉니다.
 
@@ -149,21 +148,6 @@ zh / en의 실제 전체 배열이며 순서·빈 줄에도 의미가 있습니�
   "",
   ">> system online",
   ">> ready for execution"
-]
-```
-
-**effects.backgroundLines**
-
-```json
-[
-  "~ $ ls -la",
-  "total 42",
-  "drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects",
-  "drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys",
-  "-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg",
-  "-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script",
-  "~ $ cat .motd",
-  ">> welcome | access granted"
 ]
 ```
 
@@ -251,6 +235,6 @@ i18n: {
 
 - **내비게이션·목차:** `i18n.locales.<locale>.messages.nav.about`은 공용 About·다시 열기 입구입니다. string, 중국어 간체 기본 “关于” / 영어 “About”, 예시 “내 소개”입니다. `messages.blog.toc`는 About 목차 제목·이름입니다. string, 중국어 간체 기본 “文章目录” / 영어 “On this page”, 예시 “이 페이지 목차”이며 글에도 영향이 있습니다. [글 문구](/ko/blog/config-article/#article-messages) 참조.
 - **전체 디코더:** `theme.enableDecoderPage`는 boolean, 기본 true입니다. `theme: { enableDecoderPage: false }`는 독립 페이지·팝업 전체 도구 입구를 끄지만 내장 디코더는 남깁니다. 내부 도구는 `messages.decoder`, `messages.decoderPage`를 사용합니다. [Decoder 사전](/ko/blog/config-decoder/) 참조.
-- **터미널:** `messages.terminal`은 공통 상호작용 문구이며 `about.effects.backgroundLines`가 아닙니다. 제한된 웹 가상 파일 시스템으로 로컬 실행 권한을 주지 않습니다. 열여섯 필드·자리표시자·미사용 상태는 [터미널 사전](/ko/blog/config-terminal/) 참조.
+- **터미널:** `messages.terminal`은 공통 상호작용 문구입니다. 제한된 웹 가상 파일 시스템으로 로컬 실행 권한을 주지 않습니다. 열여섯 필드·자리표시자·미사용 상태는 [터미널 사전](/ko/blog/config-terminal/) 참조.
 - **창·애니메이션:** 전용 크기, 기본 닫힘, 본문 fade-in, 도구 숨김, 목차 순서, Oracle 개명·끄기 필드는 없습니다. 실행 상태·로컬 저장소가 창을 관리합니다. JavaScript 없이 본문은 읽을 수 있지만 도구는 보장하지 않습니다. 본문은 기본 즉시 보이며 스크롤 관찰기를 기다리지 않습니다. 시스템 동작 줄이기는 런타임이 처리하며 새 스위치가 아닙니다.
 - **연락처:** contact는 `social.links`와 독립이므로 푸터 소셜을 바꿔도 About은 자동 변경되지 않습니다.

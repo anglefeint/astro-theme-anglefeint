@@ -86,7 +86,7 @@ i18n: {
 | `i18n.locales.<locale>.about.sections`    | 공개 개인 소개가 가상 about.md의 콘텐츠에 참여합니다. 터미널 오류 문구는 아닙니다.                                   | [About 본문](/ko/blog/config-about/#body-fields)           |
 | 현재 언어의 글                            | 가상 파일 디렉터리에 자동 포함하며 필요할 때 생성된 글 JSON을 읽습니다. site.config에 글마다 등록할 필요는 없습니다. | [글 쓰기](/ko/blog/starter-guide-2-languages-and-routing/) |
 
-About의 sidebar.allScripts, modals.allScripts.title은 도구 입구와 디렉터리 팝업만 바꾸며 터미널 명령 이름은 바꾸지 않습니다. effects.backgroundLines는 현재 상호작용 session에서 초기 안내를 바꾸는 유효 설정이 아닙니다. 실제 대체 상태는 [About 효과 필드](/ko/blog/config-about/#effect-fields)를 참고하세요.
+About의 sidebar.allScripts, modals.allScripts.title은 도구 입구와 디렉터리 팝업만 바꾸며 터미널 명령 이름은 바꾸지 않습니다.
 
 <a id="limits"></a>
 

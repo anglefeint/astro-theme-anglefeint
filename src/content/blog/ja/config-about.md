@@ -98,12 +98,11 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ### 効果
 
-| 項目                       | 型       | zh / en 既定値                                            | 状態・役割・制約                                                                | 例                                     |
-| -------------------------- | -------- | --------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------- |
-| `effects.backgroundLines`  | string[] | [配列の既定値](#array-defaults)： effects.backgroundLines | 標準ページでは表示せず、対話 session がない縮退分岐のみ。背景スイッチではない。 | `["~ $ hello","ready"]`                |
-| `effects.scrollToasts.p30` | string   | `"context parsed"`                                        | 条件付き。スクロール30%案内。空は context parsed。                              | `"ここまで読みました"`                 |
-| `effects.scrollToasts.p60` | string   | `"inference stable"`                                      | 条件付き。スクロール60%案内。空は inference stable。                            | `"さらに探す"`                         |
-| `effects.scrollToasts.p90` | string   | `"output finalized"`                                      | 条件付き。スクロール90%案内。空は output finalized。                            | `"お読みいただきありがとうございます"` |
+| 項目                       | 型     | zh / en 既定値       | 状態・役割・制約                                     | 例                                     |
+| -------------------------- | ------ | -------------------- | ---------------------------------------------------- | -------------------------------------- |
+| `effects.scrollToasts.p30` | string | `"context parsed"`   | 条件付き。スクロール30%案内。空は context parsed。   | `"ここまで読みました"`                 |
+| `effects.scrollToasts.p60` | string | `"inference stable"` | 条件付き。スクロール60%案内。空は inference stable。 | `"さらに探す"`                         |
+| `effects.scrollToasts.p90` | string | `"output finalized"` | 条件付き。スクロール90%案内。空は output finalized。 | `"お読みいただきありがとうございます"` |
 
 本文はプレーンテキストで Markdown・HTML は解析しません。改行は CSS が維持しますが、**太字**、リンク、HTML はリッチ表示になりません。空でも章見出し・目次は自動削除せず、who / what / ethos / now / contact の順序とアンカーは固定です。
 
@@ -119,7 +118,7 @@ AI の model・latency は静的表示です。実際の情報に変えるかデ
 
 <a id="array-defaults"></a>
 
-### 3配列の既定値
+### 2配列の既定値
 
 以下は zh / en の正確な全配列で、順序と空行も意味を持ちます。例の配列指定は全要素を置換します。
 
@@ -149,21 +148,6 @@ AI の model・latency は静的表示です。実際の情報に変えるかデ
   "",
   ">> system online",
   ">> ready for execution"
-]
-```
-
-**effects.backgroundLines**
-
-```json
-[
-  "~ $ ls -la",
-  "total 42",
-  "drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects",
-  "drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys",
-  "-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg",
-  "-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script",
-  "~ $ cat .motd",
-  ">> welcome | access granted"
 ]
 ```
 
@@ -251,6 +235,6 @@ i18n: {
 
 - **ナビと目次：** `i18n.locales.<locale>.messages.nav.about` は共通 About とウィンドウ再表示入口。string、簡体中国語既定「关于」／英語既定「About」、例「私について」。messages.blog.toc は About 目次の見出し・名前で、簡体中国語既定「文章目录」／英語既定「On this page」、例「このページの目次」。記事にも適用します。[記事文面](/ja/blog/config-article/#article-messages)へ。
 - **完全 Decoder：** theme.enableDecoderPage は boolean、既定 true。`theme: { enableDecoderPage: false }` は独立ページと完全ツールへのリンクを止め、About 内蔵フォームは止めません。現在の内部文面は messages.decoder・messages.decoderPage です。[Decoder](/ja/blog/config-decoder/)へ。
-- **ターミナル：** messages.terminal は共通文面で backgroundLines ではありません。範囲を限った仮想ファイルシステムで、設定では本機実行を許可できません。16項目、置換、未使用状態は[ターミナル辞書](/ja/blog/config-terminal/)へ。
+- **ターミナル：** messages.terminal は共通文面です。範囲を限った仮想ファイルシステムで、設定では本機実行を許可できません。16項目、置換、未使用状態は[ターミナル辞書](/ja/blog/config-terminal/)へ。
 - **ウィンドウと効果：** About 専用サイズ、初期閉鎖、本文フェード、ツール非表示、目次順、Oracle 改名・独立停止はありません。状態は runtime とローカル保存で管理します。JS なしでも本文は読めますがツールは保証しません。本文は最初から可視で observer 待ちではありません。動き軽減は runtime が扱い、新スイッチではありません。
 - **連絡先：** contact と social.links は独立し、フッター変更で About を自動更新しません。

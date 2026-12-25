@@ -84,6 +84,10 @@
     "0.50.1": {
       "title": "Check Node.js on your development machine and build host",
       "summary": "Use Node.js 22.23.4 or newer for local builds and deployment. Update any older version pins before upgrading. The new default share image requires no configuration changes."
+    },
+    "0.52.0": {
+      "title": "Check the Help route and About overrides",
+      "summary": "Move any custom /<locale>/help/ page before upgrading. Set theme.enableHelpPage to false to disable the built-in guide. Move statsLabel, typedPrefix and typedSuffix from about.modals.help to about.modals.keyboard. Remove about.modals.help, about.sidebar.help and about.effects.backgroundLines."
     }
   }
 }

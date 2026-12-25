@@ -213,7 +213,6 @@ This index follows the current public configuration type, including unused field
 | `i18n.locales.<locale>.about.modals.keyboard.typedPrefix`            | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
 | `i18n.locales.<locale>.about.modals.keyboard.typedSuffix`            | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
 | `i18n.locales.<locale>.about.modals.allScripts.title`                | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
-| `i18n.locales.<locale>.about.effects.backgroundLines`                | [About effects (check usage status)](/en/blog/config-about/#effect-fields)           |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p30`               | [About effects](/en/blog/config-about/#effect-fields)                                |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p60`               | [About effects](/en/blog/config-about/#effect-fields)                                |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p90`               | [About effects](/en/blog/config-about/#effect-fields)                                |

@@ -6,7 +6,9 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.51.0](./0.51.0.md), responsive reading, archive navigation and mobile music controls.
+Current release source: [0.52.0](./0.52.0.md), Night Express and localized Help settings.
+
+Previous release source: [0.51.0](./0.51.0.md), responsive reading, archive navigation and mobile music controls.
 
 Previous release source: [0.50.1](./0.50.1.md), harbor share image, npm previews and Node.js requirements. Delivery identities belong to the GitHub Release.
 

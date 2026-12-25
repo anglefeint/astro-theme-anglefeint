@@ -86,7 +86,7 @@ i18n: {
 | `i18n.locales.<locale>.about.sections`    | Public biography contributes to virtual about.md, not command-error messages.                                            | [About body](/en/blog/config-about/#body-fields)                 |
 | Current-language articles                 | Automatically populate the virtual filesystem; article JSON loads on demand, without manual registration in site.config. | [Writing posts](/en/blog/starter-guide-2-languages-and-routing/) |
 
-About sidebar.allScripts and modals.allScripts.title rename tool entries/directory dialogs, not terminal commands. effects.backgroundLines is not an effective initial-hint override in an interactive session; see [About effect fields](/en/blog/config-about/#effect-fields) for its fallback-only status.
+About sidebar.allScripts and modals.allScripts.title rename tool entries/directory dialogs, not terminal commands.
 
 <a id="limits"></a>
 

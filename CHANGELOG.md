@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.52.0] - 2026-12-26
+
+[Release notes](docs/releases/0.52.0.md)
+
+- Explore the site on Night Express, a localized Help page with configurable stops, icons and instructions.
+- Control music from the train console and keep playback active when the controls close.
+- See the [upgrade guide](UPGRADING.md) for custom Help routes and About keyboard labels.
+
 ## [0.51.0] - 2026-12-24
 
 [Release notes](docs/releases/0.51.0.md)

@@ -213,7 +213,6 @@ El índice sigue los tipos públicos actuales e incluye campos sin uso. Abre su 
 | `i18n.locales.<locale>.about.modals.keyboard.typedPrefix`            | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
 | `i18n.locales.<locale>.about.modals.keyboard.typedSuffix`            | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
 | `i18n.locales.<locale>.about.modals.allScripts.title`                | [Ventanas de herramientas de About](/es/blog/config-about/#modal-fields)                  |
-| `i18n.locales.<locale>.about.effects.backgroundLines`                | [Efectos de About: revisar estado](/es/blog/config-about/#effect-fields)                  |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p30`               | [Efectos de About](/es/blog/config-about/#effect-fields)                                  |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p60`               | [Efectos de About](/es/blog/config-about/#effect-fields)                                  |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p90`               | [Efectos de About](/es/blog/config-about/#effect-fields)                                  |

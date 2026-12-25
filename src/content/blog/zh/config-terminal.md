@@ -86,7 +86,7 @@ i18n: {
 | `i18n.locales.<语言>.about.sections`    | 公开个人介绍参与虚拟 about.md 的内容；不是终端错误文案                               | [About 正文](/zh/blog/config-about/#body-fields)          |
 | 当前语言文章                            | 自动进入虚拟文件目录，按需读取主题生成的文章 JSON，不需要在 site.config 手动登记每篇 | [写文章](/zh/blog/starter-guide-2-languages-and-routing/) |
 
-About 的 sidebar.allScripts、modals.allScripts.title 只改工具入口和目录弹窗，不会重命名终端命令。effects.backgroundLines 在当前交互 session 中不是用于替换初始提示的有效配置；具体降级状态见[About 效果字段](/zh/blog/config-about/#effect-fields)。
+About 的 sidebar.allScripts、modals.allScripts.title 只改工具入口和目录弹窗，不会重命名终端命令。
 
 <a id="limits"></a>
 

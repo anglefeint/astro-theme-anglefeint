@@ -98,12 +98,11 @@ About не читает текст Markdown-статьи. Контент — `i1
 
 ### Эффекты
 
-| Поле                       | Тип      | Стандарт zh / en                                                  | Состояние, действие и ограничения                                                                                  | Пример                         |
-| -------------------------- | -------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------ |
-| `effects.backgroundLines`  | string[] | effects.backgroundLines в [стандартных массивах](#array-defaults) | Стандартный About сейчас не показывает; только fallback без интерактивного terminal session, не переключатель фона | `["~ $ hello","ready"]`        |
-| `effects.scrollToasts.p30` | string   | `"context parsed"`                                                | Условно: прокрутка 30%, пустота возвращает context parsed                                                          | `"Вы дочитали до этого места"` |
-| `effects.scrollToasts.p60` | string   | `"inference stable"`                                              | Условно: прокрутка 60%, пустота возвращает inference stable                                                        | `"Продолжить знакомство"`      |
-| `effects.scrollToasts.p90` | string   | `"output finalized"`                                              | Условно: прокрутка 90%, пустота возвращает output finalized                                                        | `"Спасибо за чтение"`          |
+| Поле                       | Тип    | Стандарт zh / en     | Состояние, действие и ограничения                           | Пример                         |
+| -------------------------- | ------ | -------------------- | ----------------------------------------------------------- | ------------------------------ |
+| `effects.scrollToasts.p30` | string | `"context parsed"`   | Условно: прокрутка 30%, пустота возвращает context parsed   | `"Вы дочитали до этого места"` |
+| `effects.scrollToasts.p60` | string | `"inference stable"` | Условно: прокрутка 60%, пустота возвращает inference stable | `"Продолжить знакомство"`      |
+| `effects.scrollToasts.p90` | string | `"output finalized"` | Условно: прокрутка 90%, пустота возвращает output finalized | `"Спасибо за чтение"`          |
 
 Основной текст выводится обычным текстом, не Markdown/HTML. Стили сохраняют переводы строк. **Жирный**, синтаксис ссылок или HTML внутри строки не создают rich text. Очистка текста не удаляет заголовок/оглавление. Порядок и якоря who/what/ethos/now/contact фиксированы.
 
@@ -119,7 +118,7 @@ model/latency панели AI остаются статическими. Ука�
 
 <a id="array-defaults"></a>
 
-### Стандарты трёх массивов
+### Стандарты двух массивов
 
 Полные реальные zh/en-массивы, порядок/пустые строки значимы; замена массива заменяет все элементы.
 
@@ -149,21 +148,6 @@ model/latency панели AI остаются статическими. Ука�
   "",
   ">> system online",
   ">> ready for execution"
-]
-```
-
-**effects.backgroundLines**
-
-```json
-[
-  "~ $ ls -la",
-  "total 42",
-  "drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects",
-  "drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys",
-  "-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg",
-  "-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script",
-  "~ $ cat .motd",
-  ">> welcome | access granted"
 ]
 ```
 
@@ -251,6 +235,6 @@ i18n: {
 
 - **Навигация/оглавление:** `i18n.locales.<locale>.messages.nav.about` — общий вход и повторное открытие окна, string, настоящие стандарты китайский «关于» / английский «About», пример «Обо мне». `messages.blog.toc` — название/доступность оглавления About, string, китайский «文章目录» / английский «On this page», пример «На этой странице», также статьи: [тексты статьи](/ru/blog/config-article/#article-messages).
 - **Полный декодер:** `theme.enableDecoderPage` boolean true, `theme: { enableDecoderPage: false }` убирает отдельный Decoder и переход из окна, не встроенный About-декодер. Внутри используются `messages.decoder`/`messages.decoderPage` из [Decoder](/ru/blog/config-decoder/).
-- **Терминал:** `messages.terminal` — общие интерактивные тексты, не `about.effects.backgroundLines`. Это ограниченная виртуальная веб-FS, конфиг не разрешает программы компьютера. 16 полей/маркеры/неиспользуемое — в [терминале](/ru/blog/config-terminal/).
+- **Терминал:** `messages.terminal` — общие интерактивные тексты. Это ограниченная виртуальная веб-FS, конфиг не разрешает программы компьютера. 16 полей/маркеры/неиспользуемое — в [терминале](/ru/blog/config-terminal/).
 - **Окна/анимация:** нет публичных размеров About, начального закрытия, fade-in текста, скрытия инструментов, порядка оглавления, имени Oracle или его выключения. Состояние — runtime/локальное хранилище. Без JavaScript текст читается, инструменты не гарантируются. Текст виден сразу без IntersectionObserver. Reduced Motion обрабатывается runtime, не новый переключатель статьи.
 - **Контакты:** contact About независим от `social.links`; социальный подвал не меняет контактный абзац.

@@ -86,7 +86,7 @@ i18n: {
 | `i18n.locales.<locale>.about.sections`    | Публичное представление участвует в виртуальном about.md, не в ошибках терминала                                                | [Текст About](/ru/blog/config-about/#body-fields)                   |
 | Статьи текущего языка                     | Автоматически входят в виртуальный каталог, JSON статьи загружается по требованию; регистрировать каждую в site.config не нужно | [Написание статей](/ru/blog/starter-guide-2-languages-and-routing/) |
 
-sidebar.allScripts и modals.allScripts.title About меняют вход инструмента и окно каталога, не имена команд. effects.backgroundLines не заменяет начальную подсказку текущей интерактивной session; состояние деградации — в [эффектах About](/ru/blog/config-about/#effect-fields).
+sidebar.allScripts и modals.allScripts.title About меняют вход инструмента и окно каталога, не имена команд.
 
 <a id="limits"></a>
 

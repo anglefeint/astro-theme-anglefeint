@@ -213,7 +213,6 @@ Der folgende Index folgt den öffentlichen Konfigurationstypen und enthält auch
 | `i18n.locales.<Sprachcode>.about.modals.keyboard.typedPrefix`            | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
 | `i18n.locales.<Sprachcode>.about.modals.keyboard.typedSuffix`            | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
 | `i18n.locales.<Sprachcode>.about.modals.allScripts.title`                | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
-| `i18n.locales.<Sprachcode>.about.effects.backgroundLines`                | [About-Effekte: Status beachten](/de/blog/config-about/#effect-fields)                    |
 | `i18n.locales.<Sprachcode>.about.effects.scrollToasts.p30`               | [About-Effekte](/de/blog/config-about/#effect-fields)                                     |
 | `i18n.locales.<Sprachcode>.about.effects.scrollToasts.p60`               | [About-Effekte](/de/blog/config-about/#effect-fields)                                     |
 | `i18n.locales.<Sprachcode>.about.effects.scrollToasts.p90`               | [About-Effekte](/de/blog/config-about/#effect-fields)                                     |

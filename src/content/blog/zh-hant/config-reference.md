@@ -213,7 +213,6 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.about.modals.keyboard.typedPrefix`            | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
 | `i18n.locales.<locale>.about.modals.keyboard.typedSuffix`            | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
 | `i18n.locales.<locale>.about.modals.allScripts.title`                | [About 工具彈窗](/zh-hant/blog/config-about/#modal-fields)                   |
-| `i18n.locales.<locale>.about.effects.backgroundLines`                | [About 效果（注意生效狀態）](/zh-hant/blog/config-about/#effect-fields)      |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p30`               | [About 效果](/zh-hant/blog/config-about/#effect-fields)                      |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p60`               | [About 效果](/zh-hant/blog/config-about/#effect-fields)                      |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p90`               | [About 效果](/zh-hant/blog/config-about/#effect-fields)                      |
