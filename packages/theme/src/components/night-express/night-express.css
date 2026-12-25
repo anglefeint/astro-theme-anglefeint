@@ -273,11 +273,16 @@ night-express {
     opacity: 0.65;
     mix-blend-mode: soft-light;
     mask-image: linear-gradient(transparent, black 16%);
+    mask-size: cover;
+    mask-position: center top;
+    mask-repeat: no-repeat;
   }
   #sky img,
   #tide img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: center top;
     position: absolute;
     inset: 0;
     transform-origin: 0 0;
