@@ -77,7 +77,6 @@ function bindScroll(view, { visible, persist }) {
     },
     { passive: true, signal }
   );
-  window.addEventListener('pagehide', persist, { signal });
 
   document.addEventListener(
     'visibilitychange',

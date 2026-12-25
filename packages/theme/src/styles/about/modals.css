@@ -17,7 +17,6 @@
   overflow: hidden;
   pointer-events: none;
 }
-/* DL Data: Downloading 进度条 (Anonymous 风格) */
 
 /* All Scripts: 文件夹网格 */
 .hacker-modal-scripts {
@@ -104,14 +103,8 @@
   outline-offset: 4px;
 }
 
-.hacker-modal-decoder {
-  background: rgba(7, 13, 10, 0.96);
-  border-color: rgba(157, 181, 166, 0.3);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
-}
 .hacker-modal-decoder .hacker-modal-body {
   padding: 1.25rem 1.4rem 1.4rem;
-  font-size: 0.875rem;
 }
 .hacker-modal-decoder .hacker-modal-header {
   min-height: 44px;

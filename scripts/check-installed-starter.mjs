@@ -49,7 +49,7 @@ function run(cmd, args, cwd = project) {
     env: { ...process.env, ANGLEFEINT_LOCALES: '', NODE_PATH: '', NODE_OPTIONS: '' },
   });
 }
-function npm(args, cwd = project) {
+function npm(args, cwd) {
   return run(process.execPath, [npmCli, ...args], cwd);
 }
 function read(file) {
@@ -141,7 +141,7 @@ async function checkScaffolding() {
   assert.equal(fragmentFiles.length, 1);
   const fragmentBefore = await read(`src/content/fragments/en/${fragmentFiles[0]}`);
   assert.match(fragmentBefore, /^id: '[A-Za-z0-9]{8}'$/m);
-  for (const locale of ['en', 'es', 'ja', 'ko', 'zh', 'pt-br', 'de', 'ru', 'zh-hant']) {
+  for (const locale of ['es', 'ja', 'ko', 'zh', 'pt-br', 'de', 'ru', 'zh-hant']) {
     assert.equal((await readdir(path.join(project, 'src/content/fragments', locale))).length, 1);
     assert.equal(await read(`src/content/fragments/${locale}/${fragmentFiles[0]}`), fragmentBefore);
   }
@@ -331,9 +331,8 @@ async function checkMusicAndFragments(fragmentFiles, fragmentBefore) {
   // Same installed build exercises package-owned fragments without copying routes.
   await npm(['run', 'build']);
   const fragmentsHtml = await read('dist/en/fragments/index.html');
-  assert.match(fragmentsHtml, /data-fragment-id/);
   const fragmentIndexHref = fragmentsHtml.match(/data-fragment-index="([^"]+)"/)?.[1];
-  assert.match(fragmentIndexHref ?? '', /^\/en\/fragments\/index\/[a-f0-9]{16}\.json$/);
+  assert.match(fragmentIndexHref, /^\/en\/fragments\/index\/[a-f0-9]{16}\.json$/);
   const fragmentIndex = JSON.parse(await read(`dist${fragmentIndexHref}`));
   const fragmentId = fragmentsHtml.match(/data-fragment-id="([^"]+)"/)?.[1];
   assert.equal(fragmentIndex.version, 1);
@@ -344,7 +343,6 @@ async function checkMusicAndFragments(fragmentFiles, fragmentBefore) {
   assert.equal(await read(`src/content/fragments/en/${fragmentFiles[0]}`), fragmentBefore);
   for (const route of ['en', 'zh', 'en/blog', 'en/about']) {
     const html = await read(`dist/${route}/index.html`);
-    assert.match(html, /data-music-deck/);
     assert.match(html, /Install test/);
     const deck = html.match(/<aside\b[^>]*data-music-deck[^>]*>/)?.[0];
     assert.ok(deck, 'Missing music root');

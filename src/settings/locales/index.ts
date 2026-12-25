@@ -14,13 +14,13 @@ import { es } from './es';
 export const i18n = {
   locales: {
     'pt-br': ptBr,
-    de: de,
-    ru: ru,
+    de,
+    ru,
     'zh-hant': zhHant,
-    en: en,
-    zh: zh,
-    ja: ja,
-    ko: ko,
-    es: es,
+    en,
+    zh,
+    ja,
+    ko,
+    es,
   },
 } satisfies NonNullable<ThemeConfigInput['i18n']>;

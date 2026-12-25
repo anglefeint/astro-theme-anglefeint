@@ -29,9 +29,6 @@ export function mount({ index, kinds, dlData, search, searchBundle }, browser = 
   const context = document.modelContext?.registerTool
     ? document.modelContext
     : navigator.modelContext;
-  if (!context?.registerTool) {
-    return;
-  }
   function sameSite(path) {
     const url = new URL(path, location.origin);
     if (url.origin !== location.origin) {

@@ -19,7 +19,7 @@ vec3 animateCrow(vec3 point, vec4 origin, vec4 state, float clock) {
   float time = clock * cadence + state.x;
   // Three unequal-looking activity slots per block; exactly one contains travel.
   // The path advances only in that slot, so quiet slots cannot teleport the bird.
-  float slotLength = 3.2 + crowRandom(seed + 4.0) * 1.0;
+  float slotLength = 3.2 + crowRandom(seed + 4.0);
   float blockLength = slotLength * 3.0;
   float block = floor(time / blockLength);
   float blockTime = mod(time, blockLength);

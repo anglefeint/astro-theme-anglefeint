@@ -28,7 +28,7 @@ export function spotlightBeamGeometry(side) {
   return { angle, width, height, top, pivot: -top / height, points };
 }
 
-export function spotlightBeamStyle(side, { clip = true } = {}) {
+export function spotlightBeamStyle(side, { clip }) {
   const { angle, width, height, top, pivot, points } = spotlightBeamGeometry(side);
   function number(value) {
     return Number(value.toFixed(12));

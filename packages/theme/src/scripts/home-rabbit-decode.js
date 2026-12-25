@@ -1,15 +1,11 @@
 import { shuffle } from '../utils/random/index.js';
 import { mountWhiteRabbit } from '../effects/white-rabbit/white-rabbit.js';
-const instances = new WeakMap();
 
 // Homepage policy: shuffled modes, article/archive triggers and one resize listener.
 export function initHomeRabbitDecode() {
   const root = document.querySelector('.home-post-list');
   if (!root) {
     return;
-  }
-  if (instances.has(root)) {
-    return instances.get(root);
   }
   const listeners = new AbortController();
   const rows = [
@@ -26,32 +22,22 @@ export function initHomeRabbitDecode() {
       });
     })
     .filter(Boolean);
-  let disposed = false;
   function resume() {
-    if (!disposed) {
-      controls.forEach((control) => control.resume());
-    }
+    controls.forEach((control) => control.resume());
   }
   const controller = {
-    start: resume,
     resume,
     pause() {
       controls.forEach((control) => control.pause());
     },
     dispose() {
-      if (disposed) {
-        return;
-      }
-      disposed = true;
       listeners.abort();
       controls.forEach((control) => control.dispose());
       controls.length = 0;
-      instances.delete(root);
     },
   };
   window.addEventListener('resize', () => controls.forEach((control) => control.reset()), {
     signal: listeners.signal,
   });
-  instances.set(root, controller);
   return controller;
 }

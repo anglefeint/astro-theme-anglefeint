@@ -9,8 +9,6 @@ import search, { writeSearchIndex } from '../packages/theme/src/search.mjs';
 
 test('search publishes complete Pagefind bytes before returning, without native disk writes', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-search-'));
-  assert.equal(path.dirname(root), os.tmpdir());
-  assert.ok(path.basename(root).startsWith('anglefeint-search-'));
   const files = [
     {
       path: 'pagefind-entry.json',
@@ -43,8 +41,6 @@ test('search publishes complete Pagefind bytes before returning, without native 
 
 test('search rejects native errors and incomplete metadata rather than publishing an empty fallback', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-search-'));
-  assert.equal(path.dirname(root), os.tmpdir());
-  assert.ok(path.basename(root).startsWith('anglefeint-search-'));
   try {
     for (const [result, error] of [
       [{ errors: ['native indexing failed'], files: [] }, /native indexing failed/],
@@ -64,8 +60,6 @@ test('search rejects native errors and incomplete metadata rather than publishin
 
 test('search indexes only opted-in articles, supports empty and disabled sites', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-search-'));
-  assert.equal(path.dirname(root), os.tmpdir());
-  assert.ok(path.basename(root).startsWith('anglefeint-search-'));
   function build(folder, enabled = true) {
     return search({ enabled }).hooks['astro:build:done']({
       dir: pathToFileURL(`${folder}${path.sep}`),

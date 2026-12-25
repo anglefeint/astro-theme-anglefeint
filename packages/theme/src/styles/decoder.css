@@ -13,9 +13,6 @@
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-.hacker-decoder-toolbar {
-  margin-bottom: 1rem;
-}
 .hacker-decoder-toolbar label {
   display: flex;
   align-items: center;
@@ -49,25 +46,16 @@
   opacity: 0.55;
   cursor: default;
 }
-.hacker-decoder-form .hacker-decoder-submit {
-  border-color: #65ff9a;
-  color: #caffdc;
-}
 .hacker-decoder-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem;
 }
 .hacker-decoder-input-label,
 .hacker-decoder-result {
   min-width: 0;
 }
-.hacker-decoder-input-label {
-  line-height: 2rem;
-}
 .hacker-decoder-result-header {
   justify-content: space-between;
-  min-height: 2rem;
 }
 .hacker-decoder-input-label textarea {
   display: block;
@@ -129,10 +117,6 @@
 .hacker-decoder-status {
   min-height: 1.6em;
   color: #9df2b9;
-}
-.hacker-decoder-local {
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 0.9em;
 }
 .hacker-decoder-form :focus-visible {
   outline: 2px solid #65ff9a;

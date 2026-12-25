@@ -279,9 +279,6 @@ harbor-archive :is(a, button):focus-visible {
   .harbor-frame {
     padding: 0.8rem 1.35rem 1rem;
   }
-  .harbor-frame::after {
-    inset: 10px;
-  }
   .harbor-tools {
     gap: 1.6rem;
     padding-bottom: 0.4rem;
@@ -332,9 +329,6 @@ harbor-archive :is(a, button):focus-visible {
   .harbor-frame {
     padding: 1rem 0.8rem;
   }
-  .harbor-frame::after {
-    display: none;
-  }
   .harbor-tools {
     flex-wrap: wrap;
     gap: 0.65rem;
@@ -370,7 +364,6 @@ harbor-archive :is(a, button):focus-visible {
     padding: 0.6rem 0.5rem 0.6rem 1.3rem;
     grid-template-columns: 1fr auto;
     gap: 0.3rem;
-    scroll-margin-top: calc(var(--archive-nav) + 0.6rem);
   }
   .harbor-row strong {
     grid-column: 1 / -1;

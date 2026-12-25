@@ -30,7 +30,6 @@ body.starcraft-page {
     background:
       radial-gradient(ellipse at 35% -20%, #d5d4c612, transparent 62%),
       radial-gradient(ellipse at 20% 100%, #7b56600c, transparent 48%);
-    background-size: auto;
     mix-blend-mode: normal;
     opacity: 1;
   }
@@ -187,13 +186,6 @@ body.starcraft-page {
     font-size: 0.75rem;
     color: #98a8b9;
   }
-  .music-deck .music-deck__track-index {
-    border-radius: 4px 1px;
-    border-color: #51495b;
-    background: #090812;
-    color: #aaa4b0;
-    box-shadow: inset 0 2px 3px #0009;
-  }
   .music-deck .music-deck__playlist-toggle {
     border-radius: 3px;
     border-color: #5b4e48 #302832 #211b25 #4b393b;
@@ -213,7 +205,6 @@ body.starcraft-page {
     background: #06070b99;
     box-shadow: inset 0 2px 5px #0008;
     scrollbar-color: #514c55 #08090d;
-    scrollbar-width: thin;
   }
   .music-deck .music-deck__playlist-list .music-deck__track-chip {
     gap: 0.4rem;

@@ -1,12 +1,5 @@
 // Geometry belongs to the floating window, independently of record and tab state.
-export function createWindowDrag({
-  root,
-  viewer,
-  handle,
-  signal,
-  viewport = window,
-  topBoundary = () => root.querySelector('.dt-header')?.getBoundingClientRect().bottom || 0,
-}) {
+export function createWindowDrag({ root, viewer, handle, signal, viewport = window, topBoundary }) {
   let position;
   const pointer = { drag: undefined };
   function allowed() {
@@ -20,8 +13,8 @@ export function createWindowDrag({
     const width = viewport.innerWidth,
       height = viewport.innerHeight;
     position = {
-      x: Math.max(8, Math.min(x, Math.max(8, width - rect.width - 8))),
-      y: Math.max(top, Math.min(y, Math.max(top, height - rect.height - 8))),
+      x: Math.max(8, Math.min(x, width - rect.width - 8)),
+      y: Math.max(top, Math.min(y, height - rect.height - 8)),
     };
     viewer.style.setProperty('--dt-window-x', `${position.x}px`);
     viewer.style.setProperty('--dt-window-y', `${position.y}px`);
@@ -30,13 +23,13 @@ export function createWindowDrag({
   function cancel() {
     const id = pointer.drag?.id;
     pointer.drag = undefined;
-    viewer?.removeAttribute('data-dragging');
-    if (id !== undefined && handle?.hasPointerCapture?.(id)) {
+    viewer.removeAttribute('data-dragging');
+    if (id !== undefined && handle.hasPointerCapture(id)) {
       handle.releasePointerCapture(id);
     }
   }
   function on(node, name, handler) {
-    return node?.addEventListener(name, handler, { signal });
+    node.addEventListener(name, handler, { signal });
   }
   bindPointerDrag(on, { handle, viewer }, { allowed, place, cancel }, pointer);
   on(handle, 'keydown', (event) => {
@@ -65,12 +58,6 @@ export function createWindowDrag({
     cancel,
     clamp,
     setPosition: place,
-    dispose() {
-      cancel();
-      viewer?.removeAttribute('data-positioned');
-      viewer?.style.removeProperty('--dt-window-x');
-      viewer?.style.removeProperty('--dt-window-y');
-    },
   };
 }
 
@@ -93,7 +80,7 @@ function bindPointerDrag(on, { handle, viewer }, { allowed, place, cancel }, poi
     };
     viewer.setAttribute('data-dragging', '');
     handle.focus({ preventScroll: true });
-    handle.setPointerCapture?.(event.pointerId);
+    handle.setPointerCapture(event.pointerId);
     event.preventDefault();
   });
   on(handle, 'pointermove', (event) => {

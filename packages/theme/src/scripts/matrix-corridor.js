@@ -6,10 +6,10 @@ import { samplePassage, PASSAGE_DURATION_MS } from './matrix-passage/timeline.js
 import { PASSAGE_PALETTES } from './matrix-passage/palettes.js';
 import { passageDoorRegion, passageReturnHit } from './matrix-passage/camera.js';
 
-export function createMatrixCorridor(canvas, palette = 'matrix', viewport, mode = 'full') {
+export function createMatrixCorridor(canvas, palette, viewport, mode) {
   const width = viewport?.width ?? innerWidth;
   const quality = viewport
-    ? resolvePassageQuality(width, viewport.height, devicePixelRatio || 1)
+    ? resolvePassageQuality(width, viewport.height, devicePixelRatio)
     : undefined;
   const scene = createPassageScene(fastUnit, { mode, quality });
   const render = mountRenderer(canvas, scene, {

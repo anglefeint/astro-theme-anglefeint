@@ -16,12 +16,17 @@ Os exemplos mostram os caminhos completos. Edite apenas os campos necessários d
 
 - `site`, `analytics` → `src/settings/site.ts`
 - `theme` → `src/settings/theme.ts`
+- `help` → `src/settings/help.ts`
 - `theme.music` → `src/settings/music.ts`
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
 - `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
 - `aiReadableContent` → `src/site.config.ts`
+
+## Night Express
+
+Abra Help pelo menu superior ou pelo trem na lista de artigos. Defina `theme.enableHelpPage` como `false` para desativar a página e os dois acessos. Configure a ordem e os links em `help.stations`, os ícones em `help.controls` e os textos de cada idioma em `messages.help`.
 
 ## WebMCP / ARD
 
@@ -115,6 +120,10 @@ O índice segue os tipos públicos atuais, incluindo campos não usados. Abra a 
 | `theme.socialImage.enabled`                                          | [Recursos de publicações](/pt-br/blog/config-article/#feature-switches)                      |
 | `site.author`                                                        | [Site e interface pública](/pt-br/blog/config-site-chrome/#identity)                         |
 | `site.ogImage`                                                       | [Site e interface pública](/pt-br/blog/config-site-chrome/#identity)                         |
+| `theme.enableHelpPage`                                               | [Night Express](#night-express)                                                              |
+| `help.stations`                                                      | [Night Express](#night-express)                                                              |
+| `help.controls`                                                      | [Night Express](#night-express)                                                              |
+| `i18n.locales.<locale>.messages.help`                                | [Night Express](#night-express)                                                              |
 | `theme.enableAboutPage`                                              | [Ativar About](/pt-br/blog/config-about/#page-enabled)                                       |
 | `theme.footer.showCredits`                                           | [Site e interface pública](/pt-br/blog/config-site-chrome/#footer)                           |
 | `theme.comments.enabled`                                             | [Comentários Giscus](/pt-br/blog/config-comments/#controls)                                  |
@@ -187,7 +196,6 @@ O índice segue os tipos públicos atuais, incluindo campos não usados. Abra a 
 | `i18n.locales.<locale>.about.sidebar.dlData`                         | [Entradas de ferramentas About](/pt-br/blog/config-about/#tool-fields)                       |
 | `i18n.locales.<locale>.about.sidebar.ai`                             | [Entradas de ferramentas About](/pt-br/blog/config-about/#tool-fields)                       |
 | `i18n.locales.<locale>.about.sidebar.decryptor`                      | [Entradas de ferramentas About](/pt-br/blog/config-about/#tool-fields)                       |
-| `i18n.locales.<locale>.about.sidebar.help`                           | [Entradas de ferramentas About](/pt-br/blog/config-about/#tool-fields)                       |
 | `i18n.locales.<locale>.about.sidebar.allScripts`                     | [Entradas de ferramentas About](/pt-br/blog/config-about/#tool-fields)                       |
 | `i18n.locales.<locale>.about.scriptsPath`                            | [Entradas de ferramentas About](/pt-br/blog/config-about/#tool-fields)                       |
 | `i18n.locales.<locale>.about.labels.modalOutput`                     | [Textos gerais About: observe o estado](/pt-br/blog/config-about/#label-fields)              |
@@ -201,10 +209,9 @@ O índice segue os tipos públicos atuais, incluindo campos não usados. Abra a 
 | `i18n.locales.<locale>.about.modals.ai.title`                        | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
 | `i18n.locales.<locale>.about.modals.ai.lines`                        | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
 | `i18n.locales.<locale>.about.modals.decryptor.title`                 | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
-| `i18n.locales.<locale>.about.modals.help.title`                      | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
-| `i18n.locales.<locale>.about.modals.help.statsLabel`                 | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
-| `i18n.locales.<locale>.about.modals.help.typedPrefix`                | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
-| `i18n.locales.<locale>.about.modals.help.typedSuffix`                | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
+| `i18n.locales.<locale>.about.modals.keyboard.statsLabel`             | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
+| `i18n.locales.<locale>.about.modals.keyboard.typedPrefix`            | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
+| `i18n.locales.<locale>.about.modals.keyboard.typedSuffix`            | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
 | `i18n.locales.<locale>.about.modals.allScripts.title`                | [Janelas de ferramentas About](/pt-br/blog/config-about/#modal-fields)                       |
 | `i18n.locales.<locale>.about.effects.backgroundLines`                | [Efeitos About: observe o estado](/pt-br/blog/config-about/#effect-fields)                   |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p30`               | [Efeitos About](/pt-br/blog/config-about/#effect-fields)                                     |

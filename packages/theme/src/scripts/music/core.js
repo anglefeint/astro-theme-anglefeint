@@ -49,12 +49,12 @@ export function createPlayer(tracks, createAudio = () => new Audio(), fetchAudio
     emit();
     try {
       await current.ready;
-      if (disposed || current !== source || attempt !== playAttempt) {
+      if (attempt !== playAttempt) {
         return;
       }
       await current.audio.play();
     } catch (error) {
-      if (!disposed && current === source && attempt === playAttempt && state.status !== 'paused') {
+      if (attempt === playAttempt && state.status !== 'paused') {
         state.status = error?.name === 'NotAllowedError' ? 'blocked' : 'error';
         emit();
       }
@@ -96,10 +96,8 @@ function createSource(audio, src, fetchAudio, { state, emit, nextTrack }) {
     audio.addEventListener(
       event,
       () => {
-        if (!signal.aborted) {
-          fn();
-          emit();
-        }
+        fn();
+        emit();
       },
       { signal }
     );

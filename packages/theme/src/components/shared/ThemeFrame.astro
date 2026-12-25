@@ -55,13 +55,13 @@ const {
   noindex,
   bodyClass,
   mainClass = 'page-main',
-  scanlines = false,
-  includeAlternateLinks = true,
+  scanlines,
+  includeAlternateLinks,
   localeHrefs,
   seoLocaleHrefs,
   musicInitiallyCollapsed,
   musicScene = resolveMusicScene(bodyClass),
-} = Astro.props as Props;
+} = Astro.props;
 const messages = getMessages(locale);
 ---
 

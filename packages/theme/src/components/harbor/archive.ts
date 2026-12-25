@@ -114,7 +114,7 @@ export class HarborArchive extends HTMLElement {
   };
 
   private select(row?: HTMLLIElement) {
-    if (row && this.selected === row) return;
+    if (this.selected === row) return;
     this.selected?.querySelector('a')?.removeAttribute('aria-current');
     this.selected = row;
     row?.querySelector('a')?.setAttribute('aria-current', 'true');

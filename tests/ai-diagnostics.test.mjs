@@ -64,7 +64,7 @@ test('disabling UTF-8 retains terminal noindex and custom host metadata', async 
   );
 });
 
-function fixture(site) {
+function fixture() {
   const md =
     '---\ntitle: "测试"\nlanguage: "zh"\nauthor: "Editor"\npublished: "2025-01-01"\nurl: "' +
     site +
@@ -126,7 +126,7 @@ async function writeSite(t, files) {
 }
 
 test('local discovery checks links, content, canonical identity, invalid bytes and symlink escapes', async (t) => {
-  const dir = await writeSite(t, fixture(site));
+  const dir = await writeSite(t, fixture());
   const options = { ...config, dir, site, full: true };
   const good = await diagnose(options);
   assert.equal(good.ok, true);

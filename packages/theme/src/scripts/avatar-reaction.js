@@ -12,15 +12,15 @@ import {
  */
 export function initAvatarReaction(root, trigger, image) {
   const scope = createEffectScope('avatar reaction');
-  const fine = window.matchMedia?.(AVATAR_REACTION_POINTER_MEDIA);
-  const motion = window.matchMedia?.(AVATAR_REACTION_MOTION_MEDIA);
+  const fine = window.matchMedia(AVATAR_REACTION_POINTER_MEDIA);
+  const motion = window.matchMedia(AVATAR_REACTION_MOTION_MEDIA);
   const playback = createPlayback(root, image);
   let preparation = 0;
   let hovered = false;
   let focused = false;
 
   function eligible() {
-    return fine?.matches && motion?.matches;
+    return fine.matches && motion.matches;
   }
 
   function sync() {
@@ -38,13 +38,11 @@ export function initAvatarReaction(root, trigger, image) {
       return;
     }
     try {
-      if (typeof image.decode === 'function') {
-        await image.decode();
-      }
+      await image.decode();
       if (!scope.disposed && revision === preparation && eligible() && isDecoded(image, source)) {
         root.dataset.avatarReady = 'true';
-        hovered = trigger.matches?.(':hover') ?? false;
-        focused = trigger.matches?.(':focus-visible') ?? false;
+        hovered = trigger.matches(':hover');
+        focused = trigger.matches(':focus-visible');
         sync();
       }
     } catch {
@@ -69,16 +67,12 @@ export function initAvatarReaction(root, trigger, image) {
       sync();
     },
   });
-  if (fine) {
-    scope.listen(fine, 'change', mediaChanged);
-  }
-  if (motion) {
-    scope.listen(motion, 'change', mediaChanged);
-  }
+  scope.listen(fine, 'change', mediaChanged);
+  scope.listen(motion, 'change', mediaChanged);
   scope.add(playback.clear);
   scope.add(() => delete root.dataset.avatarReady);
   void prepare();
-  return () => scope.dispose();
+  return scope.dispose;
 }
 
 function isDecoded(image, source) {
@@ -95,7 +89,7 @@ function bindActivation(scope, trigger, { hover, focus }) {
     hover(false);
   });
   scope.listen(trigger, 'focusin', () => {
-    focus(trigger.matches?.(':focus-visible') ?? false);
+    focus(trigger.matches(':focus-visible'));
   });
   scope.listen(trigger, 'focusout', () => {
     focus(false);
@@ -122,7 +116,7 @@ function createPlayback(root, image) {
       return;
     }
     wanted = active;
-    if (!animation && active && typeof image.animate === 'function') {
+    if (!animation && active) {
       animation = image.animate(
         [{ transform: 'translateY(0)' }, { transform: 'translateY(-960px)' }],
         { duration: 900, easing: 'steps(15, end)', fill: 'both' }
@@ -130,17 +124,14 @@ function createPlayback(root, image) {
       animation.pause();
       animation.currentTime = 0;
       animation.onfinish = () => {
-        if (animation?.playbackRate < 0 && Number(animation.currentTime ?? 0) <= 0) {
+        if (animation?.playbackRate < 0 && Number(animation.currentTime) <= 0) {
           animation.pause();
           animation.currentTime = 0;
           delete root.dataset.avatarActive;
         }
       };
     }
-    if (!animation) {
-      return;
-    }
-    if (!active && Number(animation.currentTime ?? 0) <= 0) {
+    if (!active && Number(animation.currentTime) <= 0) {
       animation.pause();
       delete root.dataset.avatarActive;
       return;

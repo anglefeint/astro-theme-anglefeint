@@ -1,9 +1,4 @@
 /* About panel layer: main content/prose, title bar, and reading panel styles. */
-/* ── content ── */
-.hacker-content {
-  position: relative;
-  z-index: 10;
-}
 /* One outer reading surface; the inner response is separated by its title bar. */
 .about-shell .prose {
   position: relative;
@@ -147,26 +142,6 @@
   padding: 0.7rem 1.2rem;
   background: rgba(24, 34, 28, 0.7);
   border-bottom: 1px solid var(--hacker-border);
-}
-.hacker-window-dots {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.hacker-window-dots span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.hacker-window-dots span:nth-child(1) {
-  background: #ff5f57;
-}
-.hacker-window-dots span:nth-child(2) {
-  background: #febc2e;
-}
-.hacker-window-dots span:nth-child(3) {
-  background: #28c840;
 }
 .hacker-response-label {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -424,7 +399,6 @@
   border-top: 1px solid rgba(157, 181, 166, 0.16);
 }
 .about-shell .hacker-regenerate {
-  border-radius: 4px;
   border-color: var(--hacker-border);
 }
 @media (max-width: 600px) {

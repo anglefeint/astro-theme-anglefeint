@@ -25,6 +25,8 @@ Blog and tag lists read `THEME.blogPageSize` directly from the [resolved theme](
 
 ## Routing and content
 
+The [Help route](../packages/theme/src/routes/[lang]/help.astro) builds station links per language. [Night Express](../packages/theme/src/components/night-express/NightExpress.astro) pairs those links with fixed positions in the panorama. The [guide](../packages/theme/src/components/night-express/features.ts) applies feature switches, shared settings and localized overrides before rendering. The browser receives the selected language and visible stops. The unprefixed `/help/` shortcut in this workspace is a development redirect.
+
 The package injects standard pages and rejects conflicting custom routes. Home prefix policy affects the default-language homepage. Pages, builds and CLI tools share [locale and homepage rules](../packages/theme/src/project/i18n/home.mjs). They always enable the default locale, adding its entry if missing. Locale switching can fall back to another page. SEO alternates must identify available translations. Never infer translation coverage from the language menu.
 
 Article slugs and Fragment IDs identify translations. Preserve the same ID across translations of a Fragment and distinct IDs within a language. The detail URL survives repagination. A search exclusion or a future publication date does not make content private.

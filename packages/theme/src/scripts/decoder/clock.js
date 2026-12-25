@@ -15,7 +15,6 @@ export function createDecoderClock() {
     frame = 0;
   }
   return {
-    enabled: true,
     subscribeFrame(next) {
       stop();
       callback = next;

@@ -1,6 +1,6 @@
 // Describe the renderer's integer CSS grid without rounding its physical-pixel positions.
 export function createGlyphPhases(dpr, grid) {
-  if (!Number.isFinite(dpr) || dpr < 1 || dpr > 2 || !Number.isInteger(dpr * 4)) {
+  if (dpr < 1 || dpr > 2 || !Number.isInteger(dpr * 4)) {
     return;
   }
   if (Number.isInteger(dpr)) {

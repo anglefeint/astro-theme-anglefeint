@@ -1,6 +1,8 @@
 // Seed these user-owned modules in new starters; consumer upgrades never rewrite them.
 export const STARTER_SETTINGS_FILES = [
-  ...['site', 'theme', 'social', 'music', 'dl-data'].map((name) => `src/settings/${name}.ts`),
+  ...['site', 'theme', 'social', 'music', 'help', 'dl-data'].map(
+    (name) => `src/settings/${name}.ts`
+  ),
   ...['index', 'en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru'].map(
     (name) => `src/settings/locales/${name}.ts`
   ),
@@ -88,15 +90,10 @@ export const STARTER_CONTENT_SLUGS = [
   'config-terminal',
 ];
 
-// Reserved for future articles introduced in only some languages. The current
-// tutorial and configuration-reference set is available in every supported locale.
-export const STARTER_CONTENT_EXTRA_FILES = [];
-
 export const STARTER_CONTENT_MANAGED_FILES = [
   ...STARTER_CONTENT_LOCALES.flatMap((locale) =>
     STARTER_CONTENT_SLUGS.map((slug) => `${STARTER_CONTENT_ROOT}/${locale}/${slug}.md`)
   ),
-  ...STARTER_CONTENT_EXTRA_FILES,
 ];
 
 export const STARTER_STATIC_MANAGED_FILES = [

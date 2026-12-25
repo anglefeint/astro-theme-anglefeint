@@ -16,7 +16,7 @@ export function createTemplateCommands(context) {
       return checkServer(context, mode, routes, inspect);
     },
   };
-  function run(name, args = [], options = {}) {
+  function run(name, args = [], options) {
     return command(['run', name, ...(args.length && pm === 'npm' ? ['--'] : []), ...args], options);
   }
   async function command(

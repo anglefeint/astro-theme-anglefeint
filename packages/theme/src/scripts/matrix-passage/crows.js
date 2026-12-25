@@ -1,6 +1,6 @@
-import { fastUnit, randomIndex } from '../../utils/random/index.js';
+import { randomIndex } from '../../utils/random/index.js';
 // Local articulated crow meshes are packed once; GPU time drives their motion.
-export function buildCrows(createGeometry, { floor, end }, benchZ, random = fastUnit) {
+export function buildCrows(createGeometry, { floor, end }, benchZ, random) {
   const positions = crowPositions(end, benchZ, random);
   const batches = Array.from({ length: 9 }, () => []);
   for (const [x, z, yaw] of positions) {

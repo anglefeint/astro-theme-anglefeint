@@ -20,8 +20,8 @@ interface BuildPaginationModelOptions {
 }
 
 function addRange(set: Set<number>, start: number, end: number, totalPages: number) {
-  const s = clamp(int(start), 1, totalPages);
-  const e = clamp(int(end), 1, totalPages);
+  const s = clamp(start, 1, totalPages);
+  const e = clamp(end, 1, totalPages);
   for (let page = s; page <= e; page += 1) set.add(page);
 }
 

@@ -10,9 +10,9 @@ import { getLocaleConfig, getLocaleResolutionChain, type Locale } from '../i18n/
  * Used by src/pages/[lang]/about.astro and @anglefeint/astro-theme/scripts/about-effects.js.
  */
 export function getAboutConfig(locale: Locale): AboutConfig {
-  let resolved = deepMerge(DEFAULT_ABOUT_CONFIG, {});
+  let resolved = DEFAULT_ABOUT_CONFIG;
 
-  for (const code of [...getLocaleResolutionChain(locale)].reverse()) {
+  for (const code of getLocaleResolutionChain(locale).reverse()) {
     const config = getLocaleConfig(code).about;
     if (config) {
       resolved = deepMerge(resolved, config);

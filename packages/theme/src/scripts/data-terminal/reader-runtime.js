@@ -6,16 +6,13 @@ const TIMEOUT_MS = 25000;
 // Local iframe document: no remote HTML, native PDF plugin or Internet Archive scripts.
 export function mountReader(
   { frame, record, signal, locale, onReady, progress: sharedProgress, onStatus },
-  { readerStyles = '', workerUrl } = {}
+  { readerStyles, workerUrl }
 ) {
   const state = {
     generation: 0,
     disposed: false,
     initialLoad: true,
     stopProgress() {},
-    page: record.scan?.startPage || 1,
-    scale: 1,
-    count: record.scan?.leaves.length || 0,
   };
   const context = {
     state,
@@ -41,11 +38,7 @@ export function mountReader(
 
   mountReaderFrame(frame, {
     signal,
-    async onDocument(doc) {
-      if (signal.aborted) {
-        return;
-      }
-
+    onDocument(doc) {
       startDocument(doc, context);
     },
   });
@@ -66,12 +59,12 @@ function stop({ state, frame }) {
 }
 
 function startDocument(doc, context) {
-  const { state, record, signal, sharedProgress } = context;
+  const { state, record, signal } = context;
   const ui = createReaderSurface(doc, context, { signal, change, zoom, state });
   context.ui = ui;
   const { progress, retry } = ui;
   state.stopProgress = () => {
-    if (!state.initialLoad || !sharedProgress) {
+    if (!state.initialLoad) {
       progress.dispose();
     }
   };
@@ -105,12 +98,7 @@ function startDocument(doc, context) {
   void load(context);
 }
 
-function message(
-  { state, ui, sharedProgress, onStatus },
-  text,
-  failed = false,
-  phase = 'receiving'
-) {
+function message({ state, ui, onStatus }, text, failed = false, phase = 'receiving') {
   const { status, statusText, retry, progress, main } = ui;
   status.hidden = false;
   statusText.textContent = text;
@@ -119,10 +107,10 @@ function message(
     progress.failed();
   } else if (phase === 'rendering') {
     progress.rendering();
-  } else if (!state.initialLoad || !sharedProgress) {
+  } else if (!state.initialLoad) {
     progress.reset();
   }
-  onStatus?.(text, failed);
+  onStatus(text, failed);
   main.setAttribute('aria-busy', String(!failed));
 }
 
@@ -139,7 +127,6 @@ async function render(context) {
   delete frame.dataset.readerReady;
   sheet.hidden = true;
   sheet.replaceChildren();
-  copy.textContent = '';
   details.hidden = true;
   message(context, t.rendering, false, 'rendering');
   state.timer = setTimeout(() => {
@@ -157,18 +144,18 @@ async function render(context) {
     } else {
       await renderPdf(context, current);
     }
-    if (current !== state.generation || state.disposed) {
+    if (current !== state.generation) {
       return;
     }
     clearTimeout(state.timer);
     const completed = await progress.ready();
-    if (!completed || current !== state.generation || state.disposed) {
+    if (!completed || current !== state.generation) {
       return;
     }
     sheet.hidden = false;
     details.hidden = !copy.textContent;
     status.hidden = true;
-    onReady?.();
+    onReady();
     main.setAttribute('aria-busy', 'false');
     frame.dataset.readerReady = String(state.page);
     frame.dataset.readerScale = String(state.scale);
@@ -180,7 +167,7 @@ async function render(context) {
 
 function reportFailure(context, current, error) {
   const { state, t } = context;
-  if (current === state.generation && !state.disposed) {
+  if (current === state.generation) {
     clearTimeout(state.timer);
     message(context, t.failed, true);
     console.warn('[DL Data reader]', error);
@@ -229,7 +216,7 @@ async function renderPdf({ record, state, t, ui: { el, main, sheet, copy } }, cu
   }
   const natural = source.getViewport({ scale: 1 });
   const cssWidth = Math.min(main.clientWidth - 24, 1100) * state.scale;
-  const ratio = Math.min(globalThis.devicePixelRatio || 1, 2);
+  const ratio = Math.min(globalThis.devicePixelRatio, 2);
   const viewport = source.getViewport({
     scale: Math.min(
       (cssWidth * ratio) / natural.width,
@@ -256,7 +243,7 @@ async function load(context) {
     state,
     record,
     t,
-    ui: { sheet, copy, details, controls },
+    ui: { sheet, details, controls },
   } = context;
   stop(context);
   if (state.disposed) {
@@ -268,7 +255,6 @@ async function load(context) {
   state.scale = 1;
   sheet.hidden = true;
   sheet.replaceChildren();
-  copy.textContent = '';
   details.hidden = true;
   state.count = record.scan?.leaves.length || 0;
   controls();
@@ -308,7 +294,7 @@ async function loadText(context, current) {
     throw new Error(`Text source returned ${response.status}`);
   }
   const text = await response.text();
-  if (current !== state.generation || state.disposed) {
+  if (current !== state.generation) {
     return;
   }
   if (!text.trim() || text.length > 20000000) {
@@ -328,7 +314,7 @@ async function loadPdf(context, current) {
     ui: { progress, statusText },
   } = context;
   const lib = await import('pdfjs-dist/build/pdf.mjs');
-  if (current !== state.generation || state.disposed) {
+  if (current !== state.generation) {
     return;
   }
   lib.GlobalWorkerOptions.workerSrc = workerUrl;
@@ -339,7 +325,7 @@ async function loadPdf(context, current) {
     useSystemFonts: true,
   });
   state.task.onProgress = ({ loaded, total }) => {
-    if (current !== state.generation || state.disposed) {
+    if (current !== state.generation) {
       return;
     }
     const phase = progress.receive(loaded, total);
@@ -348,7 +334,7 @@ async function loadPdf(context, current) {
     }
   };
   const loadedPdf = await state.task.promise;
-  if (current !== state.generation || state.disposed) {
+  if (current !== state.generation) {
     return;
   }
   state.pdf = loadedPdf;

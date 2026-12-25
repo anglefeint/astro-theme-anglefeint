@@ -1,10 +1,10 @@
-import { validateKnowledge, RELATION_TYPES } from '../atlas/knowledge.js';
+import { validateKnowledge } from '../atlas/knowledge.js';
 const LIMITS = { records: 400, entities: 400, relations: 2000, topics: 50 };
 export const BACKUP_LIMIT = 2_000_000;
 export function emptyPersonal() {
   return { records: [], entities: [], relations: [], topics: [] };
 }
-export function safeUrl(value) {
+function safeUrl(value) {
   const url = new URL(value);
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
     throw new Error('Only HTTP(S) source URLs are supported.');
@@ -20,7 +20,7 @@ export function validatePersonal(input, publicData) {
     if (!Array.isArray(input[key]) || input[key].length > LIMITS[key]) {
       throw new Error(`Invalid ${key} collection.`);
     }
-    data[key] = input[key].map((item) => ({ ...item }));
+    data[key] = input[key];
   }
 
   data.records = data.records.map(normalizeRecord);
@@ -62,17 +62,12 @@ export function exportKnowledge(publicData, personal, now = new Date()) {
   return compact;
 }
 
-export function importKnowledge(json, current, publicData, replace = false) {
+export function importKnowledge(json, current, publicData, replace) {
   if (typeof json !== 'string' || byteSize(json) > BACKUP_LIMIT) {
     throw new Error('Import exceeds 2 MB.');
   }
   const envelope = JSON.parse(json);
-  if (
-    !envelope ||
-    typeof envelope !== 'object' ||
-    envelope.format !== 'anglefeint-knowledge' ||
-    envelope.version !== 1
-  ) {
+  if (!envelope || envelope.format !== 'anglefeint-knowledge' || envelope.version !== 1) {
     throw new Error('Unsupported knowledge file version.');
   }
   const incoming = validatePersonal(envelope.personal, publicData);
@@ -158,10 +153,8 @@ function normalizeEntity(entity) {
 function normalizeRelation(edge) {
   if (
     !id(edge.id) ||
-    !RELATION_TYPES.includes(edge.type) ||
     !['source', 'curation'].includes(edge.basis) ||
     !Array.isArray(edge.evidence) ||
-    (edge.basis === 'source' && !edge.evidence.length) ||
     edge.evidence.length > 10
   ) {
     throw new Error('Invalid personal relation.');

@@ -7,7 +7,7 @@ const metadata = {
   gitHead: 'a'.repeat(40),
   dist: { integrity: 'sha512-YWJj', shasum: 'b'.repeat(40) },
 };
-function fixture({ pack = {}, meta = {} } = {}) {
+function fixture({ pack, meta } = {}) {
   const calls = [];
   return {
     calls,

@@ -1,11 +1,9 @@
 ---
 import CyberSpotlight from '../../effects/cyber-spotlight/CyberSpotlight.astro';
 interface Props {
-  locale: string;
+  label: string;
 }
-const { locale } = Astro.props;
-import { aboutGuide } from './guide';
-const label = aboutGuide(locale).lights;
+const { label } = Astro.props;
 ---
 
 <button

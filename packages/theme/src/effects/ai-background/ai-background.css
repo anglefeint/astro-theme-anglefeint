@@ -116,14 +116,14 @@
 }
 .ai-particle {
   position: absolute;
-  left: var(--x, 50%);
-  top: var(--y, 50%);
+  left: var(--x);
+  top: var(--y);
   width: 4px;
   height: 4px;
   background: rgba(255, 138, 158, 0.6);
   border-radius: 50%;
   box-shadow: 0 0 10px rgba(255, 110, 136, 0.36);
-  animation: ai-particle-float var(--d, 4s) ease-in-out infinite;
+  animation: ai-particle-float var(--d) ease-in-out infinite;
   animation-delay: calc(var(--i, 0) * -0.3s);
 }
 .ai-particle:nth-child(3n) {

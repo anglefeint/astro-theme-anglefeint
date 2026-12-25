@@ -22,7 +22,6 @@ test('real config merge and runtime retain locale, comments and metadata semanti
     return writeFile(
       entry,
       `import { defineThemeConfig } from '@anglefeint/astro-theme/config';
-export {normalizeI18nConfig} from '@anglefeint/astro-theme/config';
 export const THEME_CONFIG = defineThemeConfig(${JSON.stringify(value)});`
     );
   }
@@ -108,8 +107,6 @@ async function verifyCommentsAndTags(root, set) {
         enabled: true,
         shareAcrossLocales: true,
         mapping: 'specific',
-        term: '',
-        number: '',
         strict: '1',
       },
     },

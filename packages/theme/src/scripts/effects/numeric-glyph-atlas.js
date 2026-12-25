@@ -36,10 +36,6 @@ export function createNumericGlyphAtlas(doc, { fontSize, dpr, color, highlight }
   }
   return {
     drawDigit,
-    draw(target, digit, ...placement) {
-      const [x, y, bright] = placement;
-      drawDigit(target, digit, { x, y }, bright);
-    },
     dispose() {
       canvas.height = 0;
       canvas.width = 0;

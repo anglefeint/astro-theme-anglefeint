@@ -10,6 +10,7 @@ Edit the matching module below. A field omitted from your site inherits the [pac
 | `src/settings/music.ts`          | Music switch and playlist                                                   |
 | `src/settings/dl-data.ts`        | DL Data switch, ordered topic imports and optional initial topic            |
 | `src/settings/dl-data/*.json`    | Optional local topics with records, translations, views and relations       |
+| `src/settings/help.ts`           | Help station names, feature order, links and icons                          |
 | `src/settings/locales/index.ts`  | Default language, routing and explicit language imports                     |
 | `src/settings/locales/<code>.ts` | That language's metadata, homepage, About and optional message overrides    |
 | `src/site.config.ts`             | Assemble modules and apply package defaults once                            |
@@ -28,6 +29,52 @@ Set only the fields you want to override. Objects merge by field. Arrays replace
 All nine built-in languages start enabled. Import and register new languages in `src/settings/locales/index.ts`. To disable a language, set `meta: { enabled: false }` in its module. The default language always stays enabled.
 
 The Starter imports four [official topics](#dl-data-imports) that update with the package. Dependency upgrades preserve the site entry, settings modules and personal JSON files.
+
+## Night Express
+
+The guide works independently of About. For settings from the former About dialog, see the [upgrade steps](../UPGRADING.md#unreleased--night-express).
+
+Each stop remembers its last selected feature. Hover, click or use the arrow keys to change it without pausing the train. Stops with no enabled features are omitted. The About terminal still accepts `help` for its own commands.
+
+Open **Frontier → Help** or select the passing train on the blog archive. The theme provides `/<locale>/help/` by default. Set `theme.enableHelpPage` to `false` in `src/settings/theme.ts` to disable the guide and both entry points. The route skips disabled sections and omits Article when the selected language has no posts. AI Reading opens the configured site's language index, generated during the build.
+
+Edit the exported object in `src/settings/help.ts`. In existing projects, import it in `src/site.config.ts` and pass `help` to `defineThemeConfig`. Use `features` to override an existing item's `title`, `description`, `href` or `icon`. Use new IDs in `extra` to add items with optional links. IDs in `order` appear first. Remaining items stay in their original order. Disabled features stay hidden.
+
+```ts
+export const help = {
+  stations: {
+    about: {
+      name: 'Studio',
+      order: ['lights', 'photos'],
+      features: { lights: { icon: 'eye' } },
+      extra: {
+        photos: {
+          title: 'Photos',
+          description: 'Open the gallery.',
+          href: '/photos/',
+          icon: 'media',
+        },
+      },
+    },
+  },
+  controls: { train: 'maglev', fullscreen: { path: 'M4 10V4h6m4 16h6v-6', viewBox: '0 0 24 24' } },
+} satisfies ThemeConfigInput['help'];
+```
+
+| ID        | Feature IDs                                                             |
+| --------- | ----------------------------------------------------------------------- |
+| home      | nav, latest, notes, door, music                                         |
+| blog      | tags, jump, search                                                      |
+| article   | toc, media, share, replay, queen, comments, rss                         |
+| fragments | notes, comments                                                         |
+| decoder   | text, call, address                                                     |
+| data      | atlas, files, discover, terminal                                        |
+| about     | launch, terminal, oracle, lights, ai, decode, keyboard, scripts, window |
+| ai        | llms, webMcp, ard                                                       |
+
+In each `src/settings/locales/<code>.ts`, fields such as `messages.help.stations.about.name` and `messages.help.stations.about.features.photos.title` take precedence over shared settings. You can also localize `description` and `href`. Set `pageTitle`, `brand`, `destination`, `player` and action labels such as `full` under `messages.help`.
+
+Use built-in icon names or SVG paths with a default viewBox of `0 0 24 24`. Supported `controls` keys are `train`, `express`, `local`, `fullscreen`, `exit`, `external`, `cruise`, `speed`, `play`, `pause`, `replay`, `music`, `volume`, `muted`, `prev`, `next`, `queue`.
 
 ## Sharing images
 

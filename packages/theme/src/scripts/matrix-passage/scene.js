@@ -1,4 +1,3 @@
-import { fastUnit } from '../../utils/random/index.js';
 import { createGeometry } from './geometry.js';
 import { buildCorridor, buildDoorHall } from './corridor.js';
 import { buildDoor, buildDoorFrame } from './door.js';
@@ -9,9 +8,9 @@ import { buildCrows } from './crows.js';
 import { buildAttachments } from './attachments.js';
 import { createWallSignals, createDoorSignals } from './wall-signals.js';
 
-export function createPassageScene(random = fastUnit, { mode = 'full', quality } = {}) {
+export function createPassageScene(random, { mode, quality }) {
   function geometry() {
-    return createGeometry(9, undefined, quality);
+    return createGeometry(9, quality);
   }
   const dimensions = { top: -1.9, floor: 1.35, half: 1.05, end: 6, doorTop: -1.5, doorHalf: 0.93 };
   const environment = geometry();

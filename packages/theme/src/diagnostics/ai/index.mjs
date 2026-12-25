@@ -22,7 +22,7 @@ export async function diagnose({
   web = defaults.site.webMcp.enabled,
   live = false,
   full = false,
-  settings = {},
+  settings,
 }) {
   const limits = diagnosticLimits(settings, full);
   const options = { site, dir, ard, web, live, full, ...limits };

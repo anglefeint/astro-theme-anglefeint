@@ -213,6 +213,7 @@ npm run preview
 | 部落格列表  | Cyberpunk          |
 | 文章詳情    | AI                 |
 | About       | Hacker             |
+| Help        | Night Express      |
 | Decoder Lab | Cypherpunk         |
 | Fragments   | 星海爭霸：怒火燎原 |
 

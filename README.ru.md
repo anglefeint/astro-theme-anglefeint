@@ -213,6 +213,7 @@ npm run preview
 | Список статей | Cyberpunk            |
 | Статья        | AI                   |
 | About         | Hacker               |
+| Help          | Night Express        |
 | Decoder Lab   | Cypherpunk           |
 | Fragments     | StarCraft: Brood War |
 

@@ -57,7 +57,6 @@ export function decoderFields(form, labels, pageLabels) {
     decimals,
     network,
     output,
-    status,
     copy,
     reuse,
     history,

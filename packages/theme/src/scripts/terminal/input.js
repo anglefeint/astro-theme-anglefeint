@@ -33,7 +33,7 @@ export function bindInput(
     if (nativeEditing(event, inputElement)) {
       return;
     }
-    if (event.key === 'Tab' && onComplete) {
+    if (event.key === 'Tab') {
       event.preventDefault();
       const original = state.input;
       let completed = onComplete(state.input);
@@ -49,9 +49,7 @@ export function bindInput(
       return;
     }
     event.preventDefault();
-    if (inputElement) {
-      inputElement.value = state.input;
-    }
+    inputElement.value = state.input;
 
     state.scroll = 0;
     draw();
@@ -63,7 +61,7 @@ function completionExpired(state, original) {
 }
 
 function bindNativeInput(state, inputElement, { draw, syncWheel, maxInputLength }, options) {
-  inputElement?.addEventListener(
+  inputElement.addEventListener(
     'focus',
     () => {
       state.focused = true;
@@ -71,7 +69,7 @@ function bindNativeInput(state, inputElement, { draw, syncWheel, maxInputLength 
     },
     options
   );
-  inputElement?.addEventListener(
+  inputElement.addEventListener(
     'blur',
     () => {
       state.focused = false;
@@ -79,7 +77,7 @@ function bindNativeInput(state, inputElement, { draw, syncWheel, maxInputLength 
     },
     options
   );
-  inputElement?.addEventListener(
+  inputElement.addEventListener(
     'input',
     () => {
       if (state.busy) {

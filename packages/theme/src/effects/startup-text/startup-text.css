@@ -56,11 +56,6 @@
   from {
     width: calc(var(--terminal-initial) * (1ch + var(--startup-tracking, 0.2em)));
   }
-  to {
-    width: calc(
-      var(--terminal-units) * 1ch + var(--terminal-chars) * var(--startup-tracking, 0.2em)
-    );
-  }
 }
 @keyframes startup-text-hold {
   from {

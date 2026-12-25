@@ -15,25 +15,13 @@ export function createDecoderController(container, labels, clock, pageLabels = {
     }
     const { state, listeners } = active;
 
-    state.revision++;
-    state.historyCleanup?.();
-    state.historyCleanup = undefined;
-
     listeners.abort();
     state.animation?.dispose();
-    state.animation = undefined;
-
     active = undefined;
   }
   function start() {
     stop();
-    const form = container.matches?.('.hacker-decoder-form')
-      ? container
-      : container.querySelector('.hacker-decoder-form');
-    if (!form) {
-      return;
-    }
-
+    const form = container.querySelector('.hacker-decoder-form');
     const listeners = new AbortController();
     const state = { revision: 0, decoded: '', continuing: false };
     active = { listeners, state };
@@ -51,8 +39,6 @@ export function createDecoderController(container, labels, clock, pageLabels = {
     const actions = createActions(context);
     bindControls(fields, state, { signal, pipeline: context.pipeline, ...actions });
     bindCommands(context, actions);
-    window.addEventListener('pagehide', stop, { signal, once: true });
-    document.addEventListener('astro:before-swap', stop, { signal, once: true });
     container.addEventListener('window:geometry', () => state.animation?.finish(), { signal });
 
     actions.reset();
@@ -157,7 +143,7 @@ function bindCommands(context, actions) {
 
 async function submit(context, { reset, renderHistory }) {
   const { state, fields, pipeline, signal, labels, pageLabels } = context;
-  const { input, format, options, copy, reuse, setStatus } = fields;
+  const { input, format, options, setStatus } = fields;
   reset();
   if (!state.continuing) {
     pipeline.clear();
@@ -165,8 +151,6 @@ async function submit(context, { reset, renderHistory }) {
   const request = state.revision,
     source = input.value,
     params = options();
-  copy.disabled = true;
-  reuse.disabled = true;
   setStatus(labels.running, 'running');
   try {
     const result =
@@ -242,43 +226,31 @@ function createReveal(output, clock, inputLength, signal) {
   const revealHighlight = revealStyle.getPropertyValue('--numeric-reveal-highlight').trim();
   return createNumericReveal({
     target: output,
-    color: revealColor === 'currentColor' ? revealStyle.color : revealColor || undefined,
-    highlight:
-      revealHighlight === 'currentColor' ? revealStyle.color : revealHighlight || undefined,
+    color: revealColor === 'currentColor' ? revealStyle.color : revealColor,
+    highlight: revealHighlight === 'currentColor' ? revealStyle.color : revealHighlight,
     opacityRange: [
       numericStyle('--numeric-reveal-opacity-min'),
       numericStyle('--numeric-reveal-opacity-max'),
     ],
     trailOpacity: numericStyle('--numeric-reveal-trail-opacity'),
     clock,
-    durationRangeMs: [1500, 3000],
-    fadeMs: 1200,
     inputLength,
     signal,
   });
 }
 
-function example({ state, fields, pipeline, labels, signal }, { reset, renderHistory }) {
-  const { currentTask, format, chain, network, input, setStatus } = fields;
+function example({ state, fields, pipeline }, { reset, renderHistory }) {
+  const { currentTask, format, chain, network, input } = fields;
   state.continuing = false;
   reset();
   pipeline.clear();
   renderHistory();
-  const request = state.revision;
-  try {
-    const value =
-      currentTask() === 'text'
-        ? samples[format.value] || samples.base64
-        : cryptoExample(currentTask(), chain.value, network?.value);
-    if (request === state.revision && !signal.aborted) {
-      input.value = value;
-      input.focus();
-    }
-  } catch {
-    if (request === state.revision && !signal.aborted) {
-      setStatus(labels.invalid, 'error');
-    }
-  }
+  const value =
+    currentTask() === 'text'
+      ? samples[format.value] || samples.base64
+      : cryptoExample(currentTask(), chain.value, network?.value);
+  input.value = value;
+  input.focus();
 }
 
 async function copyOutput({ state, signal, labels, fields: { setStatus } }) {
@@ -299,7 +271,7 @@ async function changePrecision(
   { state, fields, pipeline, signal, labels, pageLabels },
   { edit, renderHistory }
 ) {
-  const { decimals, history, output, copy, reuse, setStatus } = fields;
+  const { decimals, output, copy, reuse, setStatus } = fields;
   if (!state.lastCall) {
     edit();
     return;
@@ -318,10 +290,8 @@ async function changePrecision(
       text: next.text,
       steps: next.steps,
     };
-    if (history) {
-      pipeline.truncate(Math.max(0, pipeline.list().length - 1));
-      pipeline.add(record);
-    }
+    pipeline.truncate(pipeline.list().length - 1);
+    pipeline.add(record);
     state.lastCall = { result: next, record };
     state.decoded = next.text;
     output.textContent = state.decoded;

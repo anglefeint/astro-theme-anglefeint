@@ -67,7 +67,7 @@ Personal DL Data files are not starter-managed content and upgrades must not ove
 
 `cat` prints the link file; `vi`/`vim`/`view` open it in the existing read-only text reader. While reading, the directory is hidden and the source window is closed; `q`, `:q`, `:q!` or Escape restore the directory/source view. Existing j/k, arrow, PageUp/PageDown and Home/End document navigation remains. This is the About read-only reader, not a full Vim editor; no external text fetch, save or write is advertised.
 
-`window.js` supplies `open` (without an ID), `close`, `minimize`, `maximize` and `restore` for the source pane. Close releases the active source tab, selecting another if available; minimize hides only the targeted window while preserving its loaded source and all neighbours. Open/restore reveal the window and the selected tab. Entering the vi reader hides the source window but keeps its tabs available. In the multi-window workspace, maximize enlarges only the targeted dialog within the desktop; restore returns its normal placement. The generic standalone window controller retains its guarded optional native-fullscreen implementation, but independent source dialogs use workspace maximization.
+`window.js` supplies `open` (without an ID), `close`, `minimize`, `maximize` and `restore` for the source pane. Close releases the active source tab, selecting another if available; minimize hides only the targeted window while preserving its loaded source and all neighbours. Open/restore reveal the window and the selected tab. Entering the vi reader hides the source window but keeps its tabs available. In the multi-window workspace, maximize enlarges only the targeted dialog within the desktop; restore returns its normal placement.
 
 ### Site search
 

@@ -11,7 +11,7 @@ export function bindRoomAtmosphere(create) {
 
 function bindAtmosphere(create, rebuild) {
   const scope = createEffectScope('cyber-atmosphere');
-  const preference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   let suspended = false;
   let scene = create();
 
@@ -23,15 +23,13 @@ function bindAtmosphere(create, rebuild) {
   }
 
   function sync() {
-    const paused = suspended || document.hidden || Boolean(preference?.matches);
+    const paused = suspended || document.hidden || preference.matches;
     scene?.controllers.forEach((controller) => (paused ? controller.pause() : controller.resume()));
   }
 
   scope.add(destroy);
   scope.listen(document, 'visibilitychange', sync);
-  if (preference) {
-    scope.listen(preference, 'change', sync);
-  }
+  scope.listen(preference, 'change', sync);
   scope.listen(window, 'pagehide', (event) => {
     if (!event.persisted) {
       scope.dispose();

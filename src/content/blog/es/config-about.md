@@ -62,7 +62,6 @@ Sin validación universal de longitud/URL: usa textos cortos y emails/enlaces v�
 | `sidebar.dlData`     | string | `"DL Data"`                                | Activo: botón DL Data y nombre accesible; renombrar no cambia conducta                           | `"Panel de datos"`                |
 | `sidebar.ai`         | string | `"AI"`                                     | Activo: botón IA y nombre accesible                                                              | `"Mis herramientas"`              |
 | `sidebar.decryptor`  | string | `"Decryptor"`                              | Activo: entrada de decoder, no botones internos                                                  | `"Herramienta de decodificación"` |
-| `sidebar.help`       | string | `"Help"`                                   | Guía del sitio                                                                                   | `"Guía del sitio"`                |
 | `sidebar.allScripts` | string | `"All Scripts"`                            | Activo: directorio de artículos del idioma                                                       | `"Todas las entradas"`            |
 | `scriptsPath`        | string | `"/root/bash/scripts"`                     | Activo: ruta mostrada, prefijo virtual y directorio inicial de terminal. No servidor/disco local | `"/home/me/notes"`                |
 
@@ -85,16 +84,15 @@ Sin validación universal de longitud/URL: usa textos cortos y emails/enlaces v�
 
 ### Diálogos de herramientas
 
-| Campo                     | Tipo     | Predeterminado chino simplificado / inglés                          | Estado, función y límites                                                                 | Ejemplo                                     |
-| ------------------------- | -------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.ai.title`         | string   | `"AI"`                                                              | Condicional: título de panel IA                                                           | `"Herramientas y flujos de trabajo"`        |
-| `modals.ai.lines`         | string[] | Consulta [arrays predeterminados](#array-defaults): modals.ai.lines | Condicional: texto estático unido por saltos, sin pedir IA. [] deja pre vacío, panel abre | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                                | Condicional: título actual de diálogo decoder, aún consumido                              | `"Decodificador local"`                     |
-| `modals.help.title`       | string   | `"Help"`                                                            | Título de la guía                                                                         | `"Guía del sitio"`                          |
-| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                                            | Condicional: título de estadísticas; vacío usa inglés integrado                           | `"Estadísticas de escritura"`               |
-| `modals.help.typedPrefix` | string   | `"You typed:"`                                                      | Condicional: prefijo de conteo; vacío usa inglés                                          | `"Has escrito:"`                            |
-| `modals.help.typedSuffix` | string   | `"characters"`                                                      | Condicional: sufijo de conteo; vacío usa inglés                                           | `"caracteres"`                              |
-| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                                              | Condicional: título de directorio independiente de scriptsPath, sin sincronía automática  | `"Índice de entradas"`                      |
+| Campo                         | Tipo     | Predeterminado chino simplificado / inglés                          | Estado, función y límites                                                                 | Ejemplo                                     |
+| ----------------------------- | -------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`             | string   | `"AI"`                                                              | Condicional: título de panel IA                                                           | `"Herramientas y flujos de trabajo"`        |
+| `modals.ai.lines`             | string[] | Consulta [arrays predeterminados](#array-defaults): modals.ai.lines | Condicional: texto estático unido por saltos, sin pedir IA. [] deja pre vacío, panel abre | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`      | string   | `"Hacker Decryptor"`                                                | Condicional: título actual de diálogo decoder, aún consumido                              | `"Decodificador local"`                     |
+| `modals.keyboard.statsLabel`  | string   | `"Stats & Achievements"`                                            | Condicional: título de estadísticas                                                       | `"Estadísticas de escritura"`               |
+| `modals.keyboard.typedPrefix` | string   | `"You typed:"`                                                      | Condicional: prefijo de conteo                                                            | `"Has escrito:"`                            |
+| `modals.keyboard.typedSuffix` | string   | `"characters"`                                                      | Condicional: sufijo de conteo                                                             | `"caracteres"`                              |
+| `modals.allScripts.title`     | string   | `"/root/bash/scripts"`                                              | Condicional: título de directorio independiente de scriptsPath, sin sincronía automática  | `"Índice de entradas"`                      |
 
 <a id="effect-fields"></a>
 
@@ -115,7 +113,7 @@ Si activas DL Data, puedes abrirlo desde la barra lateral de About o el menú pr
 
 Modelo/latencia del panel IA siguen siendo estáticos. Usa información veraz o indica demostración.
 
-La ayuda explica las funciones del sitio. El teclado usa las tres etiquetas de estadísticas de `modals.help` como texto sin formato. Los campos vacíos se muestran en inglés.
+Las estadísticas del teclado muestran las tres etiquetas de `modals.keyboard` como texto plano. Las cadenas vacías se muestran en blanco.
 
 Los avisos usan progreso de documento completo. Tras comenzar scroll, cada umbral aparece una vez por inicialización. No mide palabras leídas ni IA; sin umbral/duración públicos. Vacío no desactiva avisos.
 

@@ -4,11 +4,11 @@ export function numericRevealDuration({
   rangeMs = [1500, 3000],
   inputLength = 0,
   random = fastUnit,
-} = {}) {
+}) {
   function clamp(value, fallback) {
     return Number.isFinite(value) ? Math.max(0, Math.min(value, 10000)) : fallback;
   }
-  const endpoints = [clamp(rangeMs?.[0], 1500), clamp(rangeMs?.[1], 3000)].sort((a, b) => a - b);
+  const endpoints = [clamp(rangeMs[0], 1500), clamp(rangeMs[1], 3000)].sort((a, b) => a - b);
   const [min, max] = endpoints;
   const [from, to] = sampleBand(inputLength);
   const sample = random();

@@ -1,5 +1,5 @@
 // CPU mesh generation only; no rendering or animation state.
-export function createGeometry(materialCount = 9, transform = (point) => point, quality) {
+export function createGeometry(materialCount, quality) {
   const steps = quality?.curveSteps ?? 10;
   const sides = quality?.tubeSides ?? 8;
   const batches = Array.from({ length: materialCount }, () => []);
@@ -15,7 +15,7 @@ export function createGeometry(materialCount = 9, transform = (point) => point, 
     ]
   ) {
     for (const index of [0, 1, 2, 0, 2, 3]) {
-      batches[texture].push(...transform(points[index]), ...coords[index], shade);
+      batches[texture].push(...points[index], ...coords[index], shade);
     }
   }
 

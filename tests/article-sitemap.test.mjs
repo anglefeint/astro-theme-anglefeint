@@ -56,7 +56,7 @@ test('real sitemap preserves filtering and URLs while adding per-article dates i
       const xml = await readFile(path.join(dir, 'sitemap-0.xml'), 'utf8');
       assert.match(xml, /https:\/\/example.com\/notes\/en\/blog\/post\//);
       assert.match(xml, /<lastmod>2026-01-02T00:00:00.000Z<\/lastmod>/);
-      assert.equal((xml.match(/<lastmod>/g) ?? []).length, 1);
+      assert.equal(xml.match(/<lastmod>/g).length, 1);
       assert(!xml.includes('excluded'));
     }
   } finally {

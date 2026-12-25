@@ -29,7 +29,7 @@ export function initHeroSignal(reduced) {
   const stack = shell.querySelector('.hero-stack');
   let intro;
   let pending = true;
-  let visible = !window.IntersectionObserver;
+  let visible;
   let revision = 0;
   const playback = createPlayback({ stack, beam, outline });
   function stop() {
@@ -94,7 +94,6 @@ export function initHeroSignal(reduced) {
     }
   );
   scope.add(stop);
-  sync();
   return { replay, dispose: scope.dispose };
 }
 
@@ -166,11 +165,9 @@ function createPlayback({ stack, beam, outline }) {
 function observeHero(scope, { image, stack }, { play, inView, sync }) {
   scope.listen(image, 'load', play);
   scope.listen(document, 'visibilitychange', sync);
-  if (window.IntersectionObserver) {
-    const observer = new IntersectionObserver(([entry]) => {
-      inView(entry.isIntersecting);
-    });
-    observer.observe(stack);
-    scope.add(() => observer.disconnect());
-  }
+  const observer = new IntersectionObserver(([entry]) => {
+    inView(entry.isIntersecting);
+  });
+  observer.observe(stack);
+  scope.add(() => observer.disconnect());
 }

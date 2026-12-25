@@ -9,9 +9,6 @@ export function createGlyphBounds(characters) {
       if (cache.has(font)) {
         return cache.get(font);
       }
-      if (typeof ctx.measureText !== 'function') {
-        return null;
-      }
       const previousFont = ctx.font;
       if (previousFont !== font) {
         ctx.font = font;
@@ -46,11 +43,6 @@ export function createGlyphBounds(characters) {
 }
 
 /** Retain all ink and the same conservative head-shadow margin used by the atlas. */
-export function glyphIntersectsViewport(bounds, x, y, ...viewport) {
-  const [width, height, glow, dpr] = viewport;
-  return headVisible(bounds, { x, glow }, y, { width, height, dpr });
-}
-
 export function headVisible(bounds, { x, glow }, y, { width, height, dpr }) {
   if (!bounds) {
     return true;

@@ -12,7 +12,8 @@ export function createRain(
     elapsedSeconds: number,
     width: number,
     height: number
-  ) => void
+  ) => void,
+  travelWind?: () => number
 ) {
   const canvas = root.querySelector<HTMLCanvasElement>('.motion')!;
   const beads = root.querySelector<HTMLCanvasElement>('.beads')!;
@@ -71,7 +72,7 @@ export function createRain(
     ctx.clearRect(0, 0, width, height);
     paintBehindRain?.(ctx, elapsedSeconds, width, height);
     const mix = lighting.sample?.() ?? 0;
-    showers(ctx, dt, mix);
+    showers(ctx, dt, mix, travelWind?.());
     glass(ctx, dt, mix);
   }
   function pause() {
@@ -93,7 +94,6 @@ export function createRain(
   function dispose() {
     pause();
     photo.removeEventListener('load', resize);
-    showers = glass = undefined;
     canvas.width = beads.width = 0;
   }
   return { pause, resume, dispose };

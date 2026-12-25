@@ -5,7 +5,7 @@ import { STARTER_SETTINGS_FILES, starterSourcePath } from '../../scripts/starter
 import path from 'node:path';
 import { createJiti } from 'jiti';
 
-export function projectRuntime(root = path.resolve()) {
+export function projectRuntime(root) {
   const project = path.resolve('packages/theme/src/project');
   const jiti = createJiti(import.meta.url, {
     moduleCache: false,

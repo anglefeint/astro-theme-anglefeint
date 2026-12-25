@@ -17,10 +17,6 @@ export const STARTER_SYNC_FILES = [STARTER_PACKAGE_JSON, STARTER_PACKAGE_LOCK];
 
 const STARTER_CONTENT_MANAGED_SET = new Set(STARTER_CONTENT_MANAGED_FILES);
 
-export async function readFromGitOrNullBuffer(ref, filePath) {
-  return (await readGitSnapshot(process.cwd(), ref, [filePath])).read(filePath);
-}
-
 export async function loadStarterSnapshots({
   root = process.cwd(),
   from = 'main',
@@ -29,7 +25,7 @@ export async function loadStarterSnapshots({
   const sourcePaths = [
     ...new Set([...MANAGED_FILES.map(starterSourcePath), STARTER_PACKAGE_JSON, THEME_PACKAGE_JSON]),
   ];
-  const targetPaths = [...new Set([...MANAGED_FILES, ...STARTER_SYNC_FILES])];
+  const targetPaths = [...MANAGED_FILES, ...STARTER_SYNC_FILES];
   const source = await readGitSnapshot(root, from, sourcePaths);
   const destination = await readGitSnapshot(root, target, targetPaths);
   return { source, destination };
@@ -72,11 +68,7 @@ export function collectDrift(source, destination) {
 function collectPackageDrift(source, destination, changed) {
   const range = themeRange(source);
   const pkg = snapshotJson(destination, STARTER_PACKAGE_JSON);
-  if (
-    !pkg ||
-    starterPackageDrift(snapshotJson(source, STARTER_PACKAGE_JSON), pkg, range).length ||
-    pkg.dependencies?.['@anglefeint/astro-theme'] !== range
-  ) {
+  if (!pkg || starterPackageDrift(snapshotJson(source, STARTER_PACKAGE_JSON), pkg, range).length) {
     changed.push(STARTER_PACKAGE_JSON);
   }
   const lock = snapshotJson(destination, STARTER_PACKAGE_LOCK);

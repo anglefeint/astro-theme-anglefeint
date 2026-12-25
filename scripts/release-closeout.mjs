@@ -194,9 +194,9 @@ function validatePackageIdentity(
   assert.equal(registry.version, version);
   assert.equal(registry.gitHead, source, 'Registry source mismatch.');
   assert.equal(registry['dist-tags']?.latest, version, 'Stable latest tag does not match release.');
-  assert.match(registry.dist?.shasum ?? '', /^[a-f0-9]{40}$/i);
-  assert.match(registry.dist?.integrity ?? '', /^sha(?:256|384|512)-[A-Za-z0-9+/]+={0,2}$/);
-  assert.equal(installed?.integrity, registry.dist.integrity, 'Starter lock integrity mismatch.');
+  assert.match(registry.dist?.shasum, /^[a-f0-9]{40}$/i);
+  assert.match(registry.dist.integrity, /^sha(?:256|384|512)-[A-Za-z0-9+/]+={0,2}$/);
+  assert.equal(installed.integrity, registry.dist.integrity, 'Starter lock integrity mismatch.');
   return {
     name: registry.name,
     version,

@@ -63,6 +63,10 @@ The upgrader supports standalone schema-1 projects using npm, pnpm, Yarn 1, Yarn
 
 If interrupted, preview recovery with `npx @anglefeint/astro-theme@latest upgrade --recover`. For migration steps and version-specific changes see the [upgrade guide](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md) and [releases](https://github.com/anglefeint/astro-theme-anglefeint/releases).
 
+## Night Express
+
+Open Help from the header menu or the train in the blog archive. See the [configuration guide](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/docs/CONFIGURATION.md#night-express) for station names, translated descriptions and custom SVG icons.
+
 ## Integrate with an existing Astro project
 
 Install the package in a project using Astro `^7.4.7`.

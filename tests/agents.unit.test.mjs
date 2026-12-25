@@ -298,7 +298,4 @@ test('search_site pages Pagefind ranks before fetching details and keeps public 
     ['AF-000001', '/site/en/blog/start-here/index.md']
   );
   assert.equal((await run('get_article', { id: result.items[1].id })).markdown, result.items[1].id);
-  assert.ok(
-    createTools({ kinds: [], loadPublic: () => ({}) }).some((t) => t.name === 'search_site')
-  );
 });

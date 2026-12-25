@@ -20,7 +20,6 @@ export function createClock(playback: Playback, lit: FrameLayer, dark?: FrameLay
   function schedule() {
     const delay = step - (elapsed() % step);
     timer = window.setTimeout(() => {
-      if (!running) return;
       const time = elapsed();
       for (const layer of active) void layer.show(time, started - playback.elapsedMs);
       schedule();

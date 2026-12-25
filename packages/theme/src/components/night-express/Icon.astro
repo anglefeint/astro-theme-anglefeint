@@ -1,0 +1,45 @@
+---
+import type { HelpIcon } from '../../project/schema';
+import { icons } from './icons';
+interface Props {
+  icon: HelpIcon;
+  class?: string;
+}
+const { icon, class: className } = Astro.props;
+const sizes: Partial<Record<keyof typeof icons, string>> = {
+  maglev: '0 0 56 18',
+  exit: '0 0 42 32',
+  express: '0 0 44 26',
+  local: '0 0 44 26',
+};
+const { path, viewBox = '0 0 24 24' } =
+  typeof icon === 'string' ? { path: icons[icon], viewBox: sizes[icon] } : icon;
+---
+
+<svg class={className} {viewBox} aria-hidden="true">
+  {icon === 'maglev' ? <path d={path} fill="currentColor" stroke="none" /> : <path d={path} />}
+  {
+    (icon === 'express' || icon === 'local') && (
+      <>
+        <circle cx="5" cy="21" r="3.3" fill="currentColor" stroke="none" />
+        <circle cx="39" cy="21" r="3.3" fill="currentColor" stroke="none" />
+        <circle
+          cx="22"
+          cy="21"
+          r={icon === 'express' ? 2.5 : 4.2}
+          opacity={icon === 'express' ? 0.4 : 1}
+          fill="currentColor"
+          stroke="none"
+        />
+      </>
+    )
+  }
+  {
+    icon === 'exit' && (
+      <>
+        <circle cx="20" cy="8" r="2.3" fill="#f4f6f3" stroke="none" />
+        <path d="M28 11h12m-5-5 5 5-5 5" stroke="currentColor" />
+      </>
+    )
+  }
+</svg>

@@ -21,7 +21,7 @@ export function createEffectScope(label) {
         cleanups.push(cleanup);
       }
     },
-    listen(target, type, handler, options = {}) {
+    listen(target, type, handler, options) {
       target.addEventListener(type, handler, { ...options, signal: controller.signal });
     },
     setTimeout(callback, delay) {
@@ -84,7 +84,6 @@ export function mountOptionalEffect(scope, label, mount) {
   try {
     const cleanup = mount();
     scope.add(cleanup);
-    return cleanup;
   } catch (error) {
     console.warn(`[${label}] initialization failed`, error);
   }
@@ -103,10 +102,6 @@ function idleCallbacks(idle, signal) {
       }, options);
       idle.add(id);
       return id;
-    },
-    cancelIdleCallback(id) {
-      window.cancelIdleCallback?.(id);
-      idle.delete(id);
     },
   };
 }

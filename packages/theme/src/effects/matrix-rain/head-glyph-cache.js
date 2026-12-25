@@ -29,8 +29,8 @@ function cancelIdle(task) {
 export function createHeadGlyphCache({
   characters,
   fontFamily,
-  fonts = globalThis.document?.fonts,
-  createCanvas = () => globalThis.document?.createElement('canvas'),
+  fonts,
+  createCanvas = () => globalThis.document.createElement('canvas'),
   createBitmap = globalThis.createImageBitmap?.bind(globalThis),
   schedule = requestIdle,
   cancel = cancelIdle,
@@ -66,10 +66,6 @@ export function createHeadGlyphCache({
       }
 
       configureStyles(state, nextStyles, nextDpr, queue);
-    },
-    draw(target, glyph, ...placement) {
-      const [x, y, style] = placement;
-      return drawHead(target, { c: glyph, y }, { x, head: style });
     },
     drawHead,
     resume() {
@@ -112,20 +108,20 @@ function watchFonts(state, { build, clear }, { fonts, fontFamily, characters }) 
     clear();
   }
   function prepare() {
-    if (!state.active || state.disposed || !fonts?.load) {
+    if (!state.active || state.disposed) {
       return;
     }
     invalidate();
     const ticket = state.fontEpoch;
-    Promise.resolve(fonts.ready)
+    fonts.ready
       .then(() => {
-        if (state.disposed || ticket !== state.fontEpoch) {
+        if (ticket !== state.fontEpoch) {
           return false;
         }
         return fonts.load(`32px ${fontFamily}`, characters).then(() => true);
       })
       .then((loaded) => {
-        if (!loaded || state.disposed || ticket !== state.fontEpoch) {
+        if (!loaded || ticket !== state.fontEpoch) {
           return;
         }
         state.ready = true;
@@ -135,14 +131,14 @@ function watchFonts(state, { build, clear }, { fonts, fontFamily, characters }) 
       .catch(() => {});
   }
 
-  fonts?.addEventListener?.('loading', invalidate);
-  fonts?.addEventListener?.('loadingdone', prepare);
+  fonts.addEventListener('loading', invalidate);
+  fonts.addEventListener('loadingdone', prepare);
 
   return {
     prepare,
     dispose() {
-      fonts?.removeEventListener?.('loading', invalidate);
-      fonts?.removeEventListener?.('loadingdone', prepare);
+      fonts.removeEventListener('loading', invalidate);
+      fonts.removeEventListener('loadingdone', prepare);
     },
   };
 }
@@ -211,7 +207,6 @@ function createQueue(state, { characters, createCanvas, createBitmap, schedule, 
       state.disposed ||
       state.task !== null ||
       state.preparing ||
-      !Number.isFinite(state.dpr) ||
       state.dpr < 1 ||
       state.dpr > 2 ||
       !Number.isInteger(state.dpr * 4)
@@ -225,7 +220,7 @@ function createQueue(state, { characters, createCanvas, createBitmap, schedule, 
     }
     const ticket = state.generation;
     state.task = schedule(async () => {
-      if (state.disposed || ticket !== state.generation) {
+      if (ticket !== state.generation) {
         return;
       }
       state.task = null;

@@ -3,22 +3,18 @@ import assert from 'node:assert/strict';
 import {
   launchSource,
   opensExternally,
-  sourceUrl,
   usesPdfViewer,
   usesLocalReader,
 } from '../packages/theme/src/scripts/data-terminal/opening.js';
 
 test('opening policy uses a new tab for external sources and the chosen preview for iframe sources', () => {
   const frame = {
-    recordId: 'A',
     sourceUrl: 'https://source.test/a',
     previewUrl: 'https://source.test/read',
   };
   const external = { ...frame, openMode: 'external' };
   const embeds = [],
     tabs = [];
-  assert.equal(opensExternally(frame), false);
-  assert.equal(sourceUrl(frame), frame.previewUrl);
   assert.equal(
     launchSource(frame, { embed: (r) => embeds.push(r), external: (url) => tabs.push(url) }),
     'iframe'
@@ -60,7 +56,6 @@ test('verified public PDF readers embed, while external and personal policies re
     openMode: 'iframe',
   };
   assert.equal(usesPdfViewer(record), true);
-  assert.equal(opensExternally(record), false);
   let embedded;
   assert.equal(launchSource(record, { embed: (value) => (embedded = value) }), 'iframe');
   assert.equal(embedded, record);

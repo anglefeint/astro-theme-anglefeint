@@ -4,12 +4,11 @@ import { transferProgress, byteSize } from './transfer-progress.js';
 export function createReaderProgress({
   meter,
   detail,
-  activity,
   minimumDuration = 1000,
   now = () => performance.now(),
   request = window.requestAnimationFrame.bind(window),
   cancel = window.cancelAnimationFrame.bind(window),
-  reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
+  reducedMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches,
 }) {
   let phase;
   const sweep = createSweep(
@@ -20,7 +19,6 @@ export function createReaderProgress({
 
   function completed() {
     phase = 'ready';
-    activity.hidden = true;
   }
 
   return {
@@ -31,7 +29,6 @@ export function createReaderProgress({
       meter.value = 0;
       meter.hidden = false;
       detail.textContent = '';
-      activity.hidden = false;
       sweep.animate();
     },
     receive(loaded, total) {
@@ -40,10 +37,8 @@ export function createReaderProgress({
       }
       const progress = transferProgress(loaded, total);
       sweep.advance(progress.percent ?? 0);
-      activity.hidden = progress.percent !== undefined;
       if (progress.percent === 100) {
         phase = 'processing';
-        activity.hidden = false;
       }
       detail.textContent = formatTransfer(progress);
       sweep.animate();
@@ -55,7 +50,6 @@ export function createReaderProgress({
       }
       sweep.stop();
       phase = 'rendering';
-      activity.hidden = false;
       detail.textContent = '';
       // Rendering has no measurable percentage; preserve the current sweep.
       sweep.animate();
@@ -66,7 +60,6 @@ export function createReaderProgress({
       meter.value = 0;
       meter.hidden = true;
       detail.textContent = '';
-      activity.hidden = true;
     },
     ready() {
       sweep.stop();
@@ -130,11 +123,11 @@ function createSweep(meter, { minimumDuration, now, request, cancel, reducedMoti
       meter.value =
         reducedMotion && fraction < 1 ? finishFrom : finishFrom + (100 - finishFrom) * fraction;
       // Keep the completed bar visible briefly before the document replaces it.
-      if (fraction === 1 && time >= finishStart + finishDuration + 80) {
+      if (time >= finishStart + finishDuration + 80) {
         completed();
         const resolve = completion;
         completion = undefined;
-        resolve?.(true);
+        resolve(true);
         return;
       }
     } else {

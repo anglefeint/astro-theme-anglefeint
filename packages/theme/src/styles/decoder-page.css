@@ -7,7 +7,6 @@ body.decoder-page {
   --numeric-reveal-opacity-max: 1;
   --numeric-reveal-trail-opacity: 0;
   --lab-bg: #090b10;
-  --lab-surface: #10131b;
   --lab-edge: #2a303f;
   --lab-muted: #929bad;
   --lab-text: #e5e9f2;
@@ -459,12 +458,6 @@ body.decoder-page .music-deck {
   }
 }
 @media (max-width: 720px) {
-  .decoder-page .decoder-content {
-    padding-top: 0.6rem;
-  }
-  .decoder-page-heading {
-    padding-bottom: 0.6rem;
-  }
   .decoder-page .decoder-tabs {
     flex-wrap: nowrap;
   }

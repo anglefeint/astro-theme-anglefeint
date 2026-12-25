@@ -30,9 +30,7 @@ export function mountConsole(
     acceptsWheel: (event) => commandSection.contains(event.target),
     labels: terminalLabels,
     onCommand: (input) => live.session.execute(input),
-    onComplete: (input) => {
-      return complete(input, live, siteSearch);
-    },
+    onComplete: (input) => complete(input, live, siteSearch),
     onModeChange: (mode) => {
       root.toggleAttribute('data-terminal-reading', mode === 'reader');
       if (mode === 'reader') {
@@ -88,12 +86,10 @@ function bindConsole(
     root.toggleAttribute('data-console-expanded', expanded);
     preferences.expanded = expanded;
     writePreferences(preferences);
-    toggle?.setAttribute('aria-expanded', String(expanded));
-    if (toggle) {
-      toggle.textContent = expanded ? labels.collapseTerminal : labels.expandTerminal;
-    }
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = expanded ? labels.collapseTerminal : labels.expandTerminal;
     if (expanded) {
-      commandSection.scrollIntoView?.({ block: 'nearest' });
+      commandSection.scrollIntoView({ block: 'nearest' });
     }
   }
   expandConsole(preferences.expanded);

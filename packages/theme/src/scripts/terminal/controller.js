@@ -13,37 +13,24 @@ const defaultColors = {
 };
 
 // Input/transcript lifecycle; commands and document readers are injected by the host.
-export function createTerminal(options = {}) {
+export function createTerminal(options) {
   const {
     inputElement,
     outputElement,
-    interactive = true,
     maxInputLength = 512,
     maxHistory = 50,
     onCommand,
     onComplete,
-    onModeChange = () => {},
+    onModeChange,
     acceptsWheel,
-    labels = {},
+    labels,
     signal,
   } = options;
   const renderer = mountRenderer(options);
-  if (!renderer || signal?.aborted) {
-    if (inputElement) {
-      inputElement.disabled = true;
-    }
-    renderer?.dispose();
-    return inactiveTerminal();
-  }
-  if (inputElement) {
-    inputElement.disabled = !interactive;
-  }
-
   const state = createState(options);
   const listeners = new AbortController();
   const ownSignal = listeners.signal;
   const view = connectView(state, renderer, {
-    interactive,
     acceptsWheel,
     inputElement,
     labels,
@@ -54,19 +41,13 @@ export function createTerminal(options = {}) {
     { inputElement, outputElement, labels, onCommand, onModeChange, maxInputLength, maxHistory },
     view.draw
   );
-  if (interactive) {
-    bindInput(
-      state,
-      { inputElement, maxInputLength, onComplete, signal: ownSignal },
-
-      { ...view, ...commands },
-      renderer
-    );
-  }
+  bindInput(
+    state,
+    { inputElement, maxInputLength, onComplete, signal: ownSignal },
+    { ...view, ...commands },
+    renderer
+  );
   function dispose() {
-    if (state.disposed) {
-      return;
-    }
     state.disposed = true;
 
     listeners.abort();
@@ -76,12 +57,8 @@ export function createTerminal(options = {}) {
     state.transcript.length = 0;
     state.commands.length = 0;
     state.input = '';
-    if (inputElement) {
-      inputElement.value = '';
-    }
-    if (outputElement) {
-      outputElement.textContent = '';
-    }
+    inputElement.value = '';
+    outputElement.textContent = '';
     if (state.reader) {
       state.reader = undefined;
       onModeChange('terminal');
@@ -89,22 +66,20 @@ export function createTerminal(options = {}) {
     renderer.dispose();
   }
 
-  signal?.addEventListener('abort', dispose, { signal: ownSignal, once: true });
+  signal.addEventListener('abort', dispose, { once: true });
 
-  view.resize();
   view.draw();
-  return terminalApi(state, view, commands, { dispose, inputElement, maxInputLength });
+  return terminalApi(state, view, commands, { inputElement, maxInputLength });
 }
 
 function mountRenderer({
   root,
-
   fontSize = 14,
   lineHeight = 21,
   fontFamily = 'Consolas, "SFMono-Regular", "Liberation Mono", monospace',
   padding = { x: 24, y: 22 },
-  colors = {},
-  reducedMotion = false,
+  colors,
+  reducedMotion,
 }) {
   return createTerminalRenderer(root, {
     fontSize,
@@ -116,13 +91,13 @@ function mountRenderer({
   });
 }
 
-function createState({ lines = [], prompt = '~ $ ' }) {
+function createState({ lines = [], prompt }) {
   return {
     disposed: false,
     focused: false,
     input: '',
     commands: [],
-    transcript: [...lines].map(String),
+    transcript: lines,
     scroll: 0,
     maxScroll: 0,
     busy: false,
@@ -132,38 +107,33 @@ function createState({ lines = [], prompt = '~ $ ' }) {
   };
 }
 
-function terminalApi(state, view, commands, { dispose, inputElement, maxInputLength }) {
-  const { setFocused, resize, scheduleResize, draw } = view;
+function terminalApi(state, view, commands, { inputElement, maxInputLength }) {
+  const { setFocused, scheduleResize, draw } = view;
   const { run, append } = commands;
   return {
-    dispose,
     setFocused,
     write(lines) {
       if (state.disposed) {
         return;
       }
-      append(Array.isArray(lines) ? lines : [lines]);
+      append([lines]);
       state.scroll = 0;
       draw();
     },
-    resize,
     scheduleResize,
     run,
     setInput(value) {
       if (state.disposed || state.busy || state.reader) {
-        return false;
+        return;
       }
       state.input = String(value)
         .replace(/[\r\n]+/gu, ' ')
         .slice(0, maxInputLength);
-      if (inputElement) {
-        inputElement.value = state.input;
-      }
+      inputElement.value = state.input;
       state.scroll = 0;
 
       setFocused(true);
       draw();
-      return true;
     },
     setPrompt(value) {
       if (state.disposed) {
@@ -175,34 +145,17 @@ function terminalApi(state, view, commands, { dispose, inputElement, maxInputLen
   };
 }
 
-function inactiveTerminal() {
-  return {
-    dispose() {},
-    setFocused() {},
-    write() {},
-    resize() {},
-    scheduleResize() {},
-    setPrompt() {},
-    setInput() {
-      return false;
-    },
-    async run() {},
-  };
-}
-
 function commandRunner(
   state,
   { inputElement, outputElement, labels, onCommand, onModeChange, maxInputLength, maxHistory },
   draw
 ) {
-  const inputLabel = inputElement?.getAttribute('aria-label');
+  const inputLabel = inputElement.getAttribute('aria-label');
   function closeReader() {
     state.reader = undefined;
     state.input = '';
-    if (inputElement) {
-      inputElement.value = '';
-      inputElement.setAttribute('aria-label', inputLabel || '');
-    }
+    inputElement.value = '';
+    inputElement.setAttribute('aria-label', inputLabel);
 
     syncOutput(state, outputElement);
     onModeChange('terminal');
@@ -224,9 +177,7 @@ function commandRunner(
         closeReader();
       }
       state.input = '';
-      if (inputElement) {
-        inputElement.value = '';
-      }
+      inputElement.value = '';
       draw();
       return;
     }
@@ -237,14 +188,12 @@ function commandRunner(
     }
     state.historyIndex = state.commands.length;
     state.input = '';
-    if (inputElement) {
-      inputElement.value = '';
-    }
+    inputElement.value = '';
     state.scroll = 0;
     state.busy = true;
     draw();
     try {
-      const result = await onCommand?.(command);
+      const result = await onCommand(command);
       if (state.disposed) {
         return;
       }
@@ -252,7 +201,6 @@ function commandRunner(
       applyResult(state, result, {
         append,
         inputElement,
-        inputLabel,
         outputElement,
         labels,
         onModeChange,
@@ -271,21 +219,13 @@ function commandRunner(
 }
 
 function syncOutput(state, outputElement) {
-  if (outputElement) {
-    outputElement.textContent = state.transcript.slice(-20).join('\n').slice(-4096);
-  }
+  outputElement.textContent = state.transcript.slice(-20).join('\n').slice(-4096);
 }
 
-function applyResult(
-  state,
-  result,
-  { append, inputElement, inputLabel, outputElement, labels, onModeChange }
-) {
+function applyResult(state, result, { append, inputElement, outputElement, labels, onModeChange }) {
   if (result?.clear) {
     state.transcript = [];
-    if (outputElement) {
-      outputElement.textContent = '';
-    }
+    outputElement.textContent = '';
   }
   if (result?.lines) {
     append(result.lines);
@@ -295,12 +235,8 @@ function applyResult(
   }
   if (result?.reader) {
     state.reader = createTerminalReader(result.reader, labels);
-    if (inputElement) {
-      inputElement.setAttribute('aria-label', labels.readerCommand || inputLabel || '');
-    }
-    if (outputElement) {
-      outputElement.textContent = `${state.reader.title}\n${result.reader.content.slice(0, 4096)}\n${state.reader.hint}`;
-    }
+    inputElement.setAttribute('aria-label', labels.readerCommand);
+    outputElement.textContent = `${state.reader.title}\n${result.reader.content.slice(0, 4096)}\n${state.reader.hint}`;
     onModeChange('reader');
   }
 }

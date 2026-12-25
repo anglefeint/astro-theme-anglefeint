@@ -1,4 +1,7 @@
 ---
+import { THEME } from '@anglefeint/site-config/theme';
+import { localePath } from '@anglefeint/site-i18n/config';
+import { getMessages } from '@anglefeint/site-i18n/messages';
 import harbor from '../../assets/theme/backgrounds/harbor.webp?url';
 import night from '../../assets/theme/backgrounds/harbor-off.webp?url';
 import HarborLamp from './HarborLamp.astro';
@@ -16,10 +19,34 @@ interface Props {
     <HarborEnvironment slot="dark" light="off" />
   </HarborLamp>
   <div class="rain-layer"><GlassRain /></div>
+  {
+    THEME.enableHelpPage && (
+      <a class="board-train" href={localePath(Astro.props.locale, '/help/')} hidden>
+        {getMessages(Astro.props.locale).help.board}
+      </a>
+    )
+  }
 </harbor-skyline>
 <style>
   harbor-skyline {
     display: contents;
+  }
+  .board-train {
+    position: fixed;
+    z-index: 2;
+    color: #ffbf67;
+    font: bold 13px monospace;
+    text-align: center;
+    text-decoration: none;
+    line-height: 0;
+    white-space: nowrap;
+    text-shadow: 0 1px 5px #000;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .board-train:is(:hover, :focus-visible) {
+    opacity: 1;
+    background: radial-gradient(ellipse, #ffbe5926, transparent 70%);
   }
   .rain-layer {
     position: fixed;
@@ -35,7 +62,6 @@ interface Props {
   class HarborSkyline extends HTMLElement {
     private dispose?: () => void;
     connectedCallback() {
-      if (this.dispose) return;
       const playback = { elapsedMs: 0, trainSeconds: 0 };
       this.dispose = bindRoomMotion(
         async () => {
@@ -47,7 +73,6 @@ interface Props {
     }
     disconnectedCallback() {
       this.dispose?.();
-      this.dispose = undefined;
     }
   }
   if (!customElements.get('harbor-skyline')) {

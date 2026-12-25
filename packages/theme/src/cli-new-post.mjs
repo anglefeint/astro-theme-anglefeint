@@ -63,7 +63,6 @@ async function createPosts({ locales, slug, pubDate, selectedCover, contentRoot 
       : '';
     try {
       await writeFile(filePath, buildNewPostTemplate(locale, slug, pubDate, heroImage), {
-        encoding: 'utf8',
         flag: 'wx',
       });
       created.push(filePath);

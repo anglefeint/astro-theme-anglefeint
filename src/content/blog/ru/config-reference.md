@@ -16,12 +16,17 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 - `site`, `analytics` → `src/settings/site.ts`
 - `theme` → `src/settings/theme.ts`
+- `help` → `src/settings/help.ts`
 - `theme.music` → `src/settings/music.ts`
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
 - `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
 - `aiReadableContent` → `src/site.config.ts`
+
+## Night Express
+
+Откройте Help через верхнее меню или нажмите на поезд в списке статей. Значение `false` у `theme.enableHelpPage` отключает страницу и обе ссылки. Порядок функций и ссылки задаются в `help.stations`, значки кнопок в `help.controls`, а тексты для каждого языка в `messages.help`.
 
 ## WebMCP / ARD
 
@@ -115,6 +120,10 @@ export const dlData = { topics: [espionage, research] };
 | `theme.socialImage.enabled`                                          | [Функции статьи](/ru/blog/config-article/#feature-switches)                              |
 | `site.author`                                                        | [Сайт и общие элементы интерфейса](/ru/blog/config-site-chrome/#identity)                |
 | `site.ogImage`                                                       | [Сайт и общие элементы интерфейса](/ru/blog/config-site-chrome/#identity)                |
+| `theme.enableHelpPage`                                               | [Night Express](#night-express)                                                          |
+| `help.stations`                                                      | [Night Express](#night-express)                                                          |
+| `help.controls`                                                      | [Night Express](#night-express)                                                          |
+| `i18n.locales.<locale>.messages.help`                                | [Night Express](#night-express)                                                          |
 | `theme.enableAboutPage`                                              | [Включение About](/ru/blog/config-about/#page-enabled)                                   |
 | `theme.footer.showCredits`                                           | [Сайт и общие элементы интерфейса](/ru/blog/config-site-chrome/#footer)                  |
 | `theme.comments.enabled`                                             | [Комментарии Giscus](/ru/blog/config-comments/#controls)                                 |
@@ -187,7 +196,6 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.about.sidebar.dlData`                         | [Входы в инструменты About](/ru/blog/config-about/#tool-fields)                          |
 | `i18n.locales.<locale>.about.sidebar.ai`                             | [Входы в инструменты About](/ru/blog/config-about/#tool-fields)                          |
 | `i18n.locales.<locale>.about.sidebar.decryptor`                      | [Входы в инструменты About](/ru/blog/config-about/#tool-fields)                          |
-| `i18n.locales.<locale>.about.sidebar.help`                           | [Входы в инструменты About](/ru/blog/config-about/#tool-fields)                          |
 | `i18n.locales.<locale>.about.sidebar.allScripts`                     | [Входы в инструменты About](/ru/blog/config-about/#tool-fields)                          |
 | `i18n.locales.<locale>.about.scriptsPath`                            | [Входы в инструменты About](/ru/blog/config-about/#tool-fields)                          |
 | `i18n.locales.<locale>.about.labels.modalOutput`                     | [Общие тексты About: проверьте состояние](/ru/blog/config-about/#label-fields)           |
@@ -201,10 +209,9 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.about.modals.ai.title`                        | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
 | `i18n.locales.<locale>.about.modals.ai.lines`                        | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
 | `i18n.locales.<locale>.about.modals.decryptor.title`                 | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
-| `i18n.locales.<locale>.about.modals.help.title`                      | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
-| `i18n.locales.<locale>.about.modals.help.statsLabel`                 | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
-| `i18n.locales.<locale>.about.modals.help.typedPrefix`                | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
-| `i18n.locales.<locale>.about.modals.help.typedSuffix`                | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
+| `i18n.locales.<locale>.about.modals.keyboard.statsLabel`             | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
+| `i18n.locales.<locale>.about.modals.keyboard.typedPrefix`            | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
+| `i18n.locales.<locale>.about.modals.keyboard.typedSuffix`            | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
 | `i18n.locales.<locale>.about.modals.allScripts.title`                | [Окна инструментов About](/ru/blog/config-about/#modal-fields)                           |
 | `i18n.locales.<locale>.about.effects.backgroundLines`                | [Эффекты About: проверьте состояние](/ru/blog/config-about/#effect-fields)               |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p30`               | [Эффекты About](/ru/blog/config-about/#effect-fields)                                    |

@@ -6,12 +6,8 @@ const COMMANDS = ['open', 'close', 'minimize', 'maximize', 'restore'];
 
 export function initAboutWindow() {
   const panel = document.querySelector('#about-reading-window');
-  const bar = panel?.querySelector('.about-window-bar');
   const dock = document.querySelector('[data-about-restore]');
   const opener = document.querySelector('[data-about-open]');
-  if (!panel || !bar || !dock || !opener) {
-    return { dispose() {}, command() {}, complete: (input) => input };
-  }
   const lifetime = createLifetime();
   const { signal } = lifetime;
   const key = `anglefeint:about-window:${location.pathname}`;
@@ -49,7 +45,7 @@ export function initAboutWindow() {
 }
 
 function readWindow(key) {
-  let state = { mode: 'normal', scroll: 0, previous: 'normal' };
+  let state = { mode: 'normal', scroll: 0 };
 
   try {
     const saved = JSON.parse(localStorage.getItem(key));
@@ -57,7 +53,6 @@ function readWindow(key) {
       state = {
         mode: saved.mode === 'maximized' ? 'normal' : saved.mode,
         scroll: Number.isFinite(saved.scroll) ? Math.max(0, Math.min(saved.scroll, 1000000)) : 0,
-        previous: 'normal',
       };
     }
   } catch {
@@ -76,7 +71,6 @@ function saveWindow(key, state) {
         version: 1,
         ...state,
         mode: state.mode === 'maximized' ? 'normal' : state.mode,
-        previous: 'normal',
       })
     );
   } catch {
@@ -118,21 +112,16 @@ function changeWindow(
     state.scroll = window.scrollY;
   }
   if (action === 'close') {
-    Object.assign(state, { mode: 'closed', scroll: 0, previous: 'normal' });
+    Object.assign(state, { mode: 'closed', scroll: 0 });
   } else if (action === 'minimize') {
     if (!visible()) {
       return;
     }
-    state.previous = 'normal';
     state.mode = 'minimized';
   } else if (action === 'maximize') {
     state.mode = 'maximized';
   } else if (action === 'open' || action === 'restore') {
-    if (state.mode === 'minimized') {
-      state.mode = state.previous;
-    } else {
-      state.mode = 'normal';
-    }
+    state.mode = 'normal';
   }
   const targetScroll = state.scroll;
   view.changing = true;
@@ -147,7 +136,7 @@ function changeWindow(
     if (state.mode === 'maximized') {
       panel.scrollTo({ top: view.fullscreenOffset, behavior: 'instant' });
     } else {
-      window.scrollTo({ top: state.mode === 'closed' ? 0 : targetScroll, behavior: 'instant' });
+      window.scrollTo({ top: targetScroll, behavior: 'instant' });
       state.scroll = visible() ? window.scrollY : targetScroll;
     }
     view.changing = false;
@@ -165,7 +154,7 @@ function focusTarget({ panel, opener, dock, state }, visible) {
   return dock;
 }
 
-async function performAction(view, actions, action, focus = false) {
+async function performAction(view, actions, action, focus) {
   const { state, panel, signal } = view;
   const { change } = actions;
   if (view.requestingFullscreen) {

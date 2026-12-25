@@ -10,6 +10,7 @@
 | `src/settings/music.ts`          | 音乐开关和播放列表                               |
 | `src/settings/dl-data.ts`        | DL Data 开关、专题导入顺序和初始专题             |
 | `src/settings/dl-data/*.json`    | 可选的本地专题、资料、翻译、图谱和关系           |
+| `src/settings/help.ts`           | Help 站名、功能顺序、链接和图标                  |
 | `src/settings/locales/index.ts`  | 默认语言、路由及明确的语言导入                   |
 | `src/settings/locales/<code>.ts` | 对应语言的元数据、首页、About 和可选界面文案覆盖 |
 | `src/site.config.ts`             | 组装模块，统一应用一次主题包默认值               |
@@ -28,6 +29,52 @@ description: '记录项目、阅读和生活。',
 九种内置语言默认启用。新增语言时在 `src/settings/locales/index.ts` 导入并注册。关闭某种语言时，在对应模块设置 `meta: { enabled: false }`。默认语言始终启用。
 
 Starter 默认导入四个[官方专题](#dl-data-导入)，随主题包更新。依赖升级会保留站点配置、设置模块和个人 JSON 文件。
+
+## Night Express 夜行列车
+
+关闭 About 不影响 Help。旧站点如曾自定义键盘统计，请将各语言的 `about.modals.help` 下的 `statsLabel`、`typedPrefix`、`typedSuffix` 移到 `about.modals.keyboard`，删除旧弹窗标题和 `about.sidebar.help`。省略字段会继承默认值，空字符串会留空。
+
+悬停、点击图标或使用方向键切换说明，列车保持原来的行驶状态。每站记住最后选中的功能，鼠标移开后仍保持高亮。没有启用任何功能的站点会自动隐藏。About 终端的 `help` 命令仍可查看终端命令。
+
+通过 **Frontier → Help** 或点击博客列表中驶过的列车进入导览。主题默认提供 `/<locale>/help/`。在 `src/settings/theme.ts` 中将 `theme.enableHelpPage` 设为 `false` 即可关闭导览和两个入口。列车跳过已关闭的功能，当前语言没有文章时也跳过 Article。AI Reading 打开站点配置地址下对应语言的索引，该索引在构建时生成。
+
+在 `src/settings/help.ts` 中按需修改导出的对象。旧项目可在 `src/site.config.ts` 导入该模块，把 `help` 传给 `defineThemeConfig`。`features` 覆盖已有功能的 `title`、`description`、`href` 或 `icon`。`extra` 用新 ID 增加功能，链接可省略。`order` 指定排在前面的功能，其他功能保留原顺序。已关闭的功能仍然隐藏。
+
+```ts
+export const help = {
+  stations: {
+    about: {
+      name: 'Studio',
+      order: ['lights', 'photos'],
+      features: { lights: { icon: 'eye' } },
+      extra: {
+        photos: {
+          title: 'Photos',
+          description: 'Open the gallery.',
+          href: '/photos/',
+          icon: 'media',
+        },
+      },
+    },
+  },
+  controls: { train: 'maglev', fullscreen: { path: 'M4 10V4h6m4 16h6v-6', viewBox: '0 0 24 24' } },
+} satisfies ThemeConfigInput['help'];
+```
+
+| ID        | Feature IDs                                                             |
+| --------- | ----------------------------------------------------------------------- |
+| home      | nav, latest, notes, door, music                                         |
+| blog      | tags, jump, search                                                      |
+| article   | toc, media, share, replay, queen, comments, rss                         |
+| fragments | notes, comments                                                         |
+| decoder   | text, call, address                                                     |
+| data      | atlas, files, discover, terminal                                        |
+| about     | launch, terminal, oracle, lights, ai, decode, keyboard, scripts, window |
+| ai        | llms, webMcp, ard                                                       |
+
+在各语言的 `src/settings/locales/<code>.ts` 里，`messages.help.stations.about.name` 和 `messages.help.stations.about.features.photos.title` 等字段优先于共用配置。也可覆盖 `description` 和 `href`。页面标题、列车名、目的地、播放器和操作提示分别用 `messages.help` 下的 `pageTitle`、`brand`、`destination`、`player` 和对应操作字段（如 `full`）。
+
+`controls` 支持内置图标名或 SVG 路径，默认坐标系为 `0 0 24 24`。可用键为 `train`, `express`, `local`, `fullscreen`, `exit`, `external`, `cruise`, `speed`, `play`, `pause`, `replay`, `music`, `volume`, `muted`, `prev`, `next`, `queue`.
 
 ## 分享图
 

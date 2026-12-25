@@ -24,10 +24,10 @@ export function edgePixels(data, width, height) {
       const gy = -a - 2 * b - c + g + 2 * h + i;
       const mag = Math.min(255, Math.hypot(gx, gy)),
         at = (y * width + x) * 4;
-      result[at] = Math.min(255, mag * 0.4);
-      result[at + 1] = Math.min(255, mag * 0.85);
+      result[at] = mag * 0.4;
+      result[at + 1] = mag * 0.85;
       result[at + 2] = mag;
-      result[at + 3] = mag > 20 ? Math.min(255, mag * 1.5) : 0;
+      result[at + 3] = mag > 20 ? mag * 1.5 : 0;
     }
   }
   return result;

@@ -1,3 +1,4 @@
+import type { icons } from '../components/night-express/icons';
 import type { SharePlatform } from './defaults.ts';
 import type { MachineReadableSupplement } from '../machine-readable.mjs';
 export type { MachineReadableSupplement };
@@ -28,7 +29,6 @@ export interface AboutConfig {
     dlData: string;
     ai: string;
     decryptor: string;
-    help: string;
     allScripts: string;
   };
   scriptsPath: string;
@@ -50,8 +50,7 @@ export interface AboutConfig {
     decryptor: {
       title: string;
     };
-    help: {
-      title: string;
+    keyboard: {
       statsLabel: string;
       typedPrefix: string;
       typedSuffix: string;
@@ -61,7 +60,6 @@ export interface AboutConfig {
     };
   };
   effects: {
-    backgroundLines: string[];
     scrollToasts: {
       p30: string;
       p60: string;
@@ -88,7 +86,44 @@ export interface DataTerminalConfig {
   defaultTopic: string;
 }
 
+export type HelpIcon = keyof typeof icons | { path: string; viewBox?: string };
+export type HelpStation =
+  'home' | 'blog' | 'article' | 'fragments' | 'decoder' | 'data' | 'about' | 'ai';
+export interface HelpFeature {
+  icon: HelpIcon;
+  title: string;
+  description: string;
+  href?: string;
+}
+export interface HelpStationConfig {
+  name?: string;
+  order?: string[];
+  features?: Record<string, Partial<HelpFeature>>;
+  extra?: Record<string, HelpFeature>;
+}
+
 export interface ThemeConfig {
+  help: {
+    stations: Partial<Record<HelpStation, HelpStationConfig>>;
+    controls: { cruise?: HelpIcon; speed?: HelpIcon } & Record<
+      | 'external'
+      | 'train'
+      | 'express'
+      | 'local'
+      | 'fullscreen'
+      | 'exit'
+      | 'play'
+      | 'pause'
+      | 'replay'
+      | 'music'
+      | 'volume'
+      | 'muted'
+      | 'prev'
+      | 'next'
+      | 'queue',
+      HelpIcon
+    >;
+  };
   aiReadableContent?: MachineReadableSupplement;
   analytics: { googleAnalyticsId: string };
   site: {
@@ -114,6 +149,7 @@ export interface ThemeConfig {
     /** Contact navigation icon: blank uses the bundled A; false hides it; string sets an image URL. */
     contactIcon: string | false;
     enableAboutPage: boolean;
+    enableHelpPage: boolean;
     enableDecoderPage: boolean;
     dlData: DataTerminalConfig;
     fragments: { enabled: boolean; pageSize: number; comments: { enabled: boolean } };

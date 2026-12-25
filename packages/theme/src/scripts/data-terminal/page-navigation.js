@@ -45,7 +45,7 @@ export function createPageNavigation(
       return;
     }
     $('[data-docked-files]')?.focus({ preventScroll: true });
-    $('[data-file-id][aria-pressed="true"]')?.scrollIntoView?.({ block: 'nearest' });
+    $('[data-file-id][aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
   }
 
   function restoreRoute(route, previousSearch) {
@@ -66,7 +66,7 @@ export function createPageNavigation(
   }
 
   function applyState(next, options = {}) {
-    const { preserveSection = false, pane = root.dataset.pane || 'files' } = options;
+    const { preserveSection, pane = root.dataset.pane || 'files' } = options;
     if (page.events.signal.aborted) {
       return;
     }
@@ -82,9 +82,7 @@ export function createPageNavigation(
     if (loading) {
       void hydrateSearch(navigation.read(), page, live, { model, render });
     }
-    if (live.session) {
-      live.terminal?.setPrompt(live.session.prompt);
-    }
+    live.terminal.setPrompt(live.session.prompt);
 
     announce(page, live, model);
   }
@@ -190,11 +188,11 @@ function selectRecord(id, pane, { page: { root }, live, model, applyState }) {
       { pane }
     );
 
-    void live.session?.sync(live.state).then(() => live.terminal?.setPrompt(live.session.prompt));
+    void live.session.sync(live.state).then(() => live.terminal.setPrompt(live.session.prompt));
   }
   root.querySelectorAll('[data-file-id]').forEach((row) => {
     if (row.dataset.fileId === id) {
-      row.scrollIntoView?.({ block: 'nearest' });
+      row.scrollIntoView({ block: 'nearest' });
     }
   });
 }

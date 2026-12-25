@@ -1,6 +1,7 @@
 /** Unified configuration entry. Edit the matching file in src/settings/. */
 import { defineThemeConfig } from '@anglefeint/astro-theme/config';
 import { site, analytics } from './settings/site';
+import { help } from './settings/help';
 import { theme } from './settings/theme';
 import { social } from './settings/social';
 import { i18n } from './settings/locales';
@@ -26,4 +27,4 @@ export { DEFAULT_ABOUT_CONFIG, defineThemeConfig } from '@anglefeint/astro-theme
 export { normalizeI18nConfig } from '@anglefeint/astro-theme/config';
 
 // Resolve defaults once.
-export const THEME_CONFIG = defineThemeConfig({ site, analytics, theme, social, i18n });
+export const THEME_CONFIG = defineThemeConfig({ site, analytics, theme, help, social, i18n });

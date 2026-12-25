@@ -238,7 +238,6 @@
   font-size: 0.65rem;
 }
 .fragment-signal-entry {
-  display: block;
   overflow-wrap: anywhere;
 }
 .fragment-signal-entry time {
@@ -440,11 +439,6 @@
   49%,
   99% {
     opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fragment-signal[open] .fragment-signal-page-caret {
-    animation: none;
   }
 }
 .fragment-signal .fragment-signal-archive {

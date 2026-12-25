@@ -22,19 +22,19 @@ export function resolvePaginationVariant(options: ResolvePaginationVariantOption
   }
 
   const mode = options.config.mode;
-  let variant = 1;
+  let variant;
 
   if (mode === 'fixed') {
     variant = selectVisualVariant({
       count: variants,
       mode,
-      fixed: int(options.config.fixedVariant),
+      fixed: options.config.fixedVariant,
     });
   } else if (mode === 'sequential') {
     variant = selectVisualVariant({
       count: variants,
       mode,
-      index: Math.max(1, int(options.currentPage)) - 1,
+      index: options.currentPage - 1,
     });
   } else {
     const seedKey = `${options.locale}:${options.pathname}:${options.currentPage}:${options.totalPages}`;
@@ -63,15 +63,15 @@ export function resolvePaginationItemVariant(options: ResolvePaginationItemVaria
   }
 
   const mode = options.config.mode;
-  let variant = 1;
+  let variant;
   if (mode === 'fixed') {
     variant = selectVisualVariant({
       count: variants,
       mode,
-      fixed: int(options.config.fixedVariant),
+      fixed: options.config.fixedVariant,
     });
   } else if (mode === 'sequential') {
-    variant = selectVisualVariant({ count: variants, mode, index: int(options.index) });
+    variant = selectVisualVariant({ count: variants, mode, index: options.index });
   } else {
     variant = stableVariant(options.seed, variants);
   }

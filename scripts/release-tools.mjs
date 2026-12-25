@@ -1,11 +1,6 @@
 #!/usr/bin/env node
 import process from 'node:process';
-import {
-  npmReleaseTools,
-  deliveryTools,
-  planNpmTools,
-  validateToolSelection,
-} from './release-tool-plan.mjs';
+import { npmReleaseTools, deliveryTools, planNpmTools } from './release-tool-plan.mjs';
 
 const usage = `Usage: npm run release:tools -- list
        npm run release:tools -- plan <tool> [tool ...]
@@ -80,7 +75,6 @@ async function main() {
     )
   );
   if (action === 'run') {
-    validateToolSelection(plan, options);
     const { runNpmTools } = await import('./npm-release-tools.mjs');
     await runNpmTools(targets, options);
   }

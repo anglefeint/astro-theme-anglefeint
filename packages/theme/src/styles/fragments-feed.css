@@ -129,8 +129,6 @@ body.starcraft-page .fragments-feed .fragment-card {
   );
   margin: 0.65rem 0;
   padding: clamp(0.8rem, 1.8vw, 1rem);
-  border: 1px solid transparent;
-  background: #07131ae8;
   overflow-wrap: anywhere;
   display: flow-root;
 }
@@ -253,7 +251,6 @@ body.starcraft-page .fragments-feed .fragment-body pre {
   overflow-x: auto;
 }
 body.starcraft-page .fragments-feed .fragment-body a {
-  color: #7cffff;
   text-decoration: underline;
 }
 body.starcraft-page .fragments-feed .fragment-card [data-fragment-comments] {

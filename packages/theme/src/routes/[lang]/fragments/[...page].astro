@@ -99,10 +99,7 @@ for (const entry of entries) {
 const needsMath = THEME.math.enabled && cards.some(({ html }) => hasMathMarkup(html));
 // Locale switches always target page one: pagination counts may differ by language.
 const localeHrefs = Object.fromEntries(
-  ENABLED_LOCALES.map((code) => [
-    code,
-    (detail && translations[code]) || localePath(code, '/fragments/'),
-  ])
+  ENABLED_LOCALES.map((code) => [code, translations[code] || localePath(code, '/fragments/')])
 );
 // Preserve the localized word while arranging it as a few quiet, separate pieces.
 const metadata = detail
@@ -291,14 +288,7 @@ const titleParts = Array.from({ length: titlePartCount }, (_, index) =>
         <StarCraftPagination
           model={paginationModel}
           blogRoot={feedHref}
-          labels={{
-            previous: messages.blog.previous,
-            next: messages.blog.next,
-            paginationAria: messages.blog.paginationAria,
-            jumpTo: messages.blog.jumpTo || 'Jump to page',
-            jumpInputLabel: messages.blog.jumpInputLabel || 'Page number',
-            jumpGo: messages.blog.jumpGo || 'Go',
-          }}
+          labels={messages.blog}
           config={THEME.pagination}
         />
       )

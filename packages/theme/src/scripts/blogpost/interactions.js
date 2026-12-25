@@ -9,7 +9,7 @@ function mount(prefersReducedMotion, scope, replay) {
       if (a.dataset.aiLinkPreviewBound === 'true') {
         return;
       }
-      var href = a.getAttribute('href') || '';
+      var href = a.getAttribute('href');
       if (!href || href.startsWith('#')) {
         return;
       }
@@ -28,13 +28,8 @@ function mount(prefersReducedMotion, scope, replay) {
   const regen = document.querySelector('.ai-regenerate');
   const article = document.querySelector('.ai-article');
   const scan = document.querySelector('.ai-load-scan');
-  if (regen && article) {
-    if (regen.dataset.aiRegenerateBound === 'true') {
-      return;
-    }
-    regen.dataset.aiRegenerateBound = 'true';
+  if (regen) {
     scope.add(() => {
-      delete regen.dataset.aiRegenerateBound;
       regen.disabled = false;
       regen.classList.remove('ai-regenerating');
       article.classList.remove('ai-regenerate-flash');
@@ -43,13 +38,11 @@ function mount(prefersReducedMotion, scope, replay) {
       regen.disabled = true;
       regen.classList.add('ai-regenerating');
       article.classList.add('ai-regenerate-flash');
-      if (scan) {
-        scan.style.animation = 'none';
-        scan.offsetHeight;
-        scan.style.animation = 'ai-scan 0.8s ease-out forwards';
-        scan.style.top = '0';
-        scan.style.opacity = '1';
-      }
+      scan.style.animation = 'none';
+      scan.offsetHeight;
+      scan.style.animation = 'ai-scan 0.8s ease-out forwards';
+      scan.style.top = '0';
+      scan.style.opacity = '1';
       const playback = replay?.();
       scope.setTimeout(
         async () => {

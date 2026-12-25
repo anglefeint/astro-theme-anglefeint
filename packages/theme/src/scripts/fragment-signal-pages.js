@@ -48,9 +48,6 @@ export function validateSignalPage(data, { page, totalCount, archiveURL }) {
 
 export function initFragmentSignalPages(root) {
   const form = root.querySelector('[data-signal-pager]');
-  if (!form) {
-    return;
-  }
   const input = root.querySelector('[data-signal-page]');
   const previous = root.querySelector('[data-signal-prev]');
   const next = root.querySelector('[data-signal-next]');
@@ -59,18 +56,6 @@ export function initFragmentSignalPages(root) {
   const status = root.querySelector('[data-signal-page-status]');
   const totalCount = Number(root.dataset.previewTotal);
   const totalPages = Math.ceil(totalCount / FRAGMENT_PREVIEW_PAGE_SIZE);
-  if (
-    !input ||
-    !previous ||
-    !next ||
-    !list ||
-    !scroll ||
-    !status ||
-    !Number.isSafeInteger(totalCount) ||
-    totalCount < 1
-  ) {
-    return;
-  }
   const base = new URL(root.dataset.previewRoot, window.location.href);
   if (base.origin !== window.location.origin) {
     return;
@@ -104,7 +89,7 @@ function bindPager(
   { base, archiveURL, totalCount, totalPages },
   scope
 ) {
-  const initialNodes = [...list.childNodes].map((node) => node.cloneNode(true));
+  const initialNodes = [...list.childNodes];
   const cache = new Map();
   let current = 1,
     sequence = 0,
@@ -141,14 +126,7 @@ function bindPager(
         }
         cache.set(page, entries);
       }
-      if (stale(token)) {
-        return;
-      }
-      list.replaceChildren(
-        ...(page === 1
-          ? initialNodes.map((node) => node.cloneNode(true))
-          : renderEntries(cache.get(page), page))
-      );
+      list.replaceChildren(...(page === 1 ? initialNodes : renderEntries(cache.get(page), page)));
       current = page;
       scroll.scrollTop = 0;
     } catch {

@@ -54,7 +54,6 @@ body.ai-page .ai-prose-body :is(h2, h3)[id] {
   body.ai-page .ai-title-heading > .link-actions {
     grid-column: 1;
     grid-row: 2;
-    justify-self: end;
     margin-top: 0;
     max-width: 100%;
   }

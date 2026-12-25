@@ -70,14 +70,7 @@ const title = `${labels.tags}: ${label}${page.currentPage > 1 ? ` · ${labels.pa
         locale={locale}
         blogRoot={root}
         pathname={Astro.url.pathname}
-        labels={{
-          previous: labels.previous,
-          next: labels.next,
-          paginationAria: labels.paginationAria,
-          jumpTo: labels.jumpTo,
-          jumpInputLabel: labels.jumpInputLabel,
-          jumpGo: labels.jumpGo,
-        }}
+        labels={labels}
         config={THEME.pagination}
       />
     )

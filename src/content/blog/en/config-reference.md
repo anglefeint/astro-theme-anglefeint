@@ -16,12 +16,17 @@ Examples show full setting paths. Edit the fields inside the corresponding expor
 
 - `site`, `analytics` → `src/settings/site.ts`
 - `theme` → `src/settings/theme.ts`
+- `help` → `src/settings/help.ts`
 - `theme.music` → `src/settings/music.ts`
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
 - `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
 - `aiReadableContent` → `src/site.config.ts`
+
+## Night Express
+
+Open Help from the header menu or select the train on the blog archive. Set `theme.enableHelpPage` to `false` to disable the route and both links. Use `help.stations` for feature order and links, `help.controls` for button icons and `messages.help` in each locale for translated copy.
 
 ## WebMCP / ARD
 
@@ -115,6 +120,10 @@ This index follows the current public configuration type, including unused field
 | `theme.socialImage.enabled`                                          | [Article feature switches](/en/blog/config-article/#feature-switches)                |
 | `site.author`                                                        | [Site and shared-interface settings](/en/blog/config-site-chrome/#identity)          |
 | `site.ogImage`                                                       | [Site and shared-interface settings](/en/blog/config-site-chrome/#identity)          |
+| `theme.enableHelpPage`                                               | [Night Express](#night-express)                                                      |
+| `help.stations`                                                      | [Night Express](#night-express)                                                      |
+| `help.controls`                                                      | [Night Express](#night-express)                                                      |
+| `i18n.locales.<locale>.messages.help`                                | [Night Express](#night-express)                                                      |
 | `theme.enableAboutPage`                                              | [About switch](/en/blog/config-about/#page-enabled)                                  |
 | `theme.footer.showCredits`                                           | [Site and shared-interface settings](/en/blog/config-site-chrome/#footer)            |
 | `theme.comments.enabled`                                             | [Giscus settings](/en/blog/config-comments/#controls)                                |
@@ -187,7 +196,6 @@ This index follows the current public configuration type, including unused field
 | `i18n.locales.<locale>.about.sidebar.dlData`                         | [About tool entries](/en/blog/config-about/#tool-fields)                             |
 | `i18n.locales.<locale>.about.sidebar.ai`                             | [About tool entries](/en/blog/config-about/#tool-fields)                             |
 | `i18n.locales.<locale>.about.sidebar.decryptor`                      | [About tool entries](/en/blog/config-about/#tool-fields)                             |
-| `i18n.locales.<locale>.about.sidebar.help`                           | [About tool entries](/en/blog/config-about/#tool-fields)                             |
 | `i18n.locales.<locale>.about.sidebar.allScripts`                     | [About tool entries](/en/blog/config-about/#tool-fields)                             |
 | `i18n.locales.<locale>.about.scriptsPath`                            | [About tool entries](/en/blog/config-about/#tool-fields)                             |
 | `i18n.locales.<locale>.about.labels.modalOutput`                     | [About common text (check usage status)](/en/blog/config-about/#label-fields)        |
@@ -201,10 +209,9 @@ This index follows the current public configuration type, including unused field
 | `i18n.locales.<locale>.about.modals.ai.title`                        | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
 | `i18n.locales.<locale>.about.modals.ai.lines`                        | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
 | `i18n.locales.<locale>.about.modals.decryptor.title`                 | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
-| `i18n.locales.<locale>.about.modals.help.title`                      | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
-| `i18n.locales.<locale>.about.modals.help.statsLabel`                 | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
-| `i18n.locales.<locale>.about.modals.help.typedPrefix`                | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
-| `i18n.locales.<locale>.about.modals.help.typedSuffix`                | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
+| `i18n.locales.<locale>.about.modals.keyboard.statsLabel`             | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
+| `i18n.locales.<locale>.about.modals.keyboard.typedPrefix`            | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
+| `i18n.locales.<locale>.about.modals.keyboard.typedSuffix`            | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
 | `i18n.locales.<locale>.about.modals.allScripts.title`                | [About tool dialogs](/en/blog/config-about/#modal-fields)                            |
 | `i18n.locales.<locale>.about.effects.backgroundLines`                | [About effects (check usage status)](/en/blog/config-about/#effect-fields)           |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p30`               | [About effects](/en/blog/config-about/#effect-fields)                                |

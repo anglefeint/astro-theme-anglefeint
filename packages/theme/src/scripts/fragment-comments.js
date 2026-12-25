@@ -28,9 +28,7 @@ export function initFragmentComments() {
   document.addEventListener(
     'astro:before-swap',
     () => {
-      if (dialog.open) {
-        dialog.close();
-      }
+      dialog.close();
       hide();
       discussion.disconnect();
       controller.abort();

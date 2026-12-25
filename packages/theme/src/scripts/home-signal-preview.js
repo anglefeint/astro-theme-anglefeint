@@ -45,7 +45,7 @@ export function initSignalPreview(signal, loadPlayer = () => import('./matrix-pa
     'passage-door-opened',
     () => {
       if (panel.contains(document.activeElement)) {
-        panel.querySelector('.home-signal-scroll')?.focus({ preventScroll: true });
+        panel.querySelector('.home-signal-scroll').focus({ preventScroll: true });
       }
     },
     options
@@ -99,9 +99,7 @@ function resetPreview({ panel, entrance, viewport }, state, { interested, key },
     state.idleTimer = window.setTimeout(release, 15000);
   }
   delete panel.dataset.preview;
-  if (entrance) {
-    entrance.inert = false;
-  }
+  entrance.inert = false;
   viewport.inert = true;
   if (dispose) {
     delete panel.dataset.expanded;
@@ -162,11 +160,9 @@ function expandPreview(
       panel.dataset.preview = '';
       viewport.inert = false;
       if (document.activeElement === entrance) {
-        panel.querySelector('.home-signal-scroll')?.focus({ preventScroll: true });
+        panel.querySelector('.home-signal-scroll').focus({ preventScroll: true });
       }
-      if (entrance) {
-        entrance.inert = true;
-      }
+      entrance.inert = true;
     } catch {
       if (signal.aborted || request !== state.revision) {
         return;

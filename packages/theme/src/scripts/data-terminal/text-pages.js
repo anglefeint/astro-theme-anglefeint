@@ -18,5 +18,5 @@ export function paginateText(text, limit = 6000) {
     pages.push(text.slice(start, end));
     start = end;
   }
-  return pages.length ? pages : [''];
+  return pages;
 }

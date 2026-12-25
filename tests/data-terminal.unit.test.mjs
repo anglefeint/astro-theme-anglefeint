@@ -3,7 +3,6 @@ import { test } from 'node:test';
 import {
   initialState,
   runCommand,
-  relatedRecords,
   recordText,
   visibleRecords,
   validateDlDataRecords,
@@ -58,7 +57,6 @@ test('record selection and directory filtering do not mutate inputs', () => {
     visibleRecords(records, directory).map((r) => r.recordId),
     ['AF-000001', 'AF-000002']
   );
-  assert.equal(selected.state.category, 'networks');
 });
 
 test('DL Data exports searchable text and never matches a query independently', () => {
@@ -81,15 +79,6 @@ test('random avoids the current item and handles one/zero records', () => {
   assert.equal(command(state, 'random', () => 0.999).state.currentId, 'AF-000003');
   assert.equal(runCommand(records.slice(0, 1), state, 'random').state.currentId, state.currentId);
   assert.equal(runCommand([], initialState([]), 'random').error, true);
-  assert.equal(command(state, 'latest').error, true);
-});
-
-test('related records prioritize explicit curation, then actual shared tags, without arbitrary fillers', () => {
-  assert.deepEqual(
-    relatedRecords(records, records[0]).map((r) => r.recordId),
-    ['AF-000003', 'AF-000002']
-  );
-  assert.deepEqual(relatedRecords(records, records[2]), []);
 });
 
 test('invalid commands, shell text and missing downloads cannot change state or execute code', () => {

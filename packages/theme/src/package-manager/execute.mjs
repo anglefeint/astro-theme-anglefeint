@@ -4,10 +4,10 @@ import process from 'node:process';
 
 const exec = promisify(execFile);
 
-export async function execute(binary, args, cwd, extraEnv = {}) {
+export async function execute(binary, args, cwd, extraEnv) {
   let command = binary;
   let argv = args;
-  if (binary === 'npm' && /(?:^|[\\/])npm-cli\.js$/.test(process.env.npm_execpath ?? '')) {
+  if (binary === 'npm' && /(?:^|[\\/])npm-cli\.js$/.test(process.env.npm_execpath)) {
     command = process.execPath;
     argv = [process.env.npm_execpath, ...args];
   } else if (process.platform === 'win32' && binary !== 'bun') {

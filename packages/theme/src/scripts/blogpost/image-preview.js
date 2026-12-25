@@ -13,11 +13,9 @@ export function initImagePreview() {
 
 function mount(scope) {
   const root = document.querySelector('.ai-prose-body[data-image-preview]');
-  if (!root || root.dataset.imagePreviewReady) {
+  if (!root) {
     return;
   }
-  root.dataset.imagePreviewReady = 'true';
-  scope.add(() => delete root.dataset.imagePreviewReady);
   const labels = JSON.parse(root.dataset.imagePreview);
   const images = [...root.querySelectorAll('img')].filter((img) => !img.closest('a, button'));
   if (!images.length) {
@@ -77,7 +75,7 @@ function mount(scope) {
     document.documentElement.style.overflow = overflow;
     enlarged.removeAttribute('src');
     pressedBackdrop = false;
-    trigger?.focus({ preventScroll: true });
+    trigger.focus({ preventScroll: true });
   }
   scope.listen(dialog, 'close', () => {
     if (!dialog.open) {

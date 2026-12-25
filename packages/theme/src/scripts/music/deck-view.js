@@ -34,9 +34,6 @@ export function createDeckView(root, tracks, labels) {
   return {
     render(state, collapsed) {
       renderPanel(state, collapsed);
-      if (!state) {
-        return;
-      }
       renderPlayback(state);
       if (!collapsed) {
         renderDetails(state);
@@ -48,7 +45,7 @@ export function createDeckView(root, tracks, labels) {
     for (const node of details) {
       property(node, 'hidden', collapsed);
     }
-    text(nodes.eyebrow, collapsed ? tracks[state?.trackIndex ?? 0].title : 'AUDIO CHANNEL');
+    text(nodes.eyebrow, collapsed ? tracks[state.trackIndex].title : 'AUDIO CHANNEL');
     text(expandLabel, collapsed ? 'OPEN' : 'MIN');
     attribute(expand, 'aria-expanded', String(!collapsed));
     attribute(expand, 'aria-label', collapsed ? labels.open : labels.close);

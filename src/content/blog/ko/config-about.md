@@ -57,14 +57,13 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/set
 
 ### 도구 입구
 
-| 필드                 | 타입   | zh / en 기본값         | 상태·역할·제한                                                                             | 한국어 예시 값       |
-| -------------------- | ------ | ---------------------- | ------------------------------------------------------------------------------------------ | -------------------- |
-| `sidebar.dlData`     | string | `"DL Data"`            | 적용: 사이드바 DL Data 버튼·접근성 이름입니다. 이름이 기능을 바꾸지 않습니다.              | `"데이터 패널"`      |
-| `sidebar.ai`         | string | `"AI"`                 | 적용: 사이드바 AI 버튼·접근성 이름입니다.                                                  | `"내 도구 모음"`     |
-| `sidebar.decryptor`  | string | `"Decryptor"`          | 적용: 디코더 입구이며 내부 버튼 문구는 아닙니다.                                           | `"디코딩 도구"`      |
-| `sidebar.help`       | string | `"Help"`               | 사이트 기능 안내                                                                           | `"사이트 기능 안내"` |
-| `sidebar.allScripts` | string | `"All Scripts"`        | 적용: 현재 언어 글 디렉터리 입구입니다.                                                    | `"모든 글"`          |
-| `scriptsPath`        | string | `"/root/bash/scripts"` | 적용: 디렉터리 표시·가상 파일 접두사·초기 터미널 디렉터리이며 실제 디스크 경로는 아닙니다. | `"/home/me/notes"`   |
+| 필드                 | 타입   | zh / en 기본값         | 상태·역할·제한                                                                             | 한국어 예시 값     |
+| -------------------- | ------ | ---------------------- | ------------------------------------------------------------------------------------------ | ------------------ |
+| `sidebar.dlData`     | string | `"DL Data"`            | 적용: 사이드바 DL Data 버튼·접근성 이름입니다. 이름이 기능을 바꾸지 않습니다.              | `"데이터 패널"`    |
+| `sidebar.ai`         | string | `"AI"`                 | 적용: 사이드바 AI 버튼·접근성 이름입니다.                                                  | `"내 도구 모음"`   |
+| `sidebar.decryptor`  | string | `"Decryptor"`          | 적용: 디코더 입구이며 내부 버튼 문구는 아닙니다.                                           | `"디코딩 도구"`    |
+| `sidebar.allScripts` | string | `"All Scripts"`        | 적용: 현재 언어 글 디렉터리 입구입니다.                                                    | `"모든 글"`        |
+| `scriptsPath`        | string | `"/root/bash/scripts"` | 적용: 디렉터리 표시·가상 파일 접두사·초기 터미널 디렉터리이며 실제 디스크 경로는 아닙니다. | `"/home/me/notes"` |
 
 <a id="label-fields"></a>
 
@@ -85,16 +84,15 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/set
 
 ### 도구 팝업
 
-| 필드                      | 타입     | zh / en 기본값                                        | 상태·역할·제한                                                                                         | 한국어 예시 값                              |
-| ------------------------- | -------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
-| `modals.ai.title`         | string   | `"AI"`                                                | 조건부: AI 텍스트 패널 제목입니다.                                                                     | `"도구와 작업 흐름"`                        |
-| `modals.ai.lines`         | string[] | [배열 기본값](#array-defaults)의 modals.ai.lines 참조 | 조건부: 줄바꿈으로 합친 정적 일반 텍스트이며 AI를 호출하지 않습니다. 빈 배열도 빈 pre로 패널을 엽니다. | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                  | 조건부: 현재 디코더 팝업 제목이며 계속 사용합니다.                                                     | `"로컬 디코딩 도구"`                        |
-| `modals.help.title`       | string   | `"Help"`                                              | 안내 제목                                                                                              | `"사이트 기능 안내"`                        |
-| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                              | 조건부: 키보드 통계 제목이며 빈 문자열은 내장 영어로 대체합니다.                                       | `"입력 통계"`                               |
-| `modals.help.typedPrefix` | string   | `"You typed:"`                                        | 조건부: 입력 수 접두사이며 빈 문자열은 내장 영어로 대체합니다.                                         | `"입력:"`                                   |
-| `modals.help.typedSuffix` | string   | `"characters"`                                        | 조건부: 입력 수 접미사이며 빈 문자열은 내장 영어로 대체합니다.                                         | `"자"`                                      |
-| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                                | 조건부: 글 목록 팝업 제목이며 scriptsPath와 독립으로 자동 연동하지 않습니다.                           | `"글 목차"`                                 |
+| 필드                          | 타입     | zh / en 기본값                                        | 상태·역할·제한                                                                                         | 한국어 예시 값                              |
+| ----------------------------- | -------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
+| `modals.ai.title`             | string   | `"AI"`                                                | 조건부: AI 텍스트 패널 제목입니다.                                                                     | `"도구와 작업 흐름"`                        |
+| `modals.ai.lines`             | string[] | [배열 기본값](#array-defaults)의 modals.ai.lines 참조 | 조건부: 줄바꿈으로 합친 정적 일반 텍스트이며 AI를 호출하지 않습니다. 빈 배열도 빈 pre로 패널을 엽니다. | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`      | string   | `"Hacker Decryptor"`                                  | 조건부: 현재 디코더 팝업 제목이며 계속 사용합니다.                                                     | `"로컬 디코딩 도구"`                        |
+| `modals.keyboard.statsLabel`  | string   | `"Stats & Achievements"`                              | 조건부: 키보드 통계 제목                                                                               | `"입력 통계"`                               |
+| `modals.keyboard.typedPrefix` | string   | `"You typed:"`                                        | 조건부: 입력 수 접두사                                                                                 | `"입력:"`                                   |
+| `modals.keyboard.typedSuffix` | string   | `"characters"`                                        | 조건부: 입력 수 접미사                                                                                 | `"자"`                                      |
+| `modals.allScripts.title`     | string   | `"/root/bash/scripts"`                                | 조건부: 글 목록 팝업 제목이며 scriptsPath와 독립으로 자동 연동하지 않습니다.                           | `"글 목차"`                                 |
 
 <a id="effect-fields"></a>
 
@@ -115,7 +113,7 @@ DL Data를 활성화하면 About 사이드바 또는 기본 메뉴에서 열 수
 
 AI의 model·latency는 정적 표시입니다. 실제 정보로 바꾸거나 데모임을 명시하세요.
 
-도움말은 사이트 기능을 소개합니다. 키보드는 `modals.help`의 통계 문구 세 개를 일반 텍스트로 표시합니다. 비어 있으면 영어로 표시합니다.
+키보드 통계는 `modals.keyboard`의 세 문구를 일반 텍스트로 표시합니다. 빈 문자열은 빈칸으로 표시됩니다.
 
 스크롤 안내는 전체 문서 진행률입니다. 스크롤 시작 뒤 각 임계값은 초기화당 최대 한 번입니다. 읽은 단어·AI 진행이 아니며 임계값·시간 공개 설정은 없습니다. 빈 문자열로 끌 수 없습니다.
 

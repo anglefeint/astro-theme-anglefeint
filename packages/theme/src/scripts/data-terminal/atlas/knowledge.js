@@ -15,7 +15,7 @@ export function nodeId(node) {
   return node.recordId || node.id;
 }
 
-export function validateKnowledge(records, entities = [], relations = [], topics = []) {
+export function validateKnowledge(records, entities, relations, topics) {
   const ids = new Set();
   for (const node of [...records, ...entities]) {
     const id = nodeId(node);
@@ -36,7 +36,7 @@ export function recordsForNode(records, knowledge, id) {
   let changed = true;
   while (changed) {
     changed = false;
-    for (const edge of knowledge.relations || []) {
+    for (const edge of knowledge.relations) {
       if (
         ['belongs_to', 'authored_by', 'implements'].includes(edge.type) &&
         descendants.has(edge.to) &&
@@ -64,7 +64,7 @@ export function decorateRecords(records, topics, knowledge) {
       ...(topic.rootId
         ? recordsForNode(records, knowledge, topic.rootId).filter(
             (id) =>
-              !topic.recordIds?.length || records.find((record) => record.recordId === id)?.personal
+              !topic.recordIds?.length || records.find((record) => record.recordId === id).personal
           )
         : []),
     ]),
@@ -94,7 +94,7 @@ export function decorateRecords(records, topics, knowledge) {
         .map((edge) => knowledge.entities.find((entity) => entity.id === edge.to)?.label || ''),
       ...topics
         .filter((topic) =>
-          memberships.find((entry) => entry.category === topic.category)?.ids.has(record.recordId)
+          memberships.find((entry) => entry.category === topic.category).ids.has(record.recordId)
         )
         .map((topic) => topic.title || ''),
     ],

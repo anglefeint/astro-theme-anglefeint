@@ -1,5 +1,4 @@
 import { fail } from '../common.js';
-import { decodeHexBytes } from '../codecs/hex.js';
 // A deliberately bounded static ABI subset; no dynamic offsets, arrays or guessed ABI.
 const methods = {
   a9059cbb: { name: 'transfer(address,uint256)', fields: ['to', 'rawAmount'] },
@@ -21,7 +20,6 @@ export function decodeTokenCall(input) {
   if (hex.length !== 8 + method.fields.length * 64) {
     fail('length');
   }
-  decodeHexBytes(hex); // Same byte-validation primitive as the text codecs.
   const args = {};
   method.fields.forEach((field, index) => {
     const word = hex.slice(8 + index * 64, 8 + (index + 1) * 64);

@@ -129,7 +129,7 @@ function createLoop(surface, motion, frames, fps) {
   }
   function draw(now) {
     motion.animationId = null;
-    if (!motion.running || motion.disposed) {
+    if (!motion.running) {
       return;
     }
     if (motion.lastFrameTime && now - motion.lastFrameTime < frameIntervalMs) {
@@ -149,7 +149,7 @@ function createLoop(surface, motion, frames, fps) {
     paint(surface, dt);
     frames.forEach((callback) => callback(now));
     // A subscriber may have paused and resumed during this frame.
-    if (motion.running && !motion.disposed && motion.animationId === null) {
+    if (motion.running && motion.animationId === null) {
       motion.animationId = window.requestAnimationFrame(draw);
     }
   }
@@ -162,7 +162,7 @@ function randomChar() {
 
 function resize(surface) {
   const { canvas, sizing, heads, headStyles } = surface;
-  const dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
+  const dpr = Math.min(MAX_DPR, window.devicePixelRatio);
   const rect = sizing === 'viewport' ? null : canvas.getBoundingClientRect();
   const w = rect ? rect.width : window.innerWidth;
   const h = rect ? rect.height : window.innerHeight;
@@ -212,7 +212,7 @@ function rebuildColumns({ width, height, cols, headStyles }) {
     const head = {
       pixelGrid: { xStep: layer.spacing, xOffset: layer.size === 32 ? 45 : 0, yStep: layer.size },
       font,
-      color: `rgba(216, 255, 229, ${Math.min(1, layer.brightness)})`,
+      color: `rgba(216, 255, 229, ${layer.brightness})`,
       glow: layer.glow,
     };
     headStyles.push(head);
@@ -225,7 +225,7 @@ function rebuildColumns({ width, height, cols, headStyles }) {
       if (!styles) {
         styles = Array.from({ length: trail }, (_, j) => {
           const opacity = j === 0 ? 1 : 0.2 + 0.6 * (1 - j / trail);
-          const alpha = Math.min(1, opacity * layer.brightness);
+          const alpha = opacity * layer.brightness;
           return j === 0 ? `rgba(216, 255, 229, ${alpha})` : `rgba(0, 255, 65, ${alpha})`;
         });
         stylesByTrail.set(trail, styles);
@@ -252,7 +252,7 @@ function paint({ ctx, cols, width, height, pixelRatio, glyphBounds, heads }, dt)
   ctx.fillRect(0, 0, width, height);
   ctx.shadowColor = '#50ff90';
   let activeFont, bounds;
-  const loaded = document.fonts?.status === 'loaded';
+  const loaded = document.fonts.status === 'loaded';
   const viewport = { width, height, dpr: pixelRatio, pad: glyphPadding(0) / pixelRatio };
 
   for (let i = 0; i < cols.length; i += 1) {
@@ -289,8 +289,8 @@ function createSurface(canvas, ctx, sizing, signal) {
   });
 
   const glyphBounds = createGlyphBounds(chars);
-  document.fonts?.addEventListener?.('loading', glyphBounds.clear, { signal });
-  document.fonts?.addEventListener?.('loadingdone', glyphBounds.clear, {
+  document.fonts.addEventListener('loading', glyphBounds.clear, { signal });
+  document.fonts.addEventListener('loadingdone', glyphBounds.clear, {
     signal,
   });
 

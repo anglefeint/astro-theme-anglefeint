@@ -218,7 +218,6 @@
 .music-deck__artist,
 .music-deck__timer {
   margin: 0;
-  color: var(--music-muted);
   font-size: 0.83rem;
 }
 
@@ -275,16 +274,10 @@
   transform: translate(-50%, -50%);
 }
 
-.music-deck__progress:hover::after,
-.music-deck__progress:focus-visible::after {
+.music-deck__progress:hover::after::after {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.2),
     0 0 22px color-mix(in srgb, var(--music-accent) 56%, transparent);
-}
-
-.music-deck__progress:focus-visible {
-  outline: 1px solid var(--music-border-strong);
-  outline-offset: 3px;
 }
 
 .music-deck__controls,
@@ -464,7 +457,6 @@
 }
 
 .music-deck__volume input[type='range'] {
-  width: 100%;
   accent-color: var(--music-accent);
 }
 
@@ -482,7 +474,6 @@
 
 .music-deck[data-collapsed='true'] .music-deck__body {
   gap: 0.38rem;
-  padding-top: 0;
   padding-right: 0.8rem;
   padding-bottom: 0.72rem;
   padding-left: 0.8rem;
@@ -534,7 +525,6 @@
 }
 
 .music-deck[data-collapsed='true'] .music-deck__eyebrow {
-  font-size: 0.7rem;
   line-height: 1.05;
   letter-spacing: 0.16em;
   color: var(--music-text);
@@ -596,7 +586,6 @@
   }
 
   .music-deck[data-music-deck][data-collapsed='true'] .music-deck__eyebrow {
-    font-size: 0.7rem;
     letter-spacing: 0.06em;
   }
 

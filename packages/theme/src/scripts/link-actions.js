@@ -39,7 +39,7 @@ function mountLinkActions(root, scope, menu) {
   share.hidden = false;
   copy.hidden = false;
   function reset() {
-    resetFeedback({ copy, share, status, feedback }, labels);
+    resetFeedback({ copy, status, feedback }, labels);
   }
   async function copyLink(button) {
     try {
@@ -98,11 +98,8 @@ function mountLinkActions(root, scope, menu) {
   });
 }
 
-function resetFeedback({ copy, share, status, feedback }, labels) {
-  for (const [button, label] of [
-    [copy, labels.copy],
-    [share, labels.share],
-  ]) {
+function resetFeedback({ copy, status, feedback }, labels) {
+  for (const [button, label] of [[copy, labels.copy]]) {
     button.removeAttribute('data-copied');
     button.title = label;
     button.setAttribute('aria-label', label);

@@ -7,6 +7,6 @@ export async function demoDlData() {
     fileURLToPath(new URL('../../src/site.config.ts', import.meta.url))
   );
   const { topics } = THEME_CONFIG.theme.dlData;
-  const { atlas, records, knowledge } = expandTopics(topics);
-  return { topics: atlas, records, knowledge: knowledge[0], registry: topics };
+  const { atlas, records } = expandTopics(topics);
+  return { topics: atlas, records, registry: topics };
 }

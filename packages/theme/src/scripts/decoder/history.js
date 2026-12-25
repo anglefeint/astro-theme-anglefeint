@@ -8,13 +8,7 @@ export function renderDecoderHistory(
   { labels, pageLabels, formatName, onBack, signal }
 ) {
   const scope = createEffectScope('decoder-history');
-  if (signal?.aborted) {
-    scope.dispose();
-    return scope.dispose;
-  }
-  if (signal) {
-    scope.listen(signal, 'abort', scope.dispose, { once: true });
-  }
+  scope.listen(signal, 'abort', scope.dispose, { once: true });
   const doc = root.ownerDocument;
   root.replaceChildren();
   records.forEach((record, index) => {

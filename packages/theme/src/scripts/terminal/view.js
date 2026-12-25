@@ -1,11 +1,7 @@
 import { createFrameTask } from '../effects/frame-task.js';
 
-export function connectView(
-  state,
-  renderer,
-  { interactive, acceptsWheel = () => true, inputElement, labels, ownSignal }
-) {
-  const syncWheel = wheelListener(state, draw, { interactive, acceptsWheel, ownSignal });
+export function connectView(state, renderer, { acceptsWheel, inputElement, labels, ownSignal }) {
+  const syncWheel = wheelListener(state, draw, { acceptsWheel, ownSignal });
   function draw() {
     if (!state.disposed) {
       state.maxScroll = renderer.draw({
@@ -20,15 +16,15 @@ export function connectView(
     }
   }
 
-  const sizing = observeSize(state, renderer, { draw, syncWheel, ownSignal });
+  const sizing = observeSize(state, renderer, { syncWheel, ownSignal });
   function setFocused(value) {
     if (state.disposed) {
       return;
     }
-    state.focused = interactive && Boolean(value);
+    state.focused = Boolean(value);
     if (state.focused) {
-      inputElement?.focus({ preventScroll: true });
-    } else if (inputElement && document.activeElement === inputElement) {
+      inputElement.focus({ preventScroll: true });
+    } else if (document.activeElement === inputElement) {
       inputElement.blur();
     }
     syncWheel();
@@ -51,16 +47,14 @@ export function connectView(
     draw,
     syncWheel,
     setFocused,
-    resize: sizing.resize,
     scheduleResize: sizing.scheduleResize,
     dispose() {
-      syncWheel();
       sizing.dispose();
     },
   };
 }
 
-function wheelListener(state, draw, { interactive, acceptsWheel, ownSignal }) {
+function wheelListener(state, draw, { acceptsWheel, ownSignal }) {
   let wheelListening = false;
   const wheelOptions = { signal: ownSignal, passive: false };
   function onWheel(event) {
@@ -82,12 +76,7 @@ function wheelListener(state, draw, { interactive, acceptsWheel, ownSignal }) {
   }
   function syncWheel() {
     const needed =
-      interactive &&
-      state.focused &&
-      !state.reader &&
-      state.maxScroll > 0 &&
-      !state.disposed &&
-      !document.hidden;
+      state.focused && !state.reader && state.maxScroll > 0 && !state.disposed && !document.hidden;
     if (needed === wheelListening) {
       return;
     }
@@ -102,7 +91,7 @@ function wheelListener(state, draw, { interactive, acceptsWheel, ownSignal }) {
   return syncWheel;
 }
 
-function observeSize(state, renderer, { draw, syncWheel, ownSignal }) {
+function observeSize(state, renderer, { syncWheel, ownSignal }) {
   let pendingPadding;
   const resizeTask = createFrameTask(() => {
     const next = pendingPadding;
@@ -122,26 +111,21 @@ function observeSize(state, renderer, { draw, syncWheel, ownSignal }) {
     if (state.disposed) {
       return;
     }
-    if (renderer.resize(nextPadding)) {
-      draw();
-    } else {
-      state.maxScroll = renderer.maxScroll;
-    }
+    renderer.resize(nextPadding);
+    state.maxScroll = renderer.maxScroll;
     syncWheel();
   }
 
-  const observer =
-    typeof ResizeObserver === 'function' ? new ResizeObserver(() => scheduleResize()) : null;
-  observer?.observe(renderer.root);
+  const observer = new ResizeObserver(() => scheduleResize());
+  observer.observe(renderer.root);
   window.addEventListener('resize', () => scheduleResize(), { signal: ownSignal, passive: true });
 
   return {
-    resize,
     scheduleResize,
     dispose() {
       resizeTask.dispose();
       pendingPadding = undefined;
-      observer?.disconnect();
+      observer.disconnect();
     },
   };
 }

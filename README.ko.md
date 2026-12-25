@@ -213,6 +213,7 @@ npm run preview
 | 블로그 목록 | Cyberpunk            |
 | 글 상세     | AI                   |
 | About       | Hacker               |
+| Help        | Night Express        |
 | Decoder Lab | Cypherpunk           |
 | Fragments   | StarCraft: Brood War |
 

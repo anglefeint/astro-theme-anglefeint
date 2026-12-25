@@ -36,7 +36,7 @@ export function parseVerifyArgs(argv) {
   return result;
 }
 
-export function verifyRelease(options, { capture, destination, log, onFailure } = {}) {
+export function verifyRelease(options, { capture, destination, log, onFailure }) {
   return verifyPublishedPackage({
     name: '@anglefeint/astro-theme',
     version: options.version,
@@ -55,7 +55,7 @@ export function verifyRelease(options, { capture, destination, log, onFailure } 
 }
 
 function validateIdentityOptions(result) {
-  if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(result.version ?? '')) {
+  if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(result.version)) {
     throw new Error('--version must be an explicit exact version');
   }
   if (!/^[a-zA-Z][0-9A-Za-z._-]*$/.test(result.tag)) {

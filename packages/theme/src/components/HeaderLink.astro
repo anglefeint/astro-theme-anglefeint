@@ -20,10 +20,7 @@ const pathname = normalize(stripBasePath(Astro.url.pathname));
 const target = normalize(String(href ?? '/'));
 const targetDepth = target.split('/').filter(Boolean).length;
 const isSectionLink = targetDepth >= 2;
-const isActive =
-  target === '/'
-    ? pathname === '/'
-    : pathname === target || (isSectionLink && pathname.startsWith(`${target}/`));
+const isActive = pathname === target || (isSectionLink && pathname.startsWith(`${target}/`));
 ---
 
 <a href={href} class:list={[className, { active: isActive }]} {...props}>

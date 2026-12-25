@@ -13,7 +13,6 @@ export function playPassage({
   palette = 'matrix',
   explore = false,
   reduced = false,
-  onComplete,
   container,
   mode = 'full',
 }) {
@@ -39,7 +38,7 @@ export function playPassage({
     state.closed = true;
     listeners.abort();
     cancelAnimationFrame(state.frame);
-    state.draw?.dispose?.();
+    state.draw?.dispose();
     if (inline && state.draw) {
       canvas.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext();
     }
@@ -62,7 +61,7 @@ export function playPassage({
       overlay.focus({ preventScroll: true });
     }
 
-    const options = { container, inline, mode, overlay, canvas, explore, staticMotion, onComplete };
+    const options = { container, inline, mode, overlay, canvas, explore, staticMotion };
     const clock = createClock(state, options);
     const travel = createTravel(state, options, clock);
     const sync = frameLoop(state, options, clock, travel);
@@ -194,11 +193,10 @@ function createTravel(state, { mode, container, overlay, staticMotion }, { clock
 
 function frameLoop(
   state,
-  { explore, mode, overlay, staticMotion, onComplete },
+  { mode, overlay, staticMotion },
   { start, progressAt, clockNow },
   { finishTravel }
 ) {
-  const persistent = explore || mode !== 'full';
   let last = -Infinity,
     completed = false;
   function drawFrame(progress, elapsed) {
@@ -223,9 +221,8 @@ function frameLoop(
       completed = true;
       overlay.dataset.playback = 'idle';
       overlay.dataset.view = 'oracle';
-      onComplete?.();
     }
-    if (!state.closed && (persistent || !completed)) {
+    if (!state.closed) {
       state.frame = requestAnimationFrame(tick);
     }
   }
@@ -253,9 +250,7 @@ function frameLoop(
         state.pausedDuration += now - state.pausedAt;
       }
       state.pausedAt = 0;
-      if (persistent || !completed) {
-        state.frame = requestAnimationFrame(tick);
-      }
+      state.frame = requestAnimationFrame(tick);
     }
   }
   return sync;

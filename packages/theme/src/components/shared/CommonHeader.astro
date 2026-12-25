@@ -1,6 +1,5 @@
 ---
 import { SITE_TITLE } from '@anglefeint/site-config/site';
-import { SOCIAL_LINKS } from '@anglefeint/site-config/social';
 import { THEME } from '@anglefeint/site-config/theme';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import FrontierMenu from './FrontierMenu.astro';
@@ -37,7 +36,7 @@ interface Props {
   };
 }
 
-const props = Astro.props as Props;
+const props = Astro.props;
 const locale: Locale = props.locale && isLocale(props.locale) ? props.locale : DEFAULT_LOCALE;
 const labels = {
   home: props.labels?.home ?? 'Home',
@@ -94,6 +93,9 @@ const frontierItems = [
   ...(THEME.dlData.enabled
     ? [{ label: 'DL Data', href: alternatePathForLocale(locale, '/dldata/') }]
     : []),
+  ...(THEME.enableHelpPage
+    ? [{ label: 'Help', href: alternatePathForLocale(locale, '/help/') }]
+    : []),
   ...(showAbout
     ? [
         {
@@ -107,8 +109,7 @@ const frontierItems = [
 const currentSubpath = stripLocaleFromPath(Astro.url.pathname, locale);
 const homeHref = props.homeHref ?? alternatePathForLocale(locale, '/');
 // Preserve the current route unless About is disabled. Explicit translations win.
-const sectionSubpath =
-  currentSubpath.startsWith('/about') && !showAbout ? '/' : currentSubpath || '/';
+const sectionSubpath = currentSubpath.startsWith('/about') && !showAbout ? '/' : currentSubpath;
 const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
   locale: targetLocale,
   label: ENABLED_LOCALE_LABELS[targetLocale],
@@ -189,7 +190,7 @@ const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
           <span class="nav-status-text">{labels.status}</span>
         </div>
         <div class="social-menu-wrap">
-          <SocialMenu links={SOCIAL_LINKS} tone="header" gap="0.6rem" />
+          <SocialMenu />
         </div>
       </div>
     </div>
@@ -239,8 +240,7 @@ const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
     font-size: 1em;
   }
 
-  h2 a,
-  h2 a.active {
+  h2 a {
     text-decoration: none;
     color: var(--chrome-link, rgb(var(--text)));
     border-bottom: none;
@@ -292,8 +292,6 @@ const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
   }
   .social-links {
     display: flex;
-  }
-  .social-links {
     align-items: center;
     gap: 0.4rem;
     position: relative;
@@ -389,7 +387,6 @@ const localeOptions = ENABLED_LOCALES.map((targetLocale) => ({
     }
     .nav-right {
       grid-column: 2;
-      justify-self: end;
     }
     .social-links > :global(.lang-switcher) {
       display: none;

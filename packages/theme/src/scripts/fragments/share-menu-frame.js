@@ -122,7 +122,6 @@ function createDefinitions(doc, svg, clipId) {
   const defs = doc.createElementNS(namespace, 'defs');
   const clip = doc.createElementNS(namespace, 'clipPath');
   clip.setAttribute('id', clipId);
-  clip.setAttribute('clipPathUnits', 'userSpaceOnUse');
   const mask = doc.createElementNS(namespace, 'path');
   mask.setAttribute('d', contour(outer) + contour(inner));
   mask.setAttribute('clip-rule', 'evenodd');
@@ -131,9 +130,6 @@ function createDefinitions(doc, svg, clipId) {
   for (const [name, stops] of gradients) {
     const gradient = doc.createElementNS(namespace, 'linearGradient');
     gradient.setAttribute('id', `${clipId}-${name}`);
-    gradient.setAttribute('x1', '0%');
-    gradient.setAttribute('y1', '0%');
-    gradient.setAttribute('x2', '100%');
     gradient.setAttribute('y2', '100%');
     for (const [offset, tone] of stops) {
       const stop = doc.createElementNS(namespace, 'stop');

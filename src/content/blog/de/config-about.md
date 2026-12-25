@@ -62,7 +62,6 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 | `sidebar.dlData`     | string | `"DL Data"`            | Wirksam: DL-Data-Knopf und zugänglicher Name, keine Funktionsänderung                              | `"Datenübersicht"`    |
 | `sidebar.ai`         | string | `"AI"`                 | Wirksam: AI-Knopf und zugänglicher Name                                                            | `"Meine Werkzeuge"`   |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | Wirksam: Decoder-Einstieg, keine internen Werkzeugtexte                                            | `"Decoder-Werkzeuge"` |
-| `sidebar.help`       | string | `"Help"`               | Website-Hilfe                                                                                      | `"Website-Hilfe"`     |
 | `sidebar.allScripts` | string | `"All Scripts"`        | Wirksam: Verzeichnis aktueller Sprachartikel                                                       | `"Alle Artikel"`      |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | Wirksam: sichtbarer Verzeichnispfad, virtueller Präfix und Startordner, kein Server-/Laufwerkspfad | `"/home/me/notes"`    |
 
@@ -85,16 +84,15 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 
 ### Werkzeugdialoge
 
-| Feld                      | Typ      | Standard zh/en                                          | Status, Wirkung und Grenzen                                                                    | Beispiel                                    |
-| ------------------------- | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.ai.title`         | string   | `"AI"`                                                  | Bedingt: KI-Textpanel-Titel                                                                    | `"Werkzeuge und Arbeitsabläufe"`            |
-| `modals.ai.lines`         | string[] | modals.ai.lines unter [Array-Vorgaben](#array-defaults) | Bedingt: statischer Klartext zeilenweise, keine KI. [] ergibt leeres pre, Panel bleibt öffnbar | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                    | Bedingt: aktueller Decoder-Dialogtitel, weiterhin verwendet                                    | `"Lokaler Decoder"`                         |
-| `modals.help.title`       | string   | `"Help"`                                                | Titel der Hilfe                                                                                | `"Website-Hilfe"`                           |
-| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                                | Bedingt: Statistiküberschrift, leer fällt auf Englisch zurück                                  | `"Eingabestatistik"`                        |
-| `modals.help.typedPrefix` | string   | `"You typed:"`                                          | Bedingt: Eingabezählpräfix, leer fällt auf Englisch zurück                                     | `"Eingegeben:"`                             |
-| `modals.help.typedSuffix` | string   | `"characters"`                                          | Bedingt: Eingabezählsuffix, leer fällt auf Englisch zurück                                     | `"Zeichen"`                                 |
-| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                                  | Bedingt: Artikeldialog-Titel unabhängig von scriptsPath, kein automatisches Mitändern          | `"Artikelverzeichnis"`                      |
+| Feld                          | Typ      | Standard zh/en                                          | Status, Wirkung und Grenzen                                                                    | Beispiel                                    |
+| ----------------------------- | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`             | string   | `"AI"`                                                  | Bedingt: KI-Textpanel-Titel                                                                    | `"Werkzeuge und Arbeitsabläufe"`            |
+| `modals.ai.lines`             | string[] | modals.ai.lines unter [Array-Vorgaben](#array-defaults) | Bedingt: statischer Klartext zeilenweise, keine KI. [] ergibt leeres pre, Panel bleibt öffnbar | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`      | string   | `"Hacker Decryptor"`                                    | Bedingt: aktueller Decoder-Dialogtitel, weiterhin verwendet                                    | `"Lokaler Decoder"`                         |
+| `modals.keyboard.statsLabel`  | string   | `"Stats & Achievements"`                                | Bedingt: Statistiküberschrift                                                                  | `"Eingabestatistik"`                        |
+| `modals.keyboard.typedPrefix` | string   | `"You typed:"`                                          | Bedingt: Eingabezählpräfix                                                                     | `"Eingegeben:"`                             |
+| `modals.keyboard.typedSuffix` | string   | `"characters"`                                          | Bedingt: Eingabezählsuffix                                                                     | `"Zeichen"`                                 |
+| `modals.allScripts.title`     | string   | `"/root/bash/scripts"`                                  | Bedingt: Artikeldialog-Titel unabhängig von scriptsPath, kein automatisches Mitändern          | `"Artikelverzeichnis"`                      |
 
 <a id="effect-fields"></a>
 
@@ -115,7 +113,7 @@ Wenn DL Data aktiviert ist, öffnest du es über die Seitenleiste von About oder
 
 model/latency im KI-Panel bleiben statisch. Ersetze sie durch tatsächliche Angaben oder kennzeichne sie als Demo.
 
-Die Hilfe erklärt die Website. Die Tastatur verwendet die drei Statistiktexte aus `modals.help` als Klartext. Bei leeren Feldern gilt Englisch.
+Die Tastaturstatistik zeigt die drei Texte aus `modals.keyboard` an. Leere Zeichenfolgen bleiben leer.
 
 Scrollhinweise folgen dem gesamten Dokumentfortschritt. Nach Scrollbeginn erscheint jede Schwelle höchstens einmal pro Initialisierung. Keine gelesenen Wörter oder KI-Verarbeitung. Keine öffentlichen Schwellen-/Dauerfelder; leer deaktiviert Hinweise nicht.
 

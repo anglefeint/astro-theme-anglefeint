@@ -1,5 +1,5 @@
 // Shared window behavior: no decoder, keyboard, Oracle or tool-specific dependencies.
-export function createWindowController(overlay, { onClose = () => {} } = {}) {
+export function createWindowController(overlay, { onClose }) {
   const listeners = new AbortController(),
     { signal } = listeners;
   const modal = overlay.querySelector('[role="dialog"]');
@@ -34,12 +34,12 @@ export function createWindowController(overlay, { onClose = () => {} } = {}) {
   overlay
     .querySelectorAll('[data-window-close], .hacker-modal-close')
     .forEach((button) => button.addEventListener('click', close, { signal }));
-  collapse?.addEventListener(
+  collapse.addEventListener(
     'click',
     () => setState(!body.hidden, modal.classList.contains('is-expanded')),
     { signal }
   );
-  expand?.addEventListener(
+  expand.addEventListener(
     'click',
     () => setState(false, !modal.classList.contains('is-expanded')),
     { signal }
@@ -54,10 +54,8 @@ export function createWindowController(overlay, { onClose = () => {} } = {}) {
     { signal }
   );
   bindKeyboard(overlay, close, signal);
-  window.addEventListener('pagehide', close, { signal });
   return {
     open,
-    close,
     dispose() {
       close();
       listeners.abort();
@@ -114,14 +112,11 @@ function createStateUpdater(overlay, { modal, body, collapse, expand }) {
       [collapse, collapsed],
       [expand, expanded],
     ]) {
-      if (!button) {
-        continue;
-      }
       const label = active ? button.dataset.restoreLabel : button.dataset.label;
       button.setAttribute('aria-label', label);
       button.title = label;
     }
-    collapse?.setAttribute('aria-expanded', String(!collapsed));
-    expand?.setAttribute('aria-pressed', String(expanded));
+    collapse.setAttribute('aria-expanded', String(!collapsed));
+    expand.setAttribute('aria-pressed', String(expanded));
   };
 }

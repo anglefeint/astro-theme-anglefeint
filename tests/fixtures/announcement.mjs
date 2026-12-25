@@ -1,10 +1,10 @@
 export const source = 'a'.repeat(40),
   tree = 'b'.repeat(40);
 export function announcementFixture({
-  tag = false,
-  local = false,
-  localWrong = false,
-  existing = false,
+  tag,
+  local,
+  localWrong,
+  existing,
   lookupError,
   verifyError,
 } = {}) {

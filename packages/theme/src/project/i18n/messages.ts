@@ -5,14 +5,11 @@ import { DEFAULT_MESSAGES } from '../../i18n/messages';
 import { deepMerge } from '@anglefeint/astro-theme/utils/merge';
 import { I18N, getLocaleConfig, getLocaleResolutionChain, type Locale } from './runtime.ts';
 
-const BUILTIN_MESSAGES = DEFAULT_MESSAGES as Record<string, Messages>;
-
 export function getMessages(locale: Locale): Messages {
-  const fallbackChain = [...getLocaleResolutionChain(locale)].reverse();
-  let resolved = deepMerge(DEFAULT_MESSAGES.en, {});
+  let resolved = DEFAULT_MESSAGES.en;
 
-  for (const code of fallbackChain) {
-    const builtinMessages = BUILTIN_MESSAGES[code];
+  for (const code of getLocaleResolutionChain(locale).reverse()) {
+    const builtinMessages = DEFAULT_MESSAGES[code];
     if (builtinMessages) {
       resolved = deepMerge(resolved, builtinMessages);
     }

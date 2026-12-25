@@ -65,7 +65,7 @@ export async function writeExports(dir, outputs, previous) {
     const filename = outputPath(dir, relative);
     await mkdir(path.dirname(filename), { recursive: true });
     // Keep Markdown fences and index headings at the start of UTF-8 exports.
-    await writeFile(filename, text, 'utf8');
+    await writeFile(filename, text);
   }
 }
 
@@ -82,8 +82,7 @@ export async function saveManifest(dir, manifestPath, outputs) {
     await mkdir(path.dirname(manifestPath), { recursive: true });
     await writeFile(
       manifestPath,
-      JSON.stringify({ dir: path.resolve(dir), files: [...outputs.keys()] }),
-      'utf8'
+      JSON.stringify({ dir: path.resolve(dir), files: [...outputs.keys()] })
     );
   }
 }

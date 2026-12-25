@@ -8,8 +8,7 @@ export function createTitleReveal(target, prefersReducedMotion) {
   }
 
   function revealTitle(title) {
-    stopTitleReveal();
-    resolvedTitle = String(title ?? '');
+    resolvedTitle = title;
     target.textContent = resolvedTitle;
     if (
       prefersReducedMotion ||

@@ -4,10 +4,6 @@ for (const root of document.querySelectorAll('[data-search]')) {
 }
 
 function mountSearch(root) {
-  if (root.dataset.ready) {
-    return;
-  }
-  root.dataset.ready = 'true';
   const labels = JSON.parse(root.dataset.labels);
   const dialog = root.querySelector('dialog');
   const trigger = root.querySelector('[data-search-open]');
@@ -132,7 +128,6 @@ function searchSession({ input, results, status, retry, more, labels }) {
     if (!term || ticket !== revision) {
       return;
     }
-    status.textContent = labels.loading;
     try {
       const found = await searchSite(term);
       if (ticket !== revision) {

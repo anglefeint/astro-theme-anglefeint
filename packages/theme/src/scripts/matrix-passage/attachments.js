@@ -1,5 +1,4 @@
-import { fastUnit } from '../../utils/random/index.js';
-export function buildAttachments({ curveTube, coupling }, dimensions, random = fastUnit) {
+export function buildAttachments({ curveTube, coupling }, dimensions, random) {
   const { top, half } = dimensions;
   // Loose cable bundles live mainly on the left, with unequal loops and dangling ends.
   for (const depth of [3.4]) {

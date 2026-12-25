@@ -60,7 +60,7 @@ function listenForCopy(scope, code, labels, { button, status }) {
     status.textContent = '';
     button.classList.remove('is-copied');
     try {
-      await navigator.clipboard.writeText(code.textContent ?? '');
+      await navigator.clipboard.writeText(code.textContent);
       if (scope.disposed) {
         return;
       }

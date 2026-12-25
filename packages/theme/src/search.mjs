@@ -19,7 +19,7 @@ export async function writeSearchIndex(index, outputPath) {
   if (!entryFile) {
     throw new Error('Pagefind did not return pagefind-entry.json.');
   }
-  const entry = JSON.parse(Buffer.from(entryFile.content).toString('utf8'));
+  const entry = JSON.parse(Buffer.from(entryFile.content).toString());
   // addDirectory.page_count counts scanned files, including excluded pages.
   const languages = Object.keys(entry.languages);
   const count = Object.values(entry.languages).reduce(

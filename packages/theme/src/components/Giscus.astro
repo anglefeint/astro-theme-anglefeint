@@ -1,7 +1,7 @@
 ---
 import { giscusConfig, type GiscusComments } from '../utils/comments';
 type Props = { comments: GiscusComments; resolvedLocale: string; deferred?: boolean };
-const { comments, resolvedLocale, deferred = false } = Astro.props;
+const { comments, resolvedLocale, deferred } = Astro.props;
 const config = giscusConfig(comments, resolvedLocale, deferred);
 const payload = JSON.stringify(config).replace(/</g, '\\u003c');
 const attributes = {

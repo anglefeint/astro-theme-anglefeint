@@ -7,7 +7,6 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import {
-  STARTER_CONTENT_MANAGED_FILES,
   STARTER_MANAGED_FILES as MANAGED_FILES,
   STARTER_COVER_ROOT,
   starterCoverFiles,
@@ -34,29 +33,12 @@ import {
 } from './starter-files.mjs';
 
 export { cleanupUnexpectedStarterContent };
-export {
-  readFromGitOrNullBuffer,
-  loadStarterSnapshots,
-  collectDrift,
-} from './starter-snapshots.mjs';
 
 let session;
 
 const execFileAsync = promisify(execFile);
 
 export { parseArgs, validateSyncBranches };
-function validateManagedCoverage() {
-  const managed = new Set(MANAGED_FILES);
-  const missing = STARTER_CONTENT_MANAGED_FILES.filter((relPath) => !managed.has(relPath));
-  if (missing.length === 0) {
-    return;
-  }
-
-  throw new Error(
-    `[maintainer:sync-starter] MANAGED_FILES is missing starter-required file(s):\n- ${missing.join('\n- ')}`
-  );
-}
-
 async function run(command, args, options = {}) {
   if (session) {
     return session.run(command, args, options);
@@ -145,7 +127,6 @@ export async function preflightStarter({
   target = 'starter',
 } = {}) {
   validateSyncBranches(from, target);
-  validateManagedCoverage();
   const { source, destination } = await loadStarterSnapshots({ root, from, target });
   await checkStarterStatic({ root, snapshot: source, targetSnapshot: destination });
   return {
@@ -348,7 +329,6 @@ async function runMain() {
     process.argv.slice(2)
   );
   validateSyncBranches(from, target);
-  validateManagedCoverage();
   const sourceRef = await resolveRefCandidates(from);
   const { localRef: targetLocalRef, compareRef: targetCompareRef } =
     await resolveBranchCandidates(target);

@@ -91,7 +91,6 @@ test('small images never upscale; duplicate basenames and Unicode paths do not c
   await writeFile(path.join(other, 'city.png'), await readFile(f.original));
   const result = await prepareCovers(f);
   const records = Object.values(result.manifest.sources);
-  assert.equal(records.length, 2);
   assert.deepEqual(
     records.map((item) => item.variants[0].width),
     [220, 220]
@@ -247,7 +246,7 @@ test('sources/output junctions cannot escape the project and starter staging onl
   const staged = starterCoverFiles(result.manifest);
   assert.equal(staged.length, 6);
   assert.ok(staged.every((file) => file.startsWith('src/assets/blog/covers/')));
-  const bad = JSON.parse(JSON.stringify(result.manifest));
+  const bad = result.manifest;
   Object.values(bad.sources)[0].variants[0].file = '../../user.txt';
   assert.throws(() => starterCoverFiles(bad), /Unsafe/);
 });

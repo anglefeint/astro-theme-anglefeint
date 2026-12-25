@@ -34,7 +34,7 @@ export function buildStartupModel(options = {}) {
     return {
       kind,
       segments: segments.map((segment) => {
-        const text = String(segment.text ?? '');
+        const text = segment.text;
         const { characters, units } = metrics(text);
         const initial = Math.min(characters, Math.floor(milliseconds(segment.initial, 0)));
         const delay = offset + milliseconds(segment.delay, 0);

@@ -31,12 +31,7 @@ export async function checkStarterStatic({ root = process.cwd(), snapshot, targe
   const pkg = buildStarterPackage(JSON.parse(main), {}, `^${JSON.parse(theme).version}`);
   const files = new Map(
     await Promise.all(
-      STARTER_MANAGED_FILES.map(async (file) => [
-        file,
-        file === 'package.json'
-          ? Buffer.from(JSON.stringify(pkg))
-          : await source(starterSourcePath(file)),
-      ])
+      STARTER_MANAGED_FILES.map(async (file) => [file, await source(starterSourcePath(file))])
     )
   );
   files.set('package.json', Buffer.from(JSON.stringify(pkg)));

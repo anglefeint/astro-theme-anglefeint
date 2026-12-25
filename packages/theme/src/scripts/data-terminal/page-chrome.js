@@ -78,10 +78,10 @@ export function mountDataChrome(root, location) {
     );
   }
   size();
-  const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(size);
+  const observer = new ResizeObserver(size);
   for (const element of [root, titleBar, functionBar, glass]) {
     if (element) {
-      observer?.observe(element);
+      observer.observe(element);
     }
   }
   viewport?.addEventListener('scroll', size, { passive: true });
@@ -89,7 +89,7 @@ export function mountDataChrome(root, location) {
   doc.addEventListener(
     'astro:before-swap',
     () => {
-      observer?.disconnect();
+      observer.disconnect();
       viewport?.removeEventListener('scroll', size);
       viewport?.removeEventListener('resize', size);
       root.removeEventListener('focusin', sync);

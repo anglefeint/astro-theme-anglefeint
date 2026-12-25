@@ -9,7 +9,7 @@ import { fragmentText, boundedExcerpt } from './fragment-text.mjs';
 export function fragmentCard(entry: CollectionEntry<'fragments'>, locale: Locale) {
   const title = entry.data.title?.trim() || '';
   const text = fragmentText(entry.rendered?.html ?? '');
-  if (!title && !text) return undefined;
+  if (!title && !text) return;
   return {
     kind: 'fragment',
     title: boundedExcerpt(title),

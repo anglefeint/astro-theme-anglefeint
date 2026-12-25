@@ -43,7 +43,7 @@ export function mountHiddenSignal(element, { text, signal } = {}) {
     return () => {};
   }
   if (text !== undefined) {
-    element.textContent = String(text);
+    element.textContent = text;
   }
   return mountHiddenSignals([element], { signal });
 }

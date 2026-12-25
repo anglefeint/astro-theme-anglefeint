@@ -10,11 +10,12 @@ import {
   validatePageSlug,
 } from './scaffold/new-page.mjs';
 
-const PAGES_ROOT = path.resolve(process.cwd(), 'src/pages/[lang]');
+const PAGES_ROOT = path.resolve('src/pages/[lang]');
 
 const reservedRoots = new Set([
   'index',
   'about',
+  'help',
   'blog',
   'tags',
   'decoder',
@@ -31,7 +32,7 @@ async function main() {
   }
 
   const { slug, theme: rawTheme } = parseNewPageArgs(process.argv);
-  const theme = String(rawTheme || '').toLowerCase();
+  const theme = rawTheme.toLowerCase();
 
   if (!slug) {
     console.error(usageNewPage());

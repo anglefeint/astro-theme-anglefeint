@@ -14,7 +14,10 @@ import {
 const nearBase = 36;
 const farBase = 92;
 
-export function createTrain(playback: { trainSeconds: number }) {
+export function createTrain(
+  playback: { trainSeconds: number },
+  boarding?: HTMLAnchorElement | null
+) {
   let photo: HTMLImageElement | undefined;
 
   return function paintTrain(
@@ -26,6 +29,7 @@ export function createTrain(playback: { trainSeconds: number }) {
     const scale = Math.max(width / harborWidth, height / harborHeight);
     const left = harborWidth - width / scale;
     if (left >= trackEnd) {
+      if (boarding) boarding.hidden = true;
       return;
     }
     if (!photo) {
@@ -38,7 +42,21 @@ export function createTrain(playback: { trainSeconds: number }) {
     }
 
     playback.trainSeconds = (playback.trainSeconds + elapsedSeconds) % departureInterval;
-    drawTrain(ctx, photo, width, height, scale, left, playback.trainSeconds);
+    const position = trainPosition(left, playback.trainSeconds);
+    if (boarding) {
+      const start = Math.max(mullionRight, left, position.near),
+        end = Math.min(trackEnd, position.far);
+      boarding.hidden = (end - start) * scale < 48;
+      if (!boarding.hidden) {
+        Object.assign(boarding.style, {
+          left: (start - left) * scale + 'px',
+          top: (height - harborHeight * scale) * 0.8 + trackY(start) * scale - 32 + 'px',
+          width: (end - start) * scale + 'px',
+          height: (trackY(end) - trackY(start)) * scale + 38 + 'px',
+        });
+      }
+    }
+    drawTrain(ctx, photo, width, height, scale, left, position);
   };
 }
 
@@ -49,9 +67,8 @@ function drawTrain(
   height: number,
   scale: number,
   left: number,
-  age: number
+  { near, far, span }: ReturnType<typeof trainPosition>
 ) {
-  const { near, far, span } = trainPosition(left, age);
   if (far <= left || near >= trackEnd) {
     return;
   }

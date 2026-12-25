@@ -6,41 +6,15 @@ html body.data-terminal-page {
   color-scheme: dark;
 }
 
-/* Static glass: a dim green screen field, fine raster lines and a soft black rim. */
-.data-terminal-page::after {
-  border-radius: 14px;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 2px, #53ff9205 2px 3px),
-    radial-gradient(ellipse at 50% 45%, transparent 64%, #0006 100%);
-  box-shadow:
-    inset 0 0 38px 8px #000b,
-    inset 0 0 2px #43b36c40;
-}
 .data-terminal-page .dt-system {
-  border: 1px solid var(--dt-line-soft);
-  border-radius: 3px;
-  background: radial-gradient(ellipse at 48% 35%, #092d171c, transparent 75%), var(--dt-bg);
-  box-shadow:
-    inset 0 0 54px #0009,
-    inset 0 0 1px #43b36c2b;
   font-family: var(--dt-font);
   letter-spacing: 0.015em;
   text-shadow: 0 0 5px #4cff8b16;
-}
-.data-terminal-page .dt-header {
-  border-bottom: 1px solid var(--dt-line);
-}
-.data-terminal-page :is(.dt-docked-panel, .dt-directory, .dt-command) {
-  border: 1px solid var(--dt-line);
-  border-radius: 2px;
-  background: #020c07;
-  box-shadow: inset 0 0 26px #0005;
 }
 .data-terminal-page .dt-panel-title {
   border: 0;
   border-bottom: 1px solid var(--dt-line);
   border-radius: 0;
-  background: linear-gradient(90deg, #06231380, #020c07 75%);
   color: var(--dt-green);
   font-family: var(--dt-font);
   font-size: 13px;
@@ -321,9 +295,6 @@ details[open] > summary .dt-branch-stem {
     outline: 2px solid Highlight;
     outline-offset: -2px;
     clip-path: none;
-  }
-  .data-terminal-page::after {
-    display: none;
   }
   .data-terminal-page .dt-system,
   .data-terminal-page

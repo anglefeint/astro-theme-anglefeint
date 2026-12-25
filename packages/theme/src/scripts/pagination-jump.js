@@ -4,19 +4,13 @@ export function bindPaginationJump(form) {
     return;
   }
 
-  const blogRoot = form.getAttribute('data-blog-root') || '/blog/';
-  const totalPages = Math.max(1, parseInt(form.getAttribute('data-total-pages') || '1', 10));
+  const blogRoot = form.getAttribute('data-blog-root');
+  const totalPages = parseInt(form.getAttribute('data-total-pages'), 10);
   const enterToGo = form.getAttribute('data-enter-to-go') !== 'false';
   const input = form.querySelector('.pagination-jump-input');
-  if (!(input instanceof HTMLInputElement)) {
-    return;
-  }
   form.setAttribute('data-pagination-jump-ready', '');
 
   function normalizeRoot(root) {
-    if (!root) {
-      return '/blog/';
-    }
     return root.endsWith('/') ? root : `${root}/`;
   }
 
@@ -26,12 +20,12 @@ export function bindPaginationJump(form) {
   }
 
   function runJump() {
-    const normalized = (input.value || '').replace(/[^\d]/g, '');
+    const normalized = input.value.replace(/[^\d]/g, '');
     const value = Number.parseInt(normalized || '1', 10);
     if (!Number.isFinite(value)) {
       return;
     }
-    const target = Math.max(1, Math.min(totalPages, Math.round(value)));
+    const target = Math.max(1, Math.min(totalPages, value));
     const href = toHref(target);
     const jump = new CustomEvent('pagination-jump', {
       detail: href,

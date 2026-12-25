@@ -15,8 +15,8 @@ export function mountAtlasPan(viewport, { signal, label }) {
         id: event.pointerId,
         x: event.clientX,
         y: event.clientY,
-        left: viewport.scrollLeft || 0,
-        top: viewport.scrollTop || 0,
+        left: viewport.scrollLeft,
+        top: viewport.scrollTop,
         moved: false,
       };
     },
@@ -35,7 +35,7 @@ export function mountAtlasPan(viewport, { signal, label }) {
       }
       if (!drag.moved) {
         drag.moved = true;
-        viewport.setPointerCapture?.(drag.id);
+        viewport.setPointerCapture(drag.id);
         viewport.setAttribute('data-panning', '');
       }
       event.preventDefault();
@@ -52,7 +52,7 @@ export function mountAtlasPan(viewport, { signal, label }) {
     const id = drag.id;
     drag = undefined;
     viewport.removeAttribute('data-panning');
-    if (viewport.hasPointerCapture?.(id)) {
+    if (viewport.hasPointerCapture(id)) {
       viewport.releasePointerCapture(id);
     }
   }
@@ -89,6 +89,6 @@ function moveWithKeyboard(event) {
     return;
   }
   event.preventDefault();
-  viewport.scrollLeft = (viewport.scrollLeft || 0) + moves[event.key][0];
+  viewport.scrollLeft = viewport.scrollLeft + moves[event.key][0];
   viewport.scrollTop += moves[event.key][1];
 }

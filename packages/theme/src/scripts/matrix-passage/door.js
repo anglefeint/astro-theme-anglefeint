@@ -1,5 +1,5 @@
 export function buildDoorFrame({ face }, dimensions, surround) {
-  const { rectangle: panel } = createFrameFaces(dimensions.end, surround?.face ?? face);
+  const { rectangle: panel } = createFrameFaces(dimensions.end, surround.face);
   const { floor, half, end, doorTop, doorHalf } = dimensions;
   const outerTop = doorTop - 0.15;
   const front = end - 0.06,

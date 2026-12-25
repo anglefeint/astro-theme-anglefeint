@@ -1,0 +1,10 @@
+---
+import { THEME } from '@anglefeint/site-config/theme';
+import { DEFAULT_LOCALE, localePath } from '@anglefeint/site-i18n/config';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV && THEME.enableHelpPage ? [{ params: { path: undefined } }] : [];
+}
+
+return Astro.redirect(localePath(DEFAULT_LOCALE, '/help/'));
+---

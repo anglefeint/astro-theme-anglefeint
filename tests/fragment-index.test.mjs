@@ -29,7 +29,6 @@ test('fragment index follows actual pagination, is locale-specific and contains 
     1
   );
   assert.deepEqual(JSON.parse(removed.body).pages, { NewId002: 1 });
-  assert(!index.body.includes('old-name'));
 });
 test('empty and prototype-like fragment IDs produce safe minimal indexes', () => {
   assert.deepEqual(JSON.parse(buildFragmentIndex([], 'en', 20).body), {

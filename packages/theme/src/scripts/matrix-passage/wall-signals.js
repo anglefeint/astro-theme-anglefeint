@@ -1,4 +1,3 @@
-import { fastUnit } from '../../utils/random/index.js';
 import { RAIN_PROFILES } from './rain-profiles.js';
 
 // Each signal occupies several glyphs and moves as a single coherent cluster.
@@ -13,7 +12,7 @@ function rainRandom(value) {
   return fract((p[0] + dot + p[1] + dot) * (p[2] + dot));
 }
 
-export function createWallSignals(random = fastUnit) {
+export function createWallSignals(random) {
   const profile = RAIN_PROFILES.corridor;
   const motion = [],
     shapes = [];
@@ -40,7 +39,7 @@ export function createWallSignals(random = fastUnit) {
   return { motion: new Float32Array(motion), shapes: new Float32Array(shapes) };
 }
 
-export function createDoorSignals(random = fastUnit) {
+export function createDoorSignals(random) {
   const profile = RAIN_PROFILES.door;
   const motion = new Float32Array(WALL_SIGNAL_COUNT * 4);
   const shapes = new Float32Array(WALL_SIGNAL_COUNT * 4);

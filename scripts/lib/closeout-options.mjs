@@ -45,7 +45,7 @@ export function parseCloseoutArgs(argv) {
 }
 
 export function validateIdentity({ version, source, starter }) {
-  if (!versionPattern.test(version ?? '') || !sha.test(source ?? '') || !sha.test(starter ?? '')) {
+  if (!versionPattern.test(version) || !sha.test(source) || !sha.test(starter)) {
     throw new Error('An exact version, npm source SHA and delivered starter SHA are required.');
   }
 }

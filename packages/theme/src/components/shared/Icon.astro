@@ -4,7 +4,7 @@ interface Props {
   name?: SocialIcon;
   size?: number;
 }
-const { name, size = 32 } = Astro.props as Props;
+const { name, size = 32 } = Astro.props;
 const path = name && Object.hasOwn(SOCIAL_ICON_PATHS, name) ? SOCIAL_ICON_PATHS[name] : undefined;
 ---
 

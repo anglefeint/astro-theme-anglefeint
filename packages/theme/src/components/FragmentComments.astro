@@ -51,7 +51,7 @@ const fragmentComments = { ...THEME.comments, theme: 'noborder_gray' };
   <div class="fragment-dialog-body" data-fragment-scroll>
     <p data-fragment-summary></p>
     <div class="fragment-connection" aria-hidden="true">
-      <div class="protoss-loading" data-signal-loading hidden aria-hidden="true">
+      <div class="protoss-loading" data-signal-loading hidden>
         <svg viewBox="0 0 300 64" width="300" height="52" preserveAspectRatio="none" fill="none">
           <defs>
             <linearGradient
@@ -271,7 +271,6 @@ const fragmentComments = { ...THEME.comments, theme: 'noborder_gray' };
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
     margin: 1.75rem 0 0.65rem;
   }
   .protoss-loading:not([hidden]) {
@@ -280,7 +279,6 @@ const fragmentComments = { ...THEME.comments, theme: 'noborder_gray' };
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
   }
   .protoss-loading svg {
     display: block;

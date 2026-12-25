@@ -163,13 +163,7 @@ function resolveCommand(cmd, args) {
 }
 
 async function cleanupTarball(tarballName) {
-  if (!tarballName) {
-    return;
-  }
   const tarballPath = path.join(repoRoot, tarballName);
-  if (!existsSync(tarballPath)) {
-    return;
-  }
 
   try {
     await rm(tarballPath, { force: true });
@@ -265,7 +259,7 @@ function parseSemver(version) {
   };
 }
 
-function verifyRegistryVersion(pkg, env, capture = runCapture) {
+function verifyRegistryVersion(pkg, env, capture) {
   const latestVersion = capture('npm', ['view', pkg.name, 'version'], { env });
 
   if (compareSemver(pkg.version, latestVersion) <= 0) {

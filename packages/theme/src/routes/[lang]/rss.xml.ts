@@ -7,7 +7,6 @@ import {
   DEFAULT_LOCALE,
   ENABLED_LOCALES,
   blogIdToSlugAnyLocale,
-  isLocale,
   localePath,
 } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
@@ -19,7 +18,7 @@ export function getStaticPaths() {
 
 export async function GET(context: APIContext) {
   const langParam = context.params.lang ?? DEFAULT_LOCALE;
-  const locale = isLocale(langParam) ? langParam : DEFAULT_LOCALE;
+  const locale = langParam;
   const messages = getMessages(locale);
   const posts = await getCollection('blog');
   const sourcePosts = postsForLocale(posts, locale);

@@ -65,9 +65,6 @@ export function initHomeEffects() {
     sync();
   }
   const controller = {
-    start: resume,
-    resume,
-    pause,
     dispose() {
       if (disposed) {
         return;
@@ -75,7 +72,6 @@ export function initHomeEffects() {
       disposed = true;
       listeners.abort();
       scope.dispose();
-      controls.length = 0;
       instances.delete(canvas);
     },
   };

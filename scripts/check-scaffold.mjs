@@ -14,10 +14,6 @@ const cliNewPage = path.join(themeRoot, 'cli-new-page.mjs');
 const cliNewPost = path.join(themeRoot, 'cli-new-post.mjs');
 
 async function runNode(scriptPath, args, cwd) {
-  await execFileAsync(process.execPath, [scriptPath, ...args], { cwd });
-}
-
-async function runNodeCapture(scriptPath, args, cwd) {
   const result = await execFileAsync(process.execPath, [scriptPath, ...args], { cwd });
   return result.stdout;
 }
@@ -45,10 +41,10 @@ async function main() {
       'utf8'
     );
 
-    const pageHelp = await runNodeCapture(cliNewPage, ['--help'], tempRoot);
+    const pageHelp = await runNode(cliNewPage, ['--help'], tempRoot);
     assert.match(pageHelp, /anglefeint-new-page <slug>/);
 
-    const postHelp = await runNodeCapture(cliNewPost, ['--help'], tempRoot);
+    const postHelp = await runNode(cliNewPost, ['--help'], tempRoot);
     assert.match(postHelp, /anglefeint-new-post <slug>/);
 
     await runNode(cliNewPage, ['scaffold-check', '--theme', 'ai'], tempRoot);

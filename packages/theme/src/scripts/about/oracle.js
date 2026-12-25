@@ -9,9 +9,6 @@ function loadPlayer() {
 
 export function initOracle(load = loadPlayer) {
   const button = document.querySelector('[data-oracle]');
-  if (!button) {
-    return;
-  }
   const listeners = new AbortController();
   let disposed = false;
   bindWarmup(button, load, listeners.signal);
@@ -101,7 +98,6 @@ function mountOverlayControls(dismiss) {
     } else if (event.key === 'Tab') {
       event.preventDefault();
       const overlay = document.querySelector('.oracle-passage');
-      const exit = overlay?.querySelector('.passage-exit');
       (document.activeElement === exit ? overlay : exit)?.focus();
     }
   }
@@ -111,7 +107,7 @@ function mountOverlayControls(dismiss) {
   exit.textContent = '×';
   exit.setAttribute(
     'aria-label',
-    document.querySelector('.hacker-modal-close')?.getAttribute('aria-label') || 'Close'
+    document.querySelector('.hacker-modal-close').getAttribute('aria-label')
   );
   exit.addEventListener('click', dismiss);
   document.querySelector('.oracle-passage')?.append(exit);

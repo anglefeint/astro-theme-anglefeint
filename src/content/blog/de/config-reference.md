@@ -16,12 +16,17 @@ Die Beispiele zeigen vollständige Pfade. Ändere im exportierten Objekt nur die
 
 - `site`, `analytics` → `src/settings/site.ts`
 - `theme` → `src/settings/theme.ts`
+- `help` → `src/settings/help.ts`
 - `theme.music` → `src/settings/music.ts`
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
 - `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
 - `aiReadableContent` → `src/site.config.ts`
+
+## Night Express
+
+Öffne Help über das Kopfmenü oder den Zug im Blogarchiv. Mit `theme.enableHelpPage` auf `false` entfallen die Seite und beide Zugänge. Reihenfolge und Links stehen in `help.stations`, Symbole in `help.controls` und die Texte jeder Sprache in `messages.help`.
 
 ## WebMCP / ARD
 
@@ -115,6 +120,10 @@ Der folgende Index folgt den öffentlichen Konfigurationstypen und enthält auch
 | `theme.socialImage.enabled`                                              | [Beitragsfunktionen](/de/blog/config-article/#feature-switches)                           |
 | `site.author`                                                            | [Website und gemeinsame Oberfläche](/de/blog/config-site-chrome/#identity)                |
 | `site.ogImage`                                                           | [Website und gemeinsame Oberfläche](/de/blog/config-site-chrome/#identity)                |
+| `theme.enableHelpPage`                                                   | [Night Express](#night-express)                                                           |
+| `help.stations`                                                          | [Night Express](#night-express)                                                           |
+| `help.controls`                                                          | [Night Express](#night-express)                                                           |
+| `i18n.locales.<locale>.messages.help`                                    | [Night Express](#night-express)                                                           |
 | `theme.enableAboutPage`                                                  | [About-Seite aktivieren](/de/blog/config-about/#page-enabled)                             |
 | `theme.footer.showCredits`                                               | [Website und gemeinsame Oberfläche](/de/blog/config-site-chrome/#footer)                  |
 | `theme.comments.enabled`                                                 | [Giscus-Kommentare](/de/blog/config-comments/#controls)                                   |
@@ -187,7 +196,6 @@ Der folgende Index folgt den öffentlichen Konfigurationstypen und enthält auch
 | `i18n.locales.<Sprachcode>.about.sidebar.dlData`                         | [About-Werkzeugeinstiege](/de/blog/config-about/#tool-fields)                             |
 | `i18n.locales.<Sprachcode>.about.sidebar.ai`                             | [About-Werkzeugeinstiege](/de/blog/config-about/#tool-fields)                             |
 | `i18n.locales.<Sprachcode>.about.sidebar.decryptor`                      | [About-Werkzeugeinstiege](/de/blog/config-about/#tool-fields)                             |
-| `i18n.locales.<Sprachcode>.about.sidebar.help`                           | [About-Werkzeugeinstiege](/de/blog/config-about/#tool-fields)                             |
 | `i18n.locales.<Sprachcode>.about.sidebar.allScripts`                     | [About-Werkzeugeinstiege](/de/blog/config-about/#tool-fields)                             |
 | `i18n.locales.<Sprachcode>.about.scriptsPath`                            | [About-Werkzeugeinstiege](/de/blog/config-about/#tool-fields)                             |
 | `i18n.locales.<Sprachcode>.about.labels.modalOutput`                     | [Allgemeine About-Texte: Status beachten](/de/blog/config-about/#label-fields)            |
@@ -201,10 +209,9 @@ Der folgende Index folgt den öffentlichen Konfigurationstypen und enthält auch
 | `i18n.locales.<Sprachcode>.about.modals.ai.title`                        | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
 | `i18n.locales.<Sprachcode>.about.modals.ai.lines`                        | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
 | `i18n.locales.<Sprachcode>.about.modals.decryptor.title`                 | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
-| `i18n.locales.<Sprachcode>.about.modals.help.title`                      | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
-| `i18n.locales.<Sprachcode>.about.modals.help.statsLabel`                 | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
-| `i18n.locales.<Sprachcode>.about.modals.help.typedPrefix`                | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
-| `i18n.locales.<Sprachcode>.about.modals.help.typedSuffix`                | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
+| `i18n.locales.<Sprachcode>.about.modals.keyboard.statsLabel`             | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
+| `i18n.locales.<Sprachcode>.about.modals.keyboard.typedPrefix`            | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
+| `i18n.locales.<Sprachcode>.about.modals.keyboard.typedSuffix`            | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
 | `i18n.locales.<Sprachcode>.about.modals.allScripts.title`                | [About-Werkzeugfenster](/de/blog/config-about/#modal-fields)                              |
 | `i18n.locales.<Sprachcode>.about.effects.backgroundLines`                | [About-Effekte: Status beachten](/de/blog/config-about/#effect-fields)                    |
 | `i18n.locales.<Sprachcode>.about.effects.scrollToasts.p30`               | [About-Effekte](/de/blog/config-about/#effect-fields)                                     |

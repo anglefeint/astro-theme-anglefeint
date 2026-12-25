@@ -1,0 +1,65 @@
+---
+import { resolveMusicTracks, type MusicTrack } from '../../utils/music';
+import type { Messages } from '../../i18n/messages';
+import Icon from './Icon.astro';
+import { THEME_CONFIG } from '@anglefeint/user-config';
+const { controls } = THEME_CONFIG.help;
+interface Props {
+  tracks: MusicTrack[];
+  labels: Messages['music'];
+}
+const { tracks, labels } = Astro.props;
+---
+
+<train-audio
+  id="train-audio"
+  hidden
+  role="group"
+  aria-label={labels.label}
+  data-tracks={JSON.stringify(resolveMusicTracks(tracks))}
+  data-labels={JSON.stringify(labels)}
+>
+  <button data-prev aria-label={labels.prev}><Icon icon={controls.prev} /></button>
+  <button data-toggle aria-label={labels.play}
+    ><Icon icon={controls.play} class="start" />
+    <Icon icon={controls.pause} class="pause" /></button
+  >
+  <button data-next aria-label={labels.next}><Icon icon={controls.next} /></button>
+  <label class="song">
+    <span></span>
+    <input type="range" aria-label={labels.progress} min="0" step="0.1" disabled />
+  </label>
+  <button data-mute aria-label={labels.mute}>
+    <Icon icon={controls.volume} class="waves" />
+    <Icon icon={controls.muted} class="muted" />
+  </button>
+  <input class="volume" type="range" min="0" max="1" step="0.01" aria-label={labels.volume} />
+  <button data-list aria-label={labels.queue} aria-expanded="false" aria-controls="train-queue"
+    ><Icon icon={controls.queue} /></button
+  >
+  <div id="train-queue" hidden>
+    {
+      tracks.map((track, index) => (
+        <button data-index={index}>
+          {track.title}
+          {track.artist && <small>{track.artist}</small>}
+        </button>
+      ))
+    }
+  </div>
+</train-audio>
+<script>
+  import { mountTrainAudio } from './train-audio.js';
+  customElements.define(
+    'train-audio',
+    class extends HTMLElement {
+      private stop?: () => void;
+      connectedCallback() {
+        this.stop = mountTrainAudio(this);
+      }
+      disconnectedCallback() {
+        this.stop?.();
+      }
+    }
+  );
+</script>

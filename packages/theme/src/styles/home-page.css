@@ -97,8 +97,6 @@
   right: 4px;
   bottom: 3px;
   z-index: 3;
-  flex: 0 0 auto;
-  align-self: flex-end;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -685,9 +683,6 @@ body.page-home .home-archive-command:is(:hover, :focus-visible) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-section-title::after {
-    animation: none;
-  }
   body.page-home .home-post-record {
     transition: none;
   }

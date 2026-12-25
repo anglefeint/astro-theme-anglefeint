@@ -15,7 +15,7 @@ export function mount(root) {
   let animation;
   let position = { x: 0, y: 0 };
   function on(target, name, handler) {
-    return target.addEventListener(name, handler, { signal: abort.signal });
+    target.addEventListener(name, handler, { signal: abort.signal });
   }
   function stop() {
     cancelAnimationFrame(frame);

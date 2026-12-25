@@ -105,7 +105,6 @@ import background from '../../assets/theme/backgrounds/harbor/workstation/backgr
   class HarborWorkstation extends HTMLElement {
     private dispose?: () => void;
     connectedCallback() {
-      if (this.dispose) return;
       const playback = { elapsedMs: 0 };
       this.dispose = bindRoomMotion(async () => {
         const { mountWorkstation } = await import('./workstation-motion');
@@ -114,7 +113,6 @@ import background from '../../assets/theme/backgrounds/harbor/workstation/backgr
     }
     disconnectedCallback() {
       this.dispose?.();
-      this.dispose = undefined;
     }
   }
   if (!customElements.get('harbor-workstation'))

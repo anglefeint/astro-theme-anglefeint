@@ -17,12 +17,6 @@ body.data-terminal-page {
 .data-terminal-page :is(button, summary) {
   cursor: pointer;
 }
-.data-terminal-page::after {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-}
 .dt-system {
   --dt-safe-top: 84px;
   display: grid;
@@ -33,24 +27,13 @@ body.data-terminal-page {
   height: 100%;
   min-height: 0;
   margin: 0;
-  padding: 12px 14px 10px;
 }
 .dt-header {
   display: flex;
   align-items: center;
-  gap: 20px;
-  min-height: 0;
-  padding: 2px 12px 10px;
-}
-.dt-return {
-  grid-column: 3;
-  padding: 8px 4px;
-  white-space: nowrap;
 }
 .dt-workspace {
   display: grid;
-  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
-  gap: 12px;
   min-height: 0;
   overflow: hidden;
 }
@@ -66,7 +49,6 @@ body.data-terminal-page {
   --dt-icon-gap: 8px;
   overflow: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 .dt-directory summary,
 .dt-directory li a {
@@ -173,7 +155,6 @@ body.data-terminal-page {
   min-width: 0;
   gap: 5px;
   overflow-x: auto;
-  scrollbar-width: thin;
 }
 .dt-source-tab {
   display: flex;
@@ -329,38 +310,9 @@ body.data-terminal-page {
 .dt-function-bar button:disabled {
   cursor: default;
 }
-@media (max-width: 900px) {
-  .dt-workspace {
-    grid-template-columns: minmax(190px, 225px) minmax(0, 1fr);
-  }
-  .dt-header {
-    gap: 12px;
-    padding-inline: 6px;
-  }
-}
 @media (max-width: 720px) {
   .dt-system {
     --dt-safe-top: 144px;
-    padding: 7px 7px max(7px, env(safe-area-inset-bottom));
-    gap: 7px;
-  }
-  .dt-header {
-    gap: 0 10px;
-    min-height: 0;
-    padding: 2px 5px 7px;
-  }
-  .dt-return {
-    grid-column: 2;
-    display: block;
-    max-width: 46vw;
-    min-height: 44px;
-    padding-block: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .dt-workspace {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
     gap: 7px;
   }
   .dt-directory {
@@ -396,19 +348,6 @@ body.data-terminal-page {
     padding: 2px 3px;
     min-height: 44px;
   }
-  .dt-function-bar kbd {
-    padding: 0 3px;
-  }
-}
-@media (max-width: 360px) {
-  .dt-function-bar button {
-    gap: 3px;
-  }
-}
-@media (forced-colors: active) {
-  .data-terminal-page::after {
-    display: none;
-  }
 }
 .dt-system[data-terminal-reading] .dt-function-bar nav {
   display: none;
@@ -431,7 +370,6 @@ body.data-terminal-page {
 .dt-file-list {
   overflow: auto;
   min-width: 0;
-  scrollbar-width: thin;
 }
 .dt-file-dirs button {
   display: block;
@@ -705,7 +643,6 @@ body.data-terminal-page {
 .dt-atlas-graph-viewport {
   overflow: auto;
   min-height: 0;
-  scrollbar-width: thin;
 }
 .dt-atlas-graph-viewport .dt-atlas-network {
   display: block;
@@ -718,7 +655,6 @@ body.data-terminal-page {
 }
 .dt-atlas-graph-viewport .dt-atlas-network .dt-relation-node {
   position: absolute;
-  width: 166px;
   min-height: 60px;
   transform: translate(-50%, -50%);
 }
@@ -734,7 +670,6 @@ body.data-terminal-page {
   min-height: 0;
   margin: 0;
   padding: 14px 18px;
-  scrollbar-width: thin;
 }
 .dt-atlas-timeline li {
   position: relative;
@@ -783,7 +718,6 @@ body.data-terminal-page {
   min-height: 0;
   overflow: auto;
   padding: 12px 14px;
-  scrollbar-width: thin;
 }
 .dt-atlas-tree ul {
   margin: 0;
@@ -854,11 +788,9 @@ body.data-terminal-page {
 .dt-atlas .dt-explorer-footer {
   max-height: 140px;
   overflow: auto;
-  scrollbar-width: thin;
 }
 @media (min-width: 721px) and (max-width: 1100px) {
   .dt-workspace {
-    grid-template-columns: minmax(140px, 175px) minmax(0, 1.2fr) minmax(220px, 1fr);
     grid-template-rows: minmax(0, 1fr) var(--dt-console-height, 132px);
   }
   .dt-docked-graph {
@@ -986,10 +918,6 @@ body.data-terminal-page {
   gap: 10px;
   padding: 7px 12px;
 }
-.dt-file-list .dt-file-row {
-  min-height: 50px;
-  padding-block: 12px;
-}
 .dt-atlas-views {
   padding: 7px 10px;
 }
@@ -1087,9 +1015,6 @@ html body.data-terminal-page {
   padding: 1px 5px;
 }
 @media (max-width: 720px) {
-  html body.data-terminal-page {
-    padding: 0;
-  }
   .data-terminal-page .dt-system {
     padding: 7px 6px;
   }
@@ -1103,10 +1028,5 @@ html body.data-terminal-page {
   .data-terminal-page .dt-function-bar button {
     gap: 3px;
     padding-inline: 4px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .data-terminal-page * {
-    scroll-behavior: auto;
   }
 }

@@ -8,12 +8,12 @@ const { sizing = 'container' } = Astro.props;
 
 <div class="ai-bg" data-ai-background data-sizing={sizing} aria-hidden="true">
   <div class="ai-glow ai-glow-shift"></div>
-  <div class="ai-haze" aria-hidden="true"></div>
-  <div class="ai-vignette" aria-hidden="true"></div>
+  <div class="ai-haze"></div>
+  <div class="ai-vignette"></div>
   <div class="ai-stripe"></div>
-  <div class="ai-noise" aria-hidden="true"></div>
-  <div class="ai-hex-grid" aria-hidden="true"></div>
-  <div class="ai-thought-particles" aria-hidden="true">
+  <div class="ai-noise"></div>
+  <div class="ai-hex-grid"></div>
+  <div class="ai-thought-particles">
     {
       [...Array(12)].map((_, i) => (
         <span
@@ -23,5 +23,5 @@ const { sizing = 'container' } = Astro.props;
       ))
     }
   </div>
-  <canvas class="ai-network-canvas" aria-hidden="true"></canvas>
+  <canvas class="ai-network-canvas"></canvas>
 </div>

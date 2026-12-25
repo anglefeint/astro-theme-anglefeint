@@ -1,10 +1,8 @@
-export function createTerminalLoader({ signal, maxLength = 262144 } = {}) {
+export function createTerminalLoader({ signal, maxLength = 262144 }) {
   const cache = new Map();
-  let size = 0,
-    disposed = false;
   return {
     async read(file) {
-      if (disposed || signal?.aborted) {
+      if (signal.aborted) {
         throw new Error('disposed');
       }
       if (typeof file.content === 'string') {
@@ -18,22 +16,18 @@ export function createTerminalLoader({ signal, maxLength = 262144 } = {}) {
       }
 
       const data = await fetchDocument(file.url, signal, maxLength);
-      if (disposed || signal?.aborted) {
+      if (signal.aborted) {
         throw new Error('disposed');
       }
-      while (cache.size && (cache.size >= 4 || size + data.content.length > maxLength * 4)) {
+      while (cache.size >= 4) {
         const key = cache.keys().next().value;
-        size -= cache.get(key).length;
         cache.delete(key);
       }
       cache.set(file.path, data.content);
-      size += data.content.length;
       return data.content;
     },
     dispose() {
-      disposed = true;
       cache.clear();
-      size = 0;
     },
   };
 }

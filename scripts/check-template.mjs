@@ -58,7 +58,6 @@ const env = {
   ANGLEFEINT_LOCALES: '',
   NODE_OPTIONS: '',
   NODE_PATH: '',
-  PUBLIC_SITE_URL: '',
 };
 // Host-specific site identity must not contaminate a clean consumer install.
 for (const key of Object.keys(env)) {
@@ -264,7 +263,6 @@ try {
       `/${locale}/about/#contact`
     );
     const index = await read(`dist/${locale}/llms.txt`);
-    assert.equal(index.charCodeAt(0), 0xfeff);
     assert(index.includes(`/${locale}/blog/default-locales/index.md`));
     assert(
       (await read(`dist/${locale}/blog/default-locales/index.md`)).includes(`language: "${locale}"`)

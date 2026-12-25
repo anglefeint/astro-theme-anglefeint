@@ -6,7 +6,7 @@ export const ARTICLE_RED_QUEEN_MEDIA = '(width > 1300px)';
 export function initRedQueenTv(prefersReducedMotion) {
   const root = document.querySelector('.rq-tv[data-placement="article"]');
   if (!root) {
-    return () => {};
+    return;
   }
   if (prefersReducedMotion) {
     return mountRedQueen(root, { reducedMotion: true });

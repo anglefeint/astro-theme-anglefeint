@@ -56,8 +56,8 @@ function hitTestReturn(state, dimensions, aspect, [u, v]) {
     y = (1 - v * 2) / f;
   const c = Math.cos(state.pitch),
     s = Math.sin(state.pitch);
-  const cy = Math.cos(state.yaw ?? 0),
-    sy = Math.sin(state.yaw ?? 0);
+  const cy = Math.cos(state.yaw),
+    sy = Math.sin(state.yaw);
   const depth = s * y + c;
   const dx = cy * x + sy * depth,
     dz = -sy * x + cy * depth;

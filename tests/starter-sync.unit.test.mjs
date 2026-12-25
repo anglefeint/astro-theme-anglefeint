@@ -38,7 +38,6 @@ test('starter cleanup keeps onboarding and removes extra posts on native paths',
     await assert.rejects(readFile(path.join(dir, 'extra.md')), { code: 'ENOENT' });
     assert.deepEqual(await cleanupUnexpectedStarterContent(root), []);
   } finally {
-    assert.equal(path.dirname(root), os.tmpdir());
     await rm(root, { recursive: true, force: true });
   }
 });

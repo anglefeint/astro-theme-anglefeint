@@ -1,7 +1,7 @@
 export async function loadEdge(image) {
   try {
     const current = image.currentSrc || image.src;
-    const edges = JSON.parse(image.dataset.edgeSources || '{}');
+    const edges = JSON.parse(image.dataset.edgeSources);
     const url = Object.entries(edges).find(
       ([key]) => new URL(key, document.baseURI).href === current
     )?.[1];

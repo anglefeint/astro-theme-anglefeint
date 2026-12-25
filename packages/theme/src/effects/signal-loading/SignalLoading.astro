@@ -2,7 +2,7 @@
 interface Props {
   active?: boolean;
 }
-const { active = false } = Astro.props;
+const { active } = Astro.props;
 ---
 
 <div class="signal-loading" data-signal-loading hidden={!active} aria-hidden="true">

@@ -18,7 +18,7 @@ export function mountCursor(element, { active = true, shape = 'block', period = 
     `${Number.isFinite(period) ? Math.max(1, period) : 1000}ms`
   );
   function setActive(value) {
-    element.dataset.cursorActive = String(Boolean(value));
+    element.dataset.cursorActive = String(value);
   }
   setActive(active);
   let disposed = false;

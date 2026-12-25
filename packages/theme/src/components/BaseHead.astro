@@ -74,7 +74,7 @@ const rssURL = new URL(`/${currentLocale}/rss.xml`, siteURL);
 const articleModifiedISO = (modifiedTime ?? publishedTime)?.toISOString();
 const jsonLdSchemas = buildJsonLdSchemas({
   siteTitle: SITE_TITLE,
-  inLanguage: getLocaleHreflang(currentLocale as Locale),
+  inLanguage: getLocaleHreflang(currentLocale),
   siteAuthor: SITE_AUTHOR,
   siteURL,
   title,
@@ -85,7 +85,7 @@ const jsonLdSchemas = buildJsonLdSchemas({
   author,
   authorURL:
     isArticle && THEME.enableAboutPage && author === SITE_AUTHOR
-      ? new URL(localePath(currentLocale as Locale, '/about/'), siteURL).toString()
+      ? new URL(localePath(currentLocale, '/about/'), siteURL).toString()
       : undefined,
   publishedTime,
   modifiedTime,

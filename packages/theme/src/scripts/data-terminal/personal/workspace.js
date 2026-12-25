@@ -9,17 +9,6 @@ import { createPersonalStore } from './store.js';
 
 import { HELP, changePersonal } from './commands.js';
 
-const PERSONAL_COMMANDS = new Set([
-  'topic',
-  'add',
-  'node',
-  'link',
-  'edit',
-  'remove',
-  'export',
-  'import',
-  'local',
-]);
 const UNAVAILABLE = 'Local storage is unavailable. Export/import and edits cannot be saved.';
 export function createPersonalWorkspace({
   publicData,
@@ -29,7 +18,7 @@ export function createPersonalWorkspace({
   doc = document,
   report = () => {},
 }) {
-  let personal = emptyPersonal();
+  let personal;
   let available = true;
   const ready = readSnapshot(store, publicData)
     .then((data) => {
@@ -68,12 +57,9 @@ export function createPersonalWorkspace({
   function close() {
     void store.close().catch(() => {});
   }
-  return { execute, ready, help: HELP };
+  return { execute, ready };
 
   async function execute(command, args) {
-    if (!PERSONAL_COMMANDS.has(command)) {
-      return;
-    }
     if (command === 'import') {
       if (signal.aborted) {
         return { lines: [] };

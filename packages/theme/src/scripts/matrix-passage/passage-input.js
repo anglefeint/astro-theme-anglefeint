@@ -60,7 +60,7 @@ export function mountDoor(state, { mode, container, overlay }, { signal, beginTr
   state.door = document.createElement('button');
   state.door.type = 'button';
   state.door.className = 'passage-door-hit';
-  state.door.setAttribute('aria-label', container.dataset.doorLabel || 'Open door');
+  state.door.setAttribute('aria-label', container.dataset.doorLabel);
   state.door.style.cssText = `left:${left * 100}%;top:${top * 100}%;width:${(right - left) * 100}%;height:${(bottom - top) * 100}%;`;
   state.door.style.clipPath = `polygon(${points.map(([x, y]) => `${((x - left) / (right - left)) * 100}% ${((y - top) / (bottom - top)) * 100}%`).join(',')})`;
   state.door.addEventListener(

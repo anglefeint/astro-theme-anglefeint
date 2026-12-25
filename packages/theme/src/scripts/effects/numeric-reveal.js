@@ -2,33 +2,20 @@ import { fastUnit, randomIndex } from '../../utils/random/index.js';
 import { createNumericGlyphAtlas } from './numeric-glyph-atlas.js';
 import { numericRevealDuration } from './numeric-reveal-timing.js';
 
-export function createNumericReveal({
-  target,
-  clock,
-  durationMs,
-  durationRangeMs = [1500, 3000],
-  inputLength = 0,
-  random = fastUnit,
-  ...options
-}) {
+export function createNumericReveal({ target, clock, inputLength, ...options }) {
   let active;
   return {
-    play(onFinish = () => {}) {
+    play(onFinish) {
       active?.dispose();
 
-      const duration = Number.isFinite(durationMs)
-        ? Math.max(0, Math.min(durationMs, 10000))
-        : numericRevealDuration({ rangeMs: durationRangeMs, inputLength, random });
+      const duration = numericRevealDuration({ inputLength });
       active = playReveal(target, clock, onFinish, { ...options, duration });
-      if (!active && !options.signal?.aborted) {
+      if (!active && !options.signal.aborted) {
         onFinish();
       }
     },
     finish() {
       active?.finish();
-    },
-    cancel() {
-      active?.dispose();
     },
     dispose() {
       active?.dispose();
@@ -39,12 +26,12 @@ export function createNumericReveal({
 
 function playReveal(heading, clock, onFinish, options) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!heading || !heading.textContent?.trim() || options.signal?.aborted) {
+  if (!heading.textContent.trim() || options.signal.aborted) {
     return;
   }
   const content = Array.from(heading.childNodes);
   heading.dataset.decoderState = 'done';
-  if (reduced.matches || document.hidden || !clock?.enabled) {
+  if (reduced.matches || document.hidden) {
     return;
   }
 
@@ -72,7 +59,6 @@ function playReveal(heading, clock, onFinish, options) {
     listeners.abort();
     detach?.();
     clearTimeout(timer);
-    window.removeEventListener('resize', finish);
 
     restoreSurface(heading, surface);
     painter.dispose();
@@ -80,7 +66,7 @@ function playReveal(heading, clock, onFinish, options) {
       onFinish();
     }
   }
-  options.signal?.addEventListener('abort', () => finish(false), { signal, once: true });
+  options.signal.addEventListener('abort', () => finish(false), { signal, once: true });
 
   const totalDuration = options.duration;
   const fadeMs = Math.max(0, Math.min(options.fadeMs ?? 1200, 2000, totalDuration));
@@ -103,7 +89,7 @@ function playReveal(heading, clock, onFinish, options) {
       if (heading.dataset.decoderState !== 'revealing') {
         heading.dataset.decoderState = 'revealing';
       }
-      const progress = Math.min(1, (elapsed - fadeStart) / fadeMs);
+      const progress = (elapsed - fadeStart) / fadeMs;
       const opacity = progress * progress * (3 - 2 * progress);
       original.style.opacity = String(opacity);
       overlay.style.opacity = String(1 - opacity);
@@ -112,7 +98,7 @@ function playReveal(heading, clock, onFinish, options) {
     painter.paint(elapsed);
   }
   draw(start);
-  detach = clock?.subscribeFrame(draw);
+  detach = clock.subscribeFrame(draw);
   timer = window.setTimeout(finish, totalDuration);
 
   listenForFinish(heading, reduced, signal, finish);
@@ -140,7 +126,6 @@ function listenForFinish(heading, reduced, signal, finish) {
     },
     { signal }
   );
-  heading.addEventListener('decoder:finish', finish, { signal, once: true });
   heading.addEventListener(
     'scroll',
     () => {
@@ -167,7 +152,7 @@ function prepareSurface(heading, content) {
   if (positioned) {
     heading.style.position = 'relative';
   }
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const dpr = Math.min(window.devicePixelRatio, 1.5);
   digits.width = Math.ceil(bounds.width * dpr);
   digits.height = Math.ceil(decodeHeight * dpr);
   ctx.scale(dpr, dpr);
@@ -210,7 +195,6 @@ function restoreSurface(
   { original, content, overlay, digits, positioned, previousPosition }
 ) {
   original.replaceWith(...content);
-  overlay.replaceChildren();
   overlay.remove();
   digits.height = 0;
   digits.width = 0;
@@ -239,10 +223,7 @@ function createPainter({ ctx, bounds, decodeHeight, dpr }, options) {
   const glyphs = Array.from({ length: 10 }, (_, i) => String(i));
   const color = options.color || '#35e76c';
   const highlight = options.highlight || '#72ff91';
-  const atlas =
-    typeof ctx.drawImage === 'function'
-      ? createNumericGlyphAtlas(document, { fontSize, dpr, color, highlight })
-      : undefined;
+  const atlas = createNumericGlyphAtlas(document, { fontSize, dpr, color, highlight });
   const position = { x: 0, y: 0 };
   function paintDigit(digit, x, y, bright) {
     if (atlas) {

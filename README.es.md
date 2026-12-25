@@ -213,6 +213,7 @@ Este tema usa [MIT License](LICENSE).
 | Lista del blog | Cyberpunk            |
 | Artículo       | AI                   |
 | About          | Hacker               |
+| Help           | Night Express        |
 | Decoder Lab    | Cypherpunk           |
 | Fragments      | StarCraft: Brood War |
 

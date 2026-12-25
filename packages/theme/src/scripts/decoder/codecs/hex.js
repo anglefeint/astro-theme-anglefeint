@@ -1,9 +1,6 @@
 import { fail, readableUtf8 } from '../common.js';
 export function decodeHexBytes(input) {
-  const value = input
-    .trim()
-    .replace(/(^|[\s:,])0x/gi, '$1')
-    .replace(/[\s:,]/g, '');
+  const value = input.replace(/(^|[\s:,])0x/gi, '$1').replace(/[\s:,]/g, '');
   if (!/^(?:[\da-f]{2})+$/i.test(value)) {
     fail('invalid');
   }

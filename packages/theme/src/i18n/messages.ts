@@ -1,9 +1,11 @@
 import { LINK_ACTION_LABELS, type LinkActionLabels } from './link-actions';
+import { HELP_LABELS, type HelpMessages } from './help';
 import { FRAGMENT_LABELS, type FragmentMessages } from './fragments';
 import { TERMINAL_LABELS, type TerminalMessages } from './terminal';
 import { DECODER_PAGE_LABELS, type DecoderPageMessages } from './decoder';
 
 export type Messages = {
+  help: HelpMessages;
   fragments: FragmentMessages;
   footer: { theme: string; builtWith: string };
   music: {
@@ -93,6 +95,8 @@ export type Messages = {
     example: string;
   };
   about: {
+    keyboard: string;
+    lights: string;
     title: string;
     description: string;
     who: string;
@@ -509,6 +513,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
   'pt-br': {
     decoder: DECODER_LABELS['pt-br'],
     decoderPage: DECODER_PAGE_LABELS['pt-br'],
+    help: HELP_LABELS['pt-br'],
     fragments: FRAGMENT_LABELS['pt-br'],
     linkActions: LINK_ACTION_LABELS['pt-br'],
     windowControls: WINDOW_LABELS['pt-br'],
@@ -577,6 +582,8 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       noPosts: 'Ainda não há artigos neste idioma.',
     },
     about: {
+      keyboard: 'Teclado',
+      lights: 'Holofotes',
       title: 'Sobre — Espírito hacker',
       description: 'Quem sou, o que crio e os princípios que orientam meu trabalho.',
       who: 'Quem sou',
@@ -638,6 +645,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
   de: {
     decoder: DECODER_LABELS['de'],
     decoderPage: DECODER_PAGE_LABELS['de'],
+    help: HELP_LABELS['de'],
     fragments: FRAGMENT_LABELS['de'],
     linkActions: LINK_ACTION_LABELS['de'],
     windowControls: WINDOW_LABELS['de'],
@@ -708,6 +716,8 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       noPosts: 'In dieser Sprache gibt es noch keine Beiträge.',
     },
     about: {
+      keyboard: 'Tastatur',
+      lights: 'Suchlichter',
       title: 'Über mich — Hacker-Ethos',
       description: 'Wer ich bin, was ich entwickle und welche Prinzipien meine Arbeit prägen.',
       who: 'Wer ich bin',
@@ -769,6 +779,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
   ru: {
     decoder: DECODER_LABELS['ru'],
     decoderPage: DECODER_PAGE_LABELS['ru'],
+    help: HELP_LABELS['ru'],
     fragments: FRAGMENT_LABELS['ru'],
     linkActions: LINK_ACTION_LABELS['ru'],
     windowControls: WINDOW_LABELS['ru'],
@@ -837,6 +848,8 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       noPosts: 'На этом языке пока нет статей.',
     },
     about: {
+      keyboard: 'Клавиатура',
+      lights: 'Прожекторы',
       title: 'Об авторе — Хакерская этика',
       description: 'Кто я, что создаю и какие принципы лежат в основе моей работы.',
       who: 'Кто я',
@@ -898,6 +911,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
   'zh-hant': {
     decoder: DECODER_LABELS['zh-hant'],
     decoderPage: DECODER_PAGE_LABELS['zh-hant'],
+    help: HELP_LABELS['zh-hant'],
     fragments: FRAGMENT_LABELS['zh-hant'],
     linkActions: LINK_ACTION_LABELS['zh-hant'],
     windowControls: WINDOW_LABELS['zh-hant'],
@@ -914,7 +928,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       next: '下一首',
       open: '開啟播放器',
       close: '收合播放器',
-      hide: '將播放器收回側邊',
+      hide: '隱藏播放器',
       progress: '播放進度',
       volume: '音量',
       queue: '播放清單',
@@ -966,6 +980,8 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       noPosts: '這個語言目前還沒有文章。',
     },
     about: {
+      keyboard: '鍵盤',
+      lights: '探照燈',
       title: '關於 — 駭客精神',
       description: '我是誰、我打造什麼，以及我的工作理念。',
       who: '我是誰',
@@ -1027,6 +1043,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
   en: {
     decoder: DECODER_LABELS['en'],
     decoderPage: DECODER_PAGE_LABELS['en'],
+    help: HELP_LABELS['en'],
     fragments: FRAGMENT_LABELS['en'],
     linkActions: LINK_ACTION_LABELS['en'],
     windowControls: WINDOW_LABELS['en'],
@@ -1043,7 +1060,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       next: 'Next',
       open: 'Open player',
       close: 'Collapse player',
-      hide: 'Hide player in side tab',
+      hide: 'Hide player',
       progress: 'Progress',
       volume: 'Volume',
       queue: 'Playlist',
@@ -1092,6 +1109,8 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       noPosts: 'No posts available in this language yet.',
     },
     about: {
+      keyboard: 'Keyboard',
+      lights: 'Searchlights',
       title: 'About — Hacker Ethos',
       description: 'Who I am, what I build, and the hacker ethos behind my work.',
       who: 'Who I Am',
@@ -1153,6 +1172,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
   ja: {
     decoder: DECODER_LABELS['ja'],
     decoderPage: DECODER_PAGE_LABELS['ja'],
+    help: HELP_LABELS['ja'],
     fragments: FRAGMENT_LABELS['ja'],
     linkActions: LINK_ACTION_LABELS['ja'],
     windowControls: WINDOW_LABELS['ja'],
@@ -1169,7 +1189,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       next: '次の曲',
       open: 'プレーヤーを開く',
       close: 'プレーヤーを折りたたむ',
-      hide: 'プレーヤーをサイドタブにしまう',
+      hide: 'プレーヤーを隠す',
       progress: '再生位置',
       volume: '音量',
       queue: 'プレイリスト',
@@ -1218,6 +1238,8 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       noPosts: 'この言語の記事はまだありません。',
     },
     about: {
+      keyboard: 'キーボード',
+      lights: 'サーチライト',
       title: 'About — Hacker Ethos',
       description: '私について、作るもの、そしてハッカー精神。',
       who: '私について',
@@ -1279,6 +1301,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
   ko: {
     decoder: DECODER_LABELS['ko'],
     decoderPage: DECODER_PAGE_LABELS['ko'],
+    help: HELP_LABELS['ko'],
     fragments: FRAGMENT_LABELS['ko'],
     linkActions: LINK_ACTION_LABELS['ko'],
     windowControls: WINDOW_LABELS['ko'],
@@ -1295,7 +1318,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       next: '다음 곡',
       open: '플레이어 열기',
       close: '플레이어 접기',
-      hide: '플레이어를 측면 탭으로 숨기기',
+      hide: '플레이어 숨기기',
       progress: '재생 위치',
       volume: '음량',
       queue: '재생 목록',
@@ -1344,6 +1367,8 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       noPosts: '이 언어에는 아직 게시물이 없습니다.',
     },
     about: {
+      keyboard: '키보드',
+      lights: '탐조등',
       title: 'About — Hacker Ethos',
       description: '나와 내가 만드는 것, 그리고 해커 정신.',
       who: '나는 누구인가',
@@ -1405,6 +1430,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
   es: {
     decoder: DECODER_LABELS['es'],
     decoderPage: DECODER_PAGE_LABELS['es'],
+    help: HELP_LABELS['es'],
     fragments: FRAGMENT_LABELS['es'],
     linkActions: LINK_ACTION_LABELS['es'],
     windowControls: WINDOW_LABELS['es'],
@@ -1470,6 +1496,8 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       noPosts: 'Aún no hay publicaciones en este idioma.',
     },
     about: {
+      keyboard: 'Teclado',
+      lights: 'Reflectores',
       title: 'About — Hacker Ethos',
       description: 'Quién soy, qué construyo y el ethos hacker detrás de mi trabajo.',
       who: 'Quién soy',
@@ -1532,6 +1560,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
   zh: {
     decoder: DECODER_LABELS['zh'],
     decoderPage: DECODER_PAGE_LABELS['zh'],
+    help: HELP_LABELS['zh'],
     fragments: FRAGMENT_LABELS['zh'],
     linkActions: LINK_ACTION_LABELS['zh'],
     windowControls: WINDOW_LABELS['zh'],
@@ -1548,7 +1577,7 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       next: '下一首',
       open: '展开播放器',
       close: '收起播放器',
-      hide: '将播放器收回侧边',
+      hide: '隐藏播放器',
       progress: '播放进度',
       volume: '音量',
       queue: '歌单',
@@ -1593,6 +1622,8 @@ export const DEFAULT_MESSAGES: Record<string, Messages> = {
       noPosts: '该语言暂时没有文章。',
     },
     about: {
+      keyboard: '键盘',
+      lights: '探照灯',
       title: 'About — Hacker Ethos',
       description: '我是谁、我在做什么，以及背后的黑客精神。',
       who: '我是谁',

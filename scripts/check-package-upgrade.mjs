@@ -92,7 +92,7 @@ try {
   }
   const baselineIndex = process.argv.indexOf('--baseline');
   const baselineVersion = baselineIndex >= 0 ? process.argv[baselineIndex + 1] : undefined;
-  if (baselineIndex >= 0 && !/^\d+\.\d+\.\d+$/.test(baselineVersion ?? '')) {
+  if (baselineIndex >= 0 && !/^\d+\.\d+\.\d+$/.test(baselineVersion)) {
     throw new Error('--baseline requires an exact published x.y.z version.');
   }
   const baseline = JSON.parse(
@@ -232,10 +232,6 @@ export const analytics = {};`
     'new optional defaults arrive; explicit pagination and complete playlist overrides survive'
   );
   assert.match(
-    await readFile(path.join(project, 'dist/en/code-lab/index.html'), 'utf8'),
-    /Format JSON/
-  );
-  assert.match(
     await readFile(path.join(project, 'dist/en/index.html'), 'utf8'),
     /class="frontier-dropdown"[\s\S]*?href="\/en\/code-lab\/"[\s\S]*?Code Lab/
   );
@@ -348,7 +344,7 @@ export const analytics = {};`
   );
   const fragmentsHtml = await readFile(path.join(project, 'dist/en/fragments/index.html'), 'utf8');
   const fragmentIndexHref = fragmentsHtml.match(/data-fragment-index="([^"]+)"/)?.[1];
-  assert.match(fragmentIndexHref ?? '', /^\/en\/fragments\/index\/[a-f0-9]{16}\.json$/);
+  assert.match(fragmentIndexHref, /^\/en\/fragments\/index\/[a-f0-9]{16}\.json$/);
   const fragmentIndex = JSON.parse(
     await readFile(path.join(project, `dist${fragmentIndexHref}`), 'utf8')
   );

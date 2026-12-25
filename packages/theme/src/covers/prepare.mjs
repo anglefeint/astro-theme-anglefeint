@@ -75,18 +75,18 @@ export function coverData(state, base = '/') {
       })),
     };
   }
-  return { root: state.root, base, posts: state.posts, fragments: state.fragments ?? {}, sources };
+  return { root: state.root, base, posts: state.posts, fragments: state.fragments, sources };
 }
 
 export function coverFiles(state) {
   const used = new Set([
     ...Object.values(state.posts),
-    ...Object.values(state.fragments ?? {}).flatMap(Object.values),
+    ...Object.values(state.fragments).flatMap(Object.values),
   ]);
   return [
     ...new Map(
       [...used]
-        .flatMap((key) => state.manifest.sources[key]?.variants ?? [])
+        .flatMap((key) => state.manifest.sources[key].variants)
         .map((variant) => [variant.file, variant])
     ).values(),
   ];
@@ -95,7 +95,7 @@ export function coverFiles(state) {
 export function articleVariants(state) {
   const posts = new Set(Object.values(state.posts));
   const used = new Set(
-    [...posts].flatMap((key) => state.manifest.sources[key]?.variants?.map((v) => v.file) ?? [])
+    [...posts].flatMap((key) => state.manifest.sources[key].variants.map((v) => v.file))
   );
   return coverFiles(state).filter((variant) => used.has(variant.file));
 }
@@ -226,7 +226,7 @@ async function encodeVariant(bytes, filename, width, { root, generated }) {
 function widthsFor(width) {
   return [
     ...new Set([...COVER_RECIPE.widths.filter((size) => size <= width), Math.min(width, 1200)]),
-  ].sort((a, b) => a - b);
+  ];
 }
 
 async function readJSON(file) {

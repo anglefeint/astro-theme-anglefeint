@@ -46,7 +46,7 @@ for (const filePath of aboutPages) {
     continue;
   }
 
-  let runtimeConfig = null;
+  let runtimeConfig;
   try {
     runtimeConfig = JSON.parse(payload);
   } catch (error) {
@@ -59,31 +59,25 @@ for (const filePath of aboutPages) {
     errors.push(`${filePath}: virtual terminal path emitted as a URL: ${value}`);
   }
 
-  const modalContent = runtimeConfig?.modalContent;
-  const requiredModalKeys = ['ai', 'decryptor', 'help', 'all-scripts'];
+  const modalContent = runtimeConfig.modalContent;
+  const requiredModalKeys = ['ai', 'decryptor', 'keyboard', 'all-scripts'];
   const missingKeys = requiredModalKeys.filter((key) => !modalContent || !modalContent[key]);
   if (missingKeys.length > 0) {
     errors.push(`${filePath}: runtime config missing modal keys: ${missingKeys.join(', ')}.`);
     continue;
   }
 
-  // Earlier package builds combined the keyboard and Help.
-  if (
-    modalContent.help.type === 'guide' &&
-    (!html.includes('id="about-guide"') ||
-      !html.includes('data-modal="keyboard"') ||
-      modalContent.keyboard?.type !== 'keyboard')
-  ) {
-    errors.push(`${filePath}: missing About guide or standalone keyboard.`);
+  if (!html.includes('data-modal="keyboard"') || modalContent.keyboard.type !== 'keyboard') {
+    errors.push(`${filePath}: missing standalone keyboard.`);
   }
 
-  const aiBody = modalContent.ai?.body;
+  const aiBody = modalContent.ai.body;
   if (typeof aiBody !== 'string' || aiBody.trim().length === 0) {
     errors.push(`${filePath}: runtime config has empty AI modal content.`);
   }
   if (
     typeof runtimeConfig.decoderLabels?.decode !== 'string' ||
-    typeof modalContent.decryptor?.body !== 'string' ||
+    typeof modalContent.decryptor.body !== 'string' ||
     !html.includes('id="hacker-decoder-tpl"') ||
     !html.includes('name="decoder-input"')
   ) {

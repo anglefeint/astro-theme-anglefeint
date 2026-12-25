@@ -15,7 +15,7 @@ function mount(scope) {
   const progress = document.querySelector('.ai-read-progress');
   const toast = document.querySelector('.ai-stage-toast');
   const articlePanel = document.querySelector('.ai-article > .prose');
-  if (toast && articlePanel) {
+  if (toast) {
     bindToastPosition(scope, toast, articlePanel);
   }
   if (progress) {
@@ -38,16 +38,13 @@ function trackProgress(scope, progress, toast, articlePanel) {
   let toastTimer = 0;
   let hasScrolled = false;
   const stages = [
-    [0.1, toast?.dataset?.toastP10 || 'context parsed 10%'],
-    [0.3, toast?.dataset?.toastP30 || 'context parsed 30%'],
-    [0.6, toast?.dataset?.toastP60 || 'inference stable 60%'],
-    [0.9, toast?.dataset?.toastDone || 'output finalized'],
+    [0.1, toast.dataset.toastP10],
+    [0.3, toast.dataset.toastP30],
+    [0.6, toast.dataset.toastP60],
+    [0.9, toast.dataset.toastDone],
   ];
   let nextStage = 0;
   function showStageToast(msg) {
-    if (!toast) {
-      return;
-    }
     positionStageToast(toast, articlePanel);
     toast.textContent = msg;
     toast.classList.add('visible');
@@ -60,7 +57,7 @@ function trackProgress(scope, progress, toast, articlePanel) {
   let frame = 0;
   let previousProgress;
   function updateProgress() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const scrollTop = window.scrollY;
     const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
     const p = scrollHeight > 0 ? Math.min(1, scrollTop / scrollHeight) : 1;
     if (p !== previousProgress) {
@@ -94,10 +91,8 @@ function trackProgress(scope, progress, toast, articlePanel) {
 }
 
 function positionStageToast(toast, articlePanel) {
-  if (toast && articlePanel) {
-    toast.style.setProperty(
-      '--article-right',
-      Math.ceil(articlePanel.getBoundingClientRect().right) + 'px'
-    );
-  }
+  toast.style.setProperty(
+    '--article-right',
+    Math.ceil(articlePanel.getBoundingClientRect().right) + 'px'
+  );
 }

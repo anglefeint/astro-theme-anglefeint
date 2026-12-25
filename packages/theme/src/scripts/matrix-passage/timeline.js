@@ -18,7 +18,7 @@ export function travelProgress(from, to, elapsedMs) {
   return direction >= 0 ? Math.min(to, position) : Math.max(to, position);
 }
 
-export function samplePassage(progress, end = 6, floor = 1.35) {
+export function samplePassage(progress, end, floor) {
   progress = Math.max(0, Math.min(1, progress));
   function ease(t) {
     return t * t * (3 - 2 * t);

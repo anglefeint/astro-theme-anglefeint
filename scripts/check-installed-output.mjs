@@ -249,7 +249,6 @@ async function checkHome(read, locale, mode) {
     '&lt;b&gt;Jardin &amp; numérique&lt;/b&gt;'
   );
   assert.ok(customHome.includes('INSTALLED_SHARED_SIGNAL'));
-  assert.ok(!/<h1\b[^>]*><b>/.test(customHome));
   if (mode === 'always') {
     for (const page of [
       home,

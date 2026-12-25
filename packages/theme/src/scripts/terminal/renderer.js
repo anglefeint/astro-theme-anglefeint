@@ -1,9 +1,5 @@
 // Browser-owned wrapping and scrolling; this view knows no commands or routes.
 export function createTerminalRenderer(host, options) {
-  if (!host?.ownerDocument || !host.replaceChildren) {
-    return;
-  }
-
   const { lineHeight, colors, padding } = options;
   const { root, restore } = mountHost(host);
   const nodes = createNodes(host.ownerDocument, root);
@@ -45,8 +41,6 @@ export function createTerminalRenderer(host, options) {
         setScroll(cache.reader.top * lineHeight);
         updateFooter(cache.reader);
       }
-      // Layout is native; no backing storage, DPR reset or pixel cache to rebuild.
-      return false;
     },
 
     draw(frame) {
@@ -67,11 +61,9 @@ export function createTerminalRenderer(host, options) {
 
 function drawFrame(nodes, frame, cache, { measure, setScroll, updateFooter, lineHeight, colors }) {
   const { root, heading, history, footer, text, cursor, readerText, make } = nodes;
-  const { lines, prompt, input, cursor: active, scroll = 0, reader } = frame;
+  const { lines, prompt, input, cursor: active, scroll, reader } = frame;
   const reading = Boolean(reader);
-  if (root.classList.contains('terminal-output--reading') !== reading) {
-    root.classList.toggle('terminal-output--reading', reading);
-  }
+  root.classList.toggle('terminal-output--reading', reading);
   setHidden(heading, !reading);
   setHidden(footer, !reading);
   setText(text, reading ? input : prompt + input);
@@ -91,7 +83,7 @@ function drawFrame(nodes, frame, cache, { measure, setScroll, updateFooter, line
     if (cache.reader) {
       readerText.textContent = '';
     }
-    if (cache.lines !== lines || cache.reader) {
+    if (cache.lines !== lines) {
       history.replaceChildren(...lines.map((line) => createRow(make, line, colors)));
       cache.lines = lines;
     }
@@ -111,7 +103,7 @@ function createRow(make, line, colors) {
   } else if (line.startsWith('>>')) {
     row.style.color = colors.message;
   } else if (/^(total|drwx|-rw)/u.test(line)) {
-    row.style.color = colors.listing || colors.text;
+    row.style.color = colors.listing;
   } else {
     row.style.color = colors.text;
   }
@@ -187,7 +179,6 @@ function createViewport({ root, history, readerText, footer }, lineHeight) {
     if (changed) {
       root.style.padding = `${inset.y}px ${inset.x}px 12px`;
     }
-    return changed;
   }
 
   // Measurements are local to this update: wrapping can change with every input.
@@ -209,7 +200,7 @@ function createViewport({ root, history, readerText, footer }, lineHeight) {
       total,
       Math.floor(reader.top) + Math.max(1, Math.floor(history.clientHeight / lineHeight))
     );
-    const value = `${first}–${last} / ${total}\n${reader.status || reader.hint}`;
+    const value = `${first}–${last} / ${total}\n${reader.hint}`;
     setText(footer, value);
   }
 

@@ -25,9 +25,6 @@ function graph(context, { element, button, labels }) {
   canvas.append(svg);
   appendNodes(context, { button, element, labels }, canvas, { positions, height });
   appendEdges(context.edges, svg, { positions, lineage, width, arrowId }, labels);
-  if (!context.nodes.length) {
-    canvas.append(element('p', labels.empty));
-  }
   const space = element('div', undefined, 'dt-atlas-zoom-space');
   space.append(canvas);
   viewport.append(space);
@@ -114,10 +111,6 @@ function appendNodes(context, { button, element, labels }, canvas, { positions, 
     const { x, y } = positions.get(record.recordId);
     const node = button('', 'atlas-select', record.recordId);
     node.className = 'dt-relation-node';
-    node.setAttribute(
-      'aria-pressed',
-      String(record.recordId === context.current?.recordId || record.recordId === context.focusId)
-    );
     node.style.setProperty('--node-x', `${x / 10}%`);
     node.style.setProperty('--node-y', `${(y / height) * 100}%`);
     node.title = record.originalTitle || record.title;
@@ -137,7 +130,7 @@ function appendEdges(edges, svg, { positions, lineage, width, arrowId }, labels)
     for (const [key, value] of Object.entries({ x1: from.x, y1: from.y, x2: to.x, y2: to.y })) {
       line.setAttribute(key, String(value));
     }
-    if (!edge.curated || edge.type === 'cites') {
+    if (edge.type === 'cites') {
       line.setAttribute('stroke-dasharray', '4 5');
     }
     if (edge.type) {
@@ -159,10 +152,8 @@ function appendEdges(edges, svg, { positions, lineage, width, arrowId }, labels)
 
     if (edge.type) {
       title.textContent = `${edge.type} (${edge.basis})`;
-    } else if (edge.curated) {
-      title.textContent = labels.explicitRelation;
     } else {
-      title.textContent = `${labels.sharedTags}: ${edge.tags.join(', ')}`;
+      title.textContent = labels.explicitRelation;
     }
     line.append(title);
     svg.append(line);
@@ -173,10 +164,6 @@ function timeline(context, { element, button, labels }) {
   for (const record of context.timeline) {
     const row = element('li');
     const link = button('', 'atlas-select', record.recordId);
-    link.setAttribute(
-      'aria-pressed',
-      String(record.recordId === context.current?.recordId || record.recordId === context.focusId)
-    );
     link.append(
       element('time', record.published || labels.unknownDate),
       element('strong', record.title),
@@ -184,9 +171,6 @@ function timeline(context, { element, button, labels }) {
     );
     row.append(link);
     list.append(row);
-  }
-  if (!context.timeline.length) {
-    list.append(element('li', labels.noDates));
   }
   return list;
 }
@@ -218,7 +202,6 @@ function tree(context, { element, button, labels }) {
           )
         );
       }
-      control.setAttribute('aria-pressed', String(record.recordId === context.current?.recordId));
       control.title = `${record.originalTitle || record.title} · ${record.recordId} · ${record.author || ''}`;
       row.append(control);
       list.append(row);

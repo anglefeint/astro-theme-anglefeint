@@ -5,7 +5,7 @@ export function mountAtlasZoom(viewport, { controls, labels, signal }) {
   if (!canvas || !space) {
     return;
   }
-  const width = Number(canvas.dataset.mapWidth) || 960,
+  const width = Number(canvas.dataset.mapWidth),
     height = Number(canvas.dataset.mapHeight);
   let scale = 1;
   function button(text, title, callback) {
@@ -18,8 +18,8 @@ export function mountAtlasZoom(viewport, { controls, labels, signal }) {
     controls.append(control);
     return control;
   }
-  function change(next, origin = false) {
-    const x = ((viewport.scrollLeft || 0) + viewport.clientWidth / 2) / scale;
+  function change(next, origin) {
+    const x = (viewport.scrollLeft + viewport.clientWidth / 2) / scale;
     const y = (viewport.scrollTop + viewport.clientHeight / 2) / scale;
     scale = Math.min(2, Math.max(0.05, next));
     canvas.style.transform = `scale(${scale})`;

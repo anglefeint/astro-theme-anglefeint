@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import { THEME } from '@anglefeint/site-config/theme';
+import {
+  ENABLED_LOCALES,
+  alternatePathForLocale,
+  blogIdToSlugAnyLocale,
+} from '@anglefeint/site-i18n/config';
+import { getMessages } from '@anglefeint/site-i18n/messages';
+import { postsForLocale } from '@anglefeint/site-i18n/posts';
+import ThemeFrame from '../../components/shared/ThemeFrame.astro';
+import NightExpress from '../../components/night-express/NightExpress.astro';
+
+export async function getStaticPaths() {
+  if (!THEME.enableHelpPage) return [];
+  const posts = await getCollection('blog');
+  return ENABLED_LOCALES.map((lang) => ({
+    params: { lang },
+    props: { locale: lang, article: postsForLocale(posts, lang)[0]?.id },
+  }));
+}
+const { locale, article } = Astro.props;
+const messages = getMessages(locale);
+const path = (suffix: string) => alternatePathForLocale(locale, suffix);
+const localeHrefs = Object.fromEntries(
+  ENABLED_LOCALES.map((code) => [code, alternatePathForLocale(code, '/help/')])
+);
+const index = new URL(
+  import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + locale + '/llms.txt',
+  Astro.site
+);
+const links = {
+  home: path('/'),
+  blog: path('/blog/'),
+  article: article && path('/blog/' + blogIdToSlugAnyLocale(article)),
+  fragments: THEME.fragments.enabled && path('/fragments/'),
+  decoder: THEME.enableDecoderPage && path('/decoder/'),
+  data: THEME.dlData.enabled && path('/dldata/'),
+  about: THEME.enableAboutPage && path('/about/'),
+  ai: index.href,
+};
+---
+
+<ThemeFrame
+  {locale}
+  {localeHrefs}
+  title={messages.help.pageTitle}
+  description={messages.help.board}
+  bodyClass="help-page"
+  mainClass="help-ride"
+>
+  <Fragment slot="music"></Fragment>
+  <NightExpress {locale} {links} {messages} tracks={THEME.music.tracks} />
+</ThemeFrame>

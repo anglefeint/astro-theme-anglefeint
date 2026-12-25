@@ -1,11 +1,9 @@
-import { createReaderProgress } from './reader-progress.js';
-
 export function createReaderSurface(
   doc,
   { record, locale, t, sharedProgress, readerStyles },
   { signal, change, zoom, state }
 ) {
-  doc.documentElement.lang = locale || 'en';
+  doc.documentElement.lang = locale;
   doc.title = record.title;
   const style = doc.createElement('style');
   style.textContent = readerStyles;
@@ -29,21 +27,8 @@ export function createReaderSurface(
   const statusText = el('div'),
     retry = el('button', `[ ${t.retry} ]`);
   retry.id = 'retry';
-  retry.hidden = true;
-  const meter = el('progress'),
-    transfer = el('div');
-  meter.max = 100;
-  meter.value = 0;
-  meter.hidden = Boolean(sharedProgress);
-  meter.id = 'transfer-progress';
-  meter.setAttribute('aria-label', t.progress);
-  transfer.id = 'transfer-detail';
-  const activity = el('span');
-  activity.id = 'loading-activity';
-  activity.hidden = true;
-  activity.setAttribute('aria-hidden', 'true');
-  status.append(activity, statusText, meter, transfer, retry);
-  const progress = sharedProgress || createReaderProgress({ meter, detail: transfer, activity });
+  status.append(statusText, retry);
+  const progress = sharedProgress;
 
   const mode = el('span', record.recordId + ' / ' + modeLabel(record.reader, t));
   header.append(mode);
@@ -53,7 +38,6 @@ export function createReaderSurface(
     copy = el('div');
   copy.id = 'copy';
   details.append(summary, copy);
-  details.hidden = true;
   main.append(status, sheet, details);
   doc.body.replaceChildren(header, main);
 

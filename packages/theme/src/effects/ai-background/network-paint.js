@@ -2,12 +2,9 @@ import { AI_NETWORK_PALETTE as palette } from './ai-network-palette.js';
 
 // Positions are fixed until the next layout change. Keep pulse and signal timing live.
 export function prepareEdge(from, to, distance) {
-  let path;
-  if (typeof Path2D === 'function') {
-    path = new Path2D();
-    path.moveTo(from.x, from.y);
-    path.lineTo(to.x, to.y);
-  }
+  let path = new Path2D();
+  path.moveTo(from.x, from.y);
+  path.lineTo(to.x, to.y);
   return { from, to, distance, path };
 }
 
@@ -21,16 +18,9 @@ function edgeTone(alpha) {
 export function paintEdges(ctx, edges, time, reduced) {
   ctx.lineWidth = 0.6;
   for (let i = 0; i < edges.length; i++) {
-    const { from, to, distance, path } = edges[i];
+    const { distance, path } = edges[i];
     const pulse = reduced ? 0.2 : 0.18 + 0.06 * Math.sin(time * 0.9 + i);
     ctx.strokeStyle = edgeTone((1 - distance) * pulse);
-    if (path) {
-      ctx.stroke(path);
-    } else {
-      ctx.beginPath();
-      ctx.moveTo(from.x, from.y);
-      ctx.lineTo(to.x, to.y);
-      ctx.stroke();
-    }
+    ctx.stroke(path);
   }
 }

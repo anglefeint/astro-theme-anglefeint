@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 import { loadProjectModule } from '../packages/theme/src/scaffold/project-config.mjs';
@@ -24,8 +24,7 @@ async function readSmokeConfig() {
   return {
     siteUrl: mod.THEME_CONFIG.site.url,
     defaultLocale: normalized.defaultLocale,
-    defaultLocalePrefixMode: normalized.routing.defaultLocalePrefix,
-    defaultLocaleOgLocale: normalized.locales[normalized.defaultLocale]?.meta.ogLocale ?? null,
+    defaultLocaleOgLocale: normalized.locales[normalized.defaultLocale].meta.ogLocale,
     defaultHomePath,
     enabledLocales,
   };
@@ -33,9 +32,8 @@ async function readSmokeConfig() {
 
 async function main() {
   const payload = await readSmokeConfig();
-  await mkdir(path.dirname(outputPath), { recursive: true });
   payload.siteUrl = resolveSiteUrl(payload.siteUrl, repoRoot, ['build']);
-  await writeFile(outputPath, `${JSON.stringify(payload)}\n`, 'utf8');
+  await writeFile(outputPath, `${JSON.stringify(payload)}\n`);
 }
 
 main().catch((error) => {

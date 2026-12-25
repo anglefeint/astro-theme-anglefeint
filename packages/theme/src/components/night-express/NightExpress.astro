@@ -1,0 +1,214 @@
+---
+import type { Locale } from '@anglefeint/site-i18n/config';
+import { createStationGuide } from './features';
+import Icon from './Icon.astro';
+import { THEME_CONFIG } from '@anglefeint/user-config';
+import TrainAudio from './TrainAudio.astro';
+import type { Messages } from '../../i18n/messages';
+import type { MusicTrack } from '../../utils/music';
+import GlassRain from '../../effects/glass-rain/GlassRain.astro';
+import city from '../../assets/theme/backgrounds/night-express/city.webp?url';
+import post from '../../assets/theme/backgrounds/night-express/post.png?url';
+import frame from '../../assets/theme/backgrounds/night-express/frame.png?url';
+import './night-express.css';
+// Landmark centers in city.webp, in the direction of travel.
+const landmarks = [
+  ['home', 'Home', 8600],
+  ['blog', 'Blog', 7670],
+  ['article', 'Article', 6670],
+  ['fragments', 'Fragments', 5780],
+  ['decoder', 'Decoder Lab', 4550],
+  ['data', 'DL Data', 3400],
+  ['about', 'About', 2020],
+  ['ai', 'AI Reading', 850],
+] as const;
+interface Props {
+  locale: Locale;
+  links: Record<(typeof landmarks)[number][0], string | false | undefined>;
+  messages: Messages;
+  tracks: MusicTrack[];
+}
+const { locale, links, messages, tracks } = Astro.props;
+const { help } = messages;
+const music = { ...messages.music, ...help.player };
+const { controls } = THEME_CONFIG.help;
+const getGuide = createStationGuide(locale, messages);
+const { play, pause } = music;
+const stops = landmarks.flatMap(([key, name, x]) => {
+  const href = links[key];
+  const guide = getGuide(key, name);
+  return href && guide.items.length ? [{ ...guide, x, href, label: help[key] }] : [];
+});
+const first = stops[0];
+const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.features;
+---
+
+<night-express
+  style={{ '--count': stops.length }}
+  data-play={play}
+  data-pause={pause}
+  data-replay={help.replay}
+  data-guide={help.guide}
+  data-cruise={help.cruise}
+  data-full={help.full}
+  data-leave={help.leave}
+  data-exit={help.exit}
+  data-features={help.features}
+>
+  <div id="view">
+    <div id="panorama"><img id="city" alt="" src={city} /></div><canvas id="sea"></canvas><div
+      data-light="on"
+    >
+      <div class="harbor-sky" id="sky"></div><div class="harbor-water" id="tide"></div>
+    </div><div id="rail"></div><img id="post" alt="" src={post} /><div id="tunnel" hidden>
+    </div><GlassRain />
+  </div>
+  <div id="shade"></div><img id="frame" alt="" src={frame} /><div class="route">
+    <div class="dest">{help.brand}<small>{help.destination}</small></div><nav
+      aria-label={help.route}
+    >
+      <div id="path">
+        <i id="passed"></i>
+        <i id="marker">
+          <Icon icon={controls.train} />
+        </i>
+      </div>{
+        stops.map(({ name, label, href, x }, i) => (
+          <button
+            title={label}
+            aria-label={name}
+            aria-current={i === 0 ? 'step' : 'false'}
+            data-label={label}
+            data-href={href}
+            data-x={x}
+          >
+            <span>{name}</span>
+            <small>{String(i + 1).padStart(2, '0')}</small>
+          </button>
+        ))
+      }
+    </nav>
+  </div><div class="console">
+    <div class="control">
+      <button id="play" aria-label={pause} data-state="pause">
+        <Icon icon={controls.play} class="play" />
+        <Icon icon={controls.pause} class="pause" />
+        <Icon icon={controls.replay} class="replay" /></button
+      >
+      <div id="mode" role="group" aria-label={help.mode}>
+        <button id="express" aria-label={help.express} title={help.express} aria-pressed="true">
+          <Icon icon={controls.express} />
+        </button>
+        <button id="local" aria-label={help.local} title={help.local} aria-pressed="false">
+          <Icon icon={controls.local} />
+        </button>
+      </div>
+      <button id="speed" title={help.speed}
+        ><span>1×</span>{controls.speed && <Icon icon={controls.speed} />}</button
+      >
+    </div>
+    <div class="readout">
+      <div class="meter"><i id="distance"></i></div>
+      <input
+        id="seek"
+        type="range"
+        dir="rtl"
+        min="0"
+        max={stops.length - 1}
+        step="0.001"
+        value="0"
+        aria-label={help.progress}
+      />
+      {tracks.length > 0 && <TrainAudio {tracks} labels={music} />}
+    </div>
+    <div class="control">
+      {
+        tracks.length > 0 && (
+          <button
+            id="audio-toggle"
+            aria-controls="train-audio"
+            aria-expanded="false"
+            aria-label={music.label}
+            title={music.label}
+          >
+            <Icon icon={controls.music} class="note" />
+            <Icon icon={controls.volume} class="speaker waves" />
+            <Icon icon={controls.muted} class="speaker muted" />
+          </button>
+        )
+      }
+      <button id="full" aria-label={help.full} title={help.full}
+        ><Icon icon={controls.fullscreen} /></button
+      >
+    </div>
+  </div>
+  <button id="cruise" aria-label={help.cruise} title={help.cruise} aria-pressed="false"
+    >{controls.cruise && <Icon icon={controls.cruise} />}</button
+  >
+  <section id="guide">
+    <div>
+      <span id="number">{number}</span><h1 id="title" aria-live="polite">{first.name}</h1>
+      {
+        stops.map(({ name, items }, i) => (
+          <div class="station-guide" hidden={i !== 0}>
+            <div class="features" role="tablist" aria-label={name + ' · ' + help.features}>
+              {items.map(({ icon, title }, j) => (
+                <button
+                  role="tab"
+                  id={`tool-${i}-${j}`}
+                  aria-selected={j === 0}
+                  tabindex={j === 0 ? 0 : -1}
+                  aria-controls={`tip-${i}-${j}`}
+                >
+                  <Icon {icon} />
+                  {title}
+                </button>
+              ))}
+            </div>
+            {items.map(({ description, href, path, title }, j) => (
+              <p
+                role="tabpanel"
+                id={`tip-${i}-${j}`}
+                aria-labelledby={`tool-${i}-${j}`}
+                aria-hidden={j !== 0}
+              >
+                {description}{' '}
+                {href ? (
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    {path || title} <Icon icon={controls.external} />
+                  </a>
+                ) : (
+                  path && <code>{path}</code>
+                )}
+              </p>
+            ))}
+          </div>
+        ))
+      }
+    </div><a
+      id="exit"
+      href={first.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={help.exit}
+      title={help.exit}
+    >
+      <Icon icon={controls.exit} /></a
+    >
+  </section>
+</night-express>
+<script>
+  import { mountJourney } from './journey';
+  customElements.define(
+    'night-express',
+    class extends HTMLElement {
+      private stop?: () => void;
+      connectedCallback() {
+        this.stop = mountJourney(this);
+      }
+      disconnectedCallback() {
+        this.stop?.();
+      }
+    }
+  );
+</script>

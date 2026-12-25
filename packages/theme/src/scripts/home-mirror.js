@@ -1,14 +1,10 @@
 import { vertex, fragment } from './home-mirror-shaders.js';
 // A small refracting surface samples the existing rain; it never renders a second rain scene.
-const instances = new WeakMap();
 
-export function createHomeMirror(background, { onDispose } = {}) {
+export function createHomeMirror(background, { onDispose }) {
   const canvas = document.querySelector('.home-mirror');
   if (!(canvas instanceof HTMLCanvasElement)) {
     return;
-  }
-  if (instances.has(canvas)) {
-    return instances.get(canvas);
   }
   if (canvas.dataset.state === 'repaired') {
     return;
@@ -45,8 +41,7 @@ export function createHomeMirror(background, { onDispose } = {}) {
     motion.disposed = true;
     unbind();
     releaseMirror(mirror);
-    instances.delete(canvas);
-    onDispose?.();
+    onDispose();
   }
   function pause() {
     if (motion.paused || motion.disposed) {
@@ -73,8 +68,7 @@ export function createHomeMirror(background, { onDispose } = {}) {
     }
     draw(performance.now());
   }
-  const controller = { draw, start: resume, resume, pause, dispose };
-  instances.set(canvas, controller);
+  const controller = { draw, resume, pause, dispose };
   return controller;
 }
 
@@ -158,7 +152,7 @@ function setupMirror(gl, surface) {
 
 function measureMirror({ canvas, sample, gl, locations }, motion) {
   motion.rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(1.5, devicePixelRatio || 1);
+  const dpr = Math.min(1.5, devicePixelRatio);
   const width = Math.round(motion.rect.width * dpr);
   const height = Math.round(motion.rect.height * dpr);
   const resized = canvas.width !== width || canvas.height !== height;
@@ -315,7 +309,7 @@ function releaseMirror({ gl, texture, buffer, program, shaders, canvas, sample }
 }
 
 function canRepair(event, motion, surface) {
-  if (event.detail === 0 || motion.disposed || motion.paused || motion.repairStart !== undefined) {
+  if (event.detail === 0) {
     return false;
   }
   const interactive = event.target.closest('a, button, input, textarea, select, [contenteditable]');

@@ -14,7 +14,7 @@ const metrics = new Map([
   ['complexity', { key: 'peak', pattern: /complexity of (\d+)/ }],
 ]);
 
-export function fileReport(results, includeAll = false) {
+export function fileReport(results, includeAll) {
   const rows = results
     .filter((result) => !result.fatalErrorCount)
     .map(measureFile)

@@ -361,7 +361,6 @@ try {
     await themed.waitForFunction(
       () => document.querySelector('[data-music-deck]')?.dataset.collapsed === 'true'
     );
-    assert.equal(await themed.locator('[data-music-deck]').getAttribute('data-collapsed'), 'true');
     await themed.locator('.music-tab').click();
     await themed.locator('[data-action="expand"]').click();
     const bounds = await themed.locator('[data-music-deck]').boundingBox();

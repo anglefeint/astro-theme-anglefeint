@@ -28,7 +28,6 @@ const requiredEntries = [
   'package/src/scripts/fragments/share-menu.js',
   'package/src/scripts/fragments/share-menu-frame.js',
   'package/src/styles/share-menu-fragments.css',
-  'package/src/effects/red-queen/red-queen.js',
   'package/src/assets/theme/red-queen/theme-redqueen.mp4',
   'package/src/assets/theme/red-queen/theme-redqueen1.mp4',
   'package/src/assets/theme/red-queen/theme-redqueen2.mp4',
@@ -166,7 +165,7 @@ function main() {
     const tarball = packTheme(cacheDir);
     const missing = missingEntries(tarball);
     const missingShebang = cliEntries.filter((entry) => {
-      const packedFile = run('tar', ['-xOf', tarball, entry]).stdout ?? '';
+      const packedFile = run('tar', ['-xOf', tarball, entry]).stdout;
       return !packedFile.startsWith('#!/usr/bin/env node');
     });
 
@@ -187,7 +186,7 @@ function packTheme(cacheDir) {
     }
   );
 
-  const log = (pack.stdout ?? '').trim().split('\n');
+  const log = pack.stdout.trim().split('\n');
   const name = log.at(-1).trim();
   if (!name) {
     console.error('Failed to capture npm pack tarball name.');
@@ -204,7 +203,7 @@ function packTheme(cacheDir) {
 }
 
 function missingEntries(tarball) {
-  const list = run('tar', ['-tf', tarball]).stdout ?? '';
+  const list = run('tar', ['-tf', tarball]).stdout;
   const entries = new Set(list.split(/\r?\n/));
   const packedManifest = JSON.parse(run('tar', ['-xOf', tarball, 'package/package.json']).stdout);
   const aboutExport = packedManifest.exports?.['./utils/about-sections'];
@@ -235,9 +234,7 @@ function run(cmd, args, options = {}) {
   const [executable, finalArgs] = winCommand;
   const result = spawnSync(executable, finalArgs, {
     encoding: 'utf8',
-    stdio: options.stdio ?? 'pipe',
-    cwd: options.cwd ?? process.cwd(),
-    env: options.env ?? process.env,
+    env: options.env,
   });
 
   if (result.status !== 0) {

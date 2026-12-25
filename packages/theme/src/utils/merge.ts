@@ -17,10 +17,6 @@ export function deepMerge<T>(base: T, override: DeepPartial<T>): T {
   for (const [key, value] of Object.entries(override)) {
     if (value === undefined) continue;
     const existing = result[key];
-    if (Array.isArray(value)) {
-      result[key] = value;
-      continue;
-    }
     if (isPlainObject(existing) && isPlainObject(value)) {
       result[key] = deepMerge(existing, value);
       continue;

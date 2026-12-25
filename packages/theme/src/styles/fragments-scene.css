@@ -38,8 +38,6 @@ body.starcraft-page {
   .fragments-feed .fragment-date {
     color: #94a3b2;
     text-shadow: 0 1px 0 #05080d;
-  }
-  .fragments-feed .fragment-date {
     font-family: 'Consolas', 'Liberation Mono', 'Courier New', monospace;
     font-weight: 600;
     font-variant-numeric: tabular-nums;

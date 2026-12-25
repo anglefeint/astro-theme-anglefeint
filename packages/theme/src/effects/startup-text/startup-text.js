@@ -2,7 +2,7 @@ import { buildStartupModel } from './model.js';
 import './startup-text.css';
 const instances = new WeakMap();
 
-export function mountStartupText(root, options = {}) {
+export function mountStartupText(root, options) {
   if (!(root instanceof HTMLElement)) {
     return () => {};
   }

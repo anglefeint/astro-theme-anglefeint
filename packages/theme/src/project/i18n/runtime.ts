@@ -12,8 +12,8 @@ export const DEFAULT_LOCALE_PREFIX_MODE = I18N.routing.defaultLocalePrefix;
 export const ENABLED_LOCALES = Object.keys(I18N.locales).filter(isLocale);
 
 export const ENABLED_LOCALE_LABELS: Record<Locale, string> = Object.fromEntries(
-  ENABLED_LOCALES.map((locale) => [locale, I18N.locales[locale]?.meta.label ?? locale])
-) as Record<Locale, string>;
+  ENABLED_LOCALES.map((locale) => [locale, I18N.locales[locale].meta.label])
+);
 
 export function isLocale(value: string): value is Locale {
   return Boolean(I18N.locales[value]?.meta.enabled);
@@ -33,7 +33,7 @@ export function getLocaleLabel(locale: string): string {
 
 export function getLocaleResolutionChain(locale: string): Locale[] {
   const resolved = getLocaleConfig(locale);
-  return [resolved.code, ...resolved.meta.fallback] as Locale[];
+  return [resolved.code, ...resolved.meta.fallback];
 }
 
 export function getLocaleHreflang(locale: string): string {
@@ -57,13 +57,11 @@ export function shouldRedirectLocalizedDefaultLocaleHome(locale: string): boolea
 }
 
 export function withLeadingSlash(path: string): string {
-  if (!path) return '/';
   return path.startsWith('/') ? path : `/${path}`;
 }
 
 export function localePath(locale: string, path = '/'): string {
   const normalized = withLeadingSlash(path);
-  if (normalized === '/') return `/${locale}/`;
   return `/${locale}${normalized.endsWith('/') ? normalized : `${normalized}/`}`;
 }
 
@@ -72,7 +70,7 @@ export function stripLocaleFromPath(pathname: string, locale: string): string {
   if (pathname === prefix) return '/';
   if (!pathname.startsWith(`${prefix}/`)) return pathname;
   const withoutLocale = pathname.slice(prefix.length);
-  return withoutLocale || '/';
+  return withoutLocale;
 }
 
 export function blogIdToSlugAnyLocale(id: string): string {

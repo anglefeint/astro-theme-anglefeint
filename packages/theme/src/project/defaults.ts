@@ -31,7 +31,6 @@ export const DEFAULT_ABOUT_CONFIG: AboutConfig = {
     dlData: 'DL Data',
     ai: 'AI',
     decryptor: 'Decryptor',
-    help: 'Help',
     allScripts: 'All Scripts',
   },
   scriptsPath: '/root/bash/scripts',
@@ -65,8 +64,7 @@ export const DEFAULT_ABOUT_CONFIG: AboutConfig = {
     decryptor: {
       title: 'Hacker Decryptor',
     },
-    help: {
-      title: 'Help',
+    keyboard: {
       statsLabel: 'Stats & Achievements',
       typedPrefix: 'You typed:',
       typedSuffix: 'characters',
@@ -76,16 +74,6 @@ export const DEFAULT_ABOUT_CONFIG: AboutConfig = {
     },
   },
   effects: {
-    backgroundLines: [
-      '~ $ ls -la',
-      'total 42',
-      'drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects',
-      'drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys',
-      '-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg',
-      '-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script',
-      '~ $ cat .motd',
-      '>> welcome | access granted',
-    ],
     scrollToasts: {
       p30: 'context parsed',
       p60: 'inference stable',
@@ -97,6 +85,26 @@ export const DEFAULT_ABOUT_CONFIG: AboutConfig = {
 export const diagnosticRequestLimit = { sample: 150, full: 3000 } as const;
 
 export const defaultThemeConfig: ThemeConfig = {
+  help: {
+    stations: {},
+    controls: {
+      external: 'external',
+      train: 'maglev',
+      express: 'express',
+      local: 'local',
+      fullscreen: 'fullscreen',
+      exit: 'exit',
+      play: 'play',
+      pause: 'pause',
+      replay: 'replay',
+      music: 'music',
+      volume: 'volume',
+      muted: 'muted',
+      prev: 'prev',
+      next: 'next',
+      queue: 'queue',
+    },
+  },
   analytics: { googleAnalyticsId: '' },
   site: {
     ogImage: '',
@@ -119,6 +127,7 @@ export const defaultThemeConfig: ThemeConfig = {
     homeLatestCount: 3,
     contactIcon: '',
     enableAboutPage: true,
+    enableHelpPage: true,
     enableDecoderPage: true,
     dlData: { enabled: true, defaultTopic: '', topics: [] },
     fragments: { enabled: false, pageSize: 20, comments: { enabled: false } },
@@ -241,7 +250,6 @@ export const defaultThemeConfig: ThemeConfig = {
           hero: 'Apresente seu site e conte o que os leitores encontrarão nos seus artigos.',
         },
         about: {
-          metaLine: '$ profile booted | mode: builder',
           sections: {
             who: 'Apresente-se, conte sua trajetória e suas principais áreas de interesse.',
             what: 'Descreva o que você cria, suas habilidades e os projetos pelos quais quer ser reconhecido.',
@@ -255,19 +263,12 @@ export const defaultThemeConfig: ThemeConfig = {
             contactLead: 'Escreva uma breve nota sobre oportunidades de colaboração.',
             signature: '> Substitua pela sua assinatura.',
           },
-          contact: {
-            email: 'you@example.com',
-            githubUrl: 'https://github.com/yourname',
-            githubLabel: 'GitHub',
-          },
           sidebar: {
             dlData: 'Baixar dados',
             ai: 'IA',
             decryptor: 'Decodificador',
-            help: 'Ajuda',
             allScripts: 'Todos os scripts',
           },
-          scriptsPath: '/root/bash/scripts',
           labels: {
             modalOutput: 'Saída',
             modalClose: 'Fechar',
@@ -279,46 +280,13 @@ export const defaultThemeConfig: ThemeConfig = {
             contactEmailLabel: 'e-mail',
           },
           modals: {
-            ai: {
-              title: 'AI',
-              lines: [
-                '~ $ ai --status --verbose',
-                '',
-                'model: anglefeint-core',
-                'mode: reasoning + builder',
-                'context window: 128k',
-                'tools: codex / cursor / claude-code',
-                'latency: 120-220ms',
-                'safety: guardrails enabled',
-                '',
-                '>> system online',
-                '>> ready for execution',
-              ],
-            },
-            decryptor: {
-              title: 'Hacker Decryptor',
-            },
-            help: {
-              title: 'Ajuda',
+            keyboard: {
               statsLabel: 'Estatísticas e conquistas',
               typedPrefix: 'Você digitou:',
               typedSuffix: 'caracteres',
             },
-            allScripts: {
-              title: '/root/bash/scripts',
-            },
           },
           effects: {
-            backgroundLines: [
-              '~ $ ls -la',
-              'total 42',
-              'drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects',
-              'drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys',
-              '-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg',
-              '-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script',
-              '~ $ cat .motd',
-              '>> welcome | access granted',
-            ],
             scrollToasts: {
               p30: 'contexto analisado 30%',
               p60: 'inferência estável 60%',
@@ -338,7 +306,6 @@ export const defaultThemeConfig: ThemeConfig = {
           hero: 'Stelle deine Website kurz vor und beschreibe, was Leser in deinen Beiträgen erwartet.',
         },
         about: {
-          metaLine: '$ profile booted | mode: builder',
           sections: {
             who: 'Stelle dich, deinen Hintergrund und deine wichtigsten Interessengebiete kurz vor.',
             what: 'Beschreibe deine Projekte, deine Fähigkeiten und wofür du bekannt sein möchtest.',
@@ -352,19 +319,12 @@ export const defaultThemeConfig: ThemeConfig = {
             contactLead: 'Ergänze einen kurzen Hinweis zu möglichen Kooperationen.',
             signature: '> Hier steht deine eigene Signatur.',
           },
-          contact: {
-            email: 'you@example.com',
-            githubUrl: 'https://github.com/yourname',
-            githubLabel: 'GitHub',
-          },
           sidebar: {
             dlData: 'Daten laden',
             ai: 'KI',
             decryptor: 'Entschlüsseler',
-            help: 'Hilfe',
             allScripts: 'Alle Skripte',
           },
-          scriptsPath: '/root/bash/scripts',
           labels: {
             modalOutput: 'Ausgabe',
             modalClose: 'Schließen',
@@ -376,46 +336,13 @@ export const defaultThemeConfig: ThemeConfig = {
             contactEmailLabel: 'E-Mail',
           },
           modals: {
-            ai: {
-              title: 'AI',
-              lines: [
-                '~ $ ai --status --verbose',
-                '',
-                'model: anglefeint-core',
-                'mode: reasoning + builder',
-                'context window: 128k',
-                'tools: codex / cursor / claude-code',
-                'latency: 120-220ms',
-                'safety: guardrails enabled',
-                '',
-                '>> system online',
-                '>> ready for execution',
-              ],
-            },
-            decryptor: {
-              title: 'Hacker Decryptor',
-            },
-            help: {
-              title: 'Hilfe',
+            keyboard: {
               statsLabel: 'Statistiken und Erfolge',
               typedPrefix: 'Eingegeben:',
               typedSuffix: 'Zeichen',
             },
-            allScripts: {
-              title: '/root/bash/scripts',
-            },
           },
           effects: {
-            backgroundLines: [
-              '~ $ ls -la',
-              'total 42',
-              'drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects',
-              'drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys',
-              '-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg',
-              '-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script',
-              '~ $ cat .motd',
-              '>> welcome | access granted',
-            ],
             scrollToasts: {
               p30: 'Kontext analysiert 30%',
               p60: 'Inferenz stabil 60%',
@@ -435,7 +362,6 @@ export const defaultThemeConfig: ThemeConfig = {
           hero: 'Кратко представьте свой сайт и расскажите, какие статьи здесь найдут читатели.',
         },
         about: {
-          metaLine: '$ profile booted | mode: builder',
           sections: {
             who: 'Кратко расскажите о себе, своём опыте и основных интересах.',
             what: 'Опишите, что вы создаёте, свои навыки и проекты, которыми хотите запомниться.',
@@ -449,19 +375,12 @@ export const defaultThemeConfig: ThemeConfig = {
             contactLead: 'Добавьте краткую информацию о возможном сотрудничестве.',
             signature: '> Замените своей подписью.',
           },
-          contact: {
-            email: 'you@example.com',
-            githubUrl: 'https://github.com/yourname',
-            githubLabel: 'GitHub',
-          },
           sidebar: {
             dlData: 'Скачать данные',
             ai: 'ИИ',
             decryptor: 'Дешифратор',
-            help: 'Помощь',
             allScripts: 'Все скрипты',
           },
-          scriptsPath: '/root/bash/scripts',
           labels: {
             modalOutput: 'Вывод',
             modalClose: 'Закрыть',
@@ -473,46 +392,13 @@ export const defaultThemeConfig: ThemeConfig = {
             contactEmailLabel: 'электронную почту',
           },
           modals: {
-            ai: {
-              title: 'AI',
-              lines: [
-                '~ $ ai --status --verbose',
-                '',
-                'model: anglefeint-core',
-                'mode: reasoning + builder',
-                'context window: 128k',
-                'tools: codex / cursor / claude-code',
-                'latency: 120-220ms',
-                'safety: guardrails enabled',
-                '',
-                '>> system online',
-                '>> ready for execution',
-              ],
-            },
-            decryptor: {
-              title: 'Hacker Decryptor',
-            },
-            help: {
-              title: 'Помощь',
+            keyboard: {
               statsLabel: 'Статистика и достижения',
               typedPrefix: 'Вы ввели:',
               typedSuffix: 'символов',
             },
-            allScripts: {
-              title: '/root/bash/scripts',
-            },
           },
           effects: {
-            backgroundLines: [
-              '~ $ ls -la',
-              'total 42',
-              'drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects',
-              'drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys',
-              '-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg',
-              '-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script',
-              '~ $ cat .motd',
-              '>> welcome | access granted',
-            ],
             scrollToasts: {
               p30: 'контекст обработан 30%',
               p60: 'вывод стабилен 60%',
@@ -532,7 +418,6 @@ export const defaultThemeConfig: ThemeConfig = {
           hero: '簡短介紹你的網站，並告訴讀者這裡會有哪些內容。',
         },
         about: {
-          metaLine: '$ profile booted | mode: builder',
           sections: {
             who: '簡短介紹你自己、你的背景與主要關注的領域。',
             what: '描述你打造的事物、核心技能，以及希望讓人認識的專案。',
@@ -546,19 +431,12 @@ export const defaultThemeConfig: ThemeConfig = {
             contactLead: '簡單說明你期待的合作機會。',
             signature: '> 換成你自己的簽名。',
           },
-          contact: {
-            email: 'you@example.com',
-            githubUrl: 'https://github.com/yourname',
-            githubLabel: 'GitHub',
-          },
           sidebar: {
             dlData: '下載資料',
             ai: 'AI',
             decryptor: '解密器',
-            help: '說明',
             allScripts: '所有指令碼',
           },
-          scriptsPath: '/root/bash/scripts',
           labels: {
             modalOutput: '輸出',
             modalClose: '關閉',
@@ -570,46 +448,13 @@ export const defaultThemeConfig: ThemeConfig = {
             contactEmailLabel: '電子郵件聯絡',
           },
           modals: {
-            ai: {
-              title: 'AI',
-              lines: [
-                '~ $ ai --status --verbose',
-                '',
-                'model: anglefeint-core',
-                'mode: reasoning + builder',
-                'context window: 128k',
-                'tools: codex / cursor / claude-code',
-                'latency: 120-220ms',
-                'safety: guardrails enabled',
-                '',
-                '>> system online',
-                '>> ready for execution',
-              ],
-            },
-            decryptor: {
-              title: 'Hacker Decryptor',
-            },
-            help: {
-              title: '說明',
+            keyboard: {
               statsLabel: '統計與成就',
               typedPrefix: '你已輸入：',
               typedSuffix: '個字元',
             },
-            allScripts: {
-              title: '/root/bash/scripts',
-            },
           },
           effects: {
-            backgroundLines: [
-              '~ $ ls -la',
-              'total 42',
-              'drwxr-xr-x  12 user  staff   384  Jan 12  about  blog  projects',
-              'drwxr-xr-x   8 user  staff   256  Jan 11  .config  .ssh  keys',
-              '-rw-r--r--   1 user  staff  2048  Jan 10  README.md  .env.gpg',
-              '-rwxr-xr-x   1 user  staff   512  Jan  9  deploy.sh  script',
-              '~ $ cat .motd',
-              '>> welcome | access granted',
-            ],
             scrollToasts: {
               p30: '上下文解析 30%',
               p60: '推論穩定 60%',

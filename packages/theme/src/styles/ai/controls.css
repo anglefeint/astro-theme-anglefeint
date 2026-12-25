@@ -166,16 +166,6 @@ body.ai-page .ai-content .prose a.ai-link-preview:hover::after {
   opacity: 1;
   transform: translateX(-50%) translateY(-12px);
 }
-/* 时间戳日志风格 */
-.ai-log-date {
-  font-family: ui-monospace, monospace;
-  font-size: 0.85em;
-}
-.ai-log-label {
-  color: rgba(100, 255, 180, 0.7);
-  margin-right: 0.25em;
-}
-
 /* ========== AI 时代氛围增强 ========== */
 /* 元信息终端化 */
 .ai-meta-terminal {

@@ -1,4 +1,3 @@
-import { safeUrl } from './data.js';
 import { RELATION_TYPES } from '../atlas/knowledge.js';
 export const HELP = [
   'topic <slug> "<title>" [graph|timeline|tree]',
@@ -28,8 +27,6 @@ export function changePersonal(data, command, args) {
     case 'remove':
     case 'edit':
       return updateItem(data, command, args);
-    default:
-      throw new Error('Unknown personal command.');
   }
 }
 function newId() {
@@ -63,9 +60,6 @@ function ensureTopic(data, slug = 'research', title, type) {
       id: newId(),
       category,
       title: title || slug,
-      personal: true,
-      recordIds: [],
-      entityIds: [],
       views: [{ id: 'default', type: type || 'graph' }],
     });
   }
@@ -80,7 +74,7 @@ function addItem(data, args, node) {
   if (node) {
     data.entities.push({ id, kind: args[0], label: args[1] });
   } else {
-    data.records.push({ recordId: id, title: args[1], sourceUrl: safeUrl(args[0]), category });
+    data.records.push({ recordId: id, title: args[1], sourceUrl: args[0], category });
   }
 
   data.relations.push({
@@ -109,7 +103,7 @@ function link(data, args) {
     from: args[0],
     type: args[1],
     to: args[2],
-    evidence: [safeUrl(args[3])],
+    evidence: [args[3]],
     basis: args[4] === 'curation' ? 'curation' : 'source',
   });
   return id;
@@ -157,7 +151,7 @@ function updateItem(data, command, args) {
     if (!item.recordId) {
       throw new Error('Only records have source URLs.');
     }
-    item.sourceUrl = safeUrl(args[2]);
+    item.sourceUrl = args[2];
   }
 
   return args[0];

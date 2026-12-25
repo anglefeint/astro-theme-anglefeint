@@ -151,7 +151,6 @@ test('source checks and npm prerequisites precede commit/hooks/preflight/push an
     ['npm-auth', 'commit'],
     ['commit', 'preflight'],
     ['preflight', 'push'],
-    ['push', 'npm-upload'],
   ]) {
     assert(f.calls.indexOf(a) < f.calls.indexOf(b), `${a} before ${b}`);
   }

@@ -14,7 +14,7 @@ async function main() {
   const isWorkspaceRepo =
     Array.isArray(pkg.workspaces) &&
     pkg.workspaces.some((item) => typeof item === 'string' && item.includes('packages'));
-  const themeDep = pkg?.dependencies?.['@anglefeint/astro-theme'];
+  const themeDep = pkg.dependencies?.['@anglefeint/astro-theme'];
 
   // Starter branch / non-workspace projects should skip this guard.
   if (!isWorkspaceRepo || themeDep !== 'workspace:*') {

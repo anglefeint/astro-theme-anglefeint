@@ -18,7 +18,7 @@ export function parseNewPostArgs(argv) {
       if (!args[i + 1] || args[i + 1].startsWith('--')) {
         throw new Error('Missing locales. Example: --locales en,fr');
       }
-      locales = args[i + 1] ?? '';
+      locales = args[i + 1];
       i += 1;
       continue;
     }
@@ -28,16 +28,12 @@ export function parseNewPostArgs(argv) {
   return { slug: positional[0], locales };
 }
 
-// Preserve the existing import path while both publishing CLIs share one parser.
-export { resolveLocales } from './shared.mjs';
-
 export function buildNewPostTemplate(locale, slug, pubDate, heroImage) {
   const titleByLocale = {
     'pt-br': 'Título do novo artigo',
     de: 'Titel des neuen Beitrags',
     ru: 'Заголовок новой статьи',
     'zh-hant': '新文章標題',
-    en: toTitleFromSlug(slug),
     ja: '新しい記事タイトル',
     ko: '새 글 제목',
     es: 'Título del nuevo artículo',

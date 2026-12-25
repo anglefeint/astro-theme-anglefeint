@@ -4,7 +4,7 @@ import { renderFiles, renderAtlas, highlightAtlas, sourceLink, button } from './
 import { visibleRecords } from './model.js';
 // Native views over the same DL Data records. No fetched copies, separate index or simulated data.
 export function createNativeExplorer({
-  isMobile = () => false,
+  isMobile,
   records,
   locale,
   labels,
@@ -13,8 +13,8 @@ export function createNativeExplorer({
   execute,
   openWindow,
   signal,
-  topics = [],
-  knowledge = { entities: [], relations: [] },
+  topics,
+  knowledge,
   onSelect,
   onView,
 }) {
@@ -26,7 +26,7 @@ export function createNativeExplorer({
   }
   function open(kind, id) {
     if (kind === 'graph' && id) {
-      onSelect?.(id);
+      onSelect(id);
     }
     openWindow(kind);
   }
@@ -107,7 +107,6 @@ function updateAtlas(host, state, cache, data) {
     context.view.id,
     context.nodes,
     context.edges,
-    context.timeline,
     context.groups,
   ]);
 
@@ -125,7 +124,7 @@ function updateAtlas(host, state, cache, data) {
 function bindActions(host, { select, isMobile, execute, onSelect, onView, open, signal }) {
   function navigate(id) {
     select(id);
-    onSelect?.(id);
+    onSelect(id);
   }
   host.addEventListener(
     'click',
@@ -197,29 +196,23 @@ function handleClick(event, host, { isMobile, execute, navigate, open, onSelect,
     open('graph', value);
   }
   if (action === 'atlas-related') {
-    onSelect?.(value);
+    onSelect(value);
     focusAction(host, 'atlas-select', value, true);
     return;
   }
   if (action === 'atlas-select') {
-    if (event.target.closest('summary')) {
-      event.preventDefault();
-    }
-    onSelect?.(value);
+    onSelect(value);
 
     focusAction(host, action, value);
   }
-  if (action === 'atlas-reset') {
-    onSelect?.('');
-  }
   if (action === 'atlas-view') {
-    onView?.(value);
+    onView(value);
 
     focusAction(host, action, value);
   }
 }
 
-function focusAction(host, action, value, reveal = false) {
+function focusAction(host, action, value, reveal) {
   host.querySelectorAll('[data-explorer-action]').forEach((node) => {
     if (node.dataset.explorerAction === action && node.dataset.value === value) {
       if (reveal) {

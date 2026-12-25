@@ -47,8 +47,6 @@ body.starcraft-page {
     z-index: 5;
     background: var(--chrome-bg);
     border-top-color: rgba(151, 165, 186, 0.18);
-  }
-  footer {
     box-shadow: none;
   }
 }

@@ -1,10 +1,10 @@
-import { fastUnit, randomIndex } from '../../utils/random/index.js';
+import { randomIndex } from '../../utils/random/index.js';
 import {
   MATRIX_CHARACTERS as alphabet,
   MATRIX_CODE_FONT,
 } from '../../effects/matrix-rain/glyphs.js';
 // Texture canvases and flow roles are independent of WebGL ownership.
-export function resolvePassageQuality(width, height, pixelRatio = 1) {
+export function resolvePassageQuality(width, height, pixelRatio) {
   const compact = width * height * Math.min(pixelRatio, 1.5) ** 2 <= 320 * 240;
   return Object.freeze({
     compact,
@@ -15,7 +15,7 @@ export function resolvePassageQuality(width, height, pixelRatio = 1) {
   });
 }
 
-export function createMaterials(width, random = fastUnit, quality) {
+export function createMaterials(width, random, quality) {
   const density = quality?.glyphStep ?? 1;
 
   const size = quality?.textureSize ?? textureSize(width);

@@ -63,8 +63,8 @@ function newRunner(width: number, height: number): Runner {
 function advance(drop: Runner, dt: number, collect: ReturnType<typeof createBeads>['collect']) {
   const resting = drop.pause > 0;
   const target = resting ? 0 : drop.r * 10;
-  drop.speed += (target - drop.speed) * Math.min(1, dt * (resting ? 12 : 3));
-  drop.stretch += (1.12 + drop.speed / 105 - drop.stretch) * Math.min(1, dt * 9);
+  drop.speed += (target - drop.speed) * (dt * (resting ? 12 : 3));
+  drop.stretch += (1.12 + drop.speed / 105 - drop.stretch) * (dt * 9);
   if (resting) {
     drop.pause -= dt;
   } else if (fastUnit() < dt * 0.42) {

@@ -1,11 +1,5 @@
 import { createLifetime } from './lifetime.js';
 
-const fallbackToasts = {
-  p30: 'context parsed',
-  p60: 'inference stable',
-  p90: 'output finalized',
-};
-
 const stages = [
   ['p30', 0.3],
   ['p60', 0.6],
@@ -20,26 +14,17 @@ export function initAboutReadingUi(runtimeConfig, prefersReducedMotion) {
   const toast = document.querySelector('.hacker-toast');
 
   const showToast = bindToast(toast, lifetime);
-  if (progress) {
-    bindProgress(
-      { progress, backTop },
-      lifetime,
-      showToast,
-      runtimeConfig.effects?.scrollToasts || fallbackToasts
-    );
-  }
-  if (backTop) {
-    backTop.addEventListener(
-      'click',
-      function () {
-        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-      },
-      { signal }
-    );
-  }
+  bindProgress({ progress, backTop }, lifetime, showToast, runtimeConfig.effects.scrollToasts);
+  backTop.addEventListener(
+    'click',
+    function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    },
+    { signal }
+  );
   return () => {
     lifetime.dispose();
-    toast?.classList.remove('visible');
+    toast.classList.remove('visible');
   };
 }
 
@@ -48,23 +33,16 @@ function bindToast(toast, lifetime) {
   let toastTimer = 0;
   const articlePanel = document.querySelector('.about-shell > .prose');
   function positionToast() {
-    if (toast && articlePanel) {
-      toast.style.setProperty(
-        '--about-right',
-        Math.ceil(articlePanel.getBoundingClientRect().right) + 'px'
-      );
-    }
+    toast.style.setProperty(
+      '--about-right',
+      Math.ceil(articlePanel.getBoundingClientRect().right) + 'px'
+    );
   }
-  if (toast && articlePanel) {
-    positionToast();
-    window.addEventListener('resize', positionToast, { passive: true, signal });
-    lifetime.observe(new ResizeObserver(positionToast)).observe(articlePanel);
-  }
+  positionToast();
+  window.addEventListener('resize', positionToast, { passive: true, signal });
+  lifetime.observe(new ResizeObserver(positionToast)).observe(articlePanel);
 
   function showToast(msg) {
-    if (!toast) {
-      return;
-    }
     positionToast();
     toast.textContent = '> ' + msg;
     toast.classList.add('visible');
@@ -88,7 +66,7 @@ function bindProgress({ progress, backTop }, lifetime, showToast, toastMessages)
   let hasScrolled = false;
 
   function onScroll() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const scrollTop = window.scrollY;
     const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
     const p = scrollHeight > 0 ? Math.min(1, scrollTop / scrollHeight) : 1;
     if (lastProgress !== p) {
@@ -96,7 +74,7 @@ function bindProgress({ progress, backTop }, lifetime, showToast, toastMessages)
       lastProgress = p;
     }
     const visible = scrollTop > 400;
-    if (backTop && backTopVisible !== visible) {
+    if (backTopVisible !== visible) {
       backTop.classList.toggle('visible', visible);
       backTopVisible = visible;
     }
@@ -110,7 +88,7 @@ function bindProgress({ progress, backTop }, lifetime, showToast, toastMessages)
     for (const [stage, threshold] of stages) {
       if (!stageSeen[stage] && p >= threshold) {
         stageSeen[stage] = true;
-        showToast(toastMessages[stage] || fallbackToasts[stage]);
+        showToast(toastMessages[stage]);
       }
     }
   }

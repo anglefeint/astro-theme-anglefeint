@@ -6,22 +6,17 @@ export function mountScriptFolders(root, labels) {
     'click',
     async (event) => {
       const button = event.target.closest('[data-copy-script-title]');
-      if (!button || !root.contains(button)) {
+      if (!button) {
         return;
       }
       const label = button
         .closest('.hacker-script-card')
-        ?.querySelector('.hacker-script-folder-label');
-      if (!label) {
-        return;
-      }
+        .querySelector('.hacker-script-folder-label');
       const request = ++revision;
       const status = root.querySelector('.hacker-script-copy-status');
       try {
-        await navigator.clipboard.writeText(
-          label.getAttribute('title') || label.textContent.trim()
-        );
-        if (!listeners.signal.aborted && request === revision && status) {
+        await navigator.clipboard.writeText(label.getAttribute('title'));
+        if (!listeners.signal.aborted && request === revision) {
           status.textContent = labels.copied;
         }
       } catch {
@@ -33,15 +28,12 @@ export function mountScriptFolders(root, labels) {
         const selection = window.getSelection();
         selection?.removeAllRanges();
         selection?.addRange(range);
-        if (status) {
-          status.textContent = labels.failed;
-        }
+        status.textContent = labels.failed;
       }
     },
     { signal: listeners.signal }
   );
   return () => {
-    revision++;
     listeners.abort();
   };
 }

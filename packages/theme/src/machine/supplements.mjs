@@ -68,7 +68,7 @@ function destinationEdit(node, source, base) {
   let destinationEnd = raw.length;
   if (!raw.startsWith('<')) {
     destinationStart = labelEnd(node, raw, start) + 2;
-    while (/\s/.test(raw[destinationStart] ?? '')) {
+    while (/\s/.test(raw[destinationStart])) {
       destinationStart++;
     }
 

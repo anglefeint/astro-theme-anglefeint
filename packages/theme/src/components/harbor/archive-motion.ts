@@ -10,13 +10,17 @@ export function mountArchive(
 ) {
   const environment = createHarborEnvironment(root, playback);
   const lamp = bindLamp(root.querySelector('harbor-lamp')!, environment);
+  const boarding = root.querySelector<HTMLAnchorElement>('.board-train');
   const rain = createRain(
     root.querySelector('glass-rain')!,
     { lit: lamp.lit, dark: lamp.dark, sample: lamp.sample, warmth: lampStrength, lensLight },
-    createTrain(playback)
+    createTrain(playback, boarding)
   );
   return {
     controllers: rain ? [environment, rain] : [environment],
-    onDispose: lamp.dispose,
+    onDispose() {
+      if (boarding) boarding.hidden = true;
+      lamp.dispose();
+    },
   };
 }

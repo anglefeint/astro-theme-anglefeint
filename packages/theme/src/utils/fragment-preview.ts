@@ -29,7 +29,6 @@ export function fragmentPreview(html: string, baseURL: string | URL, limit = 180
       // Only propagate generated same-origin candidates, never arbitrary author srcset values.
       const candidates = (image.getAttribute('srcset') ?? '').split(',').map((part) => part.trim());
       if (
-        candidates.length &&
         candidates.every((part) =>
           /^\/(?!\/)[^\s,:?#]*_blog-covers\/[a-z0-9-]+\.webp [1-9]\d*w$/.test(part)
         )

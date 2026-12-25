@@ -1,6 +1,6 @@
 import { visibleRecords } from './model.js';
 import { opensExternally, sourceUrl } from './opening.js';
-export function createPageRenderer({ root, $, base, locale, labels }, records, live, docked) {
+export function createPageRenderer({ root, $, base, labels }, records, live, docked) {
   let revealedTreeSelection;
   let searchResultsKey;
 
@@ -12,14 +12,14 @@ export function createPageRenderer({ root, $, base, locale, labels }, records, l
   }
   function render({ revealSelection = true } = {}) {
     const { state } = live;
-    const record = records.find((r) => r.recordId === live.state.currentId);
+    const record = records.find((r) => r.recordId === state.currentId);
     if (record && live.opening) {
       live.opening = false;
       live.sourceTabs.open(record);
     }
 
-    describeRecord(record, { base, locale, labels });
-    live.sourceTabs?.refresh();
+    describeRecord(record, { base, labels });
+    live.sourceTabs.refresh();
     docked.forEach((view) => view.render());
     renderFooter();
 
@@ -32,9 +32,7 @@ export function createPageRenderer({ root, $, base, locale, labels }, records, l
     });
     const browsing = state.mode === 'browse';
     const back = $('[data-reset]');
-    if (back) {
-      back.hidden = browsing;
-    }
+    back.hidden = browsing;
     $('[data-tree]').hidden = !browsing;
     $('[data-results-section]').hidden = browsing;
     if (!browsing) {
@@ -79,17 +77,11 @@ export function createPageRenderer({ root, $, base, locale, labels }, records, l
   return { render, renderFooter };
 }
 
-function describeRecord(record, { base, locale, labels }) {
+function describeRecord(record, { base, labels }) {
   document.title = record && location.pathname !== base ? `${record.title} | DL Data` : 'DL Data';
   document
     .querySelector('meta[name="description"]')
-    ?.setAttribute(
-      'content',
-      record?.translations?.[locale]?.summary ||
-        record?.summary ||
-        record?.title ||
-        labels.description
-    );
+    ?.setAttribute('content', record?.summary || record?.title || labels.description);
 }
 
 function resultItem(r, base, labels) {

@@ -1,6 +1,4 @@
 ---
-import AboutGuide from '@anglefeint/astro-theme/components/about/AboutGuide.astro';
-import { aboutGuide } from '@anglefeint/astro-theme/components/about/guide.ts';
 import SpotlightToggle from '@anglefeint/astro-theme/components/about/SpotlightToggle.astro';
 import AboutContents from '@anglefeint/astro-theme/components/about/AboutContents.astro';
 import AboutWindowControls from '@anglefeint/astro-theme/components/about/AboutWindowControls.astro';
@@ -59,7 +57,7 @@ const escapeHtml = (value: string): string =>
 const aiBody = `<pre>${ABOUT_CONFIG.modals.ai.lines.map(escapeHtml).join('\n')}</pre>`;
 const decoder = messages.decoder;
 
-const keyboardTitle = aboutGuide(locale).keyboard;
+const keyboardTitle = messages.about.keyboard;
 const aboutRuntimeConfig = {
   effects: ABOUT_CONFIG.effects,
   terminal: {
@@ -86,7 +84,7 @@ const aboutRuntimeConfig = {
       })),
     ],
   },
-  keyboard: ABOUT_CONFIG.modals.help,
+  keyboard: ABOUT_CONFIG.modals.keyboard,
   decoderLabels: decoder,
   scriptFolderLabels: messages.scriptFolders,
   modalContent: {
@@ -99,11 +97,6 @@ const aboutRuntimeConfig = {
       title: ABOUT_CONFIG.modals.decryptor.title,
       body: '',
       type: 'decryptor',
-    },
-    help: {
-      title: ABOUT_CONFIG.modals.help.title,
-      body: '',
-      type: 'guide',
     },
     keyboard: {
       title: keyboardTitle,
@@ -132,7 +125,6 @@ const aboutRuntimeConfig = {
   }}
 >
   <Fragment slot="body-start">
-    <AboutGuide locale={locale} />
     <template id="hacker-decoder-tpl"
       ><DecoderForm labels={decoder} pageLabels={messages.decoderPage} /></template
     >
@@ -224,24 +216,6 @@ const aboutRuntimeConfig = {
         </svg>
         <span>{ABOUT_CONFIG.sidebar.decryptor}</span>
       </button>
-      <button
-        type="button"
-        class="hacker-folder"
-        data-modal="help"
-        aria-label={ABOUT_CONFIG.sidebar.help}
-      >
-        <svg
-          class="hacker-folder-icon"
-          viewBox="0 0 24 20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        >
-          <path d="M9 6a3 3 0 0 1 6 0c0 3-3 2-3 5m0 3v1"></path><circle cx="12" cy="10" r="9"
-          ></circle>
-        </svg>
-        <span>{ABOUT_CONFIG.sidebar.help}</span>
-      </button>
       <button type="button" class="hacker-folder" data-modal="keyboard">
         <svg
           class="hacker-folder-icon"
@@ -313,7 +287,7 @@ const aboutRuntimeConfig = {
         </svg>
         <span>{messages.nav.about}</span>
       </button>
-      <SpotlightToggle locale={locale} />
+      <SpotlightToggle label={messages.about.lights} />
     </nav>
 
     <template id="hacker-scripts-folders-tpl">
@@ -484,33 +458,6 @@ const aboutRuntimeConfig = {
     />
     <script>
       import { initAboutEffects } from '@anglefeint/astro-theme/scripts/about-effects.js';
-      const runtimeConfigEl = document.getElementById('hacker-runtime-config');
-      const runtimeConfigText = runtimeConfigEl?.textContent?.trim() ?? '';
-      if (!runtimeConfigText) {
-        throw new Error('Missing hacker runtime config payload.');
-      }
-      let runtimeConfig;
-      try {
-        runtimeConfig = JSON.parse(runtimeConfigText);
-      } catch (_error) {
-        throw new Error('Invalid hacker runtime config JSON payload.');
-      }
-      const decoderLabels = runtimeConfig?.decoderLabels;
-      const modalContent = runtimeConfig?.modalContent;
-      const aiModalBody = modalContent?.ai?.body;
-      const hasRequiredModalKeys =
-        modalContent &&
-        typeof modalContent === 'object' &&
-        ['ai', 'decryptor', 'help', 'all-scripts'].every((key) => modalContent[key]);
-      if (
-        !decoderLabels ||
-        typeof decoderLabels.decode !== 'string' ||
-        !hasRequiredModalKeys ||
-        typeof aiModalBody !== 'string' ||
-        aiModalBody.trim().length === 0
-      ) {
-        throw new Error('Hacker runtime config missing valid modal content.');
-      }
       initAboutEffects();
     </script>
   </Fragment>

@@ -47,7 +47,7 @@ export function createDataTerminalSession({
     filesystem,
     labels,
     cwd: state.cwd || directoryPath(state.category),
-    readFile: async (file) => file.content,
+    readFile: (file) => file.content,
   });
 
   const context = {
@@ -69,7 +69,7 @@ export function createDataTerminalSession({
     async sync(state) {
       await shell.execute(`cd ${state.cwd || directoryPath(state.category)}`);
     },
-    async execute(input) {
+    execute(input) {
       return dispatch(input, context);
     },
     completion(input, aliases) {
@@ -305,18 +305,16 @@ function fileAlias(input, tokens, records) {
 
 function completionCommands(siteSearch) {
   return [
-    ...new Set([
-      ...FILE_COMMANDS,
-      ...WINDOW_COMMANDS,
-      'files',
-      'graph',
-      'help',
-      ...(siteSearch ? ['search'] : []),
-      'random',
-      'download',
-      'whoami',
+    ...FILE_COMMANDS,
+    ...WINDOW_COMMANDS,
+    'files',
+    'graph',
+    'help',
+    ...(siteSearch ? ['search'] : []),
+    'random',
+    'download',
+    'whoami',
 
-      ...PERSONAL_COMMANDS,
-    ]),
+    ...PERSONAL_COMMANDS,
   ];
 }

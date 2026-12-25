@@ -2,7 +2,7 @@
 export function summarizeMaintainerTiming(started, ended, stages) {
   const intervals = stages
     .map((stage) => [Date.parse(stage.startedAt), Date.parse(stage.endedAt)])
-    .filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && b >= a)
+    .filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b))
     .map(([a, b]) => [Math.max(started, a), Math.min(ended, b)])
     .filter(([a, b]) => b >= a)
     .sort((a, b) => a[0] - b[0]);

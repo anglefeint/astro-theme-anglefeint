@@ -16,12 +16,17 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 - `site`, `analytics` → `src/settings/site.ts`
 - `theme` → `src/settings/theme.ts`
+- `help` → `src/settings/help.ts`
 - `theme.music` → `src/settings/music.ts`
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
 - `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
 - `aiReadableContent` → `src/site.config.ts`
+
+## Night Express
+
+从顶部菜单打开 Help，也可以点击博客列表中的列车。将 `theme.enableHelpPage` 设为 `false` 可关闭页面和两个入口。用 `help.stations` 调整功能顺序和链接，用 `help.controls` 更换按钮图标。各语言的文案在 `messages.help` 中设置。
 
 ## WebMCP / ARD
 
@@ -115,6 +120,10 @@ export const dlData = { topics: [espionage, research] };
 | `theme.socialImage.enabled`                                        | [文章功能开关](/zh/blog/config-article/#feature-switches)               |
 | `site.author`                                                      | [站点与公共界面配置](/zh/blog/config-site-chrome/#identity)             |
 | `site.ogImage`                                                     | [站点与公共界面配置](/zh/blog/config-site-chrome/#identity)             |
+| `theme.enableHelpPage`                                             | [Night Express](#night-express)                                         |
+| `help.stations`                                                    | [Night Express](#night-express)                                         |
+| `help.controls`                                                    | [Night Express](#night-express)                                         |
+| `i18n.locales.<locale>.messages.help`                              | [Night Express](#night-express)                                         |
 | `theme.enableAboutPage`                                            | [About 页面开关](/zh/blog/config-about/#page-enabled)                   |
 | `theme.footer.showCredits`                                         | [站点与公共界面配置](/zh/blog/config-site-chrome/#footer)               |
 | `theme.comments.enabled`                                           | [Giscus 评论配置](/zh/blog/config-comments/#controls)                   |
@@ -187,7 +196,6 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<语言>.about.sidebar.dlData`                         | [About 工具入口](/zh/blog/config-about/#tool-fields)                    |
 | `i18n.locales.<语言>.about.sidebar.ai`                             | [About 工具入口](/zh/blog/config-about/#tool-fields)                    |
 | `i18n.locales.<语言>.about.sidebar.decryptor`                      | [About 工具入口](/zh/blog/config-about/#tool-fields)                    |
-| `i18n.locales.<语言>.about.sidebar.help`                           | [About 工具入口](/zh/blog/config-about/#tool-fields)                    |
 | `i18n.locales.<语言>.about.sidebar.allScripts`                     | [About 工具入口](/zh/blog/config-about/#tool-fields)                    |
 | `i18n.locales.<语言>.about.scriptsPath`                            | [About 工具入口](/zh/blog/config-about/#tool-fields)                    |
 | `i18n.locales.<语言>.about.labels.modalOutput`                     | [About 通用文案（注意生效状态）](/zh/blog/config-about/#label-fields)   |
@@ -201,10 +209,9 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<语言>.about.modals.ai.title`                        | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
 | `i18n.locales.<语言>.about.modals.ai.lines`                        | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
 | `i18n.locales.<语言>.about.modals.decryptor.title`                 | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
-| `i18n.locales.<语言>.about.modals.help.title`                      | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
-| `i18n.locales.<语言>.about.modals.help.statsLabel`                 | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
-| `i18n.locales.<语言>.about.modals.help.typedPrefix`                | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
-| `i18n.locales.<语言>.about.modals.help.typedSuffix`                | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
+| `i18n.locales.<语言>.about.modals.keyboard.statsLabel`             | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
+| `i18n.locales.<语言>.about.modals.keyboard.typedPrefix`            | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
+| `i18n.locales.<语言>.about.modals.keyboard.typedSuffix`            | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
 | `i18n.locales.<语言>.about.modals.allScripts.title`                | [About 工具弹窗](/zh/blog/config-about/#modal-fields)                   |
 | `i18n.locales.<语言>.about.effects.backgroundLines`                | [About 效果（注意生效状态）](/zh/blog/config-about/#effect-fields)      |
 | `i18n.locales.<语言>.about.effects.scrollToasts.p30`               | [About 效果](/zh/blog/config-about/#effect-fields)                      |

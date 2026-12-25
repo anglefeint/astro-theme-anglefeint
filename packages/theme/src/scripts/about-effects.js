@@ -23,13 +23,8 @@ export function initAboutEffects() {
     return mountOptionalEffect(scope, label, init);
   }
   const listeners = new AbortController();
-  let disposed = false;
 
   function dispose() {
-    if (disposed) {
-      return;
-    }
-    disposed = true;
     listeners.abort();
     scope.dispose();
     if (disposeAbout === dispose) {

@@ -2,25 +2,25 @@
 // Explicit public readers are separate from arbitrary imported URLs.
 export function usesLocalReader(record) {
   return (
-    !record?.personal &&
-    record?.openMode === 'iframe' &&
-    ['pdf', 'scan', 'text'].includes(record?.reader)
+    !record.personal &&
+    record.openMode === 'iframe' &&
+    ['pdf', 'scan', 'text'].includes(record.reader)
   );
 }
 export function usesPdfViewer(record) {
   return (
     !usesLocalReader(record) &&
-    !record?.personal &&
-    record?.previewFormat === 'pdf' &&
-    record?.openMode === 'iframe'
+    !record.personal &&
+    record.previewFormat === 'pdf' &&
+    record.openMode === 'iframe'
   );
 }
 export function opensExternally(record) {
   return (
-    record?.openMode === 'external' ||
+    record.openMode === 'external' ||
     (!usesLocalReader(record) &&
       !usesPdfViewer(record) &&
-      /\.pdf(?:[?#]|$)/i.test(record?.previewUrl || record?.sourceUrl || ''))
+      /\.pdf(?:[?#]|$)/i.test(record.previewUrl || record.sourceUrl))
   );
 }
 export function sourceUrl(record) {

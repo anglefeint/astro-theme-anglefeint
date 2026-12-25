@@ -10,11 +10,7 @@ export function createExternalConfirmation({
   let pending, previousFocus;
   function close() {
     pending = undefined;
-    if (dialog.open && dialog.close) {
-      dialog.close();
-    } else {
-      dialog.removeAttribute('open');
-    }
+    dialog.close();
     previousFocus?.focus?.({ preventScroll: true });
   }
   cancel.addEventListener('click', close, { signal });
@@ -55,11 +51,7 @@ export function createExternalConfirmation({
       pending = href;
       url.textContent = href;
       if (!dialog.open) {
-        if (dialog.showModal) {
-          dialog.showModal();
-        } else {
-          dialog.setAttribute('open', '');
-        }
+        dialog.showModal();
       }
       cancel.focus();
     },

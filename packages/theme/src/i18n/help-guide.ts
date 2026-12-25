@@ -1,6 +1,7 @@
-// Only the selected language is rendered into the About page.
+// The server selects one language for the train's feature descriptions.
 const en = {
-  launch: 'On mobile, drag the floating button to move it. Tap for tools.',
+  launch:
+    'Use the side toolbar to open a tool. On mobile, drag the floating button to move it. Tap for tools.',
   nav: 'Use the header arrow for tools and contact. On mobile, open the menu.',
   toc: 'Select a heading or copy a section link.',
   article: 'Click an image to zoom. Copy code from its block.',
@@ -15,7 +16,6 @@ const en = {
   rss: 'Subscribe to posts in this language.',
   discuss: 'Open the discussion to read or leave a comment.',
   window: 'Collapse the content or expand the window for reading. Press again to restore.',
-  keyboard: 'Keyboard',
   latest: 'Open a title to read it or choose View all for the blog.',
   notes:
     'Tap the typing avatar to preview notes. Use the arrows or enter a page number and press ↵.',
@@ -29,7 +29,6 @@ const en = {
   oracle:
     'Fly through a tunnel of characters in a random palette. Drag to look around on arrival. Exit with × or Esc.',
   beams: 'Toggle the moving beams behind the terminal.',
-  lights: 'Searchlights',
   read: 'Give an AI assistant this site’s llms.txt URL. It lists language indexes that link to articles in Markdown.',
   web: 'In a compatible browser, an agent can use the tools this site makes available.',
   ard: 'Agents can discover the site’s resources and usage guides through this manifest.',
@@ -38,9 +37,10 @@ const en = {
   fragments: 'Read short notes and open an individual note to share it.',
   keys: 'Tap a key or type on a physical keyboard to highlight keys and count characters.',
 };
-const translations: Record<string, typeof en> = {
+export const HELP_GUIDE = {
+  en,
   zh: {
-    launch: '手机上拖动悬浮按钮换位置，轻点展开工具。',
+    launch: '从侧栏打开工具。手机上拖动悬浮按钮换位置，轻点展开工具。',
     nav: '点导航栏的 ▾ 找工具和联系方式，手机上点菜单。',
     toc: '点目录跳转，点章节旁的链接图标复制地址。',
     article: '点图放大，代码块可一键复制。',
@@ -54,7 +54,6 @@ const translations: Record<string, typeof en> = {
     rss: '订阅当前语言的文章更新。',
     discuss: '打开讨论区，查看或发表评论。',
     window: '收起内容或全屏阅读，再点一次还原。',
-    keyboard: '键盘',
     latest: '点标题读文章，点「全部」进入博客列表。',
     notes: '点打字头像预览，用箭头翻页或输入页码按 ↵。',
     door: '宽屏上点钥匙，预览穿越代码隧道的动画。',
@@ -66,7 +65,6 @@ const translations: Record<string, typeof en> = {
     decode: '粘贴编码文本，在浏览器里本地解码。',
     oracle: '穿过字符隧道，每次随机配色。抵达后可拖动环顾四周，点 × 或按 Esc 退出。',
     beams: '打开或关闭终端背后扫过的光束。',
-    lights: '探照灯',
     read: '把本站的 llms.txt 地址发给 AI 助手。它可以按语言查找文章，读取 Markdown 原文。',
     web: '在支持的浏览器里，AI 助手可以调用本站开放的工具。',
     ard: '智能体可以通过这份清单找到本站的资源和使用说明。',
@@ -76,7 +74,7 @@ const translations: Record<string, typeof en> = {
     keys: '轻触屏幕按键或敲击实体键盘，查看按键高亮和输入字符数。',
   },
   'zh-hant': {
-    launch: '手機上拖曳浮動按鈕換位置，輕點展開工具。',
+    launch: '從側欄開啟工具。手機上拖曳浮動按鈕換位置，輕點展開工具。',
     nav: '點導覽列的 ▾ 找工具和聯絡方式，手機上點選單。',
     toc: '點目錄跳轉，點章節旁的連結圖示複製網址。',
     article: '點圖放大，程式碼可一鍵複製。',
@@ -90,7 +88,6 @@ const translations: Record<string, typeof en> = {
     rss: '訂閱目前語言的文章更新。',
     discuss: '開啟討論區，查看或發表留言。',
     window: '收合內容或全螢幕閱讀，再點一次還原。',
-    keyboard: '鍵盤',
     latest: '點標題讀文章，點「全部」進入部落格列表。',
     notes: '點打字頭像預覽碎片。用箭頭翻頁，或輸入頁碼按 ↵ 跳轉。',
     door: '寬螢幕上點鑰匙，預覽穿越程式碼隧道的動畫。',
@@ -102,7 +99,6 @@ const translations: Record<string, typeof en> = {
     decode: '貼上編碼文字，在瀏覽器中本機解碼。',
     oracle: '穿越字元隧道，每次隨機配色。抵達後拖曳環顧四周，點 × 或按 Esc 離開。',
     beams: '開啟或關閉終端機後方掃過的光束。',
-    lights: '探照燈',
     read: '把本站的 llms.txt 網址交給 AI 助理，就能按語言查找文章並讀取 Markdown 原文。',
     web: '在支援的瀏覽器中，AI 助理可以使用本站開放的工具。',
     ard: '智慧代理可以透過這份清單找到本站的資源與使用說明。',
@@ -112,7 +108,8 @@ const translations: Record<string, typeof en> = {
     keys: '輕觸按鍵或使用實體鍵盤，查看按鍵反白和輸入字元數。',
   },
   ja: {
-    launch: 'スマホでは浮動ボタンをドラッグで移動、タップでツールを表示。',
+    launch:
+      'サイドバーからツールを開きます。スマホでは浮動ボタンをドラッグで移動、タップでツールを表示。',
     nav: 'ツールと連絡先は上部の ▾、スマホではメニューから。',
     toc: '目次から移動し、節のリンクをコピーできます。',
     article: '画像はタップで拡大。コードはワンクリックでコピー。',
@@ -126,7 +123,6 @@ const translations: Record<string, typeof en> = {
     rss: 'この言語の記事を購読。',
     discuss: 'コメントを読んだり投稿したりできます。',
     window: '内容を折りたたむか全画面で表示。もう一度押すと元に戻ります。',
-    keyboard: 'キーボード',
     latest: 'タイトルで記事を開き、すべて表示でブログ一覧へ移動します。',
     notes:
       'タイピングするアイコンで短文をプレビュー。矢印で移動するかページ番号を入力して ↵ を押します。',
@@ -140,7 +136,6 @@ const translations: Record<string, typeof en> = {
     oracle:
       '毎回ランダムな配色で文字のトンネルを抜けます。到着後はドラッグで見回し、× または Esc で終了します。',
     beams: '端末の背後を動く光をオン・オフします。',
-    lights: 'サーチライト',
     read: 'このサイトの llms.txt の URL を AI に渡すと、言語別の索引から記事の Markdown 原文を読めます。',
     web: '対応ブラウザーでは AI がサイトの公開ツールを使えます。',
     ard: 'エージェントはこの一覧から資料や使い方を見つけられます。',
@@ -150,7 +145,7 @@ const translations: Record<string, typeof en> = {
     keys: '画面や実際のキーを押して、キーの点灯と文字数を確認できます。',
   },
   ko: {
-    launch: '모바일에서 플로팅 버튼을 끌어 옮기고 눌러 도구를 여세요.',
+    launch: '사이드바에서 도구를 여세요. 모바일에서 플로팅 버튼을 끌어 옮기고 눌러 도구를 여세요.',
     nav: '상단 ▾ 또는 모바일 메뉴에서 도구와 연락처를 찾으세요.',
     toc: '목차로 이동하거나 섹션 링크를 복사하세요.',
     article: '이미지는 눌러 확대하고 코드는 한 번에 복사하세요.',
@@ -165,7 +160,6 @@ const translations: Record<string, typeof en> = {
     rss: '현재 언어의 글을 구독합니다.',
     discuss: '댓글을 읽거나 남기세요.',
     window: '내용을 접거나 전체 화면으로 읽으세요. 다시 누르면 복원됩니다.',
-    keyboard: '키보드',
     latest: '제목을 눌러 글을 읽거나 전체 보기를 눌러 블로그로 이동하세요.',
     notes:
       '타이핑하는 아바타를 눌러 짧은 글을 미리 보세요. 화살표로 넘기거나 페이지 번호를 입력하고 ↵를 누르세요.',
@@ -179,7 +173,6 @@ const translations: Record<string, typeof en> = {
     oracle:
       '매번 무작위 색상의 문자 터널을 통과합니다. 도착 후 드래그하여 둘러보고 × 또는 Esc로 나가세요.',
     beams: '터미널 뒤를 비추는 조명을 켜거나 끕니다.',
-    lights: '탐조등',
     read: 'AI 비서에게 이 사이트의 llms.txt 주소를 알려 주세요. 언어별 색인에서 Markdown 원문을 찾을 수 있습니다.',
     web: '지원 브라우저에서 AI가 사이트의 공개 도구를 사용할 수 있습니다.',
     ard: '에이전트가 이 목록에서 자료와 사용 안내를 찾을 수 있습니다.',
@@ -189,7 +182,8 @@ const translations: Record<string, typeof en> = {
     keys: '화면이나 실제 키보드를 눌러 키 강조 표시와 글자 수를 확인하세요.',
   },
   de: {
-    launch: 'Mobil die schwebende Taste verschieben oder für Werkzeuge antippen.',
+    launch:
+      'Öffne Werkzeuge über die Seitenleiste. Mobil die schwebende Taste verschieben oder für Werkzeuge antippen.',
     nav: 'Werkzeuge und Kontakt findest du unter ▾ oder im mobilen Menü.',
     toc: 'Zum Abschnitt springen oder seinen Link kopieren.',
     article: 'Bild anklicken zum Vergrößern. Code direkt kopieren.',
@@ -204,7 +198,6 @@ const translations: Record<string, typeof en> = {
     rss: 'Beiträge in dieser Sprache abonnieren.',
     discuss: 'Diskussion öffnen und Kommentare lesen oder schreiben.',
     window: 'Inhalt einklappen oder im Vollbild lesen. Erneut drücken zum Wiederherstellen.',
-    keyboard: 'Tastatur',
     latest: 'Öffne einen Titel oder wechsle über die Gesamtansicht zum Blog.',
     notes:
       'Klicke auf den tippenden Avatar. Blättere mit den Pfeilen oder gib eine Seitenzahl ein und drücke ↵.',
@@ -218,7 +211,6 @@ const translations: Record<string, typeof en> = {
     oracle:
       'Fliege durch einen Zeichentunnel mit zufälliger Farbpalette. Nach der Ankunft ziehst du zum Umsehen. Mit × oder Esc schließen.',
     beams: 'Schalte die bewegten Lichtstrahlen hinter dem Terminal ein oder aus.',
-    lights: 'Suchlichter',
     read: 'Gib deiner KI die URL der llms.txt dieser Website. Über Sprachverzeichnisse findet sie Artikel in Markdown.',
     web: 'In kompatiblen Browsern können Agenten die freigegebenen Werkzeuge der Website nutzen.',
     ard: 'Hier finden Agenten Ressourcen und Anleitungen der Website.',
@@ -228,7 +220,8 @@ const translations: Record<string, typeof en> = {
     keys: 'Tippe auf dem Bildschirm oder der Tastatur, um Tasten und Zeichenanzahl zu sehen.',
   },
   es: {
-    launch: 'En móvil, arrastra el botón flotante o tócalo para ver las herramientas.',
+    launch:
+      'Abre las herramientas desde la barra lateral. En móvil, arrastra el botón flotante o tócalo para ver las herramientas.',
     nav: 'Busca herramientas y contacto en ▾ o en el menú del móvil.',
     toc: 'Salta desde el índice o copia el enlace de una sección.',
     article: 'Pulsa para ampliar imágenes o copiar código.',
@@ -244,7 +237,6 @@ const translations: Record<string, typeof en> = {
     rss: 'Suscríbete a las entradas en este idioma.',
     discuss: 'Abre el debate para leer o dejar comentarios.',
     window: 'Pliega el contenido o lee a pantalla completa. Pulsa de nuevo para volver.',
-    keyboard: 'Teclado',
     latest: 'Abre un título o ve al blog para ver todas las entradas.',
     notes: 'Pulsa el avatar que teclea. Usa las flechas o escribe la página y pulsa ↵.',
     door: 'En pantallas anchas, pulsa la llave para recorrer el túnel de caracteres.',
@@ -258,7 +250,6 @@ const translations: Record<string, typeof en> = {
     oracle:
       'Cruza un túnel de caracteres con colores aleatorios. Al llegar, arrastra para mirar alrededor. Sal con × o Esc.',
     beams: 'Activa o desactiva los haces de luz detrás del terminal.',
-    lights: 'Reflectores',
     read: 'Pasa la URL de llms.txt de este sitio a tu asistente de IA. Los índices por idioma enlazan a los artículos en Markdown.',
     web: 'En navegadores compatibles, los agentes pueden usar las herramientas del sitio.',
     ard: 'Este manifiesto permite descubrir los recursos del sitio y sus guías.',
@@ -268,7 +259,8 @@ const translations: Record<string, typeof en> = {
     keys: 'Toca las teclas o usa el teclado físico para ver las pulsaciones y contar caracteres.',
   },
   'pt-br': {
-    launch: 'No celular, arraste o botão flutuante ou toque para abrir as ferramentas.',
+    launch:
+      'Abra as ferramentas na barra lateral. No celular, arraste o botão flutuante ou toque para abrir as ferramentas.',
     nav: 'Encontre ferramentas e contato em ▾ ou no menu do celular.',
     toc: 'Navegue pelo índice ou copie o link de uma seção.',
     article: 'Toque para ampliar imagens ou copiar código.',
@@ -284,7 +276,6 @@ const translations: Record<string, typeof en> = {
     rss: 'Assine os artigos neste idioma.',
     discuss: 'Abra a discussão para ler ou comentar.',
     window: 'Recolha o conteúdo ou leia em tela cheia. Toque de novo para restaurar.',
-    keyboard: 'Teclado',
     latest: 'Abra um título ou veja todas as publicações no blog.',
     notes: 'Toque no avatar que digita. Use as setas ou digite a página e pressione ↵.',
     door: 'Em telas largas, toque na chave para percorrer o túnel de caracteres.',
@@ -297,7 +288,6 @@ const translations: Record<string, typeof en> = {
     oracle:
       'Atravesse um túnel de caracteres com cores aleatórias. Ao chegar, arraste para olhar ao redor. Saia com × ou Esc.',
     beams: 'Ative ou desative os feixes de luz atrás do terminal.',
-    lights: 'Holofotes',
     read: 'Envie o endereço do llms.txt deste site ao seu assistente de IA. Os índices por idioma levam aos artigos em Markdown.',
     web: 'Em navegadores compatíveis, agentes podem usar as ferramentas do site.',
     ard: 'Os agentes encontram recursos e guias de uso neste manifesto.',
@@ -307,7 +297,8 @@ const translations: Record<string, typeof en> = {
     keys: 'Toque nas teclas ou use o teclado físico para ver as teclas em destaque e contar caracteres.',
   },
   ru: {
-    launch: 'На телефоне перетащите плавающую кнопку или коснитесь её для выбора инструмента.',
+    launch:
+      'Откройте инструменты на боковой панели. На телефоне перетащите плавающую кнопку или коснитесь её для выбора инструмента.',
     nav: 'Инструменты и контакты доступны через ▾ или меню телефона.',
     toc: 'Перейдите к разделу из оглавления или скопируйте ссылку.',
     article: 'Нажмите на изображение для увеличения или скопируйте код из блока.',
@@ -323,7 +314,6 @@ const translations: Record<string, typeof en> = {
     rss: 'Подпишитесь на статьи на этом языке.',
     discuss: 'Откройте обсуждение, чтобы прочитать или оставить комментарий.',
     window: 'Сверните содержимое или откройте на весь экран. Нажмите ещё раз для возврата.',
-    keyboard: 'Клавиатура',
     latest: 'Нажмите заголовок для чтения или откройте все записи блога.',
     notes:
       'Нажмите на печатающий аватар. Листайте стрелками или введите номер страницы и нажмите ↵.',
@@ -338,7 +328,6 @@ const translations: Record<string, typeof en> = {
     oracle:
       'Пролетите через тоннель символов со случайной палитрой. После прибытия проведите по экрану, чтобы осмотреться. Для выхода нажмите × или Esc.',
     beams: 'Включите или выключите движущиеся лучи за терминалом.',
-    lights: 'Прожекторы',
     read: 'Передайте ИИ-помощнику адрес llms.txt этого сайта. В указателях по языкам есть ссылки на статьи в формате Markdown.',
     web: 'В совместимых браузерах агенты могут использовать открытые инструменты сайта.',
     ard: 'Здесь агенты найдут ресурсы сайта и инструкции к ним.',
@@ -348,4 +337,3 @@ const translations: Record<string, typeof en> = {
     keys: 'Нажимайте экранные или физические клавиши, чтобы увидеть подсветку и счётчик символов.',
   },
 };
-export const aboutGuide = (locale: string) => translations[locale] ?? en;

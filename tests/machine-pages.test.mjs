@@ -21,8 +21,8 @@ function about(locale, options) {
     }
   );
 }
-function fragment(locale, id, date, content = 'Note') {
-  return `<article data-fragment-id="${id}"><a href="/project/${locale}/fragments/#${id}"><time datetime="${date}">LOCAL DATE</time></a><div class="fragment-body"><p>${locale} ${content}</p><a href="/source/">Source</a></div><button>Comments</button></article>`;
+function fragment(locale, id, date) {
+  return `<article data-fragment-id="${id}"><a href="/project/${locale}/fragments/#${id}"><time datetime="${date}">LOCAL DATE</time></a><div class="fragment-body"><p>${locale}</p><a href="/source/">Source</a></div><button>Comments</button></article>`;
 }
 function feed(locale, number, entries, options) {
   return html(

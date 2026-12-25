@@ -7,7 +7,6 @@ body.hacker-page {
   --hacker-ui-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --hacker-mono-font: Consolas, 'SFMono-Regular', 'Liberation Mono', monospace;
   background: #000 !important;
-  background-image: none !important;
   color: rgba(255, 255, 255, 0.88);
   min-height: 100vh;
   scrollbar-width: thin;

@@ -39,7 +39,7 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
   let rafId = 0;
   let start = 0;
   let last = 0;
-  const fps = prefersReducedMotion ? 1 : 30;
+  const fps = 30;
   const frameMs = 1000 / fps;
 
   const surface = createSurface(canvas, ctx);
@@ -70,11 +70,8 @@ function mount(canvas, prefersReducedMotion, scope, observeResize) {
     }
 
     // Reuse the existing graph and frame loop; at most six signal paths.
-    if (!prefersReducedMotion && edges.length) {
-      paintSignals(ctx, edges, t);
-    }
-
     if (!prefersReducedMotion) {
+      paintSignals(ctx, edges, t);
       rafId = scope.requestAnimationFrame(render);
     }
   }
@@ -207,7 +204,7 @@ function createSurface(canvas, ctx) {
     // CSS drift transforms must not feed back into the graph's layout dimensions.
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
-    const dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
+    const dpr = Math.min(MAX_DPR, window.devicePixelRatio);
     if (w <= 0 || h <= 0) {
       return false;
     }

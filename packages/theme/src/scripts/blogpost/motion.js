@@ -7,10 +7,10 @@ import { createEffectScope, mountOptionalEffect } from '../effects/lifecycle.js'
 /** Replace only motion-dependent resources; reading controls keep their state. */
 export function initArticleMotion() {
   const scope = createEffectScope('article-motion-preference');
-  const preference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   let motion, reduced;
   function sync() {
-    const next = Boolean(preference?.matches);
+    const next = preference.matches;
     if (scope.disposed || (motion && next === reduced)) {
       return;
     }
@@ -55,9 +55,7 @@ export function initArticleMotion() {
   }
   scope.add(() => motion?.dispose());
   try {
-    if (preference) {
-      scope.listen(preference, 'change', sync);
-    }
+    scope.listen(preference, 'change', sync);
     // A cached page may miss preference events while its document is frozen.
     scope.listen(window, 'pageshow', sync);
     sync();

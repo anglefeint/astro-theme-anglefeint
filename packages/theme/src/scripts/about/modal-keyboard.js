@@ -7,7 +7,6 @@ const NAV_KEYS = new Set([
   'Tab',
   'Enter',
   'Backspace',
-  'Space',
   'Ins',
   'Home',
   'PgUp',
@@ -34,8 +33,6 @@ const CODE_MAP = {
   0: 'Digit0',
   '-': 'Minus',
   '=': 'Equal',
-  Backspace: 'Backspace',
-  Tab: 'Tab',
   Q: 'KeyQ',
   W: 'KeyW',
   E: 'KeyE',
@@ -48,7 +45,6 @@ const CODE_MAP = {
   P: 'KeyP',
   '[': 'BracketLeft',
   ']': 'BracketRight',
-  CapsLock: 'CapsLock',
   A: 'KeyA',
   S: 'KeyS',
   D: 'KeyD',
@@ -60,9 +56,7 @@ const CODE_MAP = {
   L: 'KeyL',
   ';': 'Semicolon',
   "'": 'Quote',
-  Enter: 'Enter',
   Shift: 'ShiftLeft',
-  ShiftRight: 'ShiftRight',
   Z: 'KeyZ',
   X: 'KeyX',
   C: 'KeyC',
@@ -76,8 +70,6 @@ const CODE_MAP = {
   Ctrl: 'ControlLeft',
   CtrlRight: 'ControlRight',
   Alt: 'AltLeft',
-  AltRight: 'AltRight',
-  Space: 'Space',
 };
 
 const KEY_ROWS = [
@@ -117,9 +109,6 @@ function keyData(key) {
   if (key === 'AltRight') {
     return 'Alt';
   }
-  if (key === 'Backspace') {
-    return 'Backspace';
-  }
   return key;
 }
 
@@ -141,7 +130,7 @@ function buildKeyboardHtml() {
       if (key === 'Backspace') {
         cls += ' acc backspace';
       }
-      const dataKey = keyData(key).replace("'", "\\'");
+      const dataKey = keyData(key);
 
       html +=
         '<span class="' +
@@ -151,7 +140,7 @@ function buildKeyboardHtml() {
         '" data-key="' +
         dataKey +
         '"' +
-        (key === 'Backspace' ? ' title="Backspace or ESC"' : '') +
+        (key === 'Backspace' ? ' title="Backspace"' : '') +
         '>' +
         keyLabel(key) +
         '</span>';
@@ -180,19 +169,9 @@ function buildKeyboardHtml() {
 }
 
 function highlightKey(modalBody, code, lifetime) {
-  const normalizedCode = code === 'Escape' ? 'Backspace' : code;
+  const normalizedCode = code;
 
   let el = modalBody.querySelector(`.hacker-vkey[data-code="${normalizedCode}"]`);
-  if (!el) {
-    if (normalizedCode === 'ShiftRight') {
-      el = modalBody.querySelector('.hacker-vkey[data-code="ShiftLeft"]');
-    } else if (normalizedCode === 'ControlRight') {
-      el = modalBody.querySelector('.hacker-vkey[data-code="ControlLeft"]');
-    } else if (normalizedCode === 'AltRight') {
-      el = modalBody.querySelector('.hacker-vkey[data-code="AltLeft"]');
-    }
-  }
-
   if (!el) {
     return;
   }
@@ -202,13 +181,13 @@ function highlightKey(modalBody, code, lifetime) {
   }, 150);
 }
 
-export function mountKeyboard(modalOverlay, modalBody, runtimeConfig) {
+export function mountKeyboard(modalBody, runtimeConfig) {
   const lifetime = createLifetime();
   let characterCount = 0;
-  const keyboardConfig = runtimeConfig.keyboard || {};
-  const statsLabel = keyboardConfig.statsLabel || 'Stats & Achievements';
-  const typedPrefix = keyboardConfig.typedPrefix || 'You typed:';
-  const typedSuffix = keyboardConfig.typedSuffix || 'characters';
+  const keyboardConfig = runtimeConfig.keyboard;
+  const statsLabel = keyboardConfig.statsLabel;
+  const typedPrefix = keyboardConfig.typedPrefix;
+  const typedSuffix = keyboardConfig.typedSuffix;
 
   modalBody.innerHTML = buildKeyboardHtml();
   modalBody.querySelector('.hacker-vkeyboard-stats-label').textContent = statsLabel;
@@ -217,22 +196,15 @@ export function mountKeyboard(modalOverlay, modalBody, runtimeConfig) {
 
   function updateCount() {
     const charEl = modalBody.querySelector('#keyboard-char-count');
-    if (charEl) {
-      charEl.textContent = String(characterCount);
-    }
+    charEl.textContent = String(characterCount);
   }
 
   function onKeyClick(keyEl) {
     const code = keyEl.getAttribute('data-code');
-    if (code) {
-      highlightKey(modalBody, code, lifetime);
-    }
+    highlightKey(modalBody, code, lifetime);
 
     const key = keyEl.getAttribute('data-key');
-    if (!key) {
-      return;
-    }
-    if (!NAV_KEYS.has(key) || key === 'Space') {
+    if (!NAV_KEYS.has(key)) {
       characterCount += 1;
       updateCount();
     }
@@ -241,14 +213,8 @@ export function mountKeyboard(modalOverlay, modalBody, runtimeConfig) {
   modalBody.querySelectorAll('.hacker-vkey').forEach((keyEl) => {
     keyEl.addEventListener('click', () => onKeyClick(keyEl), { signal: lifetime.signal });
   });
-  updateCount();
-
   function onKeyDown(event) {
-    if (
-      !modalOverlay.classList.contains('open') ||
-      modalBody.hidden ||
-      !modalBody.classList.contains('hacker-modal-keyboard')
-    ) {
+    if (modalBody.hidden) {
       return;
     }
     if (event.key === 'Escape' || event.key === 'Tab') {

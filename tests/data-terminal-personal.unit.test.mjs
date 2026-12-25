@@ -135,7 +135,7 @@ test('backup round trips, merges idempotently, rejects unsafe/incompatible input
   assert.equal(JSON.parse(backup).public.records[0].recordId, 'AF-000001');
 });
 test('private identifiers, personal directory names and searches remain in fragments', () => {
-  const record = { recordId: 'U-PRIVATE', personal: true };
+  const record = { recordId: 'U-PRIVATE' };
   const state = {
     currentId: record.recordId,
     category: 'user-secret',
@@ -161,18 +161,15 @@ test('private identifiers, personal directory names and searches remain in fragm
 function indexedFixture() {
   let saved;
   const db = {
-    createObjectStore() {},
     close() {},
     transaction(_name, mode) {
       let draft = globalThis.structuredClone(saved),
         pending = 0,
         aborted = false;
       const tx = {
-        onabort() {},
-        oncomplete() {},
         abort() {
           aborted = true;
-          globalThis.queueMicrotask(() => tx.onabort?.());
+          globalThis.queueMicrotask(() => tx.onabort());
         },
         objectStore() {
           return {
@@ -182,7 +179,6 @@ function indexedFixture() {
             put(value) {
               return request(() => {
                 draft = globalThis.structuredClone(value);
-                return 'personal';
               });
             },
           };
@@ -192,9 +188,6 @@ function indexedFixture() {
         pending++;
         const req = {};
         globalThis.queueMicrotask(() => {
-          if (aborted) {
-            return;
-          }
           req.result = read();
           req.onsuccess?.();
           pending--;
@@ -203,7 +196,7 @@ function indexedFixture() {
               if (mode === 'readwrite') {
                 saved = draft;
               }
-              tx.oncomplete?.();
+              tx.oncomplete();
             }
           });
         });
@@ -215,7 +208,7 @@ function indexedFixture() {
   return {
     open() {
       const req = { result: db };
-      globalThis.queueMicrotask(() => req.onsuccess?.());
+      globalThis.queueMicrotask(() => req.onsuccess());
       return req;
     },
   };

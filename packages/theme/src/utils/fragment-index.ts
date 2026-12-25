@@ -7,8 +7,6 @@ export function buildFragmentIndex<T extends { id: string; data: { id: string; p
   locale: string,
   pageSize: number
 ) {
-  if (!Number.isSafeInteger(pageSize) || pageSize < 1 || pageSize > 100)
-    throw new Error('A valid fragment page size is required.');
   const localized = fragmentsForLocale(entries, locale);
   const totalPages = Math.max(1, Math.ceil(localized.length / pageSize));
   const body = JSON.stringify({

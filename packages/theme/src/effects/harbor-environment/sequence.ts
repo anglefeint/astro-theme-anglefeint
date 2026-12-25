@@ -14,7 +14,7 @@ type Light = 'on' | 'off';
 // The far shore moves 6 source pixels per step. Skew adds 7 at the near edge.
 const drift = (direction: number) =>
   `translateX(${(direction * 6 * 100) / 1664}%) skewX(${direction * 1.31}deg)`;
-const timing: KeyframeAnimationOptions = { duration: step, fill: 'both', easing: 'linear' };
+const timing: KeyframeAnimationOptions = { duration: step, fill: 'both' };
 
 function animateWater(current: HTMLImageElement, next: HTMLImageElement, masked: boolean) {
   if (!masked) return [next.animate([{ opacity: 0 }, { opacity: 1 }], timing)];

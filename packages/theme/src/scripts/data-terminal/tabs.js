@@ -17,9 +17,7 @@ export function createSourceTabs(options) {
     placement = 0;
     layer = 60;
     active = undefined;
-    if (bar) {
-      bar.hidden = true;
-    }
+    bar.hidden = true;
   }
   function open(record) {
     if (opensExternally(record)) {
@@ -35,24 +33,18 @@ export function createSourceTabs(options) {
         entry,
         id,
         { root, initialOffset: (placement++ % 5) * 44 },
-        { close, raise, onActivate, getActive: () => active }
+        { close, onActivate, getActive: () => active }
       );
     }
-    if (bar) {
-      bar.hidden = false;
-    }
+    bar.hidden = false;
     raise(id);
     entry.native?.render();
     entry.window.reveal();
-    entry.button.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-    return entry.frame;
+    entry.button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   function raise(id) {
     const entry = entries.get(id);
-    if (!entry) {
-      return;
-    }
     active = id;
     for (const [key, other] of entries) {
       const selected = key === id;
@@ -74,38 +66,32 @@ export function createSourceTabs(options) {
     entries.delete(id);
     if (!entries.size) {
       reset();
-      onEmpty?.();
+      onEmpty();
     } else if (active === id) {
       const next = [...entries.keys()].at(-1);
-      raise(next);
       onActivate(next);
     }
   }
 
   bindBar(bar, { entries, close, onActivate, signal });
-  return tabsApi(entries, { open, raise, close, bar, reset, getActive: () => active });
+  return tabsApi(entries, { open, raise, bar, reset, getActive: () => active });
 }
 
-function attachWindow(entry, id, { root, initialOffset }, { close, raise, onActivate, getActive }) {
-  const { viewer, frame, events } = entry;
+function attachWindow(entry, id, { root, initialOffset }, { close, onActivate, getActive }) {
+  const { viewer, events } = entry;
   entry.window = createSourceWindow({
     root: viewer,
     viewer,
-    frame,
-    fullscreenRoot: root,
     headerRoot: root,
     signal: events.signal,
-    render() {},
     onClose: () => close(id),
     isActive: () => getActive() === id,
-    nativeFullscreen: false,
     initialOffset,
   });
   viewer.addEventListener(
     'pointerdown',
     () => {
       if (getActive() !== id) {
-        raise(id);
         onActivate(id);
       }
     },
@@ -113,7 +99,7 @@ function attachWindow(entry, id, { root, initialOffset }, { close, raise, onActi
   );
 }
 
-function tabsApi(entries, { open, raise, close, bar, reset, getActive }) {
+function tabsApi(entries, { open, raise, bar, reset, getActive }) {
   return {
     open,
     focus(id) {
@@ -126,21 +112,12 @@ function tabsApi(entries, { open, raise, close, bar, reset, getActive }) {
         entry.window.reveal();
       }
     },
-    close,
-    raise,
     command: (command, id = getActive()) => entries.get(id)?.window.command(command),
-    hideAll: () => entries.forEach((entry) => entry.window.hide(false)),
+    hideAll: () => entries.forEach((entry) => entry.window.hide()),
     get activeId() {
       return getActive();
     },
-    get size() {
-      return entries.size;
-    },
-    get activeFrame() {
-      return entries.get(getActive())?.frame;
-    },
     refresh: () => entries.forEach((entry) => entry.native?.render()),
-    getWindow: (id) => entries.get(id)?.viewer,
     dispose() {
       for (const entry of entries.values()) {
         disposeEntry(entry);
@@ -148,7 +125,7 @@ function tabsApi(entries, { open, raise, close, bar, reset, getActive }) {
       entries.clear();
 
       reset();
-      bar?.replaceChildren();
+      bar.replaceChildren();
     },
   };
 }
@@ -163,7 +140,7 @@ function disposeEntry(entry) {
 }
 
 function bindBar(bar, { entries, close, onActivate, signal }) {
-  bar?.addEventListener(
+  bar.addEventListener(
     'click',
     (event) => {
       const closing = event.target.closest('[data-close-tab]');
@@ -178,7 +155,7 @@ function bindBar(bar, { entries, close, onActivate, signal }) {
     },
     { signal }
   );
-  bar?.addEventListener(
+  bar.addEventListener(
     'keydown',
     (event) => {
       const task = event.target.closest('[data-source-tab]');

@@ -1,9 +1,4 @@
 /* Control typography and visual states. All phosphor colors come from the skin tokens. */
-body.data-terminal-page {
-  background: var(--dt-surface);
-  color: var(--dt-text);
-  color-scheme: dark;
-}
 .data-terminal-page a {
   color: inherit;
   text-decoration: none;
@@ -21,58 +16,16 @@ body.data-terminal-page {
 .data-terminal-page :is(a, button):hover {
   color: var(--dt-bright);
 }
-.data-terminal-page::after {
-  content: '';
-  border-radius: 20px;
-  background:
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 2px,
-      color-mix(in srgb, var(--dt-green) 2%, transparent) 2px 3px
-    ),
-    radial-gradient(ellipse at center, transparent 58%, #0005 100%);
-  box-shadow:
-    inset 0 0 22px 5px #000c,
-    inset 0 0 3px color-mix(in srgb, var(--dt-green) 24%, transparent);
-}
 .dt-system {
   font:
     14px/1.6 Consolas,
     'SFMono-Regular',
     'Liberation Mono',
     monospace;
-  border: 1px solid var(--dt-line);
-  border-radius: 19px;
-  background: radial-gradient(ellipse at 45% 20%, var(--dt-raised), transparent 65%), var(--dt-bg);
-  box-shadow: inset 0 0 50px #0008;
 }
 .dt-header {
   border-bottom: 1px solid var(--dt-line);
   text-shadow: 0 0 9px var(--dt-glow);
-}
-.dt-return {
-  color: var(--dt-muted) !important;
-  font-size: 11px;
-}
-.dt-return::before {
-  content: '[ ';
-  color: var(--dt-green);
-}
-.dt-return::after {
-  content: ' ]';
-  color: var(--dt-green);
-}
-.dt-directory,
-.dt-command {
-  border: 1px solid var(--dt-line);
-  border-radius: 8px;
-  background: var(--dt-surface);
-  box-shadow:
-    inset 0 0 22px #0006,
-    0 0 10px color-mix(in srgb, var(--dt-green) 3%, transparent);
-}
-.dt-directory {
-  scrollbar-color: var(--dt-green) transparent;
 }
 [data-results-section] h2,
 [data-results-section] > p {
@@ -81,16 +34,6 @@ body.data-terminal-page {
 }
 [data-results-section] > button {
   color: var(--dt-green);
-}
-.dt-command {
-  background: radial-gradient(
-    ellipse at 35% 25%,
-    var(--dt-raised),
-    color-mix(in srgb, var(--dt-green) 18%, transparent) 66%
-  );
-}
-.dt-command [data-command-surface] {
-  text-shadow: 0 0 7px color-mix(in srgb, var(--dt-green) 18%, transparent);
 }
 .dt-command .terminal-output__cursor {
   box-shadow: 0 0 10px color-mix(in srgb, var(--dt-green) 24%, transparent);
@@ -106,14 +49,6 @@ body.data-terminal-page {
   color: var(--dt-bright);
   background: var(--dt-raised);
 }
-.dt-source-tabs {
-  scrollbar-color: var(--dt-green) transparent;
-}
-.dt-source-tab {
-  border: 1px solid var(--dt-line);
-  border-radius: 3px;
-  background: var(--dt-surface);
-}
 .dt-source-tab [data-source-tab] {
   color: var(--dt-bright);
   font-size: 11px;
@@ -126,18 +61,9 @@ body.data-terminal-page {
   content: ' ]';
   color: var(--dt-text);
 }
-.dt-source-tab:has([aria-pressed='true']) {
-  border-color: var(--dt-line-strong);
-  background: var(--dt-selected);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--dt-green) 11%, transparent);
-}
 .dt-source-tab [aria-pressed='true'] {
   color: var(--dt-ink);
   text-shadow: none;
-}
-.dt-source-tab [aria-pressed='true']::before,
-.dt-source-tab [aria-pressed='true']::after {
-  color: var(--dt-ink);
 }
 .dt-source-tab [data-close-tab] {
   color: var(--dt-bright);
@@ -150,7 +76,6 @@ body.data-terminal-page {
 }
 .dt-viewer {
   border: 1px solid var(--dt-line);
-  border-radius: 8px;
   background: var(--dt-surface);
   color: var(--dt-text);
   box-shadow:
@@ -164,16 +89,6 @@ body.data-terminal-page {
     0 24px 90px #000c,
     0 0 0 3px color-mix(in srgb, var(--dt-green) 24%, transparent),
     0 0 28px color-mix(in srgb, var(--dt-green) 17%, transparent);
-}
-.dt-viewer-bar {
-  border-bottom: 1px solid var(--dt-line);
-  background:
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 2px,
-      color-mix(in srgb, var(--dt-green) 2%, transparent) 2px 3px
-    ),
-    linear-gradient(90deg, var(--dt-raised), var(--dt-surface));
 }
 .dt-viewer-bar h2 {
   color: var(--dt-bright);
@@ -246,13 +161,6 @@ body.data-terminal-page {
   opacity: 0.45;
 }
 @media (max-width: 720px) {
-  .dt-system {
-    border-radius: 13px;
-  }
-  .dt-return {
-    line-height: 44px;
-    font-size: 10px;
-  }
   .dt-function-bar button {
     font-size: 10px;
   }
@@ -314,8 +222,6 @@ body.data-terminal-page {
   background: color-mix(in srgb, var(--dt-green) 4%, transparent);
 }
 .dt-file-columns {
-  background: var(--dt-raised);
-  color: var(--dt-muted);
   font-size: 10px;
 }
 .dt-file-list .dt-file-row {
@@ -391,14 +297,7 @@ body.data-terminal-page {
     font-size: 10px;
   }
 }
-.dt-docked-panel {
-  border: 1px solid var(--dt-line);
-  border-radius: 7px;
-  background: var(--dt-surface);
-}
 .dt-panel-title {
-  border-bottom: 1px solid var(--dt-line-soft);
-  color: var(--dt-green);
   font:
     14px/1.5 Consolas,
     monospace;
@@ -510,7 +409,7 @@ body.data-terminal-page {
   border: 1px solid var(--dt-green);
   border-radius: 7px;
   background: var(--dt-raised);
-  color: var(--dt-text, var(--dt-bright));
+  color: var(--dt-text);
   font:
     13px/1.6 Consolas,
     monospace;
@@ -577,27 +476,7 @@ body.data-terminal-page {
 .dt-atlas-lineage .dt-lineage-stage {
   font-size: 13px;
 }
-.dt-system {
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--dt-green) 13%, transparent), transparent 42%),
-    var(--dt-bg);
-}
-.dt-docked-panel,
-.dt-directory,
-.dt-command {
-  border-radius: 3px;
-  border-color: var(--dt-line);
-}
-.dt-panel-title {
-  background: linear-gradient(180deg, var(--dt-raised), var(--dt-raised));
-  border-bottom: 1px solid var(--dt-line);
-  color: var(--dt-bright);
-  letter-spacing: 0.035em;
-}
 .dt-file-columns {
-  background: var(--dt-raised);
-  color: var(--dt-text);
-  border-bottom: 1px solid var(--dt-line);
   letter-spacing: 0.07em;
 }
 .dt-file-row .dt-file-name {
@@ -634,37 +513,6 @@ body.data-terminal-page {
   color: var(--dt-text);
   border-bottom-color: var(--dt-line);
   letter-spacing: 0.025em;
-}
-.dt-viewer {
-  border-radius: 4px;
-}
-.dt-viewer-bar {
-  background: linear-gradient(180deg, var(--dt-raised), var(--dt-raised));
-}
-.dt-source-fallback {
-  background: var(--dt-surface);
-  border-top-color: var(--dt-line);
-}
-.dt-docked-panel,
-.dt-directory,
-.dt-command {
-  border-radius: 1px;
-  box-shadow: none;
-}
-.dt-panel-title,
-.dt-console-title,
-.dt-viewer-bar {
-  background: var(--dt-raised);
-}
-.dt-file-list .dt-file-row {
-  border-bottom-style: dotted;
-}
-.dt-command:focus-within {
-  border-color: var(--dt-line-strong);
-  box-shadow: inset 3px 0 color-mix(in srgb, var(--dt-green) 24%, transparent);
-}
-.dt-console-title .dt-panel-title {
-  color: var(--dt-bright);
 }
 .dt-source-loading {
   background: var(--dt-surface);

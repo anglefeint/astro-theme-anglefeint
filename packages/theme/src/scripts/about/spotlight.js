@@ -1,16 +1,13 @@
 // Only the toggle listener exists while off. The effect owns no page state.
 export function mountSpotlightToggle({ button, template, host, document: doc }) {
-  if (!button || !template || !host) {
-    return;
-  }
   let root;
   function sync() {
-    return root?.toggleAttribute('data-spotlight-paused', doc.hidden);
+    root.toggleAttribute('data-spotlight-paused', doc.hidden);
   }
   function close() {
     doc.removeEventListener('visibilitychange', sync);
     if (root) {
-      for (const animation of root.getAnimations?.({ subtree: true }) ?? []) {
+      for (const animation of root.getAnimations({ subtree: true })) {
         animation.cancel();
       }
       root.remove();
@@ -22,10 +19,7 @@ export function mountSpotlightToggle({ button, template, host, document: doc }) 
     if (root) {
       return close();
     }
-    const candidate = template.content.firstElementChild?.cloneNode(true);
-    if (!candidate) {
-      return;
-    }
+    const candidate = template.content.firstElementChild.cloneNode(true);
     root = candidate;
     sync();
     host.append(root);

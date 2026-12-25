@@ -15,7 +15,6 @@
   inset: 0;
   contain: layout paint;
   background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.4) 100%);
-  pointer-events: none;
   z-index: 3;
 }
 

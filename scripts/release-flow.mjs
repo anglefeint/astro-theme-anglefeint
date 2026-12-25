@@ -82,7 +82,7 @@ function readFlowOptions(mode, rest) {
 
 function validateSourceOptions(options) {
   assert(!(options.mode === 'prepare' && options.execute), 'prepare never accepts --execute.');
-  assert.match(options.version ?? '', /^\d+\.\d+\.\d+$/);
+  assert.match(options.version, /^\d+\.\d+\.\d+$/);
   assert.ok(options['message-file'], 'A reviewed commit message file is required.');
   assert.ok(options.checks.length, 'Select necessary technical checks explicitly.');
   for (const name of options.checks) {

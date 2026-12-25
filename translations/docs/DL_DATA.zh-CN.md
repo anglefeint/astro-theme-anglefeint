@@ -67,7 +67,7 @@
 
 `cat` 输出链接文件，`vi`／`vim`／`view` 使用已有只读文本阅读器。阅读时隐藏目录并关闭资料窗口，`q`、`:q`、`:q!` 或 Esc 返回目录与资料页面；沿用 j/k、方向键、PageUp／PageDown、Home／End 的文档导航。这是 About 的只读阅读器，不是完整 Vim，不提供外部全文获取、编辑保存或写入。
 
-`window.js` 为资料区提供无参数 `open`、`close`、`minimize`、`maximize`、`restore`。close 关闭并释放当前资料标签，仍有资料时切换到另一项；minimize 仅隐藏目标窗口，保留其网页及其他窗口。open／restore 恢复窗口与当前标签。进入 vi 阅读器时隐藏资料窗口，标签继续保留。在多窗口桌面中，maximize 仅扩大目标浮窗，restore 恢复该窗口的原位置。通用独立窗口控制器保留受保护的可选原生全屏实现，但资料多窗口使用桌面内最大化。
+`window.js` 为资料区提供无参数 `open`、`close`、`minimize`、`maximize`、`restore`。close 关闭并释放当前资料标签，仍有资料时切换到另一项；minimize 仅隐藏目标窗口，保留其网页及其他窗口。open／restore 恢复窗口与当前标签。进入 vi 阅读器时隐藏资料窗口，标签继续保留。在多窗口桌面中，maximize 仅扩大目标浮窗，restore 恢复该窗口的原位置。
 
 ### 全站搜索
 

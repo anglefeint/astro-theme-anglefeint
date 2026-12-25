@@ -9,10 +9,8 @@ turndown.addRule('code-fence', {
   replacement: (_, node) => {
     const code = node.querySelector('code') || node;
     const language =
-      node.getAttribute('data-language') ||
-      (code.className || '').match(/language-([\w+-]+)/)?.[1] ||
-      '';
-    const text = code.textContent || '';
+      node.getAttribute('data-language') || code.className.match(/language-([\w+-]+)/)?.[1] || '';
+    const text = code.textContent;
     const longest = Math.max(2, ...(text.match(/`+/g) || []).map((run) => run.length));
     const fence = '`'.repeat(longest + 1);
     return `\n\n${fence}${/^[\w+-]+$/.test(language) ? language : ''}\n${text.replace(/\n$/, '')}\n${fence}\n\n`;
@@ -23,7 +21,7 @@ turndown.addRule('math', {
   replacement: (_, node) => {
     const tex = node.querySelector('annotation[encoding="application/x-tex"]')?.textContent;
     if (!tex) {
-      return node.textContent || '';
+      return node.textContent;
     }
     return node.classList.contains('katex-display') ? `\n\n$$\n${tex}\n$$\n\n` : `$${tex}$`;
   },

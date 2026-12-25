@@ -93,7 +93,6 @@ function startPage({ events, on }, live, { render, actions, navigation }) {
 
   function dispose() {
     events.abort();
-    live.terminal.dispose();
     live.sourceTabs.dispose();
     if (disposeTerminal === dispose) {
       disposeTerminal = undefined;
@@ -125,8 +124,8 @@ function createSession(page, live, model, { actions, explorer, sourceWindow }) {
 function readPage(root, payload, searchIndex) {
   const {
     records: publicRecords,
-    topics: publicTopics = [],
-    knowledge: publicKnowledge = { entities: [], relations: [] },
+    topics: publicTopics,
+    knowledge: publicKnowledge,
     locale,
     base,
     initialId,
@@ -139,11 +138,11 @@ function readPage(root, payload, searchIndex) {
     entities: publicKnowledge.entities,
     relations: publicKnowledge.relations,
   });
-  const records = [...publicRecords],
-    topics = [...publicTopics];
+  const records = publicRecords,
+    topics = publicTopics;
   const knowledge = {
-    entities: [...publicKnowledge.entities],
-    relations: [...publicKnowledge.relations],
+    entities: publicKnowledge.entities,
+    relations: publicKnowledge.relations,
   };
 
   const preferences = readPreferences();
@@ -248,7 +247,7 @@ function mountExplorer(page, live, { records, topics, knowledge }, { actions, pa
         panes.select(kind);
         view.render();
         $(`[data-docked-${kind}]`)?.focus({ preventScroll: true });
-        $(`[data-docked-${kind}]`)?.scrollIntoView?.({ block: 'nearest' });
+        $(`[data-docked-${kind}]`)?.scrollIntoView({ block: 'nearest' });
       } else {
         live.sourceTabs.open({
           recordId: `tool-${kind}`,
@@ -260,9 +259,7 @@ function mountExplorer(page, live, { records, topics, knowledge }, { actions, pa
   });
   for (const kind of ['files', 'graph']) {
     const host = $(`[data-docked-${kind}]`);
-    if (host) {
-      docked.set(kind, explorer.mount(kind, host));
-    }
+    docked.set(kind, explorer.mount(kind, host));
   }
   live.sourceTabs = createSourceTabs({
     mountNative: explorer.mount,
@@ -297,10 +294,6 @@ function mountPersonal(
 ) {
   const { knowledge } = model;
   function renderPersonal(personalData) {
-    if (events.signal.aborted) {
-      return;
-    }
-
     mergePersonal(model, publicData, personalData);
     renderPersonalTree($('[data-personal-tree]'), personalData);
     live.state = resolveRoute(navigation.read(), model);
@@ -319,7 +312,7 @@ function mountPersonal(
     signal: events.signal,
     report: (message) => {
       announcement.textContent = message;
-      live.terminal?.write(message);
+      live.terminal.write(message);
     },
   });
   live.session = makeSession();

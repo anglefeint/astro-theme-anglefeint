@@ -5,7 +5,7 @@ import { mountMatrixRain } from '../effects/matrix-rain/matrix-rain.js';
 export function initHomeMatrix(signal) {
   const canvas = document.getElementById('matrix-bg');
   return mountMatrixRain(canvas, {
-    fps: canvas?.dataset.matrixFps ?? window.__ANGLEFEINT_MATRIX_FPS ?? 45,
+    fps: canvas.dataset.matrixFps ?? window.__ANGLEFEINT_MATRIX_FPS,
     sizing: 'viewport',
     onPointerMove: mountHomeGlow(document.querySelector('.matrix-glow'), signal),
   });

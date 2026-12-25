@@ -24,7 +24,7 @@ export function fragmentImagePlugin(getData) {
     } catch {
       return;
     }
-    const images = data.fragments?.[file];
+    const images = data.fragments[file];
     if (!images) {
       return;
     }

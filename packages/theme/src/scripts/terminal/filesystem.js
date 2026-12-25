@@ -20,10 +20,7 @@ export function normalizePath(path, cwd = '/') {
 
 export function createFilesystem(entries = [], { maxEntries = 1000 } = {}) {
   const nodes = new Map([['/', Object.freeze({ path: '/', type: 'directory' })]]);
-  for (const entry of entries.slice(
-    0,
-    Math.min(30000, Number.isInteger(maxEntries) ? maxEntries : 1000)
-  )) {
+  for (const entry of entries.slice(0, Math.min(30000, maxEntries))) {
     const path = normalizePath(entry.path);
     const parts = path.split('/').filter(Boolean);
     for (let i = 1; i < parts.length; i++) {

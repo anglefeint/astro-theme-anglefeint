@@ -14,11 +14,11 @@ export function articleLastmod(html) {
     }
   }
   if (meta.get('og:type') !== 'article') {
-    return undefined;
+    return;
   }
   const value = meta.get('article:modified_time') || meta.get('article:published_time');
-  if (!value || !Number.isFinite(Date.parse(value))) {
-    return undefined;
+  if (!Number.isFinite(Date.parse(value))) {
+    return;
   }
   return new Date(value).toISOString();
 }
@@ -27,7 +27,7 @@ export function articleLastmod(html) {
  * Keep Astro's URL discovery/filtering, enriching only rendered article entries.
  * @param {Parameters<typeof sitemap>[0]} options
  */
-export default function articleSitemap(options = {}) {
+export default function articleSitemap(options) {
   let directory;
   let config;
   const integration = sitemap({

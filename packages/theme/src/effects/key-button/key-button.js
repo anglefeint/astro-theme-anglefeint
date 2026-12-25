@@ -18,11 +18,9 @@ export function mountKeyButton(button, { duration = 600, onStart, onUnlock, sign
     disposed = false;
   function reset() {
     clearTimeout(timer);
-    timer = undefined;
     button.removeAttribute('data-key-state');
   }
   function finish() {
-    timer = undefined;
     if (disposed) {
       return;
     }
@@ -32,7 +30,7 @@ export function mountKeyButton(button, { duration = 600, onStart, onUnlock, sign
   button.addEventListener(
     'click',
     () => {
-      if (disposed || button.dataset.keyState === 'unlocking' || onStart?.() === false) {
+      if (button.dataset.keyState === 'unlocking' || onStart?.() === false) {
         return;
       }
       reset();

@@ -14,7 +14,7 @@ interface Props {
   scanlines?: boolean;
 }
 
-const { tagline = SITE_TAGLINE, scanlines = false, labels, extraLinks = [] } = Astro.props as Props;
+const { tagline = SITE_TAGLINE, scanlines, labels, extraLinks = [] } = Astro.props;
 const themeLabel = labels?.theme ?? 'Theme by';
 const builtWithLabel = labels?.builtWith ?? 'Built with';
 // The former default is now represented by the configurable linked credits.
@@ -53,7 +53,7 @@ const footerLinks = [...THEME.footer.links, ...extraLinks];
     }
     {customTagline && <p class="footer-tagline">{customTagline}</p>}
     <div class="social-links">
-      <SocialMenu links={SOCIAL_LINKS} tone="footer" gap="0.85rem" />
+      <SocialMenu tone="footer" />
     </div>
     {
       import.meta.env.DEV && SOCIAL_LINKS.length === 0 && (
@@ -145,7 +145,6 @@ const footerLinks = [...THEME.footer.links, ...extraLinks];
   .social-links {
     display: flex;
     justify-content: center;
-    gap: 1em;
     margin-top: 1em;
   }
   .social-hint {

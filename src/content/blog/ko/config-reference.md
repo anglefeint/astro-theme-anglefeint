@@ -16,12 +16,17 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 - `site`, `analytics` → `src/settings/site.ts`
 - `theme` → `src/settings/theme.ts`
+- `help` → `src/settings/help.ts`
 - `theme.music` → `src/settings/music.ts`
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
 - `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
 - `aiReadableContent` → `src/site.config.ts`
+
+## Night Express
+
+상단 메뉴나 블로그 목록의 열차를 눌러 Help를 엽니다. `theme.enableHelpPage`를 `false`로 설정하면 페이지와 두 진입점이 비활성화됩니다. 기능 순서와 링크는 `help.stations`, 버튼 아이콘은 `help.controls`, 언어별 문구는 `messages.help`에서 설정합니다.
 
 ## WebMCP / ARD
 
@@ -115,6 +120,10 @@ export const dlData = { topics: [espionage, research] };
 | `theme.socialImage.enabled`                                          | [글 기능 스위치](/ko/blog/config-article/#feature-switches)                |
 | `site.author`                                                        | [사이트·공용 UI 설정](/ko/blog/config-site-chrome/#identity)               |
 | `site.ogImage`                                                       | [사이트·공용 UI 설정](/ko/blog/config-site-chrome/#identity)               |
+| `theme.enableHelpPage`                                               | [Night Express](#night-express)                                            |
+| `help.stations`                                                      | [Night Express](#night-express)                                            |
+| `help.controls`                                                      | [Night Express](#night-express)                                            |
+| `i18n.locales.<locale>.messages.help`                                | [Night Express](#night-express)                                            |
 | `theme.enableAboutPage`                                              | [About 페이지 스위치](/ko/blog/config-about/#page-enabled)                 |
 | `theme.footer.showCredits`                                           | [사이트·공용 UI 설정](/ko/blog/config-site-chrome/#footer)                 |
 | `theme.comments.enabled`                                             | [Giscus 댓글 설정](/ko/blog/config-comments/#controls)                     |
@@ -187,7 +196,6 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.about.sidebar.dlData`                         | [About 도구 입구](/ko/blog/config-about/#tool-fields)                      |
 | `i18n.locales.<locale>.about.sidebar.ai`                             | [About 도구 입구](/ko/blog/config-about/#tool-fields)                      |
 | `i18n.locales.<locale>.about.sidebar.decryptor`                      | [About 도구 입구](/ko/blog/config-about/#tool-fields)                      |
-| `i18n.locales.<locale>.about.sidebar.help`                           | [About 도구 입구](/ko/blog/config-about/#tool-fields)                      |
 | `i18n.locales.<locale>.about.sidebar.allScripts`                     | [About 도구 입구](/ko/blog/config-about/#tool-fields)                      |
 | `i18n.locales.<locale>.about.scriptsPath`                            | [About 도구 입구](/ko/blog/config-about/#tool-fields)                      |
 | `i18n.locales.<locale>.about.labels.modalOutput`                     | [About 공통 문구(적용 상태 확인)](/ko/blog/config-about/#label-fields)     |
@@ -201,10 +209,9 @@ export const dlData = { topics: [espionage, research] };
 | `i18n.locales.<locale>.about.modals.ai.title`                        | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
 | `i18n.locales.<locale>.about.modals.ai.lines`                        | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
 | `i18n.locales.<locale>.about.modals.decryptor.title`                 | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
-| `i18n.locales.<locale>.about.modals.help.title`                      | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
-| `i18n.locales.<locale>.about.modals.help.statsLabel`                 | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
-| `i18n.locales.<locale>.about.modals.help.typedPrefix`                | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
-| `i18n.locales.<locale>.about.modals.help.typedSuffix`                | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
+| `i18n.locales.<locale>.about.modals.keyboard.statsLabel`             | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
+| `i18n.locales.<locale>.about.modals.keyboard.typedPrefix`            | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
+| `i18n.locales.<locale>.about.modals.keyboard.typedSuffix`            | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
 | `i18n.locales.<locale>.about.modals.allScripts.title`                | [About 도구 팝업](/ko/blog/config-about/#modal-fields)                     |
 | `i18n.locales.<locale>.about.effects.backgroundLines`                | [About 효과(적용 상태 확인)](/ko/blog/config-about/#effect-fields)         |
 | `i18n.locales.<locale>.about.effects.scrollToasts.p30`               | [About 효과](/ko/blog/config-about/#effect-fields)                         |

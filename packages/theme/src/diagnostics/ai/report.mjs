@@ -19,7 +19,6 @@ export function createReport({ site, live, full }) {
         return await check();
       } catch (e) {
         this.error(resource, e.message);
-        return undefined;
       }
     },
     get ok() {

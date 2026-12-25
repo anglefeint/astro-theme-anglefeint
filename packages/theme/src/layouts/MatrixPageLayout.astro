@@ -8,7 +8,7 @@ interface Props {
   description: string;
 }
 
-const { locale, title, description } = Astro.props as Props;
+const { locale, title, description } = Astro.props;
 ---
 
 <MatrixShell locale={locale} title={title} description={description}>

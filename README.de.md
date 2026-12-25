@@ -213,6 +213,7 @@ Dieses Theme steht unter der [MIT License](LICENSE).
 | Blogübersicht | Cyberpunk            |
 | Artikelseite  | AI                   |
 | About         | Hacker               |
+| Help          | Night Express        |
 | Decoder Lab   | Cypherpunk           |
 | Fragments     | StarCraft: Brood War |
 

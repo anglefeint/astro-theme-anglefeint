@@ -9,20 +9,15 @@ const instances = new WeakMap();
  * @param {HTMLElement} root
  * @param {Element | null} header
  */
-export function initFragmentSignal(root, header = null) {
+export function initFragmentSignal(root, header) {
   if (instances.has(root)) {
     return instances.get(root);
   }
-  const disclosure = /** @type {HTMLDetailsElement | null} */ (
-    root.matches?.('details') ? root : root.querySelector('details')
-  );
+  const disclosure = /** @type {HTMLDetailsElement} */ (root);
   const trigger = root.querySelector('summary');
-  const closeButton = /** @type {HTMLButtonElement | null} */ (
+  const closeButton = /** @type {HTMLButtonElement} */ (
     root.querySelector('[data-fragment-signal-close]')
   );
-  if (!disclosure || !trigger || !closeButton) {
-    return;
-  }
   const scope = createEffectScope('fragment signal');
   scope.add(initFragmentSignalPages(root));
   const reaction = /** @type {HTMLImageElement | null} */ (
@@ -31,7 +26,7 @@ export function initFragmentSignal(root, header = null) {
   if (reaction) {
     scope.add(initAvatarReaction(root, trigger, reaction));
   }
-  const panel = root.closest?.('body.page-home')?.querySelector('main');
+  const panel = root.closest('body.page-home')?.querySelector('main');
   function position() {
     if (header) {
       const top = `${Math.max(0, Math.ceil(header.getBoundingClientRect().bottom)) + 12}px`;
@@ -39,26 +34,24 @@ export function initFragmentSignal(root, header = null) {
       panel?.style.setProperty('--home-panel-top', top);
     }
   }
-  function close(restoreFocus = false) {
+  function close() {
     disclosure.open = false;
-    if (restoreFocus) {
-      trigger.focus();
-    }
+    trigger.focus();
   }
   scope.listen(disclosure, 'toggle', () => {
     if (disclosure.open) {
       closeButton.focus();
     }
   });
-  scope.listen(closeButton, 'click', () => close(true));
+  scope.listen(closeButton, 'click', close);
   scope.listen(root, 'keydown', (event) => {
     if (event.key === 'Escape' && disclosure.open) {
-      close(true);
+      close();
     }
   });
   scope.listen(window, 'resize', position);
   scope.listen(window, 'pageshow', position);
-  if (header && typeof ResizeObserver !== 'undefined') {
+  if (header) {
     const observer = new ResizeObserver(position);
     observer.observe(header);
     scope.add(() => observer.disconnect());

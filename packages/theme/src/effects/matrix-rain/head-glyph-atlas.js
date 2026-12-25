@@ -20,7 +20,7 @@ export function createHeadGlyphAtlas({
   dpr,
   pixelGrid,
   createCanvas,
-  createBitmap = globalThis.createImageBitmap?.bind(globalThis),
+  createBitmap,
 }) {
   const phases = createGlyphPhases(dpr, pixelGrid);
   if (!phases || !createBitmap || !Number.isFinite(glow) || glow < 0) {
@@ -31,7 +31,7 @@ export function createHeadGlyphAtlas({
     return;
   }
   const canvas = createCanvas();
-  const ctx = canvas?.getContext('2d');
+  const ctx = canvas.getContext('2d');
   if (!ctx) {
     return;
   }
@@ -43,12 +43,10 @@ export function createHeadGlyphAtlas({
   }
   const { cellWidth, cellHeight, columns, rows } = layout;
   const scratch = createCanvas();
-  const paint = scratch?.getContext('2d');
+  const paint = scratch.getContext('2d');
   if (!paint) {
     releaseCanvas(canvas);
-    if (scratch) {
-      releaseCanvas(scratch);
-    }
+    releaseCanvas(scratch);
     return;
   }
   canvas.width = cellWidth * columns;
@@ -123,10 +121,10 @@ function createQueue({ canvas, ctx, scratch, paint, createBitmap }, entries, lay
     preparing = false;
   return {
     get pending() {
-      return !disposed && pending.size > 0;
+      return pending.size > 0;
     },
     async prepareBatch() {
-      if (disposed || preparing || !pending.size) {
+      if (preparing || !pending.size) {
         return;
       }
       preparing = true;
@@ -152,9 +150,6 @@ function createQueue({ canvas, ctx, scratch, paint, createBitmap }, entries, lay
       }
     },
     draw(target, glyph, x, y) {
-      if (disposed) {
-        return false;
-      }
       const px = x * dpr,
         py = y * dpr;
       const entry = entries.get(`${glyph}:${px - Math.floor(px)}:${py - Math.floor(py)}`);
@@ -226,6 +221,5 @@ function copyBatch(ctx, bitmap, batch, { cellWidth, cellHeight }) {
       cellHeight
     );
     entry.ready = true;
-    entry.preparing = false;
   });
 }

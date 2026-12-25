@@ -18,24 +18,32 @@ export function createShowers(width: number, height: number) {
     }));
     return { layer, sprite, drops };
   });
-  return function paint(ctx: CanvasRenderingContext2D, dt: number, mix: number) {
+  return function paint(ctx: CanvasRenderingContext2D, dt: number, mix: number, wind = 0) {
     ctx.save();
+    if (wind) ctx.transform(1, 0, wind, 1, 0, 0);
     for (const { layer, sprite, drops } of rain) {
       const opacity = layer.opacity * (1 + 0.14 * mix);
       for (const drop of drops) {
         const travel = layer.speed * (0.55 + drop.size * 0.45) * dt;
         drop.y += travel;
-        drop.x -= travel * layer.drift;
+        drop.x += travel * (wind - layer.drift);
         if (drop.y > height + layer.length * 1.6) {
           drop.y = 0;
           drop.x = fastUnit() * width;
         }
+        if (drop.x >= width) drop.x -= width;
         if (drop.x < 0) {
           drop.x += width;
         }
         const length = layer.length * drop.size;
         ctx.globalAlpha = drop.light * opacity;
-        ctx.drawImage(sprite, drop.x - layer.width, drop.y - length, layer.width * 3, length);
+        ctx.drawImage(
+          sprite,
+          drop.x - layer.width - wind * drop.y,
+          drop.y - length,
+          layer.width * 3,
+          length
+        );
       }
     }
     ctx.restore();

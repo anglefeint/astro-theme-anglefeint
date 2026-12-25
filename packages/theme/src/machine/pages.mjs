@@ -54,7 +54,7 @@ export async function updateDiscovery(pages, documents, publicURL, agentHead) {
       : '';
     const html = page.clean.replace(/<\/head\s*>/i, `${links}${agentHead(page)}</head>`);
     if (html !== page.html) {
-      await writeFile(page.filename, html, 'utf8');
+      await writeFile(page.filename, html);
     }
   }
 }

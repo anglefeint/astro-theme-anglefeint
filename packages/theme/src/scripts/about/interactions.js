@@ -49,10 +49,10 @@ function bindGlow(lifetime, prefersReducedMotion) {
 }
 
 function bindTitles(titles, lifetime, prefersReducedMotion) {
-  if (!prefersReducedMotion && window.IntersectionObserver && titles.length) {
+  if (!prefersReducedMotion && titles.length) {
     const overlays = new Map();
     titles.forEach((el) => {
-      const fullText = el.getAttribute('data-full-text') || el.textContent || '';
+      const fullText = el.getAttribute('data-full-text') || el.textContent;
       el.setAttribute('data-full-text', fullText);
       const wrapper = document.createElement('span');
       wrapper.className = 'about-title-text';

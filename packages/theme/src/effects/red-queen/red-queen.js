@@ -107,7 +107,7 @@ function createPlayer({ shell, stage, toggle }, scope, autoPlay) {
       next();
     } else if (media?.tagName === 'VIDEO' && !media.ended && stage.querySelector('.rq-tv-ready')) {
       void media.play().catch(() => {
-        if (!scope.disposed && state.media === media) {
+        if (state.media === media) {
           stop();
         }
       });
@@ -119,9 +119,6 @@ function playPlaylist(run, playlist, state, view) {
   play(0);
   function later(fn, delay) {
     return run.setTimeout(() => {
-      if (run.disposed) {
-        return;
-      }
       if (document.hidden) {
         state.pending = fn;
       } else {
@@ -130,9 +127,6 @@ function playPlaylist(run, playlist, state, view) {
     }, delay);
   }
   function play(index) {
-    if (run.disposed) {
-      return;
-    }
     if (index >= playlist.length) {
       later(view.stop, COLLAPSE_DELAY);
       return;
@@ -164,9 +158,6 @@ function mountItem({ run, state, view, later }, { source, index, last }, advance
     releaseMedia(current, video);
   }
   function next() {
-    if (run.disposed) {
-      return;
-    }
     release();
     advance();
   }
@@ -257,7 +248,6 @@ function configureVideo(current) {
   current.muted = true;
   current.playsInline = true;
   current.preload = 'auto';
-  current.loop = false;
   current.disablePictureInPicture = true;
 }
 

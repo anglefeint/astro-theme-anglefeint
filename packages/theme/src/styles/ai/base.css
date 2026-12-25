@@ -39,7 +39,6 @@ body.ai-page footer:hover .ai-scanlines {
 /* ========== 点线网络 漂浮浮动 文章页 (body.ai-page) ========== */
 body.ai-page {
   background: #03060c !important;
-  background-image: none !important;
   min-height: 100vh;
   --chrome-bg: rgba(14, 10, 16, 0.72);
   --chrome-border: rgba(255, 106, 132, 0.14);
@@ -47,9 +46,6 @@ body.ai-page {
   --chrome-link-hover: rgba(255, 168, 188, 0.98);
   --chrome-active: rgba(132, 214, 255, 0.92);
   --chrome-text-muted: rgba(178, 220, 238, 0.7);
-}
-/* 终端式滚动条 */
-body.ai-page {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 106, 132, 0.48) transparent;
 }

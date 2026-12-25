@@ -15,9 +15,7 @@ export function createPersonalStore(indexedDB) {
         store = tx.objectStore('workspace');
       const expected = revision;
       const request = store.get('personal');
-      let result,
-        nextRevision = revision,
-        failure;
+      let result, nextRevision, failure;
       request.onsuccess = () => {
         const saved = request.result;
         if (mode === 'readonly') {

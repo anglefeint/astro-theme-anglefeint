@@ -9,7 +9,7 @@ export function initArticleChrome() {
   }
   // The fixed toast is a sibling of main and cannot inherit main's custom property.
   return bindCssMeasurements(
-    [main, toast].filter(Boolean).map((target) => ({
+    [main, toast].map((target) => ({
       source: header,
       target,
       property: '--article-nav-height',

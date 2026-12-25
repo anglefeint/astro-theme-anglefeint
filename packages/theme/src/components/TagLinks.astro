@@ -8,7 +8,7 @@ interface Props {
   locale: Locale;
   tags?: string[];
 }
-const { locale, tags = [] } = Astro.props;
+const { locale, tags } = Astro.props;
 const labels = getMessages(locale).blog;
 const items = cleanTags(tags);
 ---

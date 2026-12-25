@@ -83,12 +83,7 @@ export function highlightAtlas(host, context, data) {
   }
   host.querySelectorAll('[data-explorer-action]').forEach((node) => {
     if (node.dataset.explorerAction === 'atlas-select') {
-      node.setAttribute(
-        'aria-pressed',
-        String(
-          node.dataset.value === context.focusId || node.dataset.value === context.current?.recordId
-        )
-      );
+      node.setAttribute('aria-pressed', String(node.dataset.value === context.current?.recordId));
     }
   });
 }

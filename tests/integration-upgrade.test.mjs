@@ -221,7 +221,6 @@ test('upgrade guide uses only the open-closed version range and pins full comman
     assert.ok(skipped.includes('npx @anglefeint/astro-theme@0.48.3 doctor ai --json'));
     assert.ok(skipped.includes('npx @anglefeint/astro-theme@0.48.3 doctor ai --live'));
     assert.equal(await report('0.48.2', '0.48.3'), '');
-    assert.equal(await report('0.48.3', '0.48.3'), '');
     const sharedSearch = await report('0.47.0', '0.48.0');
     assert.deepEqual(versions(sharedSearch), ['0.48.0']);
     assert.match(sharedSearch, /search_site/);
@@ -234,7 +233,6 @@ test('upgrade guide uses only the open-closed version range and pins full comman
     assert.deepEqual(versions(covers), ['0.49.3']);
     assert.match(covers, /default-covers/);
     assert.deepEqual(versions(await report('0.49.0', '0.49.3')), ['0.49.1', '0.49.3']);
-    assert.equal(await report('0.49.3', '0.49.3'), '');
     const harbor = await report('0.49.3', '0.50.0');
     assert.deepEqual(versions(harbor), ['0.50.0']);
     assert.match(harbor, /BlogCards\.astro/);

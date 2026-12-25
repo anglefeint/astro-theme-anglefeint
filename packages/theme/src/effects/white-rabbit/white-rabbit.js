@@ -32,7 +32,7 @@ export function mountWhiteRabbit(trigger, element, { mode = 'scatter' } = {}) {
     const next = hovering || focused;
 
     const enabled = next && !paused && !reduced.matches;
-    if (!enabled || disposed || document.hidden) {
+    if (!enabled || document.hidden) {
       animation.stop();
     } else if (!active && !animation.start()) {
       return;
@@ -95,13 +95,11 @@ function createAnimation(element, canvas, icon, mode) {
 
   let dirty = false;
 
-  let running = false;
   return { start: play, stop, release: surface.release };
   function play() {
     if (!surface.prepare()) {
       return false;
     }
-    running = true;
     element.dataset.decoding = 'true';
     start = performance.now();
     last = 0;
@@ -110,7 +108,6 @@ function createAnimation(element, canvas, icon, mode) {
     return true;
   }
   function stop() {
-    running = false;
     if (frame) {
       cancelAnimationFrame(frame);
     }
@@ -126,9 +123,6 @@ function createAnimation(element, canvas, icon, mode) {
 
   function draw(now) {
     frame = 0;
-    if (!running) {
-      return;
-    }
     const elapsed = now - start;
     if (elapsed >= 1000) {
       stop();
@@ -256,7 +250,6 @@ function createSurface(canvas, icon, mode) {
   function release() {
     surface.ctx = undefined;
     surface.particles = undefined;
-    sampledPath = undefined;
     if (canvas.width) {
       canvas.width = 0;
     }
@@ -309,7 +302,7 @@ function createSurface(canvas, icon, mode) {
 }
 
 function resizeCanvas(canvas, ctx, width, height) {
-  const dpr = Math.min(2, devicePixelRatio || 1);
+  const dpr = Math.min(2, devicePixelRatio);
   const backingWidth = Math.round(width * dpr);
   const backingHeight = Math.round(height * dpr);
   if (canvas.width !== backingWidth) {

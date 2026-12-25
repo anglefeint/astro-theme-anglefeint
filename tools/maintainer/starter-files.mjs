@@ -1,5 +1,4 @@
 import { access, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { constants } from 'node:fs';
 import path from 'node:path';
 import {
   STARTER_MANAGED_FILES as MANAGED_FILES,
@@ -54,7 +53,7 @@ export async function cleanupUnexpectedStarterContent(repoRoot) {
 
 async function fileExists(filePath) {
   try {
-    await access(filePath, constants.F_OK);
+    await access(filePath);
     return true;
   } catch {
     return false;
@@ -69,7 +68,7 @@ async function listRepoRootEntries(repoRoot) {
   }
 }
 
-async function listLocalFiles(rootPath, baseRoot = rootPath) {
+async function listLocalFiles(rootPath, baseRoot) {
   if (!(await fileExists(rootPath))) {
     return [];
   }

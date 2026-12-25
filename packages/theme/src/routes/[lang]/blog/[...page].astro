@@ -9,13 +9,7 @@ import CyberShell from '@anglefeint/astro-theme/layouts/shells/CyberShell.astro'
 import CyberPagination from '@anglefeint/astro-theme/components/pagination/CyberPagination.astro';
 import { SITE_TITLE } from '@anglefeint/site-config/site';
 import { THEME } from '@anglefeint/site-config/theme';
-import {
-  DEFAULT_LOCALE,
-  ENABLED_LOCALES,
-  type Locale,
-  isLocale,
-  localePath,
-} from '@anglefeint/site-i18n/config';
+import { ENABLED_LOCALES, type Locale, localePath } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import { postsForLocale } from '@anglefeint/site-i18n/posts';
 import { buildPaginationModel } from '@anglefeint/astro-theme/utils/pagination';
@@ -57,18 +51,15 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
-const locale = (Astro.props.locale ?? Astro.params.lang ?? DEFAULT_LOCALE) as Locale;
-const resolvedLocale: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE;
-const messages = getMessages(resolvedLocale);
+const locale = Astro.props.locale;
+const messages = getMessages(locale);
 const posts = page.data;
 const paginationModel = buildPaginationModel({
   currentPage: page.currentPage,
   totalPages: page.lastPage,
   ...THEME.pagination,
 });
-const blogRoot = localePath(resolvedLocale, '/blog/');
-const jumpToText = messages.blog.jumpTo || 'Jump to page';
-const jumpInputLabelText = messages.blog.jumpInputLabel || 'Page number';
+const blogRoot = localePath(locale, '/blog/');
 const allPosts = await getCollection('blog');
 const localeHrefs = Object.fromEntries(
   ENABLED_LOCALES.map((targetLocale) => {
@@ -97,45 +88,34 @@ const pageDescription =
 
 <CyberShell
   musicScene="harbor"
-  locale={resolvedLocale}
+  locale={locale}
   title={pageTitle}
   description={pageDescription}
   localeHrefs={localeHrefs}
 >
-  <HarborBackground slot="environment" locale={resolvedLocale} />
+  <HarborBackground slot="environment" locale={locale} />
   <Fragment slot="body-end">
-    {THEME.tags.enabled && <RoomNavigation locale={resolvedLocale} destination="tags" />}
+    {THEME.tags.enabled && <RoomNavigation locale={locale} destination="tags" />}
   </Fragment>
   <h1 slot="body-start" class="sr-only">{pageTitle}</h1>
   <section>
     <h2 class="sr-only">{messages.blog.title}</h2>
     <HarborArchive
       posts={posts}
-      locale={resolvedLocale}
+      locale={locale}
       firstNumber={page.total - (page.currentPage - 1) * THEME.blogPageSize}
     >
-      {
-        Astro.props.tags.length > 0 && (
-          <HarborTags locale={resolvedLocale} tags={Astro.props.tags} />
-        )
-      }
+      {Astro.props.tags.length > 0 && <HarborTags locale={locale} tags={Astro.props.tags} />}
     </HarborArchive>
     <div data-harbor-pagination>
       {
         page.lastPage > 1 && (
           <CyberPagination
             model={paginationModel}
-            locale={resolvedLocale}
+            locale={locale}
             blogRoot={blogRoot}
             pathname={Astro.url.pathname}
-            labels={{
-              previous: messages.blog.previous,
-              next: messages.blog.next,
-              paginationAria: messages.blog.paginationAria,
-              jumpTo: jumpToText,
-              jumpInputLabel: jumpInputLabelText,
-              jumpGo: messages.blog.jumpGo || 'Go',
-            }}
+            labels={messages.blog}
             config={THEME.pagination}
           />
         )

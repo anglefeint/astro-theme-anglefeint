@@ -25,7 +25,6 @@ test('single-source i18n config drives enabled locales, routing mode, and scaffo
   const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-i18n-integration-'));
 
   try {
-    await mkdir(path.join(tempRoot, 'src/content/blog'), { recursive: true });
     await mkdir(path.join(tempRoot, 'src/assets/blog/default-covers'), { recursive: true });
     await linkDirectory(path.join(repoRoot, 'node_modules'), path.join(tempRoot, 'node_modules'));
     await writeFile(
@@ -34,7 +33,7 @@ test('single-source i18n config drives enabled locales, routing mode, and scaffo
       'utf8'
     );
 
-    await writeFile(path.join(tempRoot, 'src/site.config.ts'), siteConfig, 'utf8');
+    await writeFile(path.join(tempRoot, 'src/site.config.ts'), siteConfig);
     await runNode([cliNewPost, 'integration-post'], tempRoot);
 
     const runtime = await projectRuntime(tempRoot)('i18n/runtime.ts');
@@ -87,26 +86,11 @@ test('single-source i18n config drives enabled locales, routing mode, and scaffo
 
 const siteConfig = `import { defineThemeConfig } from '@anglefeint/astro-theme/config';
 export const THEME_CONFIG = defineThemeConfig({
-  site: { title: 'Integration Theme', description: 'Integration test site.', url: 'https://example.com', author: 'Tester', tagline: 'Test tagline' },
-  theme: {
-    blogPageSize: 9, homeLatestCount: 3, enableAboutPage: true,
-    pagination: {
-      windowSize: 7, showJumpThreshold: 12, jump: { enabled: true, enterToGo: true },
-      style: { enabled: true, mode: 'random', variants: 9, fixedVariant: 1 }
-    },
-    effects: { enableRedQueen: false },
-    comments: {
-      enabled: false, repo: '', repoId: '', category: '', categoryId: '', mapping: 'pathname',
-      term: '', number: '', strict: '0', reactionsEnabled: '1', emitMetadata: '0',
-      inputPosition: 'bottom', theme: 'dark', lang: 'en', loading: 'lazy', crossorigin: 'anonymous'
-    }
-  },
   i18n: {
     defaultLocale: 'en',
     locales: {
       en: {
         meta: { label: 'English', hreflang: 'en', ogLocale: 'en_US' },
-        site: { hero: 'English hero' },
         about: { metaLine: '' }
       },
       ...Object.fromEntries(['zh','zh-hant','pt-br','ko','de','es','ru'].map(code => [code,{meta:{enabled:false}}])),
@@ -114,16 +98,13 @@ export const THEME_CONFIG = defineThemeConfig({
         meta: { label: 'Português (Brasil)', hreflang: 'pt-BR', ogLocale: 'pt_BR', fallback: ['en'] },
         site: { hero: 'Ola mundo em portugues' },
         about: { metaLine: '$ perfil inicializado | modo: builder' },
-        messages: { nav: { home: 'Inicio', blog: 'Blog', about: 'Sobre' }, langLabel: 'Idioma' }
+        messages: { nav: { home: 'Inicio' }, langLabel: 'Idioma' }
       },
       ja: {
         meta: { label: '日本語', hreflang: 'ja', ogLocale: 'ja_JP', fallback: ['en'], enabled: false },
-        site: { hero: '無効化されたロケール' },
-        about: { metaLine: '$ disabled locale' }
       }
     },
     routing: { defaultLocalePrefix: 'always' }
   },
-  social: { links: [] }
 });
 `;

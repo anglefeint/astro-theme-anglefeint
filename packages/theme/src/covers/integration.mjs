@@ -194,7 +194,7 @@ async function copyFiles(state, dir) {
 }
 
 function filesFor(state) {
-  return [...coverFiles(state), ...(state.edgeFiles ?? [])];
+  return [...coverFiles(state), ...state.edgeFiles];
 }
 
 function filePath(state, item) {

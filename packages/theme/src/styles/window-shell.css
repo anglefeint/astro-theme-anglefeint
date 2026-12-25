@@ -88,8 +88,6 @@
 .hacker-modal-title {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-.hacker-modal-title {
   position: relative;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.8125rem;

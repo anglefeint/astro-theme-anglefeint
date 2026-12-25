@@ -7,7 +7,7 @@ export const vertexSource = `
     attribute vec3 position; attribute vec2 uv; attribute float shade;
     attribute vec4 birdOrigin; attribute vec4 birdState;
     uniform mediump float flowTime;
-    uniform float camera; uniform float aspect; uniform float doorAngle; uniform float doorMode; uniform float hinge; uniform float doorway;
+    uniform float doorAngle; uniform float doorMode; uniform float hinge; uniform float doorway;
     uniform mat4 view; uniform mat4 projection;
     varying vec2 texcoord; varying float brightness; varying float distance; varying vec3 worldPoint; varying vec3 localPoint;
     ${CROW_MOTION_GLSL}
@@ -29,7 +29,7 @@ export const vertexSource = `
   `;
 export const fragmentSource = `
     precision mediump float;
-    uniform sampler2D image; uniform float fade; uniform float flowTime; uniform float figureMode; uniform float surfaceFlow; uniform float wallRain; uniform float roadRain; uniform float lightBoost;
+    uniform sampler2D image; uniform float flowTime; uniform float figureMode; uniform float surfaceFlow; uniform float wallRain; uniform float roadRain; uniform float lightBoost;
     uniform vec4 signalMotion[${WALL_SIGNAL_COUNT}];
     uniform vec4 signalShape[${WALL_SIGNAL_COUNT}];
     uniform float maskPass; uniform float localRain; uniform vec4 rainMotion; uniform vec4 rainLight; uniform vec4 doorSurface;
@@ -130,7 +130,7 @@ export const fragmentSource = `
       float behindOracle = exp(-pow((worldPoint.x + 0.55) / 5.0, 2.0)
                                -pow((worldPoint.y + 0.2) / 4.0, 2.0));
       darkness *= mix(1.0, depthLight, square) * (1.0 - 0.7 * backdrop * behindOracle);
-      vec3 result = (maskPass > 0.5 ? emission : code) * darkness * (1.0 - fade);
+      vec3 result = (maskPass > 0.5 ? emission : code) * darkness;
       if (recolor > 0.5) {
         float intensity = max(result.r, max(result.g, result.b));
         float pale = min(result.r, result.b) / max(0.001, intensity);

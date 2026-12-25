@@ -48,13 +48,11 @@ function ogImageSchema(image: SchemaContext['image']) {
 const blog = defineCollection({
   // Load Markdown and MDX files in the `src/content/blog/` directory.
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-  // Type-check frontmatter using a schema
   schema: ({ image }) =>
     z.object({
       title: z.string(),
       subtitle: z.string().optional(),
       description: z.string(),
-      // Transform string to Date object
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       heroImage: image().optional(),
@@ -82,7 +80,7 @@ const fragments = defineCollection({
   loader: {
     name: 'anglefeint-fragments',
     async load(context) {
-      if (!THEME_CONFIG.theme.fragments?.enabled) {
+      if (!THEME_CONFIG.theme.fragments.enabled) {
         context.store.clear();
         return;
       }

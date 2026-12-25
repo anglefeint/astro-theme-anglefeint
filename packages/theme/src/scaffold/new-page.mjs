@@ -37,7 +37,7 @@ export function usageNewPage() {
 }
 
 export function buildNewPageTemplate({ slug, theme }) {
-  const title = toTitleFromSlug(slug) || 'New Page';
+  const title = toTitleFromSlug(slug);
   const layoutName = LAYOUT_BY_THEME[theme];
 
   return `---

@@ -8,10 +8,10 @@ export async function generateMachineReadable({
   site,
   base = '/',
   title,
-  description = '',
+  description,
   manifestPath,
   hosting,
-  aiReadableContent = {},
+  aiReadableContent,
   locales = {},
   agents,
 }) {

@@ -9,7 +9,6 @@ import {
   ENABLED_LOCALES,
   type Locale,
   getDefaultLocaleHomePath,
-  isLocale,
   shouldRedirectLocalizedDefaultLocaleHome,
 } from '@anglefeint/site-i18n/config';
 import { postsForLocale } from '@anglefeint/site-i18n/posts';
@@ -19,11 +18,11 @@ export const getStaticPaths = (async () =>
     params: { lang },
   }))) satisfies GetStaticPaths;
 
-const langParam = Astro.params.lang ?? DEFAULT_LOCALE;
-const locale: Locale = isLocale(langParam) ? langParam : DEFAULT_LOCALE;
+const langParam = Astro.params.lang;
+const locale: Locale = langParam;
 const shouldRedirect = shouldRedirectLocalizedDefaultLocaleHome(locale);
 const localizedPosts = shouldRedirect ? [] : postsForLocale(await getCollection('blog'), locale);
-const latestPosts = shouldRedirect ? [] : localizedPosts.slice(0, THEME.homeLatestCount);
+const latestPosts = localizedPosts.slice(0, THEME.homeLatestCount);
 const redirectHref = getDefaultLocaleHomePath();
 ---
 

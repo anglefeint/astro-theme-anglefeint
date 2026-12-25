@@ -1,11 +1,11 @@
 import { createEffectScope } from './effects/lifecycle.js';
 
 // One binding per button; no article progress/toast selectors or animation loop.
-export function bindBackToTop(button, { viewport = window, page = document } = {}) {
+export function bindBackToTop(button, { viewport = window } = {}) {
   const scope = createEffectScope('back-to-top');
   let previousVisible;
   function update() {
-    const visible = (viewport.scrollY || page.documentElement.scrollTop) > 400;
+    const visible = viewport.scrollY > 400;
     if (visible === previousVisible) {
       return;
     }

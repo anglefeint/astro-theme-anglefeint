@@ -14,11 +14,6 @@ export function advanceTrail(col, dt, randomChar) {
 
 // Tail baselines are contiguous and descend by exactly one font size.
 // The glowing head has different padding and is checked independently.
-export function paintTail(ctx, col, bounds, ...viewport) {
-  const [width, height, pad] = viewport;
-  paintColumnTail(ctx, col, bounds, { width, height, pad });
-}
-
 export function paintColumnTail(ctx, col, bounds, { width, height, pad }) {
   const { drops, styles, x, size } = col;
   let last = drops.length - 1;

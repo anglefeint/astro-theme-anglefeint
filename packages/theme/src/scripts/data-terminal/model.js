@@ -45,23 +45,19 @@ export function recordText(record) {
     record.recordId,
     `${record.recordId}.url`,
     record.title,
-    record.originalTitle || '',
+    record.originalTitle,
     record.author,
     record.source,
     record.category,
     record.type,
     record.summary,
-    record.note || '',
-    record.published || '',
-    record.edition || '',
+    record.note,
+    record.published,
+    record.edition,
     ...(record.knowledgeTerms || []),
     ...(record.continuity || []),
     ...record.tags,
-    ...Object.values(record.translations || {}).flatMap((t) => [
-      t.title || '',
-      t.summary || '',
-      t.note || '',
-    ]),
+    ...Object.values(record.translations || {}).flatMap((t) => [t.title, t.summary, t.note]),
   ].join(' ');
 }
 /**
@@ -95,21 +91,6 @@ export function visibleRecords(records, state) {
   return matches;
 }
 
-export function relatedRecords(records, current, limit = 4) {
-  const explicit = current.related
-    .map((id) => records.find((r) => r.recordId === id))
-    .filter(Boolean);
-  const others = records
-    .filter((r) => r.recordId !== current.recordId && !explicit.includes(r))
-    .map((record) => ({
-      record,
-      score: record.tags.filter((tag) => current.tags.includes(tag)).length,
-    }))
-    .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score || a.record.recordId.localeCompare(b.record.recordId));
-  return [...explicit, ...others.map(({ record }) => record)].slice(0, limit);
-}
-
 export function initialState(records, id) {
   const current = records.find((r) => r.recordId === id) || records[0];
   return {
@@ -121,7 +102,7 @@ export function initialState(records, id) {
 }
 
 export function runCommand(records, state, input, random) {
-  const [verb = '', ...rest] = input.trim().split(/\s+/);
+  const [verb, ...rest] = input.trim().split(/\s+/);
   const arg = rest.join(' ').replace(/^(["'])(.*)\1$/, '$2');
   const command = verb.toLowerCase();
 
@@ -211,7 +192,7 @@ function findRecord(records, state, arg) {
   return records.find((r) => r.recordId === (arg || state.currentId).toUpperCase());
 }
 
-function result(next, output, extra = {}) {
+function result(next, output, extra) {
   return { state: next, output, ...extra };
 }
 

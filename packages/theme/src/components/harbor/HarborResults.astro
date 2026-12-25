@@ -80,17 +80,15 @@ const first = entries[0];
           stroke-width="1.6"
           aria-hidden="true"
         >
-          <>
-            <rect x="2" y="5" width="20" height="17" rx="2" />
-            <path d="M2 10h20M7 2v6m10-6v6M6 14h2m3 0h2m3 0h2M6 18h2m3 0h2m3 0h2" />
-          </>
+          <rect x="2" y="5" width="20" height="17" rx="2" />
+          <path d="M2 10h20M7 2v6m10-6v6M6 14h2m3 0h2m3 0h2M6 18h2m3 0h2m3 0h2" />
         </svg>
         <div>
           {months.map((month) => (
             <button
               type="button"
               data-jump={month}
-              aria-current={month === first?.month ? 'true' : 'false'}
+              aria-current={month === first.month ? 'true' : 'false'}
             >
               {month}
             </button>

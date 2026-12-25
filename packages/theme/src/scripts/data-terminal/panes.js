@@ -18,7 +18,7 @@ export function mountPanes(root, signal, initialPane, navigate) {
     if (pane === 'files') {
       root
         .querySelector('[data-file-id][aria-pressed="true"]')
-        ?.scrollIntoView?.({ block: 'nearest' });
+        ?.scrollIntoView({ block: 'nearest' });
     }
   }
   let active = initialPane;
@@ -37,7 +37,7 @@ export function mountPanes(root, signal, initialPane, navigate) {
     select(mobile.matches ? 'files' : '');
   }
   restore(active);
-  mobile.addEventListener?.('change', () => restore(active), { signal });
+  mobile.addEventListener('change', () => restore(active), { signal });
   return {
     get mobile() {
       return mobile.matches;

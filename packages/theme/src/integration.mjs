@@ -15,6 +15,7 @@ export const STANDARD_ROUTES = [
   ['/', 'index.astro'],
   ['/robots.txt', 'robots.txt.ts'],
   ['/[lang]/', '[lang]/index.astro'],
+  ['/[lang]/help', '[lang]/help.astro'],
   ['/[lang]/about', '[lang]/about.astro'],
   ['/[lang]/dldata/[...record]', '[lang]/dldata/[...record].astro'],
   ['/[lang]/decoder', '[lang]/decoder.astro'],
@@ -35,15 +36,13 @@ export { TERMINAL_HEADER_RULE, writeTerminalHeaders } from './hosting/index.mjs'
  * @returns {import('astro').AstroIntegration[]}
  */
 export default function anglefeint(themeConfig) {
-  if (!themeConfig?.site || !themeConfig?.i18n) {
+  if (!themeConfig?.site || !themeConfig.i18n) {
     throw new Error('[anglefeint] Pass THEME_CONFIG from src/site.config.ts to anglefeint().');
   }
   const defaultLocale = themeConfig.i18n.defaultLocale;
   const prefixMode = themeConfig.i18n.routing.defaultLocalePrefix;
 
-  const project = {
-    siteContext: { title: themeConfig.site.title, description: themeConfig.site.description },
-  };
+  const project = {};
   return [
     projectIntegration(themeConfig, project),
     mdx(),

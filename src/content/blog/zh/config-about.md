@@ -62,7 +62,6 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/settings/loca
 | `sidebar.dlData`     | string | `"DL Data"`            | 生效；侧栏 DL Data 按钮及无障碍名称；改名不改变功能                          | `"数据面板"`       |
 | `sidebar.ai`         | string | `"AI"`                 | 生效；侧栏 AI 按钮及无障碍名称                                               | `"我的工具栈"`     |
 | `sidebar.decryptor`  | string | `"Decryptor"`          | 生效；侧栏解码器入口；不是工具内部按钮文案                                   | `"解码工具"`       |
-| `sidebar.help`       | string | `"Help"`               | 站点功能指南                                                                 | `"站点功能指南"`   |
 | `sidebar.allScripts` | string | `"All Scripts"`        | 生效；侧栏当前语言文章目录入口                                               | `"全部文章"`       |
 | `scriptsPath`        | string | `"/root/bash/scripts"` | 生效；文章目录显示路径、虚拟文件前缀及终端初始目录；不是服务器或本机磁盘路径 | `"/home/me/notes"` |
 
@@ -85,16 +84,15 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/settings/loca
 
 ### 工具弹窗
 
-| 字段                      | 类型     | zh / en 默认值                                      | 状态、作用与限制                                                            | 示例值                                      |
-| ------------------------- | -------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
-| `modals.ai.title`         | string   | `"AI"`                                              | 条件生效；AI 文本面板标题                                                   | `"工具与工作流"`                            |
-| `modals.ai.lines`         | string[] | 见[数组默认值](#array-defaults)中的 modals.ai.lines | 条件生效；按换行拼接的静态纯文字，不调用 AI；空数组产生空 pre，仍可打开面板 | `["~ $ tools --list","Astro / TypeScript"]` |
-| `modals.decryptor.title`  | string   | `"Hacker Decryptor"`                                | 条件生效；当前解码器弹窗标题，仍在使用                                      | `"本地解码工具"`                            |
-| `modals.help.title`       | string   | `"Help"`                                            | 指南标题                                                                    | `"站点功能指南"`                            |
-| `modals.help.statsLabel`  | string   | `"Stats & Achievements"`                            | 条件生效；键盘统计区标题；空字符串回退英文内置值                            | `"输入统计"`                                |
-| `modals.help.typedPrefix` | string   | `"You typed:"`                                      | 条件生效；输入计数前缀；空字符串回退英文内置值                              | `"已输入："`                                |
-| `modals.help.typedSuffix` | string   | `"characters"`                                      | 条件生效；输入计数后缀；空字符串回退英文内置值                              | `"个字符"`                                  |
-| `modals.allScripts.title` | string   | `"/root/bash/scripts"`                              | 条件生效；文章目录弹窗标题，独立于 scriptsPath，不自动联动                  | `"文章目录"`                                |
+| 字段                          | 类型     | zh / en 默认值                                      | 状态、作用与限制                                                            | 示例值                                      |
+| ----------------------------- | -------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
+| `modals.ai.title`             | string   | `"AI"`                                              | 条件生效；AI 文本面板标题                                                   | `"工具与工作流"`                            |
+| `modals.ai.lines`             | string[] | 见[数组默认值](#array-defaults)中的 modals.ai.lines | 条件生效；按换行拼接的静态纯文字，不调用 AI；空数组产生空 pre，仍可打开面板 | `["~ $ tools --list","Astro / TypeScript"]` |
+| `modals.decryptor.title`      | string   | `"Hacker Decryptor"`                                | 条件生效；当前解码器弹窗标题，仍在使用                                      | `"本地解码工具"`                            |
+| `modals.keyboard.statsLabel`  | string   | `"Stats & Achievements"`                            | 条件生效；键盘统计区标题                                                    | `"输入统计"`                                |
+| `modals.keyboard.typedPrefix` | string   | `"You typed:"`                                      | 条件生效；输入计数前缀                                                      | `"已输入："`                                |
+| `modals.keyboard.typedSuffix` | string   | `"characters"`                                      | 条件生效；输入计数后缀                                                      | `"个字符"`                                  |
+| `modals.allScripts.title`     | string   | `"/root/bash/scripts"`                              | 条件生效；文章目录弹窗标题，独立于 scriptsPath，不自动联动                  | `"文章目录"`                                |
 
 <a id="effect-fields"></a>
 
@@ -115,7 +113,7 @@ About 不从某篇 Markdown 文章读取正文。内容写在 `src/settings/loca
 
 AI 面板中的 model、latency 等默认文字仍是静态展示，不是实时模型状态；请替换为真实信息，或明确说明为演示。
 
-Help 介绍本站功能。键盘仍使用 `modals.help` 下的三项统计文案，按纯文本显示，留空时回退到英文。
+键盘统计直接显示 `modals.keyboard` 下的三项纯文本。填入空字符串时，对应位置留空。
 
 滚动提示按整个文档的滚动进度计算；用户开始滚动后，每个阈值在一次初始化中最多触发一次。它不是已读字数统计，也不是 AI 处理进度；没有公开的阈值或时长配置。填空字符串不会关闭提示。
 

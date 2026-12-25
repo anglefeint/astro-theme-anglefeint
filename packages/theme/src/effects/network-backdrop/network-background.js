@@ -37,10 +37,8 @@ export function mountNetworkBackground(svg, { observeResize = true } = {}) {
   }
   function sync() {
     cancelAnimationFrame(frame);
-    frame = 0;
     last = 0;
     const paused = disposed || document.hidden || motion.matches;
-    svg.dataset.paused = String(paused);
     if (!paused) {
       frame = requestAnimationFrame(tick);
     }
@@ -50,7 +48,6 @@ export function mountNetworkBackground(svg, { observeResize = true } = {}) {
     cancelAnimationFrame(frame);
     events.abort();
     observer?.disconnect();
-    svg.dataset.paused = 'true';
   }
   function fail(error) {
     dispose();
@@ -102,7 +99,7 @@ function draw({ nodes, edges, signals }, time) {
     const progress = Math.min(1, phase / 0.85);
     set(s.el, 'cx', s.edge.a.x + (s.edge.b.x - s.edge.a.x) * progress);
     set(s.el, 'cy', s.edge.a.y + (s.edge.b.y - s.edge.a.y) * progress);
-    set(s.el, 'opacity', phase < 0.85 ? Math.min(0.9, progress * 12, (1 - progress) * 12) : 0);
+    set(s.el, 'opacity', Math.min(0.9, progress * 12, (1 - progress) * 12));
   }
 }
 
@@ -130,15 +127,13 @@ function buildGraph(svg, { w, h, cols, rows }) {
         rangeY: Math.min(38, (h / rows) * 0.17),
         speed: random(0.35, 0.65),
         phase: random(0, Math.PI * 2),
-        x: 0,
-        y: 0,
       });
     }
   }
 
   connectNodes({ wires, nodes, edges }, cols, rows);
   const choices = [...edges];
-  for (let i = 0; i < Math.min(signalLimit(w), edges.length); i++) {
+  for (let i = 0; i < signalLimit(w); i++) {
     const edge = choices.splice(randomIndex(choices.length, fastUnit), 1)[0];
     const el = element('circle', { class: 'network-background-signal', r: 2.5 });
     packets.append(el);
@@ -191,7 +186,7 @@ function createLayout(svg) {
 
     const sameGrid = cols === columns && rows === rowCount;
     const sameDensity = signalLimit(w) === signalLimit(width);
-    if (graph.nodes.length && sameGrid && sameDensity) {
+    if (sameGrid && sameDensity) {
       for (const n of graph.nodes) {
         n.baseX *= w / width;
         n.baseY *= h / height;
@@ -229,9 +224,6 @@ function createResizeQueue(signal, rebuild, fail) {
     }
     resizeFrame = requestAnimationFrame(() => {
       resizeFrame = 0;
-      if (signal.aborted) {
-        return;
-      }
       try {
         rebuild();
       } catch (error) {

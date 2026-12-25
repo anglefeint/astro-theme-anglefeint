@@ -27,7 +27,7 @@ export function validateAtlas(topics, records) {
   return topics;
 }
 
-export function atlasContext(records, topics, state, knowledge = { entities: [], relations: [] }) {
+export function atlasContext(records, topics, state, knowledge) {
   const scope = visibleRecords(records, state).filter((r) => !r.siteUrl);
   const current = scope.find((record) => record.recordId === state.currentId) || scope[0];
   const topic =
@@ -36,7 +36,6 @@ export function atlasContext(records, topics, state, knowledge = { entities: [],
   const atlasScope = visibleRecords(records, {
     ...state,
     recordFilter: undefined,
-    nodeId: '',
   }).filter((r) => !r.siteUrl);
   const dates = atlasScope.filter((record) => record.published);
   const views =
@@ -63,12 +62,10 @@ export function atlasContext(records, topics, state, knowledge = { entities: [],
     view,
     views,
     current,
-    focusId: current?.recordId,
     nodes,
     edges,
     groups,
     timeline: chronological,
-    scope: atlasScope,
   };
 }
 
@@ -114,9 +111,7 @@ function validateViews(topic) {
 
 function atlasEdges(nodes, knowledge) {
   const ids = new Set(nodes.map((record) => record.recordId));
-  const edges = knowledge.relations
-    .filter((edge) => ids.has(edge.from) && ids.has(edge.to))
-    .map((edge) => ({ ...edge, curated: true, tags: [] }));
+  const edges = knowledge.relations.filter((edge) => ids.has(edge.from) && ids.has(edge.to));
   for (const record of nodes) {
     for (const id of record.related || []) {
       if (
@@ -127,7 +122,7 @@ function atlasEdges(nodes, knowledge) {
             (edge.to === record.recordId && edge.from === id)
         )
       ) {
-        edges.push({ from: record.recordId, to: id, curated: true, tags: [] });
+        edges.push({ from: record.recordId, to: id });
       }
     }
   }

@@ -30,3 +30,11 @@ export function normalizeMusic(value?: { enabled?: boolean; tracks?: MusicTrack[
   });
   return { enabled: tracks.length > 0, tracks };
 }
+
+export function resolveMusicTracks(tracks: MusicTrack[]) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return tracks.map((track) => ({
+    ...track,
+    src: track.src.startsWith('/') ? base + track.src : track.src,
+  }));
+}

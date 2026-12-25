@@ -6,7 +6,7 @@ export function mountAnimationVisibility(elements, { manageLifecycle = true } = 
   }
   const events = new AbortController();
   const motion = manageLifecycle
-    ? window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : undefined;
   const previous = new Map(nodes.map((node) => [node, node.getAttribute('data-motion-paused')]));
   const visible = new Map(nodes.map((node) => [node, true]));
@@ -27,20 +27,14 @@ export function mountAnimationVisibility(elements, { manageLifecycle = true } = 
       }
     }
   }
-  const observer =
-    typeof IntersectionObserver === 'function'
-      ? new IntersectionObserver((entries) => {
-          if (disposed) {
-            return;
-          }
-          for (const entry of entries) {
-            visible.set(entry.target, entry.isIntersecting);
-          }
-          sync();
-        })
-      : undefined;
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      visible.set(entry.target, entry.isIntersecting);
+    }
+    sync();
+  });
   for (const node of nodes) {
-    observer?.observe(node);
+    observer.observe(node);
   }
   function pause() {
     frozen = true;
@@ -51,7 +45,7 @@ export function mountAnimationVisibility(elements, { manageLifecycle = true } = 
     sync();
   }
   function on(target, name, handler) {
-    return target?.addEventListener(name, handler, { signal: events.signal });
+    target.addEventListener(name, handler, { signal: events.signal });
   }
   if (manageLifecycle) {
     on(document, 'visibilitychange', sync);
@@ -69,7 +63,7 @@ export function mountAnimationVisibility(elements, { manageLifecycle = true } = 
       }
       disposed = true;
       events.abort();
-      observer?.disconnect();
+      observer.disconnect();
       restoreAttributes(previous);
       visible.clear();
       previous.clear();

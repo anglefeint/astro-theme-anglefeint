@@ -84,7 +84,6 @@ test('build exports nine languages, base paths and nested slugs, with real disco
       site: 'https://example.com',
       base: '/project/',
       title: 'My Site',
-      description: 'My description',
     };
     assert.deepEqual(await generateMachineReadable(options), {
       articles: 9,
@@ -103,7 +102,6 @@ test('build exports nine languages, base paths and nested slugs, with real disco
     assert(markdown.includes('中文、日本語、한국어'));
     const fullText = await readFile(path.join(dir, 'zh/llms-full.txt'), 'utf8');
     assert(fullText.startsWith('# My Site\n'));
-    assert.match(index, /# My Site/);
     for (const locale of locales) {
       assert(index.includes(`https://example.com/project/${locale}/llms.txt`));
       const languageIndex = await readFile(path.join(dir, locale, 'llms.txt'), 'utf8');

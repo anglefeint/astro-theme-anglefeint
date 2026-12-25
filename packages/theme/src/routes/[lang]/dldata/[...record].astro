@@ -7,7 +7,7 @@ import DataTerminalLayout from '../../../layouts/DataTerminalLayout.astro';
 import FunctionKeys from '../../../components/data-terminal/FunctionKeys.astro';
 import DataRecord from '../../../components/data-terminal/DataRecord.astro';
 import '../../../styles/terminal.css';
-import { ENABLED_LOCALES, DEFAULT_LOCALE, localePath } from '@anglefeint/site-i18n/config';
+import { ENABLED_LOCALES, localePath } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import { localizeRecords, localizeKnowledge } from '../../../scripts/data-terminal/i18n/content.js';
 import { localizeTopics } from '../../../scripts/data-terminal/i18n/topics.js';
@@ -31,11 +31,10 @@ export const getStaticPaths = (async () => {
   ]);
 }) satisfies GetStaticPaths;
 
-const locale = Astro.params.lang || DEFAULT_LOCALE;
+const locale = Astro.params.lang;
 const rawRecords = (await getCollection('dlData'))
   .map((entry) => entry.data)
   .sort((a, b) => a.recordId.localeCompare(b.recordId));
-validateDlDataRecords(rawRecords);
 const topics = localizeTopics(
   (await getCollection('dlAtlas')).map((entry) => entry.data),
   locale
@@ -85,7 +84,7 @@ const payload = JSON.stringify({
 <DataTerminalLayout
   locale={locale}
   title={title}
-  description={current?.translations?.[locale]?.summary || current?.summary || labels.description}
+  description={current?.summary || labels.description}
   localeHrefs={localeHrefs}
 >
   <a class="dt-skip" href="#dt-console">{labels.skip}</a>

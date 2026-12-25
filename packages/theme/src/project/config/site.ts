@@ -35,5 +35,4 @@ export function getSiteHero(locale: Locale): string | undefined {
     const hero = getLocaleConfig(code).site.hero;
     if (hero !== undefined) return hero;
   }
-  return undefined;
 }

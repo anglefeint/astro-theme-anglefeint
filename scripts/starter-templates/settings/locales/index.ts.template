@@ -14,14 +14,14 @@ import { ru } from './ru';
 export const i18n = {
   // Example override: defaultLocale: 'ja',
   locales: {
-    en: en,
-    zh: zh,
+    en,
+    zh,
     'zh-hant': zhHant,
-    ja: ja,
-    ko: ko,
-    de: de,
-    es: es,
+    ja,
+    ko,
+    de,
+    es,
     'pt-br': ptBr,
-    ru: ru,
+    ru,
   },
 } satisfies NonNullable<ThemeConfigInput['i18n']>;

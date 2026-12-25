@@ -8,15 +8,9 @@ interface Props {
   description: string;
 }
 
-const { locale, title, description } = Astro.props as Props;
+const { locale, title, description } = Astro.props;
 ---
 
-<ThemeFrame
-  locale={locale}
-  title={title}
-  description={description}
-  bodyClass="page-default"
-  mainClass="page-main"
->
+<ThemeFrame locale={locale} title={title} description={description} bodyClass="page-default">
   <slot />
 </ThemeFrame>

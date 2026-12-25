@@ -6,9 +6,8 @@ export function entryFactory({
   root,
   bar,
   template,
-
   labels,
-  locale = 'en',
+  locale,
   signal,
   mountNative,
   loadReader = () => import('./reader.js'),
@@ -16,7 +15,7 @@ export function entryFactory({
   createViewer = () => template.content.firstElementChild.cloneNode(true),
 }) {
   const loadedSources = new Set();
-  const doc = root.ownerDocument || document;
+  const doc = root.ownerDocument;
 
   const options = {
     root,
@@ -62,9 +61,7 @@ function createEntry(record, options) {
   signal.addEventListener('abort', () => events.abort(), { once: true, signal: events.signal });
 
   function markLoaded() {
-    if (!events.signal.aborted) {
-      loadedSources.add(sourceKey);
-    }
+    loadedSources.add(sourceKey);
   }
   const progress = createMeter(record, loading, events, { ...options, sourceKey });
   const source = { events, loading, progress, markLoaded, labels };
@@ -73,16 +70,16 @@ function createEntry(record, options) {
     viewer.dataset.nativeWindow = record.native;
     const host = viewer.querySelector('[data-source-frames]');
     frame.remove();
-    viewer.querySelector('[data-source-loading]')?.remove();
+    loading.remove();
     frame = undefined;
     viewer.querySelector('[data-reader-source]').remove();
-    viewer.querySelector('.dt-source-fallback')?.remove();
+    viewer.querySelector('.dt-source-fallback').remove();
     native = mountNative(record.native, host);
   } else {
     configureFrame(record, viewer, frame, { doc, ...source });
   }
   const { tab, button } = createTab(record, viewer, { doc, labels });
-  bar?.append(tab);
+  bar.append(tab);
   root.append(viewer);
 
   if (usesLocalReader(record)) {
@@ -93,14 +90,13 @@ function createEntry(record, options) {
 
 function createMeter(record, loading, events, { doc, createProgress, loadedSources, sourceKey }) {
   let progress;
-  const meter = loading?.querySelector('progress');
-  if (!record.native && meter) {
+  const meter = loading.querySelector('progress');
+  if (!record.native) {
     const detail = doc.createElement('div');
     loading.append(detail);
     progress = createProgress({
       meter,
       detail,
-      activity: { hidden: false },
       minimumDuration: loadedSources.has(sourceKey) ? 500 : 1000,
     });
     progress.reset();
@@ -122,22 +118,18 @@ function configureFrame(
       frame,
       signal: events.signal,
       async onReady() {
-        if (progress && !(await progress.ready())) {
+        if (!(await progress.ready())) {
           return;
         }
         if (!events.signal.aborted) {
           markLoaded();
-          if (loading) {
-            loading.hidden = true;
-          }
+          loading.hidden = true;
         }
       },
       onFailure() {
-        progress?.failed();
-        const text = loading?.querySelector('span');
-        if (text) {
-          text.textContent = labels.previewNotice;
-        }
+        progress.failed();
+        const text = loading.querySelector('span');
+        text.textContent = labels.previewNotice;
       },
     });
   }
@@ -151,13 +143,11 @@ function configureFrame(
   }
   viewer.querySelector('[data-reader-source]').href = record.sourceUrl;
   const fallback = viewer.querySelector('[data-reader-fallback]');
-  if (fallback) {
-    fallback.href = record.sourceUrl;
-  }
+  fallback.href = record.sourceUrl;
   if (record.readingNote) {
     const note = doc.createElement('span');
     note.textContent = record.readingNote;
-    viewer.querySelector('.dt-source-fallback')?.prepend(note);
+    viewer.querySelector('.dt-source-fallback').prepend(note);
   }
 }
 
@@ -198,21 +188,17 @@ function startReader(
           locale,
           progress,
           onStatus(text, failed) {
-            if (events.signal.aborted || !loading) {
+            if (events.signal.aborted) {
               return;
             }
             const label = loading.querySelector('span');
-            if (label) {
-              label.textContent = text;
-            }
+            label.textContent = text;
             loading.hidden = failed;
           },
           onReady() {
             if (!events.signal.aborted) {
               markLoaded();
-              if (loading) {
-                loading.hidden = true;
-              }
+              loading.hidden = true;
             }
           },
         });
@@ -222,16 +208,9 @@ function startReader(
       if (events.signal.aborted) {
         return;
       }
-      progress?.failed();
-      const text = loading?.querySelector('span');
-      const meter = loading?.querySelector('progress');
-      if (text) {
-        text.textContent = labels.reader?.failed || labels.previewNotice;
-      }
-      if (meter) {
-        meter.value = 0;
-        meter.hidden = true;
-      }
+      progress.failed();
+      const text = loading.querySelector('span');
+      text.textContent = labels.reader?.failed || labels.previewNotice;
       console.warn('[DL Data reader]', error);
     });
 }

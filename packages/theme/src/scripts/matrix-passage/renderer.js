@@ -3,10 +3,6 @@ import { passageCamera } from './camera.js';
 import { createSignalGlow } from './signal-glow.js';
 import { vertexSource, fragmentSource } from './shaders.js';
 // Owns GPU allocation, drawing and disposal; receives a completed scene.
-export function createPassageRenderer(canvas, scene, ...resources) {
-  const [materials, palette, viewport] = resources;
-  return mountRenderer(canvas, scene, { materials, palette, viewport });
-}
 export function mountRenderer(canvas, scene, { materials, palette, viewport }) {
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
   if (!gl) {
@@ -14,12 +10,12 @@ export function mountRenderer(canvas, scene, { materials, palette, viewport }) {
   }
   const width = viewport?.width ?? innerWidth,
     height = viewport?.height ?? innerHeight;
-  const dpr = Math.min(devicePixelRatio || 1, width < 721 ? 1 : 1.5);
+  const dpr = Math.min(devicePixelRatio, width < 721 ? 1 : 1.5);
   canvas.width = Math.round(width * dpr);
   canvas.height = Math.round(height * dpr);
 
   const program = linkProgram(gl);
-  const uniforms = sceneUniforms(gl, program, scene, { width, height, palette });
+  const uniforms = sceneUniforms(gl, program, scene, { palette });
   const textures = materials.map((material) => uploadTexture(gl, material));
   function uploadGroup(group) {
     return createGroup(gl, scene, group);
@@ -28,13 +24,12 @@ export function mountRenderer(canvas, scene, { materials, palette, viewport }) {
 
   const layout = bindLayout(gl, program, scene);
   gl.enable(gl.DEPTH_TEST);
-  const background = palette?.recolor ? [0, 0, 0] : [0.001, 0.012, 0.003];
-  gl.clearColor(...background, 1);
+  const background = palette.recolor ? [0, 0, 0] : [0.001, 0.012, 0.003];
   const glow = createSignalGlow(gl, canvas.width, canvas.height, width < 721);
   let courtyardVisible = false;
 
   const resources = { gl, materials, textures, uniforms, layout };
-  const { cameraUniform, viewUniform, projectionUniform, fadeUniform, maskPass } = uniforms;
+  const { viewUniform, projectionUniform, maskPass } = uniforms;
   const { doorAngle, flowTime } = layout;
   function renderScene(target, mask) {
     gl.useProgram(program);
@@ -59,9 +54,7 @@ export function mountRenderer(canvas, scene, { materials, palette, viewport }) {
     const camera = passageCamera({ distance, eyeY, pitch, yaw }, width / height);
     gl.uniformMatrix4fv(viewUniform, false, camera.view);
     gl.uniformMatrix4fv(projectionUniform, false, camera.projection);
-    gl.uniform1f(cameraUniform, distance);
     gl.uniform1f(doorAngle, angle);
-    gl.uniform1f(fadeUniform, 0);
     gl.uniform1f(flowTime, elapsed);
     if (glow) {
       glow.draw(renderScene);
@@ -113,22 +106,13 @@ function linkProgram(gl) {
   return program;
 }
 
-function sceneUniforms(gl, program, scene, { width, height, palette }) {
-  gl.uniform1f(gl.getUniformLocation(program, 'recolor'), palette?.recolor ? 1 : 0);
-  gl.uniform3fv(
-    gl.getUniformLocation(program, 'palettePrimary'),
-    palette?.primary ?? [0.38, 1, 0.5]
-  );
-  gl.uniform3fv(
-    gl.getUniformLocation(program, 'paletteAccent'),
-    palette?.accent ?? [0.69, 1, 0.75]
-  );
-  const cameraUniform = gl.getUniformLocation(program, 'camera');
+function sceneUniforms(gl, program, scene, { palette }) {
+  gl.uniform1f(gl.getUniformLocation(program, 'recolor'), palette.recolor ? 1 : 0);
+  gl.uniform3fv(gl.getUniformLocation(program, 'palettePrimary'), palette.primary);
+  gl.uniform3fv(gl.getUniformLocation(program, 'paletteAccent'), palette.accent);
   const viewUniform = gl.getUniformLocation(program, 'view');
   const projectionUniform = gl.getUniformLocation(program, 'projection');
   const maskPass = gl.getUniformLocation(program, 'maskPass');
-  const fadeUniform = gl.getUniformLocation(program, 'fade');
-  gl.uniform1f(gl.getUniformLocation(program, 'aspect'), width / height);
   gl.uniform1i(gl.getUniformLocation(program, 'image'), 0);
   const signalMotion = gl.getUniformLocation(program, 'signalMotion[0]');
   const signalShape = gl.getUniformLocation(program, 'signalShape[0]');
@@ -144,11 +128,9 @@ function sceneUniforms(gl, program, scene, { width, height, palette }) {
   ]);
 
   return {
-    cameraUniform,
     viewUniform,
     projectionUniform,
     maskPass,
-    fadeUniform,
     signalMotion,
     signalShape,
     localRain,
@@ -252,10 +234,9 @@ function bindLayout(gl, program, scene) {
 
 function drawGroup(resources, entry) {
   const { gl, uniforms, layout } = resources;
-  const { localRain, rainMotion, rainLight, signalMotion, signalShape } = uniforms;
+  const { rainMotion, rainLight, signalMotion, signalShape } = uniforms;
   const { roadRain, lightBoost, doorMode, figureMode, crowMode } = layout;
   const { mode, profile, signals, roadRain: road, lightBoost: boost } = entry;
-  gl.uniform1f(localRain, profile?.local ? 1 : 0);
   if (profile) {
     gl.uniform4fv(rainMotion, profile.motion);
     gl.uniform4fv(rainLight, profile.light);
