@@ -16,20 +16,12 @@ import frame from '../../assets/theme/backgrounds/night-express/frame.png';
 import rail from '../../assets/theme/backgrounds/night-express/rail.png';
 import './night-express.css';
 
-const [compactCity, desktopCity, panorama, compactTrim, trim, pillar, track] = await Promise.all([
+const [compactCity, desktopCity, panorama, trim, pillar, track] = await Promise.all([
   getImage({ src: city, width: 6912, format: 'avif', quality: 48 }),
   getImage({ src: city, width: 8192, format: 'avif', quality: 60 }),
   getImage({ src: city, format: 'avif', quality: 60 }),
-  getImage({
-    src: frame,
-    width: 800,
-    height: frame.height,
-    fit: 'fill',
-    format: 'webp',
-    quality: 78,
-  }),
   getImage({ src: frame, format: 'webp', quality: 86 }),
-  getImage({ src: post, width: 40, height: 640, fit: 'fill', format: 'avif', quality: 45 }),
+  getImage({ src: post, format: 'avif', quality: 45 }),
   getImage({ src: rail, width: 1280, format: 'avif', quality: 48 }),
 ]);
 
@@ -96,20 +88,13 @@ const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.f
       /><img id="city" alt="" src={panorama.src} decoding="async" fetchpriority="high" /></picture
     ><canvas id="sea" width="0" height="0"></canvas><div data-light="on">
       <div class="harbor-sky" id="sky"></div><div class="harbor-water" id="tide"></div>
-    </div><div id="rail" style={{ backgroundImage: 'url("' + track.src + '")' }}></div><img
+    </div><div id="rail" style={{ backgroundImage: 'url("' + track.src + '")' }}></div><div
       id="post"
-      alt=""
-      src={pillar.src}
-      fetchpriority="low"
-    /><div id="tunnel" hidden></div><GlassRain />
+      style={{ borderImageSource: 'url("' + pillar.src + '")' }}
+    >
+    </div><div id="tunnel" hidden></div><GlassRain />
   </div>
-  <div id="shade"></div><picture
-    ><source media={compactQuery} srcset={compactTrim.src} /><img
-      id="frame"
-      alt=""
-      src={trim.src}
-    /></picture
-  ><div class="route">
+  <div id="shade"></div><div id="frame"></div><div class="route">
     <div class="dest">{help.brand}<small>{help.destination}</small></div><nav
       aria-label={help.route}
     >

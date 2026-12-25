@@ -246,8 +246,8 @@ night-express {
   }
   #frame {
     inset: 0;
-    width: 100%;
-    height: 100%;
+    /* Slice inside the clear opening. Keep the sill aligned with the cruise switch. */
+    border-image: var(--frame) 200 / 22.55% clamp(11.28cqw, 22.55cqh, 14cqw);
   }
   #panorama,
   #rail,
@@ -291,7 +291,11 @@ night-express {
   }
   #post {
     height: 100%;
-    width: clamp(18px, 2.8vw, 54px);
+    --post-width: clamp(18px, 2.8vw, 54px);
+    width: var(--post-width);
+    /* Keep the lamp and foot separate from the extending shaft. */
+    border-image-slice: 324 0 56 fill;
+    border-image-width: min(36%, calc(6 * var(--post-width))) 0 min(6.25%, var(--post-width));
     filter: blur(1.6px);
   }
   glass-rain {
