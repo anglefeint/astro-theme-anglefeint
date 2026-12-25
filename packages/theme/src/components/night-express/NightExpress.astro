@@ -15,12 +15,20 @@ import frame from '../../assets/theme/backgrounds/night-express/frame.png';
 import rail from '../../assets/theme/backgrounds/night-express/rail.png';
 import './night-express.css';
 
-const [compactCity, panorama, trim, pillar, track] = await Promise.all([
+const [compactCity, panorama, compactTrim, trim, pillar, track] = await Promise.all([
   getImage({ src: city, width: 6912, format: 'avif', quality: 48 }),
   getImage({ src: city, format: 'avif', quality: 60 }),
+  getImage({
+    src: frame,
+    width: 800,
+    height: frame.height,
+    fit: 'fill',
+    format: 'webp',
+    quality: 78,
+  }),
   getImage({ src: frame, format: 'webp', quality: 86 }),
-  getImage({ src: post, width: 96, format: 'webp', quality: 75 }),
-  getImage({ src: rail, width: 1280, format: 'webp', quality: 75 }),
+  getImage({ src: post, width: 72, height: 640, fit: 'fill', format: 'webp', quality: 62 }),
+  getImage({ src: rail, width: 1280, format: 'webp', quality: 65 }),
 ]);
 
 // Landmark centers in city.webp, in the direction of travel.
@@ -55,6 +63,7 @@ const first = stops[0];
 const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.features;
 ---
 
+<link rel="preload" as="image" href={track.src} fetchpriority="high" />
 <night-express
   style={{ '--count': stops.length, '--frame': 'url("' + trim.src + '")' }}
   data-play={play}
@@ -75,7 +84,7 @@ const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.f
         src={panorama.src}
         fetchpriority="high"
       /></picture
-    ><canvas id="sea"></canvas><div data-light="on">
+    ><canvas id="sea" width="0" height="0"></canvas><div data-light="on">
       <div class="harbor-sky" id="sky"></div><div class="harbor-water" id="tide"></div>
     </div><div id="rail" style={{ backgroundImage: 'url("' + track.src + '")' }}></div><img
       id="post"
@@ -84,7 +93,13 @@ const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.f
       fetchpriority="low"
     /><div id="tunnel" hidden></div><GlassRain />
   </div>
-  <div id="shade"></div><img id="frame" alt="" src={trim.src} /><div class="route">
+  <div id="shade"></div><picture
+    ><source media={compactQuery} srcset={compactTrim.src} /><img
+      id="frame"
+      alt=""
+      src={trim.src}
+    /></picture
+  ><div class="route">
     <div class="dest">{help.brand}<small>{help.destination}</small></div><nav
       aria-label={help.route}
     >
