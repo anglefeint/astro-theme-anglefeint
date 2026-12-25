@@ -291,7 +291,7 @@ night-express {
   }
   #post {
     height: 100%;
-    width: clamp(38px, 5.5vw, 106px);
+    width: clamp(18px, 2.8vw, 54px);
     filter: blur(1.6px);
   }
   glass-rain {
