@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.53.0] - 2026-12-26
+
+[Release notes](docs/releases/0.53.0.md)
+
+- Open Help at the current page’s station from the header, the blog archive or the About toolbar.
+- Set a default stop duration or customize individual stations. Reading the guide holds the departure countdown even at higher travel speeds.
+
 ## [0.52.0] - 2026-12-26
 
 [Release notes](docs/releases/0.52.0.md)
