@@ -69,20 +69,20 @@ theme: { toc: { enabled: false } },
 
 ### 内容とメタ情報
 
-| 項目          | 型と既定動作                                       | 役割・制約・例                                                                                         |
-| ------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `title`       | 必須 string、既定なし                              | 記事名とメタ情報でサイト名ではない。例 `title: '私のノート'`。                                         |
-| `description` | 必須 string、既定なし                              | メタ説明。context 未指定なら見出し下にも使用。本文ではない。例 `description: 'デバッグの記録です。'`。 |
-| `pubDate`     | 必須の解析可能日付、既定なし                       | 公開日・並び順・メタ。詳細は UTC 日付、未来でも隠れない。例 `pubDate: '2026-11-13'`。                  |
-| `updatedDate` | 任意日付、未指定                                   | 更新表示と sitemap に優先。pubDate の順序は変えない。例 `updatedDate: '2026-11-14'`。                  |
-| `author`      | 任意 string、未指定・空白はサイト著者              | 著者ページは自動作成しない。例 `author: '別の著者'`。                                                  |
-| `subtitle`    | 任意 string、未指定                                | 副題。context と完全一致なら重複しない。例 `subtitle: '現象から原因の特定まで'`。                      |
-| `context`     | 任意 string、未指定なら description                | 見出し下の文脈。空で行だけを消しメタは残す。例 `context: '具体的な問題を解決します。'`。               |
-| `tags`        | 任意 string 配列、未指定ならタグなし               | 表示は全体スイッチにも従う。例 `tags: ['astro', 'メモ']`。                                             |
-| `heroImage`   | 任意ローカル画像パス、未指定ならカバーなし         | 外部 URL・public URL は同規則で使えない。実画像を置き `heroImage: ./cover.jpg`。                       |
-| `ogImage`     | 任意ローカル画像・public パス・HTTPS、未指定は補完 | 本文カバーは変えない。実画像を置き `ogImage: /images/share.png`。                                      |
-| `toc`         | 任意 boolean、全体目次を継承                       | true は全体停止を上書き可だが見出しなしなら出さない。例 `toc: false`。                                 |
-| `search`      | 任意 boolean、既定 true                            | false はサイト内検索だけを除外し、一覧・RSS・sitemap・AI 出力は残す。例 `search: false`。              |
+| 項目          | 型と既定動作                                       | 役割・制約・例                                                                                     |
+| ------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `title`       | 必須 string、既定なし                              | 記事名とメタ情報でサイト名ではない。例 `title: '私のノート'`。                                     |
+| `description` | 必須 string、既定なし                              | ページのメタ説明。`context` を省略するとこの値を使います。 `description: 'デバッグの記録です。'`。 |
+| `pubDate`     | 必須の解析可能日付、既定なし                       | 公開日・並び順・メタ。詳細は UTC 日付、未来でも隠れない。例 `pubDate: '2026-11-13'`。              |
+| `updatedDate` | 任意日付、未指定                                   | 更新表示と sitemap に優先。pubDate の順序は変えない。例 `updatedDate: '2026-11-14'`。              |
+| `author`      | 任意 string、未指定・空白はサイト著者              | 著者ページは自動作成しない。例 `author: '別の著者'`。                                              |
+| `subtitle`    | 任意 string、未指定                                | 副題。context と完全一致なら重複しない。例 `subtitle: '現象から原因の特定まで'`。                  |
+| `context`     | 任意 string、未指定なら description                | タグの後、本文の直前に表示。空文字列でこの行だけ非表示。 `context: '具体的な問題を解決します。'`。 |
+| `tags`        | 任意 string 配列、未指定ならタグなし               | 表示は全体スイッチにも従う。例 `tags: ['astro', 'メモ']`。                                         |
+| `heroImage`   | 任意ローカル画像パス、未指定ならカバーなし         | 外部 URL・public URL は同規則で使えない。実画像を置き `heroImage: ./cover.jpg`。                   |
+| `ogImage`     | 任意ローカル画像・public パス・HTTPS、未指定は補完 | 本文カバーは変えない。実画像を置き `ogImage: /images/share.png`。                                  |
+| `toc`         | 任意 boolean、全体目次を継承                       | true は全体停止を上書き可だが見出しなしなら出さない。例 `toc: false`。                             |
+| `search`      | 任意 boolean、既定 true                            | false はサイト内検索だけを除外し、一覧・RSS・sitemap・AI 出力は残す。例 `search: false`。          |
 
 まず必須項目だけを書き、必要なら追加できます。
 

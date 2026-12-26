@@ -53,7 +53,7 @@ Do not write theme.search: false or add top-level search: false. It is not a pri
 
 ### What is indexed?
 
-Standard articles emit data-anglefeint-search only when both switches permit it. Marked content includes title, visible subtitle and body. context identical to subtitle is handled once in that subtitle position, not as a separate field for every context.
+Standard articles emit data-anglefeint-search only when both switches permit it. Marked content includes title, visible subtitle and body. When `subtitle` matches the displayed context, Pagefind indexes the text once in the context line. Other context lines have no separate index field.
 
 Navigation, player, footer, comments and related posts are excluded from the article body. frontmatter.description is not directly used as this UI's result excerpt; tags are not configurable filters. Pagefind returns title metadata/body excerpts. No OCR or audio/video transcription is performed.
 

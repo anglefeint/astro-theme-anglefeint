@@ -53,7 +53,7 @@ No uses theme.search: false ni search: false superior. No es privacidad. No hay 
 
 ### ¿Qué se indexa?
 
-Los artículos estándar emiten data-anglefeint-search si ambos controles permiten. Incluye título, subtítulo visible y cuerpo. context idéntico al subtítulo se trata una vez en esa posición, no como campo independiente para todos los context.
+Los artículos estándar emiten data-anglefeint-search si ambos controles permiten. Incluye título, subtítulo visible y cuerpo. Si `subtitle` coincide con el contexto mostrado, Pagefind indexa el texto una sola vez en la línea de contexto. Los demás contextos no tienen un campo de índice propio.
 
 Navegación, reproductor, pie, comentarios y relacionados quedan fuera del cuerpo. frontmatter.description no es el extracto directo de esta UI; tags no son filtros configurables. Pagefind devuelve metadatos de título/extractos. No hace OCR ni transcribe audio/vídeo.
 

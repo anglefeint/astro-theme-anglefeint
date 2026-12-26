@@ -9,6 +9,7 @@ import { resolveArticleLocaleHrefs } from '../utils/article-locales';
 import themeRedqueen from '../assets/theme/red-queen/theme-redqueen.mp4?url';
 import FormattedDate from '../components/FormattedDate.astro';
 import ArticleHero from '../components/ArticleHero.astro';
+import ArticleMeta from '../components/ArticleMeta.astro';
 import ArticleToc from '../components/ArticleToc.astro';
 import LinkActions from '../components/shared/LinkActions.astro';
 import BackToTop from '../components/shared/BackToTop.astro';
@@ -104,8 +105,7 @@ const shareImage = await resolveSocialImage({
   base: import.meta.env.BASE_URL,
 });
 
-// 终端风格日期
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const meta = { articleAuthor, authorHref, pubDate, updatedDate, labels: messages.blog };
 const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 const contextText = context ?? description;
 const hasSystemMeta = Boolean(aiModel || aiMode || aiState);
@@ -190,31 +190,7 @@ const hasCommentsConfig = Boolean(
             }}
           />
         </div>
-        <div class="ai-meta-terminal">
-          $ {messages.blog.metaPublished}
-          {fmt(pubDate)}
-          {' | '}
-          <span class="ai-article-author">
-            {messages.blog.metaAuthor}{' '}
-            {
-              authorHref ? (
-                <a href={authorHref} rel="author">
-                  {articleAuthor}
-                </a>
-              ) : (
-                <span>{articleAuthor}</span>
-              )
-            }
-          </span>
-          {
-            updatedDate && (
-              <>
-                {' '}
-                | {messages.blog.metaUpdated} {fmt(updatedDate)}
-              </>
-            )
-          }
-        </div>
+        {!cover && <ArticleMeta {...meta} />}
         {
           hasSystemMeta && (
             <div class="ai-system-row" aria-label={messages.blog.systemStatusAria}>
@@ -237,19 +213,6 @@ const hasCommentsConfig = Boolean(
           )
         }
         {
-          contextText && (
-            <div class="ai-prompt-line">
-              {messages.blog.promptContextLabel}:{' '}
-              <span
-                class="ai-prompt-topic"
-                data-pagefind-body={subtitle === contextText ? '' : undefined}
-              >
-                {contextText}
-              </span>
-            </div>
-          )
-        }
-        {
           subtitle && subtitle !== contextText && (
             <p class="ai-subtitle-text" data-pagefind-body>
               {subtitle}
@@ -258,7 +221,13 @@ const hasCommentsConfig = Boolean(
         }
         <div class="ai-title-flow" aria-hidden="true"></div>
       </div>
-      {cover && <ArticleHero cover={cover} labels={messages.blog} />}
+      {
+        cover && (
+          <ArticleHero cover={cover} labels={messages.blog}>
+            <ArticleMeta {...meta} overlay />
+          </ArticleHero>
+        )
+      }
       <ArticleToc
         headings={headings}
         enabled={toc ?? THEME.toc.enabled}
@@ -291,6 +260,16 @@ const hasCommentsConfig = Boolean(
           }
         </div>
         {THEME.tags.enabled && <TagLinks locale={resolvedLocale} tags={tags} />}
+        {
+          contextText && (
+            <div class="ai-prompt-line">
+              <span class="ai-prompt-label">{messages.blog.promptContextLabel}:</span>{' '}
+              <span data-pagefind-body={subtitle === contextText ? '' : undefined}>
+                {contextText}
+              </span>
+            </div>
+          )
+        }
         <div
           class="ai-prose-body ai-prose-fade"
           data-code-copy={JSON.stringify(messages.codeCopy)}

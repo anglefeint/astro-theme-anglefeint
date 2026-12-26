@@ -1,0 +1,45 @@
+---
+import type { Messages } from '../i18n/messages';
+
+interface Props {
+  articleAuthor: string;
+  authorHref?: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  labels: Messages['blog'];
+  overlay?: boolean;
+}
+
+const { articleAuthor, authorHref, pubDate, updatedDate, labels, overlay } = Astro.props;
+const published = pubDate.toISOString().slice(0, 10);
+const updated = updatedDate?.toISOString().slice(0, 10);
+---
+
+<div class={overlay ? 'hero-meta' : 'ai-meta-terminal'}>
+  <span class="article-published">
+    {!overlay && '$ '}
+    <span class:list={{ 'sr-only': overlay }}>{labels.metaPublished} </span>
+    <time datetime={published}>{published}</time>
+  </span>
+  {!overlay && ' | '}
+  <span class="ai-article-author">
+    <span class:list={{ 'sr-only': overlay }}>{labels.metaAuthor} </span>
+    {
+      authorHref ? (
+        <a href={authorHref} rel="author">
+          {articleAuthor}
+        </a>
+      ) : (
+        articleAuthor
+      )
+    }
+  </span>
+  {
+    updated && (
+      <span class="article-updated">
+        {!overlay && ' | '}
+        {labels.metaUpdated} <time datetime={updated}>{updated}</time>
+      </span>
+    )
+  }
+</div>

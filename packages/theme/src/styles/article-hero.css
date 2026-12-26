@@ -1,4 +1,5 @@
 .hero-shell {
+  --hero-inset: clamp(0.625rem, 1.2vw, 1rem);
   width: 100%;
   margin: 0 auto var(--article-header-gap);
   position: relative;
@@ -41,7 +42,7 @@
 .hero-frame,
 .hero-threat-bar {
   position: absolute;
-  inset-inline: clamp(0.625rem, 1.2vw, 1rem);
+  inset-inline: var(--hero-inset);
   display: flex;
   gap: 0.6rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -61,6 +62,63 @@
 .hero-frame {
   top: 0.65rem;
   align-items: center;
+  max-width: 38%;
+}
+.hero-meta {
+  --meta-backdrop: rgb(2 12 20 / 55%);
+  --meta-shadow: 0 0 9px 4px rgb(2 12 20 / 42%);
+  position: absolute;
+  top: 0.65rem;
+  right: var(--hero-inset);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.65rem;
+  max-width: 58%;
+  color: #d7f3ff;
+  font:
+    600 0.875rem/1.35 ui-monospace,
+    monospace;
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+.hero-meta .ai-article-author {
+  order: -1;
+  text-transform: uppercase;
+  max-width: 100%;
+}
+.hero-meta .ai-article-author a {
+  max-width: 100%;
+}
+.hero-meta .article-published {
+  color: #7ce7ed;
+  white-space: nowrap;
+}
+.hero-meta .article-updated {
+  flex-basis: 100%;
+  font-weight: 400;
+  font-size: 0.875em;
+}
+@media (min-width: 721px) {
+  .hero-meta {
+    background: var(--meta-backdrop);
+    box-shadow: var(--meta-shadow);
+  }
+  .hero-meta .article-published {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .hero-meta .article-published::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px #54edff;
+  }
 }
 .hero-frame-dot {
   flex-shrink: 0;
@@ -92,6 +150,27 @@
   }
 }
 @media (max-width: 720px) {
+  .hero-meta {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    justify-content: center;
+    font-size: 0.75rem;
+    padding-bottom: var(--article-header-gap);
+  }
+  .hero-meta .article-updated {
+    flex-basis: auto;
+  }
+  .hero-meta .article-published {
+    position: absolute;
+    top: calc(100% + 0.65rem);
+    right: var(--hero-inset);
+    background: var(--meta-backdrop);
+    box-shadow: var(--meta-shadow);
+  }
+  .hero-frame {
+    max-width: calc(100% - 2 * var(--hero-inset) - 6rem);
+  }
   .hero-stack {
     aspect-ratio: 2 / 1;
   }

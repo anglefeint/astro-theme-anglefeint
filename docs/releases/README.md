@@ -6,7 +6,9 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.53.0](./0.53.0.md), contextual Help links and configurable station stops.
+Current release source: [0.54.0](./0.54.0.md), single-click blog navigation and article layout.
+
+Previous release source: [0.53.0](./0.53.0.md), contextual Help links and configurable station stops.
 
 Previous release source: [0.52.0](./0.52.0.md), Night Express and localized Help settings.
 

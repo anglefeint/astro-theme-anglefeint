@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.54.0] - 2026-12-26
+
+[Release notes](docs/releases/0.54.0.md)
+
+- Preview blog posts on hover or keyboard focus and open an entire archive row with one click.
+- Read the author and dates on the cover and find the context line just above the article body.
+
 ## [0.53.0] - 2026-12-26
 
 [Release notes](docs/releases/0.53.0.md)

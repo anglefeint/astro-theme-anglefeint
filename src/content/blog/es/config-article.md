@@ -69,20 +69,20 @@ Son los 22 campos frontmatter, no claves nuevas site.config. Tipos parten de ent
 
 ### Contenido y metadatos
 
-| Campo         | Tipo y comportamiento predeterminado                         | Función, límites y ejemplo                                                                                            |
-| ------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `title`       | string obligatoria, sin predeterminado                       | Título/metadatos, no nombre global. Ejemplo `title: 'Mis notas'`                                                      |
-| `description` | string obligatoria, sin predeterminado                       | Metadescripción y contexto si context omitido, no cuerpo. Ejemplo `description: 'Notas de una sesión de depuración.'` |
-| `pubDate`     | Fecha interpretable obligatoria, sin predeterminado          | Fecha, orden y metadatos. UTC en detalle; futuro no oculta. Ejemplo `pubDate: '2026-11-13'`                           |
-| `updatedDate` | Fecha opcional, sin definir                                  | Fecha visible/prioridad sitemap, no orden pubDate. Ejemplo `updatedDate: '2026-11-14'`                                |
-| `author`      | string opcional; falta/vacía usa autor global                | No crea página de autor. Ejemplo `author: 'Autor invitado'`                                                           |
-| `subtitle`    | string opcional, sin definir                                 | Subtítulo visible, no repetido si igual a context. Ejemplo `subtitle: 'Del síntoma a la causa'`                       |
-| `context`     | string opcional; omitida usa description                     | Contexto bajo título. Vacío oculta línea sin borrar meta. Ejemplo `context: 'Resolver un problema concreto.'`         |
-| `tags`        | Array string opcional; sin elementos al omitir               | Depende también de tags global. Ejemplo `tags: ['astro', 'notas']`                                                    |
-| `heroImage`   | Ruta de imagen local opcional; sin portada al omitir         | URLs remotas/públicas no siguen esta regla. Ejemplo `heroImage: ./cover.jpg`; prepara archivo                         |
-| `ogImage`     | Imagen local/ruta pública/HTTPS opcional; respaldo al omitir | No cambia portada. Ejemplo `ogImage: /images/share.png`; prepara archivo                                              |
-| `toc`         | boolean opcional; hereda índice global                       | true supera global false, pero requiere encabezados. Ejemplo `toc: false`                                             |
-| `search`      | boolean opcional; true predeterminado                        | false excluye búsqueda sin ocultar artículo, RSS, sitemap ni IA. Ejemplo `search: false`                              |
+| Campo         | Tipo y comportamiento predeterminado                         | Función, límites y ejemplo                                                                                               |
+| ------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `title`       | string obligatoria, sin predeterminado                       | Título/metadatos, no nombre global. Ejemplo `title: 'Mis notas'`                                                         |
+| `description` | string obligatoria, sin predeterminado                       | Metadescripción y valor predeterminado de `context`. `description: 'Notas de una sesión de depuración.'`                 |
+| `pubDate`     | Fecha interpretable obligatoria, sin predeterminado          | Fecha, orden y metadatos. UTC en detalle; futuro no oculta. Ejemplo `pubDate: '2026-11-13'`                              |
+| `updatedDate` | Fecha opcional, sin definir                                  | Fecha visible/prioridad sitemap, no orden pubDate. Ejemplo `updatedDate: '2026-11-14'`                                   |
+| `author`      | string opcional; falta/vacía usa autor global                | No crea página de autor. Ejemplo `author: 'Autor invitado'`                                                              |
+| `subtitle`    | string opcional, sin definir                                 | Subtítulo visible, no repetido si igual a context. Ejemplo `subtitle: 'Del síntoma a la causa'`                          |
+| `context`     | string opcional; omitida usa description                     | Tras las etiquetas y antes del texto. Una cadena vacía oculta solo la línea. `context: 'Resolver un problema concreto.'` |
+| `tags`        | Array string opcional; sin elementos al omitir               | Depende también de tags global. Ejemplo `tags: ['astro', 'notas']`                                                       |
+| `heroImage`   | Ruta de imagen local opcional; sin portada al omitir         | URLs remotas/públicas no siguen esta regla. Ejemplo `heroImage: ./cover.jpg`; prepara archivo                            |
+| `ogImage`     | Imagen local/ruta pública/HTTPS opcional; respaldo al omitir | No cambia portada. Ejemplo `ogImage: /images/share.png`; prepara archivo                                                 |
+| `toc`         | boolean opcional; hereda índice global                       | true supera global false, pero requiere encabezados. Ejemplo `toc: false`                                                |
+| `search`      | boolean opcional; true predeterminado                        | false excluye búsqueda sin ocultar artículo, RSS, sitemap ni IA. Ejemplo `search: false`                                 |
 
 Empieza con obligatorios y añade según necesidad:
 

@@ -76,7 +76,7 @@ Today I will document installation and deployment.
 Replace the date with the actual publication date. `title`, `description` and `pubDate` are required; `tags` is optional. The page already displays the title, so the body usually starts at `##` instead of repeating `# My first post`.
 
 - `title` supplies the article title, list title and associated metadata.
-- `description` supplies the introduction and page metadata. Without an explicit `context`, it also appears as the context line below the title.
+- `description` supplies the introduction and page metadata. Without an explicit `context`, it also appears as the context line before the article body.
 - `pubDate` determines list order, newest first.
 - After substantive changes to a published post, add a truthful `updatedDate`. It is displayed and preferred by the sitemap, but does not replace `pubDate` for sorting.
 
@@ -200,7 +200,7 @@ These are article frontmatter fields, not members of `site` or `theme` in `src/s
 | Field       | Current behavior                                                                                                                                        |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `subtitle`  | Optional subtitle; not repeated when identical to the context line.                                                                                     |
-| `context`   | Text below the title; defaults to `description`. `''` hides this line without changing page metadata.                                                   |
+| `context`   | Text before the article body; defaults to `description`. `''` hides this line without changing page metadata.                                           |
 | `author`    | Per-post author; omitted or whitespace-only uses the site author.                                                                                       |
 | `heroImage` | Optional local cover used by lists and article detail.                                                                                                  |
 | `ogImage`   | Explicit sharing preview, before automatic images; accepts an article-relative image, a public path such as `/images/share.png`, or an HTTPS image URL. |

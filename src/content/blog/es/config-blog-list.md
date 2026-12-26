@@ -271,7 +271,7 @@ Vacío no desactiva funciones y puede dejar enlaces vacíos o descripciones inco
 
 Esto describe implementación, no campos adicionales:
 
-- El blog y las páginas de etiquetas usan listas en todos los dispositivos. En pantallas estrechas, toca el título para leer el artículo en la misma pestaña. En pantallas anchas, haz clic para ver la vista previa o doble clic para abrir el artículo en otra pestaña. La portada, el título y el enlace de lectura de la vista previa también abren el artículo en otra pestaña. Los enlaces funcionan sin JavaScript.
+- El blog y las páginas de etiquetas usan listas en todos los dispositivos. En pantallas estrechas, toca la fila del artículo para leerlo en la misma pestaña. En pantallas anchas, pasa el cursor sobre la fila o enfócala con el teclado para ver la vista previa. Haz clic en cualquier punto de la fila para abrir el artículo en otra pestaña. La portada, el título y el enlace de lectura de la vista previa también abren el artículo en otra pestaña. Los enlaces funcionan sin JavaScript.
 - Elige una etiqueta en la barra desplazable o en el menú para recorrer los resultados del idioma actual sin salir del blog. «Todas» restaura la página original. La búsqueda y la navegación por mes solo afectan a la página visible.
 - En teléfonos, el blog y el directorio de etiquetas usan fondos estáticos y omiten la descarga de recursos de animación.
 - [imágenes](/es/blog/starter-guide-images/).

@@ -16,6 +16,8 @@ export class HarborArchive extends HTMLElement {
     this.controller = new AbortController();
     const { signal } = this.controller;
     const saved = bindArchiveHistory(this, signal);
+    this.addEventListener('pointerover', this.onPreview, { signal });
+    this.addEventListener('focusin', this.onPreview, { signal });
     this.addEventListener('click', this.onClick, { signal });
     this.querySelector('input')!.addEventListener('input', this.filter, { signal });
     this.addEventListener('keydown', this.onKey, { signal });
@@ -49,6 +51,13 @@ export class HarborArchive extends HTMLElement {
     this.controller?.abort();
   }
 
+  private onPreview = (event: PointerEvent | FocusEvent) => {
+    if (this.compact.matches || !(event.target instanceof Element)) return;
+    if (event instanceof PointerEvent && event.pointerType === 'touch') return;
+    const row = event.target.closest('.harbor-row')?.closest('li');
+    if (row) this.select(row);
+  };
+
   private onClick = (event: MouseEvent) => {
     if (
       !(event.target instanceof Element) ||
@@ -68,16 +77,7 @@ export class HarborArchive extends HTMLElement {
     }
     const row = event.target.closest('.harbor-row')?.closest('li');
     if (row) {
-      if (this.compact.matches) {
-        // Preserve the selection for Back and let the native link navigate.
-        this.select(row);
-        return;
-      }
-      // Let the link navigate on the second click without delaying the first preview.
-      if (event.detail === 2 && this.selected === row && event.target.closest('strong')) {
-        return;
-      }
-      event.preventDefault();
+      // Preserve the selection for Back and let the native link navigate.
       this.select(row);
     }
   };

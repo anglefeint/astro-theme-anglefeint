@@ -225,15 +225,18 @@ body.ai-page .ai-content .prose .ai-article-author a:focus-visible {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-/* 提示词式标题 */
+/* 正文前的上下文 */
 .ai-prompt-line {
-  font-size: 0.86em;
-  color: rgba(154, 218, 246, 0.8);
-  margin-bottom: 0.4em;
+  margin-bottom: 0.8rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: #c2deed;
+  text-align: start;
+  overflow-wrap: anywhere;
 }
-.ai-prompt-topic {
-  color: rgba(188, 232, 252, 0.88);
-  font-style: normal;
+.ai-prompt-label {
+  font-weight: 600;
+  color: #7ce7ed;
 }
 /* 对话气泡 / Response 区域 */
 .ai-response-wrap {

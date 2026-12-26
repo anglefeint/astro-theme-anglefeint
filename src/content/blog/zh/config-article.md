@@ -72,12 +72,12 @@ theme: { toc: { enabled: false } },
 | 字段          | 类型与默认行为                                     | 作用、限制与示例                                                                                      |
 | ------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `title`       | 必填 string，无默认                                | 文章标题及相关元信息，不是全站名称；例 `title: '我的笔记'`                                            |
-| `description` | 必填 string，无默认                                | 页面元描述，context 未设置时也用作标题下的上下文；不是整篇正文；例 `description: '一次调试的记录。'`  |
+| `description` | 必填 string，无默认                                | 页面元描述，也是 `context` 的默认值。 `description: '一次调试的记录。'`                               |
 | `pubDate`     | 必填可解析日期，无默认                             | 发布时间、列表排序及发布元信息；详情以 UTC 日期显示，未来日期不会隐藏文章；例 `pubDate: '2026-11-13'` |
 | `updatedDate` | 可选日期，未设置                                   | 显示更新日期，sitemap 优先使用它；不代替 pubDate 排序；例 `updatedDate: '2026-11-14'`                 |
 | `author`      | 可选 string，省略或空白使用站点作者                | 不自动创建作者页；例 `author: '另一位作者'`                                                           |
 | `subtitle`    | 可选 string，未设置                                | 显示副标题；与上下文完全相同时不重复显示；例 `subtitle: '从现象到定位'`                               |
-| `context`     | 可选 string，省略使用 description                  | 标题下上下文文字；空字符串隐藏这行，但不清空元描述；例 `context: '解决一个具体问题。'`                |
+| `context`     | 可选 string，省略使用 description                  | 显示在标签之后、正文之前。空字符串隐藏此行，保留元描述。 `context: '解决一个具体问题。'`              |
 | `tags`        | 可选 string 数组，未设置时无标签条目               | 链接显示还受全站标签开关控制；例 `tags: ['astro', '笔记']`                                            |
 | `heroImage`   | 可选本地图片路径，未设置时无封面区                 | 不能直接用远程 URL 或把 public 网址当作同一规则；例 `heroImage: ./cover.jpg`，先放入文件              |
 | `ogImage`     | 可选本地图片／public 路径／HTTPS，省略走分享图回退 | 不改变正文封面；例 `ogImage: /images/share.png`，先放入文件                                           |
