@@ -72,12 +72,12 @@ theme: { toc: { enabled: false } },
 | 欄位          | 型別與預設行為                                       | 作用、限制與範例                                                                                        |
 | ------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `title`       | 必填 string，無預設                                  | 文章標題及相關中繼資訊，不是全站名稱；例 `title: '我的筆記'`                                            |
-| `description` | 必填 string，無預設                                  | 頁面中繼描述，context 未設定時也用作標題下的上下文；不是整篇內文；例 `description: '一次調試的記錄。'`  |
+| `description` | 必填 string，無預設                                  | 頁面中繼描述，也是 `context` 的預設值。 `description: '一次調試的記錄。'`                               |
 | `pubDate`     | 必填可解析日期，無預設                               | 發布時間、列表排序及發布中繼資訊；詳情以 UTC 日期顯示，未來日期不會隱藏文章；例 `pubDate: '2026-11-13'` |
 | `updatedDate` | 選用日期，未設定                                     | 顯示更新日期，sitemap 優先使用它；不代替 pubDate 排序；例 `updatedDate: '2026-11-14'`                   |
 | `author`      | 選用 string，省略或空白使用網站作者                  | 不自動建立作者頁；例 `author: '另一位作者'`                                                             |
 | `subtitle`    | 選用 string，未設定                                  | 顯示副標題；與上下文完全相同時不重複顯示；例 `subtitle: '從現象到定位'`                                 |
-| `context`     | 選用 string，省略使用 description                    | 標題下上下文文字；空字串隱藏這行，但不清空中繼描述；例 `context: '解決一個具體問題。'`                  |
+| `context`     | 選用 string，省略使用 description                    | 顯示於標籤之後、內文之前。空字串隱藏此行，保留中繼描述。 `context: '解決一個具體問題。'`                |
 | `tags`        | 選用 string 陣列，未設定時無標籤條目                 | 連結顯示還受全站標籤開關控制；例 `tags: ['astro', '筆記']`                                              |
 | `heroImage`   | 選用本機圖片路徑，未設定時無封面區                   | 不能直接用遠程 URL 或把 public 網址當作同一規則；例 `heroImage: ./cover.jpg`，先放入檔案                |
 | `ogImage`     | 選用本機圖片／public 路徑／HTTPS，省略走分享圖片回退 | 不改變內文封面；例 `ogImage: /images/share.png`，先放入檔案                                             |

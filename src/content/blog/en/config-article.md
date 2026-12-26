@@ -69,20 +69,20 @@ These are all 22 article frontmatter fields, not new site.config keys. Types sta
 
 ### Content and metadata
 
-| Field         | Type and default behavior                                             | Purpose, limits and example                                                                                                                        |
-| ------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`       | required string, no default                                           | Article title and metadata, not the global name. Example `title: 'My notes'`.                                                                      |
-| `description` | required string, no default                                           | Page meta description, also title-area context when context is unset. Not the full body. Example `description: 'Notes from a debugging session.'`. |
-| `pubDate`     | required parseable date, no default                                   | Publication time, list sorting and publishing metadata. Detail dates use UTC; future dates do not hide articles. Example `pubDate: '2026-11-13'`.  |
-| `updatedDate` | optional date, unset                                                  | Displays update date and takes priority in sitemap. Does not replace pubDate sorting. Example `updatedDate: '2026-11-14'`.                         |
-| `author`      | optional string; omitted/blank uses site author                       | Does not create an author page. Example `author: 'Guest author'`.                                                                                  |
-| `subtitle`    | optional string, unset                                                | Visible subtitle, omitted when identical to context. Example `subtitle: 'From symptoms to the cause'`.                                             |
-| `context`     | optional string; omitted uses description                             | Context below title. Empty strings hide that line without clearing meta description. Example `context: 'Solving a specific problem.'`.             |
-| `tags`        | optional string array; no entries when unset                          | Link display also depends on global tags. Example `tags: ['astro', 'notes']`.                                                                      |
-| `heroImage`   | optional local image path; no cover when unset                        | Remote URLs/public URLs do not follow this rule. Example `heroImage: ./cover.jpg`; prepare the file first.                                         |
-| `ogImage`     | optional local image/public path/HTTPS; omitted uses sharing fallback | Does not change body cover. Example `ogImage: /images/share.png`; prepare the file first.                                                          |
-| `toc`         | optional boolean; inherits global contents setting                    | true overrides global false, but still needs headings. Example `toc: false`.                                                                       |
-| `search`      | optional boolean; default true                                        | false excludes site search without hiding articles, RSS, sitemap or AI exports. Example `search: false`.                                           |
+| Field         | Type and default behavior                                             | Purpose, limits and example                                                                                                                       |
+| ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`       | required string, no default                                           | Article title and metadata, not the global name. Example `title: 'My notes'`.                                                                     |
+| `description` | required string, no default                                           | Page meta description and fallback for `context`. `description: 'Notes from a debugging session.'`.                                               |
+| `pubDate`     | required parseable date, no default                                   | Publication time, list sorting and publishing metadata. Detail dates use UTC; future dates do not hide articles. Example `pubDate: '2026-11-13'`. |
+| `updatedDate` | optional date, unset                                                  | Displays update date and takes priority in sitemap. Does not replace pubDate sorting. Example `updatedDate: '2026-11-14'`.                        |
+| `author`      | optional string; omitted/blank uses site author                       | Does not create an author page. Example `author: 'Guest author'`.                                                                                 |
+| `subtitle`    | optional string, unset                                                | Visible subtitle, omitted when identical to context. Example `subtitle: 'From symptoms to the cause'`.                                            |
+| `context`     | optional string; omitted uses description                             | After tags, before the body. An empty string hides the line and preserves metadata. `context: 'Solving a specific problem.'`.                     |
+| `tags`        | optional string array; no entries when unset                          | Link display also depends on global tags. Example `tags: ['astro', 'notes']`.                                                                     |
+| `heroImage`   | optional local image path; no cover when unset                        | Remote URLs/public URLs do not follow this rule. Example `heroImage: ./cover.jpg`; prepare the file first.                                        |
+| `ogImage`     | optional local image/public path/HTTPS; omitted uses sharing fallback | Does not change body cover. Example `ogImage: /images/share.png`; prepare the file first.                                                         |
+| `toc`         | optional boolean; inherits global contents setting                    | true overrides global false, but still needs headings. Example `toc: false`.                                                                      |
+| `search`      | optional boolean; default true                                        | false excludes site search without hiding articles, RSS, sitemap or AI exports. Example `search: false`.                                          |
 
 Begin with required fields, adding others as needed:
 

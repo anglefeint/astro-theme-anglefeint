@@ -76,7 +76,7 @@ Hoy registraré la instalación y la publicación.
 Sustituye la fecha por la fecha real de publicación. `title`, `description` y `pubDate` son obligatorios; `tags` es opcional. La página ya muestra el título, así que el cuerpo suele comenzar con `##` sin repetir `# Mi primera entrada`.
 
 - `title` aporta el título de entrada, de lista y los metadatos asociados.
-- `description` aporta la presentación y los metadatos. Sin `context` explícito, también aparece bajo el título como línea de contexto.
+- `description` aporta la presentación y los metadatos. Sin `context` explícito, también aparece antes del cuerpo del artículo como línea de contexto.
 - `pubDate` ordena las listas de más reciente a más antigua.
 - Tras cambios importantes en una entrada publicada, añade un `updatedDate` veraz. Se muestra y tiene preferencia en sitemap, pero no sustituye `pubDate` para ordenar.
 
@@ -200,7 +200,7 @@ Son campos del frontmatter, no miembros de `site` o `theme` en `src/settings/`. 
 | Campo       | Comportamiento actual                                                                                                                         |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `subtitle`  | Subtítulo opcional; no se repite si coincide con la línea de contexto.                                                                        |
-| `context`   | Texto bajo el título; usa `description` por defecto. `''` lo oculta sin cambiar metadatos.                                                    |
+| `context`   | Texto antes del cuerpo del artículo; usa `description` por defecto. `''` lo oculta sin cambiar metadatos.                                     |
 | `author`    | Autor individual; omitido o solo espacios usa el autor del sitio.                                                                             |
 | `heroImage` | Portada local opcional para listas y detalle.                                                                                                 |
 | `ogImage`   | Vista previa explícita para compartir, anterior a las automáticas; acepta imagen relativa, ruta pública como `/images/share.png` o URL HTTPS. |

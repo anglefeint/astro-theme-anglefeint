@@ -76,7 +76,7 @@ Hoje vou registrar a instalação e a publicação.
 Substitua a data pela publicação real. `title`, `description` e `pubDate` são obrigatórios; `tags` é opcional. O layout já mostra o título, então o corpo normalmente começa com `##`, sem repetir `# Meu primeiro artigo`.
 
 - `title` aparece no artigo, nas listas e nos metadados relacionados.
-- `description` é a descrição do artigo e da página; sem `context` próprio, também aparece na linha de contexto abaixo do título.
+- `description` é a descrição do artigo e da página; sem `context` próprio, também aparece na linha de contexto antes do corpo do artigo.
 - `pubDate` determina a ordem da lista, da publicação mais recente à mais antiga.
 - Depois de uma alteração substancial em um artigo publicado, adicione um `updatedDate` real. Ele aparece como data de atualização e tem prioridade no sitemap, mas não substitui `pubDate` na ordenação.
 
@@ -200,7 +200,7 @@ Todos os campos abaixo pertencem ao frontmatter do artigo, não aos objetos `sit
 | Campo       | Comportamento atual                                                                                                                                                  |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `subtitle`  | Subtítulo opcional, não repetido se for idêntico à linha de contexto.                                                                                                |
-| `context`   | Contexto abaixo do título; usa `description` quando omitido. `''` oculta a linha sem alterar a metadescrição.                                                        |
+| `context`   | Contexto antes do corpo do artigo; usa `description` quando omitido. `''` oculta a linha sem alterar a metadescrição.                                                |
 | `author`    | Autor do artigo; ausente ou apenas com espaços, usa o autor do site.                                                                                                 |
 | `heroImage` | Capa local usada nas listas e no detalhe; opcional.                                                                                                                  |
 | `ogImage`   | Imagem manual de compartilhamento, com prioridade sobre a automática; aceita imagem relativa ao artigo, caminho public como `/images/share.png` ou URL HTTPS direta. |

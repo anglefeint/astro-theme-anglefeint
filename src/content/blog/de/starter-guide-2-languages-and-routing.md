@@ -76,7 +76,7 @@ Heute dokumentiere ich Installation und Veröffentlichung.
 Setze das tatsächliche Veröffentlichungsdatum. `title`, `description` und `pubDate` sind Pflicht, `tags` optional. Die Seite zeigt den Titel bereits an; beginne den Text normalerweise mit `##` und wiederhole ihn nicht als `# Mein erster Artikel`.
 
 - `title` dient als Beitragstitel, Listentitel und für zugehörige Metadaten.
-- `description` ist die Kurzbeschreibung und Metabeschreibung. Ohne eigenes `context` erscheint sie auch in der Kontextzeile unter dem Titel.
+- `description` ist die Kurzbeschreibung und Metabeschreibung. Ohne eigenes `context` erscheint sie auch in der Kontextzeile vor dem Artikeltext.
 - `pubDate` sortiert Listen absteigend nach Veröffentlichung.
 - Nach wesentlichen Änderungen kannst du ein tatsächliches `updatedDate` ergänzen. Es wird als Aktualisierungsdatum gezeigt und in der Sitemap bevorzugt, ersetzt aber nicht `pubDate` für die Sortierung.
 
@@ -200,7 +200,7 @@ Diese Felder gehören zum frontmatter des Beitrags, nicht in `site` oder `theme`
 | Feld        | Aktuelles Verhalten                                                                                                                                                  |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `subtitle`  | Optionaler Untertitel; bei identischem Kontexttext nicht doppelt gezeigt                                                                                             |
-| `context`   | Kontextzeile unter dem Titel; ohne Angabe `description`, mit `''` verborgen, ohne Änderung der Metabeschreibung                                                      |
+| `context`   | Kontextzeile vor dem Artikeltext; ohne Angabe `description`, mit `''` verborgen, ohne Änderung der Metabeschreibung                                                  |
 | `author`    | Autor dieses Beitrags; fehlend oder nur Leerraum verwendet den Website-Autor                                                                                         |
 | `heroImage` | Lokales Titelbild für Liste und Detailseite; optional                                                                                                                |
 | `ogImage`   | Manuelles Freigabe-Vorschaubild vor automatisch erzeugten Bildern; erlaubt relative Beitragspfade, public-Pfade wie `/images/share.png` oder direkte HTTPS-Bild-URLs |

@@ -53,7 +53,7 @@ Não escreva theme.search: false nem adicione search: false no nível superior d
 
 ### O que entra no índice?
 
-O layout padrão emite o marcador raiz data-anglefeint-search quando os controles global e individual permitem. A área marcada inclui título, subtítulo visível e corpo. context igual ao subtítulo é tratado apenas na posição do subtítulo, sem um campo de índice independente para todos os context.
+O layout padrão emite o marcador raiz data-anglefeint-search quando os controles global e individual permitem. A área marcada inclui título, subtítulo visível e corpo. Quando `subtitle` coincide com o contexto exibido, o Pagefind indexa o texto uma única vez na linha de contexto. Os demais contextos não têm um campo de índice próprio.
 
 Navegação, player, rodapé, comentários e relacionados não entram junto com o corpo. frontmatter.description não é o resumo diretamente usado por esta interface, e tags não são filtros configuráveis da busca. Os resultados usam os metadados de título e os trechos retornados pelo Pagefind. O tema não faz OCR nem transcreve texto presente apenas em imagens, vídeos ou áudio.
 

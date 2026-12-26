@@ -53,7 +53,7 @@ Nicht theme.search: false oder oberstes search: false in site.config verwenden. 
 
 ### Welche Inhalte gelangen in den Index?
 
-Das Standardlayout emittiert data-anglefeint-search nur, wenn global und einzeln erlaubt. Markiert sind Titel, sichtbarer Untertitel und Text. context gleich dem Untertitel wird nur an dessen Stelle einmal verarbeitet, nicht als eigenes Indexfeld für alle context-Werte.
+Das Standardlayout emittiert data-anglefeint-search nur, wenn global und einzeln erlaubt. Markiert sind Titel, sichtbarer Untertitel und Text. Stimmt `subtitle` mit dem angezeigten Kontext überein, indexiert Pagefind den Text einmal in der Kontextzeile. Für andere Kontextzeilen gibt es kein eigenes Indexfeld.
 
 Navigation, Player, Fußzeile, Kommentare und verwandte Artikel gehören nicht zum Textindex. frontmatter.description ist nicht direkt der Ergebnis-Auszug dieser UI. Tags sind keine konfigurierbaren Suchfilter. Ergebnisse nutzen Pagefind-Titelmetadaten und Textauszüge. Das Theme erkennt keinen Text per OCR aus Bildpixeln und transkribiert keine Videos oder Audios.
 

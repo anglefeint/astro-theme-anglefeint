@@ -271,7 +271,7 @@ Esvaziar texto não desativa funções; pode deixar links vazios ou descrições
 
 São comportamentos atuais, não novos campos:
 
-- O blog e as páginas de tags usam listas em todos os dispositivos. Em telas estreitas, toque no título para ler o artigo na mesma aba. Em telas largas, clique no título para ver a prévia ou clique duas vezes para abrir o artigo em outra aba. Clicar na capa, no título ou no link de leitura da prévia também abre o artigo em outra aba. Os links funcionam sem JavaScript.
+- O blog e as páginas de tags usam listas em todos os dispositivos. Em telas estreitas, toque na linha do artigo para ler na mesma aba. Em telas largas, passe o ponteiro sobre a linha ou coloque o foco nela pelo teclado para ver a prévia. Clique em qualquer ponto da linha para abrir o artigo em outra aba. Clicar na capa, no título ou no link de leitura da prévia também abre o artigo em outra aba. Os links funcionam sem JavaScript.
 - Escolha uma tag na barra deslizante ou no menu para percorrer os resultados do idioma atual sem sair do blog. A opção de exibir tudo restaura a página original. A busca e a navegação por mês valem apenas para a página exibida.
 - Em celulares, o blog e o diretório de tags usam fundos estáticos e dispensam o download dos recursos de animação.
 - [tutorial de imagens](/pt-br/blog/starter-guide-images/).

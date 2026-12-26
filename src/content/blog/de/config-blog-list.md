@@ -271,7 +271,7 @@ Leere Texte deaktivieren nichts und können leere Links oder unvollständige Bes
 
 Implementiertes Verhalten, keine neuen Felder:
 
-- Blog und Tag-Seiten zeigen auf allen Geräten Listen. Auf schmalen Bildschirmen öffnet ein Tipp auf den Beitragstitel den Artikel direkt im selben Tab. Auf breiten Bildschirmen öffnet ein Klick die Vorschau und ein Doppelklick den Artikel in einem neuen Tab. Ein Klick auf das Cover, den Titel oder den Leselink in der Vorschau öffnet den Beitrag ebenfalls in einem neuen Tab. Die Links funktionieren ohne JavaScript.
+- Blog und Tag-Seiten zeigen auf allen Geräten Listen. Auf schmalen Bildschirmen öffnet ein Tipp auf die Zeile den Artikel im selben Tab. Auf breiten Bildschirmen erscheint die Vorschau, wenn du den Mauszeiger über die Zeile bewegst oder sie mit der Tastatur fokussierst. Ein Klick an einer beliebigen Stelle der Zeile öffnet den Artikel in einem neuen Tab. Ein Klick auf das Cover, den Titel oder den Leselink in der Vorschau öffnet den Beitrag ebenfalls in einem neuen Tab. Die Links funktionieren ohne JavaScript.
 - Wähle in der verschiebbaren Leiste oder im Menü ein Tag. Das Archiv zeigt alle Treffer der aktuellen Sprache seitenweise an. „Alle“ stellt die ursprüngliche Seite wieder her. Suche und Monatsauswahl gelten nur für die angezeigte Seite.
 - Auf Smartphones verwenden Blog und Tagverzeichnis statische Hintergründe und laden keine Animationsbilder.
 - [Bildertutorial](/de/blog/starter-guide-images/).

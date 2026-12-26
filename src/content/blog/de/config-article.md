@@ -69,20 +69,20 @@ Vollständige 22 frontmatter-Felder, keine neuen site.config-Felder. Typen bezie
 
 ### Inhalt und Metadaten
 
-| Feld          | Typ und Standardverhalten                                | Wirkung, Grenzen und Beispiel                                                                                  |
-| ------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `title`       | Pflicht-string, kein Standard                            | Titel und Metadaten, kein Website-Name; `title: 'Meine Notizen'`                                               |
-| `description` | Pflicht-string, kein Standard                            | Metabeschreibung und ohne context Kontextzeile, nicht Volltext; `description: 'Notizen zu einer Fehlersuche.'` |
-| `pubDate`     | Pflicht, parsebares Datum, kein Standard                 | Veröffentlichung, Listenfolge und Metadaten, UTC-Anzeige, Zukunft versteckt nicht; `pubDate: '2026-11-13'`     |
-| `updatedDate` | Optionales Datum, nicht gesetzt                          | Aktualisierung sichtbar und Sitemap-priorisiert, keine pubDate-Sortieränderung; `updatedDate: '2026-11-14'`    |
-| `author`      | Optionaler string, fehlend/Leerraum Website-Autor        | Keine automatische Autorenseite; `author: 'Gastautor'`                                                         |
-| `subtitle`    | Optionaler string, nicht gesetzt                         | Untertitel, bei gleichem Kontext nicht doppelt; `subtitle: 'Vom Symptom zur Ursache'`                          |
-| `context`     | Optionaler string, sonst description                     | Kontextzeile, leer verbirgt ohne Metabeschreibung zu leeren; `context: 'Ein konkretes Problem lösen.'`         |
-| `tags`        | Optionales string-Array, sonst keine Tags                | Links auch vom globalen Tagschalter abhängig; `tags: ['astro', 'Notizen']`                                     |
-| `heroImage`   | Optionaler lokaler Bildpfad, sonst kein Titelbildbereich | Keine Remote-URL oder public-URL nach Textbildregeln; `heroImage: ./cover.jpg`, Datei vorbereiten              |
-| `ogImage`     | Optional lokal/public/HTTPS, sonst Bildfallback          | Kein Texter-/Titelbildersatz; `ogImage: /images/share.png`, Datei vorbereiten                                  |
-| `toc`         | Optionaler boolean, globale Vorgabe                      | true überschreibt globale Deaktivierung, ohne Überschriften trotzdem unsichtbar; `toc: false`                  |
-| `search`      | Optionaler boolean, Standard true                        | false schließt interne Suche aus, nicht Artikel, RSS, Sitemap oder KI-Export; `search: false`                  |
+| Feld          | Typ und Standardverhalten                                | Wirkung, Grenzen und Beispiel                                                                                   |
+| ------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `title`       | Pflicht-string, kein Standard                            | Titel und Metadaten, kein Website-Name; `title: 'Meine Notizen'`                                                |
+| `description` | Pflicht-string, kein Standard                            | Metabeschreibung und Standardwert für `context`. `description: 'Notizen zu einer Fehlersuche.'`                 |
+| `pubDate`     | Pflicht, parsebares Datum, kein Standard                 | Veröffentlichung, Listenfolge und Metadaten, UTC-Anzeige, Zukunft versteckt nicht; `pubDate: '2026-11-13'`      |
+| `updatedDate` | Optionales Datum, nicht gesetzt                          | Aktualisierung sichtbar und Sitemap-priorisiert, keine pubDate-Sortieränderung; `updatedDate: '2026-11-14'`     |
+| `author`      | Optionaler string, fehlend/Leerraum Website-Autor        | Keine automatische Autorenseite; `author: 'Gastautor'`                                                          |
+| `subtitle`    | Optionaler string, nicht gesetzt                         | Untertitel, bei gleichem Kontext nicht doppelt; `subtitle: 'Vom Symptom zur Ursache'`                           |
+| `context`     | Optionaler string, sonst description                     | Nach den Tags vor dem Text. Ein leerer String verbirgt nur die Zeile. `context: 'Ein konkretes Problem lösen.'` |
+| `tags`        | Optionales string-Array, sonst keine Tags                | Links auch vom globalen Tagschalter abhängig; `tags: ['astro', 'Notizen']`                                      |
+| `heroImage`   | Optionaler lokaler Bildpfad, sonst kein Titelbildbereich | Keine Remote-URL oder public-URL nach Textbildregeln; `heroImage: ./cover.jpg`, Datei vorbereiten               |
+| `ogImage`     | Optional lokal/public/HTTPS, sonst Bildfallback          | Kein Texter-/Titelbildersatz; `ogImage: /images/share.png`, Datei vorbereiten                                   |
+| `toc`         | Optionaler boolean, globale Vorgabe                      | true überschreibt globale Deaktivierung, ohne Überschriften trotzdem unsichtbar; `toc: false`                   |
+| `search`      | Optionaler boolean, Standard true                        | false schließt interne Suche aus, nicht Artikel, RSS, Sitemap oder KI-Export; `search: false`                   |
 
 Beginne mit Pflichtwerten und ergänze später:
 
