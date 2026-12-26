@@ -26,7 +26,9 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## Night Express
 
-상단 메뉴나 블로그 목록의 열차를 눌러 Help를 엽니다. `theme.enableHelpPage`를 `false`로 설정하면 페이지와 두 진입점이 비활성화됩니다. 기능 순서와 링크는 `help.stations`, 버튼 아이콘은 `help.controls`, 언어별 문구는 `messages.help`에서 설정합니다.
+상단 메뉴에서 도움말을 열면 현재 페이지에 해당하는 역에 정차합니다. 태그 페이지는 Blog 역을 사용하며 홈페이지에서는 Home 역에서 출발합니다. 블로그 목록의 왼쪽 화살표나 지나가는 열차를 누르면 Blog 역에서, 소개 페이지 도구 모음의 도움말을 누르면 About 역에서 일시 정지합니다. `theme.enableHelpPage`를 `false`로 설정하면 페이지와 모든 진입점이 비활성화됩니다. 기능 순서와 링크는 `help.stations`, 버튼 아이콘은 `help.controls`, 언어별 문구는 `messages.help`에서 설정합니다.
+
+기본 정차 시간(초)은 `help.dwellSeconds`로, About 역은 `help.stations.about.dwellSeconds`로 설정합니다. 안내 영역에 마우스를 올리거나 키보드로 포커스를 두면 자동 출발 카운트다운이 멈춥니다.
 
 ## WebMCP / ARD
 

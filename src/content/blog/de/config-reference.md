@@ -26,7 +26,9 @@ Die Beispiele zeigen vollständige Pfade. Ändere im exportierten Objekt nur die
 
 ## Night Express
 
-Öffne Help über das Kopfmenü oder den Zug im Blogarchiv. Mit `theme.enableHelpPage` auf `false` entfallen die Seite und beide Zugänge. Reihenfolge und Links stehen in `help.stations`, Symbole in `help.controls` und die Texte jeder Sprache in `messages.help`.
+Die Hilfe im Kopfmenü hält den Zug an der Station der aktuellen Seite an. Tags gehören zur Station Blog. Auf der Startseite beginnt die Fahrt bei Home. Der linke Pfeil und der vorbeifahrende Zug im Blogarchiv öffnen die Hilfe mit Halt bei Blog. Über die Werkzeugleiste auf der About-Seite hält der Zug bei About. Mit `theme.enableHelpPage` auf `false` entfallen die Seite und alle Zugänge. Reihenfolge und Links stehen in `help.stations`, Symbole in `help.controls` und die Texte jeder Sprache in `messages.help`.
+
+Die Haltezeit in Sekunden steht in `help.dwellSeconds`, für About in `help.stations.about.dwellSeconds`. Der Countdown zur automatischen Abfahrt pausiert, solange sich Mauszeiger oder Tastaturfokus im Funktionsbereich befinden.
 
 ## WebMCP / ARD
 

@@ -26,7 +26,9 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## Night Express
 
-ヘッダーのメニューまたはブログ一覧の列車から Help を開けます。`theme.enableHelpPage` を `false` にするとページと両方の入口が無効になります。機能の順序とリンクは `help.stations`、ボタンのアイコンは `help.controls`、言語ごとの文言は `messages.help` で設定します。
+上部メニューからヘルプを開くと、現在のページに対応する駅で停車します。タグページは Blog 駅、トップページは Home 駅からの出発です。ブログ一覧の左矢印か通過する列車を選ぶと Blog 駅で、紹介ページのツールバーからヘルプを開くと About 駅で一時停止します。`theme.enableHelpPage` を `false` にするとページとすべての入口が無効になります。機能の順序とリンクは `help.stations`、ボタンのアイコンは `help.controls`、言語ごとの文言は `messages.help` で設定します。
+
+停車時間（秒）は `help.dwellSeconds` で、About 駅だけ変更する場合は `help.stations.about.dwellSeconds` で設定します。自動発車までのカウントダウンは、ガイドにポインターやキーボードのフォーカスがある間は止まります。
 
 ## WebMCP / ARD
 

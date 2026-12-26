@@ -26,7 +26,9 @@ Los ejemplos muestran rutas completas. Edita solo los campos necesarios del obje
 
 ## Night Express
 
-Abre Help desde el menú superior o el tren del archivo del blog. Asigna `false` a `theme.enableHelpPage` para desactivar la página y ambos accesos. Configura el orden y los enlaces en `help.stations`, los iconos en `help.controls` y los textos de cada idioma en `messages.help`.
+La ayuda del menú superior detiene el tren en la estación de la página actual. Las etiquetas comparten la estación Blog. Desde la portada, el viaje comienza en Home. La flecha izquierda y el tren del archivo abren la guía en la parada Blog. La ayuda de la barra de herramientas de Acerca de abre la guía en About. En ambos casos el tren queda en pausa. Asigna `false` a `theme.enableHelpPage` para desactivar la página y todos los accesos. Configura el orden y los enlaces en `help.stations`, los iconos en `help.controls` y los textos de cada idioma en `messages.help`.
+
+Configura la parada en segundos con `help.dwellSeconds` y la de About con `help.stations.about.dwellSeconds`. La cuenta atrás para la salida automática se pausa mientras el puntero o el foco del teclado esté en la guía.
 
 ## WebMCP / ARD
 
