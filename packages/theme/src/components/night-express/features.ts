@@ -134,6 +134,7 @@ export function createStationGuide(locale: Locale, messages: Messages) {
   return (key: HelpStation, name: string) => {
     const {
       name: displayName,
+      dwellSeconds = THEME_CONFIG.help.dwellSeconds,
       order = [],
       features,
       extra = {},
@@ -144,6 +145,6 @@ export function createStationGuide(locale: Locale, messages: Messages) {
       const item = defaults[key][id] ?? extra[id];
       if (item) items.push({ ...item, ...features?.[id], ...copy?.features?.[id] });
     }
-    return { name: copy?.name ?? displayName ?? name, items };
+    return { name: copy?.name ?? displayName ?? name, dwellSeconds, items };
   };
 }

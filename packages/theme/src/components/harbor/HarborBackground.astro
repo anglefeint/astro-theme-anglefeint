@@ -1,6 +1,6 @@
 ---
-import { THEME } from '@anglefeint/site-config/theme';
-import { localePath } from '@anglefeint/site-i18n/config';
+import RoomArrow from './RoomArrow.astro';
+import { localePath, type Locale } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import harbor from '../../assets/theme/backgrounds/harbor.webp?url';
 import night from '../../assets/theme/backgrounds/harbor-off.webp?url';
@@ -9,21 +9,34 @@ import GlassRain from '../../effects/glass-rain/GlassRain.astro';
 import HarborEnvironment from '../../effects/harbor-environment/HarborEnvironment.astro';
 
 interface Props {
-  locale: string;
+  locale: Locale;
+  helpHash: string;
 }
+const { locale, helpHash } = Astro.props;
+const messages = getMessages(locale);
+const boarding = localePath(locale, '/help/') + helpHash;
 ---
 
 <harbor-skyline>
-  <HarborLamp locale={Astro.props.locale} source={harbor} off={night}>
+  <HarborLamp {locale} source={harbor} off={night}>
     <HarborEnvironment slot="lit" light="on" />
     <HarborEnvironment slot="dark" light="off" />
   </HarborLamp>
   <div class="rain-layer"><GlassRain /></div>
   {
-    THEME.enableHelpPage && (
-      <a class="board-train" href={localePath(Astro.props.locale, '/help/')} hidden>
-        {getMessages(Astro.props.locale).help.board}
-      </a>
+    helpHash && (
+      <>
+        <RoomArrow
+          side="left"
+          data-train
+          href={boarding}
+          aria-label={messages.help.board}
+          title={messages.help.board}
+        />
+        <a class="board-train" href={boarding} hidden>
+          {messages.help.board}
+        </a>
+      </>
     )
   }
 </harbor-skyline>

@@ -86,6 +86,7 @@ export const diagnosticRequestLimit = { sample: 150, full: 3000 } as const;
 
 export const defaultThemeConfig: ThemeConfig = {
   help: {
+    dwellSeconds: 6,
     stations: {},
     controls: {
       external: 'external',

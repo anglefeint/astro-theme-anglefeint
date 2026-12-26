@@ -35,6 +35,7 @@ export const getStaticPaths = (async () =>
 const langParam = Astro.params.lang ?? DEFAULT_LOCALE;
 const locale: Locale = isLocale(langParam) ? langParam : DEFAULT_LOCALE;
 const messages = getMessages(locale);
+const helpHash = '#about';
 const ABOUT_CONFIG = getAboutConfig(locale);
 const aboutHeadings = ABOUT_SECTION_IDS.map((id) => ({ id, label: messages.about[id] }));
 
@@ -113,6 +114,7 @@ const aboutRuntimeConfig = {
 ---
 
 <HackerShell
+  {helpHash}
   locale={locale}
   title={pageTitle}
   description={pageDescription}
@@ -216,6 +218,28 @@ const aboutRuntimeConfig = {
         </svg>
         <span>{ABOUT_CONFIG.sidebar.decryptor}</span>
       </button>
+      {
+        THEME.enableHelpPage && (
+          <a
+            class="hacker-folder"
+            href={localePath(locale, '/help/') + helpHash}
+            aria-label={messages.help.menu}
+          >
+            <svg
+              class="hacker-folder-icon"
+              viewBox="0 0 24 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M9 6a3 3 0 0 1 6 0c0 3-3 2-3 5m0 3v1" />
+              <circle cx="12" cy="10" r="9" />
+            </svg>
+            <span>{messages.help.menu}</span>
+          </a>
+        )
+      }
       <button type="button" class="hacker-folder" data-modal="keyboard">
         <svg
           class="hacker-folder-icon"

@@ -34,16 +34,20 @@ The Starter imports four [official topics](#dl-data-imports) that update with th
 
 The guide works independently of About. For settings from the former About dialog, see the [upgrade steps](../UPGRADING.md#unreleased--night-express).
 
-Each stop remembers its last selected feature. Hover, click or use the arrow keys to change it without pausing the train. Stops with no enabled features are omitted. The About terminal still accepts `help` for its own commands.
+Each stop remembers its last selected feature. Hover, click or use the arrow keys to switch features. During travel, the train keeps moving. At a stop, hovering over the guide or focusing it with the keyboard holds the departure countdown. Leaving resumes the remaining time. Stops with no enabled features are omitted. The About terminal still accepts `help` for its own commands.
 
-Open **Frontier → Help** or select the passing train on the blog archive. The theme provides `/<locale>/help/` by default. Set `theme.enableHelpPage` to `false` in `src/settings/theme.ts` to disable the guide and both entry points. The route skips disabled sections and omits Article when the selected language has no posts. AI Reading opens the configured site's language index, generated during the build.
+Open **Frontier → Help** to board at the current page’s station. Blog archives and tags share Blog, individual posts open Article, and DL Data records open DL Data (`#data`). The homepage and pages without a matching station start at Home. The left arrow and passing train in the blog archive link to `/<locale>/help/#blog`. The About toolbar links to `/<locale>/help/#about`. Customize the menu label with `messages.help.menu` and the boarding prompt with `messages.help.board`. The theme provides `/<locale>/help/` by default. Set `theme.enableHelpPage` to `false` in `src/settings/theme.ts` to disable the guide and all entry points. The route skips disabled sections and omits Article when the selected language has no posts. AI Reading opens the configured site's language index, generated during the build.
 
 Edit the exported object in `src/settings/help.ts`. In existing projects, import it in `src/site.config.ts` and pass `help` to `defineThemeConfig`. Use `features` to override an existing item's `title`, `description`, `href` or `icon`. Use new IDs in `extra` to add items with optional links. IDs in `order` appear first. Remaining items stay in their original order. Disabled features stay hidden.
 
+Set `help.dwellSeconds` for the default stop duration (6 seconds) and override individual stops with `help.stations.about.dwellSeconds`, for example. Use 0 for immediate departure. Opening the guide or selecting a station starts its countdown. Local service also waits at each intermediate stop. Speed changes affect travel only. The [demo settings](../src/settings/help.ts) override the duration for five stops. New sites inherit 6 seconds at every stop. After a manual pause or with reduced motion enabled, press Play to depart. At the last stop, use Replay.
+
 ```ts
 export const help = {
+  dwellSeconds: 6,
   stations: {
     about: {
+      dwellSeconds: 15,
       name: 'Studio',
       order: ['lights', 'photos'],
       features: { lights: { icon: 'eye' } },

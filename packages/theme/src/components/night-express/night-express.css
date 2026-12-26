@@ -101,6 +101,11 @@ night-express {
     15px Arial,
     sans-serif;
   container-type: size;
+  @media (scripting: enabled) {
+    &:not(:defined) :is(nav, #guide, #play, #panorama) {
+      visibility: hidden;
+    }
+  }
   & * {
     box-sizing: border-box;
   }
@@ -873,6 +878,8 @@ night-express {
     width: min(70vw, 22rem);
     max-height: 30dvh;
     overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--led) 50%, transparent) transparent;
     background: #0d1012;
     border: 1px solid #524b42;
     border-radius: 10px;

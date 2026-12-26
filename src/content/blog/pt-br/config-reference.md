@@ -26,7 +26,9 @@ Os exemplos mostram os caminhos completos. Edite apenas os campos necessários d
 
 ## Night Express
 
-Abra Help pelo menu superior ou pelo trem na lista de artigos. Defina `theme.enableHelpPage` como `false` para desativar a página e os dois acessos. Configure a ordem e os links em `help.stations`, os ícones em `help.controls` e os textos de cada idioma em `messages.help`.
+A ajuda do menu superior pausa o trem na estação da página atual. As tags usam a estação Blog. Na página inicial, a viagem começa em Home. A seta à esquerda e o trem na lista de artigos abrem o guia com o trem parado em Blog. A ajuda da barra de ferramentas da página Sobre abre o guia com o trem parado em About. Defina `theme.enableHelpPage` como `false` para desativar a página e todos os acessos. Configure a ordem e os links em `help.stations`, os ícones em `help.controls` e os textos de cada idioma em `messages.help`.
+
+Defina a duração das paradas em segundos com `help.dwellSeconds` e a de About com `help.stations.about.dwellSeconds`. A contagem regressiva para a partida automática pausa enquanto o ponteiro ou o foco do teclado estiver no guia.
 
 ## WebMCP / ARD
 

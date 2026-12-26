@@ -26,7 +26,9 @@ Examples show full setting paths. Edit the fields inside the corresponding expor
 
 ## Night Express
 
-Open Help from the header menu or select the train on the blog archive. Set `theme.enableHelpPage` to `false` to disable the route and both links. Use `help.stations` for feature order and links, `help.controls` for button icons and `messages.help` in each locale for translated copy.
+Help in the header pauses at the station for the current page. Tags share Blog. The homepage starts the journey at Home. The left arrow and passing train in the blog archive open the guide paused at Blog. Help in the About toolbar opens it paused at About. Set `theme.enableHelpPage` to `false` to disable the page and all entrances. Use `help.stations` for feature order and links, `help.controls` for button icons and `messages.help` in each locale for translated copy.
+
+Set the default stop duration in seconds with `help.dwellSeconds` and override it per station with `help.stations.about.dwellSeconds`, for example. The train departs automatically. Hover or keyboard focus in the guide pauses the countdown.
 
 ## WebMCP / ARD
 

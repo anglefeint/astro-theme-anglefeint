@@ -7,6 +7,7 @@ import paginationCssUrl from '../../styles/cyber-pagination.css?url';
 import CyberEnvironment from '../../effects/cyber-environment/CyberEnvironment.astro';
 
 interface Props {
+  helpHash?: string;
   musicScene?: MusicScene;
   locale?: Locale;
   title: string;
@@ -31,6 +32,7 @@ const {
 ---
 
 <ThemeFrame
+  helpHash={Astro.props.helpHash}
   includeAlternateLinks={includeAlternateLinks}
   locale={locale}
   title={title}

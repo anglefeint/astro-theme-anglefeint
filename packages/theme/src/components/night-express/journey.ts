@@ -31,7 +31,7 @@ export function mountJourney(root: HTMLElement) {
     last = 0;
   let cruising = false,
     crossing = 0,
-    playing = !reduced.matches,
+    paused = reduced.matches,
     express = true;
   const events = new AbortController();
   const options = { signal: events.signal };
@@ -39,11 +39,15 @@ export function mountJourney(root: HTMLElement) {
     node.title = text;
     node.setAttribute('aria-label', text);
   }
-  function playback() {
-    label(play, playing ? labels.pause! : station === end ? labels.replay! : labels.play!);
-    play.dataset.state = playing ? 'pause' : station === end ? 'replay' : 'play';
+  function playing() {
+    return !paused && station !== end;
   }
-  const showStation = bindGuide(root);
+  function playback() {
+    const state = station === end ? 'replay' : paused ? 'play' : 'pause';
+    label(play, labels[state]!);
+    play.dataset.state = state;
+  }
+  const { showStation, reading } = bindGuide(root);
   const pad = (n: number) => String(n).padStart(2, '0');
   function announce() {
     announced = station;
@@ -75,28 +79,18 @@ export function mountJourney(root: HTMLElement) {
   function approach() {
     buttons[station + 1]?.classList.toggle(
       'approaching',
-      !express && playing && position - station > 0.72
+      !express && playing() && position - station > 0.72
     );
   }
   function advance(seconds: number) {
-    if (dwell > 0) {
-      dwell = Math.max(0, dwell - seconds);
-      return;
-    }
     const remaining = station + 1 - position;
     // Brake only for an actual stop. Velocity is measured in stations per second.
     const target = express && station + 1 < end ? 0.1 : Math.min(0.1, Math.sqrt(0.12 * remaining));
     velocity = Math.max(velocity - 0.06 * seconds, Math.min(target, velocity + 0.06 * seconds));
     position += velocity * seconds;
     if (position >= station + 1) {
+      if (!express || station + 1 === end) return jump(station + 1);
       station++;
-      if (!express || station === end) {
-        position = station;
-        velocity = 0;
-        dwell = 6;
-        if (station === end) playing = false;
-      }
-      if (!playing) playback();
     }
     scene.speed(velocity * 10 * gear);
     progress();
@@ -120,17 +114,19 @@ export function mountJourney(root: HTMLElement) {
   let pending = false;
   function tick(now: number) {
     frame = 0;
-    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+    const elapsed = last ? (now - last) / 1000 : 0;
+    const dt = Math.min(0.1, elapsed);
     last = now;
-    if (pending) {
-      pending = false;
-      progress();
-    } else if (cruising) coast(dt);
-    else if (playing) advance(dt * gear);
+    if (pending) return jump(seek.valueAsNumber);
+    if (cruising) coast(dt);
+    else if (playing()) {
+      if (dwell <= 0) advance(dt * gear);
+      else if (!reading()) dwell -= elapsed;
+    }
     schedule();
   }
   function schedule() {
-    if (!frame && !document.hidden && (cruising || playing || pending))
+    if (!frame && !document.hidden && (cruising || playing() || pending))
       frame = requestAnimationFrame(tick);
   }
   function sync() {
@@ -143,19 +139,23 @@ export function mountJourney(root: HTMLElement) {
     schedule();
   }
   function jump(value: number) {
-    const wasPlaying = playing,
-      wasEnd = station === end;
-    playing = false;
+    pending = false;
+    last = 0;
     position = value;
     station = Math.floor(value);
-    velocity = dwell = 0;
+    velocity = 0;
+    dwell = position === station ? Number(buttons[station].dataset.dwell) : 0;
     scene.speed(0);
-    if (wasPlaying || (station === end) !== wasEnd) playback();
-    pending = true;
+    playback();
+    progress();
     schedule();
   }
   buttons.forEach((button, i) => (button.onclick = () => jump(i)));
-  seek.oninput = () => jump(seek.valueAsNumber);
+  seek.oninput = () => {
+    paused = true;
+    pending = true;
+    schedule();
+  };
   root.onkeydown = (event) => {
     if (cruising) {
       if (event.key === 'Escape') {
@@ -177,10 +177,10 @@ export function mountJourney(root: HTMLElement) {
     if (event.target !== seek) buttons[station].focus();
   };
   play.onclick = () => {
-    if (station === end) jump(0);
-    playing = !playing;
+    paused = playing();
+    if (station === end) return jump(0);
     last = 0;
-    scene.speed(playing ? velocity * 10 * gear : 0);
+    scene.speed(playing() ? velocity * 10 * gear : 0);
     playback();
     approach();
     schedule();
@@ -188,7 +188,6 @@ export function mountJourney(root: HTMLElement) {
   for (const id of ['express', 'local'])
     el(id).onclick = () => {
       express = id === 'express';
-      if (express) dwell = 0;
       approach();
       el('express').ariaPressed = String(express);
       el('local').ariaPressed = String(!express);
@@ -224,8 +223,7 @@ export function mountJourney(root: HTMLElement) {
       crossing = 0;
       tunnel.hidden = true;
       station = Math.floor(position);
-      if (station === end) playing = false;
-      velocity = playing ? 0.1 : 0;
+      velocity = playing() ? 0.1 : 0;
       scene.speed(velocity * 10 * gear);
       progress();
       playback();
@@ -246,7 +244,7 @@ export function mountJourney(root: HTMLElement) {
   reduced.addEventListener(
     'change',
     () => {
-      playing = false;
+      paused = true;
       if (cruising) setCruise(false);
       scene.speed(0);
       playback();
@@ -255,8 +253,14 @@ export function mountJourney(root: HTMLElement) {
     },
     options
   );
-  progress();
-  playback();
+  function enterGuide() {
+    const key = location.hash.slice(1);
+    const index = buttons.findIndex((button) => button.dataset.station === key);
+    if (cruising) setCruise(false);
+    jump(Math.max(0, index));
+  }
+  window.addEventListener('hashchange', enterGuide, options);
+  enterGuide();
   sync();
   return () => {
     clearTimeout(idleTimer);

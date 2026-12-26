@@ -51,7 +51,7 @@ const { play, pause } = music;
 const stops = landmarks.flatMap(([key, name, x]) => {
   const href = links[key];
   const guide = getGuide(key, name);
-  return href && guide.items.length ? [{ ...guide, x, href, label: help[key] }] : [];
+  return href && guide.items.length ? [{ ...guide, key, x, href, label: help[key] }] : [];
 });
 const first = stops[0];
 const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.features;
@@ -104,11 +104,13 @@ const number = '01 / ' + String(stops.length).padStart(2, '0') + ' · ' + help.f
           <Icon icon={controls.train} />
         </i>
       </div>{
-        stops.map(({ name, label, href, x }, i) => (
+        stops.map(({ key, name, label, href, x, dwellSeconds }, i) => (
           <button
             title={label}
             aria-label={name}
             aria-current={i === 0 ? 'step' : 'false'}
+            data-station={key}
+            data-dwell={dwellSeconds}
             data-label={label}
             data-href={href}
             data-x={x}

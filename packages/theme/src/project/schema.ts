@@ -96,6 +96,7 @@ export interface HelpFeature {
   href?: string;
 }
 export interface HelpStationConfig {
+  dwellSeconds?: number;
   name?: string;
   order?: string[];
   features?: Record<string, Partial<HelpFeature>>;
@@ -104,6 +105,7 @@ export interface HelpStationConfig {
 
 export interface ThemeConfig {
   help: {
+    dwellSeconds: number;
     stations: Partial<Record<HelpStation, HelpStationConfig>>;
     controls: { cruise?: HelpIcon; speed?: HelpIcon } & Record<
       | 'external'

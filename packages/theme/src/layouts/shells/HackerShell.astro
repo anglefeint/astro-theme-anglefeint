@@ -4,6 +4,7 @@ import ThemeFrame from '../../components/shared/ThemeFrame.astro';
 import aboutPageCssUrl from '../../styles/about-page.css?url';
 
 interface Props {
+  helpHash?: string;
   locale?: Locale;
   title: string;
   description: string;
@@ -23,6 +24,7 @@ const {
 ---
 
 <ThemeFrame
+  helpHash={Astro.props.helpHash}
   locale={locale}
   title={title}
   description={description}

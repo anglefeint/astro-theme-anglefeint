@@ -1,6 +1,7 @@
 ---
 import { localePath, type Locale } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
+import RoomArrow from './RoomArrow.astro';
 import { getImage } from 'astro:assets';
 import workstation from '../../assets/theme/backgrounds/harbor/workstation/background.png';
 import lit from '../../assets/theme/backgrounds/harbor.webp?url';
@@ -21,20 +22,14 @@ const previous =
     : (await getImage({ src: workstation, format: 'webp', quality: 92 })).src;
 ---
 
-<a
-  class="room-navigation"
-  data-side={destination === 'blog' ? 'left' : 'right'}
+<RoomArrow
+  side={destination === 'blog' ? 'left' : 'right'}
   data-previous={previous}
   data-dark={destination === 'blog' ? dark : undefined}
   data-lamp-key={lampKey}
   href={localePath(locale, `/${destination}/`)}
   aria-label={destination === 'blog' ? blog.title : blog.tags}
->
-  <svg viewBox="0 0 32 40" width="32" height="40" fill="none" aria-hidden="true">
-    <path d="m5 7 12 13L5 33" opacity="0.8"></path>
-    <path d="m15 7 12 13-12 13"></path>
-  </svg>
-</a>
+/>
 <script is:inline>
   (() => {
     const link = document.currentScript.previousElementSibling;
@@ -87,66 +82,3 @@ const previous =
     });
   })();
 </script>
-
-<style>
-  .room-navigation {
-    position: fixed;
-    top: 50%;
-    z-index: 5;
-    display: grid;
-    place-items: center;
-    width: clamp(44px, 4vw, 72px);
-    height: 96px;
-    transform: translateY(-50%);
-    color: #a4faff;
-  }
-  [data-side='right'] {
-    right: 0;
-  }
-  [data-side='left'] {
-    left: 0;
-    transform: translateY(-50%) scaleX(-1);
-  }
-  svg {
-    width: min(64%, 34px);
-    stroke: currentColor;
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0.72;
-    filter: drop-shadow(0 1px 2px #001218) drop-shadow(0 0 3px #001218);
-    transition:
-      opacity 180ms ease,
-      transform 180ms ease;
-  }
-  .room-navigation:is(:hover, :focus-visible) svg {
-    opacity: 1;
-    filter: drop-shadow(0 1px 2px #001218) drop-shadow(0 0 5px #56edff);
-  }
-  .room-navigation:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: -3px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .room-navigation:is(:hover, :focus-visible) svg {
-      transform: translateX(5px) scale(1.25);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    svg {
-      transition: none;
-    }
-  }
-  @media (max-width: 800px) {
-    .room-navigation {
-      width: 36px;
-      height: 72px;
-    }
-    /* Both icons face outward because the left link is mirrored. */
-    .room-navigation svg {
-      justify-self: end;
-      margin-right: 3px;
-      width: 20px;
-    }
-  }
-</style>

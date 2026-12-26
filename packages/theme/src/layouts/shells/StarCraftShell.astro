@@ -5,6 +5,7 @@ import starcraftCssUrl from '../../styles/starcraft-shell.css?url';
 import fragmentsSpaceUrl from '../../assets/theme/backgrounds/fragments-space-v21.webp?url';
 
 interface Props {
+  helpHash?: string;
   locale?: Locale;
   title: string;
   description: string;
@@ -30,6 +31,7 @@ const {
 ---
 
 <ThemeFrame
+  helpHash={Astro.props.helpHash}
   includeAlternateLinks={includeAlternateLinks}
   locale={locale}
   title={title}

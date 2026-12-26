@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import { createStationGuide } from '../../../components/night-express/features';
 import RoomNavigation from '../../../components/harbor/RoomNavigation.astro';
 import HarborArchive from '@anglefeint/astro-theme/components/harbor/HarborArchive.astro';
 import HarborTags from '@anglefeint/astro-theme/components/harbor/HarborTags.astro';
@@ -53,6 +54,10 @@ export const getStaticPaths = (async () => {
 const { page } = Astro.props;
 const locale = Astro.props.locale;
 const messages = getMessages(locale);
+const helpHash =
+  THEME.enableHelpPage && createStationGuide(locale, messages)('blog', 'Blog').items.length
+    ? '#blog'
+    : '';
 const posts = page.data;
 const paginationModel = buildPaginationModel({
   currentPage: page.currentPage,
@@ -87,13 +92,14 @@ const pageDescription =
 ---
 
 <CyberShell
+  {helpHash}
   musicScene="harbor"
   locale={locale}
   title={pageTitle}
   description={pageDescription}
   localeHrefs={localeHrefs}
 >
-  <HarborBackground slot="environment" locale={locale} />
+  <HarborBackground slot="environment" {locale} {helpHash} />
   <Fragment slot="body-end">
     {THEME.tags.enabled && <RoomNavigation locale={locale} destination="tags" />}
   </Fragment>

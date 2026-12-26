@@ -42,9 +42,14 @@ export function bindGuide(root: HTMLElement) {
     });
   }
   let current = groups[0];
-  return function showStation(index: number) {
+  function showStation(index: number) {
     current.hidden = true;
     current = groups[index];
     current.hidden = false;
-  };
+  }
+  const hover = matchMedia('(hover: hover)');
+  function reading() {
+    return (hover.matches && current.matches(':hover')) || current.matches(':has(:focus-visible)');
+  }
+  return { showStation, reading };
 }

@@ -22,6 +22,7 @@ import {
 interface Props {
   locale?: Locale;
   homeHref?: string;
+  helpHash?: string;
   /** Optional per-locale overrides (used for existence-aware language fallback on some routes). */
   localeHrefs?: Partial<Record<Locale, string>>;
   /** Show Blade Runner scanlines overlay on ai-page (header/footer only) */
@@ -63,6 +64,7 @@ const menuLabel =
 const contactLabel = getMessages(locale).about.contact;
 const showAbout = THEME.enableAboutPage;
 const showDecoder = THEME.enableDecoderPage;
+const { helpHash = '' } = props;
 const frontierItems = [
   ...(THEME.tags.enabled
     ? [
@@ -94,7 +96,12 @@ const frontierItems = [
     ? [{ label: 'DL Data', href: alternatePathForLocale(locale, '/dldata/') }]
     : []),
   ...(THEME.enableHelpPage
-    ? [{ label: 'Help', href: alternatePathForLocale(locale, '/help/') }]
+    ? [
+        {
+          label: getMessages(locale).help.menu,
+          href: alternatePathForLocale(locale, '/help/') + helpHash,
+        },
+      ]
     : []),
   ...(showAbout
     ? [

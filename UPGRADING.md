@@ -2,7 +2,7 @@
 
 ## 0.52.0 — Night Express
 
-The theme now owns `/<locale>/help/`. Move any custom page using that route before upgrading. The Help page opens from the header menu or the train in the blog archive. Set `theme.enableHelpPage` to `false` to hide both entrances and skip page generation. About has its own switch.
+The theme now owns `/<locale>/help/`. Move any custom page using that route before upgrading. Set `theme.enableHelpPage` to `false` to hide all entrances and skip page generation. About has its own switch.
 
 In each customized locale, move `statsLabel`, `typedPrefix` and `typedSuffix` from `about.modals.help` to `about.modals.keyboard`. Remove the old dialog title and `about.sidebar.help`. Remove `about.effects.backgroundLines` if present. The interactive terminal does not read it. Omit a keyboard label to inherit its default. An explicit empty string leaves it blank.
 

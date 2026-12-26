@@ -26,7 +26,9 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## Night Express
 
-从顶部菜单打开 Help，也可以点击博客列表中的列车。将 `theme.enableHelpPage` 设为 `false` 可关闭页面和两个入口。用 `help.stations` 调整功能顺序和链接，用 `help.controls` 更换按钮图标。各语言的文案在 `messages.help` 中设置。
+从顶部菜单打开帮助，列车会停在当前页面对应的站点。标签页与博客列表共用 Blog 站，首页从 Home 站出发。点击博客列表左侧箭头或驶过的列车，导览会停在 Blog 站。点击关于页工具栏的帮助，导览会停在 About 站。将 `theme.enableHelpPage` 设为 `false` 可关闭页面和所有入口。用 `help.stations` 调整功能顺序和链接，用 `help.controls` 更换按钮图标。各语言的文案在 `messages.help` 中设置。
+
+用 `help.dwellSeconds` 设置默认停站秒数，用 `help.stations.about.dwellSeconds` 单独设置 About 站。倒计时结束自动发车，鼠标悬停或键盘聚焦功能指南时暂停计时。
 
 ## WebMCP / ARD
 

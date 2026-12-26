@@ -34,16 +34,20 @@ Starter 默认导入四个[官方专题](#dl-data-导入)，随主题包更新�
 
 关闭 About 不影响 Help。旧站点如曾自定义键盘统计，请将各语言的 `about.modals.help` 下的 `statsLabel`、`typedPrefix`、`typedSuffix` 移到 `about.modals.keyboard`，删除旧弹窗标题和 `about.sidebar.help`。省略字段会继承默认值，空字符串会留空。
 
-悬停、点击图标或使用方向键切换说明，列车保持原来的行驶状态。每站记住最后选中的功能，鼠标移开后仍保持高亮。没有启用任何功能的站点会自动隐藏。About 终端的 `help` 命令仍可查看终端命令。
+悬停、点击图标或使用方向键切换说明。行驶途中列车继续前进，停站时鼠标悬停在功能指南上或键盘焦点位于其中会暂停倒计时，离开后继续剩余时间。每站记住最后选中的功能，鼠标移开后仍保持高亮。没有启用任何功能的站点会自动隐藏。About 终端的 `help` 命令仍可查看终端命令。
 
-通过 **Frontier → Help** 或点击博客列表中驶过的列车进入导览。主题默认提供 `/<locale>/help/`。在 `src/settings/theme.ts` 中将 `theme.enableHelpPage` 设为 `false` 即可关闭导览和两个入口。列车跳过已关闭的功能，当前语言没有文章时也跳过 Article。AI Reading 打开站点配置地址下对应语言的索引，该索引在构建时生成。
+点击 **Frontier → 帮助**，列车会停在当前页面对应的站点。博客列表与标签页共用 Blog 站，文章对应 Article 站，DL Data 记录对应 DL Data 站（`#data`）。首页和没有对应站点的页面从 Home 站出发。博客列表左侧箭头和驶过的列车指向 `/<locale>/help/#blog`，关于页工具栏的帮助指向 `/<locale>/help/#about`。用 `messages.help.menu` 设置菜单名称，用 `messages.help.board` 设置上车提示。主题默认提供 `/<locale>/help/`。在 `src/settings/theme.ts` 中将 `theme.enableHelpPage` 设为 `false` 即可关闭导览和所有入口。列车跳过已关闭的功能，当前语言没有文章时也跳过 Article。AI Reading 打开站点配置地址下对应语言的索引，该索引在构建时生成。
 
 在 `src/settings/help.ts` 中按需修改导出的对象。旧项目可在 `src/site.config.ts` 导入该模块，把 `help` 传给 `defineThemeConfig`。`features` 覆盖已有功能的 `title`、`description`、`href` 或 `icon`。`extra` 用新 ID 增加功能，链接可省略。`order` 指定排在前面的功能，其他功能保留原顺序。已关闭的功能仍然隐藏。
 
+`help.dwellSeconds` 设置默认停站秒数（默认 6 秒），单站可用 `help.stations.about.dwellSeconds` 等配置覆盖，设为 0 即刻发车。进入导览、选择站点和停靠模式下到站都会开始倒计时。倍速只影响行驶。[演示站配置](../../src/settings/help.ts) 为五个站点单独设置了停站时间，新站点各站默认停留 6 秒。手动暂停或开启减少动态效果时，需点击播放。终点停车后可点击重播。
+
 ```ts
 export const help = {
+  dwellSeconds: 6,
   stations: {
     about: {
+      dwellSeconds: 15,
       name: 'Studio',
       order: ['lights', 'photos'],
       features: { lights: { icon: 'eye' } },

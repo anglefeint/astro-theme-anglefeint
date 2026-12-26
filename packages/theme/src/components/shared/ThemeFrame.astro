@@ -17,6 +17,7 @@ import { getMessages } from '@anglefeint/site-i18n/messages';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
+  helpHash?: string;
   locale?: Locale;
   title: string;
   description: string;
@@ -90,6 +91,7 @@ const messages = getMessages(locale);
   <body class={bodyClass}>
     <slot name="body-start" />
     <CommonHeader
+      helpHash={Astro.props.helpHash}
       locale={locale}
       localeHrefs={localeHrefs}
       scanlines={scanlines}

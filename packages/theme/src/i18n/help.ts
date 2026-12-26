@@ -20,6 +20,7 @@ export const HELP_LABELS = {
   en: {
     ...shared,
     descriptions: HELP_GUIDE['en'],
+    menu: 'Help',
     board: 'Board Night Express',
     route: 'Choose a stop, right to left',
     mode: 'Travel mode',
@@ -55,6 +56,7 @@ export const HELP_LABELS = {
   zh: {
     ...shared,
     descriptions: HELP_GUIDE['zh'],
+    menu: '帮助',
     board: '登上夜行列车',
     route: '从右向左选择站点',
     mode: '行驶模式',
@@ -90,6 +92,7 @@ export const HELP_LABELS = {
   'zh-hant': {
     ...shared,
     descriptions: HELP_GUIDE['zh-hant'],
+    menu: '說明',
     board: '登上夜行列車',
     route: '從右向左選擇車站',
     mode: '行駛模式',
@@ -125,6 +128,7 @@ export const HELP_LABELS = {
   ja: {
     ...shared,
     descriptions: HELP_GUIDE['ja'],
+    menu: 'ヘルプ',
     board: '夜行列車に乗る',
     route: '右から左へ駅を選択',
     mode: '運行モード',
@@ -160,6 +164,7 @@ export const HELP_LABELS = {
   ko: {
     ...shared,
     descriptions: HELP_GUIDE['ko'],
+    menu: '도움말',
     board: '야간 열차 탑승',
     route: '오른쪽에서 왼쪽으로 역 선택',
     mode: '운행 방식',
@@ -195,6 +200,7 @@ export const HELP_LABELS = {
   de: {
     ...shared,
     descriptions: HELP_GUIDE['de'],
+    menu: 'Hilfe',
     board: 'In den Night Express einsteigen',
     route: 'Station von rechts nach links wählen',
     mode: 'Fahrmodus',
@@ -230,6 +236,7 @@ export const HELP_LABELS = {
   es: {
     ...shared,
     descriptions: HELP_GUIDE['es'],
+    menu: 'Ayuda',
     board: 'Subir al Night Express',
     route: 'Elige una estación de derecha a izquierda',
     mode: 'Servicio',
@@ -265,6 +272,7 @@ export const HELP_LABELS = {
   'pt-br': {
     ...shared,
     descriptions: HELP_GUIDE['pt-br'],
+    menu: 'Ajuda',
     board: 'Embarcar no Night Express',
     route: 'Escolha da direita para a esquerda',
     mode: 'Serviço',
@@ -300,6 +308,7 @@ export const HELP_LABELS = {
   ru: {
     ...shared,
     descriptions: HELP_GUIDE['ru'],
+    menu: 'Справка',
     board: 'Сесть на ночной экспресс',
     route: 'Выберите станцию справа налево',
     mode: 'Режим движения',
