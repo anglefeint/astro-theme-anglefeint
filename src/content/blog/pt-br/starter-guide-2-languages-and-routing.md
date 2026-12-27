@@ -28,7 +28,7 @@ Escolha o arquivo do idioma que deseja editar. A URL é `/<locale>/blog/my-first
 
 `my-first-post` é o slug. Use apenas letras inglesas minúsculas, números e hífens, como `learning-astro-1`, sem espaços, sublinhados ou `/`. Renomear o arquivo muda a URL sem criar um redirecionamento automático para o endereço antigo.
 
-O comando preenche título, descrição, data UTC do dia e corpo provisório. Se houver WebP, PNG ou JPEG em `src/assets/blog/default-covers/`, escolhe uma capa aleatória; caso contrário, omite `heroImage`, sem baixar uma imagem. Depois você pode alterar os textos, a data e a capa.
+O comando preenche título, descrição, data local do computador que executa o comando e corpo provisório. Se houver WebP, PNG ou JPEG em `src/assets/blog/default-covers/`, escolhe uma capa aleatória; caso contrário, omite `heroImage`, sem baixar uma imagem. Depois você pode alterar os textos, a data e a capa.
 
 ### Criar apenas os idiomas escolhidos
 

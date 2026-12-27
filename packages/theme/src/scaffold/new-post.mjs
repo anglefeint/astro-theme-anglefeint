@@ -28,6 +28,12 @@ export function parseNewPostArgs(argv) {
   return { slug: positional[0], locales };
 }
 
+export function formatLocalPostDate(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
 export function buildNewPostTemplate(locale, slug, pubDate, heroImage) {
   const titleByLocale = {
     'pt-br': 'Título do novo artigo',

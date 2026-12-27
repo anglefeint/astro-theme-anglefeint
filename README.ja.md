@@ -70,13 +70,35 @@ export const site = {
 
 既定は英語で、全 9 言語が有効です。公開言語は `src/settings/locales/`、機能は `src/settings/theme.ts` で設定します。
 
+### トップページの紹介文を変更する
+
+トップページの見出しの下に表示する紹介文は、`site.description` とは別に、言語ごとの `site.hero` で設定します。`src/settings/locales/ja.ts` の既存の言語オブジェクトに、ほかの設定を残したまま、次の例のように `site` を追加します。
+
+```ts
+export const ja = {
+  site: { hero: 'プロジェクトや読んだ本、日々の暮らしについて書いています。' },
+} satisfies LocaleConfigInput;
+```
+
+### 既定の言語を変更する
+
+日本語を既定にするには、`src/settings/locales/index.ts` の `i18n` 内にある設定例のコメント行を次の行に置き換えます。
+
+`defaultLocale: 'ja',`
+
+ほかの言語は引き続き有効です。英語を無効にするには、`src/settings/locales/en.ts` で `en` に代入する `{}` を `{ meta: { enabled: false } }` に変更します。不要な言語のファイルでも同様に設定します。既定の言語は常に有効です。
+
+### サンプル記事を整理する
+
+`src/content/blog/` の各言語フォルダーから、付属の `starter-guide-*.md` と `config-*.md` をプロジェクトの外に移します。歓迎記事だけを残す場合は `welcome-to-anglefeint.md` を残し、空のブログにする場合はこのファイルも移します。自分の記事は残してください。歓迎記事を残す場合は、記事内のローカルリンクを削除し、こちらを案内してください。[オンラインガイド](https://demo.anglefeint.com/ja/blog/start-here/)。
+
 [導入と初期設定](https://demo.anglefeint.com/ja/blog/starter-guide-1-configure-your-site/) · [言語とホーム URL](https://demo.anglefeint.com/ja/blog/starter-guide-languages/) · [サイトと公共 UI](https://demo.anglefeint.com/ja/blog/config-site-chrome/) · [ホーム](https://demo.anglefeint.com/ja/blog/config-home/)
 
 <a id="writing"></a>
 
 ## 3. 最初の記事を書く
 
-**有効な全言語（初期設定では 9 ファイル）**
+次のどちらかを実行します。最初のコマンドは有効な言語ごとに 1 ファイルを作成します。初期設定では 9 ファイル、日本語だけを有効にした場合は 1 ファイルです。2 つ目は日本語を明示的に指定します。
 
 ```bash
 npm run new-post -- my-first-post
@@ -92,14 +114,11 @@ npm run new-post -- my-first-post --locales ja
 
 記事もフラグメントも自動翻訳されません。`ANGLEFEINT_LOCALES` を設定すると、どちらのコマンドも `--locales` を省略した場合にその言語リストを使います。
 
-```md
----
+`new-post` は `pubDate` にコマンドを実行する端末のローカル日付を設定します。日付はそのままにして、下の例のように `title` と `description` を編集し、2 つ目の `---` の下に本文を書きます。
+
+```yaml
 title: '最初の記事'
 description: 'ブログを始めたときの思いを記録します。'
-pubDate: '2026-11-13'
----
-
-ここから本文を書きます。
 ```
 
 **下書き・未来日付の自動非表示は現在ありません。** 他言語のひな形も公開されるため、公開前に必要な内容を完成し、未公開のファイルは集合の外へ移します。`draft: true`、`search: false` は非公開化ではありません。

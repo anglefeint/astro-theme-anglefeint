@@ -5,7 +5,7 @@ import type { SocialLink } from '../schema';
 
 /**
  * Social links shown in Header + Footer. Empty links show non-clickable placeholders by default.
- * Configure your links in src/site.config.ts under social.links.
+ * Configure your links in src/settings/social.ts under social.links.
  */
 export type { SocialLink };
 

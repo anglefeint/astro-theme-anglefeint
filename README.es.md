@@ -70,13 +70,35 @@ export const site = {
 
 Los nueve idiomas están habilitados y el inglés es el predeterminado. Elige los idiomas en `src/settings/locales/` y configura las funciones en `src/settings/theme.ts`.
 
+### Editar la presentación de la portada
+
+El texto bajo el título de la portada se configura por idioma con `site.hero`, independientemente de `site.description`. En `src/settings/locales/es.ts`, añade `site` al objeto del idioma como en el ejemplo y conserva los demás ajustes.
+
+```ts
+export const es = {
+  site: { hero: 'Escribo sobre mis proyectos, mis lecturas y mi día a día.' },
+} satisfies LocaleConfigInput;
+```
+
+### Cambiar el idioma predeterminado
+
+Para usar el español como idioma predeterminado, sustituye la línea completa del comentario de ejemplo dentro de `i18n` en `src/settings/locales/index.ts` por esta línea.
+
+`defaultLocale: 'es',`
+
+Los demás idiomas siguen activos. Para desactivar el inglés, sustituye el objeto vacío `{}` de `en` en `src/settings/locales/en.ts` por `{ meta: { enabled: false } }`. Repite el cambio en el archivo de cada idioma que no necesites. El idioma predeterminado siempre está activo.
+
+### Quitar las entradas de ejemplo
+
+En cada carpeta de idioma de `src/content/blog/`, mueve fuera del proyecto los archivos de ejemplo `starter-guide-*.md` y `config-*.md`. Conserva `welcome-to-anglefeint.md` si quieres dejar solo la bienvenida o sácalo también para empezar con un blog vacío. Conserva tus propias entradas. Si conservas la bienvenida, cambia los enlaces locales por un enlace a las [guías en línea](https://demo.anglefeint.com/es/blog/start-here/).
+
 [instalación y primeros ajustes](https://demo.anglefeint.com/es/blog/starter-guide-1-configure-your-site/) · [idiomas y dirección de inicio](https://demo.anglefeint.com/es/blog/starter-guide-languages/) · [sitio e interfaz pública](https://demo.anglefeint.com/es/blog/config-site-chrome/) · [inicio](https://demo.anglefeint.com/es/blog/config-home/)
 
 <a id="writing"></a>
 
 ## 3. Escribir tu primera entrada
 
-**Todos los idiomas habilitados (9 archivos por defecto)**
+Elige un comando. El primero crea un archivo por idioma habilitado (nueve al instalar, uno si solo activas el español). El segundo selecciona el español de forma explícita.
 
 ```bash
 npm run new-post -- my-first-post
@@ -92,14 +114,11 @@ Edita `src/content/blog/es/my-first-post.md` y abre `/es/blog/my-first-post/`. P
 
 Ninguno de los dos comandos traduce el contenido. Si defines `ANGLEFEINT_LOCALES`, ambos usan esa lista cuando omites `--locales`.
 
-```md
----
+`new-post` asigna la fecha local del equipo que ejecuta el comando a `pubDate`. Consérvala, edita `title` y `description` como en el ejemplo y escribe el contenido después del segundo `---`.
+
+```yaml
 title: 'Mi primera entrada'
 description: 'Reflexiones al empezar este blog.'
-pubDate: '2026-11-13'
----
-
-Escribe el contenido aquí.
 ```
 
 **No hay ocultación automática de borradores ni fechas futuras.** Las estructuras de todos los idiomas se publican al compilar. Termina las necesarias y mueve fuera de la colección lo no preparado. `draft: true` y `search: false` no hacen privada una entrada.

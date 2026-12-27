@@ -70,13 +70,35 @@ export const site = {
 
 기본 언어는 영어이며 9개 언어가 모두 활성화됩니다. 게시 언어는 `src/settings/locales/`에서, 기능은 `src/settings/theme.ts`에서 설정하세요.
 
+### 홈페이지 소개글 수정
+
+홈페이지 제목 아래의 소개글은 `site.description`과 별개로 언어별 `site.hero`에서 설정합니다. `src/settings/locales/ko.ts`에서 아래 예시처럼 기존 언어 객체에 `site`를 추가하고 다른 설정은 유지하세요.
+
+```ts
+export const ko = {
+  site: { hero: '프로젝트와 독서, 일상 이야기를 씁니다.' },
+} satisfies LocaleConfigInput;
+```
+
+### 기본 언어 변경
+
+한국어를 기본 언어로 설정하려면 `src/settings/locales/index.ts`의 `i18n` 안에 있는 예시 주석 한 줄을 다음 줄로 바꾸세요.
+
+`defaultLocale: 'ko',`
+
+다른 언어도 계속 활성화됩니다. 영어를 끄려면 `src/settings/locales/en.ts`에서 `en`에 할당된 빈 객체 `{}`를 `{ meta: { enabled: false } }`로 바꾸세요. 사용하지 않을 언어마다 해당 파일에서 같은 방법으로 설정하세요. 기본 언어는 항상 활성화됩니다.
+
+### 예제 글 정리
+
+`src/content/blog/`의 각 언어 폴더에서 기본으로 제공된 `starter-guide-*.md`와 `config-*.md` 파일을 프로젝트 밖으로 옮기세요. 환영 글만 남기려면 `welcome-to-anglefeint.md`를 유지하고, 빈 블로그로 시작하려면 이 파일도 옮기세요. 직접 쓴 글은 남겨 두세요. 환영 글을 남긴다면 글 안의 로컬 튜토리얼 링크를 다음 링크로 바꾸세요. [온라인 가이드](https://demo.anglefeint.com/ko/blog/start-here/).
+
 [설치와 첫 설정](https://demo.anglefeint.com/ko/blog/starter-guide-1-configure-your-site/) · [언어와 홈 주소](https://demo.anglefeint.com/ko/blog/starter-guide-languages/) · [사이트·공용 UI](https://demo.anglefeint.com/ko/blog/config-site-chrome/) · [홈](https://demo.anglefeint.com/ko/blog/config-home/)
 
 <a id="writing"></a>
 
 ## 3. 첫 글 쓰기
 
-**활성화된 모든 언어(기본 설정에서 파일 9개)**
+다음 명령 중 하나를 선택하세요. 첫 번째는 활성화된 언어마다 파일을 하나씩 만듭니다. 처음 설치하면 9개, 한국어만 활성화하면 1개입니다. 두 번째는 한국어를 직접 지정합니다.
 
 ```bash
 npm run new-post -- my-first-post
@@ -92,14 +114,11 @@ npm run new-post -- my-first-post --locales ko
 
 두 명령 모두 내용을 자동 번역하지 않습니다. `ANGLEFEINT_LOCALES`를 설정하면 두 명령에서 `--locales`를 생략할 때 해당 언어 목록을 사용합니다.
 
-```md
----
+`new-post`는 `pubDate`를 명령을 실행하는 컴퓨터의 현지 날짜로 설정합니다. 날짜는 그대로 두고 아래 예시처럼 `title`과 `description`을 수정한 다음 두 번째 `---` 아래에 본문을 작성하세요.
+
+```yaml
 title: '첫 번째 글'
 description: '블로그를 시작하며 떠오른 생각을 기록합니다.'
-pubDate: '2026-11-13'
----
-
-여기에서 본문을 작성하세요.
 ```
 
 **현재 초안·미래 날짜 자동 숨김은 없습니다.** 각 언어의 뼈대도 빌드와 함께 공개되므로 배포 전에 완성하고 미공개 파일은 컬렉션 밖으로 옮기세요. `draft: true`, `search: false`는 비공개가 아닙니다.

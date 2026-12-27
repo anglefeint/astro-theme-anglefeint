@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.54.1] - 2026-12-28
+
+[Release notes](docs/releases/0.54.1.md)
+
+- Use the local calendar date for new posts and point the development footer to `src/settings/social.ts`.
+- Explain homepage introductions, language selection and sample post cleanup in all nine README editions.
+
 ## [0.54.0] - 2026-12-26
 
 [Release notes](docs/releases/0.54.0.md)

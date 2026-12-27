@@ -7,6 +7,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { projectRuntime } from './fixtures/project-runtime.mjs';
 import { promisify } from 'node:util';
+import { formatLocalPostDate } from '../packages/theme/src/scaffold/new-post.mjs';
 
 const execFileAsync = promisify(execFile);
 const repoRoot = process.cwd();
@@ -20,6 +21,11 @@ async function runNode(args, cwd) {
 async function linkDirectory(target, linkPath) {
   await symlink(target, linkPath, isWindows ? 'junction' : 'dir');
 }
+
+test('new posts use the local calendar date on both sides of midnight', () => {
+  assert.equal(formatLocalPostDate(new Date(2026, 11, 31, 23, 59)), '2026-12-31');
+  assert.equal(formatLocalPostDate(new Date(2027, 0, 1, 0, 1)), '2027-01-01');
+});
 
 test('single-source i18n config drives enabled locales, routing mode, and scaffold output', async () => {
   const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-i18n-integration-'));

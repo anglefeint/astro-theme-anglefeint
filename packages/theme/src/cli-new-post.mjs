@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   buildNewPostTemplate,
+  formatLocalPostDate,
   loadDefaultCovers,
   parseNewPostArgs,
   pickDefaultCover,
@@ -34,7 +35,7 @@ async function main() {
   const contentRoot = path.resolve('src/content/blog');
   const defaultCovers = await loadDefaultCovers(path.resolve('src/assets/blog/default-covers'));
   const selectedCover = pickDefaultCover(defaultCovers);
-  const pubDate = new Date().toISOString().slice(0, 10);
+  const pubDate = formatLocalPostDate(new Date());
   const { created, skipped } = await createPosts({
     locales,
     slug,

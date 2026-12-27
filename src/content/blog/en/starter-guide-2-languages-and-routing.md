@@ -28,7 +28,7 @@ Choose the language file you want to edit. Its address is `/<locale>/blog/my-fir
 
 `my-first-post` is the post slug. Use lowercase letters, numbers and hyphens, such as `learning-astro-1`; spaces, underscores and `/` are invalid. Renaming the file changes its URL without automatically redirecting the old address.
 
-The command supplies a title, description, current UTC date and placeholder body. If `src/assets/blog/default-covers/` contains WebP, PNG or JPEG images, it also randomly chooses a cover. With no images, `heroImage` is omitted; no cover is downloaded. Replace the generated text, date and image afterward.
+The command supplies a title, description, placeholder body and the computer’s local date. If `src/assets/blog/default-covers/` contains WebP, PNG or JPEG images, it also randomly chooses a cover. With no images, `heroImage` is omitted; no cover is downloaded. Edit the text and change the date or image as needed.
 
 ### Create only selected languages
 
