@@ -70,13 +70,35 @@ export const site = {
 
 默认语言为英语，初始启用九种语言。在 `src/settings/locales/` 选择发布语言，在 `src/settings/theme.ts` 调整功能开关。
 
+### 修改首页介绍
+
+首页标题下方的文字由各语言的 `site.hero` 控制，与站点描述 `site.description` 分开设置。在 `src/settings/locales/zh.ts` 中，把下面的 `site` 字段加到已有的语言对象里。保留其他设置。
+
+```ts
+export const zh = {
+  site: { hero: '这里记录我的项目、阅读和生活。' },
+} satisfies LocaleConfigInput;
+```
+
+### 切换默认语言
+
+在 `src/settings/locales/index.ts` 的 `i18n` 对象中，把示例注释整行替换为下面这行，即可将简体中文设为默认语言。
+
+`defaultLocale: 'zh',`
+
+其他语言仍然启用。要关闭英语，在 `src/settings/locales/en.ts` 中将 `en` 的空对象 `{}` 改为 `{ meta: { enabled: false } }`。对其余不需要的语言逐个照做。默认语言始终启用。
+
+### 清理示例文章
+
+在 `src/content/blog/` 的各语言目录中，将自带的 `starter-guide-*.md` 和 `config-*.md` 移到项目外。只想保留欢迎文章就留下 `welcome-to-anglefeint.md`，想从空博客开始就把它也移走。保留自己的文章。如果保留欢迎文章，请把其中的本地教程链接换成[在线教程](https://demo.anglefeint.com/zh/blog/start-here/)。
+
 [安装与首次配置](https://demo.anglefeint.com/zh/blog/starter-guide-1-configure-your-site/) · [选择语言和首页地址](https://demo.anglefeint.com/zh/blog/starter-guide-languages/) · [站点与公共界面](https://demo.anglefeint.com/zh/blog/config-site-chrome/) · [首页](https://demo.anglefeint.com/zh/blog/config-home/)
 
 <a id="writing"></a>
 
 ## 3. 写第一篇文章
 
-**所有已启用的语言（默认生成 9 份文件）**
+以下两条命令任选一条。第一条按启用的语言创建文件，初始配置生成 9 份，只启用简体中文时只生成 1 份。第二条直接指定简体中文。
 
 ```bash
 npm run new-post -- my-first-post
@@ -92,14 +114,11 @@ npm run new-post -- my-first-post --locales zh
 
 文章和碎片都需要自行翻译。如果设置了环境变量 `ANGLEFEINT_LOCALES`，两条命令在省略 `--locales` 时都会使用该变量指定的语言。
 
-```md
----
+`new-post` 会将 `pubDate` 设为运行命令的电脑上的本地日期。保留这个日期，按下例修改 `title` 和 `description`，再在第二个 `---` 下方写正文。
+
+```yaml
 title: '我的第一篇文章'
 description: '记录这次开始写博客的想法。'
-pubDate: '2026-11-13'
----
-
-这里开始写正文。
 ```
 
 **当前没有草稿或未来日期自动隐藏功能。** 生成的各语言骨架也会随构建公开，发布前应完成需要的内容，并将未准备公开的文件移出内容集合。`draft: true` 和 `search: false` 都不能让内容变成私密文章。

@@ -70,13 +70,35 @@ export const site = {
 
 English is the default and all nine languages are enabled. Set your published languages in `src/settings/locales/`. Feature switches live in `src/settings/theme.ts`.
 
+### Edit the homepage introduction
+
+Each language has its own `site.hero` text below the homepage title. Set it separately from `site.description`. In `src/settings/locales/en.ts`, add `site` to the existing language object as shown below. Keep your other settings.
+
+```ts
+export const en = {
+  site: { hero: 'I write about my projects, books and everyday life.' },
+} satisfies LocaleConfigInput;
+```
+
+### Change the default language
+
+To make Simplified Chinese the default, replace the entire example comment inside `i18n` in `src/settings/locales/index.ts` with this line.
+
+`defaultLocale: 'zh',`
+
+Other languages stay enabled. To disable Japanese, replace the empty object `{}` assigned to `ja` in `src/settings/locales/ja.ts` with `{ meta: { enabled: false } }`. Repeat for each language you don’t need. The default language always stays enabled.
+
+### Remove sample posts
+
+In each language folder under `src/content/blog/`, move the bundled `starter-guide-*.md` and `config-*.md` files outside the project. Keep `welcome-to-anglefeint.md` for a single welcome post or move it out too for an empty blog. Keep your own posts. If you keep the welcome post, replace its local tutorial links with the [Online guides](https://demo.anglefeint.com/en/blog/start-here/).
+
 [Installation and first setup](https://demo.anglefeint.com/en/blog/starter-guide-1-configure-your-site/) · [Languages and homepage addresses](https://demo.anglefeint.com/en/blog/starter-guide-languages/) · [Site and shared interface](https://demo.anglefeint.com/en/blog/config-site-chrome/) · [Home](https://demo.anglefeint.com/en/blog/config-home/)
 
 <a id="writing"></a>
 
 ## 3. Write your first article
 
-**All enabled languages (9 files by default)**
+Choose one command. The first creates one file per enabled language (nine on a fresh install, one if only English is enabled). The second explicitly selects English.
 
 ```bash
 npm run new-post -- my-first-post
@@ -92,14 +114,11 @@ Edit `src/content/blog/en/my-first-post.md` and visit `/en/blog/my-first-post/`.
 
 Neither command translates the content. If you set `ANGLEFEINT_LOCALES`, both commands use that list when you omit `--locales`.
 
-```md
----
+`new-post` sets `pubDate` to the local date on the computer running the command. Keep it, edit `title` and `description` as shown below, then write your post after the second `---`.
+
+```yaml
 title: 'My First Post'
 description: 'Thoughts on starting this blog.'
-pubDate: '2026-11-13'
----
-
-Start writing here.
 ```
 
 **Drafts and future dates are not automatically hidden.** Generated language skeletons also become public in builds. Finish intended content and move unpublished files outside content collections before publishing. Neither `draft: true` nor `search: false` makes an article private.

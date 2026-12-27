@@ -28,7 +28,7 @@ npm run new-post -- my-first-post
 
 `my-first-post` 是文章的 slug，只使用小寫英文字母、數字和連字號，例如 `learning-astro-1`；不能包含空格、底線或 `/`。更改文章檔案名會改變網址，不會自動為舊連結建立重新導向。
 
-指令會填入標題、簡介、當天的 UTC 日期和佔位內文。如果 `src/assets/blog/default-covers/` 有 WebP、PNG 或 JPEG 圖片，還會隨機選一張作為封面；沒有圖片則不填 `heroImage`，不會下載封面。生成後可以替換文字、日期和圖片。
+指令會填入標題、簡介、執行指令時電腦的本機日期和佔位內文。如果 `src/assets/blog/default-covers/` 有 WebP、PNG 或 JPEG 圖片，還會隨機選一張作為封面；沒有圖片則不填 `heroImage`，不會下載封面。生成後可以替換文字、日期和圖片。
 
 ### 只想建立指定語言時
 

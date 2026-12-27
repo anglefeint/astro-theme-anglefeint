@@ -70,13 +70,35 @@ export const site = {
 
 預設語言為英文，初始啟用九種語言。在 `src/settings/locales/` 選擇發佈語言，在 `src/settings/theme.ts` 調整功能開關。
 
+### 修改首頁介紹
+
+首頁標題下方的文字由各語言的 `site.hero` 控制，與網站描述 `site.description` 分開設定。在 `src/settings/locales/zh-hant.ts` 中，將下列 `site` 欄位加入現有的語言物件，並保留其他設定。
+
+```ts
+export const zhHant = {
+  site: { hero: '這裡記錄我的專案、閱讀與生活。' },
+} satisfies LocaleConfigInput;
+```
+
+### 切換預設語言
+
+在 `src/settings/locales/index.ts` 的 `i18n` 物件中，將範例註解整行替換為下列設定，即可將繁體中文設為預設語言。
+
+`defaultLocale: 'zh-hant',`
+
+其他語言仍會啟用。若要停用英文，請在 `src/settings/locales/en.ts` 將 `en` 的空物件 `{}` 改為 `{ meta: { enabled: false } }`。其他不需要的語言也可以逐一停用。預設語言一律啟用。
+
+### 清理範例文章
+
+在 `src/content/blog/` 的各語言目錄中，將內附的 `starter-guide-*.md` 和 `config-*.md` 移到專案外。若只想保留歡迎文章，請留下 `welcome-to-anglefeint.md`。若想從空白部落格開始，也把它移走。請保留自己的文章。若保留歡迎文章，請將文中的本機教學連結改為[線上教學](https://demo.anglefeint.com/zh-hant/blog/start-here/)。
+
 [安裝與首次設定](https://demo.anglefeint.com/zh-hant/blog/starter-guide-1-configure-your-site/) · [選擇語言和首頁地址](https://demo.anglefeint.com/zh-hant/blog/starter-guide-languages/) · [網站與公共介面](https://demo.anglefeint.com/zh-hant/blog/config-site-chrome/) · [首頁](https://demo.anglefeint.com/zh-hant/blog/config-home/)
 
 <a id="writing"></a>
 
 ## 3. 寫第一篇文章
 
-**所有已啟用的語言（預設建立 9 份檔案）**
+以下兩個指令擇一執行。第一個依啟用的語言建立檔案，初始設定會建立 9 份，只啟用繁體中文時則建立 1 份。第二個直接指定繁體中文。
 
 ```bash
 npm run new-post -- my-first-post
@@ -92,14 +114,11 @@ npm run new-post -- my-first-post --locales zh-hant
 
 文章和碎片都需要自行翻譯。如果設定了環境變數 `ANGLEFEINT_LOCALES`，兩個指令在省略 `--locales` 時都會使用該變數指定的語言。
 
-```md
----
+`new-post` 會將 `pubDate` 設為執行指令時電腦的本機日期。保留這個日期，依下例修改 `title` 和 `description`，再於第二個 `---` 下方撰寫內文。
+
+```yaml
 title: '我的第一篇文章'
 description: '記錄這次開始寫部落格的想法。'
-pubDate: '2026-11-13'
----
-
-在這裡開始撰寫內文。
 ```
 
 **目前沒有草稿或未來日期自動隱藏功能。** 生成的各語言範本也會隨建置公開，發佈前應完成需要的內容，並將未準備公開的檔案移出內容集合。`draft: true` 和 `search: false` 都不能讓內容變成私密文章。

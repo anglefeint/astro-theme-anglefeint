@@ -70,13 +70,35 @@ export const site = {
 
 Os nove idiomas vêm ativados, com inglês como padrão. Escolha os idiomas em `src/settings/locales/` e configure os recursos em `src/settings/theme.ts`.
 
+### Editar a apresentação da página inicial
+
+Cada idioma usa `site.hero` para o texto abaixo do título da página inicial, independentemente de `site.description`. Em `src/settings/locales/pt-br.ts`, adicione `site` ao objeto do idioma como no exemplo e mantenha as outras configurações.
+
+```ts
+export const ptBr = {
+  site: { hero: 'Escrevo sobre meus projetos, minhas leituras e meu dia a dia.' },
+} satisfies LocaleConfigInput;
+```
+
+### Alterar o idioma padrão
+
+Para usar o português do Brasil como padrão, substitua a linha inteira do comentário de exemplo dentro de `i18n` em `src/settings/locales/index.ts` pela linha abaixo.
+
+`defaultLocale: 'pt-br',`
+
+Os outros idiomas continuam ativos. Para desativar o inglês, substitua o objeto vazio `{}` de `en` em `src/settings/locales/en.ts` por `{ meta: { enabled: false } }`. Repita o procedimento no arquivo de cada idioma que não quiser usar. O idioma padrão fica sempre ativo.
+
+### Remover os artigos de exemplo
+
+Em cada pasta de idioma de `src/content/blog/`, mova os arquivos de exemplo `starter-guide-*.md` e `config-*.md` para fora do projeto. Mantenha `welcome-to-anglefeint.md` para deixar apenas o artigo de boas-vindas ou mova esse arquivo também para começar com um blog vazio. Preserve seus próprios artigos. Se mantiver o artigo de boas-vindas, troque os links locais por um link para os [guias online](https://demo.anglefeint.com/pt-br/blog/start-here/).
+
 [Instalação e configuração inicial](https://demo.anglefeint.com/pt-br/blog/starter-guide-1-configure-your-site/) · [Idiomas e endereço inicial](https://demo.anglefeint.com/pt-br/blog/starter-guide-languages/) · [Site e interface pública](https://demo.anglefeint.com/pt-br/blog/config-site-chrome/) · [Página inicial](https://demo.anglefeint.com/pt-br/blog/config-home/)
 
 <a id="writing"></a>
 
 ## 3. Escreva sua primeira publicação
 
-**Todos os idiomas ativos (9 arquivos por padrão)**
+Escolha um comando. O primeiro cria um arquivo por idioma ativo (nove na instalação inicial, um se apenas o português estiver ativo). O segundo seleciona explicitamente o português do Brasil.
 
 ```bash
 npm run new-post -- my-first-post
@@ -92,14 +114,11 @@ Edite `src/content/blog/pt-br/my-first-post.md` e abra `/pt-br/blog/my-first-pos
 
 Nenhum dos comandos traduz o conteúdo. Se você definir `ANGLEFEINT_LOCALES`, ambos usarão essa lista quando você omitir `--locales`.
 
-```md
----
+`new-post` define `pubDate` com a data local do computador que executa o comando. Mantenha essa data, edite `title` e `description` como no exemplo e escreva o texto abaixo do segundo `---`.
+
+```yaml
 title: 'Meu primeiro artigo'
 description: 'Reflexões sobre começar este blog.'
-pubDate: '2026-11-13'
----
-
-Comece a escrever aqui.
 ```
 
 **Não há ocultação automática de rascunhos ou datas futuras.** Os esqueletos de todos os idiomas também são públicos na compilação. Termine o conteúdo desejado antes de publicar e retire arquivos ainda privados da coleção. `draft: true` e `search: false` não tornam uma publicação privada.

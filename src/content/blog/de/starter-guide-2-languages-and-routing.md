@@ -28,7 +28,7 @@ Bearbeite die gewünschte Sprachdatei. Ihr Pfad ist `/<Sprachcode>/blog/my-first
 
 `my-first-post` ist der Slug. Verwende nur englische Kleinbuchstaben, Zahlen und Bindestriche, etwa `learning-astro-1`, keine Leerzeichen, Unterstriche oder `/`. Umbenennen der Datei ändert die URL; eine Weiterleitung für alte Links entsteht nicht automatisch.
 
-Der Befehl setzt Titel, Beschreibung, das aktuelle UTC-Datum und Platzhaltertext. Gibt es WebP-, PNG- oder JPEG-Dateien in `src/assets/blog/default-covers/`, wählt er zufällig ein Titelbild. Ohne Bilder lässt er `heroImage` weg und lädt nichts herunter. Ersetze danach Texte, Datum und Bild.
+Der Befehl setzt Titel, Beschreibung, das lokale Datum des Computers und Platzhaltertext. Gibt es WebP-, PNG- oder JPEG-Dateien in `src/assets/blog/default-covers/`, wählt er zufällig ein Titelbild. Ohne Bilder lässt er `heroImage` weg und lädt nichts herunter. Ersetze danach Texte, Datum und Bild.
 
 ### Nur bestimmte Sprachen erstellen
 

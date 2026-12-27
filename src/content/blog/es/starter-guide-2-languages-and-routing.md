@@ -28,7 +28,7 @@ Elige el archivo de idioma que quieras editar. Su dirección es `/<locale>/blog/
 
 `my-first-post` es el slug. Usa minúsculas, números y guiones, como `learning-astro-1`; no se permiten espacios, guiones bajos ni `/`. Cambiar el nombre cambia la URL sin redirigir automáticamente la anterior.
 
-El comando añade título, descripción, fecha UTC actual y cuerpo de ejemplo. Si `src/assets/blog/default-covers/` tiene imágenes WebP, PNG o JPEG, elige además una portada al azar. Sin imágenes, omite `heroImage`; no descarga una portada. Sustituye después textos, fecha e imagen.
+El comando añade título, descripción, fecha local del equipo que ejecuta el comando y cuerpo de ejemplo. Si `src/assets/blog/default-covers/` tiene imágenes WebP, PNG o JPEG, elige además una portada al azar. Sin imágenes, omite `heroImage`; no descarga una portada. Sustituye después textos, fecha e imagen.
 
 ### Crear solo determinados idiomas
 

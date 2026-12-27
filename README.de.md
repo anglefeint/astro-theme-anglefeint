@@ -70,13 +70,35 @@ export const site = {
 
 Alle neun Sprachen sind aktiviert, Englisch ist voreingestellt. Wähle die Sprachen in `src/settings/locales/` und die Funktionen in `src/settings/theme.ts`.
 
+### Einleitung auf der Startseite ändern
+
+Der Text unter dem Titel der Startseite wird pro Sprache über `site.hero` festgelegt, unabhängig von `site.description`. Ergänze in `src/settings/locales/de.ts` das vorhandene Sprachobjekt um `site` wie im Beispiel. Behalte deine übrigen Einstellungen bei.
+
+```ts
+export const de = {
+  site: { hero: 'Hier schreibe ich über meine Projekte, Bücher und den Alltag.' },
+} satisfies LocaleConfigInput;
+```
+
+### Standardsprache ändern
+
+Um Deutsch als Standardsprache festzulegen, ersetze in `src/settings/locales/index.ts` innerhalb von `i18n` die gesamte Kommentarzeile mit dem Beispiel durch diese Zeile.
+
+`defaultLocale: 'de',`
+
+Die anderen Sprachen bleiben aktiv. Um Englisch zu deaktivieren, ersetze in `src/settings/locales/en.ts` das leere Objekt `{}` bei `en` durch `{ meta: { enabled: false } }`. Wiederhole das für jede nicht benötigte Sprache. Die Standardsprache bleibt immer aktiv.
+
+### Beispielbeiträge entfernen
+
+Verschiebe in jedem Sprachordner unter `src/content/blog/` die mitgelieferten Dateien `starter-guide-*.md` und `config-*.md` aus dem Projekt. Behalte `welcome-to-anglefeint.md` als einzigen Willkommensbeitrag oder verschiebe auch diese Datei, um mit einem leeren Blog zu beginnen. Lass deine eigenen Beiträge im Ordner. Ersetze im Willkommensbeitrag die lokalen Anleitungslinks durch einen Link zu den [Online-Anleitungen](https://demo.anglefeint.com/de/blog/start-here/).
+
 [Installation und Ersteinrichtung](https://demo.anglefeint.com/de/blog/starter-guide-1-configure-your-site/) · [Sprachen und Startseitenadresse](https://demo.anglefeint.com/de/blog/starter-guide-languages/) · [Website und öffentliche Oberfläche](https://demo.anglefeint.com/de/blog/config-site-chrome/) · [Startseite](https://demo.anglefeint.com/de/blog/config-home/)
 
 <a id="writing"></a>
 
 ## 3. Den ersten Beitrag schreiben
 
-**Alle aktivierten Sprachen (standardmäßig 9 Dateien)**
+Wähle einen Befehl. Der erste erstellt eine Datei pro aktiver Sprache (anfangs neun, bei ausschließlich deutschem Blog eine). Der zweite wählt gezielt Deutsch aus.
 
 ```bash
 npm run new-post -- my-first-post
@@ -92,14 +114,11 @@ Bearbeite `src/content/blog/de/my-first-post.md` und öffne `/de/blog/my-first-p
 
 Artikel und Kurzbeiträge werden nicht automatisch übersetzt. Ohne `--locales` gilt für beide Befehle die Sprachliste aus `ANGLEFEINT_LOCALES`, falls gesetzt.
 
-```md
----
+`new-post` setzt `pubDate` auf das lokale Datum des Rechners, auf dem der Befehl läuft. Behalte es bei, passe `title` und `description` wie im Beispiel an und schreibe deinen Text unter das zweite `---`.
+
+```yaml
 title: 'Mein erster Beitrag'
 description: 'Gedanken zum Start dieses Blogs.'
-pubDate: '2026-11-13'
----
-
-Hier beginnt dein Text.
 ```
 
 **Es gibt derzeit keine automatische Verbergung für Entwürfe oder zukünftige Daten.** Alle Sprachgerüste werden gebaut und öffentlich. Vervollständige gewünschte Inhalte und verschiebe nicht öffentliche Dateien aus der Sammlung. `draft: true` und `search: false` machen nichts privat.
