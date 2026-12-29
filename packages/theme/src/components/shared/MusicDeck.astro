@@ -31,15 +31,13 @@ const resolvedTracks = resolveMusicTracks(tracks);
     width: 44px;
     height: 44px;
   }
-  @media (scripting: enabled) {
-    .music-deck:not([data-ready]) {
+  /* Start offscreen before JS mounts. Mini/full is independent of drawer visibility. */
+  @media not (scripting: none) {
+    .music-deck:not([data-drawer='open'], [data-ready='failed']) {
       visibility: hidden;
+      pointer-events: none;
+      translate: calc(-100% - 2rem - env(safe-area-inset-left)) 0;
     }
-  }
-  .music-deck[data-drawer='closed'] {
-    visibility: hidden;
-    pointer-events: none;
-    translate: calc(-100% - 2rem - env(safe-area-inset-left)) 0;
   }
 </style>
 <template data-music-mobile
