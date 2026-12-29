@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.55.1] - 2026-12-30
+
+[Release notes](docs/releases/0.55.1.md)
+
+- Keep the mobile music drawer offscreen from first paint and prevent its tab from shifting the footer on short pages.
+
 ## [0.55.0] - 2026-12-30
 
 [Release notes](docs/releases/0.55.0.md)

@@ -6,7 +6,9 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.55.0](./0.55.0.md), an animated sky and more stable mobile layout for Fragments.
+Current release source: [0.55.1](./0.55.1.md), a stable first paint for the mobile music drawer.
+
+Previous release source: [0.55.0](./0.55.0.md), an animated sky and more stable mobile layout for Fragments.
 
 Previous release source: [0.54.1](./0.54.1.md), local dates for new posts and clearer Starter setup.
 
