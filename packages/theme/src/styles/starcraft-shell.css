@@ -1,9 +1,16 @@
 /* Structural chrome for the StarCraft scene; no Cyber effect imports. */
 body.starcraft-page {
   background: #090b12;
+  --fragments-nav-height: 80px;
   --chrome-border: rgba(112, 196, 255, 0.2);
   --chrome-link: rgba(196, 226, 255, 0.92);
   --chrome-text-muted: rgba(156, 188, 224, 0.76);
+}
+@media (max-width: 720px) {
+  body.starcraft-page {
+    /* CommonHeader's 56px mobile nav plus its border, until measured. */
+    --fragments-nav-height: 57px;
+  }
 }
 body.starcraft-page > header {
   position: fixed;
@@ -25,7 +32,7 @@ body.starcraft-page {
   --chrome-bg: rgba(7, 11, 18, 0.38);
 
   main {
-    padding-top: calc(var(--fragments-nav-height, 80px) + 1rem);
+    padding-top: calc(var(--fragments-nav-height) + 1rem);
   }
 
   .fragments-space {

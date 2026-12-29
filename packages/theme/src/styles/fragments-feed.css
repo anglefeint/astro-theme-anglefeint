@@ -32,7 +32,7 @@ body.starcraft-page .fragments-feed {
 }
 body.starcraft-page .fragments-feed .fragments-heading {
   position: sticky;
-  top: var(--fragments-nav-height, 80px);
+  top: var(--fragments-nav-height);
   z-index: 2;
   display: flex;
   align-items: baseline;
@@ -125,7 +125,7 @@ body.starcraft-page .fragments-feed .fragments-description::before {
 body.starcraft-page .fragments-feed .fragment-card {
   position: relative;
   scroll-margin-top: calc(
-    var(--fragments-nav-height, 80px) + var(--fragments-title-height, 5rem) + 0.75rem
+    var(--fragments-nav-height) + var(--fragments-title-height, 5rem) + 0.75rem
   );
   margin: 0.65rem 0;
   padding: clamp(0.8rem, 1.8vw, 1rem);
@@ -146,6 +146,11 @@ body.starcraft-page .fragments-feed .fragment-meta {
   gap: 0.35rem;
   min-height: 1.25em;
   line-height: 1.25;
+}
+/* Let the buttons occupy their actual flex row before their handlers are bound. */
+body.starcraft-page .fragment-meta .link-action[hidden] {
+  display: inline-flex;
+  visibility: hidden;
 }
 body.starcraft-page .fragments-feed .fragment-date {
   color: #a9bcc8;
