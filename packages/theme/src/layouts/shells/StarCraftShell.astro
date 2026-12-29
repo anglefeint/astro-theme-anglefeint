@@ -1,7 +1,8 @@
 ---
 import type { Locale } from '@anglefeint/site-i18n/config';
 import ThemeFrame from '../../components/shared/ThemeFrame.astro';
-import starcraftCssUrl from '../../styles/starcraft-shell.css?url';
+import starcraftCss from '../../styles/starcraft-shell.css?inline';
+import spaceUrl from '../../assets/theme/backgrounds/fragments-space-v21.webp?url';
 import FragmentSpace from '../../effects/fragment-space/FragmentSpace.astro';
 
 interface Props {
@@ -44,12 +45,15 @@ const {
   mainClass="page-main starcraft-content"
   localeHrefs={localeHrefs}
 >
-  <link slot="head" rel="stylesheet" href={starcraftCssUrl} />
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={spaceUrl} type="image/webp" fetchpriority="high" />
+    <style is:inline set:html={starcraftCss}></style>
+    <slot name="head" />
+  </Fragment>
   <Fragment slot="body-start">
-    <FragmentSpace />
+    <FragmentSpace {spaceUrl} />
     <slot name="body-start" />
   </Fragment>
-  <slot name="head" slot="head" />
   <slot />
   <slot name="body-end" slot="body-end" />
 </ThemeFrame>

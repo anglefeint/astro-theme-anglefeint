@@ -1,6 +1,11 @@
 ---
-import spaceUrl from '../../assets/theme/backgrounds/fragments-space-v21.webp?url';
 import './space.css';
+
+interface Props {
+  spaceUrl: string;
+}
+
+const { spaceUrl } = Astro.props;
 ---
 
 <fragment-space class="fragments-space" aria-hidden="true">
