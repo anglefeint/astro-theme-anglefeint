@@ -31,7 +31,7 @@ Keep configuration imports/exports. The entry assembles user-owned settings modu
 
 Builds generate llms indexes and article Markdown automatically. Do not add a conflicting public/llms.txt placeholder.
 
-The theme package owns standard routes, configuration defaults/types, i18n, effects and build integrations. Do not copy those implementations into this project or edit node_modules. Use src/site.config.ts and its personal src/settings modules, custom CSS and new custom pages for personal changes. Standard Home, Blog, Tags, About, Decoder, RSS and terminal paths are reserved; choose other paths for custom pages. Public configuration comes from @anglefeint/astro-theme/config.
+The theme package owns standard routes, configuration defaults/types, i18n, effects and build integrations. Do not copy those implementations into this project or edit node_modules. Use src/site.config.ts and its personal src/settings modules, custom CSS and new custom pages for personal changes. Keep custom pages clear of the reserved routes for Home, Help, Blog, Tags, About, DL Data, Decoder, RSS, terminal JSON and `/robots.txt`. Enabling Fragments also reserves its feed, detail and JSON routes. Public configuration comes from @anglefeint/astro-theme/config.
 
 After building, use `npx astro-theme doctor ai --json` for local AI discovery diagnostics. Only use `--live` when the owner explicitly requests a live check. Deploy the complete output, including `_headers`.
 

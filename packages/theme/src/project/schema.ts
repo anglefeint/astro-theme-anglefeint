@@ -82,7 +82,7 @@ export interface DataTerminalConfig {
   /** Ordered, self-contained JSON topics. */
   topics: Array<{ id: string; title: string; records: object[]; children?: DataMenuNode[] }>;
   enabled: boolean;
-  /** Atlas topic ID, not its translated title. Empty selects the first topic. */
+  /** Atlas topic ID, not its translated title. An empty string selects the first topic with records. */
   defaultTopic: string;
 }
 
