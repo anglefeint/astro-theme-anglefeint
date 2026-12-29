@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.55.0] - 2026-12-30
+
+[Release notes](docs/releases/0.55.0.md)
+
+- Add a pulsing planetary halo, twinkling stars, drifting rocks and occasional meteors to Fragments.
+- Preload the Fragments background and reserve space for the mobile header and sharing controls to reduce layout shifts.
+
 ## [0.54.1] - 2026-12-28
 
 [Release notes](docs/releases/0.54.1.md)
