@@ -1,0 +1,182 @@
+fragment-space {
+  /* Match cover cropping, keeping the planet and its highlights in one coordinate system. */
+  .space-art {
+    position: absolute;
+    width: max(100cqw, 100cqh * 1670 / 942);
+    aspect-ratio: 1670 / 942;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  @media (max-width: 720px) {
+    .space-art {
+      left: 20%;
+      transform: translate(-20%, -50%);
+    }
+  }
+
+  /* The limb is centered at (224, 347) in the 1670 x 942 artwork.
+     Keep the entire disk transparent. Only the light beyond the rim changes. */
+  .planet-halo {
+    position: absolute;
+    left: calc(-76 / 1670 * 100%);
+    top: calc(47 / 942 * 100%);
+    width: calc(600 / 1670 * 100%);
+    aspect-ratio: 1;
+    background: radial-gradient(
+      circle closest-side,
+      transparent 75%,
+      rgb(255 83 30 / 42%) 76%,
+      rgb(245 42 12 / 25%) 80%,
+      rgb(197 20 5 / 10%) 88%,
+      transparent 100%
+    );
+    animation: fragment-halo 11s ease-in-out -4s infinite alternate;
+  }
+
+  .space-particles {
+    position: absolute;
+    inset: 0;
+  }
+
+  .space-star,
+  .space-rock,
+  .space-meteor {
+    position: absolute;
+  }
+
+  .space-star {
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #e4f4ff;
+    box-shadow:
+      0 0 5px 2px #7abaffcc,
+      0 0 12px 3px #7796ff66;
+    animation: space-twinkle ease-in-out infinite;
+  }
+
+  .space-star:nth-child(3n) {
+    background: #ffe6c2;
+    box-shadow: 0 0 7px 2px #ffab69aa;
+  }
+
+  .space-star:nth-child(4n + 1)::before,
+  .space-star:nth-child(4n + 1)::after {
+    content: '';
+    position: absolute;
+    inset: -7px 0;
+    background: linear-gradient(transparent, #e2f7ff, transparent);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .space-star:nth-child(4n + 1)::after {
+    transform: rotate(90deg) scaleY(0.7);
+  }
+
+  .space-rock {
+    width: var(--size);
+    aspect-ratio: 1;
+    background: url('./rocks.webp') no-repeat;
+    background-size: 300% 200%;
+    inset: 0 auto auto 0;
+    opacity: 0;
+  }
+
+  .space-meteor {
+    --length: clamp(48px, var(--tail), 300px);
+    width: var(--length);
+    height: 3px;
+    transform-origin: right center;
+    margin-left: calc(-1 * var(--length));
+    animation: space-streak linear both;
+  }
+
+  .space-meteor::before,
+  .space-meteor::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #70bfff99 60%, #edfbff);
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  }
+
+  .space-meteor::after {
+    inset: -1px -2px -1px auto;
+    width: 5px;
+    border-radius: 50%;
+    background: white;
+    clip-path: none;
+    box-shadow:
+      0 0 6px 2px #c9efff,
+      0 0 16px 4px #64baff99;
+  }
+
+  .planet-halo,
+  .space-star {
+    animation-play-state: paused;
+  }
+
+  &:not(.space-active) .planet-halo {
+    visibility: hidden;
+  }
+
+  @media (max-width: 767px), (max-height: 767px) and (pointer: coarse) {
+    .space-rock {
+      width: calc(var(--size) * 0.6);
+    }
+    .space-rock + .space-rock + .space-rock,
+    .space-star:nth-child(even) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .planet-halo,
+    .space-particles {
+      display: none;
+    }
+  }
+}
+
+@keyframes fragment-halo {
+  from {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+@keyframes space-twinkle {
+  0%,
+  100% {
+    opacity: 0.08;
+    transform: scale(0.6);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+  60% {
+    opacity: 0.46;
+  }
+}
+
+@keyframes space-streak {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15%,
+  78% {
+    opacity: var(--peak);
+  }
+  100% {
+    transform: translateX(var(--travel));
+    opacity: 0;
+  }
+}

@@ -34,9 +34,8 @@ body.starcraft-page {
     z-index: 0;
     pointer-events: none;
     background-color: #020305;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    overflow: hidden;
+    container-type: size;
   }
   header {
     background: var(--chrome-bg);
@@ -48,10 +47,5 @@ body.starcraft-page {
     background: var(--chrome-bg);
     border-top-color: rgba(151, 165, 186, 0.18);
     box-shadow: none;
-  }
-}
-@media (max-width: 720px) {
-  body.starcraft-page .fragments-space {
-    background-position: 20% center;
   }
 }

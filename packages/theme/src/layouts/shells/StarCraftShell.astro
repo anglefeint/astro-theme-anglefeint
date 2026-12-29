@@ -2,7 +2,7 @@
 import type { Locale } from '@anglefeint/site-i18n/config';
 import ThemeFrame from '../../components/shared/ThemeFrame.astro';
 import starcraftCssUrl from '../../styles/starcraft-shell.css?url';
-import fragmentsSpaceUrl from '../../assets/theme/backgrounds/fragments-space-v21.webp?url';
+import FragmentSpace from '../../effects/fragment-space/FragmentSpace.astro';
 
 interface Props {
   helpHash?: string;
@@ -46,12 +46,7 @@ const {
 >
   <link slot="head" rel="stylesheet" href={starcraftCssUrl} />
   <Fragment slot="body-start">
-    <div
-      class="fragments-space"
-      style={{ backgroundImage: `url("${fragmentsSpaceUrl}")` }}
-      aria-hidden="true"
-    >
-    </div>
+    <FragmentSpace />
     <slot name="body-start" />
   </Fragment>
   <slot name="head" slot="head" />

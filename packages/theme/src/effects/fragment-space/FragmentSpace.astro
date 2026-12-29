@@ -1,0 +1,31 @@
+---
+import spaceUrl from '../../assets/theme/backgrounds/fragments-space-v21.webp?url';
+import './space.css';
+---
+
+<fragment-space class="fragments-space" aria-hidden="true">
+  <div class="space-art" style={{ backgroundImage: `url("${spaceUrl}")` }}>
+    <div class="planet-halo"></div>
+  </div>
+</fragment-space>
+
+<script>
+  import { mountSpace } from './space';
+
+  class FragmentSpaceElement extends HTMLElement {
+    private dispose?: () => void;
+
+    connectedCallback() {
+      this.dispose ??= mountSpace(this);
+    }
+
+    disconnectedCallback() {
+      this.dispose?.();
+      this.dispose = undefined;
+    }
+  }
+
+  if (!customElements.get('fragment-space')) {
+    customElements.define('fragment-space', FragmentSpaceElement);
+  }
+</script>
