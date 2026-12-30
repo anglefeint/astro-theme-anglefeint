@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.56.0] - 2026-12-31
+
+[Release notes](docs/releases/0.56.0.md)
+
+- Preview the Frontier menu on mouse hover and click to keep it open on desktop.
+
 ## [0.55.1] - 2026-12-30
 
 [Release notes](docs/releases/0.55.1.md)

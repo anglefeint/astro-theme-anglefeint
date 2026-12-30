@@ -6,7 +6,9 @@ Breaking integration release: [0.27.0](./0.27.0.md), package-owned standard rout
 
 ## Contract
 
-Current release source: [0.55.1](./0.55.1.md), a stable first paint for the mobile music drawer.
+Current release source: [0.56.0](./0.56.0.md), mouse hover previews for the Frontier menu.
+
+Previous release source: [0.55.1](./0.55.1.md), a stable first paint for the mobile music drawer.
 
 Previous release source: [0.55.0](./0.55.0.md), an animated sky and more stable mobile layout for Fragments.
 
