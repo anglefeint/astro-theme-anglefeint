@@ -34,6 +34,50 @@ const { items } = Astro.props;
   )
 }
 <script>
+  const desktopHover = window.matchMedia('(min-width: 721px) and (any-hover: hover)');
+
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('.frontier-dropdown')) {
+    const trigger = menu.querySelector('summary')!;
+    let preview = false;
+    let closeTimer: number;
+
+    function endPreview() {
+      window.clearTimeout(closeTimer);
+      preview = false;
+    }
+
+    function closePreview() {
+      if (preview) menu.open = false;
+      endPreview();
+    }
+
+    menu.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || !desktopHover.matches) return;
+      window.clearTimeout(closeTimer);
+      if (menu.open) return;
+      preview = true;
+      menu.open = true;
+    });
+    menu.addEventListener('pointerleave', (event) => {
+      if (preview && event.pointerType === 'mouse') {
+        closeTimer = window.setTimeout(closePreview, 150);
+      }
+    });
+    // The first click pins the preview. Subsequent clicks use native details toggling.
+    trigger.addEventListener('click', (event) => {
+      if (!preview) return;
+      event.preventDefault();
+      endPreview();
+    });
+    menu.addEventListener('focusin', (event) => {
+      if (event.target !== trigger) endPreview();
+    });
+    menu.addEventListener('toggle', () => {
+      if (!menu.open) endPreview();
+    });
+    desktopHover.addEventListener('change', closePreview);
+  }
+
   document.addEventListener('pointerdown', (event) => {
     if (!(event.target instanceof Node)) return;
     for (const menu of document.querySelectorAll<HTMLDetailsElement>('.frontier-dropdown[open]')) {
@@ -152,6 +196,40 @@ const { items } = Astro.props;
     border-radius: 6px;
     background: var(--bg);
     box-shadow: 0 12px 30px rgb(0 0 0 / 0.4);
+  }
+  @media (min-width: 721px) and (any-hover: hover) {
+    /* Keep the 4px gap between the trigger and panel inside the hover target. */
+    .frontier-dropdown-links::before {
+      content: '';
+      position: absolute;
+      inset: -5px 0 100%;
+    }
+  }
+  @media (min-width: 721px) and (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+    .frontier-dropdown::details-content {
+      transition: content-visibility 100ms allow-discrete;
+    }
+    .frontier-dropdown-links {
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition:
+        opacity 100ms ease-in,
+        transform 100ms ease-in;
+    }
+    .frontier-dropdown[open] .frontier-dropdown-links {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      transition-duration: 150ms;
+      transition-timing-function: ease-out;
+    }
+    @starting-style {
+      .frontier-dropdown[open] .frontier-dropdown-links {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
   }
   .frontier-dropdown .frontier-dropdown-links :global(a) {
     display: block;
