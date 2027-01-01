@@ -4,9 +4,31 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
+  STARTER_MANAGED_FILES,
+  STARTER_SYNC_FILES,
+  checkStarterInventory,
+  starterCoverFiles,
+} from '../scripts/starter-manifest.mjs';
+import {
   cleanupUnexpectedStarterContent,
   validateSyncBranches,
 } from '../tools/maintainer/sync-starter.mjs';
+
+test('Starter inventory reports stray files and missing cover variants by path', () => {
+  const covers = starterCoverFiles({
+    schema: 1,
+    sources: { sample: { variants: [{ file: 'sample-400w.webp' }] } },
+  });
+  const files = new Set([...STARTER_MANAGED_FILES, ...STARTER_SYNC_FILES, ...covers]);
+  checkStarterInventory(files, covers);
+  files.add('public/styles/legacy.css');
+  files.add('src/assets/blog/covers/generated/orphan-640w.webp');
+  files.delete(covers[1]);
+  assert.throws(
+    () => checkStarterInventory(files, covers),
+    /Unmanaged.*legacy\.css\nUnmanaged.*orphan-640w\.webp\nMissing.*sample-400w\.webp/
+  );
+});
 
 test('starter sync rejects source targets and main aliases', () => {
   for (const [source, target] of [

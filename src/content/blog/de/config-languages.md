@@ -4,7 +4,7 @@ title: 'Konfigurationsverzeichnis: Sprachen, Adressen und Fallback'
 subtitle: 'Sprachregister, Metadaten, Startseitenrouting und Textauflösung.'
 description: 'Alle i18n-Felder mit effektiven Vorgaben, direkter Fallback-Kette, Überschreibungsregeln und SEO-Grenzen.'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -16,19 +16,19 @@ Hier stehen i18n-Registrierung, Adressen und Auflösungsregeln, nicht sämtliche
 
 ## i18n.defaultLocale und i18n.locales
 
-| Vollständiger Pfad          | Typ / Theme-Standard                                                                     | Status, Wirkung und Grenzen                                                                                                                                                                                                  | Beispiel                                             |
-| --------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| i18n.defaultLocale          | string / 'en'                                                                            | Wirksam: Sprache der Root-Startseite/Weiterleitung, notwendige Fallbacks und Standardlinks. Leer normalisiert zu en. Keine Browsererkennung. Standard stets aktiv trotz enabled false                                        | i18n: { defaultLocale: 'zh-hant' }                   |
-| i18n.locales                | Record<string, LocaleConfig> / acht Sprachen unten                                       | In `src/settings/locales/index.ts` bestimmt `locales` die veröffentlichten Sprachen und die Reihenfolge im Menü. Entferne einen Schlüssel, um die Sprache auszublenden. Behalte JSON und Beiträge für eine spätere Rückkehr. | `locales: { en, fr }`                                |
-| `i18n.locales.<Sprachcode>` | LocaleConfig, teilweise überschreibbar / integrierte Konfiguration, bei neuem Code keine | Wirksam: meta, site, messages, about, aiReadableContent. Fehlende Felder folgen Merge/Fallback; {} löscht keine Sprache                                                                                                      | locales: { 'zh-hant': { meta: { enabled: false } } } |
+| Vollständiger Pfad          | Typ / Theme-Standard                                                                     | Status, Wirkung und Grenzen                                                                                                                                                                                                  | Beispiel                             |
+| --------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| i18n.defaultLocale          | string / 'en'                                                                            | Wirksam: Sprache der Root-Startseite/Weiterleitung, notwendige Fallbacks und Standardlinks. Leer normalisiert zu en. Keine Browsererkennung. Standard stets aktiv trotz enabled false                                        | defaultLocale: 'zh-hant'             |
+| i18n.locales                | Record<string, LocaleConfig> / `{ en }`                                                  | In `src/settings/locales/index.ts` bestimmt `locales` die veröffentlichten Sprachen und die Reihenfolge im Menü. Entferne einen Schlüssel, um die Sprache auszublenden. Behalte JSON und Beiträge für eine spätere Rückkehr. | `locales: { en, fr }`                |
+| `i18n.locales.<Sprachcode>` | LocaleConfig, teilweise überschreibbar / integrierte Konfiguration, bei neuem Code keine | Wirksam: meta, site, messages, about, aiReadableContent. Fehlende Felder folgen Merge/Fallback; {} löscht keine Sprache                                                                                                      | `locales: { en, 'zh-hant': zhHant }` |
 
 Schlüssel sind weder Anzeigename noch hreflang. EN wird nicht automatisch en, zh-Hant-Ordner nicht zh-hant. Halte Ordner, Konfiguration und CLI mit Kleinbuchstaben wie en/pt-br/zh-hant konsistent. Die Inhalts-CLI akzeptiert zwei bis drei Buchstaben mit optional einem Bindestrichsegment. Die Laufzeitnormalisierung ist keine vollständige Sprachcode-/Pfadprüfung; keine Pfade oder beliebige Satzzeichen verwenden.
 
-Eine unregistrierte Standardsprache wird mit Code als label ergänzt. Das ersetzt weder Inhalte noch Übersetzungen. defaultLocale verschiebt keine Dateien.
+Der Build schlägt fehl, wenn `locales` leer ist oder `defaultLocale` fehlt. Wähle vor dem Entfernen der Standardsprache eine andere registrierte Sprache als Standard. Die Dateien bleiben erhalten.
 
 ### Tatsächliche integrierte Vorgaben
 
-Ohne Überschreibung sind alle acht aktiv. Standard en hat keinen Fallback, andere en. Die Reihenfolge entspricht der Registrierung, nicht meta.label-Sortierung. Kein eigener Menüreihenfolgeschalter.
+Der Starter registriert die folgenden acht Sprachen in Menüreihenfolge. Ohne `i18n.locales` registriert das Theme nur `en`. Eine eigene Liste ersetzt die bisherige vollständig.
 
 | Code      | meta.label         | meta.hreflang | meta.ogLocale | Effektives enabled | Effektiver fallback |
 | --------- | ------------------ | ------------- | ------------- | ------------------ | ------------------- |
@@ -163,52 +163,35 @@ Typen, Vorgaben, Validierung und Beispiele unter [KI-Leseergänzungen](/de/blog/
 
 ### Nur chinesische Seiten
 
-```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'always' },
-  locales: {
-    'zh-hant': { meta: { enabled: true, label: '中文' } },
-    en: { meta: { enabled: false } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-  },
-},
-```
+Für eine Website nur auf traditionellem Chinesisch behalte in `locales` nur `zh-hant` und wähle es als Standard. Die übrigen JSON-Dateien und Beiträge kannst du aufbewahren.
 
-Standard zh-hant bleibt aktiv. Deaktiviertes Englisch darf weiter Fallback liefern. Für Root-Startseite ersetze always durch never; Artikel bleiben /zh-hant/blog/.../.
+```ts
+import zhHant from './zh-hant.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant } };
+```
 
 ### Französisch mit eigenen Oberflächentexten ergänzen
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['zh-hant', 'en'],
-      },
-      site: {
-        homeTitle: 'Mon blog',
-        hero: 'Mes projets et mes notes.',
-      },
-      messages: {
-        langLabel: 'Langue',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+Kopiere in `src/settings/locales/` die Datei `en.json` nach `fr.json`. Übersetze die Texte und aktualisiere die folgenden Felder im vorhandenen Objekt `meta`. Behalte die übrigen Abschnitte.
+
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
 ```
 
-Nur einige französische Texte, kein vollständiges Paket. Veröffentliche zusätzlich unter src/content/blog/fr/, Fragments unter src/content/fragments/fr/. Die CLI erstellt standardmäßig Platzhalter für aktive Sprachen, übersetzt aber nicht.
+Ergänze in `index.ts` den Import und hänge `fr` an deine Liste an. Das Beispiel geht von den acht Sprachen des Starters aus. Behalte deine Standardsprache, Reihenfolge und übrigen Einstellungen.
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
+```
+
+Die Oberfläche verwendet die Übersetzungen aus `fr.json`. Lege französische Beiträge in `src/content/blog/fr/` und Fragmente in `src/content/fragments/fr/` ab. Die Befehle erzeugen Entwürfe für aktive Sprachen. Den Inhalt übersetzt du selbst.
 
 <a id="content-and-seo"></a>
 

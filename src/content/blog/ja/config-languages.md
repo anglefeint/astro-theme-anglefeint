@@ -4,7 +4,7 @@ title: '設定リファレンス：言語の有効化、URL、UI 翻訳、フォ
 subtitle: '言語登録、既定言語、ページ URL、内容ごとの補完規則。'
 description: 'i18n の型、既定値、スイッチ、ホーム接頭辞、翻訳、補完チェーン、内容・SEO の範囲を実装で説明します。'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -16,19 +16,19 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## i18n.defaultLocale と i18n.locales
 
-| 完全パス                | 型 / テーマ既定値                                    | 状態・役割・制約                                                                                                                                                     | 例                                                   |
-| ----------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| i18n.defaultLocale      | string / 'en'                                        | 有効。根ホーム・転送先・必要補完・既定リンクを決めます。空は en へ。ブラウザーで自動選択せず、常に有効で false でも止まりません。                                    | i18n: { defaultLocale: 'zh-hant' }                   |
-| i18n.locales            | Record<string, LocaleConfig> / 下表8言語             | `src/settings/locales/index.ts` の `locales` で公開言語とメニューの順序を決めます。キーを削除すると、その言語の公開が止まります。JSON と記事を残せば再公開できます。 | `locales: { en, fr }`                                |
-| `i18n.locales.<locale>` | 部分 LocaleConfig / 内蔵は設定済み、新コードは未設定 | meta・site・messages・about・aiReadableContent を含む。省略はマージ・補完し、{} で既存言語は消えません。                                                             | locales: { 'zh-hant': { meta: { enabled: false } } } |
+| 完全パス                | 型 / テーマ既定値                                    | 状態・役割・制約                                                                                                                                                     | 例                                   |
+| ----------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| i18n.defaultLocale      | string / 'en'                                        | 有効。根ホーム・転送先・必要補完・既定リンクを決めます。空は en へ。ブラウザーで自動選択せず、常に有効で false でも止まりません。                                    | defaultLocale: 'zh-hant'             |
+| i18n.locales            | Record<string, LocaleConfig> / `{ en }`              | `src/settings/locales/index.ts` の `locales` で公開言語とメニューの順序を決めます。キーを削除すると、その言語の公開が止まります。JSON と記事を残せば再公開できます。 | `locales: { en, fr }`                |
+| `i18n.locales.<locale>` | 部分 LocaleConfig / 内蔵は設定済み、新コードは未設定 | meta・site・messages・about・aiReadableContent を含む。省略はマージ・補完し、{} で既存言語は消えません。                                                             | `locales: { en, 'zh-hant': zhHant }` |
 
 キーは表示名や hreflang とは別です。EN を en、zh-Hant を zh-hant へ自動変換しません。ディレクトリ・設定・生成コマンドは en、pt-br、zh-hant などの小文字をそろえます。作成器は2–3英文字と任意1ハイフン区切りに対応します。実行時正規化は完全な言語・パス検証ではなく、任意記号やパスを入れないでください。
 
-既定言語が未登録ならコードを label にした設定を補いますが、記事・翻訳の代わりにはなりません。defaultLocale 変更でも既存ファイルは移動しません。
+`locales` が空の場合や `defaultLocale` が未登録の場合はビルドに失敗します。既定言語を削除する前に、別の登録済み言語を既定にしてください。ファイルは残ります。
 
 ### 内蔵言語の実既定値
 
-上書きなしの実メタデータです。8言語有効、en の補完は空、他は en。順序は登録順で meta.label 順ではなく、独立の並替え項目もありません。
+Starter は次の8言語をメニュー順に登録します。`i18n.locales` を省略するとテーマは `en` だけを登録します。リストを指定すると登録内容全体が置き換わります。
 
 | コード    | meta.label         | meta.hreflang | meta.ogLocale | 有効 enabled | 有効 fallback |
 | --------- | ------------------ | ------------- | ------------- | ------------ | ------------- |
@@ -163,52 +163,35 @@ en の nav.home を 'Start' にしても、内蔵 zh-hant の「首頁」は変�
 
 ### 繁体中国語ページだけにする
 
-```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'always' },
-  locales: {
-    'zh-hant': { meta: { enabled: true, label: '中文' } },
-    en: { meta: { enabled: false } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-  },
-},
-```
+繁体字中国語のみを公開するには、`locales` に `zh-hant` だけを残して既定にします。他の言語の JSON と記事は残しておけます。
 
-既定 zh-hant は無効化できません。英語ページを止めても登録設定は補完に使えます。根ホームなら always を never に変えますが記事は /zh-hant/blog/.../ です。
+```ts
+import zhHant from './zh-hant.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant } };
+```
 
 ### フランス語と独自文面を加える
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['zh-hant', 'en'],
-      },
-      site: {
-        homeTitle: 'Mon blog',
-        hero: 'Mes projets et mes notes.',
-      },
-      messages: {
-        langLabel: 'Langue',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+`src/settings/locales/` で `en.json` を `fr.json` にコピーします。文章を翻訳し、既存の `meta` の次の項目を更新します。他の項目は残します。
+
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
 ```
 
-一部のフランス語だけで完全言語パックではありません。記事は src/content/blog/fr/、Fragments は src/content/fragments/fr/ に置きます。作成器は有効言語の仮ファイルを生成し、自動翻訳しません。
+`index.ts` に import 文を追加し、既存のリストの末尾に `fr` を加えます。次の例は Starter の8言語を前提としています。自分の既定言語、順序、その他の設定を維持してください。
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
+```
+
+画面には `fr.json` の翻訳を使います。フランス語の記事は `src/content/blog/fr/`、短文は `src/content/fragments/fr/` に置きます。作成コマンドは有効な言語の下書きを生成します。本文は自分で翻訳してください。
 
 <a id="content-and-seo"></a>
 

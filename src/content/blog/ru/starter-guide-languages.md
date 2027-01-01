@@ -4,7 +4,7 @@ title: 'Руководство 7: сделать блог доступным н�
 subtitle: 'Выберите языки, адреса главной, тексты интерфейса и переводы контента.'
 description: 'Языки Anglefeint, маршруты, цепочки отката, новые языки, переводы статей и заметок, поиск и проверка публикации.'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -39,12 +39,7 @@ export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en
 
 В `src/settings/locales/index.ts` список `locales` определяет языки сайта и их порядок в меню. Удалите ключ, чтобы отключить язык. Сохраните JSON и статьи для восстановления. Укажите в `src/settings/locales/index.ts` → `defaultLocale` зарегистрированный язык.
 
-Для французского скопируйте en.json в fr.json, обновите метаданные и переведите тексты. Импортируйте fr и добавьте его в `locales`. Недостающие поля берутся из темы или резервного языка.
-
-```ts
-import fr from './fr.json';
-export const i18n = { defaultLocale: 'en', locales: { en, fr } };
-```
+В разделе 5 показано, как добавить французский язык и сохранить остальные языки.
 
 Отключение убирает языковой вход и генерацию стандартных страниц, не удаляя статьи каталога. После повторного включения сохранённые файлы снова создадут страницы. Смена кода меняет каталоги и адреса, а не только подпись; старые ссылки существующего сайта обслуживайте самостоятельно.
 
@@ -53,10 +48,7 @@ export const i18n = { defaultLocale: 'en', locales: { en, fr } };
 Добавьте или измените `routing` внутри существующего `i18n`:
 
 ```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'never' },
-},
+routing: { defaultLocalePrefix: 'never' },
 ```
 
 Пример при стандартном 'zh-hant':
@@ -72,31 +64,17 @@ i18n: {
 
 ## 3. Заполните главную и интерфейс разных языков
 
-Задайте собственные тексты соответствующего языка, например:
+Измените нужные поля в `zh-hant.json`, сохранив остальное содержимое файла. Для других языков выполните те же действия.
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': {
-      meta: { label: '繁體中文' },
-      site: {
-        homeTitle: '小林的數字花園',
-        hero: '記錄開發、閱讀和生活。',
-      },
-      messages: {
-        siteDescription: '小林的個人博客，分享項目和學習筆記。',
-        nav: { home: '首頁', blog: '文章', about: '關於我' },
-      },
-    },
-    en: {
-      site: {
-        homeTitle: "Lin's Digital Garden",
-        hero: 'Notes on code, books and everyday life.',
-      },
-      messages: { siteDescription: 'Projects and learning notes by Lin.' },
-    },
-  },
-},
+```json
+{
+  "meta": { "label": "繁體中文" },
+  "site": { "homeTitle": "小林的數位花園", "hero": "分享開發筆記與閱讀心得。" },
+  "messages": {
+    "siteDescription": "小林的個人部落格，記錄專案與學習心得。",
+    "nav": { "home": "首頁", "blog": "文章", "about": "關於我" }
+  }
+}
 ```
 
 - `meta.label` — имя в языковом меню. Замена «繁體中文» на «中文» не переименовывает код zh-hant или URL.
@@ -113,12 +91,10 @@ i18n: {
 
 `meta.fallback` выбирает языки отката конфигурации. Например, для дополнения отсутствующих китайских настроек английскими объедините:
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': { meta: { fallback: ['en'] } },
-  },
-},
+`zh-hant.json` → `meta`
+
+```json
+{ "fallback": ["en"] }
 ```
 
 Этот en должен существовать в конфигурации языков проекта. Стандартный язык добавляется в необходимую цепочку остальных языков. Сам язык, повторы и неизвестные языки отфильтровываются. Массив заменяется целиком, поэтому перечисляйте весь нужный порядок сразу.
@@ -139,30 +115,23 @@ i18n: {
 
 ## 5. Добавьте новый язык
 
-Например, добавьте fr в существующий locales, сохранив включённые и отключённые языки:
+В каталоге `src/settings/locales/` скопируйте `en.json` в `fr.json`. Переведите тексты и обновите указанные ниже поля существующего объекта `meta`. Сохраните остальные разделы.
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['en'],
-      },
-      site: {
-        homeTitle: 'Le jardin de Lin',
-        hero: 'Notes de lecture et projets.',
-      },
-      messages: {
-        siteDescription: 'Le blog personnel de Lin.',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
+```
+
+Добавьте импорт в `index.ts` и допишите `fr` в конец своего списка. В примере показаны восемь языков Starter. Сохраните свой основной язык, порядок языков и остальные настройки.
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
 ```
 
 fr — код каталога и маршрута. Рекомендуется стандартный нижний регистр. Команды создания принимают две-три буквы с необязательным одним суффиксом через дефис, например `fr`, `pt-br`, `zh-hant`, не путь или пробелы. Пример сохраняет текущий стандартный язык и не делает французский стандартным автоматически.

@@ -8,6 +8,10 @@ import { pathToFileURL } from 'node:url';
 import {
   STARTER_MANAGED_FILES,
   STARTER_READMES,
+  STARTER_COVER_MANIFEST,
+  STARTER_SYNC_FILES,
+  starterCoverFiles,
+  checkStarterInventory,
   STARTER_CONTENT_ROOT,
   STARTER_CONTENT_MANAGED_FILES,
   RETIRED_STARTER_FILES,
@@ -35,7 +39,9 @@ export async function checkStarterStatic({ root = process.cwd(), snapshot, targe
     )
   );
   files.set('package.json', Buffer.from(JSON.stringify(pkg)));
-  targetSnapshot ??= await readGitSnapshot(root, 'starter');
+  targetSnapshot ??= await readGitSnapshot(root, 'starter', [STARTER_COVER_MANIFEST]);
+  const manifest = targetSnapshot.read(STARTER_COVER_MANIFEST);
+  const covers = manifest ? starterCoverFiles(JSON.parse(manifest)) : [];
   const content = new Set(STARTER_CONTENT_MANAGED_FILES);
   const delivered = new Set(
     [...targetSnapshot.files.keys()].filter(
@@ -44,9 +50,10 @@ export async function checkStarterStatic({ root = process.cwd(), snapshot, targe
         !(file.startsWith(STARTER_CONTENT_ROOT + '/') && file.endsWith('.md') && !content.has(file))
     )
   );
-  for (const file of files.keys()) {
+  for (const file of [...files.keys(), ...STARTER_SYNC_FILES]) {
     delivered.add(file);
   }
+  checkStarterInventory(delivered, covers);
   function relative(file) {
     return path.relative(root, file).split(path.sep).join('/');
   }

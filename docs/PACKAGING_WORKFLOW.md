@@ -10,7 +10,9 @@ The package exports `./integration`, `./config`, `./env`, `./runtime/*` and exis
 
 ## Starter generation
 
-`starter` remains a maintainer-generated distribution branch, never a branch for hand-edited runtime. `scripts/starter-manifest.mjs` lists thin managed entrypoints, neutral config/guidance source overrides, whitelisted sample posts and all referenced cover/font/favicon resources.
+`starter` is generated from [the distribution manifest](../scripts/starter-manifest.mjs). It includes neutral settings, guidance, sample posts, covers, favicons, the license and the environment example. The npm theme supplies fonts and runtime styles.
+
+Before synchronization, the static check reviews the projected tree after planned removals. Before commit, the sync tool checks the actual file list against managed paths, dependency files and the generated cover manifest. Review unknown paths before adding them to the manifest or explicitly retiring them. Cleanup runs only in the distribution worktree. Personal sites keep their settings, content and media.
 
 `starter-package.mjs` emits only Astro/theme runtime dependencies, check/TypeScript tools, projectSchema 1 and package-owned commands. The supported automatic upgrade combinations are listed in [UPGRADING](../UPGRADING.md). Maintainer releases still use npm. Existing rendering security overrides are retained. Main stays a workspace for development and the full public demo content library. Starter sync must not replace that library or the demo's identity/configuration.
 

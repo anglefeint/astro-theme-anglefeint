@@ -4,7 +4,7 @@ title: 'User Guide 7: Make the Blog Available in More Languages'
 subtitle: 'Choose languages, adjust homepage addresses, provide localized text, and translate posts and fragments.'
 description: 'Language switches, default-language routing, fallback rules, new languages, and multilingual article and fragment identities.'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -37,12 +37,7 @@ export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en
 
 In `src/settings/locales/index.ts`, the keys of `locales` set the published languages and menu order. Remove a key to unpublish that language. Keep its JSON and articles to restore it later. Set `src/settings/locales/index.ts` → `defaultLocale` to a registered language.
 
-For French, copy en.json to fr.json, translate the text and update the metadata. Import fr and add it to `locales`. Missing fields use theme or fallback translations.
-
-```ts
-import fr from './fr.json';
-export const i18n = { defaultLocale: 'en', locales: { en, fr } };
-```
+See section 5 to add French without changing the other languages.
 
 Disabling a language removes its theme selector entry and stops its standard-page generation without deleting articles. Re-enabling makes retained content available again. Changing the language code changes directories and URLs, not just its display label; existing sites must handle old links themselves.
 
@@ -51,10 +46,7 @@ Disabling a language removes its theme selector entry and stops its standard-pag
 Add or edit `routing` in existing `i18n`:
 
 ```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'never' },
-},
+routing: { defaultLocalePrefix: 'never' },
 ```
 
 With zh-hant as the example default:
@@ -70,31 +62,17 @@ Configuration determines the default language; visitors' browser languages do no
 
 ## 3. Provide homepage and interface text for each language
 
-Set text under the corresponding language, for example:
+Edit the matching fields in `zh-hant.json` without replacing the whole file. Apply the same approach to the other languages.
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': {
-      meta: { label: '繁體中文' },
-      site: {
-        homeTitle: '小林的數字花園',
-        hero: '記錄開發、閱讀和生活。',
-      },
-      messages: {
-        siteDescription: '小林的個人博客，分享項目和學習筆記。',
-        nav: { home: '首頁', blog: '文章', about: '關於我' },
-      },
-    },
-    en: {
-      site: {
-        homeTitle: "Lin's Digital Garden",
-        hero: 'Notes on code, books and everyday life.',
-      },
-      messages: { siteDescription: 'Projects and learning notes by Lin.' },
-    },
-  },
-},
+```json
+{
+  "meta": { "label": "繁體中文" },
+  "site": { "homeTitle": "小林的數位花園", "hero": "分享開發筆記與閱讀心得。" },
+  "messages": {
+    "siteDescription": "小林的個人部落格，記錄專案與學習心得。",
+    "nav": { "home": "首頁", "blog": "文章", "about": "關於我" }
+  }
+}
 ```
 
 - `meta.label` is the language-menu label. Changing “繁體中文” to “中文” does not rename zh-hant or its URLs.
@@ -111,12 +89,10 @@ See the [language reference](/en/blog/config-languages/#registry) for metadata/d
 
 `meta.fallback` chooses configuration fallback languages. For example, to use English for missing Traditional Chinese configuration, merge:
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': { meta: { fallback: ['en'] } },
-  },
-},
+`zh-hant.json` → `meta`
+
+```json
+{ "fallback": ["en"] }
 ```
 
 en must exist in the language registry. Nondefault languages receive the default language as a necessary fallback. Self-references, duplicates and unknown languages are filtered. Arrays replace completely, so specify the entire desired order.
@@ -137,30 +113,23 @@ Fallback fills configuration and interface text only. It does not insert English
 
 ## 5. Add a new language
 
-For example, add fr to existing locales while retaining prior enabled/disabled settings:
+In `src/settings/locales/`, copy `en.json` to `fr.json`. Translate the text and update the fields below in the existing `meta` object. Keep the other sections.
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['en'],
-      },
-      site: {
-        homeTitle: 'Le jardin de Lin',
-        hero: 'Notes de lecture et projets.',
-      },
-      messages: {
-        siteDescription: 'Le blog personnel de Lin.',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
+```
+
+In `index.ts`, add the import and append `fr` to your existing list. This example starts with all eight Starter languages. Keep your own default, order and other settings.
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
 ```
 
 fr is the directory/route code. Use normalized lowercase codes. Creation commands accept two or three letters plus one optional hyphen suffix, such as `fr`, `pt-br` or `zh-hant`, not paths or spaces. This example retains the existing default rather than making French default.

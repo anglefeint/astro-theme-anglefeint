@@ -4,7 +4,7 @@ title: '설정 사전: 언어 활성화, 주소, UI 번역과 대체값'
 subtitle: '언어 등록, 기본 언어, 페이지 주소와 콘텐츠별 대체 규칙입니다.'
 description: '실제 코드로 i18n 필드의 타입, 기본값, 활성화 규칙, 홈 접두사, UI 번역, 대체 연결, 콘텐츠·SEO 범위를 설명합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -16,19 +16,19 @@ i18n 등록·주소·해석 규칙을 다룹니다. 홈, 글, Fragments, About, 
 
 ## i18n.defaultLocale와 i18n.locales
 
-| 전체 경로               | 타입 / 테마 기본값                                                  | 상태·역할·제한                                                                                                                                                                         | 예시                                                 |
-| ----------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| i18n.defaultLocale      | string / 'en'                                                       | 적용: 루트 홈의 표시·이동 언어, 필수 대체값, 기본 언어 링크를 정합니다. 빈 문자열은 정규화 시 en이며 브라우저로 자동 결정하지 않습니다. 항상 활성이라 enabled: false로 끌 수 없습니다. | i18n: { defaultLocale: 'zh-hant' }                   |
-| i18n.locales            | Record<string, LocaleConfig> / 아래 내장 여덟 언어                  | `src/settings/locales/index.ts` 의 `locales` 에서 공개 언어와 메뉴 순서를 정합니다. 키를 제거하면 해당 언어의 공개가 중단됩니다. JSON과 글은 그대로 두면 다시 사용할 수 있습니다.      | `locales: { en, fr }`                                |
-| `i18n.locales.<locale>` | LocaleConfig, 부분 덮어쓰기 / 내장 언어는 기존 설정, 새 코드는 없음 | 적용: meta, site, messages, about, aiReadableContent입니다. 생략 필드는 병합·대체 규칙을 사용하며 빈 객체로 언어를 지울 수 없습니다.                                                   | locales: { 'zh-hant': { meta: { enabled: false } } } |
+| 전체 경로               | 타입 / 테마 기본값                                                  | 상태·역할·제한                                                                                                                                                                         | 예시                                 |
+| ----------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| i18n.defaultLocale      | string / 'en'                                                       | 적용: 루트 홈의 표시·이동 언어, 필수 대체값, 기본 언어 링크를 정합니다. 빈 문자열은 정규화 시 en이며 브라우저로 자동 결정하지 않습니다. 항상 활성이라 enabled: false로 끌 수 없습니다. | defaultLocale: 'zh-hant'             |
+| i18n.locales            | Record<string, LocaleConfig> / `{ en }`                             | `src/settings/locales/index.ts` 의 `locales` 에서 공개 언어와 메뉴 순서를 정합니다. 키를 제거하면 해당 언어의 공개가 중단됩니다. JSON과 글은 그대로 두면 다시 사용할 수 있습니다.      | `locales: { en, fr }`                |
+| `i18n.locales.<locale>` | LocaleConfig, 부분 덮어쓰기 / 내장 언어는 기존 설정, 새 코드는 없음 | 적용: meta, site, messages, about, aiReadableContent입니다. 생략 필드는 병합·대체 규칙을 사용하며 빈 객체로 언어를 지울 수 없습니다.                                                   | `locales: { en, 'zh-hant': zhHant }` |
 
 언어 키는 메뉴 이름·hreflang과 다릅니다. EN을 en, zh-Hant 디렉터리를 zh-hant로 자동 변경하지 않습니다. 디렉터리·설정·명령에 en, pt-br, zh-hant 같은 소문자 코드를 통일하세요. 콘텐츠 CLI는 두세 글자와 선택적 하이픈 구간 하나를 받습니다. 런타임 정규화는 완전한 코드·경로 검증기가 아니므로 경로나 임의 문장부호를 쓰지 마세요.
 
-기본 언어가 미등록이면 코드를 label로 하는 설정을 추가합니다. 콘텐츠·번역 준비를 대신하지 않습니다. defaultLocale 변경은 기존 파일을 옮기지 않습니다.
+`locales`가 비어 있거나 `defaultLocale`이 목록에 없으면 빌드가 실패합니다. 기본 언어를 제거하기 전에 등록된 다른 언어를 기본값으로 지정하세요. 파일은 그대로 남습니다.
 
 ### 내장 언어의 실제 기본값
 
-덮어쓰기 전 유효 메타데이터입니다. 여덟 언어가 활성이고 기본 en의 대체는 비어 있으며 나머지는 en입니다. 객체 등록 순서를 유지하고 meta.label로 정렬하지 않습니다. 별도 언어 메뉴 순서 필드는 없습니다.
+Starter는 아래 여덟 언어를 메뉴 순서대로 등록합니다. `i18n.locales`를 생략하면 테마는 `en`만 등록합니다. 목록을 지정하면 기존 목록 전체가 교체됩니다.
 
 | 코드      | meta.label         | meta.hreflang | meta.ogLocale | 유효 enabled | 유효 fallback |
 | --------- | ------------------ | ------------- | ------------- | ------------ | ------------- |
@@ -163,52 +163,35 @@ en nav.home을 'Start'로 바꿔도 zh-hant의 내장 “首頁”가 자동 변
 
 ### 중국어 번체 페이지만 유지하기
 
-```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'always' },
-  locales: {
-    'zh-hant': { meta: { enabled: true, label: '中文' } },
-    en: { meta: { enabled: false } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-  },
-},
-```
+중국어 번체만 게시하려면 `locales`에 `zh-hant`만 남기고 기본 언어로 지정하세요. 다른 언어의 JSON과 글은 보관해도 됩니다.
 
-기본 zh-hant는 끌 수 없습니다. 영어 페이지를 꺼도 등록된 설정은 대체에 참여합니다. 루트 홈을 원하면 always를 never로 바꾸세요. 글은 계속 /zh-hant/blog/.../에 있습니다.
+```ts
+import zhHant from './zh-hant.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant } };
+```
 
 ### 프랑스어와 UI 문구 추가하기
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['zh-hant', 'en'],
-      },
-      site: {
-        homeTitle: 'Mon blog',
-        hero: 'Mes projets et mes notes.',
-      },
-      messages: {
-        langLabel: 'Langue',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+`src/settings/locales/`에서 `en.json`을 `fr.json`으로 복사하세요. 문구를 번역하고 기존 `meta`의 아래 필드를 수정하세요. 나머지 항목은 유지하세요.
+
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
 ```
 
-몇 문구만 추가하는 예시이며 전체 프랑스어 팩은 아닙니다. src/content/blog/fr/에 글, src/content/fragments/fr/에 Fragment를 게시해야 합니다. CLI는 활성 언어의 임시 파일을 만들 뿐 자동 번역하지 않습니다.
+`index.ts`에 import 문을 추가하고 기존 목록 끝에 `fr`을 넣으세요. 아래 예시는 Starter의 여덟 언어를 기준으로 합니다. 현재 기본 언어와 순서, 다른 설정을 유지하세요.
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
+```
+
+화면에는 `fr.json`의 번역이 표시됩니다. 프랑스어 글은 `src/content/blog/fr/`에, 짧은 글은 `src/content/fragments/fr/`에 넣으세요. 생성 명령은 활성 언어별 초안을 만듭니다. 본문은 직접 번역하세요.
 
 <a id="content-and-seo"></a>
 

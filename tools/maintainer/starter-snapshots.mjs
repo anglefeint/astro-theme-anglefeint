@@ -6,6 +6,8 @@ import {
   STARTER_MANAGED_FILES as MANAGED_FILES,
   STARTER_CONTENT_MANAGED_FILES,
   STARTER_CONTENT_ROOT,
+  STARTER_SYNC_FILES,
+  STARTER_COVER_MANIFEST,
   RETIRED_STARTER_FILES,
   starterSourcePath,
 } from '../../scripts/starter-manifest.mjs';
@@ -13,7 +15,6 @@ import {
 export const STARTER_PACKAGE_JSON = 'package.json';
 export const STARTER_PACKAGE_LOCK = 'package-lock.json';
 const THEME_PACKAGE_JSON = 'packages/theme/package.json';
-export const STARTER_SYNC_FILES = [STARTER_PACKAGE_JSON, STARTER_PACKAGE_LOCK];
 
 const STARTER_CONTENT_MANAGED_SET = new Set(STARTER_CONTENT_MANAGED_FILES);
 
@@ -25,7 +26,7 @@ export async function loadStarterSnapshots({
   const sourcePaths = [
     ...new Set([...MANAGED_FILES.map(starterSourcePath), STARTER_PACKAGE_JSON, THEME_PACKAGE_JSON]),
   ];
-  const targetPaths = [...MANAGED_FILES, ...STARTER_SYNC_FILES];
+  const targetPaths = [...MANAGED_FILES, ...STARTER_SYNC_FILES, STARTER_COVER_MANIFEST];
   const source = await readGitSnapshot(root, from, sourcePaths);
   const destination = await readGitSnapshot(root, target, targetPaths);
   return { source, destination };

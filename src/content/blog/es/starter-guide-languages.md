@@ -4,7 +4,7 @@ title: 'Guía 7: ofrecer el blog en más idiomas'
 subtitle: 'Idiomas activos, direcciones, textos y traducciones'
 description: 'Elige idiomas y direcciones y añade traducciones conservando el flujo predeterminado.'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -39,12 +39,7 @@ export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en
 
 En `src/settings/locales/index.ts`, `locales` define los idiomas publicados y su orden en el menú. Elimina una clave para retirar el idioma. Conserva el JSON y los artículos para recuperarlo. Asigna a `src/settings/locales/index.ts` → `defaultLocale` un idioma registrado.
 
-Para añadir francés, copia en.json en fr.json, actualiza los metadatos y traduce los textos. Importa fr y añádelo a `locales`. El tema o el idioma de respaldo completa los campos que faltan.
-
-```ts
-import fr from './fr.json';
-export const i18n = { defaultLocale: 'en', locales: { en, fr } };
-```
+La sección 5 explica cómo añadir francés sin quitar los idiomas existentes.
 
 Desactivar elimina su entrada del selector y detiene páginas estándar, sin borrar entradas. Reactivar recupera el contenido conservado. Cambiar código cambia directorios y URLs, no solo etiqueta; los sitios existentes deben gestionar sus enlaces antiguos.
 
@@ -53,10 +48,7 @@ Desactivar elimina su entrada del selector y detiene páginas estándar, sin bor
 Añade o edita `routing` en el `i18n` existente:
 
 ```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'never' },
-},
+routing: { defaultLocalePrefix: 'never' },
 ```
 
 Con zh-hant como ejemplo predeterminado:
@@ -72,31 +64,17 @@ La configuración decide el idioma predeterminado; el idioma del navegador no lo
 
 ## 3. Proporcionar textos de inicio e interfaz por idioma
 
-Configúralos bajo su idioma, por ejemplo:
+Edita los campos correspondientes en `zh-hant.json` y conserva el resto del archivo. Sigue el mismo procedimiento para los demás idiomas.
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': {
-      meta: { label: '繁體中文' },
-      site: {
-        homeTitle: '小林的數字花園',
-        hero: '記錄開發、閱讀和生活。',
-      },
-      messages: {
-        siteDescription: '小林的個人博客，分享項目和學習筆記。',
-        nav: { home: '首頁', blog: '文章', about: '關於我' },
-      },
-    },
-    en: {
-      site: {
-        homeTitle: "Lin's Digital Garden",
-        hero: 'Notes on code, books and everyday life.',
-      },
-      messages: { siteDescription: 'Projects and learning notes by Lin.' },
-    },
-  },
-},
+```json
+{
+  "meta": { "label": "繁體中文" },
+  "site": { "homeTitle": "小林的數位花園", "hero": "分享開發筆記與閱讀心得。" },
+  "messages": {
+    "siteDescription": "小林的個人部落格，記錄專案與學習心得。",
+    "nav": { "home": "首頁", "blog": "文章", "about": "關於我" }
+  }
+}
 ```
 
 - `meta.label` es la etiqueta del menú. Cambiar «繁體中文» a «中文» no renombra zh-hant ni sus URLs.
@@ -113,12 +91,10 @@ Consulta metadatos/direcciones en [idiomas](/es/blog/config-languages/#registry)
 
 `meta.fallback` elige idiomas de respaldo de configuración. Para usar inglés en la configuración china tradicional ausente, combina:
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': { meta: { fallback: ['en'] } },
-  },
-},
+`zh-hant.json` → `meta`
+
+```json
+{ "fallback": ["en"] }
 ```
 
 en debe existir en el registro. Los idiomas no predeterminados reciben el predeterminado como respaldo necesario. Se filtran autorreferencias, duplicados y desconocidos. Los arrays se sustituyen completos: indica todo el orden deseado.
@@ -139,30 +115,23 @@ El respaldo solo completa configuración e interfaz. No añade entradas inglesas
 
 ## 5. Añadir un idioma nuevo
 
-Por ejemplo, añade fr a locales manteniendo los ajustes anteriores de activación:
+En `src/settings/locales/`, copia `en.json` a `fr.json`. Traduce los textos y actualiza los siguientes campos del objeto `meta` existente. Conserva las demás secciones.
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['en'],
-      },
-      site: {
-        homeTitle: 'Le jardin de Lin',
-        hero: 'Notes de lecture et projets.',
-      },
-      messages: {
-        siteDescription: 'Le blog personnel de Lin.',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
+```
+
+Añade la importación en `index.ts` y agrega `fr` al final de tu lista. El ejemplo parte de los ocho idiomas del Starter. Conserva tu idioma predeterminado, el orden y los demás ajustes.
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
 ```
 
 fr es el código de directorio/ruta. Usa códigos normalizados en minúsculas. La creación acepta dos o tres letras y un sufijo opcional con guion, como `fr`, `pt-br` o `zh-hant`, no rutas ni espacios. Este ejemplo conserva el predeterminado, sin convertir francés en tal.

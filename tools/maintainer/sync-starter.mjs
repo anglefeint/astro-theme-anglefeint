@@ -8,7 +8,9 @@ import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import {
   STARTER_MANAGED_FILES as MANAGED_FILES,
-  STARTER_COVER_ROOT,
+  STARTER_COVER_MANIFEST,
+  STARTER_SYNC_FILES,
+  checkStarterInventory,
   starterCoverFiles,
 } from '../../scripts/starter-manifest.mjs';
 
@@ -17,7 +19,6 @@ import { buildStarterPackage } from '../../scripts/starter-package.mjs';
 import {
   STARTER_PACKAGE_JSON,
   STARTER_PACKAGE_LOCK,
-  STARTER_SYNC_FILES,
   loadStarterSnapshots,
   collectDrift,
   snapshotJson,
@@ -157,20 +158,17 @@ export async function commitStarterIfNeeded(sourceRef, changedFiles, repoRoot) {
     console.log('[maintainer:sync-starter] starter already up to date.');
     return false;
   }
-  let covers = [];
-  try {
-    covers = starterCoverFiles(
-      JSON.parse(await readFile(path.join(repoRoot, STARTER_COVER_ROOT, 'manifest.json'), 'utf8'))
-    );
-  } catch (error) {
-    if (error.code !== 'ENOENT') {
-      throw error;
-    }
-  }
+  const covers = starterCoverFiles(
+    JSON.parse(await readFile(path.join(repoRoot, STARTER_COVER_MANIFEST), 'utf8'))
+  );
   const staged = [
     ...new Set([...MANAGED_FILES, ...STARTER_SYNC_FILES, ...changedFiles, ...covers]),
   ];
   await run('git', ['add', '--', ...staged], { cwd: repoRoot });
+  const inventory = await runSilent('git', ['ls-files', '-co', '--exclude-standard', '-z'], {
+    cwd: repoRoot,
+  });
+  checkStarterInventory(inventory.stdout.split('\0').filter(Boolean), covers);
   const permitted = new Set(staged);
   const indexed = (
     await runSilent('git', ['diff', '--cached', '--name-only', '-z'], { cwd: repoRoot })

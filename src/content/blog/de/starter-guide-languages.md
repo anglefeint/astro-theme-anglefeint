@@ -4,7 +4,7 @@ title: 'Anleitung 7: Den Blog für weitere Sprachen öffnen'
 subtitle: 'Sprachen wählen, Startseitenadressen und Oberflächentexte anpassen und Übersetzungen ergänzen.'
 description: 'Sprachaktivierung, Routing, Texte, Fallbacks sowie Artikel- und Fragment-Übersetzungen im tatsächlichen Standardablauf.'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -37,12 +37,7 @@ export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en
 
 In `src/settings/locales/index.ts` bestimmt `locales` die veröffentlichten Sprachen und die Reihenfolge im Menü. Entferne einen Schlüssel, um die Sprache auszublenden. Behalte JSON und Beiträge für eine spätere Rückkehr. Setze `src/settings/locales/index.ts` → `defaultLocale` auf eine registrierte Sprache.
 
-Kopiere für Französisch en.json nach fr.json, passe die Metadaten an und übersetze die Texte. Importiere fr und füge es zu `locales` hinzu. Fehlende Felder ergänzt das Theme oder die Ersatzsprache.
-
-```ts
-import fr from './fr.json';
-export const i18n = { defaultLocale: 'en', locales: { en, fr } };
-```
+Abschnitt 5 zeigt, wie du Französisch hinzufügst und die bisherigen Sprachen behältst.
 
 Deaktivieren entfernt Theme-Einstiege und Standardseiten, löscht aber keine Dateien des Sprachordners. Nach erneutem Aktivieren können erhaltene Inhalte wieder gebaut werden. Ein geänderter Sprachcode ändert Ordner und URLs, nicht nur den Anzeigenamen. Bestehende Websites müssen alte Links selbst behandeln.
 
@@ -51,10 +46,7 @@ Deaktivieren entfernt Theme-Einstiege und Standardseiten, löscht aber keine Dat
 Ergänze oder ändere `routing` im vorhandenen `i18n`:
 
 ```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'never' },
-},
+routing: { defaultLocalePrefix: 'never' },
 ```
 
 Bei Standardsprache 'zh-hant':
@@ -70,31 +62,17 @@ Die Konfiguration legt die Standardsprache fest; die Browsersprache des Besucher
 
 ## 3. Startseite und Oberfläche je Sprache ausfüllen
 
-Setze Texte in der jeweiligen Sprache, etwa:
+Ändere die entsprechenden Felder in `zh-hant.json` und behalte den übrigen Inhalt. Gehe für andere Sprachen genauso vor.
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': {
-      meta: { label: '繁體中文' },
-      site: {
-        homeTitle: '小林的數字花園',
-        hero: '記錄開發、閱讀和生活。',
-      },
-      messages: {
-        siteDescription: '小林的個人博客，分享項目和學習筆記。',
-        nav: { home: '首頁', blog: '文章', about: '關於我' },
-      },
-    },
-    en: {
-      site: {
-        homeTitle: "Lin's Digital Garden",
-        hero: 'Notes on code, books and everyday life.',
-      },
-      messages: { siteDescription: 'Projects and learning notes by Lin.' },
-    },
-  },
-},
+```json
+{
+  "meta": { "label": "繁體中文" },
+  "site": { "homeTitle": "小林的數位花園", "hero": "分享開發筆記與閱讀心得。" },
+  "messages": {
+    "siteDescription": "小林的個人部落格，記錄專案與學習心得。",
+    "nav": { "home": "首頁", "blog": "文章", "about": "關於我" }
+  }
+}
 ```
 
 - `meta.label` ist der Sprachmenüname. „繁體中文“ in „中文“ umzubenennen ändert weder Code zh-hant noch URL.
@@ -111,12 +89,10 @@ Sprachmetadaten und Startseitenadressen stehen im [Sprachenverzeichnis](/de/blog
 
 `meta.fallback` wählt Konfigurations-Fallback-Sprachen. Für Englisch als Ergänzung fehlender chinesischer Werte vereinige:
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': { meta: { fallback: ['en'] } },
-  },
-},
+`zh-hant.json` → `meta`
+
+```json
+{ "fallback": ["en"] }
 ```
 
 Hier muss en in der Projektkonfiguration existieren. Die Standardsprache wird bei anderen Sprachen in die nötige Kette eingefügt. Selbstreferenzen, Duplikate und unbekannte Sprachen werden entfernt. Arrays ersetzen vollständig; gib mehrere Fallbacks gemeinsam in der gewünschten Reihenfolge an.
@@ -137,30 +113,23 @@ Fallback ergänzt nur Konfiguration und Oberfläche. Er kopiert keine englischen
 
 ## 5. Eine neue Sprache hinzufügen
 
-Für Französisch ergänze fr in locales und erhalte zuvor aktivierte und deaktivierte Sprachen:
+Kopiere in `src/settings/locales/` die Datei `en.json` nach `fr.json`. Übersetze die Texte und aktualisiere die folgenden Felder im vorhandenen Objekt `meta`. Behalte die übrigen Abschnitte.
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['en'],
-      },
-      site: {
-        homeTitle: 'Le jardin de Lin',
-        hero: 'Notes de lecture et projets.',
-      },
-      messages: {
-        siteDescription: 'Le blog personnel de Lin.',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
+```
+
+Ergänze in `index.ts` den Import und hänge `fr` an deine Liste an. Das Beispiel geht von den acht Sprachen des Starters aus. Behalte deine Standardsprache, Reihenfolge und übrigen Einstellungen.
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
 ```
 
 fr ist der Ordner- und Routencode. Verwende übliche Kleinbuchstaben-Codes. Der Erstellungsbefehl akzeptiert zwei bis drei Buchstaben mit optional einem Bindestrich-Suffix wie `fr`, `pt-br` oder `zh-hant`, keine Pfade oder Leerzeichen. Das Beispiel behält die Standardsprache und macht Französisch nicht automatisch zum Standard.
