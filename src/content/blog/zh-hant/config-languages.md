@@ -4,7 +4,7 @@ title: '設定字典：語言啟停、地址、介面翻譯和回退'
 subtitle: '語言登記、預設語言、頁面地址與不同內容的回退規則。'
 description: '以實際程式碼說明 i18n 欄位的型別、預設值、啟停規則、首頁前綴、介面翻譯、回退鏈及內容和 SEO 邊界。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -16,19 +16,19 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## i18n.defaultLocale 與 i18n.locales
 
-| 完整路徑                | 型別 / 主題預設值                                             | 狀態、作用與限制                                                                                                                                            | 範例                                                       |
-| ----------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| i18n.defaultLocale      | string / 'en'                                                 | 生效：決定根首頁採用或跳轉到的語言、必要回退和預設語言連結。空字串在正規化時回退 en；不會自動從瀏覽器語言判斷。預設語言始終啟用，不能靠 enabled: false 關閉 | i18n: { defaultLocale: 'zh' }                              |
-| i18n.locales            | Record<string, LocaleConfig> / 下表九種內建語言               | 生效：鍵是實際語言代碼，決定目錄和網址；物件遞歸合併，省略某內建語言不會刪除它。新增語言沒有自動翻譯包，需要補自己的文字與內容                              | i18n: { locales: { fr: { meta: { label: 'Français' } } } } |
-| `i18n.locales.<locale>` | LocaleConfig，可部分覆寫 / 內建語言已有設定，新代碼無原有設定 | 生效：包含 meta、site、messages、about、aiReadableContent。省略欄位使用合併及回退規則；不能用空物件清除已有語言                                             | locales: { zh: { meta: { enabled: false } } }              |
+| 完整路徑                | 型別 / 主題預設值                                             | 狀態、作用與限制                                                                                                                                            | 範例                                                 |
+| ----------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| i18n.defaultLocale      | string / 'en'                                                 | 生效：決定根首頁採用或跳轉到的語言、必要回退和預設語言連結。空字串在正規化時回退 en；不會自動從瀏覽器語言判斷。預設語言始終啟用，不能靠 enabled: false 關閉 | i18n: { defaultLocale: 'zh-hant' }                   |
+| i18n.locales            | Record<string, LocaleConfig> / 下表八種內建語言               | `src/settings/locales/index.ts` 中的 `locales` 決定發布語言和選單順序。移除某個鍵即可停用該語言，保留 JSON 和文章可隨時恢復。                               | `locales: { en, fr }`                                |
+| `i18n.locales.<locale>` | LocaleConfig，可部分覆寫 / 內建語言已有設定，新代碼無原有設定 | 生效：包含 meta、site、messages、about、aiReadableContent。省略欄位使用合併及回退規則；不能用空物件清除已有語言                                             | locales: { 'zh-hant': { meta: { enabled: false } } } |
 
-語言鍵不等於選單名稱或 hreflang。實作不會自動把 EN 轉成 en，或將 zh-CN 目錄變成 zh；建議目錄、設定和生成指令統一使用小寫代碼，例如 zh、en、pt-br、zh-hant。內容專案產生工具接受兩至三位字母、可帶一個連字號分段的代碼；執行時語言正規化不是完整的語言代碼或路徑合法性驗證器，不要填寫路徑或任意標點。
+語言鍵不等於選單名稱或 hreflang。實作不會自動把 EN 轉成 en，或將 zh-Hant 目錄變成 zh-hant；建議目錄、設定和生成指令統一使用小寫代碼，例如 en、pt-br、zh-hant。內容專案產生工具接受兩至三位字母、可帶一個連字號分段的代碼；執行時語言正規化不是完整的語言代碼或路徑合法性驗證器，不要填寫路徑或任意標點。
 
 預設語言如果沒有登記，正規化會補入一個以代碼為 label 的設定；這不能代替準備對應內容和翻譯。修改 defaultLocale 不會把已有檔案移動到新語言目錄。
 
 ### 內建語言的實際預設值
 
-下面是未覆寫設定時的有效中繼資料：九種語言都啟用，預設語言 en 的回退為空，其他語言回退 en。順序沿用設定物件登記順序，不按 meta.label 排序；也沒有單獨的語言選單排序欄位。
+下面是未覆寫設定時的有效中繼資料：八種語言都啟用，預設語言 en 的回退為空，其他語言回退 en。順序沿用設定物件登記順序，不按 meta.label 排序；也沒有單獨的語言選單排序欄位。
 
 | 代碼      | meta.label         | meta.hreflang | meta.ogLocale | 有效 enabled | 有效 fallback |
 | --------- | ------------------ | ------------- | ------------- | ------------ | ------------- |
@@ -36,7 +36,6 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `ja`      | 日本語             | `ja`          | `ja_JP`       | true         | `["en"]`      |
 | `ko`      | 한국어             | `ko`          | `ko_KR`       | true         | `["en"]`      |
 | `es`      | Español            | `es`          | `es_ES`       | true         | `["en"]`      |
-| `zh`      | 简体中文           | `zh-CN`       | `zh_CN`       | true         | `["en"]`      |
 | `pt-br`   | Português (Brasil) | `pt-BR`       | `pt_BR`       | true         | `["en"]`      |
 | `de`      | Deutsch            | `de`          | `de_DE`       | true         | `["en"]`      |
 | `ru`      | Русский            | `ru`          | `ru_RU`       | true         | `["en"]`      |
@@ -44,17 +43,18 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 <a id="meta"></a>
 
-## `i18n.locales.<locale>.meta`：五個中繼資料欄位
+## `i18n.locales.<locale>.meta`
 
 以下相對欄位均位於 meta 內；對內建語言的具體預設值見上表。新增語言省略欄位時的正規化規則列在下表。設定輸入支援部分覆寫，型別說明不表示所有欄位每次都必須重寫。
 
-| 相對路徑      | 型別 / 新語言省略時                                   | 狀態、作用與限制                                                                                                                       | 範例值       |
-| ------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| meta.label    | string / 語言代碼                                     | 生效：語言選單顯示名稱；空字串也回退代碼，純空白不做 trim。不會重新命名目錄或網址                                                      | 'Français'   |
-| meta.hreflang | string，可省略 / 語言代碼                             | 生效：標準頁面 html lang、hreflang 與部分結構化資料的語言值；不改變路徑鍵。空字串回退代碼，不做格式驗證                                | 'fr'         |
-| meta.ogLocale | string，可省略 / 未設定                               | 條件生效：Open Graph 語言及可用的 alternate 中繼資訊；未設定或空字串不輸出對應標籤，不自動推導地區代碼。內建語言覆寫為空字串可清除原值 | 'fr_FR'      |
-| meta.enabled  | boolean，可省略 / true                                | 生效：非預設語言只有 false 才關閉，預設語言無論此值如何都啟用。影響標準語言頁面和選單，不刪除檔案或自訂頁面，不是存取權限控制          | false        |
-| meta.fallback | string[]，可省略 / 非預設語言補預設語言，預設語言為空 | 生效：設定解析的直接回退鏈。陣列整體替換；過濾自身、重複項、空字串及未登記語言。非預設語言最終總會補上預設語言                         | ['zh', 'en'] |
+| 相對路徑      | 型別 / 新語言省略時                                   | 狀態、作用與限制                                                                                                                       | 範例值            |
+| ------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| meta.label    | string / 語言代碼                                     | 生效：語言選單顯示名稱；空字串也回退代碼，純空白不做 trim。不會重新命名目錄或網址                                                      | 'Français'        |
+| meta.hreflang | string，可省略 / 語言代碼                             | 生效：標準頁面 html lang、hreflang 與部分結構化資料的語言值；不改變路徑鍵。空字串回退代碼，不做格式驗證                                | 'fr'              |
+| meta.ogLocale | string，可省略 / 未設定                               | 條件生效：Open Graph 語言及可用的 alternate 中繼資訊；未設定或空字串不輸出對應標籤，不自動推導地區代碼。內建語言覆寫為空字串可清除原值 | 'fr_FR'           |
+| meta.giscus   | string                                                | Giscus                                                                                                                                 | zh-TW             |
+| meta.enabled  | boolean，可省略 / true                                | 生效：非預設語言只有 false 才關閉，預設語言無論此值如何都啟用。影響標準語言頁面和選單，不刪除檔案或自訂頁面，不是存取權限控制          | false             |
+| meta.fallback | string[]，可省略 / 非預設語言補預設語言，預設語言為空 | 生效：設定解析的直接回退鏈。陣列整體替換；過濾自身、重複項、空字串及未登記語言。非預設語言最終總會補上預設語言                         | ['zh-hant', 'en'] |
 
 hreflang 和 ogLocale 是不同欄位，不要用它們替代語言鍵。填寫自訂語言時主題不會自動保證這些中繼資訊符合某個地區的慣例；使用與你實際內容匹配的語言值。
 
@@ -76,7 +76,7 @@ hreflang 和 ogLocale 是不同欄位，不要用它們替代語言鍵。填寫�
 | /en/blog/         | 英文列表                 | 英文列表                 |
 | /en/blog/my-post/ | 英文文章                 | 英文文章                 |
 | /en/about/        | 英文 About（功能開啟時） | 英文 About（功能開啟時） |
-| /zh/              | 中文首頁（語言開啟時）   | 中文首頁（語言開啟時）   |
+| /zh-hant/         | 中文首頁（語言開啟時）   | 中文首頁（語言開啟時）   |
 
 根首頁與語言首頁之間使用 meta refresh 的靜態跳轉頁，帶 canonical 和 noindex；不是執行時根據訪客位置選擇語言，也不是主題設定的一條伺服器 301。內部語言路徑工具通常仍生成 `/<locale>/.../`；是否轉到根首頁由具體入口處理。
 
@@ -102,7 +102,6 @@ hreflang 和 ogLocale 是不同欄位，不要用它們替代語言鍵。填寫�
 | `ja`      | このサイトの紹介文と、読者がどんな記事を期待できるかを書いてください。                     |
 | `ko`      | 사이트 소개와 방문자가 어떤 글을 기대할 수 있는지 간단히 작성하세요.                       |
 | `es`      | Escribe una breve presentación del sitio y qué tipo de contenido encontrarán tus lectores. |
-| `zh`      | 在这里写一段站点简介，并告诉读者你将发布什么类型的内容。                                   |
 | `pt-br`   | Apresente seu site e conte o que os leitores encontrarão nos seus artigos.                 |
 | `de`      | Stelle deine Website kurz vor und beschreibe, was Leser in deinen Beiträgen erwartet.      |
 | `ru`      | Кратко представьте свой сайт и расскажите, какие статьи здесь найдут читатели.             |
@@ -112,14 +111,14 @@ hreflang 和 ogLocale 是不同欄位，不要用它們替代語言鍵。填寫�
 
 ## 回退鏈的精確順序
 
-例如目前語言 fr 的有效 meta.fallback 為 ['zh', 'en']，設定解析鏈是 fr → zh → en，直接按這個列表查找或反向合併。不會繼續展開 zh 自己的 fallback；若想使用 ja，必須直接把 ja 放入 fr 的陣列。
+例如目前語言 fr 的有效 meta.fallback 為 ['zh-hant', 'en']，設定解析鏈是 fr → zh-hant → en，直接按這個列表查找或反向合併。不會繼續展開 zh-hant 自己的 fallback；若想使用 ja，必須直接把 ja 放入 fr 的陣列。
 
 1. 沒寫 fallback 或寫 [] 時，非預設語言仍補預設語言。預設語言允許沒有回退，也可以指定其他已登記語言。
 2. 自身、重複項和未登記語言被過濾；檢查的是是否登記，不是是否啟用，因此已關閉的語言仍可參與設定回退。
 3. 非預設語言如果沒包含預設語言，末尾追加。若已明確包含，則保留它在陣列中的原位置，不會再挪到最後。
 4. 一般 messages 從內建英文起步，按有效鏈的倒序，為每個語言先合併內建包，再合併該語言個人覆寫。因此目前語言的內建翻譯也可能覆寫回退語言的個人文字。
 
-例如 en 的 nav.home 改成 'Start'，不會讓內建 zh 的簡體中文預設「首页」自動變成 'Start'。要改中文，直接覆寫 zh.messages.nav.home。新增沒有內建包的語言，則可從回退語言補介面文字，但不會自動得到完整的該語言譯文。
+例如 en 的 nav.home 改成 'Start'，不會讓內建 zh-hant 的繁體中文預設「首頁」自動變成 'Start'。要改中文，直接覆寫 locales['zh-hant'].messages.nav.home。新增沒有內建包的語言，則可從回退語言補介面文字，但不會自動得到完整的該語言譯文。
 
 不同內容不共用同一種回退算法：
 
@@ -141,10 +140,10 @@ hreflang 和 ogLocale 是不同欄位，不要用它們替代語言鍵。填寫�
 
 這些是 `i18n.locales.<locale>.messages` 下的欄位，均為 string，可省略，按一般文字鏈解析。在地化 siteTitle 目前不改變標準網站身分，其型別、預設值與未使用狀態統一見[網站字典](/zh-hant/blog/config-site-chrome/#legacy-site-title)。
 
-| 相對欄位        | 簡體中文 / 英文預設值                                                                            | 狀態、作用與限制                                                                    | 範例值                 |
-| --------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ---------------------- |
-| langLabel       | 语言 / Language                                                                                  | 生效：公共語言選擇器的提示和無障礙文字，不是每種語言的選項名。選項名使用 meta.label | '選擇語言'             |
-| siteDescription | 电影感网页界面与 AI 时代工程实践文章。 / Cinematic web interfaces and AI-era engineering essays. | 條件生效：首頁中繼描述，不是可見介紹或所有頁面通用描述；其余頁有自己的描述來源      | '我的專案與學習筆記。' |
+| 相對欄位        | 繁體中文 / 英文預設值                                                                          | 狀態、作用與限制                                                                    | 範例值                 |
+| --------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------- |
+| langLabel       | 語言 / Language                                                                                | 生效：公共語言選擇器的提示和無障礙文字，不是每種語言的選項名。選項名使用 meta.label | '選擇語言'             |
+| siteDescription | 電影感網頁介面與 AI 時代的工程筆記。 / Cinematic web interfaces and AI-era engineering essays. | 條件生效：首頁中繼描述，不是可見介紹或所有頁面通用描述；其餘頁有自己的描述來源      | '我的專案與學習筆記。' |
 
 功能模組內部文字請進入已有字典；沒有消費位置的欄位不會因為出現在型別裡就生效。評論 iframe 的語言還受 theme.comments.lang 影響，預設固定英文；詳見[評論字典](/zh-hant/blog/config-comments/#appearance)。
 
@@ -166,10 +165,10 @@ hreflang 和 ogLocale 是不同欄位，不要用它們替代語言鍵。填寫�
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'always' },
   locales: {
-    zh: { meta: { enabled: true, label: '中文' } },
+    'zh-hant': { meta: { enabled: true, label: '中文' } },
     en: { meta: { enabled: false } },
     ja: { meta: { enabled: false } },
     ko: { meta: { enabled: false } },
@@ -177,12 +176,11 @@ i18n: {
     'pt-br': { meta: { enabled: false } },
     de: { meta: { enabled: false } },
     ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
   },
 },
 ```
 
-預設語言 zh 無法被關閉；關閉英文頁面後，其登記設定仍可以參與回退。若想使用根路徑首頁，把此範例中的 always 改成 never，文章仍在 /zh/blog/.../。
+預設語言 zh-hant 無法被關閉；關閉英文頁面後，其登記設定仍可以參與回退。若想使用根路徑首頁，把此範例中的 always 改成 never，文章仍在 /zh-hant/blog/.../。
 
 ### 添加法語，並補自己的介面文字
 
@@ -195,7 +193,7 @@ i18n: {
         hreflang: 'fr',
         ogLocale: 'fr_FR',
         enabled: true,
-        fallback: ['zh', 'en'],
+        fallback: ['zh-hant', 'en'],
       },
       site: {
         homeTitle: 'Mon blog',

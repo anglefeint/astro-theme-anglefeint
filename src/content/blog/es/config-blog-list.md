@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 
 [Vuelve al índice](/es/blog/config-reference/). Esta página cubre archivo de blog, directorio y listas de etiquetas y paginación compartida. Sigue el código actual; cantidades y colores del demo no son valores predeterminados.
 
-El blog chino está en `/zh/blog/`, segunda página `/zh/blog/2/` y etiquetas `/zh/tags/`. Usa enlaces generados para etiquetas. Sustituye zh para otro idioma; la dirección de inicio predeterminada no quita prefijos de estas rutas.
+El blog chino está en `/zh-hant/blog/`, segunda página `/zh-hant/blog/2/` y etiquetas `/zh-hant/tags/`. Usa enlaces generados para etiquetas. Sustituye zh-hant para otro idioma; la dirección de inicio predeterminada no quita prefijos de estas rutas.
 
 [Dónde editar la configuración](/es/blog/config-reference/#settings-files)
 
@@ -173,14 +173,14 @@ Para estilo básico, combina `theme: { pagination: { style: { enabled: false } }
 
 <a id="archive-messages"></a>
 
-Prefijo completo `i18n.locales.<locale>.messages.blog`. Cada campo es sustitución `string` opcional, visible según uso de título/aviso/control. Se resuelve con textos integrados/respaldo. Solo se muestran chino simplificado e inglés; otros tienen sus valores.
+Prefijo completo `i18n.locales.<locale>.messages.blog`. Cada campo es sustitución `string` opcional, visible según uso de título/aviso/control. Se resuelve con textos integrados/respaldo. Solo se muestran chino tradicional e inglés; otros tienen sus valores.
 
-| Campo                | Predeterminado chino simplificado / inglés                                                                       | Función y límites                                                                                                          |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `title`              | 博客 / Blog                                                                                                      | Título de la primera página del blog y encabezado oculto de la sección                                                     |
-| `pageTitle`          | 博客 - 第 / Blog - Page                                                                                          | Prefijo de título de páginas posteriores de blog/etiquetas; añade número, sin procesar marcadores personalizados           |
-| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metadescripción de la primera página del blog y del directorio de etiquetas                                                |
-| `pageDescription`    | 博客归档页 / Blog archive page                                                                                   | Prefijo de metadescripción posterior; añade número y punto. No se usa en el mismo lugar de listas de artículos de etiqueta |
+| Campo                | Predeterminado chino tradicional / inglés                                                               | Función y límites                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `title`              | 博客 / Blog                                                                                             | Título de la primera página del blog y encabezado oculto de la sección                                                     |
+| `pageTitle`          | 博客 - 第 / Blog - Page                                                                                 | Prefijo de título de páginas posteriores de blog/etiquetas; añade número, sin procesar marcadores personalizados           |
+| `archiveDescription` | 關於 AI、網頁工程與系統架構的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metadescripción de la primera página del blog y del directorio de etiquetas                                                |
+| `pageDescription`    | 文章彙整頁 / Blog archive page                                                                          | Prefijo de metadescripción posterior; añade número y punto. No se usa en el mismo lugar de listas de artículos de etiqueta |
 
 ```ts
 i18n: {
@@ -203,14 +203,14 @@ i18n: {
 
 Los campos de paginación comparten prefijo y tipo:
 
-| Campo            | Predeterminado chino simplificado / inglés | Función y límites                                               |
-| ---------------- | ------------------------------------------ | --------------------------------------------------------------- |
-| `previous`       | 上一页 / Previous                          | Texto y nombre accesible de anterior; no está en primera página |
-| `next`           | 下一页 / Next                              | Texto y nombre accesible de siguiente; no está en última        |
-| `paginationAria` | 分页导航 / Pagination                      | Nombre accesible de nav, no otro título visible                 |
-| `jumpTo`         | 跳转到页 / Jump to page                    | Texto junto al número; aparece si cumple condiciones            |
-| `jumpInputLabel` | 页码 / Page number                         | Etiqueta accesible oculta; no cambia formato                    |
-| `jumpGo`         | 跳转 / Go                                  | Texto de envío, no cambia ruta destino                          |
+| Campo            | Predeterminado chino tradicional / inglés | Función y límites                                               |
+| ---------------- | ----------------------------------------- | --------------------------------------------------------------- |
+| `previous`       | 上一頁 / Previous                         | Texto y nombre accesible de anterior; no está en primera página |
+| `next`           | 下一頁 / Next                             | Texto y nombre accesible de siguiente; no está en última        |
+| `paginationAria` | 分頁導覽 / Pagination                     | Nombre accesible de nav, no otro título visible                 |
+| `jumpTo`         | 跳至頁面 / Jump to page                   | Texto junto al número; aparece si cumple condiciones            |
+| `jumpInputLabel` | 頁碼 / Page number                        | Etiqueta accesible oculta; no cambia formato                    |
+| `jumpGo`         | 前往 / Go                                 | Texto de envío, no cambia ruta destino                          |
 
 Etiquetas y Fragments los comparten. Blog añade respaldo inglés para jumpTo/jumpInputLabel/jumpGo vacíos; etiquetas pasa los valores resueltos directamente. No uses strings vacías para ocultar controles entre páginas. Usa jump.enabled y nombres accesibles significativos.
 
@@ -239,12 +239,12 @@ i18n: {
 
 También usan `i18n.locales.<locale>.messages.blog`, strings opcionales y respaldo normal. Sus zonas deben existir:
 
-| Campo         | Predeterminado chino simplificado / inglés | Función y límites                                                          |
-| ------------- | ------------------------------------------ | -------------------------------------------------------------------------- |
-| `tags`        | 标签 / Tags                                | Menú de etiquetas, título de la página del directorio y nombres accesibles |
-| `allPosts`    | 全部文章 / All posts                       | Texto para volver a todas, también en inicio; no cambia cantidad           |
-| `noTags`      | 暂无标签 / No tags yet.                    | Mensaje de directorio vacío, no blog vacío                                 |
-| `taggedPosts` | 文章 / Posts                               | Descripción de cantidad y página de etiqueta; no fija cantidad manual      |
+| Campo         | Predeterminado chino tradicional / inglés | Función y límites                                                          |
+| ------------- | ----------------------------------------- | -------------------------------------------------------------------------- |
+| `tags`        | 標籤 / Tags                               | Menú de etiquetas, título de la página del directorio y nombres accesibles |
+| `allPosts`    | 全部文章 / All posts                      | Texto para volver a todas, también en inicio; no cambia cantidad           |
+| `noTags`      | 目前沒有標籤。 / No tags yet.             | Mensaje de directorio vacío, no blog vacío                                 |
+| `taggedPosts` | 文章 / Posts                              | Descripción de cantidad y página de etiqueta; no fija cantidad manual      |
 
 ```ts
 i18n: {

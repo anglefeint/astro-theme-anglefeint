@@ -4,7 +4,7 @@ title: 'Referência de configuração: onde alterar o que preciso?'
 subtitle: 'Índice de campos por página, função e caminho'
 description: 'Entrada dos dicionários de configuração, caminhos completos, estados de suporte e regras de mescla.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -21,7 +21,7 @@ Os exemplos mostram os caminhos completos. Edite apenas os campos necessários d
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
-- `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
+- `i18n.locales.<code>` → `src/settings/locales/<code>.json`
 - `aiReadableContent` → `src/site.config.ts`
 
 ## Night Express
@@ -69,7 +69,7 @@ Cada campo tem uma referência principal; outros módulos apontam para ela. Por 
 
 ## Encontrar pelo caminho completo
 
-O índice segue os tipos públicos atuais, incluindo campos não usados. Abra a referência principal; diferenças entre páginas são explicadas por links nos módulos. `<locale>` é placeholder: substitua por zh, en ou outro código real. Frontmatter é listado separadamente de site.config.
+O índice segue os tipos públicos atuais, incluindo campos não usados. Abra a referência principal; diferenças entre páginas são explicadas por links nos módulos. `<locale>` é placeholder: substitua por zh-hant, en ou outro código real. Frontmatter é listado separadamente de site.config.
 
 | Caminho completo                                                     | Referência                                                                                   |
 | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |

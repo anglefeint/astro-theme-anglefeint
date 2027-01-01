@@ -14,7 +14,7 @@ Anglefeint 使用 Giscus 提供評論，預設關閉。文章和碎片可以分�
 
 ## 1. 準備 GitHub 儲存庫和分類
 
-打開 [Giscus 中文設定頁](https://giscus.app/zh-CN)，按頁面檢查並設定：
+打開 [Giscus 中文設定頁](https://giscus.app/zh-TW)，按頁面檢查並設定：
 
 1. 使用自己的公開 GitHub 儲存庫作為評論存放位置，可以是部落格儲存庫，也可以是單獨的評論儲存庫。
 2. 在儲存庫中啟用 Discussions。
@@ -32,7 +32,7 @@ Anglefeint 使用 Giscus 提供評論，預設關閉。文章和碎片可以分�
 
 不要將範例 ID、儲存庫網址或自己的用戶名當作實際 ID。分類不一定叫 Announcements，應該使用你實際選擇的名稱和對應 ID。無需安裝 Giscus npm 包，也不需要額外填寫 GitHub token 或密碼。
 
-評論是外部服務：頁面需要能連線 Giscus 和 GitHub。訪客發表評論需要 GitHub 授權，也可以直接在對應的 GitHub Discussion 中參與；主題本身不提供匿名留言系統。具體外部服務行為以 [Giscus 官方說明](https://giscus.app/zh-CN)為準。
+評論是外部服務：頁面需要能連線 Giscus 和 GitHub。訪客發表評論需要 GitHub 授權，也可以直接在對應的 GitHub Discussion 中參與；主題本身不提供匿名留言系統。具體外部服務行為以 [Giscus 官方說明](https://giscus.app/zh-TW)為準。
 
 ## 2. 先開啟一般文章評論
 
@@ -53,11 +53,11 @@ comments: {
 
 替換帳號、儲存庫、分類和兩個 ID 佔位值。已有 `theme` 或 `comments` 時直接修改其中的欄位，保留其他設定，不要重複建立同名物件。
 
-這個例子開啟文章評論，按文章網址的路徑關聯討論。`/zh/blog/my-first-post/` 與 `/en/blog/my-first-post/` 是不同路徑，預設不會自動共用同一討論。跨語言共享預設 `false`；如果之前已經開啟過它，需要按後文說明還原對應映射，不能只改這一段範例。
+這個例子開啟文章評論，按文章網址的路徑關聯討論。`/zh-hant/blog/my-first-post/` 與 `/en/blog/my-first-post/` 是不同路徑，預設不會自動共用同一討論。跨語言共享預設 `false`；如果之前已經開啟過它，需要按後文說明還原對應映射，不能只改這一段範例。
 
 文章頁只有啟用評論且四個儲存庫／分類欄位齊備時，才輸出評論組件。缺少這些欄位時可能沒有評論區域；填寫佔位值通常只能通過本機非空檢查，不能證明遠程儲存庫已設定成功。目前沒有單篇文章的 frontmatter 評論開關，不能靠 `comments: false` 只關閉某一篇。
 
-範例中的 `lang: ''` 讓評論介面跟隨文章語言。主題預設其實是固定 `lang: 'en'`，所以希望跟隨頁面時要明確清空；其中 `zh` 映射為 `zh-CN`、`zh-hant` 為 `zh-TW`、`pt-br` 為 `pt`。它只改變介面文字，不翻譯訪客評論。
+範例中的 `lang: ''` 讓評論介面跟隨文章語言。主題預設其實是固定 `lang: 'en'`，所以希望跟隨頁面時要明確清空；其中 `zh-hant` 為 `zh-TW`、`pt-br` 為 `pt`。它只改變介面文字，不翻譯訪客評論。
 
 ## 3. 確認評論真的連線成功
 
@@ -114,7 +114,7 @@ comments: {
 
 共享模式要求 specific、空 term、空 number 和字串 `'1'` 的 strict。空 term 在這裡是有意的：文章頁會用完整、不含語言目錄的 slug 填入它，而不是讓所有文章使用一個固定詞。
 
-例如 `src/content/blog/zh/my-first-post.md` 與 `src/content/blog/en/my-first-post.md` 都使用 `my-first-post`；嵌套內容 `guides/setup` 與 `other/setup` 保留完整路徑，仍是不同討論。譯文必須保持相同 slug，不靠標題或內文相似度識別。
+例如 `src/content/blog/zh-hant/my-first-post.md` 與 `src/content/blog/en/my-first-post.md` 都使用 `my-first-post`；嵌套內容 `guides/setup` 與 `other/setup` 保留完整路徑，仍是不同討論。譯文必須保持相同 slug，不靠標題或內文相似度識別。
 
 開啟共享且啟用文章評論後，錯誤 mapping、非空 term／number 或不為 `'1'` 的 strict 會明確報錯。一般包路由會提供文章 slug；自訂呼叫 BlogPost 的頁面也必須提供有效 articleSlug。語言介面仍由 lang 決定，不會自動翻譯評論內文。
 
@@ -177,7 +177,7 @@ comments: {
 | 出現遠程錯誤或持續載入   | 是否使用真實 ID、儲存庫公開、Discussions 開啟、應用獲得該儲存庫權限，分類是否匹配，以及網路或攔截器是否阻止請求 |
 | 不同文章顯示同一討論     | 是否用了全域固定 term／number，是否缺少正確的共享模式設定；同時檢查 Giscus 的實際匹配結果                       |
 | 譯文沒有共享             | shareAcrossLocales 是否開啟、slug 是否相同、共享映射約束是否滿足                                                |
-| 切換映射後“评论消失”     | 先到 GitHub 檢視舊討論是否仍在；不要反復改標題、ID 或刪除討論嘗試還原                                           |
+| 切換映射後“留言消失”     | 先到 GitHub 檢視舊討論是否仍在；不要反復改標題、ID 或刪除討論嘗試還原                                           |
 | 評論介面一直是英文       | 文章 lang 預設 en，需要跟隨頁面時設為 `''`；這不會翻譯訪客留言                                                  |
 | 本機已修改，線上沒變化   | 是否重新建置並部署，線上頁面是否仍使用舊設定                                                                    |
 

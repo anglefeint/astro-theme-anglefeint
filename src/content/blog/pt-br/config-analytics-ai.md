@@ -8,7 +8,7 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
 
-As expressões chinesas nos exemplos de `locales.zh` são intencionais: mostram como personalizar o conteúdo em chinês sem alterar os outros idiomas. Os valores padrão em chinês/inglês nas tabelas são citações do tema, não traduções pendentes.
+As expressões chinesas nos exemplos de `locales.zh-hant` são intencionais: mostram como personalizar o conteúdo em chinês sem alterar os outros idiomas. Os valores padrão em chinês/inglês nas tabelas são citações do tema, não traduções pendentes.
 
 Para publicar pela primeira vez, leia o [guia de implantação](/pt-br/blog/starter-guide-deployment/), que apresenta a obtenção do ID de estatísticas e o uso dos textos públicos. Veja o arquivo de configuração em [instalação e informações do site](/pt-br/blog/starter-guide-1-configure-your-site/) e outros módulos no [índice de configuração](/pt-br/blog/config-reference/).
 
@@ -76,11 +76,11 @@ notes preserva texto, formatação e exemplos de código Markdown. Destinos enco
 
 A base de resolução é a **URL pública raiz do site, incluindo o base do Astro**, e não a publicação atual nem a pasta do idioma. Por exemplo, com https://example.com/project/ como raiz:
 
-| href ou destino Markdown configurado | Resultado                            |
-| ------------------------------------ | ------------------------------------ |
-| zh/blog/                             | https://example.com/project/zh/blog/ |
-| /zh/blog/                            | https://example.com/zh/blog/         |
-| https://docs.example.com/guide/      | Mantém a URL externa                 |
+| href ou destino Markdown configurado | Resultado                                 |
+| ------------------------------------ | ----------------------------------------- |
+| zh-hant/blog/                        | https://example.com/project/zh-hant/blog/ |
+| /zh-hant/blog/                       | https://example.com/zh-hant/blog/         |
+| https://docs.example.com/guide/      | Mantém a URL externa                      |
 
 Em implantação num subcaminho, um / inicial resolve a partir da raiz do domínio e não mantém /project/ automaticamente. Esta regra difere dos componentes como música, que acrescentam BASE_URL a caminhos raiz. Não misture as regras. mailto:, tel:, file: e javascript: não são aceitos nesses links extras. Links de contato normais do corpo têm regras próprias de exportação, sem implicar os mesmos protocolos aqui.
 
@@ -106,16 +106,16 @@ O prefixo completo é `i18n.locales.<locale>.aiReadableContent`, também Machine
 | notes          | string, opcional / herda notes global                            | Condicional: complemento público do idioma. String vazia ou só espaços limpa explicitamente, sem fallback para outro idioma | 'O conteúdo em chinês é atualizado continuamente.' |
 | links          | { label: string; href: string }[], opcional / herda links global | Condicional: substitui todo o array; [] limpa explicitamente, sem acrescentar à lista global                                | []                                                 |
 | links[].label  | string, obrigatório / nenhum                                     | Obrigatório em itens personalizados; mesmas regras globais de validação e escape                                            | 'Artigos em chinês'                                |
-| links[].href   | string, obrigatório / nenhum                                     | Obrigatório em itens personalizados; continua resolvendo contra a raiz pública, não a pasta do idioma                       | 'zh/blog/'                                         |
+| links[].href   | string, obrigatório / nenhum                                     | Obrigatório em itens personalizados; continua resolvendo contra a raiz pública, não a pasta do idioma                       | 'zh-hant/blog/'                                    |
 
 Por exemplo, altere apenas as notas em chinês e oculte os links adicionais desse idioma:
 
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容持续更新。',
+        notes: '中文內容持續更新。',
         links: [],
       },
     },

@@ -29,7 +29,7 @@ fragments: {
 | `theme.fragments.pageSize`         | 기본 `20`입니다. 페이지당 개수이며 1–100 정수여야 합니다. 블로그 페이지당 글 수와는 독립적입니다.                    |
 | `theme.fragments.comments.enabled` | 기본 `false`입니다. Fragment 댓글 팝업을 켜며 아래의 Giscus 저장소 설정도 필요합니다.                                |
 
-로컬에서 `npm run dev`를 실행하고 터미널 주소 아래의 `/<locale>/fragments/`를 여세요. 예를 들어 `/en/fragments/`, `/zh/fragments/`이며 해당 언어가 프로젝트에서 활성화되어 있어야 합니다. 콘텐츠가 없으면 빈 목록을 표시하며 페이지 파일을 먼저 만들 필요는 없습니다. Fragments를 끄면 목록을 생성하지 않고 홈 입구도 숨기지만 Markdown 파일은 삭제하지 않습니다.
+로컬에서 `npm run dev`를 실행하고 터미널 주소 아래의 `/<locale>/fragments/`를 여세요. 예를 들어 `/en/fragments/`, `/zh-hant/fragments/`이며 해당 언어가 프로젝트에서 활성화되어 있어야 합니다. 콘텐츠가 없으면 빈 목록을 표시하며 페이지 파일을 먼저 만들 필요는 없습니다. Fragments를 끄면 목록을 생성하지 않고 홈 입구도 숨기지만 Markdown 파일은 삭제하지 않습니다.
 
 ## 2. 기본 흐름으로 Fragment 만들기
 
@@ -41,7 +41,7 @@ fragments: {
 npm run new-fragment
 ```
 
-`--locales`나 `ANGLEFEINT_LOCALES`를 지정하지 않으면 모든 활성 언어에 같은 Fragment의 뼈대를 만듭니다. 초기 설정에서는 아홉 개를 만듭니다. 파일은 `src/content/fragments/<locale>/`에 있으며 같은 호출에서 ID와 게시 시간을 공유하지만 자동 번역하지는 않습니다. 터미널이 실제 경로를 출력합니다. 파일 이름은 `2026-11-13-q8Lm3XzP.md`처럼 UTC 날짜와 무작위 ID를 포함합니다. 이 예시 이름으로 직접 만들지 말고 방금 생성된 파일을 여세요.
+`--locales`나 `ANGLEFEINT_LOCALES`를 지정하지 않으면 모든 활성 언어에 같은 Fragment의 뼈대를 만듭니다. 초기 설정에서는 여덟 개를 만듭니다. 파일은 `src/content/fragments/<locale>/`에 있으며 같은 호출에서 ID와 게시 시간을 공유하지만 자동 번역하지는 않습니다. 터미널이 실제 경로를 출력합니다. 파일 이름은 `2026-11-13-q8Lm3XzP.md`처럼 UTC 날짜와 무작위 ID를 포함합니다. 이 예시 이름으로 직접 만들지 말고 방금 생성된 파일을 여세요.
 
 한국어로만 새 Fragment를 만들려면 기본 명령 대신 아래 명령을 사용하세요.
 
@@ -49,7 +49,7 @@ npm run new-fragment
 npm run new-fragment -- --locales ko
 ```
 
-여러 언어는 `--locales en,zh`처럼 쉼표로 구분하세요. 이 옵션은 언어를 활성화하지 않습니다. 공개하기 전에 미완성 번역 파일을 Fragment 콘텐츠 디렉터리 밖으로 옮기세요.
+여러 언어는 `--locales en,zh-hant`처럼 쉼표로 구분하세요. 이 옵션은 언어를 활성화하지 않습니다. 공개하기 전에 미완성 번역 파일을 Fragment 콘텐츠 디렉터리 밖으로 옮기세요.
 
 ## 3. 임시 본문을 바꾸고 ID 유지하기
 
@@ -119,15 +119,15 @@ Fragments가 활성화되고 현재 언어에 콘텐츠가 있으면 홈페이�
 
 ## 7. 같은 Fragment의 번역 추가하기
 
-중국어 간체와 영어 뼈대만 준비하려면 앞의 기본 명령 대신 다음을 사용하세요.
+중국어 번체와 영어 뼈대만 준비하려면 앞의 기본 명령 대신 다음을 사용하세요.
 
 ```bash
-npm run new-fragment -- --locales zh,en
+npm run new-fragment -- --locales zh-hant,en
 ```
 
 같은 명령으로 만든 각 언어 파일은 ID와 타임스탬프를 공유하며 본문은 직접 번역해야 합니다. `--locales`는 생성할 파일만 선택하며 언어를 활성화하지 않습니다. 우선순위는 `--locales` → `ANGLEFEINT_LOCALES` 환경변수 → 프로젝트 활성 언어이며 매개변수를 생략해도 자동 번역 기능은 없습니다.
 
-나중에 기존 중국어 간체 Fragment의 영어 번역을 추가하려면 원래 파일을 `src/content/fragments/en/`에 복사하고 `id`, `pubDate`를 유지한 뒤 제목과 본문을 번역하세요. 같은 내용의 번역을 추가하려고 생성 명령을 다시 실행하면 다른 ID를 할당합니다. 같은 Fragment의 번역은 언어 간 ID를 공유할 수 있지만 같은 언어에 같은 ID 파일 두 개를 두면 안 됩니다.
+나중에 기존 중국어 번체 Fragment의 영어 번역을 추가하려면 원래 파일을 `src/content/fragments/en/`에 복사하고 `id`, `pubDate`를 유지한 뒤 제목과 본문을 번역하세요. 같은 내용의 번역을 추가하려고 생성 명령을 다시 실행하면 다른 ID를 할당합니다. 같은 Fragment의 번역은 언어 간 ID를 공유할 수 있지만 같은 언어에 같은 ID 파일 두 개를 두면 안 됩니다.
 
 같은 ID의 번역은 Fragment 댓글을 공유합니다. 다른 ID는 문구나 파일 이름이 같아도 자동 연결하지 않습니다.
 
@@ -170,7 +170,7 @@ npm run preview
 
 doctor는 로컬 이미지 준비, 검사, 빌드를 포함하므로 성공 직후 build를 반복할 필요는 없습니다. 빌드 뒤 preview에서 공유 위치 이동과 이미지를 확인하고 댓글을 설정했다면 팝업도 확인하세요. 미리보기는 사이트를 게시하지 않습니다. 갱신된 정적 산출물을 다시 배포해야 온라인 콘텐츠가 바뀝니다.
 
-개별 Fragment는 기본적으로 사이트 검색에 포함됩니다. 글 RSS에서는 제외됩니다. 빌드 시 언어별 `/zh/fragments/index.md`를 만들며 다른 언어는 `zh`를 바꿉니다. 해당 언어의 공개 Fragments를 합치고 ID, 시간, 본문, 안정적 링크를 유지하며 AI 읽기용 인덱스에도 포함합니다. 공개 출력이며 비공개 백업은 아닙니다. 댓글은 포함하지 않습니다.
+개별 Fragment는 기본적으로 사이트 검색에 포함됩니다. 글 RSS에서는 제외됩니다. 빌드 시 언어별 `/zh-hant/fragments/index.md`를 만들며 다른 언어는 `zh-hant`를 바꿉니다. 해당 언어의 공개 Fragments를 합치고 ID, 시간, 본문, 안정적 링크를 유지하며 AI 읽기용 인덱스에도 포함합니다. 공개 출력이며 비공개 백업은 아닙니다. 댓글은 포함하지 않습니다.
 
 - 목록이 없음: fragments 스위치와 대상 언어의 활성 여부를 확인하세요.
 - 홈에 아바타가 없음: 현재 언어에 실제 Fragment가 있는지 확인하세요. 다른 언어의 콘텐츠만으로는 충분하지 않습니다.

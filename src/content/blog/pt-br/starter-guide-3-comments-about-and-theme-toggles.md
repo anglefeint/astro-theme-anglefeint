@@ -224,7 +224,7 @@ Para apresentar projetos separadamente, execute na raiz:
 npm run new-page -- projects
 ```
 
-O comando cria `src/pages/[lang]/projects.astro`, com layout `base` por padrão, e gera `/<locale>/projects/` para os idiomas ativos, como `/en/projects/` ou `/zh/projects/`. Edite o arquivo Astro para preencher o corpo. Ele não traduz nem acrescenta uma entrada ao menu automaticamente. Ofereça um link no conteúdo ou em links do rodapé.
+O comando cria `src/pages/[lang]/projects.astro`, com layout `base` por padrão, e gera `/<locale>/projects/` para os idiomas ativos, como `/en/projects/` ou `/zh-hant/projects/`. Edite o arquivo Astro para preencher o corpo. Ele não traduz nem acrescenta uma entrada ao menu automaticamente. Ofereça um link no conteúdo ou em links do rodapé.
 
 Use `--theme` quando quiser um estilo específico. Por exemplo, `npm run new-page -- portfolio --theme cyber` cria outra página Cyberpunk. As opções `base`, `ai`, `cyber`, `hacker` e `matrix` alteram o layout daquela página, não as quatro atmosferas globais. Use letras inglesas minúsculas, números e hífens no slug; caminhos aninhados como `projects/labs` são aceitos. Evite rotas padrão do pacote. Arquivos existentes geram erro: não execute as cinco variantes de tema para o mesmo caminho.
 

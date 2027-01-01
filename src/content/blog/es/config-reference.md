@@ -4,7 +4,7 @@ title: 'Diccionario de configuración: ¿dónde cambio lo que necesito?'
 subtitle: 'Entrada por página, función y ruta completa'
 description: 'Índice de módulos de configuración, rutas completas, estados de los campos y reglas de combinación.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -21,7 +21,7 @@ Los ejemplos muestran rutas completas. Edita solo los campos necesarios del obje
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
-- `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
+- `i18n.locales.<code>` → `src/settings/locales/<code>.json`
 - `aiReadableContent` → `src/site.config.ts`
 
 ## Night Express
@@ -69,7 +69,7 @@ Cada campo tiene una explicación principal; los demás módulos enlazan a ella.
 
 ## Buscar por ruta completa
 
-El índice sigue los tipos públicos actuales e incluye campos sin uso. Abre su explicación principal; las diferencias entre páginas se enlazan desde cada módulo. `<locale>` es un marcador para un código real como zh o en. El frontmatter de artículos se enumera aparte, sin mezclarlo con site.config.
+El índice sigue los tipos públicos actuales e incluye campos sin uso. Abre su explicación principal; las diferencias entre páginas se enlazan desde cada módulo. `<locale>` es un marcador para un código real como zh-hant o en. El frontmatter de artículos se enumera aparte, sin mezclarlo con site.config.
 
 | Ruta completa                                                        | Referencia                                                                                |
 | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |

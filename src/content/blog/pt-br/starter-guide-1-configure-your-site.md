@@ -4,7 +4,7 @@ title: 'Guia 1: instalar o blog e colocar suas informações'
 subtitle: 'Execute o blog localmente, personalize suas informações e crie artigos pelo fluxo padrão; ajuste idiomas e textos quando precisar.'
 description: 'Da instalação e das informações pessoais à criação padrão e verificação local, com opções de idiomas e instruções para atualizar projetos existentes.'
 pubDate: '2026-03-07'
-updatedDate: '2026-12-24'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -78,24 +78,30 @@ Cada campo controla:
 
 ### Alterar os textos iniciais de um idioma quando precisar
 
-A apresentação visível e a metadescrição da página inicial são configuradas por idioma. O exemplo abaixo usa a página inicial em inglês, idioma padrão do projeto. Adicione ou mescle `i18n` no objeto existente; se ele já existir, altere apenas os campos correspondentes:
+Edite os campos existentes em `src/settings/locales/en.json` e mantenha as outras chaves.
 
-```ts
-// src/settings/locales/en.ts → en
-site: { hero: 'Notes on projects, reading and everyday life.' },
-messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
+```json
+{
+  "site": {
+    "hero": "Notes on projects, reading and everyday life."
+  },
+  "messages": {
+    "siteDescription": "Personal projects and learning notes by Lin."
+  }
+}
 ```
 
 `i18n.locales.en.site.hero` controla a apresentação visível abaixo do título principal em inglês; `messages.siteDescription` controla sua descrição SEO. Definir o primeiro como `''` limpa o texto visível sem limpar o segundo. Substitua en por outro código habilitado para alterar os textos daquele idioma. Isso não altera o idioma padrão nem traduz os demais automaticamente.
 
 O título principal usa o nome global por padrão. Para usar outro título, adicione `homeTitle` ao mesmo `en.site`, mantendo `hero`:
 
-```ts
-// src/settings/locales/en.ts → en
-site: {
-  homeTitle: "Lin's Digital Garden",
-  hero: 'Notes on projects, reading and everyday life.',
-},
+```json
+{
+  "site": {
+    "homeTitle": "Lin's Digital Garden",
+    "hero": "Notes on projects, reading and everyday life."
+  }
+}
 ```
 
 Esse `site` fica em `i18n.locales.en`, não no `site` de nível superior. `homeTitle` altera apenas o título visível da página inicial, sem substituir o nome do site no título do navegador, navegação, rodapé ou RSS. Quando ausente ou composto apenas por espaços, a resolução segue a cadeia de fallback e, por último, usa o nome global. Consulte a [referência da página inicial](/pt-br/blog/config-home/#home-title) para os detalhes.
@@ -127,9 +133,9 @@ Remova as variáveis que não precisar e centralize esses valores no arquivo de 
 
 ## 3. Manter os idiomas padrão e ajustar quando precisar
 
-A configuração inicial habilita nove idiomas: `en`, `ja`, `ko`, `es`, `zh`, `pt-br`, `de`, `ru` e `zh-hant`. O padrão é `en`. Acessar `/` redireciona para `/en/`. Ler este guia não exige mudar o blog para outro idioma nem desabilitar idiomas para escrever o primeiro artigo.
+A configuração inicial habilita oito idiomas: `en`, `ja`, `ko`, `es`, `pt-br`, `de`, `ru` e `zh-hant`. O padrão é `en`. Acessar `/` redireciona para `/en/`. Ler este guia não exige mudar o blog para outro idioma nem desabilitar idiomas para escrever o primeiro artigo.
 
-Se quiser outro idioma padrão, apenas alguns idiomas ou uma página inicial padrão diretamente em `/`, siga o [sétimo guia: receber leitores de outros idiomas](/pt-br/blog/starter-guide-languages/). São opções. Omitir um idioma da configuração não o desabilita: é preciso definir `meta.enabled: false`. O idioma padrão permanece habilitado. Desabilitar idiomas não apaga os artigos.
+Em `src/settings/locales/index.ts`, `locales` define os idiomas publicados e a ordem no menu. Remova uma chave para desativar o idioma. Guarde o JSON e os artigos para restaurá-lo. Defina `src/settings/locales/index.ts` → `defaultLocale` como um idioma registrado. [sétimo guia: receber leitores de outros idiomas](/pt-br/blog/starter-guide-languages/)
 
 Os tipos, valores padrão e endereços estão na [referência de idiomas](/pt-br/blog/config-languages/#registry). O sistema não traduz artigos nem textos iniciais. Ao seguir a criação padrão abaixo, observe quais arquivos de idioma foram gerados.
 
@@ -143,7 +149,7 @@ Crie um artigo pelo fluxo padrão:
 npm run new-post -- my-first-post
 ```
 
-Sem `--locales` nem `ANGLEFEINT_LOCALES`, o comando cria um esqueleto de mesmo nome para todos os idiomas habilitados; na configuração inicial, são nove arquivos. Ele não traduz o conteúdo e ignora arquivos existentes, sem sobrescrevê-los.
+Sem `--locales` nem `ANGLEFEINT_LOCALES`, o comando cria um esqueleto de mesmo nome para todos os idiomas habilitados; na configuração inicial, são oito arquivos. Ele não traduz o conteúdo e ignora arquivos existentes, sem sobrescrevê-los.
 
 **Ou apenas português do Brasil**
 
@@ -151,9 +157,9 @@ Sem `--locales` nem `ANGLEFEINT_LOCALES`, o comando cria um esqueleto de mesmo n
 npm run new-post -- my-first-post --locales pt-br
 ```
 
-Para vários idiomas, use uma lista como `--locales en,zh`. Essa opção não habilita idiomas.
+Para vários idiomas, use uma lista como `--locales en,zh-hant`. Essa opção não habilita idiomas.
 
-Abra `src/content/blog/<locale>/my-first-post.md` e preencha título, descrição e corpo. A URL é `/<locale>/blog/my-first-post/`. Por exemplo, o arquivo em inglês fica em en e usa `/en/blog/my-first-post/`; em chinês simplificado, fica em zh e usa `/zh/blog/my-first-post/`. Antes de publicar, mova os esqueletos incompletos e não públicos para fora da coleção. Eles não são rascunhos ocultados automaticamente.
+Abra `src/content/blog/<locale>/my-first-post.md` e preencha título, descrição e corpo. A URL é `/<locale>/blog/my-first-post/`. Por exemplo, o arquivo em inglês fica em en e usa `/en/blog/my-first-post/`; em chinês tradicional, fica em zh-hant e usa `/zh-hant/blog/my-first-post/`. Antes de publicar, mova os esqueletos incompletos e não públicos para fora da coleção. Eles não são rascunhos ocultados automaticamente.
 
 Para campos, capas, código e fórmulas, consulte [escrever artigos e gerenciar conteúdo](/pt-br/blog/starter-guide-2-languages-and-routing/).
 

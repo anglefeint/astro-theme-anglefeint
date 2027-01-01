@@ -22,9 +22,9 @@ npm run new-post -- my-first-post
 
 Wenn du diesen Befehl schon in Teil 1 ausgeführt hast, öffne die vorhandenen Dateien. Gleichnamige Dateien werden übersprungen, dein Inhalt nicht überschrieben.
 
-Ohne `--locales` oder `ANGLEFEINT_LOCALES` entsteht für jede aktivierte Sprache `src/content/blog/<Sprachcode>/my-first-post.md`. Anfangs sind neun Sprachen aktiv, daher entstehen neun Gerüste. Nach Änderungen der Sprachschalter gilt die aktuelle Aktivierungsliste. Der Text wird nicht automatisch übersetzt.
+Ohne `--locales` oder `ANGLEFEINT_LOCALES` entsteht für jede aktivierte Sprache `src/content/blog/<Sprachcode>/my-first-post.md`. Anfangs sind acht Sprachen aktiv, daher entstehen acht Gerüste. Nach Änderungen der Sprachschalter gilt die aktuelle Aktivierungsliste. Der Text wird nicht automatisch übersetzt.
 
-Bearbeite die gewünschte Sprachdatei. Ihr Pfad ist `/<Sprachcode>/blog/my-first-post/`, die Liste `/<Sprachcode>/blog/`. Der englische Beitrag unter der Standardstartseite liegt etwa unter `/en/blog/my-first-post/`, der chinesische unter `/zh/blog/my-first-post/`. Die jeweilige Sprache muss aktiv sein. Routen musst du nicht selbst anlegen.
+Bearbeite die gewünschte Sprachdatei. Ihr Pfad ist `/<Sprachcode>/blog/my-first-post/`, die Liste `/<Sprachcode>/blog/`. Der englische Beitrag unter der Standardstartseite liegt etwa unter `/en/blog/my-first-post/`, der chinesische unter `/zh-hant/blog/my-first-post/`. Die jeweilige Sprache muss aktiv sein. Routen musst du nicht selbst anlegen.
 
 `my-first-post` ist der Slug. Verwende nur englische Kleinbuchstaben, Zahlen und Bindestriche, etwa `learning-astro-1`, keine Leerzeichen, Unterstriche oder `/`. Umbenennen der Datei ändert die URL; eine Weiterleitung für alte Links entsteht nicht automatisch.
 
@@ -40,10 +40,10 @@ Wähle für einen neuen Beitrag eine Variante anstelle des Standardbefehls.
 npm run new-post -- my-first-post --locales de
 ```
 
-**Englisch und vereinfachtes Chinesisch**
+**Englisch und traditionelles Chinesisch**
 
 ```bash
-npm run new-post -- my-first-post --locales en,zh
+npm run new-post -- my-first-post --locales en,zh-hant
 ```
 
 Ohne `--locales` verwendet der Befehl die aktivierten Projektsprachen, außer `ANGLEFEINT_LOCALES` ist gesetzt. Die Reihenfolge lautet `--locales` → `ANGLEFEINT_LOCALES` → aktivierte Sprachen. Neue Dateien eines Aufrufs teilen dasselbe ausgewählte Titelbild. Vorhandene Dateien bleiben unverändert.
@@ -111,7 +111,7 @@ Ohne `toc` gilt `theme.toc.enabled` aus `src/settings/theme.ts`, standardmäßig
 
 ### Beiträge mit Tags ordnen
 
-`tags: ['astro', 'Notizen']` im frontmatter erzeugt Tag-Einträge und die Tagliste der aktuellen Sprache ohne manuelle Routen. Bei aktivierten Tags ist etwa `/zh/tags/` erreichbar.
+`tags: ['astro', 'Notizen']` im frontmatter erzeugt Tag-Einträge und die Tagliste der aktuellen Sprache ohne manuelle Routen. Bei aktivierten Tags ist etwa `/zh-hant/tags/` erreichbar.
 
 Tags unterscheiden Groß- und Kleinschreibung: `Astro` und `astro` sind verschieden. Rand-Leerraum wird entfernt und doppelte Tags eines Beitrags zählen nur einmal. Verwende die erzeugten Links; chinesische und besondere Zeichen werden stabil kodiert. Errate die Pfade nicht selbst. Das Umbenennen eines Tags ändert seinen Link.
 
@@ -170,7 +170,7 @@ Normale Aufrufe von dev, build und doctor, auch in CI, verwenden korrekte Bildva
 
 ## 6. Lokal prüfen und Veröffentlichung vorbereiten
 
-Starte `npm run dev` und öffne unter der Terminal-URL `/<Sprachcode>/blog/my-first-post/`, etwa englisch `/en/blog/my-first-post/` oder chinesisch `/zh/blog/my-first-post/`. Prüfe Titel, Datum, Text, Inhaltsverzeichnis, Tags und Bilder. Prüfe bei Übersetzungen auch das Ziel des Sprachwechsels.
+Starte `npm run dev` und öffne unter der Terminal-URL `/<Sprachcode>/blog/my-first-post/`, etwa englisch `/en/blog/my-first-post/` oder chinesisch `/zh-hant/blog/my-first-post/`. Prüfe Titel, Datum, Text, Inhaltsverzeichnis, Tags und Bilder. Prüfe bei Übersetzungen auch das Ziel des Sprachwechsels.
 
 Stoppe vor der Veröffentlichung den Entwicklungsserver und führe aus:
 

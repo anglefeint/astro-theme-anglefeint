@@ -22,9 +22,9 @@ npm run new-post -- my-first-post
 
 Se já executou o comando no primeiro guia, abra o arquivo existente e continue escrevendo. Arquivos de mesmo nome são ignorados, não sobrescritos.
 
-Sem `--locales` nem `ANGLEFEINT_LOCALES`, o comando cria `src/content/blog/<locale>/my-first-post.md` para todos os idiomas habilitados. A configuração inicial habilita nove idiomas e gera nove esqueletos; se você mudou os idiomas, usa a lista atual. O comando não traduz o corpo.
+Sem `--locales` nem `ANGLEFEINT_LOCALES`, o comando cria `src/content/blog/<locale>/my-first-post.md` para todos os idiomas habilitados. A configuração inicial habilita oito idiomas e gera oito esqueletos; se você mudou os idiomas, usa a lista atual. O comando não traduz o corpo.
 
-Escolha o arquivo do idioma que deseja editar. A URL é `/<locale>/blog/my-first-post/`, e a lista fica em `/<locale>/blog/`. Por exemplo, o artigo em inglês usa `/en/blog/my-first-post/`, e o chinês, `/zh/blog/my-first-post/`; cada idioma precisa estar habilitado. Não é necessário criar rotas manualmente.
+Escolha o arquivo do idioma que deseja editar. A URL é `/<locale>/blog/my-first-post/`, e a lista fica em `/<locale>/blog/`. Por exemplo, o artigo em inglês usa `/en/blog/my-first-post/`, e o chinês, `/zh-hant/blog/my-first-post/`; cada idioma precisa estar habilitado. Não é necessário criar rotas manualmente.
 
 `my-first-post` é o slug. Use apenas letras inglesas minúsculas, números e hífens, como `learning-astro-1`, sem espaços, sublinhados ou `/`. Renomear o arquivo muda a URL sem criar um redirecionamento automático para o endereço antigo.
 
@@ -40,10 +40,10 @@ Para uma nova publicação, escolha uma destas opções no lugar do comando padr
 npm run new-post -- my-first-post --locales pt-br
 ```
 
-**Inglês e chinês simplificado**
+**Inglês e chinês tradicional**
 
 ```bash
-npm run new-post -- my-first-post --locales en,zh
+npm run new-post -- my-first-post --locales en,zh-hant
 ```
 
 Sem `--locales`, o comando lê os idiomas habilitados, a menos que `ANGLEFEINT_LOCALES` esteja definido. A prioridade completa é `--locales` → `ANGLEFEINT_LOCALES` → idiomas habilitados. Novos arquivos da mesma execução compartilham a capa escolhida; arquivos existentes não mudam.
@@ -111,7 +111,7 @@ Sem `toc`, o artigo herda `theme.toc.enabled` de `src/settings/theme.ts`, habili
 
 ### Organizar artigos com tags
 
-Adicione `tags: ['astro', 'anotações']` ao frontmatter para gerar links de tags e listas no idioma atual, sem criar rotas. Com tags habilitadas, consulte `/zh/tags/` no exemplo em chinês.
+Adicione `tags: ['astro', 'anotações']` ao frontmatter para gerar links de tags e listas no idioma atual, sem criar rotas. Com tags habilitadas, consulte `/zh-hant/tags/` no exemplo em chinês.
 
 Tags distinguem maiúsculas de minúsculas: `Astro` e `astro` são diferentes. Espaços nas extremidades são removidos e tags duplicadas no mesmo artigo contam uma vez. Use os links gerados; caracteres chineses e especiais recebem codificação estável, sem precisar adivinhar o caminho. Renomear uma tag muda seu link.
 
@@ -170,7 +170,7 @@ Dev, build e doctor, inclusive em CI, reutilizam as capas derivadas válidas e c
 
 ## 6. Visualizar localmente e preparar a publicação
 
-Execute `npm run dev` e abra `/<locale>/blog/my-first-post/` no endereço do terminal, como `/en/blog/my-first-post/` ou `/zh/blog/my-first-post/`. Confira título, data, corpo, sumário, tags e imagens. Se adicionar traduções, verifique também os destinos do seletor de idioma.
+Execute `npm run dev` e abra `/<locale>/blog/my-first-post/` no endereço do terminal, como `/en/blog/my-first-post/` ou `/zh-hant/blog/my-first-post/`. Confira título, data, corpo, sumário, tags e imagens. Se adicionar traduções, verifique também os destinos do seletor de idioma.
 
 Antes de publicar, pare dev e execute:
 

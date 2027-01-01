@@ -4,7 +4,7 @@ title: 'Anleitung 1: Blog installieren und eigene Angaben eintragen'
 subtitle: 'Den Blog lokal starten, persönliche Angaben ändern und den Standardablauf für Beiträge kennenlernen.'
 description: 'Von Installation und persönlichen Angaben bis zu Standardablauf, lokaler Prüfung und optionalen Sprach- und Startseiteneinstellungen.'
 pubDate: '2026-03-07'
-updatedDate: '2026-12-24'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -78,24 +78,30 @@ Diese Felder steuern:
 
 ### Startseitentexte einer Sprache bei Bedarf ändern
 
-Sichtbare Einführung und Metabeschreibung werden pro Sprache angegeben. Das folgende Beispiel gilt für die standardmäßig englische Startseite. Ergänze oder vereinige `i18n` im vorhandenen Objekt; existiert es bereits, ändere nur die jeweiligen Felder:
+Bearbeite die vorhandenen Felder in `src/settings/locales/en.json` und behalte die übrigen Schlüssel.
 
-```ts
-// src/settings/locales/en.ts → en
-site: { hero: 'Notes on projects, reading and everyday life.' },
-messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
+```json
+{
+  "site": {
+    "hero": "Notes on projects, reading and everyday life."
+  },
+  "messages": {
+    "siteDescription": "Personal projects and learning notes by Lin."
+  }
+}
 ```
 
 `i18n.locales.en.site.hero` steuert die sichtbare Einführung unter dem englischen Startseitentitel, `messages.siteDescription` die SEO-Beschreibung. `''` beim ersten Feld leert die sichtbare Einführung, nicht die Metabeschreibung. Ersetze en durch einen anderen aktivierten Sprachcode, um dessen Texte zu ändern. Das ändert weder die Standardsprache noch übersetzt es andere Sprachen automatisch.
 
 Der große Startseitentitel verwendet standardmäßig den Website-Namen. Für einen abweichenden Titel ergänze `homeTitle` im selben `en.site` und erhalte `hero`:
 
-```ts
-// src/settings/locales/en.ts → en
-site: {
-  homeTitle: "Lin's Digital Garden",
-  hero: 'Notes on projects, reading and everyday life.',
-},
+```json
+{
+  "site": {
+    "homeTitle": "Lin's Digital Garden",
+    "hero": "Notes on projects, reading and everyday life."
+  }
+}
 ```
 
 Dieses `site` liegt innerhalb von `i18n.locales.en`, nicht auf oberster Ebene. `homeTitle` ändert nur die sichtbare Hauptüberschrift der Startseite, nicht Browser-Titel, Navigation, Fußzeile oder RSS-Namen. Bei fehlendem oder nur aus Leerraum bestehendem Wert wird die Fallback-Kette der Sprache durchsucht, zuletzt der globale Website-Name verwendet. Alle Felder erklärt das [Startseitenverzeichnis](/de/blog/config-home/#home-title).
@@ -127,9 +133,9 @@ Entferne nicht benötigte Variablen und verwende die Konfigurationsdatei. Für d
 
 ## 3. Standardsprache zunächst behalten, bei Bedarf anpassen
 
-Anfangs sind neun Sprachen aktiv: `en`, `ja`, `ko`, `es`, `zh`, `pt-br`, `de`, `ru` und `zh-hant`. Die Standardsprache ist `en`. `/` leitet zu `/en/` um. Zum Lesen eines anderssprachigen Tutorials musst du den Blog nicht auf diese Sprache umstellen oder andere Sprachen für den ersten Beitrag deaktivieren.
+Anfangs sind acht Sprachen aktiv: `en`, `ja`, `ko`, `es`, `pt-br`, `de`, `ru` und `zh-hant`. Die Standardsprache ist `en`. `/` leitet zu `/en/` um. Zum Lesen eines anderssprachigen Tutorials musst du den Blog nicht auf diese Sprache umstellen oder andere Sprachen für den ersten Beitrag deaktivieren.
 
-Wenn du die Standardsprache wechseln, weniger Sprachen nutzen oder die Standardstartseite direkt unter `/` zeigen möchtest, folge [Teil 7: Den Blog für weitere Sprachen öffnen](/de/blog/starter-guide-languages/). Das ist optional. Das Weglassen einer Sprache deaktiviert sie nicht; dafür ist `meta.enabled: false` nötig. Die Standardsprache bleibt immer aktiv. Deaktivieren löscht keine Beitragsdateien.
+In `src/settings/locales/index.ts` bestimmt `locales` die veröffentlichten Sprachen und die Reihenfolge im Menü. Entferne einen Schlüssel, um die Sprache auszublenden. Behalte JSON und Beiträge für eine spätere Rückkehr. Setze `src/settings/locales/index.ts` → `defaultLocale` auf eine registrierte Sprache. [Teil 7: Den Blog für weitere Sprachen öffnen](/de/blog/starter-guide-languages/)
 
 Typen, Vorgaben und URL-Zusammenhänge stehen im [Sprachenverzeichnis](/de/blog/config-languages/#registry). Artikel und Startseitentexte werden nicht automatisch übersetzt. Achte im folgenden Standardablauf darauf, welche Sprachdateien entstehen.
 
@@ -143,7 +149,7 @@ Erstelle einen Beitrag im Standardablauf:
 npm run new-post -- my-first-post
 ```
 
-Ohne `--locales` oder `ANGLEFEINT_LOCALES` erzeugt der Befehl gleichnamige Gerüste für alle aktivierten Sprachen; die Anfangskonfiguration ergibt neun Dateien. Er übersetzt nicht automatisch. Vorhandene gleichnamige Dateien werden übersprungen, nicht überschrieben.
+Ohne `--locales` oder `ANGLEFEINT_LOCALES` erzeugt der Befehl gleichnamige Gerüste für alle aktivierten Sprachen; die Anfangskonfiguration ergibt acht Dateien. Er übersetzt nicht automatisch. Vorhandene gleichnamige Dateien werden übersprungen, nicht überschrieben.
 
 **Oder nur Deutsch**
 
@@ -151,9 +157,9 @@ Ohne `--locales` oder `ANGLEFEINT_LOCALES` erzeugt der Befehl gleichnamige Gerü
 npm run new-post -- my-first-post --locales de
 ```
 
-Für mehrere Sprachen verwende etwa `--locales en,zh`. Die Option aktiviert keine Sprachen.
+Für mehrere Sprachen verwende etwa `--locales en,zh-hant`. Die Option aktiviert keine Sprachen.
 
-Öffne `src/content/blog/<Sprachcode>/my-first-post.md` und fülle Titel, Beschreibung und Text aus. Die URL lautet `/<Sprachcode>/blog/my-first-post/`. Die englische Datei im Ordner en hat etwa `/en/blog/my-first-post/`, die chinesische im Ordner zh `/zh/blog/my-first-post/`. Entferne unfertige, nicht zur Veröffentlichung bestimmte Gerüste vor dem Deployment aus dem Inhaltsverzeichnis. Sie sind keine automatisch versteckten Entwürfe.
+Öffne `src/content/blog/<Sprachcode>/my-first-post.md` und fülle Titel, Beschreibung und Text aus. Die URL lautet `/<Sprachcode>/blog/my-first-post/`. Die englische Datei im Ordner en hat etwa `/en/blog/my-first-post/`, die chinesische im Ordner zh-hant `/zh-hant/blog/my-first-post/`. Entferne unfertige, nicht zur Veröffentlichung bestimmte Gerüste vor dem Deployment aus dem Inhaltsverzeichnis. Sie sind keine automatisch versteckten Entwürfe.
 
 Felder, Titelbilder, Code und Formeln erklärt [Beiträge schreiben und Inhalte verwalten](/de/blog/starter-guide-2-languages-and-routing/).
 

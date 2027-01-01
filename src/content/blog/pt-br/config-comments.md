@@ -74,12 +74,12 @@ Todos são condicionais: publicações exigem comentários ativos e condições 
 - **Limites:** exige mapping 'specific', term e number vazios após trim, strict string '1'. Caso contrário, gera erro; não basta ativar o boolean. Desativar comentários das publicações pula estas restrições de ativação, mas fragments continuam com validação própria da conexão.
 - **Exemplo:** trecho de compartilhamento abaixo. Não traduz comentários, mescla discussões antigas ou altera o vínculo dos fragments.
 
-| Arquivo da publicação                | term efetivo no compartilhamento |
-| ------------------------------------ | -------------------------------- |
-| src/content/blog/zh/my-first-post.md | my-first-post                    |
-| src/content/blog/en/my-first-post.md | my-first-post                    |
-| src/content/blog/zh/guides/setup.md  | guides/setup                     |
-| src/content/blog/en/other/setup.md   | other/setup                      |
+| Arquivo da publicação                     | term efetivo no compartilhamento |
+| ----------------------------------------- | -------------------------------- |
+| src/content/blog/zh-hant/my-first-post.md | my-first-post                    |
+| src/content/blog/en/my-first-post.md      | my-first-post                    |
+| src/content/blog/zh-hant/guides/setup.md  | guides/setup                     |
+| src/content/blog/en/other/setup.md        | other/setup                      |
 
 Relaciona pelo slug completo sem pasta de idioma, não pelo título, canonicalTopic ou corpo. No modo compartilhado, a rota padrão passa articleSlug. Chamadas personalizadas de BlogPost também devem fornecer slug completo não vazio, sem espaços nas extremidades, segmentos vazios nem segmentos `.` ou `..`. Esse parâmetro do componente não é um campo de site.config.
 
@@ -145,7 +145,7 @@ theme: {
 },
 ```
 
-O lang padrão é 'en', não “seguir a página”. O exemplo usa string vazia explicitamente para mapear o idioma da página: zh vira zh-CN, zh-hant vira zh-TW e pt-br vira pt; os demais passam diretamente. O suporte depende do Giscus. Mudar idioma altera só a interface, sem mudar a discussão ou traduzir comentários. theme.comments é global, sem cópias separadas em i18n.locales.
+O lang padrão é 'en', não “seguir a página”. O exemplo usa string vazia explicitamente para mapear o idioma da página: zh-hant vira zh-TW e pt-br vira pt; os demais passam diretamente. O suporte depende do Giscus. Mudar idioma altera só a interface, sem mudar a discussão ou traduzir comentários. theme.comments é global, sem cópias separadas em i18n.locales.
 
 A string theme vai diretamente ao Giscus; exemplos usuais são 'dark' e 'light'. Temas disponíveis e URLs de CSS personalizado pertencem ao serviço e não mudam o painel AI externo. Veja [temas oficiais](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme). O pacote não valida conteúdo ou disponibilidade do CSS personalizado.
 
@@ -185,16 +185,16 @@ Fragments com o mesmo ID compartilham `fragment/<ID>` entre idiomas, por regra s
 
 ## Textos de comentários na própria página
 
-Campos string opcionais em `i18n.locales.<locale>.messages`, com textos integrados do idioma atual e fallback. Coloque os exemplos no objeto correspondente. Alteram só os rótulos externos, não os botões dentro do iframe Giscus. A tabela mostra padrões em chinês simplificado / inglês.
+Campos string opcionais em `i18n.locales.<locale>.messages`, com textos integrados do idioma atual e fallback. Coloque os exemplos no objeto correspondente. Alteram só os rótulos externos, não os botões dentro do iframe Giscus. A tabela mostra padrões em chinês tradicional / inglês.
 
-| Campo relativo       | Padrão em chinês simplificado / inglês                                                                                    | Estado, efeito e limites                                                                     | Exemplo                                            |
+| Campo relativo       | Padrão em chinês tradicional / inglês                                                                                     | Estado, efeito e limites                                                                     | Exemplo                                            |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `blog.comments`      | 评论 / Comments                                                                                                           | Condicional: nome acessível da área de comentários da publicação; não é outro título visível | `"Discussão do artigo"`                            |
-| `fragments.comments` | 评论 / Comments                                                                                                           | Condicional: botão de comentários e título da janela de fragments                            | `"Participar da discussão"`                        |
-| `fragments.close`    | 关闭 / Close                                                                                                              | Condicional: fechar janela; também nome acessível para fechar fragments na página inicial    | `"Fechar janela"`                                  |
-| `fragments.loading`  | 正在加载评论… / Loading comments…                                                                                         | Condicional: carregamento de comentários dos fragments                                       | `"Carregando discussão…"`                          |
-| `fragments.error`    | 评论未能加载，请检查网络或评论配置后重试。 / Unable to load comments. Check your network or comment settings, then retry. | Condicional: falha de comentários dos fragments                                              | `"A discussão está temporariamente indisponível."` |
-| `fragments.retry`    | 重试 / Retry                                                                                                              | Condicional: botão de nova tentativa nos fragments                                           | `"Recarregar"`                                     |
+| `blog.comments`      | 留言 / Comments                                                                                                           | Condicional: nome acessível da área de comentários da publicação; não é outro título visível | `"Discussão do artigo"`                            |
+| `fragments.comments` | 留言 / Comments                                                                                                           | Condicional: botão de comentários e título da janela de fragments                            | `"Participar da discussão"`                        |
+| `fragments.close`    | 關閉 / Close                                                                                                              | Condicional: fechar janela; também nome acessível para fechar fragments na página inicial    | `"Fechar janela"`                                  |
+| `fragments.loading`  | 正在載入留言… / Loading comments…                                                                                         | Condicional: carregamento de comentários dos fragments                                       | `"Carregando discussão…"`                          |
+| `fragments.error`    | 留言未能載入，請檢查網路或留言設定後重試。 / Unable to load comments. Check your network or comment settings, then retry. | Condicional: falha de comentários dos fragments                                              | `"A discussão está temporariamente indisponível."` |
+| `fragments.retry`    | 重試 / Retry                                                                                                              | Condicional: botão de nova tentativa nos fragments                                           | `"Recarregar"`                                     |
 
 Veja outros textos no [dicionário de publicações](/pt-br/blog/config-article/#article-messages) e no [dicionário Fragments](/pt-br/blog/config-fragments/#fragment-messages). Esses campos não definem o idioma interno do iframe, controlado por lang acima.
 

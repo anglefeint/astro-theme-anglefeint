@@ -24,7 +24,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 Если изображение нужно одной статье, поместите его рядом с ней:
 
 ```text
-src/content/blog/zh/
+src/content/blog/zh-hant/
   my-first-post.md
   photo.jpg
   cover.jpg
@@ -73,7 +73,7 @@ heroImage: ./cover.jpg
 
 `heroImage` необязателен; при использовании должен ссылаться на локальный файл проекта, а не HTTPS-адрес. Не используйте `/images/cover.jpg` как public-URL этого поля: его правила отличаются от изображений текста.
 
-Для централизованного хранения обложек используйте `src/assets/blog/covers/originals/`. Если статья находится в `src/content/blog/zh/my-first-post.md`, а оригинал — в `src/assets/blog/covers/originals/my-cover.jpg`, укажите:
+Для централизованного хранения обложек используйте `src/assets/blog/covers/originals/`. Если статья находится в `src/content/blog/zh-hant/my-first-post.md`, а оригинал — в `src/assets/blog/covers/originals/my-cover.jpg`, укажите:
 
 ```yaml
 heroImage: ../../../assets/blog/covers/originals/my-cover.jpg

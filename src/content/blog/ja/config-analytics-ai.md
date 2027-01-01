@@ -74,11 +74,11 @@ notes は Markdown 文面・書式・コード例を維持します。解析し�
 
 基準は**Astro base を含む公開ルート URL**で、記事 URL や言語ディレクトリではありません。https://example.com/project/ の例です。
 
-| href または Markdown 宛先       | 解決結果                             |
-| ------------------------------- | ------------------------------------ |
-| zh/blog/                        | https://example.com/project/zh/blog/ |
-| /zh/blog/                       | https://example.com/zh/blog/         |
-| https://docs.example.com/guide/ | その外部 URL を維持。                |
+| href または Markdown 宛先       | 解決結果                                  |
+| ------------------------------- | ----------------------------------------- |
+| zh-hant/blog/                   | https://example.com/project/zh-hant/blog/ |
+| /zh-hant/blog/                  | https://example.com/zh-hant/blog/         |
+| https://docs.example.com/guide/ | その外部 URL を維持。                     |
 
 先頭 / はドメインルートから計算し、/project/ を自動保持しません。音楽などの BASE_URL 追加とは別規則です。mailto:・tel:・file:・javascript: は不可です。本文の連絡リンクに独自出力規則があっても、この補足が同じ方式を認める意味ではありません。
 
@@ -104,16 +104,16 @@ aiReadableContent: {
 | notes         | 任意 string / 全体 notes を継承                            | 言語別補足。''・空白は明示消去し、他言語へ補完しません。             | '中国語のコンテンツは継続して更新しています。' |
 | links         | 任意 { label: string; href: string }[] / 全体 links を継承 | 全配列を置換、[] で消去し、全体へ追加マージしません。                | []                                             |
 | links[].label | 必須 string / なし                                         | 独自項目では必須、全体と同じ検証・エスケープ。                       | '中国語の記事'                                 |
-| links[].href  | 必須 string / なし                                         | 独自項目では必須、基準は公開ルートで言語ディレクトリではありません。 | 'zh/blog/'                                     |
+| links[].href  | 必須 string / なし                                         | 独自項目では必須、基準は公開ルートで言語ディレクトリではありません。 | 'zh-hant/blog/'                                |
 
-簡体中国語の説明だけを変え、追加リンクを消す例です。
+繁体中国語の説明だけを変え、追加リンクを消す例です。
 
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容持续更新。',
+        notes: '中文內容持續更新。',
         links: [],
       },
     },

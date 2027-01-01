@@ -94,7 +94,7 @@ See [About fields](/en/blog/config-about/#about-content) for more content settin
 
 ## 3. Adjust Decoder and reading cards
 
-Decoder Lab is enabled by default at `/zh/decoder/` in the Chinese example. Its visuals honor cypherpunks and digital-freedom pioneers; local processing and peer-to-peer imagery reflect personal control over tools and data.
+Decoder Lab is enabled by default at `/zh-hant/decoder/` in the Chinese example. Its visuals honor cypherpunks and digital-freedom pioneers; local processing and peer-to-peer imagery reflect personal control over tools and data.
 
 It decodes text, interprets supported token calls and checks address formats without RPC, wallet connection or an API key. It does not query balances, execute transactions or prove ownership. Providing calldata does not verify a contract's real behavior.
 
@@ -224,7 +224,7 @@ To present projects separately, run this at the project root:
 npm run new-page -- projects
 ```
 
-It creates `src/pages/[lang]/projects.astro` with the default `base` layout, generating `/<locale>/projects/` for enabled languages, such as `/en/projects/` or `/zh/projects/`. Edit that Astro file's body. It does not translate content or add a header navigation item. Link it from the body or footer links.
+It creates `src/pages/[lang]/projects.astro` with the default `base` layout, generating `/<locale>/projects/` for enabled languages, such as `/en/projects/` or `/zh-hant/projects/`. Edit that Astro file's body. It does not translate content or add a header navigation item. Link it from the body or footer links.
 
 Add `--theme` when you want a specific atmosphere. For example, `npm run new-page -- portfolio --theme cyber` creates another Cyberpunk page. Options are `base`, `ai`, `cyber`, `hacker` and `matrix`. This selects the new page's layout, not a global theme switch. Slugs use lowercase letters, numbers and hyphens, with nested paths such as `projects/labs` supported. Avoid reserved standard routes. Existing files cause an error, so do not run five theme commands for the same path consecutively.
 

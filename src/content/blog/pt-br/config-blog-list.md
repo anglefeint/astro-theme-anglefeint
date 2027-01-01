@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 
 [Voltar ao índice de configuração](/pt-br/blog/config-reference/). Este artigo cobre o arquivo do blog, o diretório de tags, as listas de publicações por tag e a paginação compartilhada. A referência é o código atual, não as quantidades ou cores do demo.
 
-A entrada do blog em chinês é `/zh/blog/` e a segunda página `/zh/blog/2/`. O diretório é `/zh/tags/`; use os links gerados para cada tag. Substitua zh nos demais idiomas. O modo de endereço da página inicial do idioma padrão não remove os prefixos de idioma destes caminhos.
+A entrada do blog em chinês é `/zh-hant/blog/` e a segunda página `/zh-hant/blog/2/`. O diretório é `/zh-hant/tags/`; use os links gerados para cada tag. Substitua zh-hant nos demais idiomas. O modo de endereço da página inicial do idioma padrão não remove os prefixos de idioma destes caminhos.
 
 [Onde editar as configurações](/pt-br/blog/config-reference/#settings-files)
 
@@ -173,14 +173,14 @@ Para aparência básica, mescle `theme: { pagination: { style: { enabled: false 
 
 <a id="archive-messages"></a>
 
-Prefixo completo: `i18n.locales.<locale>.messages.blog`. Todos são substituições opcionais de `string` e condicionais ao uso do título, descrição ou controle. Os padrões usam textos integrados e fallback. A tabela traz só chinês simplificado e inglês; os outros idiomas têm seus próprios textos integrados.
+Prefixo completo: `i18n.locales.<locale>.messages.blog`. Todos são substituições opcionais de `string` e condicionais ao uso do título, descrição ou controle. Os padrões usam textos integrados e fallback. A tabela traz só chinês tradicional e inglês; os outros idiomas têm seus próprios textos integrados.
 
-| Campo                | Padrão em chinês simplificado / inglês                                                                           | Efeito e limites                                                                                                                           |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`              | 博客 / Blog                                                                                                      | Título da primeira página do blog e cabeçalho oculto da seção                                                                              |
-| `pageTitle`          | 博客 - 第 / Blog - Page                                                                                          | Prefixo de título das páginas seguintes do blog e de tags; o código acrescenta o número, sem processar marcadores personalizados           |
-| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metadescrição da primeira página do blog e do diretório de tags                                                                            |
-| `pageDescription`    | 博客归档页 / Blog archive page                                                                                   | Prefixo da metadescrição das páginas seguintes do blog; acrescenta número e ponto. Não ocupa a mesma posição descritiva nas listas por tag |
+| Campo                | Padrão em chinês tradicional / inglês                                                                   | Efeito e limites                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`              | 博客 / Blog                                                                                             | Título da primeira página do blog e cabeçalho oculto da seção                                                                              |
+| `pageTitle`          | 博客 - 第 / Blog - Page                                                                                 | Prefixo de título das páginas seguintes do blog e de tags; o código acrescenta o número, sem processar marcadores personalizados           |
+| `archiveDescription` | 關於 AI、網頁工程與系統架構的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metadescrição da primeira página do blog e do diretório de tags                                                                            |
+| `pageDescription`    | 文章彙整頁 / Blog archive page                                                                          | Prefixo da metadescrição das páginas seguintes do blog; acrescenta número e ponto. Não ocupa a mesma posição descritiva nas listas por tag |
 
 ```ts
 i18n: {
@@ -203,14 +203,14 @@ i18n: {
 
 Os campos de paginação usam o mesmo prefixo e tipo string:
 
-| Campo            | Padrão em chinês simplificado / inglês | Efeito e limites                                                                             |
-| ---------------- | -------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `previous`       | 上一页 / Previous                      | Texto visível e nome acessível do link anterior; ausente na primeira página                  |
-| `next`           | 下一页 / Next                          | Texto visível e nome acessível do link seguinte; ausente na última página                    |
-| `paginationAria` | 分页导航 / Pagination                  | Nome acessível do nav de paginação; não é outro título grande visível                        |
-| `jumpTo`         | 跳转到页 / Jump to page                | Texto ao lado da entrada de salto; aparece somente quando o formulário satisfaz as condições |
-| `jumpInputLabel` | 页码 / Page number                     | Rótulo oculto que dá nome acessível à entrada; não altera o formato                          |
-| `jumpGo`         | 跳转 / Go                              | Texto do botão de salto; não altera o caminho de destino                                     |
+| Campo            | Padrão em chinês tradicional / inglês | Efeito e limites                                                                             |
+| ---------------- | ------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `previous`       | 上一頁 / Previous                     | Texto visível e nome acessível do link anterior; ausente na primeira página                  |
+| `next`           | 下一頁 / Next                         | Texto visível e nome acessível do link seguinte; ausente na última página                    |
+| `paginationAria` | 分頁導覽 / Pagination                 | Nome acessível do nav de paginação; não é outro título grande visível                        |
+| `jumpTo`         | 跳至頁面 / Jump to page               | Texto ao lado da entrada de salto; aparece somente quando o formulário satisfaz as condições |
+| `jumpInputLabel` | 頁碼 / Page number                    | Rótulo oculto que dá nome acessível à entrada; não altera o formato                          |
+| `jumpGo`         | 前往 / Go                             | Texto do botão de salto; não altera o caminho de destino                                     |
 
 Também atendem às listas por tag e à paginação dos Fragments. As rotas do blog têm fallback inglês extra para jumpTo/jumpInputLabel/jumpGo vazios, mas as rotas de tags passam diretamente os valores resolvidos. Não tente ocultar controles entre páginas com strings vazias. Use jump.enabled e preserve nomes acessíveis significativos.
 
@@ -239,12 +239,12 @@ i18n: {
 
 Usam `i18n.locales.<locale>.messages.blog`, com substituições opcionais string e fallback normal. Dependem da existência da área correspondente:
 
-| Campo         | Padrão em chinês simplificado / inglês | Efeito e limites                                                                                |
-| ------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `tags`        | 标签 / Tags                            | Menu de tags, título da página do diretório e nomes acessíveis                                  |
-| `allPosts`    | 全部文章 / All posts                   | Texto para voltar a todas as publicações, também usado na página inicial; não altera a contagem |
-| `noTags`      | 暂无标签 / No tags yet.                | Aviso sem tags válidas no diretório; não é o aviso sem publicações no blog                      |
-| `taggedPosts` | 文章 / Posts                           | Texto da quantidade por tag e da descrição da página; não define contagem manual                |
+| Campo         | Padrão em chinês tradicional / inglês | Efeito e limites                                                                                |
+| ------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `tags`        | 標籤 / Tags                           | Menu de tags, título da página do diretório e nomes acessíveis                                  |
+| `allPosts`    | 全部文章 / All posts                  | Texto para voltar a todas as publicações, também usado na página inicial; não altera a contagem |
+| `noTags`      | 目前沒有標籤。 / No tags yet.         | Aviso sem tags válidas no diretório; não é o aviso sem publicações no blog                      |
+| `taggedPosts` | 文章 / Posts                          | Texto da quantidade por tag e da descrição da página; não define contagem manual                |
 
 ```ts
 i18n: {

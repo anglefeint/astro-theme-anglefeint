@@ -4,7 +4,7 @@ title: 'Anleitung 7: Den Blog für weitere Sprachen öffnen'
 subtitle: 'Sprachen wählen, Startseitenadressen und Oberflächentexte anpassen und Übersetzungen ergänzen.'
 description: 'Sprachaktivierung, Routing, Texte, Fallbacks sowie Artikel- und Fragment-Übersetzungen im tatsächlichen Standardablauf.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -14,12 +14,11 @@ Die Beispiele zeigen vollständige Pfade. Ändere im exportierten Objekt nur die
 
 ## 1. Benötigte Sprachen auswählen
 
-Standardmäßig sind neun Sprachen aktiv, Standardsprache ist `en`:
+Standardmäßig sind acht Sprachen aktiv, Standardsprache ist `en`:
 
 | Code      | Sprache            |
 | --------- | ------------------ |
 | `en`      | English            |
-| `zh`      | 简体中文           |
 | `zh-hant` | 繁體中文           |
 | `ja`      | 日本語             |
 | `ko`      | 한국어             |
@@ -31,23 +30,19 @@ Standardmäßig sind neun Sprachen aktiv, Standardsprache ist `en`:
 Für nur Chinesisch und Englisch mit Chinesisch als Standardsprache kannst du diese Konfiguration wählen. Ohne diesen Wunsch behalte die Vorgaben:
 
 ```ts
-i18n: {
-  defaultLocale: 'zh',
-  locales: {
-    zh: { meta: { enabled: true } },
-    en: { meta: { enabled: true } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
-  },
-},
+import zhHant from './zh-hant.json';
+import en from './en.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en } };
 ```
 
-Weglassen deaktiviert eine Sprache nicht, da Vorgaben vereinigt werden. Setze ausdrücklich `meta.enabled: false`. Die Standardsprache bleibt immer aktiv; mit `defaultLocale: 'zh'` kannst du zh nicht zugleich verbergen.
+In `src/settings/locales/index.ts` bestimmt `locales` die veröffentlichten Sprachen und die Reihenfolge im Menü. Entferne einen Schlüssel, um die Sprache auszublenden. Behalte JSON und Beiträge für eine spätere Rückkehr. Setze `src/settings/locales/index.ts` → `defaultLocale` auf eine registrierte Sprache.
+
+Kopiere für Französisch en.json nach fr.json, passe die Metadaten an und übersetze die Texte. Importiere fr und füge es zu `locales` hinzu. Fehlende Felder ergänzt das Theme oder die Ersatzsprache.
+
+```ts
+import fr from './fr.json';
+export const i18n = { defaultLocale: 'en', locales: { en, fr } };
+```
 
 Deaktivieren entfernt Theme-Einstiege und Standardseiten, löscht aber keine Dateien des Sprachordners. Nach erneutem Aktivieren können erhaltene Inhalte wieder gebaut werden. Ein geänderter Sprachcode ändert Ordner und URLs, nicht nur den Anzeigenamen. Bestehende Websites müssen alte Links selbst behandeln.
 
@@ -57,21 +52,21 @@ Ergänze oder ändere `routing` im vorhandenen `i18n`:
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'never' },
 },
 ```
 
-Bei Standardsprache zh:
+Bei Standardsprache 'zh-hant':
 
-| Einstellung                | `/`                                 | `/zh/`                           | `/en/`                            |
-| -------------------------- | ----------------------------------- | -------------------------------- | --------------------------------- |
-| `'always'`, Theme-Standard | Statische Weiterleitung nach `/zh/` | Chinesische Startseite           | Englische Startseite, falls aktiv |
-| `'never'`                  | Direkt chinesische Startseite       | Statische Weiterleitung nach `/` | Englische Startseite, falls aktiv |
+| Einstellung                | `/`                                      | `/zh-hant/`                      | `/en/`                            |
+| -------------------------- | ---------------------------------------- | -------------------------------- | --------------------------------- |
+| `'always'`, Theme-Standard | Statische Weiterleitung nach `/zh-hant/` | Chinesische Startseite           | Englische Startseite, falls aktiv |
+| `'never'`                  | Direkt chinesische Startseite            | Statische Weiterleitung nach `/` | Englische Startseite, falls aktiv |
 
 Die Konfiguration legt die Standardsprache fest; die Browsersprache des Besuchers ändert sie nicht automatisch. Weiterleitungen sind gebaute HTML-Seiten und brauchen keinen App-Server. Dabei kann kurz ein Weiterleitungshinweis erscheinen.
 
-**Diese Einstellung betrifft nur die Startseite der Standardsprache.** Chinesischer Blog, Artikel, About, Decoder und Fragments behalten `/zh/`, etwa `/zh/blog/my-first-post/`, statt automatisch `/blog/my-first-post/` zu werden. Ein Wechsel der Standardsprache verschiebt und übersetzt keine vorhandenen Dateien.
+**Diese Einstellung betrifft nur die Startseite der Standardsprache.** Chinesischer Blog, Artikel, About, Decoder und Fragments behalten `/zh-hant/`, etwa `/zh-hant/blog/my-first-post/`, statt automatisch `/blog/my-first-post/` zu werden. Ein Wechsel der Standardsprache verschiebt und übersetzt keine vorhandenen Dateien.
 
 ## 3. Startseite und Oberfläche je Sprache ausfüllen
 
@@ -80,15 +75,15 @@ Setze Texte in der jeweiligen Sprache, etwa:
 ```ts
 i18n: {
   locales: {
-    zh: {
-      meta: { label: '简体中文' },
+    'zh-hant': {
+      meta: { label: '繁體中文' },
       site: {
-        homeTitle: '小林的数字花园',
-        hero: '记录开发、阅读和生活。',
+        homeTitle: '小林的數字花園',
+        hero: '記錄開發、閱讀和生活。',
       },
       messages: {
-        siteDescription: '小林的个人博客，分享项目和学习笔记。',
-        nav: { home: '首页', blog: '文章', about: '关于我' },
+        siteDescription: '小林的個人博客，分享項目和學習筆記。',
+        nav: { home: '首頁', blog: '文章', about: '關於我' },
       },
     },
     en: {
@@ -102,7 +97,7 @@ i18n: {
 },
 ```
 
-- `meta.label` ist der Sprachmenüname. „简体中文“ in „中文“ umzubenennen ändert weder Code zh noch URL.
+- `meta.label` ist der Sprachmenüname. „繁體中文“ in „中文“ umzubenennen ändert weder Code zh-hant noch URL.
 - `site.homeTitle` ändert nur die sichtbare große Überschrift dieser Startseite. Der globale Name bleibt oberstes `site.title` oder dessen Umgebungsüberschreibung.
 - `site.hero` ist die sichtbare Einführung unter dem Titel.
 - `messages.siteDescription` ist die Metabeschreibung, nicht die sichtbare Einführung. Nur oberstes `site.description` zu ändern ersetzt nicht zwingend die integrierte Startseitenbeschreibung.
@@ -119,7 +114,7 @@ Sprachmetadaten und Startseitenadressen stehen im [Sprachenverzeichnis](/de/blog
 ```ts
 i18n: {
   locales: {
-    zh: { meta: { fallback: ['en'] } },
+    'zh-hant': { meta: { fallback: ['en'] } },
   },
 },
 ```
@@ -179,14 +174,14 @@ Neue Sprachen haben kein vollständiges integriertes Sprachpaket. Das Beispiel �
 Erstelle gleichzeitig chinesische und englische Gerüste:
 
 ```bash
-npm run new-post -- my-first-post --locales zh,en
+npm run new-post -- my-first-post --locales zh-hant,en
 ```
 
-Schreibe Chinesisch in `src/content/blog/zh/my-first-post.md` und Englisch in `src/content/blog/en/my-first-post.md`. Für Französisch kannst du `npm run new-post -- french-note --locales fr` nutzen und anschließend selbst Inhalte ausfüllen.
+Schreibe Chinesisch in `src/content/blog/zh-hant/my-first-post.md` und Englisch in `src/content/blog/en/my-first-post.md`. Für Französisch kannst du `npm run new-post -- french-note --locales fr` nutzen und anschließend selbst Inhalte ausfüllen.
 
 Für einen vorhandenen chinesischen Beitrag kannst du die Datei in den Zielsprachordner kopieren, den Dateistamm erhalten und Titel, Beschreibung und Text übersetzen. Relative Bildpfade gelten ab der neuen Position; prüfe sie bei anderer Ordnertiefe. Vorhandene gleichnamige Dateien überspringt der Befehl ohne Überschreiben.
 
-Übersetzungen werden über den vollständigen Slug außerhalb des Sprachordners zugeordnet. zh/my-first-post und en/my-first-post sind Übersetzungen. Heißt die englische Datei my-story, ist sie ein anderer Beitrag, auch bei gleichem Titel. Verschachtelte Ordner müssen ebenfalls übereinstimmen.
+Übersetzungen werden über den vollständigen Slug außerhalb des Sprachordners zugeordnet. zh-hant/my-first-post und en/my-first-post sind Übersetzungen. Heißt die englische Datei my-story, ist sie ein anderer Beitrag, auch bei gleichem Titel. Verschachtelte Ordner müssen ebenfalls übereinstimmen.
 
 Das Artikelsprachemenü öffnet die Übersetzung mit gleichem Slug, andernfalls die Blogliste der Zielsprache. Sprachalternativen für Suchmaschinen deklarieren nur tatsächlich vorhandene aktive Übersetzungen und bezeichnen keine Liste fälschlich als fremdsprachigen Artikel.
 
@@ -196,7 +191,7 @@ Das Artikelsprachemenü öffnet die Übersetzung mit gleichem Slug, andernfalls 
 
 Fragment-Übersetzungen teilen die frontmatter-`id`, nicht zwingend den Dateinamen. Kopiere für spätere Übersetzungen die Originaldatei in den Zielordner, erhalte id und pubDate und übersetze Titel und Text. Ein neuer new-fragment-Aufruf erzeugt eine neue Identität und ergänzt nicht dieselbe Übersetzung.
 
-Ein Aufruf von `npm run new-fragment -- --locales zh,en` erzeugt beide Sprachgerüste mit gemeinsamer ID und Zeit. Der Listen-Sprachwechsel führt stets zur ersten Zielseite und positioniert nicht zwingend dieselbe Übersetzung. Details erklärt [Ein Fragment veröffentlichen](/de/blog/starter-guide-5-fragments/).
+Ein Aufruf von `npm run new-fragment -- --locales zh-hant,en` erzeugt beide Sprachgerüste mit gemeinsamer ID und Zeit. Der Listen-Sprachwechsel führt stets zur ersten Zielseite und positioniert nicht zwingend dieselbe Übersetzung. Details erklärt [Ein Fragment veröffentlichen](/de/blog/starter-guide-5-fragments/).
 
 Artikel teilen Kommentare nur mit gesondertem `theme.comments.shareAcrossLocales`, standardmäßig aus. Fragment-Kommentare teilen sich nach ID. Oberflächensprache und Diskussionszuordnung sind unabhängig; Kommentartexte werden nicht übersetzt. Siehe [Leserkommentare](/de/blog/starter-guide-4-giscus-comments/).
 
@@ -219,7 +214,7 @@ Prüfe die Domain und veröffentliche das vollständige `dist/` erneut. Aktivier
 
 | Symptom                                       | Zuerst prüfen                                                                                  |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Unerwünschte Sprache bleibt im Menü           | Nur Überschreibung entfernt statt enabled: false gesetzt?                                      |
+| Unerwünschte Sprache bleibt im Menü           | `src/settings/locales/index.ts` → `locales`                                                    |
 | Standardsprache lässt sich nicht deaktivieren | Noch als defaultLocale gewählt? Zuerst neuen Standard setzen                                   |
 | Datei erstellt, Seite fehlt                   | Sprache aktiv, gleicher Ordnercode, neu gebaut?                                                |
 | Englische Texte bleiben                       | Nur teilweise Übersetzung oder fehlende About-Inhalte?                                         |

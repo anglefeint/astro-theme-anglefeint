@@ -29,7 +29,7 @@ fragments: {
 | `theme.fragments.pageSize`         | `20`; fragments por página, entero 1–100, independiente de la paginación del blog.                                   |
 | `theme.fragments.comments.enabled` | `false`; activa diálogos de comentarios, que también requieren los datos de repositorio Giscus de abajo.             |
 
-Ejecuta `npm run dev` local y abre `/<locale>/fragments/`, por ejemplo `/en/fragments/` o `/zh/fragments/`, bajo la dirección mostrada. El idioma debe estar activo. Una lista vacía es válida sin crear un archivo de página manual. Desactivar Fragments elimina su lista generada y entrada de inicio sin borrar Markdown.
+Ejecuta `npm run dev` local y abre `/<locale>/fragments/`, por ejemplo `/en/fragments/` o `/zh-hant/fragments/`, bajo la dirección mostrada. El idioma debe estar activo. Una lista vacía es válida sin crear un archivo de página manual. Desactivar Fragments elimina su lista generada y entrada de inicio sin borrar Markdown.
 
 ## 2. Crear fragments con el flujo predeterminado
 
@@ -41,7 +41,7 @@ Desde la raíz, ejecuta:
 npm run new-fragment
 ```
 
-Sin `--locales` ni `ANGLEFEINT_LOCALES`, crea las estructuras de un fragment en todos los idiomas activos: nueve archivos inicialmente. Están en `src/content/fragments/<locale>/` y comparten ID y hora de publicación por ejecución, sin traducirse. La terminal muestra las rutas reales. Los nombres se parecen a `2026-11-13-q8Lm3XzP.md`, con fecha UTC e ID aleatorio. Abre el archivo generado en vez de recrear ese nombre de ejemplo.
+Sin `--locales` ni `ANGLEFEINT_LOCALES`, crea las estructuras de un fragment en todos los idiomas activos: ocho archivos inicialmente. Están en `src/content/fragments/<locale>/` y comparten ID y hora de publicación por ejecución, sin traducirse. La terminal muestra las rutas reales. Los nombres se parecen a `2026-11-13-q8Lm3XzP.md`, con fecha UTC e ID aleatorio. Abre el archivo generado en vez de recrear ese nombre de ejemplo.
 
 Para crear un fragment solo en español, usa este comando en lugar del predeterminado.
 
@@ -49,7 +49,7 @@ Para crear un fragment solo en español, usa este comando en lugar del predeterm
 npm run new-fragment -- --locales es
 ```
 
-Para varios idiomas, usa una lista como `--locales en,zh`. Esta opción no activa idiomas. Antes de publicar, mueve las traducciones incompletas fuera del directorio de contenido de Fragments.
+Para varios idiomas, usa una lista como `--locales en,zh-hant`. Esta opción no activa idiomas. Antes de publicar, mueve las traducciones incompletas fuera del directorio de contenido de Fragments.
 
 ## 3. Sustituir el cuerpo de ejemplo y conservar el ID
 
@@ -122,7 +122,7 @@ Cada fragmento genera también una página individual desde el mismo Markdown. L
 Para crear solo estructuras china e inglesa, usa esto en lugar del comando predeterminado:
 
 ```bash
-npm run new-fragment -- --locales zh,en
+npm run new-fragment -- --locales zh-hant,en
 ```
 
 Los archivos de una ejecución comparten ID y hora. Traduce los cuerpos tú mismo. `--locales` elige archivos sin activar idiomas. Prioridad: `--locales` → `ANGLEFEINT_LOCALES` → idiomas activos; omitir argumentos no traduce.
@@ -170,7 +170,7 @@ npm run preview
 
 doctor incluye preparación local de imágenes, verificaciones y compilación; no repitas build inmediatamente después. Usa preview compilado para comprobar enlaces/posición, imágenes y diálogos si están configurados. Preview no publica: despliega los archivos estáticos actualizados.
 
-La búsqueda incluye cada Fragment por defecto. El RSS de artículos los excluye. La compilación genera `/zh/fragments/index.md` del idioma (sustituye `zh` para otros), con fragments públicos, IDs, fechas, cuerpos y enlaces estables; lo incluye en los índices para IA. Es una salida pública, no copia privada; excluye comentarios.
+La búsqueda incluye cada Fragment por defecto. El RSS de artículos los excluye. La compilación genera `/zh-hant/fragments/index.md` del idioma (sustituye `zh-hant` para otros), con fragments públicos, IDs, fechas, cuerpos y enlaces estables; lo incluye en los índices para IA. Es una salida pública, no copia privada; excluye comentarios.
 
 - Falta la lista: revisa Fragments y el idioma destino.
 - Falta el avatar: comprueba contenido del idioma actual; otro idioma no lo rellena.

@@ -4,7 +4,7 @@ title: 'Справочник настроек: где изменить нужн�
 subtitle: 'Поиск по странице, функции и полному пути'
 description: 'Указатель модулей настройки, полных путей, состояний полей и правил объединения.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -21,7 +21,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
-- `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
+- `i18n.locales.<code>` → `src/settings/locales/<code>.json`
 - `aiReadableContent` → `src/site.config.ts`
 
 ## Night Express
@@ -69,7 +69,7 @@ export const dlData = { topics: [espionage, research] };
 
 ## Поиск по полному пути настройки
 
-Указатель следует текущим публичным типам и включает поля, которые сейчас не используются. Ссылка ведёт к основному объяснению; различия между страницами связаны перекрёстными ссылками в модулях. `<locale>` — заполнитель для реального кода, например zh или en. Frontmatter статей перечислен отдельно от site.config.
+Указатель следует текущим публичным типам и включает поля, которые сейчас не используются. Ссылка ведёт к основному объяснению; различия между страницами связаны перекрёстными ссылками в модулях. `<locale>` — заполнитель для реального кода, например zh-hant или en. Frontmatter статей перечислен отдельно от site.config.
 
 | Полный путь                                                          | Где читать                                                                               |
 | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |

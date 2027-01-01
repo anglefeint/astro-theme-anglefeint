@@ -4,7 +4,7 @@ title: '사용 가이드 1: 블로그 설치와 내 정보 설정'
 subtitle: '블로그를 로컬에서 실행하고 내 정보를 설정한 뒤 기본 흐름에 따라 글을 만들고 필요하면 언어와 홈 문구를 조정합니다.'
 description: '설치와 실행부터 개인 정보, 기본 글 생성 흐름, 로컬 확인까지 안내합니다. 홈 문구와 언어는 필요할 때 조정하며 기존 프로젝트의 업그레이드는 글 끝에서 설명합니다.'
 pubDate: '2026-03-07'
-updatedDate: '2026-12-24'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -76,24 +76,30 @@ export const site = {
 
 ### 필요하면 언어별 홈 문구 바꾸기
 
-홈에 보이는 소개와 홈 메타 설명은 해당 언어 아래에 입력해야 합니다. 아래는 프로젝트의 기본 영어 홈 예시입니다. 기존 설정 객체에 `i18n`을 추가하거나 합치고, 같은 이름의 객체가 이미 있으면 해당 필드만 수정하세요.
+`src/settings/locales/en.json` 에서 기존 필드를 수정하고 다른 키는 유지하세요.
 
-```ts
-// src/settings/locales/en.ts → en
-site: { hero: 'Notes on projects, reading and everyday life.' },
-messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
+```json
+{
+  "site": {
+    "hero": "Notes on projects, reading and everyday life."
+  },
+  "messages": {
+    "siteDescription": "Personal projects and learning notes by Lin."
+  }
+}
 ```
 
 `i18n.locales.en.site.hero`는 영어 홈 대제목 아래에 보이는 소개를, `messages.siteDescription`은 그 페이지의 SEO 설명을 제어합니다. 앞의 값을 `''`로 설정하면 보이는 소개만 비워지고 뒤의 설명은 비워지지 않습니다. en을 다른 활성 언어 코드로 바꾸면 그 언어의 문구를 수정할 수 있습니다. 기본 언어는 바뀌지 않으며 다른 언어로 자동 번역하지도 않습니다.
 
 홈 대제목은 기본적으로 사이트 전체 이름을 사용합니다. 다르게 쓰려면 같은 `en.site`에 `homeTitle`을 추가하고 기존 `hero`를 유지하세요.
 
-```ts
-// src/settings/locales/en.ts → en
-site: {
-  homeTitle: "Lin's Digital Garden",
-  hero: 'Notes on projects, reading and everyday life.',
-},
+```json
+{
+  "site": {
+    "homeTitle": "Lin's Digital Garden",
+    "hero": "Notes on projects, reading and everyday life."
+  }
+}
 ```
 
 여기서 `site`는 최상위 `site`가 아니라 `i18n.locales.en` 안에 있습니다. `homeTitle`은 홈에서 보이는 대제목만 바꾸며 브라우저 제목, 내비게이션, 푸터, RSS의 사이트 전체 이름을 바꾸지 않습니다. 생략하거나 공백만 있으면 해당 언어의 대체값 연결을 따라 찾다가 마지막에는 사이트 전체 이름을 사용합니다. 전체 필드는 [홈 설정 사전](/ko/blog/config-home/#home-title)을 참고하세요.
@@ -125,9 +131,9 @@ links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }
 
 ## 3. 기본 언어는 우선 유지하고 필요할 때 조정하기
 
-초기 설정은 `en`, `ja`, `ko`, `es`, `zh`, `pt-br`, `de`, `ru`, `zh-hant` 아홉 언어를 활성화하며 기본 언어는 `en`입니다. `/`에 접속하면 `/en/`으로 이동합니다. 한국어 가이드를 읽는다고 블로그를 한국어로 바꿀 필요는 없으며 첫 글을 만들기 위해 다른 언어를 끌 필요도 없습니다.
+초기 설정은 `en`, `ja`, `ko`, `es`, `pt-br`, `de`, `ru`, `zh-hant` 여덟 언어를 활성화하며 기본 언어는 `en`입니다. `/`에 접속하면 `/en/`으로 이동합니다. 한국어 가이드를 읽는다고 블로그를 한국어로 바꿀 필요는 없으며 첫 글을 만들기 위해 다른 언어를 끌 필요도 없습니다.
 
-기본 언어를 바꾸거나 일부 언어만 남기거나 기본 언어의 홈에 루트 주소 `/`를 바로 사용하려면 [일곱 번째 가이드: 더 많은 언어의 독자 맞이하기](/ko/blog/starter-guide-languages/)를 따르세요. 선택적인 설정입니다. 언어 설정을 생략해도 비활성화되지 않습니다. 끄려면 `meta.enabled: false`를 명시해야 하며 기본 언어는 항상 활성화됩니다. 언어를 꺼도 글 파일은 삭제하지 않습니다.
+`src/settings/locales/index.ts` 의 `locales` 에서 공개 언어와 메뉴 순서를 정합니다. 키를 제거하면 해당 언어의 공개가 중단됩니다. JSON과 글은 그대로 두면 다시 사용할 수 있습니다. `src/settings/locales/index.ts` → `defaultLocale` 에 등록된 언어 코드를 지정하세요. [일곱 번째 가이드: 더 많은 언어의 독자 맞이하기](/ko/blog/starter-guide-languages/)
 
 언어 설정의 타입, 기본값과 주소 관계는 [언어 설정 사전](/ko/blog/config-languages/#registry)을 참고하세요. 글과 홈 문구는 자동 번역하지 않으므로 다음 기본 생성 흐름에서 어떤 언어 파일이 생겼는지 확인하세요.
 
@@ -141,7 +147,7 @@ links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }
 npm run new-post -- my-first-post
 ```
 
-`--locales`나 `ANGLEFEINT_LOCALES`를 지정하지 않으면 프로젝트의 모든 활성 언어에 같은 이름의 뼈대 파일을 만듭니다. 초기 설정에서는 아홉 개가 생깁니다. 자동 번역은 하지 않으며 같은 이름의 파일이 있으면 건너뛰고 기존 내용을 덮어쓰지 않습니다.
+`--locales`나 `ANGLEFEINT_LOCALES`를 지정하지 않으면 프로젝트의 모든 활성 언어에 같은 이름의 뼈대 파일을 만듭니다. 초기 설정에서는 여덟 개가 생깁니다. 자동 번역은 하지 않으며 같은 이름의 파일이 있으면 건너뛰고 기존 내용을 덮어쓰지 않습니다.
 
 **또는 한국어만**
 
@@ -149,9 +155,9 @@ npm run new-post -- my-first-post
 npm run new-post -- my-first-post --locales ko
 ```
 
-여러 언어는 `--locales en,zh`처럼 쉼표로 구분하세요. 이 옵션은 언어를 활성화하지 않습니다.
+여러 언어는 `--locales en,zh-hant`처럼 쉼표로 구분하세요. 이 옵션은 언어를 활성화하지 않습니다.
 
-`src/content/blog/<locale>/my-first-post.md`를 열어 제목, 소개, 본문을 작성하세요. 주소는 `/<locale>/blog/my-first-post/`입니다. 예를 들어 영어 파일은 en 디렉터리에 있으며 주소는 `/en/blog/my-first-post/`, 중국어 간체는 zh 디렉터리와 `/zh/blog/my-first-post/`입니다. 공개 전에 미완성 파일이나 공개할 생각이 없는 뼈대는 콘텐츠 디렉터리 밖으로 옮기세요. 자동으로 숨겨지는 초안이 아닙니다.
+`src/content/blog/<locale>/my-first-post.md`를 열어 제목, 소개, 본문을 작성하세요. 주소는 `/<locale>/blog/my-first-post/`입니다. 예를 들어 영어 파일은 en 디렉터리에 있으며 주소는 `/en/blog/my-first-post/`, 중국어 번체는 zh-hant 디렉터리와 `/zh-hant/blog/my-first-post/`입니다. 공개 전에 미완성 파일이나 공개할 생각이 없는 뼈대는 콘텐츠 디렉터리 밖으로 옮기세요. 자동으로 숨겨지는 초안이 아닙니다.
 
 글 필드, 표지, 코드와 수식의 자세한 작성법은 [글 쓰기와 콘텐츠 관리](/ko/blog/starter-guide-2-languages-and-routing/)를 참고하세요.
 

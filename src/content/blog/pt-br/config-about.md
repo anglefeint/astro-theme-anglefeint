@@ -4,13 +4,13 @@ title: 'Referência de configuração: About'
 subtitle: 'Apresentação, contato, ferramentas e textos das janelas'
 description: 'Configure o conteúdo, as ferramentas e os efeitos de About com exemplos e valores padrão.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 Para substituir sua apresentação, leia o [tutorial de páginas e recursos](/pt-br/blog/starter-guide-3-comments-about-and-theme-toggles/). Instalação e configuração estão no [primeiro tutorial](/pt-br/blog/starter-guide-1-configure-your-site/). Outros módulos estão no [índice de configuração](/pt-br/blog/config-reference/).
 
-About não lê o corpo de uma publicação Markdown. O conteúdo fica em `i18n.locales.<locale>.about` de `src/settings/locales/<code>.ts`; os títulos de página e seções ficam em messages.about do mesmo idioma. Abaixo estão os padrões do pacote, não a apresentação pessoal do demo.
+About não lê o corpo de uma publicação Markdown. O conteúdo fica em `i18n.locales.<locale>.about` de `src/settings/locales/<code>.json`; os títulos de página e seções ficam em messages.about do mesmo idioma. Abaixo estão os padrões do pacote, não a apresentação pessoal do demo.
 
 <a id="page-enabled"></a>
 
@@ -25,7 +25,7 @@ About não lê o corpo de uma publicação Markdown. O conteúdo fica em `i18n.l
 
 ## Conteúdo e ferramentas do About
 
-Todas as tabelas abaixo têm prefixo **`i18n.locales.<locale>.about.`**. Por exemplo, `sections.who` completo é `i18n.locales.zh.about.sections.who`. Os tipos são os campos substituíveis antes da mescla; todos são opcionais, preenchidos por fallback e padrões. zh/en usam a mesma configuração de placeholders ingleses de about, portanto compartilham os padrões abaixo. Outros idiomas podem ter traduções próprias; não deduza seus valores a partir destes.
+Todas as tabelas abaixo têm prefixo **`i18n.locales.<locale>.about.`**. Por exemplo, `sections.who` completo é `i18n.locales.zh-hant.about.sections.who`. Os tipos são os campos substituíveis antes da mescla; todos são opcionais, preenchidos por fallback e padrões. zh-hant/en usam a mesma configuração de placeholders ingleses de about, portanto compartilham os padrões abaixo. Outros idiomas podem ter traduções próprias; não deduza seus valores a partir destes.
 
 Strings não têm validação universal de comprimento ou URL. Use textos curtos, emails e links válidos conforme a função. Arrays precisam ser string[] e substituem o conjunto inteiro, sem mescla por item. String vazia não é um controle universal de desativação; veja cada linha. Os exemplos são valores dos campos, no nível de objeto adequado.
 
@@ -33,7 +33,7 @@ Strings não têm validação universal de comprimento ou URL. Use textos curtos
 
 ### Corpo
 
-| Campo                  | Tipo     | Padrão zh / en                                                                                       | Estado, efeito e limites                                                       | Exemplo                                                            |
+| Campo                  | Tipo     | Padrão zh-hant / en                                                                                  | Estado, efeito e limites                                                       | Exemplo                                                            |
 | ---------------------- | -------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
 | `metaLine`             | string   | `"$ profile booted \| mode: builder"`                                                                | Ativo: linha de estado acima do título; string vazia oculta a linha            | `"profile ready"`                                                  |
 | `sections.who`         | string   | `"Write a short introduction about yourself, your background, and your primary focus areas."`        | Ativo: corpo da seção Who, sem mudar o título                                  | `"Sou desenvolvedor front-end."`                                   |
@@ -47,7 +47,7 @@ Strings não têm validação universal de comprimento ou URL. Use textos curtos
 
 ### Contato
 
-| Campo                 | Tipo   | Padrão zh / en                  | Estado, efeito e limites                                                                                                       | Exemplo                         |
+| Campo                 | Tipo   | Padrão zh-hant / en             | Estado, efeito e limites                                                                                                       | Exemplo                         |
 | --------------------- | ------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
 | `contact.email`       | string | `"you@example.com"`             | Condicional: email vazio após trim omite link e contactEmailLead. O link usa a string original; evite espaços nas extremidades | `"hello@example.com"`           |
 | `contact.githubUrl`   | string | `"https://github.com/yourname"` | Ativo: URL de contato independente de social.links. Vazio não oculta automaticamente todo o link. Prefira HTTPS completo       | `"https://github.com/yourname"` |
@@ -57,7 +57,7 @@ Strings não têm validação universal de comprimento ou URL. Use textos curtos
 
 ### Entradas de ferramentas
 
-| Campo                | Tipo   | Padrão zh / en         | Estado, efeito e limites                                                                                              | Exemplo                         |
+| Campo                | Tipo   | Padrão zh-hant / en    | Estado, efeito e limites                                                                                              | Exemplo                         |
 | -------------------- | ------ | ---------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
 | `sidebar.dlData`     | string | `"DL Data"`            | Ativo: botão lateral DL Data e nome acessível; renomear não altera a função                                           | `"Painel de dados"`             |
 | `sidebar.ai`         | string | `"AI"`                 | Ativo: botão AI e nome acessível                                                                                      | `"Minhas ferramentas"`          |
@@ -69,22 +69,22 @@ Strings não têm validação universal de comprimento ou URL. Use textos curtos
 
 ### Textos gerais
 
-| Campo                       | Tipo   | Padrão zh / en    | Estado, efeito e limites                                                                                                             | Exemplo            |
-| --------------------------- | ------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
-| `labels.modalOutput`        | string | `"Output"`        | Só placeholder inicial no HTML da janela; ao abrir é substituído pelo title correspondente de modals, sem nomear a ferramenta aberta | `"Saída"`          |
-| `labels.modalClose`         | string | `"Close"`         | Ativo: nome acessível do fechamento de ferramentas e conteúdo, sem desativar a função                                                | `"Fechar"`         |
-| `labels.responseOutput`     | string | `"Output"`        | Ativo: rótulo OUTPUT acima do corpo                                                                                                  | `"OUTPUT"`         |
-| `labels.contactEmailLead`   | string | `"Reach me via"`  | Condicional: antes do link de email não vazio                                                                                        | `"E-mail:"`        |
-| `labels.contactConnectLead` | string | `"or connect on"` | Ativo: sempre antes do contato, mesmo sem email. Cuide da continuidade da frase                                                      | `"Visite também"`  |
-| `labels.backToTop`          | string | `"Back to top"`   | Condicional: dica e nome acessível do topo, sem mudar o limite de exibição                                                           | `"Voltar ao topo"` |
-| `labels.quickAccess`        | string | `"Quick access"`  | Ativo: nome acessível da navegação de ferramentas                                                                                    | `"Atalhos"`        |
-| `labels.contactEmailLabel`  | string | `"email"`         | Condicional: texto visível do email, não o endereço. Só aparece com email não vazio                                                  | `"Enviar e-mail"`  |
+| Campo                       | Tipo   | Padrão zh-hant / en | Estado, efeito e limites                                                                                                             | Exemplo            |
+| --------------------------- | ------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| `labels.modalOutput`        | string | `"Output"`          | Só placeholder inicial no HTML da janela; ao abrir é substituído pelo title correspondente de modals, sem nomear a ferramenta aberta | `"Saída"`          |
+| `labels.modalClose`         | string | `"Close"`           | Ativo: nome acessível do fechamento de ferramentas e conteúdo, sem desativar a função                                                | `"Fechar"`         |
+| `labels.responseOutput`     | string | `"Output"`          | Ativo: rótulo OUTPUT acima do corpo                                                                                                  | `"OUTPUT"`         |
+| `labels.contactEmailLead`   | string | `"Reach me via"`    | Condicional: antes do link de email não vazio                                                                                        | `"E-mail:"`        |
+| `labels.contactConnectLead` | string | `"or connect on"`   | Ativo: sempre antes do contato, mesmo sem email. Cuide da continuidade da frase                                                      | `"Visite também"`  |
+| `labels.backToTop`          | string | `"Back to top"`     | Condicional: dica e nome acessível do topo, sem mudar o limite de exibição                                                           | `"Voltar ao topo"` |
+| `labels.quickAccess`        | string | `"Quick access"`    | Ativo: nome acessível da navegação de ferramentas                                                                                    | `"Atalhos"`        |
+| `labels.contactEmailLabel`  | string | `"email"`           | Condicional: texto visível do email, não o endereço. Só aparece com email não vazio                                                  | `"Enviar e-mail"`  |
 
 <a id="modal-fields"></a>
 
 ### Janelas de ferramentas
 
-| Campo                         | Tipo     | Padrão zh / en                                       | Estado, efeito e limites                                                                                      | Exemplo                                     |
+| Campo                         | Tipo     | Padrão zh-hant / en                                  | Estado, efeito e limites                                                                                      | Exemplo                                     |
 | ----------------------------- | -------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | `modals.ai.title`             | string   | `"AI"`                                               | Condicional: título do painel de texto AI                                                                     | `"Ferramentas e fluxos de trabalho"`        |
 | `modals.ai.lines`             | string[] | modals.ai.lines nos [arrays padrão](#array-defaults) | Condicional: texto estático unido por quebras, sem chamar IA. Array vazio gera pre vazio; o painel ainda abre | `["~ $ tools --list","Astro / TypeScript"]` |
@@ -98,7 +98,7 @@ Strings não têm validação universal de comprimento ou URL. Use textos curtos
 
 ### Efeitos
 
-| Campo                      | Tipo   | Padrão zh / en       | Estado, efeito e limites                                               | Exemplo                   |
+| Campo                      | Tipo   | Padrão zh-hant / en  | Estado, efeito e limites                                               | Exemplo                   |
 | -------------------------- | ------ | -------------------- | ---------------------------------------------------------------------- | ------------------------- |
 | `effects.scrollToasts.p30` | string | `"context parsed"`   | Condicional: aviso ao atingir 30% de rolagem; vazio usa context parsed | `"Você chegou até aqui"`  |
 | `effects.scrollToasts.p60` | string | `"inference stable"` | Condicional: aviso a 60%; vazio usa inference stable                   | `"Continue explorando"`   |
@@ -120,7 +120,7 @@ Avisos de rolagem usam o progresso do documento inteiro. Após iniciar a rolagem
 
 ### Padrões dos dois arrays
 
-São os arrays completos efetivos de zh/en. Ordem e linhas vazias têm significado; substituir o array troca todos os itens.
+São os arrays completos efetivos de zh-hant/en. Ordem e linhas vazias têm significado; substituir o array troca todos os itens.
 
 **sections.ethos**
 
@@ -155,37 +155,37 @@ São os arrays completos efetivos de zh/en. Ordem e linhas vazias têm significa
 
 ## Títulos e textos de controles compartilhados
 
-Ficam em `i18n.locales.<locale>.messages`, não no objeto about de conteúdo. Todos string opcionais, com textos integrados atuais e fallback. A tabela mostra só padrões em chinês simplificado / inglês. Preencha o campo correspondente. Mudar texto não ativa funções nem altera IDs de seção.
+Ficam em `i18n.locales.<locale>.messages`, não no objeto about de conteúdo. Todos string opcionais, com textos integrados atuais e fallback. A tabela mostra só padrões em chinês tradicional / inglês. Preencha o campo correspondente. Mudar texto não ativa funções nem altera IDs de seção.
 
 ### messages.about
 
-| Campo               | Padrão em chinês simplificado / inglês                                                                  | Efeito e limites                                                                                               | Exemplo                                               |
-| ------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `about.title`       | About — Hacker Ethos / About — Hacker Ethos                                                             | Condicional: título da página, h1, título da janela e about.md virtual                                         | `"Sobre mim"`                                         |
-| `about.description` | 我是谁、我在做什么，以及背后的黑客精神。 / Who I am, what I build, and the hacker ethos behind my work. | Condicional: metadescrição; não acrescenta apresentação automática abaixo do título                            | `"Minha trajetória, meu trabalho e meus interesses."` |
-| `about.who`         | 我是谁 / Who I Am                                                                                       | Condicional: título e sumário da seção Who, sem alterar corpo ou âncora                                        | `"Quem sou"`                                          |
-| `about.what`        | 我在构建什么 / What I Build                                                                             | Condicional: título e sumário What                                                                             | `"O que faço"`                                        |
-| `about.ethos`       | 黑客精神 / Hacker Ethos                                                                                 | Condicional: título e sumário Ethos                                                                            | `"Meus princípios"`                                   |
-| `about.now`         | 现在 / Now                                                                                              | Condicional: título e sumário Now                                                                              | `"No que estou trabalhando"`                          |
-| `about.contact`     | 联系 / Contact                                                                                          | Condicional: título e sumário Contact; âncora continua contact                                                 | `"Fale comigo"`                                       |
-| `about.regenerate`  | 重播扫描 / Replay scan                                                                                  | Condicional: texto, dica e nome acessível do botão de varredura final; só efeito visual, sem IA ou regeneração | `"Repetir varredura"`                                 |
+| Campo               | Padrão em chinês tradicional / inglês                                                                 | Efeito e limites                                                                                               | Exemplo                                               |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `about.title`       | About — Hacker Ethos / About — Hacker Ethos                                                           | Condicional: título da página, h1, título da janela e about.md virtual                                         | `"Sobre mim"`                                         |
+| `about.description` | 我是誰、我打造什麼，以及我的工作理念。 / Who I am, what I build, and the hacker ethos behind my work. | Condicional: metadescrição; não acrescenta apresentação automática abaixo do título                            | `"Minha trajetória, meu trabalho e meus interesses."` |
+| `about.who`         | 我是誰 / Who I Am                                                                                     | Condicional: título e sumário da seção Who, sem alterar corpo ou âncora                                        | `"Quem sou"`                                          |
+| `about.what`        | 我打造什麼 / What I Build                                                                             | Condicional: título e sumário What                                                                             | `"O que faço"`                                        |
+| `about.ethos`       | 黑客精神 / Hacker Ethos                                                                               | Condicional: título e sumário Ethos                                                                            | `"Meus princípios"`                                   |
+| `about.now`         | 近況 / Now                                                                                            | Condicional: título e sumário Now                                                                              | `"No que estou trabalhando"`                          |
+| `about.contact`     | 聯絡 / Contact                                                                                        | Condicional: título e sumário Contact; âncora continua contact                                                 | `"Fale comigo"`                                       |
+| `about.regenerate`  | 重新掃描 / Replay scan                                                                                | Condicional: texto, dica e nome acessível do botão de varredura final; só efeito visual, sem IA ou regeneração | `"Repetir varredura"`                                 |
 
 ### messages.windowControls
 
-| Campo                       | Padrão em chinês simplificado / inglês | Efeito e limites                                                                   | Exemplo        |
-| --------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------- | -------------- |
-| `windowControls.collapse`   | 折叠内容 / Collapse content            | Condicional: minimizar conteúdo e recolher ferramentas                             | `"Minimizar"`  |
-| `windowControls.expand`     | 放大窗口 / Expand window               | Condicional: ampliar ferramentas; conteúdo usa fullscreen para tela cheia          | `"Ampliar"`    |
-| `windowControls.restore`    | 还原窗口 / Restore window              | Condicional: restaurar janela e entradas de restauração                            | `"Restaurar"`  |
-| `windowControls.fullscreen` | 全屏阅读 / Full screen                 | Condicional: solicita tela cheia do navegador para leitura, sem alterar permissões | `"Tela cheia"` |
+| Campo                       | Padrão em chinês tradicional / inglês | Efeito e limites                                                                   | Exemplo        |
+| --------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------- | -------------- |
+| `windowControls.collapse`   | 摺疊內容 / Collapse content           | Condicional: minimizar conteúdo e recolher ferramentas                             | `"Minimizar"`  |
+| `windowControls.expand`     | 放大窗口 / Expand window              | Condicional: ampliar ferramentas; conteúdo usa fullscreen para tela cheia          | `"Ampliar"`    |
+| `windowControls.restore`    | 還原視窗 / Restore window             | Condicional: restaurar janela e entradas de restauração                            | `"Restaurar"`  |
+| `windowControls.fullscreen` | 全螢幕閱讀 / Full screen              | Condicional: solicita tela cheia do navegador para leitura, sem alterar permissões | `"Tela cheia"` |
 
 ### messages.scriptFolders
 
-| Campo                     | Padrão em chinês simplificado / inglês                                                                       | Efeito e limites                                                                              | Exemplo                                        |
+| Campo                     | Padrão em chinês tradicional / inglês                                                                        | Efeito e limites                                                                              | Exemplo                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `scriptFolders.copyTitle` | 复制文章标题 / Copy article title                                                                            | Condicional: dica e nome acessível de copiar título em All Scripts; não copia o texto inteiro | `"Copiar título"`                              |
-| `scriptFolders.copied`    | 标题已复制。 / Title copied.                                                                                 | Condicional: confirmação de cópia                                                             | `"Título copiado"`                             |
-| `scriptFolders.failed`    | 无法自动复制，已选中完整标题，请手动复制。 / Copy unavailable. The full title is selected; copy it manually. | Condicional: falha de cópia; string vazia pode usar aviso inglês no script                    | `"Não foi possível copiar; copie manualmente"` |
+| `scriptFolders.copyTitle` | 複製文章標題 / Copy article title                                                                            | Condicional: dica e nome acessível de copiar título em All Scripts; não copia o texto inteiro | `"Copiar título"`                              |
+| `scriptFolders.copied`    | 標題已複製。 / Title copied.                                                                                 | Condicional: confirmação de cópia                                                             | `"Título copiado"`                             |
+| `scriptFolders.failed`    | 無法自動複製，已選取完整標題，請手動複製。 / Copy unavailable. The full title is selected; copy it manually. | Condicional: falha de cópia; string vazia pode usar aviso inglês no script                    | `"Não foi possível copiar; copie manualmente"` |
 
 <a id="example"></a>
 
@@ -227,13 +227,13 @@ i18n: {
 },
 ```
 
-Mescla recursivamente a cadeia de idiomas da prioridade menor para maior; o idioma atual supera os fallbacks e a base About completa o restante. Arrays substituem tudo; undefined não sobrescreve. Configurar só zh não muda todos os idiomas. Veja ativação e cadeia no [tutorial multilíngue](/pt-br/blog/starter-guide-languages/).
+Mescla recursivamente a cadeia de idiomas da prioridade menor para maior; o idioma atual supera os fallbacks e a base About completa o restante. Arrays substituem tudo; undefined não sobrescreve. Configurar só zh-hant não muda todos os idiomas. Veja ativação e cadeia no [tutorial multilíngue](/pt-br/blog/starter-guide-languages/).
 
 <a id="boundaries"></a>
 
 ## Configurações relacionadas e opções ausentes
 
-- **Navegação e sumário:** `i18n.locales.<locale>.messages.nav.about` controla a entrada pública e reabertura após fechar, string, padrão chinês “关于” / inglês “About”; exemplo “Sobre mim”. `messages.blog.toc` define título e nome acessível do sumário About, string, padrão chinês “文章目录” / inglês “On this page”; exemplo “Nesta página”. Também afeta publicações; veja [textos de publicações](/pt-br/blog/config-article/#article-messages).
+- **Navegação e sumário:** `i18n.locales.<locale>.messages.nav.about` controla a entrada pública e reabertura após fechar, string, padrão chinês “關於” / inglês “About”; exemplo “Sobre mim”. `messages.blog.toc` define título e nome acessível do sumário About, string, padrão chinês “本頁目錄” / inglês “On this page”; exemplo “Nesta página”. Também afeta publicações; veja [textos de publicações](/pt-br/blog/config-article/#article-messages).
 - **Página completa do decoder:** `theme.enableDecoderPage` é boolean, padrão true. `theme: { enableDecoderPage: false }` desativa a página independente e o link de ferramenta completa da janela, sem desativar o decoder embutido. Usa messages.decoder e messages.decoderPage, detalhados no [dicionário Decoder](/pt-br/blog/config-decoder/).
 - **Terminal:** messages.terminal é texto compartilhado de interação. O terminal é um sistema virtual limitado no navegador; configuração não autoriza programas locais. Veja os dezesseis campos, placeholders e estados não usados no [dicionário do terminal](/pt-br/blog/config-terminal/).
 - **Janelas e animação:** sem opções públicas About para dimensões, fechamento inicial, fade do corpo, ocultar ferramentas, ordenar sumário, renomear ou desativar Oracle independentemente. Runtime e armazenamento local controlam janelas. O corpo é legível sem JavaScript, mas ferramentas podem não funcionar. O corpo fica visível desde o início, sem depender de observador de rolagem. Redução de movimento do sistema é tratada pelo runtime, não um novo controle desta página.

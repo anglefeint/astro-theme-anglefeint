@@ -14,7 +14,7 @@ Configura el repositorio una vez y elige después si las traducciones comparten 
 
 ## 1. Preparar un repositorio GitHub y una categoría
 
-Abre la [configuración de Giscus en chino simplificado](https://giscus.app/zh-CN) y:
+Abre la [configuración de Giscus en chino tradicional](https://giscus.app/zh-TW) y:
 
 1. Elige un repositorio público tuyo, el del blog o uno separado para comentarios.
 2. Activa Discussions.
@@ -32,7 +32,7 @@ Giscus genera un script. El tema solo necesita sus valores:
 
 No uses IDs de ejemplo, URLs del repositorio ni tu usuario como IDs. La categoría no tiene que ser Announcements: usa el nombre elegido y su ID correspondiente. No necesitas paquete npm Giscus, token GitHub ni contraseña.
 
-Depende de conectividad externa Giscus/GitHub. Publicar requiere autorización GitHub; también puedes participar directamente en la discusión de GitHub. El tema no ofrece comentarios anónimos. Consulta el servicio en la [documentación Giscus](https://giscus.app/zh-CN).
+Depende de conectividad externa Giscus/GitHub. Publicar requiere autorización GitHub; también puedes participar directamente en la discusión de GitHub. El tema no ofrece comentarios anónimos. Consulta el servicio en la [documentación Giscus](https://giscus.app/zh-TW).
 
 ## 2. Activar comentarios normales de entradas
 
@@ -53,11 +53,11 @@ comments: {
 
 Sustituye cuenta, repositorio, categoría y ambos IDs. Edita `theme`/`comments` existentes sin duplicar objetos ni quitar otros ajustes.
 
-Activa comentarios asociados por pathname de URL. `/zh/blog/my-first-post/` y `/en/blog/my-first-post/` son rutas distintas y no comparten discusión por defecto. Compartir entre idiomas es `false` inicialmente. Si ya estaba activo, restaura su mapping según lo explicado abajo en vez de cambiar solo este ejemplo.
+Activa comentarios asociados por pathname de URL. `/zh-hant/blog/my-first-post/` y `/en/blog/my-first-post/` son rutas distintas y no comparten discusión por defecto. Compartir entre idiomas es `false` inicialmente. Si ya estaba activo, restaura su mapping según lo explicado abajo en vez de cambiar solo este ejemplo.
 
 El componente aparece solo con comentarios activos y los cuatro campos de conexión. Si faltan puede no aparecer la zona. Los valores de ejemplo suelen superar comprobaciones locales de no vacío, sin verificar el servicio remoto. No existe control frontmatter individual; `comments: false` no desactiva una sola entrada.
 
-`lang: ''` del ejemplo hace que siga el idioma de la entrada. El valor real predeterminado es fijo `lang: 'en'`: vacíalo explícitamente para seguir la página. `zh` se transforma en `zh-CN`, `zh-hant` en `zh-TW` y `pt-br` en `pt`. Cambia la interfaz, no traduce comentarios.
+`lang: ''` del ejemplo hace que siga el idioma de la entrada. El valor real predeterminado es fijo `lang: 'en'`: vacíalo explícitamente para seguir la página. `zh-hant` se transforma en `zh-TW` y `pt-br` en `pt`. Cambia la interfaz, no traduce comentarios.
 
 ## 3. Confirmar la conexión
 
@@ -114,7 +114,7 @@ comments: {
 
 Requiere specific, term/number vacíos y strict string `'1'`. term vacío es deliberado: la entrada añade su slug completo sin directorio de idioma, en vez de un term fijo para todas.
 
-Por ejemplo, `src/content/blog/zh/my-first-post.md` y `src/content/blog/en/my-first-post.md` usan `my-first-post`. Las anidadas `guides/setup` y `other/setup` conservan rutas completas y discusiones distintas. Slugs iguales identifican traducciones, no títulos o cuerpos similares.
+Por ejemplo, `src/content/blog/zh-hant/my-first-post.md` y `src/content/blog/en/my-first-post.md` usan `my-first-post`. Las anidadas `guides/setup` y `other/setup` conservan rutas completas y discusiones distintas. Slugs iguales identifican traducciones, no títulos o cuerpos similares.
 
 Con compartición y comentarios activos, mapping incorrecto, term/number no vacíos o strict distinto de `'1'` fallan explícitamente. Las rutas estándar pasan el slug. Los usuarios de BlogPost personalizado también deben dar un articleSlug válido. lang sigue controlando la interfaz; no traduce los cuerpos.
 

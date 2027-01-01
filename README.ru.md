@@ -1,4 +1,4 @@
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
+[English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
 
 <p align="center">
   <a href="https://demo.anglefeint.com/ru/">
@@ -25,7 +25,7 @@
 <p align="center">
   <img alt="Astro" src="https://img.shields.io/badge/Astro-7.4.12-BC52EE?logo=astro&logoColor=white" />
   <img alt="Node" src="https://img.shields.io/badge/Node.js-22.23.4%2B-339933?logo=node.js&logoColor=white" />
-  <img alt="Locales" src="https://img.shields.io/badge/i18n-9%20languages-0A7EA4" />
+  <img alt="Locales" src="https://img.shields.io/badge/i18n-8%20languages-0A7EA4" />
   <img alt="Deployment" src="https://img.shields.io/badge/Deploy-Static%20Hosting-0A7EA4" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-2EA043" />
 </p>
@@ -68,25 +68,27 @@ export const site = {
 
 `site.url` — окончательный публичный адрес, не dev. `PUBLIC_SITE_URL` среды размещения приоритетнее: проверьте его, если остался старый домен.
 
-Включены все девять языков, по умолчанию используется английский. Выберите языки в `src/settings/locales/`, а функции сайта — в `src/settings/theme.ts`.
+Включены все восемь языков, по умолчанию используется английский. Выберите языки в `src/settings/locales/`, а функции сайта — в `src/settings/theme.ts`.
 
 ### Как изменить вступление на главной странице
 
-Текст под заголовком главной страницы задаётся для каждого языка в `site.hero` отдельно от `site.description`. В файле `src/settings/locales/ru.ts` добавьте `site` в существующий объект языка по примеру ниже. Сохраните остальные настройки.
+Измените нужные поля в `src/settings/locales/ru.json`, сохранив остальные ключи. `site.hero`
 
-```ts
-export const ru = {
-  site: { hero: 'Здесь я пишу о своих проектах, книгах и повседневной жизни.' },
-} satisfies LocaleConfigInput;
+```json
+{
+  "site": {
+    "hero": "Здесь я пишу о своих проектах, книгах и повседневной жизни."
+  }
+}
 ```
 
 ### Смена языка по умолчанию
 
-Чтобы сделать русский языком по умолчанию, в файле `src/settings/locales/index.ts` внутри `i18n` замените всю строку комментария с примером на следующую строку.
+Укажите в `src/settings/locales/index.ts` → `defaultLocale` зарегистрированный язык.
 
 `defaultLocale: 'ru',`
 
-Остальные языки останутся включёнными. Чтобы отключить английский, в `src/settings/locales/en.ts` замените пустой объект `{}` у `en` на `{ meta: { enabled: false } }`. Повторите это в файлах ненужных языков. Язык по умолчанию всегда включён.
+В `src/settings/locales/index.ts` список `locales` определяет языки сайта и их порядок в меню. Удалите ключ, чтобы отключить язык. Сохраните JSON и статьи для восстановления.
 
 ### Удаление примеров статей
 
@@ -98,7 +100,7 @@ export const ru = {
 
 ## 3. Первая статья
 
-Выберите одну команду. Первая создаёт по файлу для каждого включённого языка (сразу после установки их девять, а если включён только русский, файл будет один). Вторая явно выбирает русский язык.
+Выберите одну команду. Первая создаёт по файлу для каждого включённого языка (сразу после установки их восемь, а если включён только русский, файл будет один). Вторая явно выбирает русский язык.
 
 ```bash
 npm run new-post -- my-first-post
@@ -129,7 +131,7 @@ description: 'Мысли о начале ведения блога.'
 
 По умолчанию Fragments отключены. Установите `fragments.enabled` в `true` в файле `src/settings/theme.ts` и создайте запись.
 
-**Все включённые языки (по умолчанию 9 файлов)**
+**Все включённые языки (по умолчанию 8 файлов)**
 
 ```bash
 npm run new-fragment
@@ -187,6 +189,8 @@ npm run new-page -- projects
 <a id="upgrade"></a>
 
 ## 7. Обновление существующего блога
+
+**Несовместимое изменение.** Тема и Starter больше не поддерживают упрощённый китайский по умолчанию. Традиционный китайский (`zh-hant`) по-прежнему доступен. Чтобы добавить упрощённый китайский, подготовьте свои переводы и зарегистрируйте `zh` в `src/settings/locales/index.ts`.
 
 Сохраните изменения и остановите локальные серверы. Перед обновлением проверьте совместимость.
 

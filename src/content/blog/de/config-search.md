@@ -63,20 +63,20 @@ Suche nach Text, URL, Slug oder ID. `search start-here` → `vi start-here.md` /
 
 ## messages.search: zehn Suchtexte
 
-Präfix `i18n.locales.<Sprachcode>.messages.search.`. Alle optionale string mit integrierter aktueller Sprache und Fallback-Kette. Die Tabelle zeigt vereinfachtes Chinesisch/Englisch und Feldwerte als Beispiele. Alle wirken bedingt bei vorhandenem Einstieg und entsprechendem UI-Zustand.
+Präfix `i18n.locales.<Sprachcode>.messages.search.`. Alle optionale string mit integrierter aktueller Sprache und Fallback-Kette. Die Tabelle zeigt traditionelles Chinesisch/Englisch und Feldwerte als Beispiele. Alle wirken bedingt bei vorhandenem Einstieg und entsprechendem UI-Zustand.
 
-| Feld          | Standard vereinfachtes Chinesisch / Englisch                                            | Wirkung, Grenzen und Platzhalter                                                                     | Beispiel                                           |
+| Feld          | Standard traditionelles Chinesisch / Englisch                                           | Wirkung, Grenzen und Platzhalter                                                                     | Beispiel                                           |
 | ------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | `label`       | 搜索 / Search                                                                           | Zugänglicher Einstiegsname, Tooltip und Dialogtitel, kein Suchbegriff                                | `"Artikel suchen"`                                 |
-| `close`       | 关闭搜索 / Close search                                                                 | Zugänglicher Schließname und Tooltip; sichtbares esc und Symbol sind fest                            | `"Suche schließen"`                                |
+| `close`       | 關閉搜尋 / Close search                                                                 | Zugänglicher Schließname und Tooltip; sichtbares esc und Symbol sind fest                            | `"Suche schließen"`                                |
 | `placeholder` | 搜索全站… / Search this site…                                                           | Eingabeplatzhalter und zugängliches Label, keine vorgefüllte Anfrage                                 | `"Suchbegriffe für Artikel eingeben"`              |
-| `hint`        | 在当前语言中搜索正文、网址或编号。 / Search by text, URL or ID in the current language. | Produktionshinweis ohne Anfrage                                                                      | `"Artikel in der aktuellen Sprache durchsuchen."`  |
+| `hint`        | 在目前語言中搜尋內文、網址或編號。 / Search by text, URL or ID in the current language. | Produktionshinweis ohne Anfrage                                                                      | `"Artikel in der aktuellen Sprache durchsuchen."`  |
 | `loading`     | 正在搜索… / Searching…                                                                  | Suche oder Vorbereitung, ohne andere Verzögerung oder Ladestrategie                                  | `"Wird gesucht…"`                                  |
-| `empty`       | 没有找到匹配的内容。 / No matches.                                                      | Keine Treffer, auch bei fehlendem Index der aktuellen Sprache möglich                                | `"Keine passenden Artikel gefunden."`              |
-| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                       | Manifest-, Modul- oder Ergebnisladefehler, nicht Index-Build-Fehler                                  | `"Suche nicht verfügbar. Bitte erneut versuchen."` |
-| `retry`       | 重试 / Retry                                                                            | Lädt Suchmaschine erneut, baut keinen Browserindex                                                   | `"Neu laden"`                                      |
-| `more`        | 加载更多 / Load more                                                                    | Weitere Ergebnisse, keine andere Batchgröße                                                          | `"Weitere Ergebnisse"`                             |
-| `results`     | 找到 {count} 条结果 / {count} results                                                   | Gesamtzahl gefundener Ergebnisse, nicht gezeigte Karten. Erste wörtliche {count}-Stelle wird ersetzt | `"{count} Artikel gefunden"`                       |
+| `empty`       | 查無結果。 / No matches.                                                                | Keine Treffer, auch bei fehlendem Index der aktuellen Sprache möglich                                | `"Keine passenden Artikel gefunden."`              |
+| `error`       | 無法載入搜尋，請再試一次。 / Search could not load. Please try again.                   | Manifest-, Modul- oder Ergebnisladefehler, nicht Index-Build-Fehler                                  | `"Suche nicht verfügbar. Bitte erneut versuchen."` |
+| `retry`       | 重試 / Retry                                                                            | Lädt Suchmaschine erneut, baut keinen Browserindex                                                   | `"Neu laden"`                                      |
+| `more`        | 載入更多 / Load more                                                                    | Weitere Ergebnisse, keine andere Batchgröße                                                          | `"Weitere Ergebnisse"`                             |
+| `results`     | 找到 {count} 筆結果 / {count} results                                                   | Gesamtzahl gefundener Ergebnisse, nicht gezeigte Karten. Erste wörtliche {count}-Stelle wird ersetzt | `"{count} Artikel gefunden"`                       |
 
 Klartext ohne HTML-Ausführung. Leer überschreibt Text, verbirgt keine Knöpfe und kann zugängliche Namen entfernen. results hängt {count} nicht automatisch an deine Formulierung an. Erhalte eine Stelle für die Zahl.
 
@@ -147,10 +147,10 @@ Die Felder und Vorgaben gehören weiter ihren ursprünglichen Modulen. Hier ents
 
 Empfehlungen sind die neuesten drei anderen Artikel derselben Sprache, nicht anhand gemeinsamer Tags, canonicalTopic oder Textähnlichkeit. Kein relatedCount, separater Schalter oder manuelle Liste in site.config. Ohne andere Artikel fehlt der Bereich. search: false kann weiterhin empfohlen werden.
 
-| Text                      | Standard vereinfachtes Chinesisch / Englisch |
-| ------------------------- | -------------------------------------------- |
-| messages.blog.related     | 相关文章 / Related                           |
-| messages.blog.relatedAria | 相关文章 / Related posts                     |
+| Text                      | Standard traditionelles Chinesisch / Englisch |
+| ------------------------- | --------------------------------------------- |
+| messages.blog.related     | 相關文章 / Related                            |
+| messages.blog.relatedAria | 相關文章 / Related posts                      |
 
 <a id="public-outputs"></a>
 

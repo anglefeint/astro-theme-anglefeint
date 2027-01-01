@@ -4,7 +4,7 @@ title: 'Configuration Reference: Site Identity, Navigation, Social Links and Foo
 subtitle: 'Site name and domain, shared navigation messages, social icons and footer attribution.'
 description: 'Actual site fields, environment precedence, social-link validation, footer controls and unused localized siteTitle compatibility settings.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -74,13 +74,13 @@ There is no public nav array, menu-order field or custom menu-item setting. Stan
 | Brand                    | site.title / environment override; links to the current-language homepage.                                               |
 | Home, Blog               | Both standard entries always remain. Labels use messages.nav.home / blog; text does not change destinations.             |
 | About                    | theme.enableAboutPage, boolean, default true. theme: { enableAboutPage: false } disables the page and entry.             |
-| Decoder under Frontier   | theme.enableDecoderPage, boolean, default true. Header label is fixed as Decoder Lab.                                    |
+| Decoder under Frontier   | theme.enableDecoderPage (boolean, true) · messages.nav.decoder                                                           |
 | Fragments under Frontier | theme.fragments.enabled, boolean, default false. Label uses messages.fragments.title.                                    |
 | Contact under Frontier   | Appears when About is enabled; uses messages.about.contact and current-language /about/#contact. Independent of Decoder. |
 | Search                   | theme.search.enabled, boolean, default true. See [search](/en/blog/config-search/#enabled).                              |
 | Language and status      | Enabled languages, meta.label and static status messages below. Language options are not arbitrary link lists.           |
 
-The component fixes the Frontier heading/name; it is omitted only without any children. Changing messages.decoderPage.fullTool affects the full tool page and footer tool link, not the fixed header Decoder Lab label.
+Edit header labels in the language JSON under `messages.nav.menu`, `messages.nav.frontier`, `messages.nav.decoder`, `messages.nav.dlData`.
 
 For languages/URLs, see [language boundaries](/en/blog/config-languages/#content-and-seo). About, Fragments and Decoder settings remain in their own references. Empty labels do not disable navigation and can leave unclear buttons or retained destinations.
 
@@ -92,17 +92,17 @@ At viewport widths up to 720px, the header shows Menu and Search. The dropdown l
 
 ### Seven header/footer messages
 
-The full prefix is `i18n.locales.<locale>.messages`. All are optional strings using built-in locale messages and fallback. Only Simplified Chinese / English defaults are shown. All are conditional on their navigation/attribution area existing. Values render as text, not Markdown or arbitrary HTML.
+The full prefix is `i18n.locales.<locale>.messages`. All are optional strings using built-in locale messages and fallback. Only Traditional Chinese / English defaults are shown. All are conditional on their navigation/attribution area existing. Values render as text, not Markdown or arbitrary HTML.
 
-| Relative field     | Simplified Chinese / English defaults | Purpose and limits                                                            | Example value     |
-| ------------------ | ------------------------------------- | ----------------------------------------------------------------------------- | ----------------- |
-| `nav.home`         | 首页 / Home                           | Home navigation text; does not change the route.                              | `"Home"`          |
-| `nav.blog`         | 博客 / Blog                           | Blog entry text; does not change the route.                                   | `"Articles"`      |
-| `nav.about`        | 关于 / About                          | About entry text, also used to reopen the body window.                        | `"About me"`      |
-| `nav.status`       | system: online / system: online       | Static header status text; does not monitor networks, APIs or service health. | `"System online"` |
-| `nav.statusAria`   | 系统状态 / System status              | Accessible name of the status area, not a monitoring switch.                  | `"Site status"`   |
-| `footer.theme`     | 主题： / Theme by                     | Theme attribution prefix; Anglefeint link text and destination are fixed.     | `"Theme by"`      |
-| `footer.builtWith` | 构建工具： / Built with               | Astro attribution prefix; Astro link text and destination are fixed.          | `"Built with"`    |
+| Relative field     | Traditional Chinese / English defaults | Purpose and limits                                                            | Example value     |
+| ------------------ | -------------------------------------- | ----------------------------------------------------------------------------- | ----------------- |
+| `nav.home`         | 首頁 / Home                            | Home navigation text; does not change the route.                              | `"Home"`          |
+| `nav.blog`         | 博客 / Blog                            | Blog entry text; does not change the route.                                   | `"Articles"`      |
+| `nav.about`        | 關於 / About                           | About entry text, also used to reopen the body window.                        | `"About me"`      |
+| `nav.status`       | system: online / system: online        | Static header status text; does not monitor networks, APIs or service health. | `"System online"` |
+| `nav.statusAria`   | 系統狀態 / System status               | Accessible name of the status area, not a monitoring switch.                  | `"Site status"`   |
+| `footer.theme`     | 佈景主題： / Theme by                  | Theme attribution prefix; Anglefeint link text and destination are fixed.     | `"Theme by"`      |
+| `footer.builtWith` | 建置工具： / Built with                | Astro attribution prefix; Astro link text and destination are fixed.          | `"Built with"`    |
 
 messages.langLabel names the language control; options use meta.label. See [language messages](/en/blog/config-languages/#common-messages). Contact and Fragments reuse module messages rather than new messages.nav fields.
 
@@ -220,7 +220,7 @@ i18n: {
 
 ## Currently unused: messages.siteTitle
 
-Full path: `i18n.locales.<locale>.messages.siteTitle`. An optional string override, with both Simplified Chinese / English built-in defaults 'Angle Feint'. Standard homepage headings and global identity currently do not read it; status: currently unused. For example, siteTitle: 'My blog' does not rename these areas.
+Full path: `i18n.locales.<locale>.messages.siteTitle`. An optional string override, with both Traditional Chinese / English built-in defaults 'Angle Feint'. Standard homepage headings and global identity currently do not read it; status: currently unused. For example, siteTitle: 'My blog' does not rename these areas.
 
 Use `i18n.locales.<locale>.site.homeTitle` for homepage headings and top-level site.title for the public brand. See [homepage title](/en/blog/config-home/#home-title) and [site identity](#identity). This retained field is unnecessary for renaming.
 

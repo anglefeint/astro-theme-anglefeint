@@ -4,7 +4,7 @@ title: 'ユーザーガイド7：より多くの言語の読者に届ける'
 subtitle: '言語とホーム URL を選び、ローカライズした文面と記事・Fragments の翻訳を追加します。'
 description: '言語の有効・無効、既定言語、ホームのルート、フォールバック、新言語、記事と Fragments の翻訳の対応を実際の設定で説明します。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -14,12 +14,11 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## 1. 使う言語を決める
 
-既定では次の9言語が有効で、既定言語は `en` です。
+既定では次の8言語が有効で、既定言語は `en` です。
 
 | コード    | 言語               |
 | --------- | ------------------ |
 | `en`      | English            |
-| `zh`      | 简体中文           |
 | `zh-hant` | 繁體中文           |
 | `ja`      | 日本語             |
 | `ko`      | 한국어             |
@@ -28,26 +27,22 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `de`      | Deutsch            |
 | `ru`      | Русский            |
 
-簡体中国語と英語だけを残し、既定言語を簡体中国語に変更したい場合は次を選べます。不要ならプロジェクトの既定値をそのまま使ってください。
+繁体中国語と英語だけを残し、既定言語を繁体中国語に変更したい場合は次を選べます。不要ならプロジェクトの既定値をそのまま使ってください。
 
 ```ts
-i18n: {
-  defaultLocale: 'zh',
-  locales: {
-    zh: { meta: { enabled: true } },
-    en: { meta: { enabled: true } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
-  },
-},
+import zhHant from './zh-hant.json';
+import en from './en.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en } };
 ```
 
-設定は既定値に統合するため、言語の省略は無効化ではありません。`meta.enabled: false` を明示します。既定言語は常に有効なので、`defaultLocale: 'zh'` にしながら zh の無効化で隠すことはできません。
+`src/settings/locales/index.ts` の `locales` で公開言語とメニューの順序を決めます。キーを削除すると、その言語の公開が止まります。JSON と記事を残せば再公開できます。 `src/settings/locales/index.ts` → `defaultLocale` には登録済みの言語コードを指定します。
+
+フランス語を追加するには en.json を fr.json にコピーし、メタデータと訳文を編集します。fr をインポートして `locales` に追加します。不足する項目はテーマや代替言語から補われます。
+
+```ts
+import fr from './fr.json';
+export const i18n = { defaultLocale: 'en', locales: { en, fr } };
+```
 
 無効化すると言語入口と標準ページの生成を止めますが、記事ファイルは削除しません。再有効化すれば残した内容を再生成できます。コードの変更は表示名だけでなくディレクトリと URL の変更になり、旧リンクは自分で処理する必要があります。
 
@@ -57,21 +52,21 @@ i18n: {
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'never' },
 },
 ```
 
-既定言語を zh にした例です。
+既定言語を zh-hant にした例です。
 
-| 設定                     | `/`                        | `/zh/`           | `/en/`                 |
+| 設定                     | `/`                        | `/zh-hant/`      | `/en/`                 |
 | ------------------------ | -------------------------- | ---------------- | ---------------------- |
-| `'always'`（テーマ既定） | `/zh/` への静的転送        | 簡体中国語ホーム | 英語ホーム（要有効化） |
-| `'never'`                | 簡体中国語ホームを直接表示 | `/` への静的転送 | 英語ホーム（要有効化） |
+| `'always'`（テーマ既定） | `/zh-hant/` への静的転送   | 繁体中国語ホーム | 英語ホーム（要有効化） |
+| `'never'`                | 繁体中国語ホームを直接表示 | `/` への静的転送 | 英語ホーム（要有効化） |
 
 既定言語は設定で決まり、訪問者のブラウザー言語で自動変更しません。転送はビルド済み HTML によるものでアプリサーバーは不要ですが、短い転送案内が見える場合があります。
 
-**変更するのは既定言語のホームだけです。** ブログ、記事、About、Decoder、Fragments は `/zh/` などの接頭辞を維持し、`/zh/blog/my-first-post/` が自動的に `/blog/my-first-post/` にはなりません。既定言語を変えてもファイルの移動・翻訳は行いません。
+**変更するのは既定言語のホームだけです。** ブログ、記事、About、Decoder、Fragments は `/zh-hant/` などの接頭辞を維持し、`/zh-hant/blog/my-first-post/` が自動的に `/blog/my-first-post/` にはなりません。既定言語を変えてもファイルの移動・翻訳は行いません。
 
 ## 3. 言語ごとのホームと UI を設定する
 
@@ -80,15 +75,15 @@ i18n: {
 ```ts
 i18n: {
   locales: {
-    zh: {
-      meta: { label: '简体中文' },
+    'zh-hant': {
+      meta: { label: '繁體中文' },
       site: {
-        homeTitle: '小林的数字花园',
-        hero: '记录开发、阅读和生活。',
+        homeTitle: '小林的數字花園',
+        hero: '記錄開發、閱讀和生活。',
       },
       messages: {
-        siteDescription: '小林的个人博客，分享项目和学习笔记。',
-        nav: { home: '首页', blog: '文章', about: '关于我' },
+        siteDescription: '小林的個人博客，分享項目和學習筆記。',
+        nav: { home: '首頁', blog: '文章', about: '關於我' },
       },
     },
     en: {
@@ -102,7 +97,7 @@ i18n: {
 },
 ```
 
-- `meta.label` は言語メニュー名です。「简体中文」を「中文」に変えてもコード zh や URL は変わりません。
+- `meta.label` は言語メニュー名です。「繁體中文」を「中文」に変えてもコード zh-hant や URL は変わりません。
 - `site.homeTitle` はその言語のホームの表示見出しだけで、サイト名は最上位 `site.title` または環境変数で決まります。
 - `site.hero` はホームの大見出し下の表示紹介文です。
 - `messages.siteDescription` はホームのメタ説明で表示紹介文ではありません。最上位 `site.description` の変更だけでは内蔵説明を置換しない場合があります。
@@ -114,12 +109,12 @@ i18n: {
 
 ## 4. 未指定項目の補完元を理解する
 
-`meta.fallback` は設定の参照言語を選びます。簡体中国語に不足があれば英語を参照する例です。
+`meta.fallback` は設定の参照言語を選びます。繁体中国語に不足があれば英語を参照する例です。
 
 ```ts
 i18n: {
   locales: {
-    zh: { meta: { fallback: ['en'] } },
+    'zh-hant': { meta: { fallback: ['en'] } },
   },
 },
 ```
@@ -136,7 +131,7 @@ en は言語設定に存在する必要があります。非既定言語の必�
 | About                        | 既定 About から始め、チェーンの各言語の個人 About 設定を統合します。                          |
 | `messages.home.transmission` | 現在言語の個人設定 → 英語の個人設定 → `Knock, knock.`。通常文面の完全なチェーンは使いません。 |
 
-英語ナビゲーションを変えても、内蔵の簡体中国語 UI が同じ設定に変わるとは限りません。特定言語を変えるにはその言語に上書きを指定します。ページの無効化は設定の削除ではなく、チェーンに残る設定は補完に参加できます。
+英語ナビゲーションを変えても、内蔵の繁体中国語 UI が同じ設定に変わるとは限りません。特定言語を変えるにはその言語に上書きを指定します。ページの無効化は設定の削除ではなく、チェーンに残る設定は補完に参加できます。
 
 補完は設定と UI だけです。英語の記事を中国語一覧に加えたり、別言語のファイルを生成したりしません。翻訳サービスではありません。
 
@@ -176,17 +171,17 @@ fr はディレクトリとルートのコードです。標準的な小文字�
 
 ## 6. 記事の訳文を加える
 
-簡体中国語と英語のひな形を同時に作成します。
+繁体中国語と英語のひな形を同時に作成します。
 
 ```bash
-npm run new-post -- my-first-post --locales zh,en
+npm run new-post -- my-first-post --locales zh-hant,en
 ```
 
-`src/content/blog/zh/my-first-post.md` に中国語、`src/content/blog/en/my-first-post.md` に英語を書きます。新言語の例は `npm run new-post -- french-note --locales fr` で、内容は自分で記入します。
+`src/content/blog/zh-hant/my-first-post.md` に中国語、`src/content/blog/en/my-first-post.md` に英語を書きます。新言語の例は `npm run new-post -- french-note --locales fr` で、内容は自分で記入します。
 
 既存記事はベース名を維持して対象言語へコピーし、タイトル・説明・本文を翻訳しても構いません。画像の相対パスは新しい位置から計算するため、階層を変えたら確認します。同名ファイルは作成コマンドがスキップし、旧原稿を上書きしません。
 
-訳文の対応は言語ディレクトリを除いた完全な slug で決まります。zh/my-first-post と en/my-first-post は翻訳ですが、英語を my-story に改名すると別記事で、同タイトルでも対応しません。入れ子のディレクトリもそろえます。
+訳文の対応は言語ディレクトリを除いた完全な slug で決まります。zh-hant/my-first-post と en/my-first-post は翻訳ですが、英語を my-story に改名すると別記事で、同タイトルでも対応しません。入れ子のディレクトリもそろえます。
 
 記事の言語メニューでは同じ slug があれば訳文へ、なければ対象言語の一覧へ移動します。検索エンジン用の代替言語リンクは実在して有効な訳文のみを示し、一覧を別言語の記事と偽りません。
 
@@ -196,7 +191,7 @@ npm run new-post -- my-first-post --locales zh,en
 
 Fragment は frontmatter の同じ `id` で対応し、ファイル名ではありません。後で翻訳を追加するときは id・pubDate を残してコピーし、タイトル・本文を翻訳します。new-fragment を再実行すると別 ID になるため、同じ項目の訳文追加には使えません。
 
-同じ `npm run new-fragment -- --locales zh,en` は2言語に同じ ID・日時のひな形を作ります。一覧の言語切り替えは対象言語の1ページ目で、同じ訳文への直接移動は保証しません。詳細は[Fragment ガイド](/ja/blog/starter-guide-5-fragments/)を参照してください。
+同じ `npm run new-fragment -- --locales zh-hant,en` は2言語に同じ ID・日時のひな形を作ります。一覧の言語切り替えは対象言語の1ページ目で、同じ訳文への直接移動は保証しません。詳細は[Fragment ガイド](/ja/blog/starter-guide-5-fragments/)を参照してください。
 
 記事コメントの共有は `theme.comments.shareAcrossLocales` を別途有効にし、既定は無効です。Fragments は同じ ID で共有します。UI 言語と議論対応は別で、コメントも自動翻訳しません。[コメントガイド](/ja/blog/starter-guide-4-giscus-comments/)を参照してください。
 
@@ -219,7 +214,7 @@ doctor は検証とビルドを含むため直後の check・build は不要で�
 
 | 症状                         | 最初に確認すること                                                           |
 | ---------------------------- | ---------------------------------------------------------------------------- |
-| 不要な言語がメニューに残る   | 上書きを削除しただけでなく、enabled: false を明示したか。                    |
+| 不要な言語がメニューに残る   | `src/settings/locales/index.ts` → `locales`                                  |
 | 既定言語が無効にならない     | defaultLocale のままではないか。先に別の既定言語を選ぶ。                     |
 | ファイルはあるがページがない | 有効言語、ディレクトリコード、再ビルド。                                     |
 | 英語が残る                   | 新言語の一部しか翻訳していないか、About 内容の不足。                         |

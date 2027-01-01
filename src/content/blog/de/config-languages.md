@@ -4,7 +4,7 @@ title: 'Konfigurationsverzeichnis: Sprachen, Adressen und Fallback'
 subtitle: 'Sprachregister, Metadaten, Startseitenrouting und Textauflösung.'
 description: 'Alle i18n-Felder mit effektiven Vorgaben, direkter Fallback-Kette, Überschreibungsregeln und SEO-Grenzen.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -16,19 +16,19 @@ Hier stehen i18n-Registrierung, Adressen und Auflösungsregeln, nicht sämtliche
 
 ## i18n.defaultLocale und i18n.locales
 
-| Vollständiger Pfad          | Typ / Theme-Standard                                                                     | Status, Wirkung und Grenzen                                                                                                                                                           | Beispiel                                                   |
-| --------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| i18n.defaultLocale          | string / 'en'                                                                            | Wirksam: Sprache der Root-Startseite/Weiterleitung, notwendige Fallbacks und Standardlinks. Leer normalisiert zu en. Keine Browsererkennung. Standard stets aktiv trotz enabled false | i18n: { defaultLocale: 'zh' }                              |
-| i18n.locales                | Record<string, LocaleConfig> / neun Sprachen unten                                       | Wirksam: Schlüssel bestimmen Ordner und URLs. Rekursives Mischen; Weglassen löscht keine integrierte Sprache. Neue Sprache braucht eigene Texte und Inhalte                           | i18n: { locales: { fr: { meta: { label: 'Français' } } } } |
-| `i18n.locales.<Sprachcode>` | LocaleConfig, teilweise überschreibbar / integrierte Konfiguration, bei neuem Code keine | Wirksam: meta, site, messages, about, aiReadableContent. Fehlende Felder folgen Merge/Fallback; {} löscht keine Sprache                                                               | locales: { zh: { meta: { enabled: false } } }              |
+| Vollständiger Pfad          | Typ / Theme-Standard                                                                     | Status, Wirkung und Grenzen                                                                                                                                                                                                  | Beispiel                                             |
+| --------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| i18n.defaultLocale          | string / 'en'                                                                            | Wirksam: Sprache der Root-Startseite/Weiterleitung, notwendige Fallbacks und Standardlinks. Leer normalisiert zu en. Keine Browsererkennung. Standard stets aktiv trotz enabled false                                        | i18n: { defaultLocale: 'zh-hant' }                   |
+| i18n.locales                | Record<string, LocaleConfig> / acht Sprachen unten                                       | In `src/settings/locales/index.ts` bestimmt `locales` die veröffentlichten Sprachen und die Reihenfolge im Menü. Entferne einen Schlüssel, um die Sprache auszublenden. Behalte JSON und Beiträge für eine spätere Rückkehr. | `locales: { en, fr }`                                |
+| `i18n.locales.<Sprachcode>` | LocaleConfig, teilweise überschreibbar / integrierte Konfiguration, bei neuem Code keine | Wirksam: meta, site, messages, about, aiReadableContent. Fehlende Felder folgen Merge/Fallback; {} löscht keine Sprache                                                                                                      | locales: { 'zh-hant': { meta: { enabled: false } } } |
 
-Schlüssel sind weder Anzeigename noch hreflang. EN wird nicht automatisch en, zh-CN-Ordner nicht zh. Halte Ordner, Konfiguration und CLI mit Kleinbuchstaben wie zh/en/pt-br/zh-hant konsistent. Die Inhalts-CLI akzeptiert zwei bis drei Buchstaben mit optional einem Bindestrichsegment. Die Laufzeitnormalisierung ist keine vollständige Sprachcode-/Pfadprüfung; keine Pfade oder beliebige Satzzeichen verwenden.
+Schlüssel sind weder Anzeigename noch hreflang. EN wird nicht automatisch en, zh-Hant-Ordner nicht zh-hant. Halte Ordner, Konfiguration und CLI mit Kleinbuchstaben wie en/pt-br/zh-hant konsistent. Die Inhalts-CLI akzeptiert zwei bis drei Buchstaben mit optional einem Bindestrichsegment. Die Laufzeitnormalisierung ist keine vollständige Sprachcode-/Pfadprüfung; keine Pfade oder beliebige Satzzeichen verwenden.
 
 Eine unregistrierte Standardsprache wird mit Code als label ergänzt. Das ersetzt weder Inhalte noch Übersetzungen. defaultLocale verschiebt keine Dateien.
 
 ### Tatsächliche integrierte Vorgaben
 
-Ohne Überschreibung sind alle neun aktiv. Standard en hat keinen Fallback, andere en. Die Reihenfolge entspricht der Registrierung, nicht meta.label-Sortierung. Kein eigener Menüreihenfolgeschalter.
+Ohne Überschreibung sind alle acht aktiv. Standard en hat keinen Fallback, andere en. Die Reihenfolge entspricht der Registrierung, nicht meta.label-Sortierung. Kein eigener Menüreihenfolgeschalter.
 
 | Code      | meta.label         | meta.hreflang | meta.ogLocale | Effektives enabled | Effektiver fallback |
 | --------- | ------------------ | ------------- | ------------- | ------------------ | ------------------- |
@@ -36,7 +36,6 @@ Ohne Überschreibung sind alle neun aktiv. Standard en hat keinen Fallback, ande
 | `ja`      | 日本語             | `ja`          | `ja_JP`       | true               | `["en"]`            |
 | `ko`      | 한국어             | `ko`          | `ko_KR`       | true               | `["en"]`            |
 | `es`      | Español            | `es`          | `es_ES`       | true               | `["en"]`            |
-| `zh`      | 简体中文           | `zh-CN`       | `zh_CN`       | true               | `["en"]`            |
 | `pt-br`   | Português (Brasil) | `pt-BR`       | `pt_BR`       | true               | `["en"]`            |
 | `de`      | Deutsch            | `de`          | `de_DE`       | true               | `["en"]`            |
 | `ru`      | Русский            | `ru`          | `ru_RU`       | true               | `["en"]`            |
@@ -44,17 +43,18 @@ Ohne Überschreibung sind alle neun aktiv. Standard en hat keinen Fallback, ande
 
 <a id="meta"></a>
 
-## `i18n.locales.<Sprachcode>.meta`: fünf Metadatenfelder
+## `i18n.locales.<Sprachcode>.meta`
 
 Relative Felder in meta. Integrierte Vorgaben oben, Normalisierung fehlender Werte neuer Sprachen unten. Partielle Eingabe bedeutet nicht, dass du alles neu schreiben musst.
 
-| Relativer Pfad | Typ / bei fehlender neuer Sprache                                            | Status, Wirkung und Grenzen                                                                                                                                       | Beispiel     |
-| -------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| meta.label     | string / Sprachcode                                                          | Wirksam: Menüname. Leer fällt auf Code zurück, Leerraum wird nicht getrimmt. Ändert keine Ordner/URLs                                                             | 'Français'   |
-| meta.hreflang  | string, optional / Sprachcode                                                | Wirksam: html lang, hreflang und einige strukturierte Daten. Kein Pfadschlüssel. Leer fällt auf Code, ohne Formatprüfung                                          | 'fr'         |
-| meta.ogLocale  | string, optional / nicht gesetzt                                             | Bedingt: Open-Graph-Sprache und vorhandene alternate-Metadaten. Fehlend/leer kein Tag, keine automatische Region. Leer überschreibt integrierte Vorgabe           | 'fr_FR'      |
-| meta.enabled   | boolean, optional / true                                                     | Wirksam: Nur false deaktiviert Nichtstandard. Standard immer aktiv. Standardseiten/Menü betroffen, keine Dateien/eigenen Seiten gelöscht, keine Zugriffskontrolle | false        |
-| meta.fallback  | string[], optional / Standard wird bei anderen ergänzt, Standard selbst leer | Wirksam: direkte Konfigurationskette. Array ersetzt, Selbstreferenzen, Duplikate, leere und unregistrierte Codes entfernt. Nichtstandard erhält immer Standard    | ['zh', 'en'] |
+| Relativer Pfad | Typ / bei fehlender neuer Sprache                                            | Status, Wirkung und Grenzen                                                                                                                                       | Beispiel          |
+| -------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| meta.label     | string / Sprachcode                                                          | Wirksam: Menüname. Leer fällt auf Code zurück, Leerraum wird nicht getrimmt. Ändert keine Ordner/URLs                                                             | 'Français'        |
+| meta.hreflang  | string, optional / Sprachcode                                                | Wirksam: html lang, hreflang und einige strukturierte Daten. Kein Pfadschlüssel. Leer fällt auf Code, ohne Formatprüfung                                          | 'fr'              |
+| meta.ogLocale  | string, optional / nicht gesetzt                                             | Bedingt: Open-Graph-Sprache und vorhandene alternate-Metadaten. Fehlend/leer kein Tag, keine automatische Region. Leer überschreibt integrierte Vorgabe           | 'fr_FR'           |
+| meta.giscus    | string                                                                       | Giscus                                                                                                                                                            | zh-TW             |
+| meta.enabled   | boolean, optional / true                                                     | Wirksam: Nur false deaktiviert Nichtstandard. Standard immer aktiv. Standardseiten/Menü betroffen, keine Dateien/eigenen Seiten gelöscht, keine Zugriffskontrolle | false             |
+| meta.fallback  | string[], optional / Standard wird bei anderen ergänzt, Standard selbst leer | Wirksam: direkte Konfigurationskette. Array ersetzt, Selbstreferenzen, Duplikate, leere und unregistrierte Codes entfernt. Nichtstandard erhält immer Standard    | ['zh-hant', 'en'] |
 
 hreflang und ogLocale sind verschieden und ersetzen nicht den Schlüssel. Das Theme garantiert keine regional passenden Metadaten eigener Sprachen; wähle zum Inhalt passende Werte.
 
@@ -76,7 +76,7 @@ Bei defaultLocale en:
 | /en/blog/         | Englische Liste                     | Englische Liste                     |
 | /en/blog/my-post/ | Englischer Artikel                  | Englischer Artikel                  |
 | /en/about/        | Englisches About, falls aktiv       | Englisches About, falls aktiv       |
-| /zh/              | Chinesische Startseite, falls aktiv | Chinesische Startseite, falls aktiv |
+| /zh-hant/         | Chinesische Startseite, falls aktiv | Chinesische Startseite, falls aktiv |
 
 Root-/Sprachstartseiten verwenden statische meta-refresh-Seiten mit canonical und noindex, keine Standortwahl zur Laufzeit und keine konfigurierte Server-301. Interne Pfadwerkzeuge erzeugen meist weiter `/<Sprachcode>/.../`; konkrete Einstiege behandeln den Root-Wechsel.
 
@@ -102,7 +102,6 @@ Exakte integrierte hero-Vorgaben; homeTitle bleibt ungesetzt:
 | `ja`      | このサイトの紹介文と、読者がどんな記事を期待できるかを書いてください。                     |
 | `ko`      | 사이트 소개와 방문자가 어떤 글을 기대할 수 있는지 간단히 작성하세요.                       |
 | `es`      | Escribe una breve presentación del sitio y qué tipo de contenido encontrarán tus lectores. |
-| `zh`      | 在这里写一段站点简介，并告诉读者你将发布什么类型的内容。                                   |
 | `pt-br`   | Apresente seu site e conte o que os leitores encontrarão nos seus artigos.                 |
 | `de`      | Stelle deine Website kurz vor und beschreibe, was Leser in deinen Beiträgen erwartet.      |
 | `ru`      | Кратко представьте свой сайт и расскажите, какие статьи здесь найдут читатели.             |
@@ -112,14 +111,14 @@ Exakte integrierte hero-Vorgaben; homeTitle bleibt ungesetzt:
 
 ## Exakte Fallback-Reihenfolge
 
-Bei fr mit effektivem meta.fallback ['zh', 'en'] gilt fr → zh → en. Direktes Suchen oder rückwärtiges Vereinigen dieser Liste, ohne zh-eigene Fallbacks weiter aufzulösen. Für ja muss ja direkt in fr stehen.
+Bei fr mit effektivem meta.fallback ['zh-hant', 'en'] gilt fr → zh-hant → en. Direktes Suchen oder rückwärtiges Vereinigen dieser Liste, ohne zh-hant-eigene Fallbacks weiter aufzulösen. Für ja muss ja direkt in fr stehen.
 
 1. Ohne fallback oder mit [] erhält Nichtstandard trotzdem die Standardsprache. Standard darf ohne Kette oder mit anderen registrierten Sprachen sein.
 2. Selbstreferenzen, Duplikate und unbekannte Sprachen entfallen. Registrierung zählt, nicht Aktivierung; deaktivierte Werte dürfen ergänzen.
 3. Fehlender Standard wird am Ende ergänzt. Ist er explizit enthalten, bleibt seine Position statt nach hinten zu wandern.
 4. Normale messages beginnen mit integriertem Englisch. Entlang der umgekehrten effektiven Kette wird je Sprache erst das integrierte Paket, dann persönliche Überschreibung vereinigt. Auch integrierte aktuelle Texte können persönliche Fallback-Texte überdecken.
 
-en.nav.home 'Start' ersetzt daher nicht automatisch integriertes zh „首页“. Überschreibe zh.messages.nav.home. Neue Sprachen ohne Paket erben Oberfläche, bekommen aber keine vollständige eigene Übersetzung.
+en.nav.home 'Start' ersetzt daher nicht automatisch integriertes zh-hant „首頁“. Überschreibe locales['zh-hant'].messages.nav.home. Neue Sprachen ohne Paket erben Oberfläche, bekommen aber keine vollständige eigene Übersetzung.
 
 Nicht alle Inhalte teilen einen Algorithmus:
 
@@ -141,10 +140,10 @@ Fallback kopiert keine englischen Artikel in chinesische Listen, erzeugt keine �
 
 Optionale string unter `i18n.locales.<Sprachcode>.messages` mit normaler Kette. Lokalisiertes siteTitle ändert derzeit keine Standardidentität; Typ, Vorgaben und Status unter [Website](/de/blog/config-site-chrome/#legacy-site-title).
 
-| Relatives Feld  | Standard vereinfachtes Chinesisch / Englisch                                                     | Status, Wirkung und Grenzen                                                                                             | Beispiel                          |
-| --------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| langLabel       | 语言 / Language                                                                                  | Wirksam: Tooltip/zugänglicher Name der Sprachwahl, keine Optionsnamen. Dafür meta.label                                 | 'Sprache auswählen'               |
-| siteDescription | 电影感网页界面与 AI 时代工程实践文章。 / Cinematic web interfaces and AI-era engineering essays. | Bedingt: Startseitenmetabeschreibung, keine sichtbare oder universelle Beschreibung. Andere Seiten haben eigene Quellen | 'Meine Projekte und Lernnotizen.' |
+| Relatives Feld  | Standard traditionelles Chinesisch / Englisch                                                  | Status, Wirkung und Grenzen                                                                                             | Beispiel                          |
+| --------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| langLabel       | 語言 / Language                                                                                | Wirksam: Tooltip/zugänglicher Name der Sprachwahl, keine Optionsnamen. Dafür meta.label                                 | 'Sprache auswählen'               |
+| siteDescription | 電影感網頁介面與 AI 時代的工程筆記。 / Cinematic web interfaces and AI-era engineering essays. | Bedingt: Startseitenmetabeschreibung, keine sichtbare oder universelle Beschreibung. Andere Seiten haben eigene Quellen | 'Meine Projekte und Lernnotizen.' |
 
 Modultexte stehen in ihren Verzeichnissen. Typische Existenz ohne Verbraucher macht kein Feld wirksam. Giscus folgt zusätzlich theme.comments.lang, standardmäßig fest Englisch, siehe [Kommentare](/de/blog/config-comments/#appearance).
 
@@ -166,10 +165,10 @@ Typen, Vorgaben, Validierung und Beispiele unter [KI-Leseergänzungen](/de/blog/
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'always' },
   locales: {
-    zh: { meta: { enabled: true, label: '中文' } },
+    'zh-hant': { meta: { enabled: true, label: '中文' } },
     en: { meta: { enabled: false } },
     ja: { meta: { enabled: false } },
     ko: { meta: { enabled: false } },
@@ -177,12 +176,11 @@ i18n: {
     'pt-br': { meta: { enabled: false } },
     de: { meta: { enabled: false } },
     ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
   },
 },
 ```
 
-Standard zh bleibt aktiv. Deaktiviertes Englisch darf weiter Fallback liefern. Für Root-Startseite ersetze always durch never; Artikel bleiben /zh/blog/.../.
+Standard zh-hant bleibt aktiv. Deaktiviertes Englisch darf weiter Fallback liefern. Für Root-Startseite ersetze always durch never; Artikel bleiben /zh-hant/blog/.../.
 
 ### Französisch mit eigenen Oberflächentexten ergänzen
 
@@ -195,7 +193,7 @@ i18n: {
         hreflang: 'fr',
         ogLocale: 'fr_FR',
         enabled: true,
-        fallback: ['zh', 'en'],
+        fallback: ['zh-hant', 'en'],
       },
       site: {
         homeTitle: 'Mon blog',

@@ -120,15 +120,15 @@ canonical はメタ情報でリダイレクトではありません。site.url �
 
 以下の静的出力は既定であり、同じ統合を重ねてインストールする必要はありません。
 
-| URL の例                                       | 用途                                                       |
-| ---------------------------------------------- | ---------------------------------------------------------- |
-| `/robots.txt`                                  | クロール規則と sitemap URL。アクセス権管理ではありません。 |
-| `/sitemap-index.xml`                           | サイトマップ入口。正式ドメインを使うこと。                 |
-| `/zh/rss.xml`                                  | 簡体中国語の購読。他の有効言語は zh を置換。               |
-| `/llms.txt`                                    | AI 可読コンテンツの総索引。                                |
-| `/zh/llms.txt`、`/zh/llms-full.txt`            | その言語にエクスポート内容がある場合の索引・全文。         |
-| `/zh/blog/my-first-post/index.md`              | 公開記事の Markdown。slug は実記事に置換。                 |
-| `/zh/fragments/index.md`、`/zh/about/index.md` | 対応ページが有効で出力条件を満たす場合の公開内容。         |
+| URL の例                                                 | 用途                                                       |
+| -------------------------------------------------------- | ---------------------------------------------------------- |
+| `/robots.txt`                                            | クロール規則と sitemap URL。アクセス権管理ではありません。 |
+| `/sitemap-index.xml`                                     | サイトマップ入口。正式ドメインを使うこと。                 |
+| `/zh-hant/rss.xml`                                       | 繁体中国語の購読。他の有効言語は zh-hant を置換。          |
+| `/llms.txt`                                              | AI 可読コンテンツの総索引。                                |
+| `/zh-hant/llms.txt`、`/zh-hant/llms-full.txt`            | その言語にエクスポート内容がある場合の索引・全文。         |
+| `/zh-hant/blog/my-first-post/index.md`                   | 公開記事の Markdown。slug は実記事に置換。                 |
+| `/zh-hant/fragments/index.md`、`/zh-hant/about/index.md` | 対応ページが有効で出力条件を満たす場合の公開内容。         |
 
 sitemap 更新日は updatedDate、なければ pubDate で、毎回のビルドで新日付を偽造しません。無効言語・ページの出力は期待できません。search: false は非公開化でも他出力の禁止でもありません。
 
@@ -157,14 +157,14 @@ aiReadableContent: {
 
 notes は Markdown、links は label・href を指定します。リンクは公開 HTTP(S) にし、ルートなどの相対 URL はサイト URL 基準で解決します。公開のサイト補足であり、記事本文を置換せず、プライバシー制限にもなりません。
 
-言語別の上書きは `i18n.locales.<コード>.aiReadableContent` を使います。簡体中国語に独自説明を置き、追加リンクを出さない例です。
+言語別の上書きは `i18n.locales.<コード>.aiReadableContent` を使います。繁体中国語に独自説明を置き、追加リンクを出さない例です。
 
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容是作者自己的学习笔记。',
+        notes: '中文內容是作者自己的學習筆記。',
         links: [],
       },
     },

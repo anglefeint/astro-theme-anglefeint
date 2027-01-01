@@ -1,4 +1,4 @@
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
+[English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
 
 <p align="center">
   <a href="https://demo.anglefeint.com/zh-hant/">
@@ -25,7 +25,7 @@
 <p align="center">
   <img alt="Astro" src="https://img.shields.io/badge/Astro-7.4.12-BC52EE?logo=astro&logoColor=white" />
   <img alt="Node" src="https://img.shields.io/badge/Node.js-22.23.4%2B-339933?logo=node.js&logoColor=white" />
-  <img alt="Locales" src="https://img.shields.io/badge/i18n-9%20languages-0A7EA4" />
+  <img alt="Locales" src="https://img.shields.io/badge/i18n-8%20languages-0A7EA4" />
   <img alt="Deployment" src="https://img.shields.io/badge/Deploy-Static%20Hosting-0A7EA4" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-2EA043" />
 </p>
@@ -68,25 +68,27 @@ export const site = {
 
 `site.url` 是正式網站的公開地址，不是本機 dev 地址。部署環境中的 `PUBLIC_SITE_URL` 會覆寫它；改了設定卻仍使用舊網域時，先檢查這一項。
 
-預設語言為英文，初始啟用九種語言。在 `src/settings/locales/` 選擇發佈語言，在 `src/settings/theme.ts` 調整功能開關。
+預設語言為英文，初始啟用八種語言。在 `src/settings/locales/` 選擇發佈語言，在 `src/settings/theme.ts` 調整功能開關。
 
 ### 修改首頁介紹
 
-首頁標題下方的文字由各語言的 `site.hero` 控制，與網站描述 `site.description` 分開設定。在 `src/settings/locales/zh-hant.ts` 中，將下列 `site` 欄位加入現有的語言物件，並保留其他設定。
+在 `src/settings/locales/zh-hant.json` 中修改現有欄位，保留其他鍵。 `site.hero`
 
-```ts
-export const zhHant = {
-  site: { hero: '這裡記錄我的專案、閱讀與生活。' },
-} satisfies LocaleConfigInput;
+```json
+{
+  "site": {
+    "hero": "這裡記錄我的專案、閱讀與生活。"
+  }
+}
 ```
 
 ### 切換預設語言
 
-在 `src/settings/locales/index.ts` 的 `i18n` 物件中，將範例註解整行替換為下列設定，即可將繁體中文設為預設語言。
+將 `src/settings/locales/index.ts` → `defaultLocale` 設為已註冊的語言代碼。
 
 `defaultLocale: 'zh-hant',`
 
-其他語言仍會啟用。若要停用英文，請在 `src/settings/locales/en.ts` 將 `en` 的空物件 `{}` 改為 `{ meta: { enabled: false } }`。其他不需要的語言也可以逐一停用。預設語言一律啟用。
+`src/settings/locales/index.ts` 中的 `locales` 決定發布語言和選單順序。移除某個鍵即可停用該語言，保留 JSON 和文章可隨時恢復。
 
 ### 清理範例文章
 
@@ -98,7 +100,7 @@ export const zhHant = {
 
 ## 3. 寫第一篇文章
 
-以下兩個指令擇一執行。第一個依啟用的語言建立檔案，初始設定會建立 9 份，只啟用繁體中文時則建立 1 份。第二個直接指定繁體中文。
+以下兩個指令擇一執行。第一個依啟用的語言建立檔案，初始設定會建立 8 份，只啟用繁體中文時則建立 1 份。第二個直接指定繁體中文。
 
 ```bash
 npm run new-post -- my-first-post
@@ -129,7 +131,7 @@ description: '記錄這次開始寫部落格的想法。'
 
 碎片預設關閉。先在 `src/settings/theme.ts` 中將 `fragments.enabled` 設為 `true`，再建立一則碎片。
 
-**所有已啟用的語言（預設建立 9 份檔案）**
+**所有已啟用的語言（預設建立 8 份檔案）**
 
 ```bash
 npm run new-fragment
@@ -188,6 +190,8 @@ npm run new-page -- projects
 
 ## 7. 升級已有部落格
 
+**破壞性變更**　主題與 Starter 預設不再支援簡體中文，繁體中文（`zh-hant`）仍完整保留。如需簡體中文，請自行提供翻譯，並在 `src/settings/locales/index.ts` 註冊 `zh`。
+
 儲存變更並停止本機服務，先檢查相容性再升級。
 
 ```bash
@@ -222,7 +226,7 @@ npm run preview
 
 ## 授權條款
 
-本主題采用 [MIT License](LICENSE)。
+本主題採用 [MIT License](LICENSE)。
 
 ## 主題風格
 

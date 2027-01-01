@@ -24,7 +24,7 @@ Este tutorial supone los directorios predeterminados `src/` y `public/` del star
 Una imagen usada por una sola entrada puede estar a su lado:
 
 ```text
-src/content/blog/zh/
+src/content/blog/zh-hant/
   my-first-post.md
   photo.jpg
   cover.jpg
@@ -73,7 +73,7 @@ heroImage: ./cover.jpg
 
 `heroImage` es opcional. Si existe, debe referenciar una imagen local del proyecto, no una URL HTTPS directa. No trates `/images/cover.jpg` como URL pública para este campo: sus reglas difieren de las imágenes del cuerpo.
 
-Para gestionar portadas centralmente, usa `src/assets/blog/covers/originals/`. Si la entrada está en `src/content/blog/zh/my-first-post.md` y el original en `src/assets/blog/covers/originals/my-cover.jpg`, escribe:
+Para gestionar portadas centralmente, usa `src/assets/blog/covers/originals/`. Si la entrada está en `src/content/blog/zh-hant/my-first-post.md` y el original en `src/assets/blog/covers/originals/my-cover.jpg`, escribe:
 
 ```yaml
 heroImage: ../../../assets/blog/covers/originals/my-cover.jpg

@@ -120,15 +120,15 @@ canonical은 메타 정보이지 방문 리다이렉트가 아닙니다. site.ur
 
 다음 정적 출력은 테마가 기본 제공하므로 같은 통합을 또 설치할 필요는 없습니다.
 
-| 주소 예시                                      | 용도                                                       |
-| ---------------------------------------------- | ---------------------------------------------------------- |
-| `/robots.txt`                                  | 수집 규칙과 sitemap 주소이며 접근 권한 제어는 아닙니다.    |
-| `/sitemap-index.xml`                           | 사이트맵 입구입니다. 링크는 정식 도메인을 사용해야 합니다. |
-| `/zh/rss.xml`                                  | 중국어 간체 글 구독입니다. 다른 활성 언어는 zh를 바꿉니다. |
-| `/llms.txt`                                    | AI 읽기용 콘텐츠 전체 인덱스                               |
-| `/zh/llms.txt`, `/zh/llms-full.txt`            | 해당 언어의 내보낼 콘텐츠가 있을 때 인덱스와 전문 모음     |
-| `/zh/blog/my-first-post/index.md`              | 공개 글의 Markdown입니다. 예시 slug를 실제 글로 바꾸세요.  |
-| `/zh/fragments/index.md`, `/zh/about/index.md` | 페이지 활성화와 내보내기 조건을 충족할 때의 공개 콘텐츠    |
+| 주소 예시                                                | 용도                                                            |
+| -------------------------------------------------------- | --------------------------------------------------------------- |
+| `/robots.txt`                                            | 수집 규칙과 sitemap 주소이며 접근 권한 제어는 아닙니다.         |
+| `/sitemap-index.xml`                                     | 사이트맵 입구입니다. 링크는 정식 도메인을 사용해야 합니다.      |
+| `/zh-hant/rss.xml`                                       | 중국어 번체 글 구독입니다. 다른 활성 언어는 zh-hant를 바꿉니다. |
+| `/llms.txt`                                              | AI 읽기용 콘텐츠 전체 인덱스                                    |
+| `/zh-hant/llms.txt`, `/zh-hant/llms-full.txt`            | 해당 언어의 내보낼 콘텐츠가 있을 때 인덱스와 전문 모음          |
+| `/zh-hant/blog/my-first-post/index.md`                   | 공개 글의 Markdown입니다. 예시 slug를 실제 글로 바꾸세요.       |
+| `/zh-hant/fragments/index.md`, `/zh-hant/about/index.md` | 페이지 활성화와 내보내기 조건을 충족할 때의 공개 콘텐츠         |
 
 글 sitemap 수정일은 updatedDate, 없으면 pubDate를 사용하며 빌드마다 새 날짜를 꾸미지 않습니다. 꺼진 언어·페이지의 공개 출력을 기대하면 안 됩니다. 검색의 search: false는 비공개가 아니며 다른 공개 출력을 자동 금지하지도 않습니다.
 
@@ -157,14 +157,14 @@ aiReadableContent: {
 
 notes는 Markdown을 지원하며 links 항목은 label과 href를 씁니다. 공개 접근 가능한 HTTP(S) 주소를 사용하세요. 루트 등 상대 주소는 사이트 주소 기준으로 해석합니다. 공개 사이트 보충 설명이며 글 본문을 대체하거나 글에 비공개 제한을 추가하지 않습니다.
 
-언어별 덮어쓰기는 `i18n.locales.<locale>.aiReadableContent`를 씁니다. 예를 들어 중국어 간체 전용 설명과 추가 링크 없음은 다음과 같습니다.
+언어별 덮어쓰기는 `i18n.locales.<locale>.aiReadableContent`를 씁니다. 예를 들어 중국어 번체 전용 설명과 추가 링크 없음은 다음과 같습니다.
 
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容是作者自己的学习笔记。',
+        notes: '中文內容是作者自己的學習筆記。',
         links: [],
       },
     },

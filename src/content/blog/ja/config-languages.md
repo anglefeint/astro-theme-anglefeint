@@ -4,7 +4,7 @@ title: '設定リファレンス：言語の有効化、URL、UI 翻訳、フォ
 subtitle: '言語登録、既定言語、ページ URL、内容ごとの補完規則。'
 description: 'i18n の型、既定値、スイッチ、ホーム接頭辞、翻訳、補完チェーン、内容・SEO の範囲を実装で説明します。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -16,19 +16,19 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## i18n.defaultLocale と i18n.locales
 
-| 完全パス                | 型 / テーマ既定値                                    | 状態・役割・制約                                                                                                                  | 例                                                         |
-| ----------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| i18n.defaultLocale      | string / 'en'                                        | 有効。根ホーム・転送先・必要補完・既定リンクを決めます。空は en へ。ブラウザーで自動選択せず、常に有効で false でも止まりません。 | i18n: { defaultLocale: 'zh' }                              |
-| i18n.locales            | Record<string, LocaleConfig> / 下表9言語             | キーがディレクトリと URL。再帰マージで省略では内蔵言語を削除しません。新言語は独自文面・記事が必要です。                          | i18n: { locales: { fr: { meta: { label: 'Français' } } } } |
-| `i18n.locales.<locale>` | 部分 LocaleConfig / 内蔵は設定済み、新コードは未設定 | meta・site・messages・about・aiReadableContent を含む。省略はマージ・補完し、{} で既存言語は消えません。                          | locales: { zh: { meta: { enabled: false } } }              |
+| 完全パス                | 型 / テーマ既定値                                    | 状態・役割・制約                                                                                                                                                     | 例                                                   |
+| ----------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| i18n.defaultLocale      | string / 'en'                                        | 有効。根ホーム・転送先・必要補完・既定リンクを決めます。空は en へ。ブラウザーで自動選択せず、常に有効で false でも止まりません。                                    | i18n: { defaultLocale: 'zh-hant' }                   |
+| i18n.locales            | Record<string, LocaleConfig> / 下表8言語             | `src/settings/locales/index.ts` の `locales` で公開言語とメニューの順序を決めます。キーを削除すると、その言語の公開が止まります。JSON と記事を残せば再公開できます。 | `locales: { en, fr }`                                |
+| `i18n.locales.<locale>` | 部分 LocaleConfig / 内蔵は設定済み、新コードは未設定 | meta・site・messages・about・aiReadableContent を含む。省略はマージ・補完し、{} で既存言語は消えません。                                                             | locales: { 'zh-hant': { meta: { enabled: false } } } |
 
-キーは表示名や hreflang とは別です。EN を en、zh-CN を zh へ自動変換しません。ディレクトリ・設定・生成コマンドは zh、en、pt-br、zh-hant などの小文字をそろえます。作成器は2–3英文字と任意1ハイフン区切りに対応します。実行時正規化は完全な言語・パス検証ではなく、任意記号やパスを入れないでください。
+キーは表示名や hreflang とは別です。EN を en、zh-Hant を zh-hant へ自動変換しません。ディレクトリ・設定・生成コマンドは en、pt-br、zh-hant などの小文字をそろえます。作成器は2–3英文字と任意1ハイフン区切りに対応します。実行時正規化は完全な言語・パス検証ではなく、任意記号やパスを入れないでください。
 
 既定言語が未登録ならコードを label にした設定を補いますが、記事・翻訳の代わりにはなりません。defaultLocale 変更でも既存ファイルは移動しません。
 
 ### 内蔵言語の実既定値
 
-上書きなしの実メタデータです。9言語有効、en の補完は空、他は en。順序は登録順で meta.label 順ではなく、独立の並替え項目もありません。
+上書きなしの実メタデータです。8言語有効、en の補完は空、他は en。順序は登録順で meta.label 順ではなく、独立の並替え項目もありません。
 
 | コード    | meta.label         | meta.hreflang | meta.ogLocale | 有効 enabled | 有効 fallback |
 | --------- | ------------------ | ------------- | ------------- | ------------ | ------------- |
@@ -36,7 +36,6 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `ja`      | 日本語             | `ja`          | `ja_JP`       | true         | `["en"]`      |
 | `ko`      | 한국어             | `ko`          | `ko_KR`       | true         | `["en"]`      |
 | `es`      | Español            | `es`          | `es_ES`       | true         | `["en"]`      |
-| `zh`      | 简体中文           | `zh-CN`       | `zh_CN`       | true         | `["en"]`      |
 | `pt-br`   | Português (Brasil) | `pt-BR`       | `pt_BR`       | true         | `["en"]`      |
 | `de`      | Deutsch            | `de`          | `de_DE`       | true         | `["en"]`      |
 | `ru`      | Русский            | `ru`          | `ru_RU`       | true         | `["en"]`      |
@@ -44,17 +43,18 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 <a id="meta"></a>
 
-## `i18n.locales.<locale>.meta`：5つのメタ項目
+## `i18n.locales.<locale>.meta`
 
 以下は meta 内の相対パスです。内蔵の具体値は上表、新言語の未指定規則は下表です。部分設定が可能で、毎回全項目を書き直す必要はありません。
 
-| 相対パス      | 型 / 新言語で省略時                              | 状態・役割・制約                                                                                                              | 例           |
-| ------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| meta.label    | string / コード                                  | メニュー名。空ならコード、純空白は trim しません。ディレクトリ・URL は変えません。                                            | 'Français'   |
-| meta.hreflang | 任意 string / コード                             | html lang、hreflang、一部構造化データ。パスキーは変えず、空はコードへ。形式検証なし。                                         | 'fr'         |
-| meta.ogLocale | 任意 string / 未指定                             | Open Graph と alternate。未指定・空は非出力で地域を自動推定しません。空で内蔵値を消せます。                                   | 'fr_FR'      |
-| meta.enabled  | 任意 boolean / true                              | 非既定は false のみ無効、既定は常に有効。標準ページとメニューを変え、ファイル・独自ページを削除せずアクセス権でもありません。 | false        |
-| meta.fallback | 任意 string[] / 非既定は既定言語を補い、既定は空 | 直接チェーン。配列全置換、自己・重複・空・未登録を除き、非既定には必ず既定を追加。                                            | ['zh', 'en'] |
+| 相対パス      | 型 / 新言語で省略時                              | 状態・役割・制約                                                                                                              | 例                |
+| ------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| meta.label    | string / コード                                  | メニュー名。空ならコード、純空白は trim しません。ディレクトリ・URL は変えません。                                            | 'Français'        |
+| meta.hreflang | 任意 string / コード                             | html lang、hreflang、一部構造化データ。パスキーは変えず、空はコードへ。形式検証なし。                                         | 'fr'              |
+| meta.ogLocale | 任意 string / 未指定                             | Open Graph と alternate。未指定・空は非出力で地域を自動推定しません。空で内蔵値を消せます。                                   | 'fr_FR'           |
+| meta.giscus   | string                                           | Giscus                                                                                                                        | zh-TW             |
+| meta.enabled  | 任意 boolean / true                              | 非既定は false のみ無効、既定は常に有効。標準ページとメニューを変え、ファイル・独自ページを削除せずアクセス権でもありません。 | false             |
+| meta.fallback | 任意 string[] / 非既定は既定言語を補い、既定は空 | 直接チェーン。配列全置換、自己・重複・空・未登録を除き、非既定には必ず既定を追加。                                            | ['zh-hant', 'en'] |
 
 hreflang と ogLocale は別でキーの代わりには使いません。各地域の慣例への自動適合は保証しないため、内容に合う値を指定してください。
 
@@ -76,7 +76,7 @@ defaultLocale が en の場合です。
 | /en/blog/         | 英語一覧                 | 英語一覧                 |
 | /en/blog/my-post/ | 英語記事                 | 英語記事                 |
 | /en/about/        | 英語 About（要有効化）   | 英語 About（要有効化）   |
-| /zh/              | 中国語ホーム（要有効化） | 中国語ホーム（要有効化） |
+| /zh-hant/         | 中国語ホーム（要有効化） | 中国語ホーム（要有効化） |
 
 meta refresh、canonical、noindex 付き静的転送です。訪問地で言語を選ぶ処理でもサーバー301設定でもありません。内部パスは通常 `/<コード>/.../` を生成し、根ホームへの転送は各入口が処理します。
 
@@ -102,7 +102,6 @@ meta refresh、canonical、noindex 付き静的転送です。訪問地で言語
 | `ja`      | このサイトの紹介文と、読者がどんな記事を期待できるかを書いてください。                     |
 | `ko`      | 사이트 소개와 방문자가 어떤 글을 기대할 수 있는지 간단히 작성하세요.                       |
 | `es`      | Escribe una breve presentación del sitio y qué tipo de contenido encontrarán tus lectores. |
-| `zh`      | 在这里写一段站点简介，并告诉读者你将发布什么类型的内容。                                   |
 | `pt-br`   | Apresente seu site e conte o que os leitores encontrarão nos seus artigos.                 |
 | `de`      | Stelle deine Website kurz vor und beschreibe, was Leser in deinen Beiträgen erwartet.      |
 | `ru`      | Кратко представьте свой сайт и расскажите, какие статьи здесь найдут читатели.             |
@@ -112,14 +111,14 @@ meta refresh、canonical、noindex 付き静的転送です。訪問地で言語
 
 ## 補完チェーンの正確な順序
 
-fr の有効 meta.fallback が ['zh', 'en'] なら、fr → zh → en の直接列挙で探索、または逆順マージします。zh 自身の fallback は展開しません。ja も使うなら fr の配列へ直接入れます。
+fr の有効 meta.fallback が ['zh-hant', 'en'] なら、fr → zh-hant → en の直接列挙で探索、または逆順マージします。zh-hant 自身の fallback は展開しません。ja も使うなら fr の配列へ直接入れます。
 
 1. fallback 未指定や [] でも、非既定は既定言語を補います。既定言語は空にでき、他の登録済み言語も参照可能です。
 2. 自己・重複・未登録を除外。判定は登録の有無で、有効でない言語も設定補完に使えます。
 3. 非既定の列に既定がなければ末尾に追加し、すでにあれば元位置を維持します。
 4. messages は内蔵英語から始め、有効チェーンの逆順で各内蔵パック→個人設定を統合します。現在言語の内蔵訳が参照言語の個人文面を上書きする場合があります。
 
-en の nav.home を 'Start' にしても、内蔵 zh の「首页」は変わりません。変更は zh.messages.nav.home に指定します。内蔵パックのない新言語は参照言語で補えますが、その言語への完全翻訳にはなりません。
+en の nav.home を 'Start' にしても、内蔵 zh-hant の「首頁」は変わりません。変更は locales['zh-hant'].messages.nav.home に指定します。内蔵パックのない新言語は参照言語で補えますが、その言語への完全翻訳にはなりません。
 
 項目で補完アルゴリズムが異なります。
 
@@ -141,10 +140,10 @@ en の nav.home を 'Start' にしても、内蔵 zh の「首页」は変わり
 
 `i18n.locales.<locale>.messages` の任意 string で通常補完を使います。siteTitle は現在標準サイト情報を変えません。型・既定・未使用状態は[サイト辞書](/ja/blog/config-site-chrome/#legacy-site-title)にあります。
 
-| 相対項目        | 簡体中国語 / 英語既定値                                                                          | 状態・役割・制約                                                         | 例                               |
-| --------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ | -------------------------------- |
-| langLabel       | 语言 / Language                                                                                  | 有効。共通選択のヒント・アクセシブル名。選択肢は meta.label。            | '言語を選択'                     |
-| siteDescription | 电影感网页界面与 AI 时代工程实践文章。 / Cinematic web interfaces and AI-era engineering essays. | 条件付き。ホームメタ説明で紹介・全ページ説明ではなく、他ページは固有値。 | '私のプロジェクトと学習ノート。' |
+| 相対項目        | 繁体中国語 / 英語既定値                                                                        | 状態・役割・制約                                                         | 例                               |
+| --------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------- |
+| langLabel       | 語言 / Language                                                                                | 有効。共通選択のヒント・アクセシブル名。選択肢は meta.label。            | '言語を選択'                     |
+| siteDescription | 電影感網頁介面與 AI 時代的工程筆記。 / Cinematic web interfaces and AI-era engineering essays. | 条件付き。ホームメタ説明で紹介・全ページ説明ではなく、他ページは固有値。 | '私のプロジェクトと学習ノート。' |
 
 各機能文面は担当辞書へ。型に存在しても使用箇所がなければ有効になりません。コメント iframe は comments.lang にも従い既定固定英語です。[コメント](/ja/blog/config-comments/#appearance)へ。
 
@@ -162,14 +161,14 @@ en の nav.home を 'Start' にしても、内蔵 zh の「首页」は変わり
 
 [設定ファイルの場所](/ja/blog/config-reference/#settings-files)
 
-### 簡体中国語ページだけにする
+### 繁体中国語ページだけにする
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'always' },
   locales: {
-    zh: { meta: { enabled: true, label: '中文' } },
+    'zh-hant': { meta: { enabled: true, label: '中文' } },
     en: { meta: { enabled: false } },
     ja: { meta: { enabled: false } },
     ko: { meta: { enabled: false } },
@@ -177,12 +176,11 @@ i18n: {
     'pt-br': { meta: { enabled: false } },
     de: { meta: { enabled: false } },
     ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
   },
 },
 ```
 
-既定 zh は無効化できません。英語ページを止めても登録設定は補完に使えます。根ホームなら always を never に変えますが記事は /zh/blog/.../ です。
+既定 zh-hant は無効化できません。英語ページを止めても登録設定は補完に使えます。根ホームなら always を never に変えますが記事は /zh-hant/blog/.../ です。
 
 ### フランス語と独自文面を加える
 
@@ -195,7 +193,7 @@ i18n: {
         hreflang: 'fr',
         ogLocale: 'fr_FR',
         enabled: true,
-        fallback: ['zh', 'en'],
+        fallback: ['zh-hant', 'en'],
       },
       site: {
         homeTitle: 'Mon blog',

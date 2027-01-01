@@ -28,7 +28,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ### `i18n.locales.<locale>.site.hero`
 
 - **Type:** optional `string`.
-- **Theme default:** a built-in introduction per language. Simplified Chinese: “在这里写一段站点简介，并告诉读者你将发布什么类型的内容。” English: “Write a short introduction for your site and what readers can expect from your posts.” Others have their own values.
+- **Theme default:** a built-in introduction per language. Traditional Chinese: “簡短介紹你的網站，並告訴讀者這裡會有哪些內容。” English: “Write a short introduction for your site and what readers can expect from your posts.” Others have their own values.
 - **Purpose:** visible introduction beneath the homepage title.
 - **Status and limits:** conditional. Finds a defined current/fallback value. `''` deliberately clears it and stops fallback. Plain text only, without Markdown/HTML or changes to page metadata.
 
@@ -37,7 +37,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ### `i18n.locales.<locale>.messages.siteDescription`
 
 - **Type:** optional `string` override.
-- **Theme default:** resolved built-in language text. Simplified Chinese: “电影感网页界面与 AI 时代工程实践文章。” English: “Cinematic web interfaces and AI-era engineering essays.”
+- **Theme default:** resolved built-in language text. Traditional Chinese: “電影感網頁介面與 AI 時代的工程筆記。” English: “Cinematic web interfaces and AI-era engineering essays.”
 - **Purpose:** description passed to the homepage head, not visible introduction.
 - **Status and limits:** conditional. Message resolution/fallback happens first; only an empty resolved string falls back to global description. Empty text does not disable every page description, and whitespace is not automatically trimmed into absence.
 
@@ -109,14 +109,14 @@ Disabling both first switches removes their startup-text component. No site.conf
 
 <a id="home-messages"></a>
 
-These optional `string` overrides live under `i18n.locales.<locale>.messages.home`. Ordinary fields use message fallback. Listed defaults are Simplified Chinese / English; other built-in languages have their own text.
+These optional `string` overrides live under `i18n.locales.<locale>.messages.home`. Ordinary fields use message fallback. Listed defaults are Traditional Chinese / English; other built-in languages have their own text.
 
-| Final path segment | Simplified Chinese default / English default                    | Purpose and limits                                                                                        |
-| ------------------ | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `latest`           | 最新 / Latest                                                   | Latest-post area heading; does not affect sorting/count.                                                  |
-| `viewAll`          | 全部 / All                                                      | Article archive entry and accessible description for the fragment archive link; destination unchanged.    |
-| `noPosts`          | 该语言暂时没有文章。 / No posts available in this language yet. | Empty latestPosts notice, not a draft/publication control.                                                |
-| `openDoor`         | 开门 / Open door                                                | Accessible name/preview label for the widescreen keyhole button, not generally a persistent body heading. |
+| Final path segment | Traditional Chinese default / English default                       | Purpose and limits                                                                                        |
+| ------------------ | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `latest`           | 最新 / Latest                                                       | Latest-post area heading; does not affect sorting/count.                                                  |
+| `viewAll`          | 全部 / All                                                          | Article archive entry and accessible description for the fragment archive link; destination unchanged.    |
+| `noPosts`          | 這個語言目前還沒有文章。 / No posts available in this language yet. | Empty latestPosts notice, not a draft/publication control.                                                |
+| `openDoor`         | 開門 / Open door                                                    | Accessible name/preview label for the widescreen keyhole button, not generally a persistent body heading. |
 
 These are conditional on their areas existing. Empty strings clear text, not containers/features, and may remove useful button names. Use feature switches for visibility.
 
@@ -156,14 +156,14 @@ i18n: {
 },
 ```
 
-Setting the same field in zh overrides Chinese only. Text changes neither measure real network signals nor change keyhole/corridor behavior.
+Setting the same field in zh-hant overrides Chinese only. Text changes neither measure real network signals nor change keyhole/corridor behavior.
 
 <a id="message-hero"></a>
 
 ### `i18n.locales.<locale>.messages.home.hero`
 
 - **Type:** optional `string` override.
-- **Theme default:** built-in language introduction; Simplified Chinese/English match site.hero above.
+- **Theme default:** built-in language introduction; Traditional Chinese/English match site.hero above.
 - **Purpose:** fallback introduction only when getSiteHero finds no defined current/fallback value.
 - **Status and limits:** conditional, not deprecated. Every built-in language already has site.hero, so changing this alone usually has no visible effect. Setting site.hero to `''` does not activate it. Normally edit site.hero directly.
 

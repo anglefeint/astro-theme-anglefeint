@@ -79,25 +79,25 @@ Fragment 댓글만 쓴다면 글 스위치는 false여도 되지만 repo, repoId
 
 ## Fragment UI 문구: messages.fragments
 
-전체 접두사는 `i18n.locales.<locale>.messages.fragments`입니다. 모두 **string**이며 기능이 아닌 문구를 바꿉니다. 내장 현재 언어·대체값을 사용하고 표는 중국어 간체 / 영어 기본값만 나열합니다. 생략은 기본 문구, 빈 문자열은 의도적 덮어쓰기이며 컨트롤 삭제를 보장하지 않습니다. 예시는 한국어이며 fragments 객체 안에 씁니다.
+전체 접두사는 `i18n.locales.<locale>.messages.fragments`입니다. 모두 **string**이며 기능이 아닌 문구를 바꿉니다. 내장 현재 언어·대체값을 사용하고 표는 중국어 번체 / 영어 기본값만 나열합니다. 생략은 기본 문구, 빈 문자열은 의도적 덮어쓰기이며 컨트롤 삭제를 보장하지 않습니다. 예시는 한국어이며 fragments 객체 안에 씁니다.
 
-| 필드             | 중국어 간체 / 영어 기본값                                                                                                 | 상태·역할·제한                                                                                 | 한국어 예시                                                          |
+| 필드             | 중국어 번체 / 영어 기본값                                                                                                 | 상태·역할·제한                                                                                 | 한국어 예시                                                          |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | `title`          | 碎片 / Fragments                                                                                                          | 조건부 적용: 목록 제목, 페이지 제목 일부, 홈 입구의 접근 가능한 이름이며 개별 제목은 아닙니다. | `title: '짧은 기록'`                                                 |
-| `description`    | 沿途记录的几句话。 / Brief thoughts, kept along the way.                                                                  | 조건부 적용: 목록의 가시 소개·페이지 설명입니다. 홈 팝업에는 소개를 표시하지 않습니다.         | `description: '일과 일상의 작은 일들을 기록합니다.'`                 |
-| `empty`          | 还没有碎片。 / No fragments yet.                                                                                          | 조건부 적용: 전체 목록이 비었을 때 안내이며 홈 입구를 강제 표시하지 않습니다.                  | `empty: '나중에 다시 방문해 주세요.'`                                |
-| `comments`       | 评论 / Comments                                                                                                           | 조건부 적용: Fragment 댓글 버튼 문구입니다.                                                    | `comments: '토론 참여'`                                              |
-| `close`          | 关闭 / Close                                                                                                              | 조건부 적용: 댓글 팝업 닫기 문구·홈 창 닫기의 접근 가능한 이름입니다.                          | `close: '창 닫기'`                                                   |
-| `previous`       | 上一页 / Previous                                                                                                         | **현재 미사용**: 타입은 받지만 실제 페이지는 messages.blog.previous를 사용합니다.              | `previous: '이전 페이지'`                                            |
-| `next`           | 下一页 / Next                                                                                                             | **현재 미사용**: 타입은 받지만 실제 페이지는 messages.blog.next를 사용합니다.                  | `next: '다음 페이지'`                                                |
-| `loading`        | 正在加载评论… / Loading comments…                                                                                         | 조건부 적용: 댓글 로드 상태입니다.                                                             | `loading: '토론에 연결하는 중…'`                                     |
-| `error`          | 评论未能加载，请检查网络或评论配置后重试。 / Unable to load comments. Check your network or comment settings, then retry. | 조건부 적용: 댓글 로드 실패이며 위치 인덱스 오류는 아닙니다.                                   | `error: '현재 토론을 이용할 수 없습니다. 다시 시도하세요.'`          |
-| `retry`          | 重试 / Retry                                                                                                              | 조건부 적용: 댓글 실패 뒤 재시도 버튼입니다.                                                   | `retry: '다시 연결'`                                                 |
-| `copyLink`       | 复制碎片链接 / Copy fragment link                                                                                         | 조건부 적용: 공유 링크 버튼 title·접근 가능한 이름이며 스크립트가 활성화합니다.                | `copyLink: '이 기록 링크 복사'`                                      |
-| `linkCopied`     | 链接已复制 / Link copied                                                                                                  | 조건부 적용: 복사 성공 안내입니다.                                                             | `linkCopied: '복사했습니다'`                                         |
-| `copyLinkFailed` | 未能自动复制，请复制下方链接。 / Unable to copy automatically. Copy the link below.                                       | 조건부 적용: 클립보드 실패 후 수동 복사 안내입니다.                                            | `copyLinkFailed: '이 링크를 직접 복사하세요.'`                       |
-| `notFound`       | 找不到这条碎片，它可能已被移除。 / Fragment not found. It may have been removed.                                          | 조건부 적용: 안정적 ID 위치 찾기 실패이며 일반 404 문구는 아닙니다.                            | `notFound: '이 기록은 더 이상 존재하지 않습니다.'`                   |
-| `indexError`     | 暂时无法定位这条碎片，请刷新页面后重试。 / Unable to locate this fragment. Refresh the page and try again.                | 조건부 적용: 위치 인덱스 요청·검증 실패입니다.                                                 | `indexError: '위치를 찾지 못했습니다. 새로고침 후 다시 시도하세요.'` |
+| `description`    | 沿途記錄的幾句話。 / Brief thoughts, kept along the way.                                                                  | 조건부 적용: 목록의 가시 소개·페이지 설명입니다. 홈 팝업에는 소개를 표시하지 않습니다.         | `description: '일과 일상의 작은 일들을 기록합니다.'`                 |
+| `empty`          | 還沒有碎片。 / No fragments yet.                                                                                          | 조건부 적용: 전체 목록이 비었을 때 안내이며 홈 입구를 강제 표시하지 않습니다.                  | `empty: '나중에 다시 방문해 주세요.'`                                |
+| `comments`       | 留言 / Comments                                                                                                           | 조건부 적용: Fragment 댓글 버튼 문구입니다.                                                    | `comments: '토론 참여'`                                              |
+| `close`          | 關閉 / Close                                                                                                              | 조건부 적용: 댓글 팝업 닫기 문구·홈 창 닫기의 접근 가능한 이름입니다.                          | `close: '창 닫기'`                                                   |
+| `previous`       | 上一頁 / Previous                                                                                                         | **현재 미사용**: 타입은 받지만 실제 페이지는 messages.blog.previous를 사용합니다.              | `previous: '이전 페이지'`                                            |
+| `next`           | 下一頁 / Next                                                                                                             | **현재 미사용**: 타입은 받지만 실제 페이지는 messages.blog.next를 사용합니다.                  | `next: '다음 페이지'`                                                |
+| `loading`        | 正在載入留言… / Loading comments…                                                                                         | 조건부 적용: 댓글 로드 상태입니다.                                                             | `loading: '토론에 연결하는 중…'`                                     |
+| `error`          | 留言未能載入，請檢查網路或留言設定後重試。 / Unable to load comments. Check your network or comment settings, then retry. | 조건부 적용: 댓글 로드 실패이며 위치 인덱스 오류는 아닙니다.                                   | `error: '현재 토론을 이용할 수 없습니다. 다시 시도하세요.'`          |
+| `retry`          | 重試 / Retry                                                                                                              | 조건부 적용: 댓글 실패 뒤 재시도 버튼입니다.                                                   | `retry: '다시 연결'`                                                 |
+| `copyLink`       | 複製碎片連結 / Copy fragment link                                                                                         | 조건부 적용: 공유 링크 버튼 title·접근 가능한 이름이며 스크립트가 활성화합니다.                | `copyLink: '이 기록 링크 복사'`                                      |
+| `linkCopied`     | 連結已複製 / Link copied                                                                                                  | 조건부 적용: 복사 성공 안내입니다.                                                             | `linkCopied: '복사했습니다'`                                         |
+| `copyLinkFailed` | 無法自動複製，請複製下方連結。 / Unable to copy automatically. Copy the link below.                                       | 조건부 적용: 클립보드 실패 후 수동 복사 안내입니다.                                            | `copyLinkFailed: '이 링크를 직접 복사하세요.'`                       |
+| `notFound`       | 找不到這則碎片，它可能已被移除。 / Fragment not found. It may have been removed.                                          | 조건부 적용: 안정적 ID 위치 찾기 실패이며 일반 404 문구는 아닙니다.                            | `notFound: '이 기록은 더 이상 존재하지 않습니다.'`                   |
+| `indexError`     | 暫時無法定位這則碎片，請重新整理頁面後再試。 / Unable to locate this fragment. Refresh the page and try again.            | 조건부 적용: 위치 인덱스 요청·검증 실패입니다.                                                 | `indexError: '위치를 찾지 못했습니다. 새로고침 후 다시 시도하세요.'` |
 
 한국어 제목·설명만 바꾸는 예시입니다.
 
@@ -153,7 +153,7 @@ title: '오늘의 작은 발견'
 여기에 본문을 씁니다. 이미지와 코드는 Markdown 본문에 직접 넣으세요.
 ```
 
-`npm run new-fragment -- --locales zh,en`은 새 ID와 현재 시간을 공유하는 파일 묶음을 만듭니다. 실행마다 새 ID이므로 기존 번역은 원 ID를 쓰세요. 언어 간 같은 ID는 가능하고 같은 언어 중복은 오류입니다. 파일 이름은 바꿔도 ID는 파일명·번호에 맞춰 바꾸지 마세요. 구형 ID 자동 이전은 없으며 ID 변경은 토론·공유 주소를 바꿉니다.
+`npm run new-fragment -- --locales zh-hant,en`은 새 ID와 현재 시간을 공유하는 파일 묶음을 만듭니다. 실행마다 새 ID이므로 기존 번역은 원 ID를 쓰세요. 언어 간 같은 ID는 가능하고 같은 언어 중복은 오류입니다. 파일 이름은 바꿔도 ID는 파일명·번호에 맞춰 바꾸지 마세요. 구형 ID 자동 이전은 없으며 ID 변경은 토론·공유 주소를 바꿉니다.
 
 `description`, `heroImage`, `tags`, `draft`, 개별 `comments` 등은 Fragment 소비 논리가 없습니다. 글 frontmatter를 적용하지 마세요. 특히 `draft: true`도 초안이 아니므로 미공개 내용을 활성 컬렉션에 두지 마세요.
 

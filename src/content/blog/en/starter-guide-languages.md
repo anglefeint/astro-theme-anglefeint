@@ -4,7 +4,7 @@ title: 'User Guide 7: Make the Blog Available in More Languages'
 subtitle: 'Choose languages, adjust homepage addresses, provide localized text, and translate posts and fragments.'
 description: 'Language switches, default-language routing, fallback rules, new languages, and multilingual article and fragment identities.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -14,12 +14,11 @@ Examples show full setting paths. Edit the fields inside the corresponding expor
 
 ## 1. Choose the languages you need
 
-Nine languages are enabled initially, with `en` as default:
+Eight languages are enabled initially, with `en` as default:
 
 | Code      | Language           |
 | --------- | ------------------ |
 | `en`      | English            |
-| `zh`      | 简体中文           |
 | `zh-hant` | 繁體中文           |
 | `ja`      | 日本語             |
 | `ko`      | 한국어             |
@@ -31,23 +30,19 @@ Nine languages are enabled initially, with `en` as default:
 If you want only Chinese and English, also changing the default to Chinese, choose this configuration. Otherwise retain the project defaults:
 
 ```ts
-i18n: {
-  defaultLocale: 'zh',
-  locales: {
-    zh: { meta: { enabled: true } },
-    en: { meta: { enabled: true } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
-  },
-},
+import zhHant from './zh-hant.json';
+import en from './en.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en } };
 ```
 
-Omission does not disable a language because settings merge with defaults. Explicitly set `meta.enabled: false`. The default language always remains enabled: `defaultLocale: 'zh'` cannot be combined with an expectation that disabling zh hides it.
+In `src/settings/locales/index.ts`, the keys of `locales` set the published languages and menu order. Remove a key to unpublish that language. Keep its JSON and articles to restore it later. Set `src/settings/locales/index.ts` → `defaultLocale` to a registered language.
+
+For French, copy en.json to fr.json, translate the text and update the metadata. Import fr and add it to `locales`. Missing fields use theme or fallback translations.
+
+```ts
+import fr from './fr.json';
+export const i18n = { defaultLocale: 'en', locales: { en, fr } };
+```
 
 Disabling a language removes its theme selector entry and stops its standard-page generation without deleting articles. Re-enabling makes retained content available again. Changing the language code changes directories and URLs, not just its display label; existing sites must handle old links themselves.
 
@@ -57,21 +52,21 @@ Add or edit `routing` in existing `i18n`:
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'never' },
 },
 ```
 
-With zh as the example default:
+With zh-hant as the example default:
 
-| Setting                   | `/`                       | `/zh/`                 | `/en/`                       |
-| ------------------------- | ------------------------- | ---------------------- | ---------------------------- |
-| `'always'`, theme default | Static redirect to `/zh/` | Chinese homepage       | English homepage, if enabled |
-| `'never'`                 | Chinese homepage directly | Static redirect to `/` | English homepage, if enabled |
+| Setting                   | `/`                            | `/zh-hant/`            | `/en/`                       |
+| ------------------------- | ------------------------------ | ---------------------- | ---------------------------- |
+| `'always'`, theme default | Static redirect to `/zh-hant/` | Chinese homepage       | English homepage, if enabled |
+| `'never'`                 | Chinese homepage directly      | Static redirect to `/` | English homepage, if enabled |
 
 Configuration determines the default language; visitors' browser languages do not change it automatically. Redirects are generated HTML pages requiring no application server, and may briefly display a redirect notice.
 
-**This setting affects only the default-language homepage.** Chinese blog, articles, About, Decoder and Fragments retain `/zh/`, such as `/zh/blog/my-first-post/`, not `/blog/my-first-post/`. Changing the default does not move or translate existing files.
+**This setting affects only the default-language homepage.** Chinese blog, articles, About, Decoder and Fragments retain `/zh-hant/`, such as `/zh-hant/blog/my-first-post/`, not `/blog/my-first-post/`. Changing the default does not move or translate existing files.
 
 ## 3. Provide homepage and interface text for each language
 
@@ -80,15 +75,15 @@ Set text under the corresponding language, for example:
 ```ts
 i18n: {
   locales: {
-    zh: {
-      meta: { label: '简体中文' },
+    'zh-hant': {
+      meta: { label: '繁體中文' },
       site: {
-        homeTitle: '小林的数字花园',
-        hero: '记录开发、阅读和生活。',
+        homeTitle: '小林的數字花園',
+        hero: '記錄開發、閱讀和生活。',
       },
       messages: {
-        siteDescription: '小林的个人博客，分享项目和学习笔记。',
-        nav: { home: '首页', blog: '文章', about: '关于我' },
+        siteDescription: '小林的個人博客，分享項目和學習筆記。',
+        nav: { home: '首頁', blog: '文章', about: '關於我' },
       },
     },
     en: {
@@ -102,7 +97,7 @@ i18n: {
 },
 ```
 
-- `meta.label` is the language-menu label. Changing “简体中文” to “中文” does not rename zh or its URLs.
+- `meta.label` is the language-menu label. Changing “繁體中文” to “中文” does not rename zh-hant or its URLs.
 - `site.homeTitle` changes only that language's visible homepage title. The global name still uses top-level `site.title` or its environment override.
 - `site.hero` is the visible introduction beneath the homepage title.
 - `messages.siteDescription` is homepage metadata, not the visible introduction. Top-level `site.description` alone may not replace the built-in homepage description.
@@ -114,12 +109,12 @@ See the [language reference](/en/blog/config-languages/#registry) for metadata/d
 
 ## 4. Understand where omitted values come from
 
-`meta.fallback` chooses configuration fallback languages. For example, to use English for missing Simplified Chinese configuration, merge:
+`meta.fallback` chooses configuration fallback languages. For example, to use English for missing Traditional Chinese configuration, merge:
 
 ```ts
 i18n: {
   locales: {
-    zh: { meta: { fallback: ['en'] } },
+    'zh-hant': { meta: { fallback: ['en'] } },
   },
 },
 ```
@@ -179,14 +174,14 @@ A new language has no complete built-in translation pack. This example translate
 Create matching Chinese and English skeletons:
 
 ```bash
-npm run new-post -- my-first-post --locales zh,en
+npm run new-post -- my-first-post --locales zh-hant,en
 ```
 
-Write Chinese in `src/content/blog/zh/my-first-post.md` and English in `src/content/blog/en/my-first-post.md`. For the new-language example, use `npm run new-post -- french-note --locales fr`, then supply the content yourself.
+Write Chinese in `src/content/blog/zh-hant/my-first-post.md` and English in `src/content/blog/en/my-first-post.md`. For the new-language example, use `npm run new-post -- french-note --locales fr`, then supply the content yourself.
 
 To translate an existing Chinese article, copy it to the target language directory with the same basename, then translate title, description and body. Relative images resolve from the new file; check paths if directory depth changes. Creation skips existing files rather than overwriting them.
 
-Translations match the complete slug outside the language directory. zh/my-first-post and en/my-first-post match; renaming the English file to my-story makes a different article, even with identical titles. Nested paths must match too.
+Translations match the complete slug outside the language directory. zh-hant/my-first-post and en/my-first-post match; renaming the English file to my-story makes a different article, even with identical titles. Nested paths must match too.
 
 Article language menus open the target translation when the same slug exists, otherwise that language's blog list. SEO alternate links advertise only actual enabled translations, never mislabeling a list as an article translation.
 
@@ -196,7 +191,7 @@ Article language menus open the target translation when the same slug exists, ot
 
 Fragment translations use matching frontmatter `id`, not filenames. Copy an existing fragment into the target language directory, keep id/pubDate, then translate title/body. Rerunning new-fragment creates another identity, not a translation of the same fragment.
 
-One `npm run new-fragment -- --locales zh,en` creates skeletons with a shared ID/timestamp. Switching fragment-list language always opens the target first page, without guaranteeing the same translated fragment. See [fragments](/en/blog/starter-guide-5-fragments/).
+One `npm run new-fragment -- --locales zh-hant,en` creates skeletons with a shared ID/timestamp. Switching fragment-list language always opens the target first page, without guaranteeing the same translated fragment. See [fragments](/en/blog/starter-guide-5-fragments/).
 
 Article comment sharing requires `theme.comments.shareAcrossLocales`, off by default. Fragment comments share by ID. Interface language and discussion association are different, and replies are not translated. See [comments](/en/blog/starter-guide-4-giscus-comments/).
 
@@ -219,7 +214,7 @@ Confirm the public domain, then redeploy all of `dist/`. Language switches, defa
 
 | Symptom                              | Check first                                                                                    |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| Unwanted language remains in menu    | Was its override merely removed instead of setting enabled: false?                             |
+| Unwanted language remains in menu    | `src/settings/locales/index.ts` → `locales`                                                    |
 | Cannot disable the default language  | Is it still defaultLocale? Select a new default first.                                         |
 | File created but no page             | Enabled language, exact directory code and a fresh build.                                      |
 | Page still has English               | Incomplete new-language overrides or missing About content.                                    |

@@ -120,15 +120,15 @@ Open a direct article URL through the public domain and refresh it. Navigation f
 
 The theme already supplies these static outputs; do not install duplicate integrations:
 
-| Example address                                | Purpose                                                              |
-| ---------------------------------------------- | -------------------------------------------------------------------- |
-| `/robots.txt`                                  | Crawl rules and sitemap address, not access control.                 |
-| `/sitemap-index.xml`                           | Sitemap entry; links should use the public domain.                   |
-| `/zh/rss.xml`                                  | Chinese article feed; replace zh for other enabled languages.        |
-| `/llms.txt`                                    | Main AI-readable index.                                              |
-| `/zh/llms.txt`, `/zh/llms-full.txt`            | Language index/full-text bundle when exportable content exists.      |
-| `/zh/blog/my-first-post/index.md`              | Public article Markdown; replace the example slug.                   |
-| `/zh/fragments/index.md`, `/zh/about/index.md` | Public content when pages are enabled and satisfy export conditions. |
+| Example address                                          | Purpose                                                              |
+| -------------------------------------------------------- | -------------------------------------------------------------------- |
+| `/robots.txt`                                            | Crawl rules and sitemap address, not access control.                 |
+| `/sitemap-index.xml`                                     | Sitemap entry; links should use the public domain.                   |
+| `/zh-hant/rss.xml`                                       | Chinese article feed; replace zh-hant for other enabled languages.   |
+| `/llms.txt`                                              | Main AI-readable index.                                              |
+| `/zh-hant/llms.txt`, `/zh-hant/llms-full.txt`            | Language index/full-text bundle when exportable content exists.      |
+| `/zh-hant/blog/my-first-post/index.md`                   | Public article Markdown; replace the example slug.                   |
+| `/zh-hant/fragments/index.md`, `/zh-hant/about/index.md` | Public content when pages are enabled and satisfy export conditions. |
 
 Sitemap article dates use updatedDate, then pubDate, without inventing a new date per build. Disabled languages/pages need not have exports. Article search: false is not privacy and does not suppress other public output.
 
@@ -162,9 +162,9 @@ Use `i18n.locales.<locale>.aiReadableContent` for language overrides. For exampl
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容是作者自己的学习笔记。',
+        notes: '中文內容是作者自己的學習筆記。',
         links: [],
       },
     },

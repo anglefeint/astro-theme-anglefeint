@@ -4,7 +4,7 @@ title: 'ユーザーガイド1：ブログをインストールして自分の�
 subtitle: 'ブログをローカルで起動し、自分の情報に変え、既定の手順で記事を作成してから、必要に応じて言語やホームの文面を調整します。'
 description: 'インストール、個人情報の設定、既定の記事作成、ローカル確認まで。ホームの文面と言語は必要に応じて調整し、既存プロジェクトの更新方法は記事末尾で説明します。'
 pubDate: '2026-03-07'
-updatedDate: '2026-12-24'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -76,24 +76,30 @@ export const site = {
 
 ### 必要に応じて各言語のホームの文面を変える
 
-ホームに表示する紹介文とメタ説明は、対応する言語の設定で指定します。次はプロジェクト既定の英語ホームの例です。既存の設定オブジェクトに `i18n` を追加・統合し、同名のオブジェクトがあれば該当項目だけを変更してください。
+`src/settings/locales/en.json` の既存の項目を編集し、ほかのキーは残します。
 
-```ts
-// src/settings/locales/en.ts → en
-site: { hero: 'Notes on projects, reading and everyday life.' },
-messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
+```json
+{
+  "site": {
+    "hero": "Notes on projects, reading and everyday life."
+  },
+  "messages": {
+    "siteDescription": "Personal projects and learning notes by Lin."
+  }
+}
 ```
 
 `i18n.locales.en.site.hero` は英語ホームの大見出しの下に表示する紹介文、`messages.siteDescription` は SEO 説明を制御します。前者を `''` にすると表示文だけを空にでき、後者は消えません。en をほかの有効な言語コードに変えるとその言語の文面を変更できます。既定言語の変更や他言語への自動翻訳は行いません。
 
 ホームの大見出しは既定でサイト名を使います。別の見出しにする場合は、同じ `en.site` 内に `homeTitle` を追加し、既存の `hero` を残してください。
 
-```ts
-// src/settings/locales/en.ts → en
-site: {
-  homeTitle: "Lin's Digital Garden",
-  hero: 'Notes on projects, reading and everyday life.',
-},
+```json
+{
+  "site": {
+    "homeTitle": "Lin's Digital Garden",
+    "hero": "Notes on projects, reading and everyday life."
+  }
+}
 ```
 
 ここでの `site` は `i18n.locales.en` 内のもので、最上位の `site` ではありません。`homeTitle` が変えるのはホームの表示見出しだけで、ブラウザーのタイトル、ナビゲーション、フッター、RSS のサイト名は変わりません。未指定または空白のみの場合は言語のフォールバックチェーンをたどり、最後にサイト名を使います。全項目は[ホームの設定リファレンス](/ja/blog/config-home/#home-title)を参照してください。
@@ -125,9 +131,9 @@ links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }
 
 ## 3. 既定言語を保ち、必要に応じて調整する
 
-初期状態では `en`、`ja`、`ko`、`es`、`zh`、`pt-br`、`de`、`ru`、`zh-hant` の9言語が有効で、既定言語は `en` です。`/` は `/en/` に移動します。日本語のガイドを読むためにブログを日本語に変更したり、最初の記事を書くためにほかの言語を無効にしたりする必要はありません。
+初期状態では `en`、`ja`、`ko`、`es`、`pt-br`、`de`、`ru`、`zh-hant` の8言語が有効で、既定言語は `en` です。`/` は `/en/` に移動します。日本語のガイドを読むためにブログを日本語に変更したり、最初の記事を書くためにほかの言語を無効にしたりする必要はありません。
 
-既定言語の変更、使用言語の絞り込み、既定言語のホームをルート `/` にする方法は、[第7回：より多くの言語の読者に届ける](/ja/blog/starter-guide-languages/)を参照してください。これらは任意の設定です。言語設定を省略しても無効にならず、明示的な `meta.enabled: false` が必要です。既定言語は常に有効です。言語を無効にしても記事ファイルは削除されません。
+`src/settings/locales/index.ts` の `locales` で公開言語とメニューの順序を決めます。キーを削除すると、その言語の公開が止まります。JSON と記事を残せば再公開できます。 `src/settings/locales/index.ts` → `defaultLocale` には登録済みの言語コードを指定します。 [第7回：より多くの言語の読者に届ける](/ja/blog/starter-guide-languages/)
 
 言語設定の型、既定値、URL との関係は[言語の設定リファレンス](/ja/blog/config-languages/#registry)を参照してください。記事やホーム文面の自動翻訳は行いません。続く既定の作成手順では、どの言語のファイルが生成されたか確認しましょう。
 
@@ -141,7 +147,7 @@ links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }
 npm run new-post -- my-first-post
 ```
 
-`--locales` も `ANGLEFEINT_LOCALES` も指定しなければ、有効な全言語に同名のひな形を生成します。初期設定なら9ファイルです。自動翻訳は行わず、同名の既存ファイルは上書きせずにスキップします。
+`--locales` も `ANGLEFEINT_LOCALES` も指定しなければ、有効な全言語に同名のひな形を生成します。初期設定なら8ファイルです。自動翻訳は行わず、同名の既存ファイルは上書きせずにスキップします。
 
 **または日本語のみ**
 
@@ -149,9 +155,9 @@ npm run new-post -- my-first-post
 npm run new-post -- my-first-post --locales ja
 ```
 
-複数の言語は `--locales en,zh` のようにカンマで区切ります。この指定で言語が有効になることはありません。
+複数の言語は `--locales en,zh-hant` のようにカンマで区切ります。この指定で言語が有効になることはありません。
 
-`src/content/blog/<locale>/my-first-post.md` を開き、タイトル、説明、本文を記入します。URL は `/<locale>/blog/my-first-post/` です。英語は en ディレクトリと `/en/blog/my-first-post/`、簡体中国語は zh と `/zh/blog/my-first-post/` に対応します。未完成で公開しないひな形は公開前にコンテンツディレクトリの外へ移してください。自動的に隠れる下書きではありません。
+`src/content/blog/<locale>/my-first-post.md` を開き、タイトル、説明、本文を記入します。URL は `/<locale>/blog/my-first-post/` です。英語は en ディレクトリと `/en/blog/my-first-post/`、繁体中国語は zh-hant と `/zh-hant/blog/my-first-post/` に対応します。未完成で公開しないひな形は公開前にコンテンツディレクトリの外へ移してください。自動的に隠れる下書きではありません。
 
 記事項目、カバー、コード、数式の詳細は[記事とコンテンツの管理](/ja/blog/starter-guide-2-languages-and-routing/)を参照してください。
 

@@ -24,7 +24,7 @@ Este guia considera os diretórios padrão `src/` e `public/` do starter. Primei
 Uma imagem usada em um único artigo pode ficar ao lado dele:
 
 ```text
-src/content/blog/zh/
+src/content/blog/zh-hant/
   my-first-post.md
   photo.jpg
   cover.jpg
@@ -73,7 +73,7 @@ heroImage: ./cover.jpg
 
 `heroImage` é opcional, mas, quando usado, deve apontar para um arquivo local do projeto, não uma URL HTTPS direta. Não use `/images/cover.jpg` como se esse campo tivesse a mesma regra de URLs public das imagens no corpo.
 
-Para centralizar novas capas, use `src/assets/blog/covers/originals/`. Se o artigo está em `src/content/blog/zh/my-first-post.md` e o original em `src/assets/blog/covers/originals/my-cover.jpg`, escreva:
+Para centralizar novas capas, use `src/assets/blog/covers/originals/`. Se o artigo está em `src/content/blog/zh-hant/my-first-post.md` e o original em `src/assets/blog/covers/originals/my-cover.jpg`, escreva:
 
 ```yaml
 heroImage: ../../../assets/blog/covers/originals/my-cover.jpg

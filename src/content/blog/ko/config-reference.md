@@ -4,7 +4,7 @@ title: '설정 사전: 바꾸고 싶은 항목은 어디에 있나요?'
 subtitle: '페이지, 기능, 전체 경로로 site.config 설정을 찾으세요.'
 description: 'Anglefeint 설정 참조의 시작 페이지입니다. 위치, 기본값, 적용 상태를 구분하고 정리된 모듈의 필드 인덱스를 제공합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -21,7 +21,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
-- `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
+- `i18n.locales.<code>` → `src/settings/locales/<code>.json`
 - `aiReadableContent` → `src/site.config.ts`
 
 ## Night Express
@@ -69,7 +69,7 @@ export const dlData = { topics: [espionage, research] };
 
 ## 전체 설정 경로로 찾기
 
-현재 공개 설정 타입에 따라 미사용 필드를 포함한 경로 인덱스를 제공합니다. 누르면 주 설명으로 이동하며 페이지별 사용 차이는 각 모듈에서 상호 참조합니다. `<locale>`는 자리표시자이며 zh, en 같은 실제 코드로 바꾸세요. 글 frontmatter는 별도로 다루며 site.config 경로와 섞지 않습니다.
+현재 공개 설정 타입에 따라 미사용 필드를 포함한 경로 인덱스를 제공합니다. 누르면 주 설명으로 이동하며 페이지별 사용 차이는 각 모듈에서 상호 참조합니다. `<locale>`는 자리표시자이며 zh-hant, en 같은 실제 코드로 바꾸세요. 글 frontmatter는 별도로 다루며 site.config 경로와 섞지 않습니다.
 
 | 전체 경로                                                            | 조회 위치                                                                  |
 | -------------------------------------------------------------------- | -------------------------------------------------------------------------- |

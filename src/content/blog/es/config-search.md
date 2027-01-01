@@ -63,20 +63,20 @@ Busca por texto, URL, slug o ID. `search start-here` → `vi start-here.md` / `o
 
 ## messages.search: diez textos
 
-Prefijo `i18n.locales.<locale>.messages.search.`. Strings opcionales con textos integrados/respaldo. Abajo chino simplificado / inglés y valores de ejemplo. Condicionales a entrada/interfaz/estado correspondiente.
+Prefijo `i18n.locales.<locale>.messages.search.`. Strings opcionales con textos integrados/respaldo. Abajo chino tradicional / inglés y valores de ejemplo. Condicionales a entrada/interfaz/estado correspondiente.
 
-| Campo         | Predeterminado chino simplificado / inglés                                              | Función, límites y marcadores                                                                            | Ejemplo                                        |
+| Campo         | Predeterminado chino tradicional / inglés                                               | Función, límites y marcadores                                                                            | Ejemplo                                        |
 | ------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | `label`       | 搜索 / Search                                                                           | Nombre accesible/tooltip y título del diálogo, no consulta                                               | `"Buscar entradas"`                            |
-| `close`       | 关闭搜索 / Close search                                                                 | Nombre accesible/tooltip de cerrar; esc/icono fijos                                                      | `"Cerrar búsqueda"`                            |
+| `close`       | 關閉搜尋 / Close search                                                                 | Nombre accesible/tooltip de cerrar; esc/icono fijos                                                      | `"Cerrar búsqueda"`                            |
 | `placeholder` | 搜索全站… / Search this site…                                                           | Placeholder y etiqueta accesible; no rellena consulta                                                    | `"Introduce palabras clave"`                   |
-| `hint`        | 在当前语言中搜索正文、网址或编号。 / Search by text, URL or ID in the current language. | Aviso de producción antes de consulta                                                                    | `"Busca entradas en el idioma actual."`        |
+| `hint`        | 在目前語言中搜尋內文、網址或編號。 / Search by text, URL or ID in the current language. | Aviso de producción antes de consulta                                                                    | `"Busca entradas en el idioma actual."`        |
 | `loading`     | 正在搜索… / Searching…                                                                  | Estado buscando/preparando, no ajuste de tiempo/carga                                                    | `"Buscando…"`                                  |
-| `empty`       | 没有找到匹配的内容。 / No matches.                                                      | Sin resultados; también puede aparecer sin índice del idioma                                             | `"No se encontraron entradas relacionadas."`   |
-| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                       | Fallo de manifiesto, módulo o detalles, no error de compilación                                          | `"La búsqueda no está disponible; reintenta."` |
-| `retry`       | 重试 / Retry                                                                            | Reintenta cargar motor, no recompila índice en navegador                                                 | `"Volver a cargar"`                            |
-| `more`        | 加载更多 / Load more                                                                    | Carga lote adicional sin cambiar tamaño                                                                  | `"Más resultados"`                             |
-| `results`     | 找到 {count} 条结果 / {count} results                                                   | Total encontrado. Conserva literal {count}; sustituye primera aparición. No es número de tarjetas vistas | `"Se encontraron {count} entradas"`            |
+| `empty`       | 查無結果。 / No matches.                                                                | Sin resultados; también puede aparecer sin índice del idioma                                             | `"No se encontraron entradas relacionadas."`   |
+| `error`       | 無法載入搜尋，請再試一次。 / Search could not load. Please try again.                   | Fallo de manifiesto, módulo o detalles, no error de compilación                                          | `"La búsqueda no está disponible; reintenta."` |
+| `retry`       | 重試 / Retry                                                                            | Reintenta cargar motor, no recompila índice en navegador                                                 | `"Volver a cargar"`                            |
+| `more`        | 載入更多 / Load more                                                                    | Carga lote adicional sin cambiar tamaño                                                                  | `"Más resultados"`                             |
+| `results`     | 找到 {count} 筆結果 / {count} results                                                   | Total encontrado. Conserva literal {count}; sustituye primera aparición. No es número de tarjetas vistas | `"Se encontraron {count} entradas"`            |
 
 Se muestran como texto, no HTML ejecutable. Vacío sustituye etiquetas sin ocultar controles y puede perjudicar nombres accesibles. {count} no se añade automáticamente a results personalizado; consérvalo una vez.
 
@@ -149,10 +149,10 @@ Reutilizan campos/valores de sus módulos, sin crear configuración de búsqueda
 
 Relacionados son los tres más recientes del idioma, excluyendo el actual; no similitud de tags/contenido/canonicalTopic. Sin relatedCount, control propio ni lista manual site.config. Sin otros artículos desaparece zona. search: false aún puede recomendarse.
 
-| Texto                     | Predeterminado chino simplificado / inglés |
-| ------------------------- | ------------------------------------------ |
-| messages.blog.related     | 相关文章 / Related                         |
-| messages.blog.relatedAria | 相关文章 / Related posts                   |
+| Texto                     | Predeterminado chino tradicional / inglés |
+| ------------------------- | ----------------------------------------- |
+| messages.blog.related     | 相關文章 / Related                        |
+| messages.blog.relatedAria | 相關文章 / Related posts                  |
 
 <a id="public-outputs"></a>
 

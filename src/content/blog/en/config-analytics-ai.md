@@ -74,11 +74,11 @@ notes retains Markdown text, formatting and code. Parsed Markdown links, images 
 
 Resolution uses the **public site root URL, including Astro base**, not the article URL or current language directory. For public root https://example.com/project/:
 
-| Configured href or Markdown target | Resolution                           |
-| ---------------------------------- | ------------------------------------ |
-| zh/blog/                           | https://example.com/project/zh/blog/ |
-| /zh/blog/                          | https://example.com/zh/blog/         |
-| https://docs.example.com/guide/    | The same external URL.               |
+| Configured href or Markdown target | Resolution                                |
+| ---------------------------------- | ----------------------------------------- |
+| zh-hant/blog/                      | https://example.com/project/zh-hant/blog/ |
+| /zh-hant/blog/                     | https://example.com/zh-hant/blog/         |
+| https://docs.example.com/guide/    | The same external URL.                    |
 
 A single leading / resolves from the domain root, not automatically keeping /project/. This differs from music's BASE_URL prefixing; do not mix rules. mailto:, tel:, file: and javascript: are not supported in these extra links. Normal body contact links have separate export rules and do not imply the supplement accepts the same schemes.
 
@@ -101,19 +101,19 @@ Full prefix: `i18n.locales.<locale>.aiReadableContent`, also optional and unset 
 
 | Relative field | Type / default                                                     | Purpose and limits                                                                                        | Example value        |
 | -------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- | -------------------- |
-| notes          | optional string / inherits global notes                            | Conditional: language-specific public context. Empty/whitespace clears without another-language fallback. | '中文内容持续更新。' |
+| notes          | optional string / inherits global notes                            | Conditional: language-specific public context. Empty/whitespace clears without another-language fallback. | '中文內容持續更新。' |
 | links          | optional { label: string; href: string }[] / inherits global links | Conditional: replaces the entire extra-link array. [] clears rather than appending to global links.       | []                   |
 | links[].label  | string, required / none                                            | Required on custom entries, with global validation/escaping rules.                                        | '中文文章'           |
-| links[].href   | string, required / none                                            | Required on custom entries; resolution still uses public root, not language directory.                    | 'zh/blog/'           |
+| links[].href   | string, required / none                                            | Required on custom entries; resolution still uses public root, not language directory.                    | 'zh-hant/blog/'      |
 
 For Chinese notes without extra Chinese links:
 
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容持续更新。',
+        notes: '中文內容持續更新。',
         links: [],
       },
     },

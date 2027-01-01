@@ -82,30 +82,30 @@ tracks: [
 
 ## messages.music：20項目の UI とアクセシブル文面
 
-接頭辞は `i18n.locales.<locale>.messages.music.`。任意 **string**、内蔵現在言語と補完を使います。表は簡体中国語／英語の実既定値、例は項目値です。プレーヤー描画と対象状態が条件です。空文字は機能を隠さず、意味あるアクセシブル名を失う場合があります。
+接頭辞は `i18n.locales.<locale>.messages.music.`。任意 **string**、内蔵現在言語と補完を使います。表は繁体中国語／英語の実既定値、例は項目値です。プレーヤー描画と対象状態が条件です。空文字は機能を隠さず、意味あるアクセシブル名を失う場合があります。
 
-| 項目       | 簡体中国語 / 英語既定値                                                                                         | 役割と制約                                                      | 例                                                      |
-| ---------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
-| `label`    | 音乐播放器 / Music player                                                                                       | aside のアクセシブル名。上部 AUDIO CHANNEL ではない。           | `"音楽プレーヤー"`                                      |
-| `play`     | 播放 / Play                                                                                                     | 再生ボタンの名前。表示は PLAY。                                 | `"再生"`                                                |
-| `pause`    | 暂停 / Pause                                                                                                    | 再生中・ロード中の名前。表示は PAUSE。                          | `"一時停止"`                                            |
-| `prev`     | 上一首 / Previous                                                                                               | 前の曲の名前。表示 PREV。                                       | `"前の曲"`                                              |
-| `next`     | 下一首 / Next                                                                                                   | 次の曲の名前。表示 NEXT。                                       | `"次の曲"`                                              |
-| `open`     | 展开播放器 / Open player                                                                                        | 展開の名前。表示 OPEN。                                         | `"プレーヤーを開く"`                                    |
-| `close`    | 收起播放器 / Collapse player                                                                                    | 折畳みの名前。表示 MIN。閉じても停止しない。                    | `"プレーヤーを閉じる"`                                  |
-| `hide`     | 将播放器收回侧边 / Hide player in side tab                                                                      | プレーヤーを隠すボタンのアクセシブル名                          | `"プレーヤーをサイドタブにしまう"`                      |
-| `progress` | 播放进度 / Progress                                                                                             | 進捗スライダーの名前。位置・可動範囲は変えない。                | `"再生位置"`                                            |
-| `volume`   | 音量 / Volume                                                                                                   | 音量スライダーの名前。既定音量は変えず表示 LVL。                | `"音量"`                                                |
-| `queue`    | 歌单 / Playlist                                                                                                 | 一覧展開の名前。QUEUE・SHOW / HIDE は固定。                     | `"曲一覧を開く・閉じる"`                                |
-| `mute`     | 静音 / Mute                                                                                                     | 非ミュート時の名前。表示 MUTE。                                 | `"ミュート"`                                            |
-| `unmute`   | 取消静音 / Unmute                                                                                               | 音量0時の復元名。表示 UNMUTE。                                  | `"ミュート解除"`                                        |
-| `idle`     | 就绪 / Ready                                                                                                    | 初期・曲切替後の SIGNAL 状態。                                  | `"再生待ち"`                                            |
-| `loading`  | 加载中 / Loading                                                                                                | 取得・再生待機の SIGNAL 状態。                                  | `"曲を読み込み中"`                                      |
-| `playing`  | 播放中 / Playing                                                                                                | 再生時の SIGNAL 状態。                                          | `"再生中"`                                              |
-| `paused`   | 已暂停 / Paused                                                                                                 | 停止時の SIGNAL 状態。                                          | `"一時停止中"`                                          |
-| `blocked`  | 浏览器阻止了自动播放，请点击 PLAY 继续播放。 / Click Play to continue. Your browser blocked automatic playback. | ブラウザー権限拒否の案内。文面で制限は解除できない。            | `"再生ボタンを押してください。"`                        |
-| `error`    | 播放失败，请重试或切换歌曲。 / Unable to play. Try again or select another track.                               | 音声要求・再生失敗とマウント失敗の案内。                        | `"曲を読み込めませんでした。再試行してください。"`      |
-| `noScript` | 请启用 JavaScript 使用播放器。 / Enable JavaScript to use the player.                                           | JavaScript 無効時の noscript。標準 audio 代替 UI は提供しない。 | `"JavaScript を有効にするとプレーヤーを利用できます。"` |
+| 項目       | 繁体中国語 / 英語既定値                                                                                 | 役割と制約                                                      | 例                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| `label`    | 音樂播放器 / Music player                                                                               | aside のアクセシブル名。上部 AUDIO CHANNEL ではない。           | `"音楽プレーヤー"`                                      |
+| `play`     | 播放 / Play                                                                                             | 再生ボタンの名前。表示は PLAY。                                 | `"再生"`                                                |
+| `pause`    | 暫停 / Pause                                                                                            | 再生中・ロード中の名前。表示は PAUSE。                          | `"一時停止"`                                            |
+| `prev`     | 上一首 / Previous                                                                                       | 前の曲の名前。表示 PREV。                                       | `"前の曲"`                                              |
+| `next`     | 下一首 / Next                                                                                           | 次の曲の名前。表示 NEXT。                                       | `"次の曲"`                                              |
+| `open`     | 開啟播放器 / Open player                                                                                | 展開の名前。表示 OPEN。                                         | `"プレーヤーを開く"`                                    |
+| `close`    | 收起播放器 / Collapse player                                                                            | 折畳みの名前。表示 MIN。閉じても停止しない。                    | `"プレーヤーを閉じる"`                                  |
+| `hide`     | 將播放器收回側邊 / Hide player in side tab                                                              | プレーヤーを隠すボタンのアクセシブル名                          | `"プレーヤーをサイドタブにしまう"`                      |
+| `progress` | 播放進度 / Progress                                                                                     | 進捗スライダーの名前。位置・可動範囲は変えない。                | `"再生位置"`                                            |
+| `volume`   | 音量 / Volume                                                                                           | 音量スライダーの名前。既定音量は変えず表示 LVL。                | `"音量"`                                                |
+| `queue`    | 播放清單 / Playlist                                                                                     | 一覧展開の名前。QUEUE・SHOW / HIDE は固定。                     | `"曲一覧を開く・閉じる"`                                |
+| `mute`     | 靜音 / Mute                                                                                             | 非ミュート時の名前。表示 MUTE。                                 | `"ミュート"`                                            |
+| `unmute`   | 取消靜音 / Unmute                                                                                       | 音量0時の復元名。表示 UNMUTE。                                  | `"ミュート解除"`                                        |
+| `idle`     | 就緒 / Ready                                                                                            | 初期・曲切替後の SIGNAL 状態。                                  | `"再生待ち"`                                            |
+| `loading`  | 載入中 / Loading                                                                                        | 取得・再生待機の SIGNAL 状態。                                  | `"曲を読み込み中"`                                      |
+| `playing`  | 播放中 / Playing                                                                                        | 再生時の SIGNAL 状態。                                          | `"再生中"`                                              |
+| `paused`   | 已暫停 / Paused                                                                                         | 停止時の SIGNAL 状態。                                          | `"一時停止中"`                                          |
+| `blocked`  | 請按播放繼續。瀏覽器已阻擋自動播放。 / Click Play to continue. Your browser blocked automatic playback. | ブラウザー権限拒否の案内。文面で制限は解除できない。            | `"再生ボタンを押してください。"`                        |
+| `error`    | 無法播放，請重試或選擇其他曲目。 / Unable to play. Try again or select another track.                   | 音声要求・再生失敗とマウント失敗の案内。                        | `"曲を読み込めませんでした。再試行してください。"`      |
+| `noScript` | 請啟用 JavaScript 以使用播放器。 / Enable JavaScript to use the player.                                 | JavaScript 無効時の noscript。標準 audio 代替 UI は提供しない。 | `"JavaScript を有効にするとプレーヤーを利用できます。"` |
 
 全ターミナル UI の置換表ではありません。PLAY / PAUSE、PREV / NEXT、OPEN / MIN、MUTE / UNMUTE、QUEUE、SHOW / HIDE、TRACKS、LVL、AUDIO CHANNEL、STATE、SIGNAL、STANDBY は固定です。設定はアクセシブル名や SIGNAL の状態文面なので、英語が残っても無効とは限りません。
 

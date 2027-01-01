@@ -20,7 +20,7 @@ The same guides exist under `src/content/blog/<locale>/`. Actual local configura
 | Feature switches, footer and comments        | `src/settings/theme.ts`                                                    |
 | Social links, playlist and DL Data           | `src/settings/social.ts`, `music.ts`, `dl-data.ts`                         |
 | DL Data official topics and local topics     | `@anglefeint/astro-theme/data/*.json` and `src/settings/dl-data/*.json`    |
-| Languages, homepage and About copy           | `src/settings/locales/index.ts` and `<locale>.ts`                          |
+| Languages, homepage and About copy           | `src/settings/locales/index.ts` and `<locale>.json`                        |
 | Unified entry                                | `src/site.config.ts`                                                       |
 | Articles                                     | `src/content/blog/<locale>/<slug>.md` or `.mdx`                            |
 | Article-relative images                      | Beside the article                                                         |
@@ -53,7 +53,7 @@ Explain the two independent options in the owner's language. An upgrade preserve
 
 - Run `npm run new-post -- my-post` for all enabled languages by default. For a requested language, use `npm run new-post -- my-post --locales en` with its locale code. For articles and Fragments, explicit `--locales` takes precedence over `ANGLEFEINT_LOCALES`, which overrides the enabled language list. Translate the generated files separately.
 - Required article frontmatter: `title`, `description`, `pubDate`. Slugs use lowercase letters, numbers and hyphens. Matching translations use the same slug.
-- Omitted locale settings inherit defaults. Disable unwanted languages with `meta.enabled: false`; keep the default locale enabled. `--locales` does not enable languages.
+- Register languages in src/settings/locales/index.ts in menu order. Remove a key to unpublish it without deleting the translation or content. Keep the default registered. Edit the local JSON files. Missing fields use theme defaults. --locales only selects scaffold output.
 - There is no draft or future-date publication filter. Keep unfinished articles outside `src/content/blog/`.
 - The default homepage prefix setting only changes the homepage; article routes remain `/<locale>/blog/<slug>/`.
 - Add music the owner is permitted to use and preserve required attribution. The starter includes no demo recordings.
@@ -79,4 +79,4 @@ After building, check the detail page's `og:image`, `twitter:image`, dimensions 
 
 ## Fragments
 
-Read `src/content/blog/en/starter-guide-5-fragments.md` (or its localized version). This optional feature and its popup comments default off. User Markdown belongs in `src/content/fragments/<locale>/`. Preserve stable frontmatter IDs and all user files. Use `npm run new-fragment` for all enabled languages by default or `npm run new-fragment -- --locales en,zh` for English and Chinese. Older starters without that script can use `npx @anglefeint/astro-theme@latest new-fragment`. Files created together share one ID and timestamp. Each new invocation creates another Fragment. Enable through existing `theme.fragments`. Keep standard routes in the package. Comment mapping is independent of article comments. Rebuild and redeploy after changes.
+Read `src/content/blog/en/starter-guide-5-fragments.md` (or its localized version). This optional feature and its popup comments default off. User Markdown belongs in `src/content/fragments/<locale>/`. Preserve stable frontmatter IDs and all user files. Use `npm run new-fragment` for all enabled languages by default or `npm run new-fragment -- --locales en,zh-hant` for English and Traditional Chinese. Older starters without that script can use `npx @anglefeint/astro-theme@latest new-fragment`. Files created together share one ID and timestamp. Each new invocation creates another Fragment. Enable through existing `theme.fragments`. Keep standard routes in the package. Comment mapping is independent of article comments. Rebuild and redeploy after changes.

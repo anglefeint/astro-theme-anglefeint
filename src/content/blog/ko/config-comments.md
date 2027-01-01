@@ -74,12 +74,12 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 - **제한:** mapping 'specific', trim 후 빈 term·number, 문자열 '1'인 strict가 필수입니다. 불만족은 설정 오류이며 스위치만 켜면 안 됩니다. 글 댓글 꺼짐은 이 제약을 건너뛰지만 Fragments 자체 연결 검사는 남습니다.
 - **예시:** 아래 공유 조각입니다. 댓글 번역·이전 토론 병합·Fragment 바인딩 변경은 하지 않습니다.
 
-| 글 파일                              | 공유 실제 term |
-| ------------------------------------ | -------------- |
-| src/content/blog/zh/my-first-post.md | my-first-post  |
-| src/content/blog/en/my-first-post.md | my-first-post  |
-| src/content/blog/zh/guides/setup.md  | guides/setup   |
-| src/content/blog/en/other/setup.md   | other/setup    |
+| 글 파일                                   | 공유 실제 term |
+| ----------------------------------------- | -------------- |
+| src/content/blog/zh-hant/my-first-post.md | my-first-post  |
+| src/content/blog/en/my-first-post.md      | my-first-post  |
+| src/content/blog/zh-hant/guides/setup.md  | guides/setup   |
+| src/content/blog/en/other/setup.md        | other/setup    |
 
 언어를 뺀 전체 slug로 연결하며 제목, canonicalTopic, 본문으로 번역을 찾지 않습니다. 표준 라우트는 articleSlug를 전달합니다. 직접 BlogPost를 쓰는 페이지도 비어 있지 않고 앞뒤 공백·빈 경로·. / .. 구간이 없는 전체 slug를 전달해야 합니다. 이 컴포넌트 인수는 site.config가 아닙니다.
 
@@ -145,7 +145,7 @@ theme: {
 },
 ```
 
-lang 기본은 'en'이며 페이지 따라가기가 아닙니다. 예시에서 빈 문자열로 명시 활성화합니다. zh→zh-CN, zh-hant→zh-TW, pt-br→pt이며 나머지는 직접 전달합니다. 언어 지원은 서비스가 결정합니다. UI만 바꾸며 토론 정체성·댓글 번역은 바꾸지 않습니다. theme.comments는 전역이며 i18n.locales에 각각 복사하지 않습니다.
+lang 기본은 'en'이며 페이지 따라가기가 아닙니다. 예시에서 빈 문자열로 명시 활성화합니다. zh-hant→zh-TW, pt-br→pt이며 나머지는 직접 전달합니다. 언어 지원은 서비스가 결정합니다. UI만 바꾸며 토론 정체성·댓글 번역은 바꾸지 않습니다. theme.comments는 전역이며 i18n.locales에 각각 복사하지 않습니다.
 
 theme 문자열은 Giscus로 직접 전달하며 예시는 'dark', 'light'입니다. 지원 테마·사용자 CSS URL은 Giscus가 담당하며 바깥 AI 패널을 바꾸지 않습니다. [공식 테마](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme)를 참고하세요. 패키지는 CSS 내용·접근성을 검증하지 않습니다.
 
@@ -185,16 +185,16 @@ theme: {
 
 ## 페이지 자체의 댓글 문구
 
-`i18n.locales.<locale>.messages` 아래의 선택적 string입니다. 현재 언어 내장 문구·대체값을 사용합니다. 해당 객체에 예시 값을 쓰며 바깥 라벨만 바꾸고 iframe 내부 버튼은 바꾸지 않습니다. 표는 중국어 간체 / 영어 기본값과 한국어 예시입니다.
+`i18n.locales.<locale>.messages` 아래의 선택적 string입니다. 현재 언어 내장 문구·대체값을 사용합니다. 해당 객체에 예시 값을 쓰며 바깥 라벨만 바꾸고 iframe 내부 버튼은 바꾸지 않습니다. 표는 중국어 번체 / 영어 기본값과 한국어 예시입니다.
 
-| 상대 필드            | 중국어 간체 / 영어 기본값                                                                                                 | 상태·역할·제한                                                              | 한국어 예시 값                      |
+| 상대 필드            | 중국어 번체 / 영어 기본값                                                                                                 | 상태·역할·제한                                                              | 한국어 예시 값                      |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------- |
-| `blog.comments`      | 评论 / Comments                                                                                                           | 조건부 적용: 글 댓글 영역의 접근 가능한 이름이며 추가 가시 제목은 아닙니다. | `"글 토론"`                         |
-| `fragments.comments` | 评论 / Comments                                                                                                           | 조건부 적용: Fragment 댓글 버튼·팝업 제목입니다.                            | `"토론 참여"`                       |
-| `fragments.close`    | 关闭 / Close                                                                                                              | 조건부 적용: 팝업 닫기이며 홈 창 닫기 이름에도 씁니다.                      | `"창 닫기"`                         |
-| `fragments.loading`  | 正在加载评论… / Loading comments…                                                                                         | 조건부 적용: Fragment 댓글 로드 상태입니다.                                 | `"토론을 불러오는 중…"`             |
-| `fragments.error`    | 评论未能加载，请检查网络或评论配置后重试。 / Unable to load comments. Check your network or comment settings, then retry. | 조건부 적용: Fragment 댓글 실패입니다.                                      | `"현재 토론을 이용할 수 없습니다."` |
-| `fragments.retry`    | 重试 / Retry                                                                                                              | 조건부 적용: Fragment 댓글 재시도 버튼입니다.                               | `"다시 불러오기"`                   |
+| `blog.comments`      | 留言 / Comments                                                                                                           | 조건부 적용: 글 댓글 영역의 접근 가능한 이름이며 추가 가시 제목은 아닙니다. | `"글 토론"`                         |
+| `fragments.comments` | 留言 / Comments                                                                                                           | 조건부 적용: Fragment 댓글 버튼·팝업 제목입니다.                            | `"토론 참여"`                       |
+| `fragments.close`    | 關閉 / Close                                                                                                              | 조건부 적용: 팝업 닫기이며 홈 창 닫기 이름에도 씁니다.                      | `"창 닫기"`                         |
+| `fragments.loading`  | 正在載入留言… / Loading comments…                                                                                         | 조건부 적용: Fragment 댓글 로드 상태입니다.                                 | `"토론을 불러오는 중…"`             |
+| `fragments.error`    | 留言未能載入，請檢查網路或留言設定後重試。 / Unable to load comments. Check your network or comment settings, then retry. | 조건부 적용: Fragment 댓글 실패입니다.                                      | `"현재 토론을 이용할 수 없습니다."` |
+| `fragments.retry`    | 重試 / Retry                                                                                                              | 조건부 적용: Fragment 댓글 재시도 버튼입니다.                               | `"다시 불러오기"`                   |
 
 나머지는 [글 사전](/ko/blog/config-article/#article-messages)과 [Fragments 사전](/ko/blog/config-fragments/#fragment-messages)에 있습니다. iframe 언어는 이 필드가 아닌 위 lang 규칙입니다.
 

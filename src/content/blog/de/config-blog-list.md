@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 
 [Zurück zum Gesamtverzeichnis](/de/blog/config-reference/). Hier geht es um Blogarchiv, Tagverzeichnis, Artikel eines Tags und gemeinsame Seiteneinteilung. Maßgeblich ist der aktuelle Code, nicht Artikelzahlen oder Farben der Demo.
 
-Der chinesische Blog liegt unter `/zh/blog/`, Seite 2 unter `/zh/blog/2/`, das Tagverzeichnis unter `/zh/tags/`. Verwende erzeugte Links zu einzelnen Tags. Andere Sprachen ersetzen zh. Der Startseitenmodus entfernt diese Sprachpräfixe nicht.
+Der chinesische Blog liegt unter `/zh-hant/blog/`, Seite 2 unter `/zh-hant/blog/2/`, das Tagverzeichnis unter `/zh-hant/tags/`. Verwende erzeugte Links zu einzelnen Tags. Andere Sprachen ersetzen zh-hant. Der Startseitenmodus entfernt diese Sprachpräfixe nicht.
 
 [Konfigurationsdateien](/de/blog/config-reference/#settings-files)
 
@@ -173,14 +173,14 @@ Nur Basisstil: `theme: { pagination: { style: { enabled: false } } }`. Wähle di
 
 <a id="archive-messages"></a>
 
-Präfix `i18n.locales.<Sprachcode>.messages.blog`. Alle sind optionale `string`-Überschreibungen und bedingt bei entsprechender Überschrift, Beschreibung oder Steuerung. Vorgaben werden aus Sprachtexten und Fallbacks aufgelöst. Die Tabelle zeigt vereinfachtes Chinesisch und Englisch; andere Sprachen haben eigene Werte.
+Präfix `i18n.locales.<Sprachcode>.messages.blog`. Alle sind optionale `string`-Überschreibungen und bedingt bei entsprechender Überschrift, Beschreibung oder Steuerung. Vorgaben werden aus Sprachtexten und Fallbacks aufgelöst. Die Tabelle zeigt traditionelles Chinesisch und Englisch; andere Sprachen haben eigene Werte.
 
-| Feld                 | Standard vereinfachtes Chinesisch / Englisch                                                                     | Wirkung und Grenzen                                                                                                           |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `title`              | 博客 / Blog                                                                                                      | Seitentitel der ersten Blogseite und ausgeblendete Abschnittsüberschrift                                                      |
-| `pageTitle`          | 博客 - 第 / Blog - Page                                                                                          | Titelpräfix späterer Blog- und Tagseiten; Code hängt Seitenzahl an, ohne eigene Platzhalter                                   |
-| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metabeschreibung der ersten Blogseite und des Tagverzeichnisses                                                               |
-| `pageDescription`    | 博客归档页 / Blog archive page                                                                                   | Metabeschreibungspräfix späterer Blogseiten mit angehängter Zahl und Punkt; nicht dieselbe Beschreibungsposition der Tagliste |
+| Feld                 | Standard traditionelles Chinesisch / Englisch                                                           | Wirkung und Grenzen                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `title`              | 博客 / Blog                                                                                             | Seitentitel der ersten Blogseite und ausgeblendete Abschnittsüberschrift                                                      |
+| `pageTitle`          | 博客 - 第 / Blog - Page                                                                                 | Titelpräfix späterer Blog- und Tagseiten; Code hängt Seitenzahl an, ohne eigene Platzhalter                                   |
+| `archiveDescription` | 關於 AI、網頁工程與系統架構的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Metabeschreibung der ersten Blogseite und des Tagverzeichnisses                                                               |
+| `pageDescription`    | 文章彙整頁 / Blog archive page                                                                          | Metabeschreibungspräfix späterer Blogseiten mit angehängter Zahl und Punkt; nicht dieselbe Beschreibungsposition der Tagliste |
 
 ```ts
 i18n: {
@@ -203,14 +203,14 @@ i18n: {
 
 Seitentexte haben denselben Präfix und string-Typ:
 
-| Feld             | Standard vereinfachtes Chinesisch / Englisch | Wirkung und Grenzen                                               |
-| ---------------- | -------------------------------------------- | ----------------------------------------------------------------- |
-| `previous`       | 上一页 / Previous                            | Sichtbarer und zugänglicher Zurück-Link; fehlt auf Seite 1        |
-| `next`           | 下一页 / Next                                | Sichtbarer und zugänglicher Weiter-Link; fehlt auf letzter Seite  |
-| `paginationAria` | 分页导航 / Pagination                        | Zugänglicher nav-Name, keine zusätzliche sichtbare Überschrift    |
-| `jumpTo`         | 跳转到页 / Jump to page                      | Sichtbarer Text am bedingt vorhandenen Sprungfeld                 |
-| `jumpInputLabel` | 页码 / Page number                           | Verstecktes zugängliches Eingabelabel, kein anderes Eingabeformat |
-| `jumpGo`         | 跳转 / Go                                    | Text des Sprungknopfs, kein anderer Zielpfad                      |
+| Feld             | Standard traditionelles Chinesisch / Englisch | Wirkung und Grenzen                                               |
+| ---------------- | --------------------------------------------- | ----------------------------------------------------------------- |
+| `previous`       | 上一頁 / Previous                             | Sichtbarer und zugänglicher Zurück-Link; fehlt auf Seite 1        |
+| `next`           | 下一頁 / Next                                 | Sichtbarer und zugänglicher Weiter-Link; fehlt auf letzter Seite  |
+| `paginationAria` | 分頁導覽 / Pagination                         | Zugänglicher nav-Name, keine zusätzliche sichtbare Überschrift    |
+| `jumpTo`         | 跳至頁面 / Jump to page                       | Sichtbarer Text am bedingt vorhandenen Sprungfeld                 |
+| `jumpInputLabel` | 頁碼 / Page number                            | Verstecktes zugängliches Eingabelabel, kein anderes Eingabeformat |
+| `jumpGo`         | 前往 / Go                                     | Text des Sprungknopfs, kein anderer Zielpfad                      |
 
 Die Felder gelten auch für Tags und Fragments. Blog-Routen haben zusätzliche englische Reserven für leere jumpTo/jumpInputLabel/jumpGo, Tag-Routen geben aufgelöste Werte direkt weiter. Nutze leer nicht zum seitenübergreifenden Ausblenden. Deaktiviere jump.enabled und erhalte sinnvolle Namen.
 
@@ -239,12 +239,12 @@ i18n: {
 
 Weiterhin `i18n.locales.<Sprachcode>.messages.blog` mit optionalen string-Überschreibungen und normalen Fallbacks. Wirkung setzt den jeweiligen Bereich voraus:
 
-| Feld          | Standard vereinfachtes Chinesisch / Englisch | Wirkung und Grenzen                                                            |
-| ------------- | -------------------------------------------- | ------------------------------------------------------------------------------ |
-| `tags`        | 标签 / Tags                                  | Tagmenü, Seitentitel des Verzeichnisses und zugängliche Namen                  |
-| `allPosts`    | 全部文章 / All posts                         | Zurück-zu-allen-Einstieg und Startseitenbeschreibung, keine Gesamtzahländerung |
-| `noTags`      | 暂无标签 / No tags yet.                      | Keine gültigen Tags im Verzeichnis, nicht keine Blogartikel                    |
-| `taggedPosts` | 文章 / Posts                                 | Anzahlbeschreibung und Tagseitenbeschreibung, kein manuell gesetzter Zähler    |
+| Feld          | Standard traditionelles Chinesisch / Englisch | Wirkung und Grenzen                                                            |
+| ------------- | --------------------------------------------- | ------------------------------------------------------------------------------ |
+| `tags`        | 標籤 / Tags                                   | Tagmenü, Seitentitel des Verzeichnisses und zugängliche Namen                  |
+| `allPosts`    | 全部文章 / All posts                          | Zurück-zu-allen-Einstieg und Startseitenbeschreibung, keine Gesamtzahländerung |
+| `noTags`      | 目前沒有標籤。 / No tags yet.                 | Keine gültigen Tags im Verzeichnis, nicht keine Blogartikel                    |
+| `taggedPosts` | 文章 / Posts                                  | Anzahlbeschreibung und Tagseitenbeschreibung, kein manuell gesetzter Zähler    |
 
 ```ts
 i18n: {

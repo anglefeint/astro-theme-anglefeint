@@ -71,7 +71,7 @@ theme: {
 
 記事スイッチ false でも repo・repoId・category・categoryId は必須です。[接続項目](/ja/blog/config-comments/#connection)と[Fragments のみの完全例](/ja/blog/config-comments/#fragment-overrides)を参照してください。ローカル検証は外部権限・ID の正しさを証明しません。
 
-`fragment/<稳定ID>` で対応し、同 ID の訳文は共有します。記事の mapping・term・number・shareAcrossLocales は使わず、specific・strict `'1'`・emitMetadata `'1'` に固定し、言語はページに追従して comments.lang を使いません。記事も有効なら記事側の検証は別途実行します。
+`fragment/<固定ID>` で対応し、同 ID の訳文は共有します。記事の mapping・term・number・shareAcrossLocales は使わず、specific・strict `'1'`・emitMetadata `'1'` に固定し、言語はページに追従して comments.lang を使いません。記事も有効なら記事側の検証は別途実行します。
 
 色、リアクション、入力位置は共通 Giscus を使います。初回クリックで script を追加し、loading eager はクリック後即ロードの意味で初画面先読みではありません。閉じても iframe は保持し、対象変更で議論を切り替えます。約15秒応答なしなら失敗と再試行を表示し、公開 timeout 設定はありません。
 
@@ -79,27 +79,27 @@ theme: {
 
 ## UI 文面：messages.fragments
 
-接頭辞は `i18n.locales.<locale>.messages.fragments`。すべて **string** で機能は変えません。内蔵現在言語と補完を使い、表は簡体中国語／英語の実既定値です。省略は既定、空文字は上書きで控件消去を保証しません。例は fragments 内に置きます。
+接頭辞は `i18n.locales.<locale>.messages.fragments`。すべて **string** で機能は変えません。内蔵現在言語と補完を使い、表は繁体中国語／英語の実既定値です。省略は既定、空文字は上書きで控件消去を保証しません。例は fragments 内に置きます。
 
-| 項目             | 簡体中国語 / 英語既定値                                                                                                   | 状態・役割・制約                                                                 | 例                                                                   |
+| 項目             | 繁体中国語 / 英語既定値                                                                                                   | 状態・役割・制約                                                                 | 例                                                                   |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | `title`          | 碎片 / Fragments                                                                                                          | 条件付き：一覧・ページ見出しとホーム入口のアクセシブル名。個別タイトルではない。 | `title: 'ひとことメモ'`                                              |
-| `description`    | 沿途记录的几句话。 / Brief thoughts, kept along the way.                                                                  | 条件付き：一覧紹介とメタ説明。ホーム展開には表示しない。                         | `description: '仕事や暮らしの小さな出来事を記録します。'`            |
-| `empty`          | 还没有碎片。 / No fragments yet.                                                                                          | 条件付き：全一覧が空の案内。ホーム入口を強制しない。                             | `empty: 'また後でお越しください。'`                                  |
-| `comments`       | 评论 / Comments                                                                                                           | 条件付き：コメント有効時のボタン。                                               | `comments: 'ディスカッションに参加'`                                 |
-| `close`          | 关闭 / Close                                                                                                              | 条件付き：コメントを閉じる文面とホーム閉じるボタンの名前。                       | `close: 'ウィンドウを閉じる'`                                        |
-| `previous`       | 上一页 / Previous                                                                                                         | **現在未使用**：型は受け付けるが実際は messages.blog.previous。                  | `previous: '前のページ'`                                             |
-| `next`           | 下一页 / Next                                                                                                             | **現在未使用**：型は受け付けるが実際は messages.blog.next。                      | `next: '次のページ'`                                                 |
-| `loading`        | 正在加载评论… / Loading comments…                                                                                         | 条件付き：コメントのロード状態。                                                 | `loading: 'ディスカッションに接続中…'`                               |
-| `error`          | 评论未能加载，请检查网络或评论配置后重试。 / Unable to load comments. Check your network or comment settings, then retry. | 条件付き：コメント読込失敗で、位置索引エラーではない。                           | `error: 'ディスカッションを利用できません。再試行してください。'`    |
-| `retry`          | 重试 / Retry                                                                                                              | 条件付き：コメント失敗の再試行。                                                 | `retry: '再接続'`                                                    |
-| `copyLink`       | 复制碎片链接 / Copy fragment link                                                                                         | 条件付き：共有ボタンの title と名前。script で有効化。                           | `copyLink: 'このメモのリンクをコピー'`                               |
-| `linkCopied`     | 链接已复制 / Link copied                                                                                                  | 条件付き：コピー成功。                                                           | `linkCopied: 'コピーしました'`                                       |
-| `copyLinkFailed` | 未能自动复制，请复制下方链接。 / Unable to copy automatically. Copy the link below.                                       | 条件付き：クリップボード失敗の手動コピー案内。                                   | `copyLinkFailed: 'このリンクを手動でコピーしてください。'`           |
-| `notFound`       | 找不到这条碎片，它可能已被移除。 / Fragment not found. It may have been removed.                                          | 条件付き：安定 ID が見つからない場合。汎用404ではない。                          | `notFound: 'この記録はもうありません。'`                             |
-| `indexError`     | 暂时无法定位这条碎片，请刷新页面后重试。 / Unable to locate this fragment. Refresh the page and try again.                | 条件付き：位置索引の要求・検証失敗。                                             | `indexError: '位置を特定できませんでした。再読み込みしてください。'` |
+| `description`    | 沿途記錄的幾句話。 / Brief thoughts, kept along the way.                                                                  | 条件付き：一覧紹介とメタ説明。ホーム展開には表示しない。                         | `description: '仕事や暮らしの小さな出来事を記録します。'`            |
+| `empty`          | 還沒有碎片。 / No fragments yet.                                                                                          | 条件付き：全一覧が空の案内。ホーム入口を強制しない。                             | `empty: 'また後でお越しください。'`                                  |
+| `comments`       | 留言 / Comments                                                                                                           | 条件付き：コメント有効時のボタン。                                               | `comments: 'ディスカッションに参加'`                                 |
+| `close`          | 關閉 / Close                                                                                                              | 条件付き：コメントを閉じる文面とホーム閉じるボタンの名前。                       | `close: 'ウィンドウを閉じる'`                                        |
+| `previous`       | 上一頁 / Previous                                                                                                         | **現在未使用**：型は受け付けるが実際は messages.blog.previous。                  | `previous: '前のページ'`                                             |
+| `next`           | 下一頁 / Next                                                                                                             | **現在未使用**：型は受け付けるが実際は messages.blog.next。                      | `next: '次のページ'`                                                 |
+| `loading`        | 正在載入留言… / Loading comments…                                                                                         | 条件付き：コメントのロード状態。                                                 | `loading: 'ディスカッションに接続中…'`                               |
+| `error`          | 留言未能載入，請檢查網路或留言設定後重試。 / Unable to load comments. Check your network or comment settings, then retry. | 条件付き：コメント読込失敗で、位置索引エラーではない。                           | `error: 'ディスカッションを利用できません。再試行してください。'`    |
+| `retry`          | 重試 / Retry                                                                                                              | 条件付き：コメント失敗の再試行。                                                 | `retry: '再接続'`                                                    |
+| `copyLink`       | 複製碎片連結 / Copy fragment link                                                                                         | 条件付き：共有ボタンの title と名前。script で有効化。                           | `copyLink: 'このメモのリンクをコピー'`                               |
+| `linkCopied`     | 連結已複製 / Link copied                                                                                                  | 条件付き：コピー成功。                                                           | `linkCopied: 'コピーしました'`                                       |
+| `copyLinkFailed` | 無法自動複製，請複製下方連結。 / Unable to copy automatically. Copy the link below.                                       | 条件付き：クリップボード失敗の手動コピー案内。                                   | `copyLinkFailed: 'このリンクを手動でコピーしてください。'`           |
+| `notFound`       | 找不到這則碎片，它可能已被移除。 / Fragment not found. It may have been removed.                                          | 条件付き：安定 ID が見つからない場合。汎用404ではない。                          | `notFound: 'この記録はもうありません。'`                             |
+| `indexError`     | 暫時無法定位這則碎片，請重新整理頁面後再試。 / Unable to locate this fragment. Refresh the page and try again.            | 条件付き：位置索引の要求・検証失敗。                                             | `indexError: '位置を特定できませんでした。再読み込みしてください。'` |
 
-簡体中国語の見出しと説明だけを上書きする例です。
+繁体中国語の見出しと説明だけを上書きする例です。
 
 ```ts
 i18n: {
@@ -153,7 +153,7 @@ title: '今日の小さな発見'
 ここに本文を書きます。画像やコードは Markdown 本文へ直接追加します。
 ```
 
-`npm run new-fragment -- --locales zh,en` は新 ID・現在日時を共有するファイル群を生成します。毎回新 ID なので、後日の訳文には元 ID を維持します。言語間は共有可能、同言語重複はエラーです。名前を変えても ID を変えず、旧形式の自動移行はありません。任意変更は共有とコメントを変えます。
+`npm run new-fragment -- --locales zh-hant,en` は新 ID・現在日時を共有するファイル群を生成します。毎回新 ID なので、後日の訳文には元 ID を維持します。言語間は共有可能、同言語重複はエラーです。名前を変えても ID を変えず、旧形式の自動移行はありません。任意変更は共有とコメントを変えます。
 
 description、heroImage、tags、draft、個別 comments の使用処理はなく、記事の項目を流用しないでください。draft: true で下書きにはならず、未公開内容は有効集合に置きません。
 

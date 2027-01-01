@@ -4,11 +4,11 @@ title: 'Guía 7: ofrecer el blog en más idiomas'
 subtitle: 'Idiomas activos, direcciones, textos y traducciones'
 description: 'Elige idiomas y direcciones y añade traducciones conservando el flujo predeterminado.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
-Las cadenas chinas de los ejemplos bajo `locales.zh` son intencionales: ilustran cómo personalizar el contenido chino sin cambiar los demás idiomas. Los valores predeterminados chino/inglés de las tablas son citas del tema, no traducciones pendientes.
+Las cadenas chinas de los ejemplos bajo `locales.zh-hant` son intencionales: ilustran cómo personalizar el contenido chino sin cambiar los demás idiomas. Los valores predeterminados chino/inglés de las tablas son citas del tema, no traducciones pendientes.
 
 Puedes escribir ahora en un idioma y traducir después. El tema proporciona interfaces y rutas multilingües, no traducción automática de entradas. Activar un idioma, cambiar la interfaz y publicar una traducción son operaciones separadas.
 
@@ -16,12 +16,11 @@ Los ejemplos muestran rutas completas. Edita solo los campos necesarios del obje
 
 ## 1. Elegir los idiomas necesarios
 
-Inicialmente hay nueve activos, con `en` predeterminado:
+Inicialmente hay ocho activos, con `en` predeterminado:
 
 | Código    | Idioma             |
 | --------- | ------------------ |
 | `en`      | English            |
-| `zh`      | 简体中文           |
 | `zh-hant` | 繁體中文           |
 | `ja`      | 日本語             |
 | `ko`      | 한국어             |
@@ -33,23 +32,19 @@ Inicialmente hay nueve activos, con `en` predeterminado:
 Si quieres solo chino e inglés y chino como predeterminado, elige este ajuste. De lo contrario conserva los valores del proyecto:
 
 ```ts
-i18n: {
-  defaultLocale: 'zh',
-  locales: {
-    zh: { meta: { enabled: true } },
-    en: { meta: { enabled: true } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
-  },
-},
+import zhHant from './zh-hant.json';
+import en from './en.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en } };
 ```
 
-Omitir no desactiva, porque se combina con valores predeterminados. Pon explícitamente `meta.enabled: false`. El idioma predeterminado siempre permanece activo: con `defaultLocale: 'zh'` no puedes esperar ocultar zh desactivándolo.
+En `src/settings/locales/index.ts`, `locales` define los idiomas publicados y su orden en el menú. Elimina una clave para retirar el idioma. Conserva el JSON y los artículos para recuperarlo. Asigna a `src/settings/locales/index.ts` → `defaultLocale` un idioma registrado.
+
+Para añadir francés, copia en.json en fr.json, actualiza los metadatos y traduce los textos. Importa fr y añádelo a `locales`. El tema o el idioma de respaldo completa los campos que faltan.
+
+```ts
+import fr from './fr.json';
+export const i18n = { defaultLocale: 'en', locales: { en, fr } };
+```
 
 Desactivar elimina su entrada del selector y detiene páginas estándar, sin borrar entradas. Reactivar recupera el contenido conservado. Cambiar código cambia directorios y URLs, no solo etiqueta; los sitios existentes deben gestionar sus enlaces antiguos.
 
@@ -59,21 +54,21 @@ Añade o edita `routing` en el `i18n` existente:
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'never' },
 },
 ```
 
-Con zh como ejemplo predeterminado:
+Con zh-hant como ejemplo predeterminado:
 
-| Ajuste                     | `/`                           | `/zh/`                     | `/en/`                        |
-| -------------------------- | ----------------------------- | -------------------------- | ----------------------------- |
-| `'always'`, predeterminado | Redirección estática a `/zh/` | Inicio chino               | Inicio inglés, si está activo |
-| `'never'`                  | Inicio chino directamente     | Redirección estática a `/` | Inicio inglés, si está activo |
+| Ajuste                     | `/`                                | `/zh-hant/`                | `/en/`                        |
+| -------------------------- | ---------------------------------- | -------------------------- | ----------------------------- |
+| `'always'`, predeterminado | Redirección estática a `/zh-hant/` | Inicio chino               | Inicio inglés, si está activo |
+| `'never'`                  | Inicio chino directamente          | Redirección estática a `/` | Inicio inglés, si está activo |
 
 La configuración decide el idioma predeterminado; el idioma del navegador no lo cambia automáticamente. Las redirecciones son HTML generado sin servidor de aplicación y pueden mostrar brevemente un aviso.
 
-**Solo afecta al inicio del idioma predeterminado.** Blog, entradas, About, Decoder y Fragments chinos conservan `/zh/`, por ejemplo `/zh/blog/my-first-post/`, no `/blog/my-first-post/`. Cambiar el predeterminado no mueve ni traduce archivos.
+**Solo afecta al inicio del idioma predeterminado.** Blog, entradas, About, Decoder y Fragments chinos conservan `/zh-hant/`, por ejemplo `/zh-hant/blog/my-first-post/`, no `/blog/my-first-post/`. Cambiar el predeterminado no mueve ni traduce archivos.
 
 ## 3. Proporcionar textos de inicio e interfaz por idioma
 
@@ -82,15 +77,15 @@ Configúralos bajo su idioma, por ejemplo:
 ```ts
 i18n: {
   locales: {
-    zh: {
-      meta: { label: '简体中文' },
+    'zh-hant': {
+      meta: { label: '繁體中文' },
       site: {
-        homeTitle: '小林的数字花园',
-        hero: '记录开发、阅读和生活。',
+        homeTitle: '小林的數字花園',
+        hero: '記錄開發、閱讀和生活。',
       },
       messages: {
-        siteDescription: '小林的个人博客，分享项目和学习笔记。',
-        nav: { home: '首页', blog: '文章', about: '关于我' },
+        siteDescription: '小林的個人博客，分享項目和學習筆記。',
+        nav: { home: '首頁', blog: '文章', about: '關於我' },
       },
     },
     en: {
@@ -104,7 +99,7 @@ i18n: {
 },
 ```
 
-- `meta.label` es la etiqueta del menú. Cambiar «简体中文» a «中文» no renombra zh ni sus URLs.
+- `meta.label` es la etiqueta del menú. Cambiar «繁體中文» a «中文» no renombra zh-hant ni sus URLs.
 - `site.homeTitle` cambia solo el título visible de inicio de ese idioma. El nombre global sigue en `site.title` superior o su sustitución de entorno.
 - `site.hero` es la presentación visible bajo el título.
 - `messages.siteDescription` son metadatos de inicio, no la presentación. Cambiar solo `site.description` superior puede no sustituir la descripción integrada.
@@ -116,12 +111,12 @@ Consulta metadatos/direcciones en [idiomas](/es/blog/config-languages/#registry)
 
 ## 4. Entender de dónde vienen los valores omitidos
 
-`meta.fallback` elige idiomas de respaldo de configuración. Para usar inglés en la configuración china simplificada ausente, combina:
+`meta.fallback` elige idiomas de respaldo de configuración. Para usar inglés en la configuración china tradicional ausente, combina:
 
 ```ts
 i18n: {
   locales: {
-    zh: { meta: { fallback: ['en'] } },
+    'zh-hant': { meta: { fallback: ['en'] } },
   },
 },
 ```
@@ -181,14 +176,14 @@ Un idioma nuevo no tiene paquete integrado completo. El ejemplo traduce algunas 
 Crea estructuras china e inglesa equivalentes:
 
 ```bash
-npm run new-post -- my-first-post --locales zh,en
+npm run new-post -- my-first-post --locales zh-hant,en
 ```
 
-Escribe chino en `src/content/blog/zh/my-first-post.md` e inglés en `src/content/blog/en/my-first-post.md`. Para el idioma nuevo, usa `npm run new-post -- french-note --locales fr` y escribe su contenido.
+Escribe chino en `src/content/blog/zh-hant/my-first-post.md` e inglés en `src/content/blog/en/my-first-post.md`. Para el idioma nuevo, usa `npm run new-post -- french-note --locales fr` y escribe su contenido.
 
 Para traducir una entrada china existente, cópiala al directorio destino con mismo nombre base y traduce título, descripción y cuerpo. Las imágenes relativas se resuelven desde el archivo nuevo; revisa rutas si cambia la profundidad. La creación omite existentes sin sobrescribirlos.
 
-Se compara el slug completo sin directorio de idioma. zh/my-first-post y en/my-first-post coinciden; renombrar inglés a my-story crea otra entrada aun con título idéntico. Las rutas anidadas también deben coincidir.
+Se compara el slug completo sin directorio de idioma. zh-hant/my-first-post y en/my-first-post coinciden; renombrar inglés a my-story crea otra entrada aun con título idéntico. Las rutas anidadas también deben coincidir.
 
 El menú abre traducción de mismo slug si existe; si no, la lista del idioma. Los enlaces SEO alternativos solo anuncian traducciones reales activas, sin etiquetar una lista como traducción.
 
@@ -198,7 +193,7 @@ El menú abre traducción de mismo slug si existe; si no, la lista del idioma. L
 
 Los fragments se relacionan por `id` de frontmatter, no nombre. Copia uno al idioma destino, conserva id/pubDate y traduce título/cuerpo. Repetir new-fragment crea otra identidad, no una traducción.
 
-Una ejecución `npm run new-fragment -- --locales zh,en` crea estructuras con ID/hora compartidos. Cambiar idioma de lista siempre abre la primera página destino, sin garantizar el mismo fragment traducido. Consulta [fragments](/es/blog/starter-guide-5-fragments/).
+Una ejecución `npm run new-fragment -- --locales zh-hant,en` crea estructuras con ID/hora compartidos. Cambiar idioma de lista siempre abre la primera página destino, sin garantizar el mismo fragment traducido. Consulta [fragments](/es/blog/starter-guide-5-fragments/).
 
 Compartir comentarios de artículos necesita `theme.comments.shareAcrossLocales`, apagado por defecto. Fragments comparte por ID. Idioma de interfaz y asociación de discusiones son diferentes; las respuestas no se traducen. Consulta [comentarios](/es/blog/starter-guide-4-giscus-comments/).
 
@@ -221,7 +216,7 @@ Confirma dominio y despliega todo `dist/`. Controles de idioma, direcciones y co
 
 | Síntoma                                | Qué revisar primero                                                       |
 | -------------------------------------- | ------------------------------------------------------------------------- |
-| Un idioma no deseado sigue en menú     | ¿Solo eliminaste su ajuste en vez de enabled: false?                      |
+| Un idioma no deseado sigue en menú     | `src/settings/locales/index.ts` → `locales`                               |
 | No puedes desactivar el predeterminado | ¿Sigue siendo defaultLocale? Elige otro antes.                            |
 | Archivo creado sin página              | Idioma activo, código exacto y compilación nueva.                         |
 | Sigue apareciendo inglés               | Sustituciones incompletas del nuevo idioma o falta About.                 |

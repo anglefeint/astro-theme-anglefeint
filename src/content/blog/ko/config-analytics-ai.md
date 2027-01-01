@@ -74,11 +74,11 @@ notes는 Markdown 텍스트·형식·코드 예시를 유지합니다. 해석된
 
 기준은 **Astro base를 포함한 사이트 공개 루트 URL**입니다. 현재 글 URL이나 언어 디렉터리가 아닙니다. 공개 루트가 https://example.com/project/일 때:
 
-| href 또는 Markdown 목표         | 결과                                 |
-| ------------------------------- | ------------------------------------ |
-| zh/blog/                        | https://example.com/project/zh/blog/ |
-| /zh/blog/                       | https://example.com/zh/blog/         |
-| https://docs.example.com/guide/ | 해당 외부 URL 유지                   |
+| href 또는 Markdown 목표         | 결과                                      |
+| ------------------------------- | ----------------------------------------- |
+| zh-hant/blog/                   | https://example.com/project/zh-hant/blog/ |
+| /zh-hant/blog/                  | https://example.com/zh-hant/blog/         |
+| https://docs.example.com/guide/ | 해당 외부 URL 유지                        |
 
 하위 경로 배포에서 단일 / 시작은 도메인 루트 기준이며 /project/를 자동 유지하지 않습니다. 음악 등 루트 경로에 BASE_URL을 추가하는 규칙과 혼용하지 마세요. mailto:, tel:, file:, javascript: 등은 추가 링크에 사용하지 않습니다. 본문 연락 링크는 자체 내보내기 규칙이 있으므로 보충도 같은 프로토콜을 받는 것은 아닙니다.
 
@@ -104,16 +104,16 @@ aiReadableContent: {
 | notes         | string, 생략 가능 / 전역 notes 상속                            | 조건부 적용: 해당 언어의 공개 보충입니다. ''·공백은 명시적으로 비우며 다른 언어로 대체하지 않습니다. | '중국어 콘텐츠는 계속 업데이트합니다.' |
 | links         | { label: string; href: string }[], 생략 가능 / 전역 links 상속 | 조건부 적용: 전체 추가 링크 배열을 대체하고 []로 비웁니다. 전역에 덧붙이지 않습니다.                 | []                                     |
 | links[].label | string, 필수 / 없음                                            | 사용자 항목이 있으면 필수이며 검증·이스케이프는 전역과 같습니다.                                     | '중국어 글'                            |
-| links[].href  | string, 필수 / 없음                                            | 사용자 항목이 있으면 필수이며 기준은 계속 공개 루트이지 언어 디렉터리가 아닙니다.                    | 'zh/blog/'                             |
+| links[].href  | string, 필수 / 없음                                            | 사용자 항목이 있으면 필수이며 기준은 계속 공개 루트이지 언어 디렉터리가 아닙니다.                    | 'zh-hant/blog/'                        |
 
-중국어 간체 설명만 바꾸고 추가 링크를 숨기는 예시입니다.
+중국어 번체 설명만 바꾸고 추가 링크를 숨기는 예시입니다.
 
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容持续更新。',
+        notes: '中文內容持續更新。',
         links: [],
       },
     },

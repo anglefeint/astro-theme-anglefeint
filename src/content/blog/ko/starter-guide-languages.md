@@ -4,7 +4,7 @@ title: '사용 가이드 7: 더 많은 언어의 독자 맞이하기'
 subtitle: '언어와 홈 주소를 선택하고 현지화 문구를 작성한 뒤 글과 Fragments의 번역을 추가합니다.'
 description: '실제 설정을 기준으로 언어 활성화·비활성화, 기본 언어, 홈 라우트, 대체 동작, 새 언어 추가와 글·Fragments의 다국어 연결을 설명합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -14,12 +14,11 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## 1. 필요한 언어부터 결정하기
 
-기본으로 아홉 언어를 활성화하며 기본 언어는 `en`입니다.
+기본으로 여덟 언어를 활성화하며 기본 언어는 `en`입니다.
 
 | 코드      | 언어               |
 | --------- | ------------------ |
 | `en`      | English            |
-| `zh`      | 简体中文           |
 | `zh-hant` | 繁體中文           |
 | `ja`      | 日本語             |
 | `ko`      | 한국어             |
@@ -28,26 +27,22 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 | `de`      | Deutsch            |
 | `ru`      | Русский            |
 
-중국어 간체와 영어만 남기면서 기본 언어를 중국어 간체로 바꾸고 싶다면 다음 설정을 선택할 수 있습니다. 이런 조정이 필요 없다면 프로젝트 기본값을 유지하세요.
+중국어 번체와 영어만 남기면서 기본 언어를 중국어 번체로 바꾸고 싶다면 다음 설정을 선택할 수 있습니다. 이런 조정이 필요 없다면 프로젝트 기본값을 유지하세요.
 
 ```ts
-i18n: {
-  defaultLocale: 'zh',
-  locales: {
-    zh: { meta: { enabled: true } },
-    en: { meta: { enabled: true } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
-  },
-},
+import zhHant from './zh-hant.json';
+import en from './en.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en } };
 ```
 
-설정은 기본값과 병합하므로 언어를 생략해도 꺼지지 않습니다. `meta.enabled: false`를 명시해야 합니다. 기본 언어는 항상 활성화되므로 `defaultLocale: 'zh'`를 지정하면서 zh를 꺼서 숨기려고 하면 안 됩니다.
+`src/settings/locales/index.ts` 의 `locales` 에서 공개 언어와 메뉴 순서를 정합니다. 키를 제거하면 해당 언어의 공개가 중단됩니다. JSON과 글은 그대로 두면 다시 사용할 수 있습니다. `src/settings/locales/index.ts` → `defaultLocale` 에 등록된 언어 코드를 지정하세요.
+
+프랑스어를 추가하려면 en.json을 fr.json으로 복사하고 메타데이터와 번역을 수정하세요. fr을 가져와 `locales` 에 추가하세요. 누락된 필드는 테마나 대체 언어에서 가져옵니다.
+
+```ts
+import fr from './fr.json';
+export const i18n = { defaultLocale: 'en', locales: { en, fr } };
+```
 
 언어를 끄면 테마 언어 입구와 해당 표준 페이지 생성을 중단하지만 디렉터리의 글 파일은 삭제하지 않습니다. 다시 켜면 남아 있는 콘텐츠를 다시 생성할 수 있습니다. 언어 코드를 바꾸면 표시 이름만이 아니라 디렉터리와 주소도 바뀌므로 기존 사이트는 이전 링크를 직접 처리해야 합니다.
 
@@ -57,21 +52,21 @@ i18n: {
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'never' },
 },
 ```
 
-기본 언어가 zh인 예시입니다.
+기본 언어가 zh-hant인 예시입니다.
 
-| 설정                  | `/`                        | `/zh/`          | `/en/`               |
+| 설정                  | `/`                        | `/zh-hant/`     | `/en/`               |
 | --------------------- | -------------------------- | --------------- | -------------------- |
-| `'always'`, 테마 기본 | `/zh/`로 정적 이동         | 중국어 간체 홈  | 영어 홈(활성화 필요) |
-| `'never'`             | 중국어 간체 홈을 직접 표시 | `/`로 정적 이동 | 영어 홈(활성화 필요) |
+| `'always'`, 테마 기본 | `/zh-hant/`로 정적 이동    | 중국어 번체 홈  | 영어 홈(활성화 필요) |
+| `'never'`             | 중국어 번체 홈을 직접 표시 | `/`로 정적 이동 | 영어 홈(활성화 필요) |
 
 기본 언어는 설정이 정하며 방문자 브라우저 언어에 따라 자동 전환하지 않습니다. 빌드한 HTML 이동 페이지를 사용하므로 앱 서버는 필요하지 않습니다. 방문할 때 이동 안내가 잠시 보일 수 있습니다.
 
-**이 설정은 기본 언어 홈에만 영향을 줍니다.** 중국어 간체 블로그, 글, About, Decoder, Fragments는 계속 `/zh/`를 유지합니다. `/zh/blog/my-first-post/`가 `/blog/my-first-post/`로 바뀌지는 않습니다. 기본 언어를 바꿔도 기존 콘텐츠 파일을 옮기거나 번역하지 않습니다.
+**이 설정은 기본 언어 홈에만 영향을 줍니다.** 중국어 번체 블로그, 글, About, Decoder, Fragments는 계속 `/zh-hant/`를 유지합니다. `/zh-hant/blog/my-first-post/`가 `/blog/my-first-post/`로 바뀌지는 않습니다. 기본 언어를 바꿔도 기존 콘텐츠 파일을 옮기거나 번역하지 않습니다.
 
 ## 3. 언어별 홈과 UI 문구 작성하기
 
@@ -80,15 +75,15 @@ i18n: {
 ```ts
 i18n: {
   locales: {
-    zh: {
-      meta: { label: '简体中文' },
+    'zh-hant': {
+      meta: { label: '繁體中文' },
       site: {
-        homeTitle: '小林的数字花园',
-        hero: '记录开发、阅读和生活。',
+        homeTitle: '小林的數字花園',
+        hero: '記錄開發、閱讀和生活。',
       },
       messages: {
-        siteDescription: '小林的个人博客，分享项目和学习笔记。',
-        nav: { home: '首页', blog: '文章', about: '关于我' },
+        siteDescription: '小林的個人博客，分享項目和學習筆記。',
+        nav: { home: '首頁', blog: '文章', about: '關於我' },
       },
     },
     en: {
@@ -102,7 +97,7 @@ i18n: {
 },
 ```
 
-- `meta.label`은 언어 메뉴 이름입니다. “简体中文”을 “中文”으로 바꿔도 코드 zh나 URL을 바꾸지 않습니다.
+- `meta.label`은 언어 메뉴 이름입니다. “繁體中文”을 “中文”으로 바꿔도 코드 zh-hant나 URL을 바꾸지 않습니다.
 - `site.homeTitle`은 현재 언어 홈의 보이는 대제목만 바꿉니다. 사이트 전체 이름은 최상위 `site.title`이나 환경 덮어쓰기 값이 정합니다.
 - `site.hero`는 홈 대제목 아래에 보이는 소개입니다.
 - `messages.siteDescription`은 홈 메타 설명이며 보이는 소개는 아닙니다. 최상위 `site.description`만 바꿔도 내장 홈 설명이 대체되지 않을 수 있습니다.
@@ -114,12 +109,12 @@ i18n: {
 
 ## 4. 입력하지 않은 필드가 어디서 오는지 이해하기
 
-`meta.fallback`은 설정 대체 언어를 선택합니다. 중국어 간체 설정이 없을 때 영어를 참고하려면 다음을 합칠 수 있습니다.
+`meta.fallback`은 설정 대체 언어를 선택합니다. 중국어 번체 설정이 없을 때 영어를 참고하려면 다음을 합칠 수 있습니다.
 
 ```ts
 i18n: {
   locales: {
-    zh: { meta: { fallback: ['en'] } },
+    'zh-hant': { meta: { fallback: ['en'] } },
   },
 },
 ```
@@ -136,9 +131,9 @@ en은 프로젝트 언어 설정에 존재해야 합니다. 비기본 언어의 
 | About 설정                      | 기본 About부터 대체 연결에 따라 각 언어의 개인 About 설정을 병합합니다.                                                              |
 | 홈 `messages.home.transmission` | 현재 언어 개인 설정 → 영어 개인 설정 → `Knock, knock.`를 독립 사용하며 일반 문구의 전체 대체 연결은 따르지 않습니다.                 |
 
-따라서 영어 내비게이션을 바꿔도 기존 중국어 간체 내장 내비게이션이 영어 설정 문구로 바뀐다는 뜻은 아닙니다. 특정 언어 UI를 바꾸려면 해당 언어에서 덮어쓰세요. 언어 페이지를 꺼도 설정이 삭제되지는 않으며 대체 연결에 남은 설정은 여전히 보완에 참여할 수 있습니다.
+따라서 영어 내비게이션을 바꿔도 기존 중국어 번체 내장 내비게이션이 영어 설정 문구로 바뀐다는 뜻은 아닙니다. 특정 언어 UI를 바꾸려면 해당 언어에서 덮어쓰세요. 언어 페이지를 꺼도 설정이 삭제되지는 않으며 대체 연결에 남은 설정은 여전히 보완에 참여할 수 있습니다.
 
-대체는 설정과 UI 문구만 채웁니다. 영어 글을 중국어 간체 블로그에 자동 포함하거나 다른 언어 파일을 생성하지 않습니다. 콘텐츠 번역 서비스로 생각하지 마세요.
+대체는 설정과 UI 문구만 채웁니다. 영어 글을 중국어 번체 블로그에 자동 포함하거나 다른 언어 파일을 생성하지 않습니다. 콘텐츠 번역 서비스로 생각하지 마세요.
 
 ## 5. 새 언어 추가하기
 
@@ -176,17 +171,17 @@ fr은 디렉터리와 라우트 코드입니다. 표준 소문자 코드를 권�
 
 ## 6. 글의 번역 추가하기
 
-중국어 간체와 영어 글 뼈대를 함께 만듭니다.
+중국어 번체와 영어 글 뼈대를 함께 만듭니다.
 
 ```bash
-npm run new-post -- my-first-post --locales zh,en
+npm run new-post -- my-first-post --locales zh-hant,en
 ```
 
-`src/content/blog/zh/my-first-post.md`에는 중국어 간체, `src/content/blog/en/my-first-post.md`에는 영어를 씁니다. 새 언어 예시는 `npm run new-post -- french-note --locales fr`로 만든 다음 직접 콘텐츠를 작성할 수 있습니다.
+`src/content/blog/zh-hant/my-first-post.md`에는 중국어 번체, `src/content/blog/en/my-first-post.md`에는 영어를 씁니다. 새 언어 예시는 `npm run new-post -- french-note --locales fr`로 만든 다음 직접 콘텐츠를 작성할 수 있습니다.
 
-기존 중국어 간체 글을 번역하려면 대상 언어 디렉터리에 복사하고 파일 기본 이름을 유지한 뒤 제목, 소개, 본문을 번역해도 됩니다. 상대 이미지 경로는 새 파일 위치에서 계산하므로 디렉터리 깊이가 바뀌면 확인하세요. 같은 파일이 있으면 생성 명령은 건너뛰며 원고를 덮어쓰지 않습니다.
+기존 중국어 번체 글을 번역하려면 대상 언어 디렉터리에 복사하고 파일 기본 이름을 유지한 뒤 제목, 소개, 본문을 번역해도 됩니다. 상대 이미지 경로는 새 파일 위치에서 계산하므로 디렉터리 깊이가 바뀌면 확인하세요. 같은 파일이 있으면 생성 명령은 건너뛰며 원고를 덮어쓰지 않습니다.
 
-번역 연결은 언어 디렉터리를 제외한 전체 slug를 사용합니다. zh/my-first-post와 en/my-first-post는 번역입니다. 영어 파일 이름을 my-story로 바꾸면 제목이 같아도 다른 글이며 자동 연결하지 않습니다. 중첩 디렉터리도 같아야 합니다.
+번역 연결은 언어 디렉터리를 제외한 전체 slug를 사용합니다. zh-hant/my-first-post와 en/my-first-post는 번역입니다. 영어 파일 이름을 my-story로 바꾸면 제목이 같아도 다른 글이며 자동 연결하지 않습니다. 중첩 디렉터리도 같아야 합니다.
 
 글 페이지의 언어 메뉴는 같은 slug의 대상 글이 있으면 번역으로, 없으면 해당 언어 블로그 목록으로 갑니다. 검색 엔진용 대체 언어 링크는 실제 존재하는 활성 번역만 선언하며 목록을 다른 언어 글인 것처럼 표시하지 않습니다.
 
@@ -196,7 +191,7 @@ npm run new-post -- my-first-post --locales zh,en
 
 Fragment 번역은 같은 frontmatter `id`로 연결하며 파일 이름으로 찾지 않습니다. 나중에 추가하려면 원본을 대상 언어 디렉터리로 복사해 id와 pubDate를 유지하고 제목·본문을 번역하세요. new-fragment 재실행은 새 정체성을 만들므로 같은 내용의 번역 추가에 쓰면 안 됩니다.
 
-같은 `npm run new-fragment -- --locales zh,en` 호출은 ID와 타임스탬프를 공유하는 두 언어 뼈대를 만듭니다. 목록 언어 전환은 항상 대상 언어 첫 페이지로 가며 같은 번역을 바로 찾는다고 보장하지 않습니다. 전체 규칙은 [Fragment 게시하기](/ko/blog/starter-guide-5-fragments/)에 있습니다.
+같은 `npm run new-fragment -- --locales zh-hant,en` 호출은 ID와 타임스탬프를 공유하는 두 언어 뼈대를 만듭니다. 목록 언어 전환은 항상 대상 언어 첫 페이지로 가며 같은 번역을 바로 찾는다고 보장하지 않습니다. 전체 규칙은 [Fragment 게시하기](/ko/blog/starter-guide-5-fragments/)에 있습니다.
 
 글 댓글의 다국어 공유는 `theme.comments.shareAcrossLocales`를 별도로 켜야 하며 기본은 꺼짐입니다. Fragment 댓글은 같은 ID로 공유합니다. UI 언어와 토론 연결은 별개이며 댓글 본문은 자동 번역하지 않습니다. [독자에게 댓글 받기](/ko/blog/starter-guide-4-giscus-comments/)를 참고하세요.
 
@@ -219,7 +214,7 @@ doctor는 검사와 빌드를 포함하므로 성공 직후 check나 build를 �
 
 | 현상                                  | 먼저 확인할 사항                                                                                      |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 메뉴에 불필요한 언어가 남음           | 덮어쓰기만 삭제하고 enabled: false를 명시하지 않았는지 확인하세요.                                    |
+| 메뉴에 불필요한 언어가 남음           | `src/settings/locales/index.ts` → `locales`                                                           |
 | 기본 언어를 끌 수 없음                | 여전히 defaultLocale인지 확인하고 먼저 새 기본 언어를 선택하세요.                                     |
 | 파일은 만들었는데 페이지가 없음       | 언어 활성화, 일치하는 디렉터리 코드, 재빌드를 확인하세요.                                             |
 | 페이지에 영어가 남음                  | 새 언어에서 일부 문구만 덮어썼거나 About 콘텐츠가 빠졌는지 확인하세요.                                |

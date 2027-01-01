@@ -22,9 +22,9 @@ npm run new-post -- my-first-post
 
 如果你在第一篇已經執行過這條指令，直接打開已有檔案繼續寫。同名檔案會跳過，不會覆寫你的內容。
 
-未指定 `--locales` 或 `ANGLEFEINT_LOCALES` 時，指令為專案全部已啟用語言建立 `src/content/blog/<locale>/my-first-post.md`。初始設定啟用九種語言，因此會建立九份範本；調整過語言開關時，按目前啟用列表生成。它不會自動翻譯內文。
+未指定 `--locales` 或 `ANGLEFEINT_LOCALES` 時，指令為專案全部已啟用語言建立 `src/content/blog/<locale>/my-first-post.md`。初始設定啟用八種語言，因此會建立八份範本；調整過語言開關時，按目前啟用列表生成。它不會自動翻譯內文。
 
-選擇自己要編輯的語言檔案，對應網址是 `/<locale>/blog/my-first-post/`，列表是 `/<locale>/blog/`。例如預設英文首頁下的文章為 `/en/blog/my-first-post/`，中文為 `/zh/blog/my-first-post/`，各語言需啟用。無需手動建立路由。
+選擇自己要編輯的語言檔案，對應網址是 `/<locale>/blog/my-first-post/`，列表是 `/<locale>/blog/`。例如預設英文首頁下的文章為 `/en/blog/my-first-post/`，中文為 `/zh-hant/blog/my-first-post/`，各語言需啟用。無需手動建立路由。
 
 `my-first-post` 是文章的 slug，只使用小寫英文字母、數字和連字號，例如 `learning-astro-1`；不能包含空格、底線或 `/`。更改文章檔案名會改變網址，不會自動為舊連結建立重新導向。
 
@@ -40,10 +40,10 @@ npm run new-post -- my-first-post
 npm run new-post -- my-first-post --locales zh-hant
 ```
 
-**英文和簡體中文**
+**英文和繁體中文**
 
 ```bash
-npm run new-post -- my-first-post --locales en,zh
+npm run new-post -- my-first-post --locales en,zh-hant
 ```
 
 省略 `--locales` 時，指令預設讀取專案啟用的語言；若設定了 `ANGLEFEINT_LOCALES` 環境變數，則優先使用它。完整優先級是 `--locales` → `ANGLEFEINT_LOCALES` → 已啟用語言。同一次指令的新檔案共用所選封面，已有檔案保持不變。
@@ -62,11 +62,11 @@ pubDate: '2026-11-13'
 tags: ['astro', '筆記']
 ---
 
-這是我的第一篇文章。我準備在這里記錄學習過程和遇到的問題。
+這是我的第一篇文章。我準備在這裡記錄學習過程和遇到的問題。
 
-## 為什么開始寫部落格
+## 為什麼開始寫部落格
 
-寫下自己的想法，也給以后的自己留下線索。
+寫下自己的想法，也給以後的自己留下線索。
 
 ### 先從一個小問題開始
 
@@ -111,7 +111,7 @@ toc: false
 
 ### 用標籤整理文章
 
-在 frontmatter 填寫 `tags: ['astro', '筆記']`，即可自動生成標籤入口和目前語言的標籤列表，無需手動添加路由。啟用標籤時可瀏覽 `/zh/tags/` 檢視。
+在 frontmatter 填寫 `tags: ['astro', '筆記']`，即可自動生成標籤入口和目前語言的標籤列表，無需手動添加路由。啟用標籤時可瀏覽 `/zh-hant/tags/` 檢視。
 
 標籤區分大小寫：`Astro` 和 `astro` 是兩個標籤。首尾空白會去掉，同一篇的重複標籤只計一次。直接使用頁面生成的標籤連結，中文和特殊字元有穩定編碼，不要手動猜路徑。重新命名標籤會改變對應連結。
 
@@ -166,11 +166,11 @@ $$
 
 一般內文圖片可點選，或聚焦後按 Enter／空格放大；Esc、關閉按鈕或蒙版可收起。封面以及連結、按鈕內部的圖片不參與該預覽。預覽使用瀏覽器已選中的圖片來源，不會另外請求更高清的原圖，也不提供相冊切換。
 
-新增或更換封面後，本機 dev 或 doctor 會準備回應式檔案。提交原圖和整個 `src/assets/blog/covers/`（包含 manifest.json 和 generated/）；一般 dev、build 和 doctor（包含 CI）會自動補齊缺少、過期或損壞的衍生圖片，並重用正確的既有檔案。原圖缺失、無效圖片或不安全路徑仍會報錯。明確執行的 `prepare-covers --check` 與設定同步只驗證、不修復。將原圖及整個 `src/assets/blog/covers/` 提交到 Git 可以重用產物，不依賴部署平台保留圖片快取。 build 新行為的版本範圍見[圖片教學](/zh-hant/blog/starter-guide-images/)。此處的持久衍生規則用於封面及碎片本機圖片，一般文章內文圖片仍走原有 Markdown/MDX 圖片處理。
+新增或更換封面後，本機 dev 或 doctor 會準備回應式檔案。提交原圖和整個 `src/assets/blog/covers/`（包含 manifest.json 和 generated/）；一般 dev、build 和 doctor（包含 CI）會自動補齊缺少、過期或損壞的衍生圖片，並重用正確的既有檔案。原圖缺失、無效圖片或不安全路徑仍會報錯。明確執行的 `prepare-covers --check` 與設定同步只驗證、不修復。將原圖及整個 `src/assets/blog/covers/` 提交到 Git 可以重用產物，不依賴部署平臺保留圖片快取。 build 新行為的版本範圍見[圖片教學](/zh-hant/blog/starter-guide-images/)。此處的持久衍生規則用於封面及碎片本機圖片，一般文章內文圖片仍走原有 Markdown/MDX 圖片處理。
 
 ## 6. 在本機預覽，再準備發佈
 
-執行 `npm run dev`，打開終端機地址下的 `/<locale>/blog/my-first-post/`；例如英文 `/en/blog/my-first-post/`、中文 `/zh/blog/my-first-post/`。確認標題、日期、內文、目錄、標籤和圖片符合預期；新增譯文時也檢查語言切換是否進入正確頁面。
+執行 `npm run dev`，打開終端機地址下的 `/<locale>/blog/my-first-post/`；例如英文 `/en/blog/my-first-post/`、中文 `/zh-hant/blog/my-first-post/`。確認標題、日期、內文、目錄、標籤和圖片符合預期；新增譯文時也檢查語言切換是否進入正確頁面。
 
 發佈前停止開發服務，執行：
 
@@ -203,9 +203,9 @@ doctor 包含檢查和建置，成功後無需立即再跑 check 或 build。pre
 | `context`   | 內文前上下文行的文字；省略時使用 `description`，設為 `''` 隱藏這行，不改變頁面中繼描述                                |
 | `author`    | 單篇作者；省略或只有空白時使用網站作者                                                                                |
 | `heroImage` | 本機文章封面，影響列表與文章詳情；可省略                                                                              |
-| `ogImage`   | 手動指定分享預覽圖，優先于自動分享圖片；可用文章相對圖片路徑、`/images/share.png` 這樣的 public 路徑或 HTTPS 圖片直鏈 |
+| `ogImage`   | 手動指定分享預覽圖，優先於自動分享圖片；可用文章相對圖片路徑、`/images/share.png` 這樣的 public 路徑或 HTTPS 圖片直鏈 |
 
-預設會為未指定 `ogImage` 的文章生成 1200×630 分享圖片，使用標題、作者和網站名稱；它不替換內文封面。設定全站 `theme.socialImage.enabled: false` 後停止自動生成，手動 `ogImage` 仍有效，其余文章回退到封面或網站預設圖。修改後需要重新建置和部署，分享平臺仍可能快取舊圖。
+預設會為未指定 `ogImage` 的文章生成 1200×630 分享圖片，使用標題、作者和網站名稱；它不替換內文封面。設定全站 `theme.socialImage.enabled: false` 後停止自動生成，手動 `ogImage` 仍有效，其餘文章回退到封面或網站預設圖。修改後需要重新建置和部署，分享平臺仍可能快取舊圖。
 
 ### OUTPUT 統計和選用狀態文字
 
@@ -216,7 +216,7 @@ doctor 包含檢查和建置，成功後無需立即再跑 check 或 build。pre
 | `aiModel`           | 顯示你填寫的模型標籤，出現在標題狀態區和 OUTPUT 中 |
 | `aiMode`、`aiState` | 在標題狀態區顯示你填寫的模式、狀態文字             |
 
-不填寫統計欄位時，主題從內文來源文字估算字詞數：CJK 漢字、假名及韓文字元逐個計數，其余主要按空白分詞。預設 tokens 為 `round(max(自動字詞數, 1) × 1.3)`，不是實際模型分詞器結果。只覆寫 `wordCount` 不會重新計算 tokens，需要時分別填寫。
+不填寫統計欄位時，主題從內文來源文字估算字詞數：CJK 漢字、假名及韓文字元逐個計數，其餘主要按空白分詞。預設 tokens 為 `round(max(自動字詞數, 1) × 1.3)`，不是實際模型分詞器結果。只覆寫 `wordCount` 不會重新計算 tokens，需要時分別填寫。
 
 統計會剔除部分 Markdown 內容，但不是完整的可見文字統計，公式與 MDX 原始碼可能影響結果。數字達到 1,000 時以一位小數的 `k` 顯示。模型、模式和狀態欄位只顯示文字，不會連線 AI 服務、驗證文章來源或執行任務。
 

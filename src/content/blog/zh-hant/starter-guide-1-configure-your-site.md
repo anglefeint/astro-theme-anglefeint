@@ -4,7 +4,7 @@ title: '使用指南 1：安裝部落格，換成自己的資訊'
 subtitle: '在本機執行部落格，修改自己的資訊，按預設流程建立文章，再依需求調整語言和首頁文字。'
 description: '從安裝啟動到個人資訊、預設建立流程和本機驗證；首頁文字與語言依需求調整，已有專案可檢視文末升級說明。'
 pubDate: '2026-03-07'
-updatedDate: '2026-12-24'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -14,7 +14,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 
 | 順序 | 教學                                                                                                | 讀完可以做什麼                                     |
 | ---- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 1    | [安裝部落格，換成自己的資訊](/zh-hant/blog/starter-guide-1-configure-your-site/)                    | 執行部落格、修改個人資訊，了解預設流程。           |
+| 1    | [安裝部落格，換成自己的資訊](/zh-hant/blog/starter-guide-1-configure-your-site/)                    | 執行部落格、修改個人資訊，瞭解預設流程。           |
 | 2    | [寫第一篇文章](/zh-hant/blog/starter-guide-2-languages-and-routing/)                                | 建立文章、填寫日期，使用標題、標籤、程式碼和公式。 |
 | 3    | [給文章和碎片添加圖片](/zh-hant/blog/starter-guide-images/)                                         | 放入原圖、設定封面、準備圖片並提交衍生檔案。       |
 | 4    | [發佈一條碎片](/zh-hant/blog/starter-guide-5-fragments/)                                            | 建立碎片，保留穩定 ID，添加配圖和程式碼。          |
@@ -76,24 +76,30 @@ export const site = {
 
 ### 依需求修改某種語言的首頁文字
 
-首頁可見介紹和首頁中繼描述需要在對應語言下填寫。下面以專案預設的英文首頁為例，在現有設定物件內添加或合併 `i18n`；已有同名物件時只修改對應欄位：
+在 `src/settings/locales/en.json` 中修改現有欄位，保留其他鍵。
 
-```ts
-// src/settings/locales/en.ts → en
-site: { hero: 'Notes on projects, reading and everyday life.' },
-messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
+```json
+{
+  "site": {
+    "hero": "Notes on projects, reading and everyday life."
+  },
+  "messages": {
+    "siteDescription": "Personal projects and learning notes by Lin."
+  }
+}
 ```
 
 `i18n.locales.en.site.hero` 控制英文首頁大標題下面的可見介紹，`messages.siteDescription` 控制該頁 SEO 描述。前者設為 `''` 可以清空可見介紹，不會清空後者。將 en 換成其他已啟用的語言代碼，就能修改那種語言的文字；這不會改變預設語言，也不會自動翻譯其他語言。
 
 首頁大標題預設使用全站名稱；如果希望它不同，在同一個 `en.site` 中添加 `homeTitle`，保留已有的 `hero`：
 
-```ts
-// src/settings/locales/en.ts → en
-site: {
-  homeTitle: "Lin's Digital Garden",
-  hero: 'Notes on projects, reading and everyday life.',
-},
+```json
+{
+  "site": {
+    "homeTitle": "Lin's Digital Garden",
+    "hero": "Notes on projects, reading and everyday life."
+  }
+}
 ```
 
 這裡的 `site` 位於 `i18n.locales.en` 內，不是頂層 `site`。`homeTitle` 只修改首頁可見大標題，不會替換瀏覽器標題、導覽、頁尾或 RSS 中的全站名稱。未設定或只有空白時，會沿該語言的回退鏈查找，最後使用全站名稱。完整欄位見[首頁字典](/zh-hant/blog/config-home/#home-title)。
@@ -125,9 +131,9 @@ links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }
 
 ## 3. 先保留預設語言，依需求調整
 
-初始設定啟用 `en`、`ja`、`ko`、`es`、`zh`、`pt-br`、`de`、`ru`、`zh-hant` 九種語言，預設語言是 `en`。瀏覽 `/` 會跳轉到 `/en/`；閱讀繁體中文教學不需要先把部落格改為中文，也不需要為了建立第一篇文章關閉其他語言。
+初始設定啟用 `en`、`ja`、`ko`、`es`、`pt-br`、`de`、`ru`、`zh-hant` 八種語言，預設語言是 `en`。瀏覽 `/` 會跳轉到 `/en/`；閱讀繁體中文教學不需要先把部落格改為中文，也不需要為了建立第一篇文章關閉其他語言。
 
-如果你想更換預設語言、只保留部分語言，或讓預設語言首頁直接使用根地址 `/`，按[第七篇：讓更多語言的讀者使用部落格](/zh-hant/blog/starter-guide-languages/)操作即可，這是選用設定。省略某種語言不會關閉它，需要明確設定 `meta.enabled: false`；預設語言始終啟用。關閉語言不刪除文章檔案。
+`src/settings/locales/index.ts` 中的 `locales` 決定發布語言和選單順序。移除某個鍵即可停用該語言，保留 JSON 和文章可隨時恢復。 將 `src/settings/locales/index.ts` → `defaultLocale` 設為已註冊的語言代碼。 [第七篇：讓更多語言的讀者使用部落格](/zh-hant/blog/starter-guide-languages/)
 
 語言設定的型別、預設值和地址關系見[語言字典](/zh-hant/blog/config-languages/#registry)。系統不會自動翻譯文章或首頁文字；繼續下面的預設建立流程時，留意生成了哪些語言檔案。
 
@@ -141,7 +147,7 @@ links: [{ href: 'https://github.com/yourname', label: 'GitHub', icon: 'github' }
 npm run new-post -- my-first-post
 ```
 
-沒有指定 `--locales` 或 `ANGLEFEINT_LOCALES` 時，指令會為專案全部已啟用語言生成同名範本；初始設定會生成九份。它不會自動翻譯，同名檔案已存在時會跳過，不覆寫已有內容。
+沒有指定 `--locales` 或 `ANGLEFEINT_LOCALES` 時，指令會為專案全部已啟用語言生成同名範本；初始設定會生成八份。它不會自動翻譯，同名檔案已存在時會跳過，不覆寫已有內容。
 
 **或只建立繁體中文版本**
 
@@ -149,9 +155,9 @@ npm run new-post -- my-first-post
 npm run new-post -- my-first-post --locales zh-hant
 ```
 
-指定多種語言時，請用逗號分隔語言代碼，例如 `--locales en,zh`。這個參數不會啟用網站語言。
+指定多種語言時，請用逗號分隔語言代碼，例如 `--locales en,zh-hant`。這個參數不會啟用網站語言。
 
-打開 `src/content/blog/<locale>/my-first-post.md`，填寫標題、簡介和內文；對應網址是 `/<locale>/blog/my-first-post/`。例如英文檔案在 en 目錄、網址為 `/en/blog/my-first-post/`，中文對應 zh 目錄和 `/zh/blog/my-first-post/`。發佈前把未完成、不準備公開的範本移出內容目錄，不能把它們當作自動隱藏的草稿。
+打開 `src/content/blog/<locale>/my-first-post.md`，填寫標題、簡介和內文；對應網址是 `/<locale>/blog/my-first-post/`。例如英文檔案在 en 目錄、網址為 `/en/blog/my-first-post/`，中文對應 zh-hant 目錄和 `/zh-hant/blog/my-first-post/`。發佈前把未完成、不準備公開的範本移出內容目錄，不能把它們當作自動隱藏的草稿。
 
 文章欄位、封面、程式碼和數學公式的詳細寫法見[寫文章與管理內容](/zh-hant/blog/starter-guide-2-languages-and-routing/)。
 

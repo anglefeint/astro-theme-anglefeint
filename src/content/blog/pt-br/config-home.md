@@ -28,7 +28,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ### `i18n.locales.<locale>.site.hero`
 
 - **Tipo:** `string` opcional.
-- **Padrão do tema:** cada idioma interno tem sua apresentação. Em chinês simplificado: “在这里写一段站点简介，并告诉读者你将发布什么类型的内容。”; em inglês: “Write a short introduction for your site and what readers can expect from your posts.”. Outros idiomas usam seus valores internos.
+- **Padrão do tema:** cada idioma interno tem sua apresentação. Em chinês tradicional: “簡短介紹你的網站，並告訴讀者這裡會有哪些內容。”; em inglês: “Write a short introduction for your site and what readers can expect from your posts.”. Outros idiomas usam seus valores internos.
 - **Efeito:** apresentação visível abaixo do título principal.
 - **Estado e limites:** condicional. Procura valores definidos na cadeia. `''` limpa explicitamente e interrompe o fallback. É texto, sem interpretar Markdown/HTML nem alterar a metadescrição.
 
@@ -37,7 +37,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ### `i18n.locales.<locale>.messages.siteDescription`
 
 - **Tipo:** substituição opcional `string`.
-- **Padrão do tema:** texto interno do idioma atual. Chinês simplificado: “电影感网页界面与 AI 时代工程实践文章。”; inglês: “Cinematic web interfaces and AI-era engineering essays.”.
+- **Padrão do tema:** texto interno do idioma atual. Chinês tradicional: “電影感網頁介面與 AI 時代的工程筆記。”; inglês: “Cinematic web interfaces and AI-era engineering essays.”.
 - **Efeito:** descrição enviada ao head da página inicial, não a apresentação visível.
 - **Estado e limites:** condicional. Resolve mensagens e fallbacks primeiro; só um resultado vazio usa a description global. String vazia não desliga todas as descrições. Espaços não são convertidos automaticamente por trim em ausência de descrição.
 
@@ -109,14 +109,14 @@ Desligar as duas primeiras opções remove seus componentes de texto inicial. N�
 
 <a id="home-messages"></a>
 
-Os campos ficam em `i18n.locales.<locale>.messages.home` e são substituições opcionais `string`. Campos comuns seguem o fallback de interface. A tabela lista padrões reais em chinês simplificado e inglês; outros idiomas internos têm seus textos.
+Os campos ficam em `i18n.locales.<locale>.messages.home` e são substituições opcionais `string`. Campos comuns seguem o fallback de interface. A tabela lista padrões reais em chinês tradicional e inglês; outros idiomas internos têm seus textos.
 
-| Campo final do caminho | Padrão em chinês simplificado / inglês                          | Efeito e limites                                                                                                        |
-| ---------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `latest`               | 最新 / Latest                                                   | Título da área de recentes; não muda a ordem ou a quantidade.                                                           |
-| `viewAll`              | 全部 / All                                                      | Texto do acesso ao arquivo de artigos, também usado na descrição acessível do arquivo de Fragments; não muda o destino. |
-| `noPosts`              | 该语言暂时没有文章。 / No posts available in this language yet. | Mensagem quando latestPosts está vazio; não controla rascunhos ou publicação.                                           |
-| `openDoor`             | 开门 / Open door                                                | Nome acessível da fechadura do terminal e rótulo da prévia; normalmente não é um título permanentemente visível.        |
+| Campo final do caminho | Padrão em chinês tradicional / inglês                               | Efeito e limites                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `latest`               | 最新 / Latest                                                       | Título da área de recentes; não muda a ordem ou a quantidade.                                                           |
+| `viewAll`              | 全部 / All                                                          | Texto do acesso ao arquivo de artigos, também usado na descrição acessível do arquivo de Fragments; não muda o destino. |
+| `noPosts`              | 這個語言目前還沒有文章。 / No posts available in this language yet. | Mensagem quando latestPosts está vazio; não controla rascunhos ou publicação.                                           |
+| `openDoor`             | 開門 / Open door                                                    | Nome acessível da fechadura do terminal e rótulo da prévia; normalmente não é um título permanentemente visível.        |
 
 São condicionais: a região correspondente precisa existir. Strings vazias limpam o texto, mas não removem contêineres nem desligam recursos; também podem deixar botões sem um nome acessível útil. Use as opções de recurso para controlar a exibição.
 

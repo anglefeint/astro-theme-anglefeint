@@ -1,27 +1,15 @@
 import type { ThemeConfigInput } from '@anglefeint/astro-theme/config';
-import { en } from './en';
-import { zh } from './zh';
-import { zhHant } from './zh-hant';
-import { ja } from './ja';
-import { ko } from './ko';
-import { de } from './de';
-import { es } from './es';
-import { ptBr } from './pt-br';
-import { ru } from './ru';
+import en from './en.json';
+import ja from './ja.json';
+import ko from './ko.json';
+import es from './es.json';
+import ptBr from './pt-br.json';
+import de from './de.json';
+import ru from './ru.json';
+import zhHant from './zh-hant.json';
 
-// All nine package locales start enabled. Use meta.enabled:false in a language file to disable it.
-// Omitting an entry does not disable that language. The default language is always enabled.
+// Only registered languages get routes. Keep the default in the list.
 export const i18n = {
-  // Example override: defaultLocale: 'ja',
-  locales: {
-    en,
-    zh,
-    'zh-hant': zhHant,
-    ja,
-    ko,
-    de,
-    es,
-    'pt-br': ptBr,
-    ru,
-  },
+  defaultLocale: 'en',
+  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
 } satisfies NonNullable<ThemeConfigInput['i18n']>;

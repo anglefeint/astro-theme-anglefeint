@@ -4,7 +4,7 @@ title: '設定リファレンス：サイト名、ドメイン、共通ナビゲ
 subtitle: 'サイト情報、環境変数の上書き、固定ナビゲーションと共通リンク。'
 description: 'site、social、footer、ナビゲーション文面の型、既定値、制約、環境変数、互換・未使用項目を実装に基づいて説明します。'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -74,13 +74,13 @@ site.ogImage は文字列で、Astro image import オブジェクトは指定し
 | ブランド              | site.title／環境変数。現在言語のホームへ移動。                                                         |
 | ホーム・Blog          | 常に存在する標準入口。messages.nav.home／blog は名前だけで移動先を変えません。                         |
 | About                 | theme.enableAboutPage、boolean、既定 true。例 theme: { enableAboutPage: false } はページと入口を停止。 |
-| Frontier の Decoder   | theme.enableDecoderPage、boolean、既定 true。ヘッダー表記は固定 Decoder Lab。                          |
+| Frontier の Decoder   | theme.enableDecoderPage (boolean, true) · messages.nav.decoder                                         |
 | Frontier の Fragments | theme.fragments.enabled、boolean、既定 false。名前は messages.fragments.title。                        |
 | Frontier の Contact   | About 有効時。messages.about.contact、現在言語の /about/#contact へ。Decoder と独立。                  |
 | 検索                  | theme.search.enabled、boolean、既定 true。[検索辞書](/ja/blog/config-search/#enabled)へ。              |
 | 言語・状態            | 有効言語、meta.label、下表の静的状態文面。言語は任意リンク一覧ではありません。                         |
 
-Frontier 自体の名前は固定で、子項目が全部ない場合に非表示です。messages.decoderPage.fullTool は完全ツールとフッターを変えますが、ヘッダーの Decoder Lab は変えません。
+ヘッダーの表示名は言語別 JSON の次の項目で変更できます。 `messages.nav.menu`, `messages.nav.frontier`, `messages.nav.decoder`, `messages.nav.dlData`.
 
 [言語・URL](/ja/blog/config-languages/#content-and-seo)と各 About・Fragments・Decoder 辞書を参照してください。空ラベルで入口を止めようとすると、リンクや意味不明なボタンが残ります。
 
@@ -92,17 +92,17 @@ Contact の右側アイコンは `theme.contactIcon` で設定します。省略
 
 ### ヘッダーとフッターの7文面
 
-接頭辞は `i18n.locales.<locale>.messages`、任意 string です。内蔵現在言語と補完を使い、表は簡体中国語／英語の実値です。対応する領域があるときに有効で、文字として描画し Markdown・任意 HTML は解析しません。
+接頭辞は `i18n.locales.<locale>.messages`、任意 string です。内蔵現在言語と補完を使い、表は繁体中国語／英語の実値です。対応する領域があるときに有効で、文字として描画し Markdown・任意 HTML は解析しません。
 
-| 相対項目           | 簡体中国語 / 英語既定値         | 役割と制約                                          | 例                 |
+| 相対項目           | 繁体中国語 / 英語既定値         | 役割と制約                                          | 例                 |
 | ------------------ | ------------------------------- | --------------------------------------------------- | ------------------ |
-| `nav.home`         | 首页 / Home                     | ホーム名。ルートは変えない。                        | `"ホーム"`         |
+| `nav.home`         | 首頁 / Home                     | ホーム名。ルートは変えない。                        | `"ホーム"`         |
 | `nav.blog`         | 博客 / Blog                     | Blog 名。ルートは変えない。                         | `"記事"`           |
-| `nav.about`        | 关于 / About                    | About 名。ウィンドウ再表示入口も使う。              | `"私について"`     |
+| `nav.about`        | 關於 / About                    | About 名。ウィンドウ再表示入口も使う。              | `"私について"`     |
 | `nav.status`       | system: online / system: online | 静的状態でネット・API・健康を検出しない。           | `"システム稼働中"` |
-| `nav.statusAria`   | 系统状态 / System status        | 状態領域のアクセシブル名。検査スイッチではない。    | `"サイトの状態"`   |
-| `footer.theme`     | 主题： / Theme by               | テーマ表記接頭辞。Anglefeint の文字・リンクは固定。 | `"テーマ提供"`     |
-| `footer.builtWith` | 构建工具： / Built with         | Astro 表記接頭辞。文字・リンクは固定。              | `"使用"`           |
+| `nav.statusAria`   | 系統狀態 / System status        | 状態領域のアクセシブル名。検査スイッチではない。    | `"サイトの状態"`   |
+| `footer.theme`     | 主題： / Theme by               | テーマ表記接頭辞。Anglefeint の文字・リンクは固定。 | `"テーマ提供"`     |
+| `footer.builtWith` | 建置工具： / Built with         | Astro 表記接頭辞。文字・リンクは固定。              | `"使用"`           |
 
 messages.langLabel は言語控件、選択名は meta.label です。[言語文面](/ja/blog/config-languages/#common-messages)へ。Contact・Fragments は各モジュールを使い、nav に独自項目を作りません。
 
@@ -220,7 +220,7 @@ i18n: {
 
 ## 現在未使用：messages.siteTitle
 
-完全パスは `i18n.locales.<locale>.messages.siteTitle`。任意 string、簡体中国語・英語の実既定値は共に 'Angle Feint' です。現在の標準ホームと共通サイト情報は読まず、**現在未使用**です。siteTitle: '私のブログ' でも変わりません。
+完全パスは `i18n.locales.<locale>.messages.siteTitle`。任意 string、繁体中国語・英語の実既定値は共に 'Angle Feint' です。現在の標準ホームと共通サイト情報は読まず、**現在未使用**です。siteTitle: '私のブログ' でも変わりません。
 
 ホームは `i18n.locales.<locale>.site.homeTitle`、共通名は最上位 site.title です。[ホーム](/ja/blog/config-home/#home-title)と[サイト情報](#identity)を参照し、改名のためにこの保持項目を埋める必要はありません。
 

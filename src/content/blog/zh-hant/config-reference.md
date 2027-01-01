@@ -4,7 +4,7 @@ title: '設定字典：我想改的東西在哪裡？'
 subtitle: '按頁面、功能或完整設定路徑，找到 site.config 中的設定。'
 description: 'Anglefeint 設定參考總入口，區分設定位置、預設值和生效狀態，並提供已整理模組的欄位索引。'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -21,7 +21,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
-- `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
+- `i18n.locales.<code>` → `src/settings/locales/<code>.json`
 - `aiReadableContent` → `src/site.config.ts`
 
 ## Night Express
@@ -69,7 +69,7 @@ export const dlData = { topics: [espionage, research] };
 
 ## 按完整設定路徑查找
 
-下面按目前公開設定型別提供路徑索引，包括目前未使用的欄位。點選進入主要說明位置；跨頁面的用法差異在對應模組交叉引用。`<locale>` 是佔位，換成 zh、en 等實際程式碼。文章 frontmatter 另列，不混入 site.config 路徑。
+下面按目前公開設定型別提供路徑索引，包括目前未使用的欄位。點選進入主要說明位置；跨頁面的用法差異在對應模組交叉引用。`<locale>` 是佔位，換成 zh-hant、en 等實際程式碼。文章 frontmatter 另列，不混入 site.config 路徑。
 
 | 完整路徑                                                             | 查閱位置                                                                     |
 | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |

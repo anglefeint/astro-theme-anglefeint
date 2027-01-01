@@ -22,9 +22,9 @@ npm run new-post -- my-first-post
 
 첫 가이드에서 이미 이 명령을 실행했다면 기존 파일을 바로 열어 계속 쓰면 됩니다. 같은 이름의 파일은 건너뛰며 내용을 덮어쓰지 않습니다.
 
-`--locales`나 `ANGLEFEINT_LOCALES`를 지정하지 않으면 프로젝트의 모든 활성 언어에 `src/content/blog/<locale>/my-first-post.md`를 만듭니다. 초기 설정은 아홉 언어를 활성화하므로 뼈대 파일 아홉 개를 만듭니다. 언어 스위치를 조정했다면 현재 활성 목록을 따릅니다. 본문은 자동 번역하지 않습니다.
+`--locales`나 `ANGLEFEINT_LOCALES`를 지정하지 않으면 프로젝트의 모든 활성 언어에 `src/content/blog/<locale>/my-first-post.md`를 만듭니다. 초기 설정은 여덟 언어를 활성화하므로 뼈대 파일 여덟 개를 만듭니다. 언어 스위치를 조정했다면 현재 활성 목록을 따릅니다. 본문은 자동 번역하지 않습니다.
 
-편집할 언어 파일을 선택하세요. 주소는 `/<locale>/blog/my-first-post/`, 목록은 `/<locale>/blog/`입니다. 예를 들어 기본 영어 홈 아래의 글은 `/en/blog/my-first-post/`, 중국어 간체는 `/zh/blog/my-first-post/`이며 각 언어가 활성화되어 있어야 합니다. 라우트를 직접 만들 필요는 없습니다.
+편집할 언어 파일을 선택하세요. 주소는 `/<locale>/blog/my-first-post/`, 목록은 `/<locale>/blog/`입니다. 예를 들어 기본 영어 홈 아래의 글은 `/en/blog/my-first-post/`, 중국어 번체는 `/zh-hant/blog/my-first-post/`이며 각 언어가 활성화되어 있어야 합니다. 라우트를 직접 만들 필요는 없습니다.
 
 `my-first-post`는 글의 slug입니다. `learning-astro-1`처럼 소문자 영문, 숫자, 하이픈만 사용하며 공백, 밑줄, `/`는 사용할 수 없습니다. 글 파일 이름을 바꾸면 주소가 달라지며 이전 링크의 리다이렉트는 자동으로 만들지 않습니다.
 
@@ -40,10 +40,10 @@ npm run new-post -- my-first-post
 npm run new-post -- my-first-post --locales ko
 ```
 
-**영어와 중국어 간체**
+**영어와 중국어 번체**
 
 ```bash
-npm run new-post -- my-first-post --locales en,zh
+npm run new-post -- my-first-post --locales en,zh-hant
 ```
 
 `--locales`를 생략하면 기본적으로 프로젝트의 활성 언어를 읽습니다. `ANGLEFEINT_LOCALES` 환경변수가 있다면 그것을 우선합니다. 전체 우선순위는 `--locales` → `ANGLEFEINT_LOCALES` → 활성 언어입니다. 같은 명령에서 새로 만든 파일은 선택한 표지를 공유하며 기존 파일은 바뀌지 않습니다.
@@ -111,7 +111,7 @@ toc: false
 
 ### 태그로 글 정리하기
 
-frontmatter에 `tags: ['astro', '노트']`를 넣으면 태그 입구와 현재 언어의 태그 목록이 자동 생성됩니다. 라우트를 직접 만들 필요는 없습니다. 태그가 활성화되어 있으면 `/zh/tags/`에서 중국어 간체 목록을 확인할 수 있습니다.
+frontmatter에 `tags: ['astro', '노트']`를 넣으면 태그 입구와 현재 언어의 태그 목록이 자동 생성됩니다. 라우트를 직접 만들 필요는 없습니다. 태그가 활성화되어 있으면 `/zh-hant/tags/`에서 중국어 번체 목록을 확인할 수 있습니다.
 
 태그는 대소문자를 구분하므로 `Astro`와 `astro`는 다릅니다. 앞뒤 공백은 제거하며 같은 글 안의 중복 태그는 한 번만 셉니다. 페이지가 만든 태그 링크를 그대로 사용하세요. 중국어와 특수문자에는 안정적인 인코딩이 있으므로 경로를 직접 추측하지 마세요. 태그 이름을 바꾸면 링크도 바뀝니다.
 
@@ -170,7 +170,7 @@ $$
 
 ## 6. 로컬에서 미리보고 배포 준비하기
 
-`npm run dev`를 실행하고 터미널 주소 아래의 `/<locale>/blog/my-first-post/`를 여세요. 예를 들어 영어는 `/en/blog/my-first-post/`, 중국어 간체는 `/zh/blog/my-first-post/`입니다. 제목, 날짜, 본문, 목차, 태그, 이미지가 예상대로인지 확인하세요. 번역을 추가했다면 언어 전환으로 올바른 페이지에 들어가는지도 확인합니다.
+`npm run dev`를 실행하고 터미널 주소 아래의 `/<locale>/blog/my-first-post/`를 여세요. 예를 들어 영어는 `/en/blog/my-first-post/`, 중국어 번체는 `/zh-hant/blog/my-first-post/`입니다. 제목, 날짜, 본문, 목차, 태그, 이미지가 예상대로인지 확인하세요. 번역을 추가했다면 언어 전환으로 올바른 페이지에 들어가는지도 확인합니다.
 
 배포 전에 개발 서버를 멈추고 실행하세요.
 

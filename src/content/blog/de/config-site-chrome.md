@@ -4,7 +4,7 @@ title: 'Konfigurationsverzeichnis: Website, Navigation, soziale Links und Fußze
 subtitle: 'Globale Identität, Domain-Priorität, öffentliche Einstiege und Linkfelder.'
 description: 'Alle Website-, Social- und Fußzeilenfelder einschließlich Umgebung, Bildpfaden und ungenutztem siteTitle.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -74,13 +74,13 @@ Kein öffentliches nav-Array, keine Reihenfolge oder eigene Menüfelder. Standar
 | Markenname               | site.title/Umgebung, führt zur aktuellen Sprachstartseite                                                         |
 | Startseite, Blog         | Beide immer erhalten; messages.nav.home/blog ändern Beschriftung, nicht Ziel                                      |
 | About                    | theme.enableAboutPage, boolean, Standard true; etwa theme: { enableAboutPage: false } entfernt Seite und Einstieg |
-| Decoder unter Frontier   | theme.enableDecoderPage, boolean, Standard true; Headertext fest Decoder Lab                                      |
+| Decoder unter Frontier   | theme.enableDecoderPage (boolean, true) · messages.nav.decoder                                                    |
 | Fragments unter Frontier | theme.fragments.enabled, boolean, Standard false; Label messages.fragments.title                                  |
 | Contact unter Frontier   | Bei aktivem About; messages.about.contact, führt zu /about/#contact der Sprache, unabhängig von Decoder           |
 | Suche                    | theme.search.enabled, boolean, Standard true; [Suchverzeichnis](/de/blog/config-search/#enabled)                  |
 | Sprache und Status       | Aktive Sprachen, meta.label und statische Texte unten; keine freie Linkliste                                      |
 
-Frontier-Name und -Titel sind fest; nur ohne alle Untereinträge entfällt es. messages.decoderPage.fullTool ändert Werkzeugseite und Fußzeilenlink, nicht Header-Decoder Lab.
+Die Beschriftungen der Kopfzeile stehen in der Sprachdatei unter `messages.nav.menu`, `messages.nav.frontier`, `messages.nav.decoder`, `messages.nav.dlData`.
 
 Sprachen und Adressen stehen im [Sprachenverzeichnis](/de/blog/config-languages/#content-and-seo), About/Fragments/Decoder in eigenen Verzeichnissen. Leere Labels deaktivieren Navigation nicht und lassen unklare Knöpfe zurück.
 
@@ -92,17 +92,17 @@ Bis 720px Breite zeigt der Header Menü und Suche. Das aufgeklappte Menü enthä
 
 ### Sieben Header- und Fußzeilentexte
 
-Präfix `i18n.locales.<Sprachcode>.messages`, optionale string mit Sprachvorgaben und Fallback. Tabelle zeigt vereinfachtes Chinesisch/Englisch. Alle bedingt bei vorhandenem Bereich und Klartext ohne Markdown/HTML.
+Präfix `i18n.locales.<Sprachcode>.messages`, optionale string mit Sprachvorgaben und Fallback. Tabelle zeigt traditionelles Chinesisch/Englisch. Alle bedingt bei vorhandenem Bereich und Klartext ohne Markdown/HTML.
 
-| Relatives Feld     | Standard vereinfachtes Chinesisch / Englisch | Wirkung und Grenzen                                              | Beispiel          |
-| ------------------ | -------------------------------------------- | ---------------------------------------------------------------- | ----------------- |
-| `nav.home`         | 首页 / Home                                  | Startseitentext, keine Routenänderung                            | `"Start"`         |
-| `nav.blog`         | 博客 / Blog                                  | Blogtext, keine Routenänderung                                   | `"Beiträge"`      |
-| `nav.about`        | 关于 / About                                 | About-Navigation und Wiederöffnen des Textfensters               | `"Über mich"`     |
-| `nav.status`       | system: online / system: online              | Statischer Headerstatus, keine Netzwerk-/API-/Gesundheitsmessung | `"System online"` |
-| `nav.statusAria`   | 系统状态 / System status                     | Zugänglicher Statusname, kein Monitoring-Schalter                | `"Websitestatus"` |
-| `footer.theme`     | 主题： / Theme by                            | Präfix der Nennung; Anglefeint-Linktext/-ziel fest               | `"Theme von"`     |
-| `footer.builtWith` | 构建工具： / Built with                      | Astro-Präfix, Linktext/-ziel fest                                | `"Erstellt mit"`  |
+| Relatives Feld     | Standard traditionelles Chinesisch / Englisch | Wirkung und Grenzen                                              | Beispiel          |
+| ------------------ | --------------------------------------------- | ---------------------------------------------------------------- | ----------------- |
+| `nav.home`         | 首頁 / Home                                   | Startseitentext, keine Routenänderung                            | `"Start"`         |
+| `nav.blog`         | 博客 / Blog                                   | Blogtext, keine Routenänderung                                   | `"Beiträge"`      |
+| `nav.about`        | 關於 / About                                  | About-Navigation und Wiederöffnen des Textfensters               | `"Über mich"`     |
+| `nav.status`       | system: online / system: online               | Statischer Headerstatus, keine Netzwerk-/API-/Gesundheitsmessung | `"System online"` |
+| `nav.statusAria`   | 系統狀態 / System status                      | Zugänglicher Statusname, kein Monitoring-Schalter                | `"Websitestatus"` |
+| `footer.theme`     | 佈景主題： / Theme by                         | Präfix der Nennung; Anglefeint-Linktext/-ziel fest               | `"Theme von"`     |
+| `footer.builtWith` | 建置工具： / Built with                       | Astro-Präfix, Linktext/-ziel fest                                | `"Erstellt mit"`  |
 
 messages.langLabel gehört zur Sprachsteuerung, meta.label zu Optionen, siehe [Sprachtexte](/de/blog/config-languages/#common-messages). Contact/Fragments nutzen ihre Module, keine erfundenen messages.nav-Felder.
 
@@ -220,7 +220,7 @@ i18n: {
 
 ## Derzeit ungenutzt: messages.siteTitle
 
-`i18n.locales.<Sprachcode>.messages.siteTitle` ist optionale string-Überschreibung; vereinfachtes Chinesisch und Englisch haben beide 'Angle Feint'. Standardstartseitentitel und globale Identität lesen es nicht. Status „derzeit ungenutzt“. siteTitle: 'Mein Blog' ändert diese Namen nicht.
+`i18n.locales.<Sprachcode>.messages.siteTitle` ist optionale string-Überschreibung; traditionelles Chinesisch und Englisch haben beide 'Angle Feint'. Standardstartseitentitel und globale Identität lesen es nicht. Status „derzeit ungenutzt“. siteTitle: 'Mein Blog' ändert diese Namen nicht.
 
 Startseitentitel verwendet `i18n.locales.<Sprachcode>.site.homeTitle`, öffentliche Marke oberstes site.title; siehe [Startseite](/de/blog/config-home/#home-title) und [Identität](#identity). Zum Umbenennen ist dieses reservierte Feld unnötig.
 

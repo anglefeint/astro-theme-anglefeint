@@ -4,7 +4,7 @@ title: '설정 사전: 사이트 이름, 도메인, 공용 내비게이션, 소�
 subtitle: '사이트 정체성, 환경 덮어쓰기, 고정 내비게이션과 공용 링크입니다.'
 description: '실제 코드로 site, social, footer, 내비게이션 문구의 타입, 기본값, 제한, 환경 덮어쓰기, 호환·미적용 설정을 조회합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -74,13 +74,13 @@ site.config 필드가 아닌 현재 읽는 환경변수입니다. 모두 string�
 | 브랜드               | site.title·환경값이며 현재 언어 홈으로 갑니다.                                                             |
 | 홈·Blog              | 항상 유지하며 messages.nav.home / blog로 문구만 바꿉니다.                                                  |
 | About                | theme.enableAboutPage, boolean, 기본 true입니다. theme: { enableAboutPage: false }는 페이지·입구를 끕니다. |
-| Frontier의 Decoder   | theme.enableDecoderPage, boolean, 기본 true이며 헤더 문구는 Decoder Lab 고정입니다.                        |
+| Frontier의 Decoder   | theme.enableDecoderPage (boolean, true) · messages.nav.decoder                                             |
 | Frontier의 Fragments | theme.fragments.enabled, boolean, 기본 false이며 messages.fragments.title입니다.                           |
 | Frontier의 Contact   | About 활성 시 messages.about.contact를 쓰며 현재 /about/#contact로 갑니다. Decoder와 독립입니다.           |
 | 검색                 | theme.search.enabled, boolean, 기본 true입니다. [검색 사전](/ko/blog/config-search/#enabled) 참조          |
 | 언어·상태            | 활성 언어, meta.label, 아래 정적 상태입니다. 언어 옵션은 임의 링크 목록이 아닙니다.                        |
 
-Frontier 제목·이름은 고정이며 하위 항목이 모두 없으면 렌더링하지 않습니다. messages.decoderPage.fullTool은 전체 도구·푸터에 적용하지만 헤더 Decoder Lab은 바꾸지 않습니다.
+언어별 JSON에서 다음 항목으로 헤더 문구를 변경합니다. `messages.nav.menu`, `messages.nav.frontier`, `messages.nav.decoder`, `messages.nav.dlData`.
 
 [언어 사전](/ko/blog/config-languages/#content-and-seo)과 각 모듈을 참고하세요. 빈 라벨로 내비게이션을 끄면 주소나 불명확한 버튼이 남습니다.
 
@@ -92,17 +92,17 @@ Contact 오른쪽 아이콘은 `theme.contactIcon`으로 설정합니다. 생략
 
 ### 헤더·푸터 문구 일곱 개
 
-전체 접두사는 `i18n.locales.<locale>.messages`이며 선택적 string입니다. 내장 언어·대체값을 쓰고 표에는 중국어 간체 / 영어 기본값과 한국어 예시를 나열합니다. 해당 영역에서 조건부 적용하며 일반 텍스트이고 Markdown·임의 HTML은 해석하지 않습니다.
+전체 접두사는 `i18n.locales.<locale>.messages`이며 선택적 string입니다. 내장 언어·대체값을 쓰고 표에는 중국어 번체 / 영어 기본값과 한국어 예시를 나열합니다. 해당 영역에서 조건부 적용하며 일반 텍스트이고 Markdown·임의 HTML은 해석하지 않습니다.
 
-| 상대 필드          | 중국어 간체 / 영어 기본값       | 역할·제한                                                        | 한국어 예시 값    |
+| 상대 필드          | 중국어 번체 / 영어 기본값       | 역할·제한                                                        | 한국어 예시 값    |
 | ------------------ | ------------------------------- | ---------------------------------------------------------------- | ----------------- |
-| `nav.home`         | 首页 / Home                     | 홈 메뉴 문구이며 라우트는 안 바꿉니다.                           | `"홈"`            |
+| `nav.home`         | 首頁 / Home                     | 홈 메뉴 문구이며 라우트는 안 바꿉니다.                           | `"홈"`            |
 | `nav.blog`         | 博客 / Blog                     | Blog 입구 문구이며 라우트는 안 바꿉니다.                         | `"글"`            |
-| `nav.about`        | 关于 / About                    | About 메뉴와 본문 창 다시 열기 입구에도 씁니다.                  | `"내 소개"`       |
+| `nav.about`        | 關於 / About                    | About 메뉴와 본문 창 다시 열기 입구에도 씁니다.                  | `"내 소개"`       |
 | `nav.status`       | system: online / system: online | 정적 헤더 상태이며 네트워크·API·서비스 건강을 검사하지 않습니다. | `"시스템 온라인"` |
-| `nav.statusAria`   | 系统状态 / System status        | 상태 영역 접근 가능한 이름이며 서비스 검사 스위치가 아닙니다.    | `"사이트 상태"`   |
-| `footer.theme`     | 主题： / Theme by               | 테마 크레딧 접두사이며 Anglefeint 링크 문구·목적지는 고정입니다. | `"테마 제작"`     |
-| `footer.builtWith` | 构建工具： / Built with         | Astro 크레딧 접두사이며 링크 문구·목적지는 고정입니다.           | `"사용 기술"`     |
+| `nav.statusAria`   | 系統狀態 / System status        | 상태 영역 접근 가능한 이름이며 서비스 검사 스위치가 아닙니다.    | `"사이트 상태"`   |
+| `footer.theme`     | 佈景主題： / Theme by           | 테마 크레딧 접두사이며 Anglefeint 링크 문구·목적지는 고정입니다. | `"테마 제작"`     |
+| `footer.builtWith` | 建置工具： / Built with         | Astro 크레딧 접두사이며 링크 문구·목적지는 고정입니다.           | `"사용 기술"`     |
 
 messages.langLabel은 언어 컨트롤, meta.label은 옵션 이름입니다. [언어 문구](/ko/blog/config-languages/#common-messages)를 참고하세요. Contact·Fragments는 각 모듈 문구이며 messages.nav에 임의 필드를 만들지 마세요.
 
@@ -220,7 +220,7 @@ i18n: {
 
 ## 현재 미사용: messages.siteTitle
 
-전체는 `i18n.locales.<locale>.messages.siteTitle`, 선택적 string이며 중국어 간체·영어 내장 기본 모두 'Angle Feint'입니다. 현재 표준 홈 대제목·공용 사이트 정체성은 읽지 않으므로 “현재 미사용”입니다. siteTitle: '내 블로그'도 이름을 바꾸지 않습니다.
+전체는 `i18n.locales.<locale>.messages.siteTitle`, 선택적 string이며 중국어 번체·영어 내장 기본 모두 'Angle Feint'입니다. 현재 표준 홈 대제목·공용 사이트 정체성은 읽지 않으므로 “현재 미사용”입니다. siteTitle: '내 블로그'도 이름을 바꾸지 않습니다.
 
 홈은 `i18n.locales.<locale>.site.homeTitle`, 브랜드는 최상위 site.title입니다. [홈 제목](/ko/blog/config-home/#home-title)과 [사이트 정체성](#identity)을 참고하세요. 이름 변경을 위해 이 보존 필드를 채울 필요는 없습니다.
 

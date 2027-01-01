@@ -53,11 +53,11 @@ comments: {
 
 Replace account, repository, category and both ID placeholders. Edit existing `theme`/`comments` fields without duplicating their objects or removing other settings.
 
-This enables article comments associated by URL pathname. `/zh/blog/my-first-post/` and `/en/blog/my-first-post/` are different paths, so they do not share a discussion by default. Cross-language sharing defaults to `false`. If it was previously enabled, restore its mapping as described below rather than changing only this example.
+This enables article comments associated by URL pathname. `/zh-hant/blog/my-first-post/` and `/en/blog/my-first-post/` are different paths, so they do not share a discussion by default. Cross-language sharing defaults to `false`. If it was previously enabled, restore its mapping as described below rather than changing only this example.
 
 The article component appears only when comments are enabled and all four repository/category fields are supplied. Missing values may leave no comment region. Placeholders generally satisfy local nonempty checks but do not verify remote setup. No per-article frontmatter switch exists; `comments: false` cannot disable only one article.
 
-Example `lang: ''` makes the interface follow the article language. The actual theme default is fixed `lang: 'en'`, so clear it explicitly to follow the page. `zh` maps to `zh-CN`, `zh-hant` to `zh-TW`, and `pt-br` to `pt`. This changes interface text, not readers' comments.
+Example `lang: ''` makes the interface follow the article language. The actual theme default is fixed `lang: 'en'`, so clear it explicitly to follow the page. `zh-hant` maps to `zh-TW`, and `pt-br` to `pt`. This changes interface text, not readers' comments.
 
 ## 3. Confirm that comments are connected
 
@@ -114,7 +114,7 @@ comments: {
 
 Sharing requires specific, empty term/number, and strict string `'1'`. Empty term is deliberate: the article fills it with its full slug without the language directory, rather than sharing one fixed term across all posts.
 
-For example, `src/content/blog/zh/my-first-post.md` and `src/content/blog/en/my-first-post.md` both use `my-first-post`. Nested `guides/setup` and `other/setup` retain their full paths and remain different discussions. Matching slugs identify translations, not similar titles or bodies.
+For example, `src/content/blog/zh-hant/my-first-post.md` and `src/content/blog/en/my-first-post.md` both use `my-first-post`. Nested `guides/setup` and `other/setup` retain their full paths and remain different discussions. Matching slugs identify translations, not similar titles or bodies.
 
 With sharing and article comments enabled, wrong mapping, nonempty term/number or strict other than `'1'` explicitly fails. Standard routes pass the slug. Custom BlogPost callers must provide a valid articleSlug too. Interface language still follows lang; comment bodies are not translated.
 

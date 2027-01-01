@@ -120,15 +120,15 @@ canonical ist Metadatum, keine Zugriffsweiterleitung. site.url erledigt weder DN
 
 Das Theme integriert diese statischen Ausgaben bereits; installiere keine zweite gleichartige Integration:
 
-| Beispieladresse                                | Zweck                                                                     |
-| ---------------------------------------------- | ------------------------------------------------------------------------- |
-| `/robots.txt`                                  | Crawler-Regeln und Sitemap-Adresse, keine Zugriffskontrolle               |
-| `/sitemap-index.xml`                           | Sitemap-Einstieg mit endgültiger Domain                                   |
-| `/zh/rss.xml`                                  | Chinesischer Artikel-Feed, zh für andere aktive Sprachen ersetzen         |
-| `/llms.txt`                                    | Gesamtindex KI-lesbarer Inhalte                                           |
-| `/zh/llms.txt`、`/zh/llms-full.txt`            | Sprachindex und Volltextsammlung, falls exportierbare Inhalte existieren  |
-| `/zh/blog/my-first-post/index.md`              | Öffentliche Markdown-Ausgabe des Beitrags; Beispiel-Slug ersetzen         |
-| `/zh/fragments/index.md`、`/zh/about/index.md` | Öffentliche Inhalte bei aktivierter Seite und erfüllten Exportbedingungen |
+| Beispieladresse                                          | Zweck                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `/robots.txt`                                            | Crawler-Regeln und Sitemap-Adresse, keine Zugriffskontrolle               |
+| `/sitemap-index.xml`                                     | Sitemap-Einstieg mit endgültiger Domain                                   |
+| `/zh-hant/rss.xml`                                       | Chinesischer Artikel-Feed, zh-hant für andere aktive Sprachen ersetzen    |
+| `/llms.txt`                                              | Gesamtindex KI-lesbarer Inhalte                                           |
+| `/zh-hant/llms.txt`、`/zh-hant/llms-full.txt`            | Sprachindex und Volltextsammlung, falls exportierbare Inhalte existieren  |
+| `/zh-hant/blog/my-first-post/index.md`                   | Öffentliche Markdown-Ausgabe des Beitrags; Beispiel-Slug ersetzen         |
+| `/zh-hant/fragments/index.md`、`/zh-hant/about/index.md` | Öffentliche Inhalte bei aktivierter Seite und erfüllten Exportbedingungen |
 
 Das Sitemap-Änderungsdatum nutzt updatedDate, sonst pubDate, statt bei jedem Build ein neues Datum zu erfinden. Deaktivierte Sprachen/Seiten erzeugen nicht zwingend Ausgaben. search: false macht Artikel nicht privat und verhindert andere öffentliche Exporte nicht.
 
@@ -162,9 +162,9 @@ Sprachwerte stehen in `i18n.locales.<Sprachcode>.aiReadableContent`. Für eigene
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容是作者自己的学习笔记。',
+        notes: '中文內容是作者自己的學習筆記。',
         links: [],
       },
     },

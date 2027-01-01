@@ -1,6 +1,6 @@
 # Theme preview images
 
-All nine READMEs share the same image files. Maintain their paths in the source repository's `scripts/starter-manifest.mjs`. The share preview links directly to the theme's default social image.
+All localized READMEs share the same image files. Maintain their paths in the source repository's `scripts/starter-manifest.mjs`. The share preview links directly to the theme's default social image.
 
 ## Brand and gallery
 

@@ -28,7 +28,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ### `i18n.locales.<Sprachcode>.site.hero`
 
 - **Typ:** optionaler `string`.
-- **Theme-Standard:** integrierte Einführung pro Sprache; vereinfachtes Chinesisch „在这里写一段站点简介，并告诉读者你将发布什么类型的内容。“, Englisch „Write a short introduction for your site and what readers can expect from your posts.“. Andere Sprachen haben eigene Vorgaben.
+- **Theme-Standard:** integrierte Einführung pro Sprache; traditionelles Chinesisch „簡短介紹你的網站，並告訴讀者這裡會有哪些內容。“, Englisch „Write a short introduction for your site and what readers can expect from your posts.“. Andere Sprachen haben eigene Vorgaben.
 - **Wirkung:** sichtbare Einführung unter dem großen Titel.
 - **Status und Grenzen:** bedingt wirksam. Sucht definierte Werte entlang aktueller Sprache und Fallbacks. `''` leert ausdrücklich und beendet die Suche. Klartext ohne Markdown/HTML, unabhängig von der Metabeschreibung.
 
@@ -37,7 +37,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ### `i18n.locales.<Sprachcode>.messages.siteDescription`
 
 - **Typ:** optionale `string`-Überschreibung.
-- **Theme-Standard:** integrierter Sprachtext; vereinfachtes Chinesisch „电影感网页界面与 AI 时代工程实践文章。“, Englisch „Cinematic web interfaces and AI-era engineering essays.“.
+- **Theme-Standard:** integrierter Sprachtext; traditionelles Chinesisch „電影感網頁介面與 AI 時代的工程筆記。“, Englisch „Cinematic web interfaces and AI-era engineering essays.“.
 - **Wirkung:** Beschreibung für den Seitenkopf, nicht sichtbare Einführung.
 - **Status und Grenzen:** bedingt wirksam. Zuerst werden Oberfläche und Fallback aufgelöst, dann dieser Wert verwendet. Nur ein leeres Ergebnis fällt auf die globale description zurück. Leer ist kein Schalter für sämtliche Seitenbeschreibungen; reiner Leerraum wird nicht automatisch getrimmt.
 
@@ -109,14 +109,14 @@ Sind beide ersten Werte aus, entfällt die zugehörige Starttextkomponente. site
 
 <a id="home-messages"></a>
 
-Alle liegen unter `i18n.locales.<Sprachcode>.messages.home` und sind optionale `string`-Überschreibungen. Normale Felder folgen der Oberflächen-Fallback-Regel. Hier stehen integrierte Vorgaben für vereinfachtes Chinesisch und Englisch; andere integrierte Sprachen haben eigene.
+Alle liegen unter `i18n.locales.<Sprachcode>.messages.home` und sind optionale `string`-Überschreibungen. Normale Felder folgen der Oberflächen-Fallback-Regel. Hier stehen integrierte Vorgaben für traditionelles Chinesisch und Englisch; andere integrierte Sprachen haben eigene.
 
-| Letztes Pfadsegment | Standard vereinfachtes Chinesisch / Englisch                    | Wirkung und Grenzen                                                                                                  |
-| ------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `latest`            | 最新 / Latest                                                   | Überschrift der neuesten Artikel, keine Änderung von Reihenfolge oder Anzahl                                         |
-| `viewAll`           | 全部 / All                                                      | Artikelarchiv-Linktext und zugängliche Beschreibung des Fragment-Archivlinks, kein anderes Ziel                      |
-| `noPosts`           | 该语言暂时没有文章。 / No posts available in this language yet. | Hinweis bei leerem latestPosts, kein Entwurfs- oder Veröffentlichungsschalter                                        |
-| `openDoor`          | 开门 / Open door                                                | Zugänglicher Name und Vorschaulabel des Schlüssellochknopfs, normalerweise keine dauerhaft sichtbare Textüberschrift |
+| Letztes Pfadsegment | Standard traditionelles Chinesisch / Englisch                       | Wirkung und Grenzen                                                                                                  |
+| ------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `latest`            | 最新 / Latest                                                       | Überschrift der neuesten Artikel, keine Änderung von Reihenfolge oder Anzahl                                         |
+| `viewAll`           | 全部 / All                                                          | Artikelarchiv-Linktext und zugängliche Beschreibung des Fragment-Archivlinks, kein anderes Ziel                      |
+| `noPosts`           | 這個語言目前還沒有文章。 / No posts available in this language yet. | Hinweis bei leerem latestPosts, kein Entwurfs- oder Veröffentlichungsschalter                                        |
+| `openDoor`          | 開門 / Open door                                                    | Zugänglicher Name und Vorschaulabel des Schlüssellochknopfs, normalerweise keine dauerhaft sichtbare Textüberschrift |
 
 Die Felder wirken nur, wenn der Bereich vorhanden ist. Ein leerer String leert Text, entfernt aber keinen Container und deaktiviert keine Funktion. Er kann sinnvolle Knopfnamen entfernen. Verwende zum Verbergen die Funktionsschalter.
 
@@ -156,7 +156,7 @@ i18n: {
 },
 ```
 
-Die gleiche Stelle unter zh überschreibt nur Chinesisch. Textänderungen messen kein echtes Netzsignal und ändern nicht das Korridoröffnen über das Schlüsselloch.
+Die gleiche Stelle unter zh-hant überschreibt nur Chinesisch. Textänderungen messen kein echtes Netzsignal und ändern nicht das Korridoröffnen über das Schlüsselloch.
 
 <a id="message-hero"></a>
 

@@ -4,7 +4,7 @@ title: '設定リファレンス：変更したい項目はどこにある？'
 subtitle: 'ページ、機能、完全な設定パスから site.config の項目を探します。'
 description: '設定位置、既定値、有効状態を区別し、整理済みモジュールへの全項目索引を提供する Anglefeint 設定の総合案内。'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -21,7 +21,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
-- `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
+- `i18n.locales.<code>` → `src/settings/locales/<code>.json`
 - `aiReadableContent` → `src/site.config.ts`
 
 ## Night Express
@@ -69,7 +69,7 @@ export const dlData = { topics: [espionage, research] };
 
 ## 完全なパスから探す
 
-現在の公開型に沿った索引で、未使用項目も含みます。リンク先が主説明で、ページごとの違いは各モジュールから参照します。`<locale>` は zh・en など実コードに置き換えます。記事 frontmatter は別記し、site.config に混ぜません。
+現在の公開型に沿った索引で、未使用項目も含みます。リンク先が主説明で、ページごとの違いは各モジュールから参照します。`<locale>` は zh-hant・en など実コードに置き換えます。記事 frontmatter は別記し、site.config に混ぜません。
 
 | 完全パス                                                             | 参照先                                                                       |
 | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |

@@ -27,7 +27,7 @@ url: 'https://blog.example.com',
 
 ### 檢查有沒有舊的環境覆寫
 
-如果專案 `.env`、適用的 `.env.*` 檔案或託管建置環境中設定了 `PUBLIC_SITE_URL`，它優先于設定檔案。只改 site.url 但結果仍是舊網域時，應同時檢查這些位置。一般 dev 使用 development 模式，一般 build 使用 production 模式；自訂 `--mode` 時還會讀取對應模式設定，不能只檢查 `.env`。
+如果專案 `.env`、適用的 `.env.*` 檔案或託管建置環境中設定了 `PUBLIC_SITE_URL`，它優先於設定檔案。只改 site.url 但結果仍是舊網域時，應同時檢查這些位置。一般 dev 使用 development 模式，一般 build 使用 production 模式；自訂 `--mode` 時還會讀取對應模式設定，不能只檢查 `.env`。
 
 不需要環境覆寫就移除對應變數，統一使用 site.url；需要區分環境時，在各自建置環境設定正確值。修改後重新建置，不能只在舊產物裡手動改一個連結。
 
@@ -50,9 +50,9 @@ url: 'https://blog.example.com',
 
 原圖不一定放在 originals：放在文章旁邊或 public 中的原檔案也要提交。圖片準備細節見[給文章和碎片添加圖片](/zh-hant/blog/starter-guide-images/)。
 
-一般 dev、build 和 doctor（包含 CI）會自動補齊缺少、過期或損壞的衍生圖片，並重用正確的既有檔案。原圖缺失、無效圖片或不安全路徑仍會報錯。明確執行的 `prepare-covers --check` 與設定同步只驗證、不修復。將原圖及整個 `src/assets/blog/covers/` 提交到 Git 可以重用產物，不依賴部署平台保留圖片快取。
+一般 dev、build 和 doctor（包含 CI）會自動補齊缺少、過期或損壞的衍生圖片，並重用正確的既有檔案。原圖缺失、無效圖片或不安全路徑仍會報錯。明確執行的 `prepare-covers --check` 與設定同步只驗證、不修復。將原圖及整個 `src/assets/blog/covers/` 提交到 Git 可以重用產物，不依賴部署平臺保留圖片快取。
 
-基于 Git 建置的部署不需要提交 node_modules、`.astro` 或 dist；平臺會安裝相依並生成產物。不要把本機的相依目錄作為靜態網站上傳。環境檔案若沒有進入儲存庫，在平臺上設定需要的環境變數；PUBLIC_ 變數用於公開網站資訊，不適合存放私密憑據。
+基於 Git 建置的部署不需要提交 node_modules、`.astro` 或 dist；平臺會安裝相依並生成產物。不要把本機的相依目錄作為靜態網站上傳。環境檔案若沒有進入儲存庫，在平臺上設定需要的環境變數；PUBLIC_ 變數用於公開網站資訊，不適合存放私密憑據。
 
 ## 3. 本機檢查並預覽真正的建置結果
 
@@ -120,21 +120,21 @@ canonical 只是頁面中繼資訊，不是瀏覽重新導向。主題中的 sit
 
 主題預設整合這些靜態輸出，不需要再安裝一套相同集成：
 
-| 地址範例                                       | 用途                                                 |
-| ---------------------------------------------- | ---------------------------------------------------- |
-| `/robots.txt`                                  | 提供抓取規則及 sitemap 地址，不是存取權限控制        |
-| `/sitemap-index.xml`                           | 網站地圖入口，連結應使用正式網域                     |
-| `/zh/rss.xml`                                  | 中文文章訂閱，其他啟用語言替換 zh                    |
-| `/llms.txt`                                    | AI 可讀內容總索引                                    |
-| `/zh/llms.txt`、`/zh/llms-full.txt`            | 該語言有導出內容時的索引與全文合集                   |
-| `/zh/blog/my-first-post/index.md`              | 對應公開文章的 Markdown 輸出，範例 slug 換成真實文章 |
-| `/zh/fragments/index.md`、`/zh/about/index.md` | 對應頁面啟用且符合導出條件時的公開內容               |
+| 地址範例                                                 | 用途                                                 |
+| -------------------------------------------------------- | ---------------------------------------------------- |
+| `/robots.txt`                                            | 提供抓取規則及 sitemap 地址，不是存取權限控制        |
+| `/sitemap-index.xml`                                     | 網站地圖入口，連結應使用正式網域                     |
+| `/zh-hant/rss.xml`                                       | 中文文章訂閱，其他啟用語言替換 zh-hant               |
+| `/llms.txt`                                              | AI 可讀內容總索引                                    |
+| `/zh-hant/llms.txt`、`/zh-hant/llms-full.txt`            | 該語言有導出內容時的索引與全文合集                   |
+| `/zh-hant/blog/my-first-post/index.md`                   | 對應公開文章的 Markdown 輸出，範例 slug 換成真實文章 |
+| `/zh-hant/fragments/index.md`、`/zh-hant/about/index.md` | 對應頁面啟用且符合導出條件時的公開內容               |
 
 文章 sitemap 更新日期使用 updatedDate，未填時使用 pubDate，不會每次建置偽造新日期。關閉的語言／頁面不應期待有對應公開導出；文章搜尋的 search: false 不等於文章私密，也不會自動禁止其他公開輸出。
 
 AI 導出包含公開文章、啟用的 Fragments 和 About 內容；評論和裝飾工具介面不在導出內文中。實際 noindex 頁面或站外 canonical 頁面不納入導出，用戶自有檔案與生成路徑衝突時會停止建置，不會直接覆寫。導出檔案和發現連結隨重新建置更新，需要一起部署。
 
-這些中繼資訊與文字輸出有助于發現和讀取，不保證搜尋引擎收錄、AI 引用或流量增長。
+這些中繼資訊與文字輸出有助於發現和讀取，不保證搜尋引擎收錄、AI 引用或流量增長。
 
 ### 託管回應標頭的區別
 
@@ -162,9 +162,9 @@ notes 支援 Markdown，links 每項填寫 label 和 href。連結應為可公�
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容是作者自己的学习笔记。',
+        notes: '中文內容是作者自己的學習筆記。',
         links: [],
       },
     },
@@ -172,7 +172,7 @@ i18n: {
 },
 ```
 
-省略某個欄位繼承全域值；notes: '' 或 links: [] 明確隱藏對應部分。補充說明會進入相關索引、全文合集和單篇 Markdown，填寫前確認愿意公開，修改後重新建置。
+省略某個欄位繼承全域值；notes: '' 或 links: [] 明確隱藏對應部分。補充說明會進入相關索引、全文合集和單篇 Markdown，填寫前確認願意公開，修改後重新建置。
 
 ## 8. 依需求啟用 GA4 瀏覽統計
 

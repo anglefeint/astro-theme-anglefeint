@@ -4,7 +4,7 @@ title: 'Referencia de configuración: sitio, navegación, redes y pie'
 subtitle: 'Identidad global y componentes públicos compartidos'
 description: 'Tipos, valores, entorno y límites de site, social, navegación y footer.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -74,13 +74,13 @@ Sin array nav público, orden ni elementos personalizados. La cabecera se compon
 | Marca                   | site.title / entorno; enlaza al inicio del idioma actual                                         |
 | Inicio, Blog            | Entradas estándar siempre presentes. Etiquetas messages.nav.home / blog; texto no cambia destino |
 | About                   | theme.enableAboutPage, boolean true. theme: { enableAboutPage: false } quita página y entrada    |
-| Decoder bajo Frontier   | theme.enableDecoderPage, boolean true. Etiqueta fija Decoder Lab                                 |
+| Decoder bajo Frontier   | theme.enableDecoderPage (boolean, true) · messages.nav.decoder                                   |
 | Fragments bajo Frontier | theme.fragments.enabled, boolean false. Etiqueta messages.fragments.title                        |
 | Contacto bajo Frontier  | Con About activo; messages.about.contact y /about/#contact del idioma. Independiente de Decoder  |
 | Búsqueda                | theme.search.enabled, boolean true. Consulta [búsqueda](/es/blog/config-search/#enabled)         |
 | Idioma y estado         | Idiomas activos, meta.label y textos estáticos de abajo. No son listas de enlaces arbitrarios    |
 
-Frontier es fijo; solo se omite sin hijos. messages.decoderPage.fullTool afecta página completa y enlace del pie, no Decoder Lab fijo de cabecera.
+Edita los textos del encabezado en el JSON del idioma mediante `messages.nav.menu`, `messages.nav.frontier`, `messages.nav.decoder`, `messages.nav.dlData`.
 
 Para idiomas/URLs consulta [límites de idiomas](/es/blog/config-languages/#content-and-seo). About, Fragments y Decoder conservan sus diccionarios. Etiquetas vacías no desactivan navegación y pueden dejar botones confusos o destinos retenidos.
 
@@ -92,17 +92,17 @@ Hasta 720px de ancho, la cabecera muestra Menú y búsqueda. El panel enumera di
 
 ### Siete textos de cabecera y pie
 
-Prefijo `i18n.locales.<locale>.messages`. Strings opcionales con textos integrados/respaldo. Solo chino simplificado / inglés. Condicionales a existencia de zona. Texto plano, no Markdown/HTML arbitrario.
+Prefijo `i18n.locales.<locale>.messages`. Strings opcionales con textos integrados/respaldo. Solo chino tradicional / inglés. Condicionales a existencia de zona. Texto plano, no Markdown/HTML arbitrario.
 
-| Campo relativo     | Predeterminado chino simplificado / inglés | Función y límites                                         | Ejemplo               |
-| ------------------ | ------------------------------------------ | --------------------------------------------------------- | --------------------- |
-| `nav.home`         | 首页 / Home                                | Texto de inicio, no cambia ruta                           | `"Inicio"`            |
-| `nav.blog`         | 博客 / Blog                                | Texto de blog, no cambia ruta                             | `"Entradas"`          |
-| `nav.about`        | 关于 / About                               | Texto de About, usado también para reabrir ventana        | `"Sobre mí"`          |
-| `nav.status`       | system: online / system: online            | Estado estático; no vigila redes, APIs ni servicios       | `"Sistema conectado"` |
-| `nav.statusAria`   | 系统状态 / System status                   | Nombre accesible del estado, no control de monitorización | `"Estado del sitio"`  |
-| `footer.theme`     | 主题： / Theme by                          | Prefijo de crédito; enlace/nombre Anglefeint fijos        | `"Tema de"`           |
-| `footer.builtWith` | 构建工具： / Built with                    | Prefijo de crédito Astro; enlace/nombre fijos             | `"Creado con"`        |
+| Campo relativo     | Predeterminado chino tradicional / inglés | Función y límites                                         | Ejemplo               |
+| ------------------ | ----------------------------------------- | --------------------------------------------------------- | --------------------- |
+| `nav.home`         | 首頁 / Home                               | Texto de inicio, no cambia ruta                           | `"Inicio"`            |
+| `nav.blog`         | 博客 / Blog                               | Texto de blog, no cambia ruta                             | `"Entradas"`          |
+| `nav.about`        | 關於 / About                              | Texto de About, usado también para reabrir ventana        | `"Sobre mí"`          |
+| `nav.status`       | system: online / system: online           | Estado estático; no vigila redes, APIs ni servicios       | `"Sistema conectado"` |
+| `nav.statusAria`   | 系統狀態 / System status                  | Nombre accesible del estado, no control de monitorización | `"Estado del sitio"`  |
+| `footer.theme`     | 佈景主題： / Theme by                     | Prefijo de crédito; enlace/nombre Anglefeint fijos        | `"Tema de"`           |
+| `footer.builtWith` | 建置工具： / Built with                   | Prefijo de crédito Astro; enlace/nombre fijos             | `"Creado con"`        |
 
 messages.langLabel nombra el control; opciones usan meta.label. Consulta [textos de idioma](/es/blog/config-languages/#common-messages). Contacto y Fragments reutilizan sus mensajes, sin nuevos nav.
 
@@ -220,7 +220,7 @@ i18n: {
 
 ## Sin uso actual: messages.siteTitle
 
-Ruta `i18n.locales.<locale>.messages.siteTitle`. String opcional; chino simplificado/inglés tienen 'Angle Feint'. Inicio e identidad estándar no lo leen: sin uso actual. siteTitle: 'Mi blog' no los renombra.
+Ruta `i18n.locales.<locale>.messages.siteTitle`. String opcional; chino tradicional/inglés tienen 'Angle Feint'. Inicio e identidad estándar no lo leen: sin uso actual. siteTitle: 'Mi blog' no los renombra.
 
 Usa `i18n.locales.<locale>.site.homeTitle` para título visible y site.title superior para marca. Consulta [inicio](/es/blog/config-home/#home-title) e [identidad](#identity). No necesitas este campo conservado para renombrar.
 

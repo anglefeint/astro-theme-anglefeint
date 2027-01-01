@@ -41,7 +41,7 @@ export const theme = {
 
 | 位置                                                           | 型別 / 預設值                                      | 狀態、作用與限制                                                                                                | 範例          |
 | -------------------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------- |
-| `src/content/blog/<locale>/some-post.md` 的 frontmatter.search | boolean，可省略 / schema 未設定，文章布局預設 true | 條件生效：全域搜尋開啟時決定是否輸出該篇索引根標記；false 不影響列表、相關文章、RSS、機器閱讀出口或公開文章地址 | search: false |
+| `src/content/blog/<locale>/some-post.md` 的 frontmatter.search | boolean，可省略 / schema 未設定，文章佈局預設 true | 條件生效：全域搜尋開啟時決定是否輸出該篇索引根標記；false 不影響列表、相關文章、RSS、機器閱讀出口或公開文章地址 | search: false |
 
 只排除這篇文章的站內搜尋收錄，可以在已有 frontmatter 中添加：
 
@@ -53,7 +53,7 @@ search: false
 
 ### 哪些內容進入索引？
 
-標準文章布局在全域與單篇開關同時允許時輸出 data-anglefeint-search 根標記。目前明確標記的內文區域包含文章標題、可見副標題和內文。當 `subtitle` 與實際顯示的上下文相同時，頁面只在上下文行顯示這段文字，Pagefind 也只索引一次。其他上下文沒有獨立的索引欄位。
+標準文章佈局在全域與單篇開關同時允許時輸出 data-anglefeint-search 根標記。目前明確標記的內文區域包含文章標題、可見副標題和內文。當 `subtitle` 與實際顯示的上下文相同時，頁面只在上下文行顯示這段文字，Pagefind 也只索引一次。其他上下文沒有獨立的索引欄位。
 
 導覽、播放器、頁尾、評論和相關文章不作為文章內文一起收錄。frontmatter.description 不是此搜尋 UI 直接使用的結果摘要，標籤也不是可設定的搜尋過濾器；搜尋結果使用 Pagefind 返回的標題中繼資料與內文摘要。只出現在圖片像素、影片或音頻中的文字不會被主題做 OCR 或轉寫。
 
@@ -65,18 +65,18 @@ search: false
 
 完整前綴是 `i18n.locales.<locale>.messages.search.`。以下均為可省略的 string，預設取內建目前語言文字與語言回退鏈。表中只列中文 / 英文預設值；每行範例是欄位值。所有欄位條件生效：搜尋入口存在且對應介面或狀態出現時使用。
 
-| 欄位          | 簡體中文 / 英文預設值                                                                   | 作用、限制與佔位符                                                                   | 範例值                       |
+| 欄位          | 繁體中文 / 英文預設值                                                                   | 作用、限制與佔位符                                                                   | 範例值                       |
 | ------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------- |
 | `label`       | 搜索 / Search                                                                           | 搜尋入口按鈕的無障礙名稱、提示及彈窗標題；不是要搜尋的關鍵字                         | `"搜索文章"`                 |
-| `close`       | 关闭搜索 / Close search                                                                 | 關閉按鈕的無障礙名稱和提示；可見 esc 提示及圖標由實作固定                            | `"關閉搜索"`                 |
+| `close`       | 關閉搜尋 / Close search                                                                 | 關閉按鈕的無障礙名稱和提示；可見 esc 提示及圖標由實作固定                            | `"關閉搜索"`                 |
 | `placeholder` | 搜索全站… / Search this site…                                                           | 搜尋框佔位文字及其無障礙標籤；不預填關鍵字                                           | `"輸入文章關鍵詞"`           |
-| `hint`        | 在当前语言中搜索正文、网址或编号。 / Search by text, URL or ID in the current language. | 正式環境環境中沒有輸入關鍵字時的提示                                                 | `"搜索當前語言的文章。"`     |
+| `hint`        | 在目前語言中搜尋內文、網址或編號。 / Search by text, URL or ID in the current language. | 正式環境環境中沒有輸入關鍵字時的提示                                                 | `"搜索當前語言的文章。"`     |
 | `loading`     | 正在搜索… / Searching…                                                                  | 正在檢索或準備檢索的提示，不改變延遲與資源載入策略                                   | `"正在查找…"`                |
-| `empty`       | 没有找到匹配的内容。 / No matches.                                                      | 沒有結果的提示；目前語言沒有索引時也可能顯示它                                       | `"沒有找到相關文章。"`       |
-| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                       | 索引清單、搜尋模組或結果詳情載入失敗的提示；不用於生成建置錯誤                       | `"搜索暫時不可用，請重試。"` |
-| `retry`       | 重试 / Retry                                                                            | 失敗狀態的重試按鈕文字；點選會重試載入搜尋引擎，不會在瀏覽器重建索引                 | `"重新載入"`                 |
-| `more`        | 加载更多 / Load more                                                                    | 還有未顯示結果時的繼續載入按鈕；不改變每批數量                                       | `"更多結果"`                 |
-| `results`     | 找到 {count} 条结果 / {count} results                                                   | 有結果時的數量提示；保留字面佔位符 {count}，腳本替換第一個該佔位符，不是已顯示卡片數 | `"共找到 {count} 篇文章"`    |
+| `empty`       | 查無結果。 / No matches.                                                                | 沒有結果的提示；目前語言沒有索引時也可能顯示它                                       | `"沒有找到相關文章。"`       |
+| `error`       | 無法載入搜尋，請再試一次。 / Search could not load. Please try again.                   | 索引清單、搜尋模組或結果詳情載入失敗的提示；不用於生成建置錯誤                       | `"搜索暫時不可用，請重試。"` |
+| `retry`       | 重試 / Retry                                                                            | 失敗狀態的重試按鈕文字；點選會重試載入搜尋引擎，不會在瀏覽器重建索引                 | `"重新載入"`                 |
+| `more`        | 載入更多 / Load more                                                                    | 還有未顯示結果時的繼續載入按鈕；不改變每批數量                                       | `"更多結果"`                 |
+| `results`     | 找到 {count} 筆結果 / {count} results                                                   | 有結果時的數量提示；保留字面佔位符 {count}，腳本替換第一個該佔位符，不是已顯示卡片數 | `"共找到 {count} 篇文章"`    |
 
 文字按文字輸出，不執行設定裡的 HTML。空字串會覆寫文字，不會隱藏相應按鈕；錯誤使用空字串還可能讓控制項失去清楚的無障礙名稱。results 的 {count} 不會自動附加到你自訂的句子中，想顯示數字就保留一次佔位符。
 
@@ -142,15 +142,15 @@ preview 使用建置產物；編輯文章、語言中繼資料、單篇收錄開
 | ------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | theme.tags.enabled                                | boolean / true                              | 標籤入口與標準標籤頁；如 theme: { tags: { enabled: false } }。關閉不刪除文章 tags，也不關閉站內全文搜尋  | [標籤開關](/zh-hant/blog/config-blog-list/#tags-enabled)   |
 | 文章 frontmatter.tags                             | string[]，可省略 / 未設定                   | 用於標籤歸檔與頁面標籤顯示；例值 ['Astro', '隨筆']。不參與目前「相關文章」的相關度計算，也不是搜尋白名單 | [文章欄位](/zh-hant/blog/config-article/#frontmatter)      |
-| `i18n.locales.<locale>.messages.blog.related`     | string / 內建目前語言，簡體中文與英文見下表 | 文章底部相關文章標題，只改文字；例值 '繼續閱讀'                                                          | [文章文字](/zh-hant/blog/config-article/#article-messages) |
-| `i18n.locales.<locale>.messages.blog.relatedAria` | string / 內建目前語言，簡體中文與英文見下表 | 相關文章區域無障礙名稱；例值 '其他文章'                                                                  | [文章文字](/zh-hant/blog/config-article/#article-messages) |
+| `i18n.locales.<locale>.messages.blog.related`     | string / 內建目前語言，繁體中文與英文見下表 | 文章底部相關文章標題，只改文字；例值 '繼續閱讀'                                                          | [文章文字](/zh-hant/blog/config-article/#article-messages) |
+| `i18n.locales.<locale>.messages.blog.relatedAria` | string / 內建目前語言，繁體中文與英文見下表 | 相關文章區域無障礙名稱；例值 '其他文章'                                                                  | [文章文字](/zh-hant/blog/config-article/#article-messages) |
 
 相關文章實際選取目前語言中排除自身後的最新三篇，不依據共同標籤、canonicalTopic 或內容相似度。沒有獨立 relatedCount、相關文章開關或手動推薦名單的 site.config 欄位；沒有其他文章時不顯示該區域。search: false 的文章仍可能被推薦。
 
-| 文字                      | 簡體中文 / 英文預設值    |
+| 文字                      | 繁體中文 / 英文預設值    |
 | ------------------------- | ------------------------ |
-| messages.blog.related     | 相关文章 / Related       |
-| messages.blog.relatedAria | 相关文章 / Related posts |
+| messages.blog.related     | 相關文章 / Related       |
+| messages.blog.relatedAria | 相關文章 / Related posts |
 
 <a id="public-outputs"></a>
 
