@@ -4,7 +4,7 @@ title: '設定字典：語言啟停、地址、介面翻譯和回退'
 subtitle: '語言登記、預設語言、頁面地址與不同內容的回退規則。'
 description: '以實際程式碼說明 i18n 欄位的型別、預設值、啟停規則、首頁前綴、介面翻譯、回退鏈及內容和 SEO 邊界。'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -16,19 +16,19 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## i18n.defaultLocale 與 i18n.locales
 
-| 完整路徑                | 型別 / 主題預設值                                             | 狀態、作用與限制                                                                                                                                            | 範例                                                 |
-| ----------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| i18n.defaultLocale      | string / 'en'                                                 | 生效：決定根首頁採用或跳轉到的語言、必要回退和預設語言連結。空字串在正規化時回退 en；不會自動從瀏覽器語言判斷。預設語言始終啟用，不能靠 enabled: false 關閉 | i18n: { defaultLocale: 'zh-hant' }                   |
-| i18n.locales            | Record<string, LocaleConfig> / 下表八種內建語言               | `src/settings/locales/index.ts` 中的 `locales` 決定發布語言和選單順序。移除某個鍵即可停用該語言，保留 JSON 和文章可隨時恢復。                               | `locales: { en, fr }`                                |
-| `i18n.locales.<locale>` | LocaleConfig，可部分覆寫 / 內建語言已有設定，新代碼無原有設定 | 生效：包含 meta、site、messages、about、aiReadableContent。省略欄位使用合併及回退規則；不能用空物件清除已有語言                                             | locales: { 'zh-hant': { meta: { enabled: false } } } |
+| 完整路徑                | 型別 / 主題預設值                                             | 狀態、作用與限制                                                                                                                                            | 範例                                 |
+| ----------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| i18n.defaultLocale      | string / 'en'                                                 | 生效：決定根首頁採用或跳轉到的語言、必要回退和預設語言連結。空字串在正規化時回退 en；不會自動從瀏覽器語言判斷。預設語言始終啟用，不能靠 enabled: false 關閉 | defaultLocale: 'zh-hant'             |
+| i18n.locales            | Record<string, LocaleConfig> / `{ en }`                       | `src/settings/locales/index.ts` 中的 `locales` 決定發布語言和選單順序。移除某個鍵即可停用該語言，保留 JSON 和文章可隨時恢復。                               | `locales: { en, fr }`                |
+| `i18n.locales.<locale>` | LocaleConfig，可部分覆寫 / 內建語言已有設定，新代碼無原有設定 | 生效：包含 meta、site、messages、about、aiReadableContent。省略欄位使用合併及回退規則；不能用空物件清除已有語言                                             | `locales: { en, 'zh-hant': zhHant }` |
 
 語言鍵不等於選單名稱或 hreflang。實作不會自動把 EN 轉成 en，或將 zh-Hant 目錄變成 zh-hant；建議目錄、設定和生成指令統一使用小寫代碼，例如 en、pt-br、zh-hant。內容專案產生工具接受兩至三位字母、可帶一個連字號分段的代碼；執行時語言正規化不是完整的語言代碼或路徑合法性驗證器，不要填寫路徑或任意標點。
 
-預設語言如果沒有登記，正規化會補入一個以代碼為 label 的設定；這不能代替準備對應內容和翻譯。修改 defaultLocale 不會把已有檔案移動到新語言目錄。
+若 `locales` 為空或未列出 `defaultLocale`，建置會失敗。移除預設語言前，請先改選另一個已註冊的語言。原有檔案會保留。
 
 ### 內建語言的實際預設值
 
-下面是未覆寫設定時的有效中繼資料：八種語言都啟用，預設語言 en 的回退為空，其他語言回退 en。順序沿用設定物件登記順序，不按 meta.label 排序；也沒有單獨的語言選單排序欄位。
+Starter 依選單順序註冊下列八種語言。若省略 `i18n.locales`，主題只註冊 `en`。提供清單時，主題以該清單取代原有的語言清單。
 
 | 代碼      | meta.label         | meta.hreflang | meta.ogLocale | 有效 enabled | 有效 fallback |
 | --------- | ------------------ | ------------- | ------------- | ------------ | ------------- |
@@ -163,52 +163,35 @@ hreflang 和 ogLocale 是不同欄位，不要用它們替代語言鍵。填寫�
 
 ### 只保留中文頁面
 
-```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'always' },
-  locales: {
-    'zh-hant': { meta: { enabled: true, label: '中文' } },
-    en: { meta: { enabled: false } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-  },
-},
-```
+若只發布繁體中文，在 `locales` 中只保留 `zh-hant` 並將它設為預設語言。其他語言的 JSON 和文章可以保留，日後再啟用。
 
-預設語言 zh-hant 無法被關閉；關閉英文頁面後，其登記設定仍可以參與回退。若想使用根路徑首頁，把此範例中的 always 改成 never，文章仍在 /zh-hant/blog/.../。
+```ts
+import zhHant from './zh-hant.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant } };
+```
 
 ### 添加法語，並補自己的介面文字
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['zh-hant', 'en'],
-      },
-      site: {
-        homeTitle: 'Mon blog',
-        hero: 'Mes projets et mes notes.',
-      },
-      messages: {
-        langLabel: 'Langue',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+在 `src/settings/locales/` 將 `en.json` 複製為 `fr.json`。翻譯文字，並在既有的 `meta` 物件中更新下列欄位。保留其他區段。
+
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
 ```
 
-這個例子只補了幾項法語，不是完整法語語言包。還需要在 src/content/blog/fr/ 發佈文章；碎片則放 src/content/fragments/fr/。專案產生工具預設按已啟用語言生成佔位檔案，不會自動翻譯內文。
+在 `index.ts` 加入匯入語句，並在現有清單末尾加上 `fr`。下例以 Starter 的八種語言為例。請保留自己的預設語言、順序與其他設定。
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
+```
+
+介面採用 `fr.json` 的翻譯。法語文章放在 `src/content/blog/fr/`，短文放在 `src/content/fragments/fr/`。建立指令會為已啟用的語言產生草稿，內文需自行翻譯。
 
 <a id="content-and-seo"></a>
 

@@ -4,7 +4,7 @@ title: '사용 가이드 7: 더 많은 언어의 독자 맞이하기'
 subtitle: '언어와 홈 주소를 선택하고 현지화 문구를 작성한 뒤 글과 Fragments의 번역을 추가합니다.'
 description: '실제 설정을 기준으로 언어 활성화·비활성화, 기본 언어, 홈 라우트, 대체 동작, 새 언어 추가와 글·Fragments의 다국어 연결을 설명합니다.'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -37,12 +37,7 @@ export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en
 
 `src/settings/locales/index.ts` 의 `locales` 에서 공개 언어와 메뉴 순서를 정합니다. 키를 제거하면 해당 언어의 공개가 중단됩니다. JSON과 글은 그대로 두면 다시 사용할 수 있습니다. `src/settings/locales/index.ts` → `defaultLocale` 에 등록된 언어 코드를 지정하세요.
 
-프랑스어를 추가하려면 en.json을 fr.json으로 복사하고 메타데이터와 번역을 수정하세요. fr을 가져와 `locales` 에 추가하세요. 누락된 필드는 테마나 대체 언어에서 가져옵니다.
-
-```ts
-import fr from './fr.json';
-export const i18n = { defaultLocale: 'en', locales: { en, fr } };
-```
+기존 언어를 유지하면서 프랑스어를 추가하는 방법은 5절을 참고하세요.
 
 언어를 끄면 테마 언어 입구와 해당 표준 페이지 생성을 중단하지만 디렉터리의 글 파일은 삭제하지 않습니다. 다시 켜면 남아 있는 콘텐츠를 다시 생성할 수 있습니다. 언어 코드를 바꾸면 표시 이름만이 아니라 디렉터리와 주소도 바뀌므로 기존 사이트는 이전 링크를 직접 처리해야 합니다.
 
@@ -51,10 +46,7 @@ export const i18n = { defaultLocale: 'en', locales: { en, fr } };
 기존 `i18n`에 `routing`을 추가하거나 수정하세요.
 
 ```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'never' },
-},
+routing: { defaultLocalePrefix: 'never' },
 ```
 
 기본 언어가 zh-hant인 예시입니다.
@@ -70,31 +62,17 @@ i18n: {
 
 ## 3. 언어별 홈과 UI 문구 작성하기
 
-해당 언어 아래에 문구를 설정하세요.
+`zh-hant.json`에서 해당 필드만 수정하세요. 다른 언어도 같은 방법으로 수정할 수 있습니다.
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': {
-      meta: { label: '繁體中文' },
-      site: {
-        homeTitle: '小林的數字花園',
-        hero: '記錄開發、閱讀和生活。',
-      },
-      messages: {
-        siteDescription: '小林的個人博客，分享項目和學習筆記。',
-        nav: { home: '首頁', blog: '文章', about: '關於我' },
-      },
-    },
-    en: {
-      site: {
-        homeTitle: "Lin's Digital Garden",
-        hero: 'Notes on code, books and everyday life.',
-      },
-      messages: { siteDescription: 'Projects and learning notes by Lin.' },
-    },
-  },
-},
+```json
+{
+  "meta": { "label": "繁體中文" },
+  "site": { "homeTitle": "小林的數位花園", "hero": "分享開發筆記與閱讀心得。" },
+  "messages": {
+    "siteDescription": "小林的個人部落格，記錄專案與學習心得。",
+    "nav": { "home": "首頁", "blog": "文章", "about": "關於我" }
+  }
+}
 ```
 
 - `meta.label`은 언어 메뉴 이름입니다. “繁體中文”을 “中文”으로 바꿔도 코드 zh-hant나 URL을 바꾸지 않습니다.
@@ -111,12 +89,10 @@ i18n: {
 
 `meta.fallback`은 설정 대체 언어를 선택합니다. 중국어 번체 설정이 없을 때 영어를 참고하려면 다음을 합칠 수 있습니다.
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': { meta: { fallback: ['en'] } },
-  },
-},
+`zh-hant.json` → `meta`
+
+```json
+{ "fallback": ["en"] }
 ```
 
 en은 프로젝트 언어 설정에 존재해야 합니다. 비기본 언어의 필수 대체 연결에는 기본 언어가 추가됩니다. 자기 자신, 중복 항목, 없는 언어는 걸러집니다. 배열은 전체를 대체하므로 여러 대체 언어의 순서는 한 번에 모두 쓰세요.
@@ -137,30 +113,23 @@ en은 프로젝트 언어 설정에 존재해야 합니다. 비기본 언어의 
 
 ## 5. 새 언어 추가하기
 
-예를 들어 프랑스어는 기존 locales에 fr을 추가하고 앞서 켜거나 끈 언어 설정은 유지하세요.
+`src/settings/locales/`에서 `en.json`을 `fr.json`으로 복사하세요. 문구를 번역하고 기존 `meta`의 아래 필드를 수정하세요. 나머지 항목은 유지하세요.
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['en'],
-      },
-      site: {
-        homeTitle: 'Le jardin de Lin',
-        hero: 'Notes de lecture et projets.',
-      },
-      messages: {
-        siteDescription: 'Le blog personnel de Lin.',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
+```
+
+`index.ts`에 import 문을 추가하고 기존 목록 끝에 `fr`을 넣으세요. 아래 예시는 Starter의 여덟 언어를 기준으로 합니다. 현재 기본 언어와 순서, 다른 설정을 유지하세요.
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
 ```
 
 fr은 디렉터리와 라우트 코드입니다. 표준 소문자 코드를 권장합니다. 생성 명령은 `fr`, `pt-br`, `zh-hant`처럼 두세 글자와 선택적인 하이픈 접미사 하나를 받으며 경로나 공백은 안 됩니다. 예시는 기존 기본 언어를 유지하며 프랑스어를 자동으로 기본 언어로 바꾸지 않습니다.

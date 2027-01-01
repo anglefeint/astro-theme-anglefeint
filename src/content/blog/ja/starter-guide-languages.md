@@ -4,7 +4,7 @@ title: 'ユーザーガイド7：より多くの言語の読者に届ける'
 subtitle: '言語とホーム URL を選び、ローカライズした文面と記事・Fragments の翻訳を追加します。'
 description: '言語の有効・無効、既定言語、ホームのルート、フォールバック、新言語、記事と Fragments の翻訳の対応を実際の設定で説明します。'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -37,12 +37,7 @@ export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en
 
 `src/settings/locales/index.ts` の `locales` で公開言語とメニューの順序を決めます。キーを削除すると、その言語の公開が止まります。JSON と記事を残せば再公開できます。 `src/settings/locales/index.ts` → `defaultLocale` には登録済みの言語コードを指定します。
 
-フランス語を追加するには en.json を fr.json にコピーし、メタデータと訳文を編集します。fr をインポートして `locales` に追加します。不足する項目はテーマや代替言語から補われます。
-
-```ts
-import fr from './fr.json';
-export const i18n = { defaultLocale: 'en', locales: { en, fr } };
-```
+既存の言語を残してフランス語を追加する手順は第5節を参照してください。
 
 無効化すると言語入口と標準ページの生成を止めますが、記事ファイルは削除しません。再有効化すれば残した内容を再生成できます。コードの変更は表示名だけでなくディレクトリと URL の変更になり、旧リンクは自分で処理する必要があります。
 
@@ -51,10 +46,7 @@ export const i18n = { defaultLocale: 'en', locales: { en, fr } };
 既存の `i18n` に `routing` を追加・編集します。
 
 ```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'never' },
-},
+routing: { defaultLocalePrefix: 'never' },
 ```
 
 既定言語を zh-hant にした例です。
@@ -70,31 +62,17 @@ i18n: {
 
 ## 3. 言語ごとのホームと UI を設定する
 
-対応する言語に自分の文面を指定します。例：
+`zh-hant.json` の該当項目を編集し、他の部分は残します。他の言語でも手順は同じです。
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': {
-      meta: { label: '繁體中文' },
-      site: {
-        homeTitle: '小林的數字花園',
-        hero: '記錄開發、閱讀和生活。',
-      },
-      messages: {
-        siteDescription: '小林的個人博客，分享項目和學習筆記。',
-        nav: { home: '首頁', blog: '文章', about: '關於我' },
-      },
-    },
-    en: {
-      site: {
-        homeTitle: "Lin's Digital Garden",
-        hero: 'Notes on code, books and everyday life.',
-      },
-      messages: { siteDescription: 'Projects and learning notes by Lin.' },
-    },
-  },
-},
+```json
+{
+  "meta": { "label": "繁體中文" },
+  "site": { "homeTitle": "小林的數位花園", "hero": "分享開發筆記與閱讀心得。" },
+  "messages": {
+    "siteDescription": "小林的個人部落格，記錄專案與學習心得。",
+    "nav": { "home": "首頁", "blog": "文章", "about": "關於我" }
+  }
+}
 ```
 
 - `meta.label` は言語メニュー名です。「繁體中文」を「中文」に変えてもコード zh-hant や URL は変わりません。
@@ -111,12 +89,10 @@ i18n: {
 
 `meta.fallback` は設定の参照言語を選びます。繁体中国語に不足があれば英語を参照する例です。
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': { meta: { fallback: ['en'] } },
-  },
-},
+`zh-hant.json` → `meta`
+
+```json
+{ "fallback": ["en"] }
 ```
 
 en は言語設定に存在する必要があります。非既定言語の必要なチェーンには既定言語を追加し、自分自身、重複、存在しない言語は除外します。配列は全置換なので、複数の参照言語は希望順にまとめて指定してください。
@@ -137,30 +113,23 @@ en は言語設定に存在する必要があります。非既定言語の必�
 
 ## 5. 新しい言語を加える
 
-フランス語なら既存 locales に fr を加え、他言語の有効・無効設定を残します。
+`src/settings/locales/` で `en.json` を `fr.json` にコピーします。文章を翻訳し、既存の `meta` の次の項目を更新します。他の項目は残します。
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['en'],
-      },
-      site: {
-        homeTitle: 'Le jardin de Lin',
-        hero: 'Notes de lecture et projets.',
-      },
-      messages: {
-        siteDescription: 'Le blog personnel de Lin.',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
+```
+
+`index.ts` に import 文を追加し、既存のリストの末尾に `fr` を加えます。次の例は Starter の8言語を前提としています。自分の既定言語、順序、その他の設定を維持してください。
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
 ```
 
 fr はディレクトリとルートのコードです。標準的な小文字を推奨します。作成コマンドは2–3英文字と任意のハイフン接尾辞1つに対応し、例は `fr`・`pt-br`・`zh-hant` です。パスや空白は使えません。例は既存の既定言語を維持し、フランス語を自動で既定にしません。

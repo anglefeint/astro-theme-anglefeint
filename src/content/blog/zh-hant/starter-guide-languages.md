@@ -4,7 +4,7 @@ title: '使用指南 7：讓更多語言的讀者使用部落格'
 subtitle: '選擇語言、調整首頁地址、填寫在地化文字，再為文章和碎片補上譯文。'
 description: '依實際設定解釋語言啟停、預設語言、首頁路由、回退行為、新語言整合及文章和碎片的多語言關聯。'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -37,12 +37,7 @@ export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en
 
 `src/settings/locales/index.ts` 中的 `locales` 決定發布語言和選單順序。移除某個鍵即可停用該語言，保留 JSON 和文章可隨時恢復。 將 `src/settings/locales/index.ts` → `defaultLocale` 設為已註冊的語言代碼。
 
-新增法語時，將 en.json 複製為 fr.json，修改中繼資料並翻譯文字。匯入 fr 並加入 `locales`。缺少的欄位由主題或備援語言補齊。
-
-```ts
-import fr from './fr.json';
-export const i18n = { defaultLocale: 'en', locales: { en, fr } };
-```
+第 5 節示範如何新增法語並保留現有語言。
 
 關閉語言會移除其主題語言入口並停止生成相應標準頁面，不刪除該目錄中的文章檔案。重新啟用後，保留的內容可以再次生成。改語言代碼則會改變目錄和網址，不等於只改一個顯示名稱；已有網站需要自己處理舊連結。
 
@@ -51,10 +46,7 @@ export const i18n = { defaultLocale: 'en', locales: { en, fr } };
 在現有 `i18n` 中加入或修改 `routing`：
 
 ```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'never' },
-},
+routing: { defaultLocalePrefix: 'never' },
 ```
 
 以預設語言 zh-hant 為例：
@@ -70,31 +62,17 @@ i18n: {
 
 ## 3. 給不同語言填寫首頁和介面文字
 
-在對應語言下設定自己的文字，例如：
+在 `zh-hant.json` 修改對應欄位，保留檔案的其他內容。其他語言也可以用相同方式修改。
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': {
-      meta: { label: '繁體中文' },
-      site: {
-        homeTitle: '小林的數字花園',
-        hero: '記錄開發、閱讀和生活。',
-      },
-      messages: {
-        siteDescription: '小林的個人博客，分享項目和學習筆記。',
-        nav: { home: '首頁', blog: '文章', about: '關於我' },
-      },
-    },
-    en: {
-      site: {
-        homeTitle: "Lin's Digital Garden",
-        hero: 'Notes on code, books and everyday life.',
-      },
-      messages: { siteDescription: 'Projects and learning notes by Lin.' },
-    },
-  },
-},
+```json
+{
+  "meta": { "label": "繁體中文" },
+  "site": { "homeTitle": "小林的數位花園", "hero": "分享開發筆記與閱讀心得。" },
+  "messages": {
+    "siteDescription": "小林的個人部落格，記錄專案與學習心得。",
+    "nav": { "home": "首頁", "blog": "文章", "about": "關於我" }
+  }
+}
 ```
 
 - `meta.label` 是語言選單名稱。把“繁體中文”改為“中文”，不會把代碼 zh-hant 或網址也改名。
@@ -111,12 +89,10 @@ i18n: {
 
 `meta.fallback` 用來選擇設定回退語言。例如希望繁體中文缺少設定時參考英文，可合併：
 
-```ts
-i18n: {
-  locales: {
-    'zh-hant': { meta: { fallback: ['en'] } },
-  },
-},
+`zh-hant.json` → `meta`
+
+```json
+{ "fallback": ["en"] }
 ```
 
 這裡的 en 必須在專案的語言設定中存在。預設語言會被補進非預設語言的必要回退鏈；自己、重複項和不存在的語言會被過濾。陣列會整體替換，所以填寫多個回退語言時，要一次寫出希望使用的順序。
@@ -137,30 +113,23 @@ i18n: {
 
 ## 5. 添加一個新的語言
 
-例如添加法語，在現有 locales 中加入 fr，保留前面已啟用和關閉的語言設定：
+在 `src/settings/locales/` 將 `en.json` 複製為 `fr.json`。翻譯文字，並在既有的 `meta` 物件中更新下列欄位。保留其他區段。
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['en'],
-      },
-      site: {
-        homeTitle: 'Le jardin de Lin',
-        hero: 'Notes de lecture et projets.',
-      },
-      messages: {
-        siteDescription: 'Le blog personnel de Lin.',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
+```
+
+在 `index.ts` 加入匯入語句，並在現有清單末尾加上 `fr`。下例以 Starter 的八種語言為例。請保留自己的預設語言、順序與其他設定。
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
 ```
 
 fr 是目錄和路由使用的代碼。建議使用規範的小寫代碼；建立指令接受兩到三位字母和選用的一段連字號後綴，例如 `fr`、`pt-br`、`zh-hant`，不能寫路徑或空格。範例沿用現有預設語言，不會把法語自動設為預設。

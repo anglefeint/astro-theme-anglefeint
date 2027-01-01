@@ -4,7 +4,7 @@ title: 'Referencia de configuración: idiomas, direcciones y respaldo'
 subtitle: 'Registro, traducciones de interfaz y prioridades'
 description: 'Tipos, valores, restricciones y ejemplos de activación de idiomas, URLs y resolución de textos.'
 pubDate: '2026-11-13'
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -18,19 +18,19 @@ Cubre registro i18n, direcciones y resolución, sin repetir todos los textos de 
 
 ## i18n.defaultLocale e i18n.locales
 
-| Ruta completa           | Tipo / predeterminado del tema                                  | Estado, función y límites                                                                                                                                                                       | Ejemplo                                              |
-| ----------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| i18n.defaultLocale      | string / 'en'                                                   | Activo: idioma/redirección raíz, respaldo obligatorio y enlaces predeterminados. Vacío normaliza a en. Sin detección de navegador. Predeterminado siempre activo, aun enabled: false            | i18n: { defaultLocale: 'zh-hant' }                   |
-| i18n.locales            | Record<string, LocaleConfig> / ocho idiomas integrados abajo    | En `src/settings/locales/index.ts`, `locales` define los idiomas publicados y su orden en el menú. Elimina una clave para retirar el idioma. Conserva el JSON y los artículos para recuperarlo. | `locales: { en, fr }`                                |
-| `i18n.locales.<locale>` | LocaleConfig parcial / integrados con ajustes, nuevos sin ellos | Activo: contiene meta, site, messages, about y aiReadableContent. Omitidos siguen combinación/respaldo; {} no limpia idioma                                                                     | locales: { 'zh-hant': { meta: { enabled: false } } } |
+| Ruta completa           | Tipo / predeterminado del tema                                  | Estado, función y límites                                                                                                                                                                       | Ejemplo                              |
+| ----------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| i18n.defaultLocale      | string / 'en'                                                   | Activo: idioma/redirección raíz, respaldo obligatorio y enlaces predeterminados. Vacío normaliza a en. Sin detección de navegador. Predeterminado siempre activo, aun enabled: false            | defaultLocale: 'zh-hant'             |
+| i18n.locales            | Record<string, LocaleConfig> / `{ en }`                         | En `src/settings/locales/index.ts`, `locales` define los idiomas publicados y su orden en el menú. Elimina una clave para retirar el idioma. Conserva el JSON y los artículos para recuperarlo. | `locales: { en, fr }`                |
+| `i18n.locales.<locale>` | LocaleConfig parcial / integrados con ajustes, nuevos sin ellos | Activo: contiene meta, site, messages, about y aiReadableContent. Omitidos siguen combinación/respaldo; {} no limpia idioma                                                                     | `locales: { en, 'zh-hant': zhHant }` |
 
 La clave no es etiqueta de menú ni hreflang. EN no normaliza a en, ni directorios zh-Hant a zh-hant. Usa códigos minúsculos coherentes en directorios, config y creación: en, pt-br, zh-hant. Scaffolding admite dos/tres letras y segmento opcional con guion. La normalización runtime no valida integralmente códigos/rutas: no uses rutas ni puntuación arbitraria.
 
-Si el predeterminado no está registrado, se añade etiquetado con su código. No prepara contenido ni traducciones. Cambiar defaultLocale no mueve archivos.
+La compilación falla si `locales` está vacío o no incluye `defaultLocale`. Antes de quitar el idioma predeterminado, elige otro idioma registrado como predeterminado. Los archivos se conservan.
 
 ### Valores integrados reales
 
-Sin ajustes, ocho activos. en predeterminado no tiene respaldo; otros usan en. Orden de registro, no meta.label. Sin campo de orden independiente.
+El Starter registra los ocho idiomas siguientes en el orden del menú. Si omites `i18n.locales`, el tema solo registra `en`. Una lista propia sustituye a la anterior por completo.
 
 | Código    | meta.label         | meta.hreflang | meta.ogLocale | enabled efectivo | fallback efectivo |
 | --------- | ------------------ | ------------- | ------------- | ---------------- | ----------------- |
@@ -165,52 +165,35 @@ Tipos, valores, validación y ejemplos en [contexto IA](/es/blog/config-analytic
 
 ### Mantener solo páginas chinas
 
-```ts
-i18n: {
-  defaultLocale: 'zh-hant',
-  routing: { defaultLocalePrefix: 'always' },
-  locales: {
-    'zh-hant': { meta: { enabled: true, label: '中文' } },
-    en: { meta: { enabled: false } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-  },
-},
-```
+Para publicar solo en chino tradicional, deja únicamente `zh-hant` en `locales` y elígelo como predeterminado. Puedes conservar los archivos JSON y los artículos de los demás idiomas.
 
-zh-hant predeterminado no puede desactivarse. Inglés desactivado aún da respaldo registrado. Para inicio raíz, cambia always a never; artículos siguen en /zh-hant/blog/.../.
+```ts
+import zhHant from './zh-hant.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant } };
+```
 
 ### Añadir francés y sus textos
 
-```ts
-i18n: {
-  locales: {
-    fr: {
-      meta: {
-        label: 'Français',
-        hreflang: 'fr',
-        ogLocale: 'fr_FR',
-        enabled: true,
-        fallback: ['zh-hant', 'en'],
-      },
-      site: {
-        homeTitle: 'Mon blog',
-        hero: 'Mes projets et mes notes.',
-      },
-      messages: {
-        langLabel: 'Langue',
-        nav: { home: 'Accueil', blog: 'Articles', about: 'À propos' },
-      },
-    },
-  },
-},
+En `src/settings/locales/`, copia `en.json` a `fr.json`. Traduce los textos y actualiza los siguientes campos del objeto `meta` existente. Conserva las demás secciones.
+
+```json
+{ "label": "Français", "hreflang": "fr", "ogLocale": "fr_FR", "giscus": "fr" }
 ```
 
-Solo aporta algunos mensajes, no paquete completo. Publica en src/content/blog/fr/ y src/content/fragments/fr/. Creación genera estructuras de idiomas activos sin traducir cuerpos.
+Añade la importación en `index.ts` y agrega `fr` al final de tu lista. El ejemplo parte de los ocho idiomas del Starter. Conserva tu idioma predeterminado, el orden y los demás ajustes.
+
+```diff
+ import zhHant from './zh-hant.json';
++import fr from './fr.json';
+
+ export const i18n = {
+   defaultLocale: 'en',
+-  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant },
++  locales: { en, ja, ko, es, 'pt-br': ptBr, de, ru, 'zh-hant': zhHant, fr },
+ } satisfies NonNullable<ThemeConfigInput['i18n']>;
+```
+
+La interfaz usa las traducciones de `fr.json`. Guarda los artículos en francés en `src/content/blog/fr/` y los fragmentos en `src/content/fragments/fr/`. Los comandos crean borradores para los idiomas activos. Traduce el contenido por tu cuenta.
 
 <a id="content-and-seo"></a>
 
