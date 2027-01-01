@@ -10,20 +10,9 @@ interface Props {
   tags: { label: string; slug: string; count: number }[];
 }
 const { locale, tags } = Astro.props;
-const { blog, search } = getMessages(locale);
+const { blog, search, harbor } = getMessages(locale);
 const archive = localePath(locale, '/blog/');
-const names: Record<string, [string, string, string]> = {
-  zh: ['搜索标签', '文章数', '名称'],
-  'zh-hant': ['搜尋標籤', '文章數', '名稱'],
-  en: ['Search tags', 'Posts', 'Name'],
-  ja: ['タグを検索', '記事数', '名前'],
-  ko: ['태그 검색', '글 수', '이름'],
-  de: ['Tags suchen', 'Beiträge', 'Name'],
-  es: ['Buscar etiquetas', 'Artículos', 'Nombre'],
-  'pt-br': ['Buscar tags', 'Artigos', 'Nome'],
-  ru: ['Поиск тегов', 'Статьи', 'Название'],
-};
-const [placeholder, byPosts, byName] = names[locale] ?? names.en;
+const { placeholder, byPosts, byName, tagTitle } = harbor;
 ---
 
 <harbor-directory role="region" aria-labelledby="tags-title">
@@ -31,7 +20,7 @@ const [placeholder, byPosts, byName] = names[locale] ?? names.en;
     <HarborEdge />
     <div class="directory-head">
       <h1 id="tags-title">
-        {locale === 'zh' ? '标签索引' : locale === 'zh-hant' ? '標籤索引' : blog.tags}
+        {tagTitle || blog.tags}
       </h1>
       <output aria-label={blog.tags}>{tags.length}</output>
       <label>

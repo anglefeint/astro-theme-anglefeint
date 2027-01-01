@@ -28,13 +28,13 @@ import cyberCss from '${source('packages/theme/src/styles/theme-cyber.css')}?url
 import aiCss from '${source('packages/theme/src/styles/theme-ai.css')}?url';
 import hackerCss from '${source('packages/theme/src/styles/about-page.css')}?url';
 const palettes: Record<string, [string, string]> = {home:['page-home',homeCss],list:['cyber-page',cyberCss],tags:['cyber-page',cyberCss],detail:['ai-page',aiCss],about:['hacker-page',hackerCss]};
-export function getStaticPaths() { return ['en','zh','ja','ko','es','off','empty','removed','home','list','tags','detail','about','expanded','collapsed'].map(slug => ({params:{slug}})); }
+export function getStaticPaths() { return ['en','zh-hant','ja','ko','es','off','empty','removed','home','list','tags','detail','about','expanded','collapsed'].map(slug => ({params:{slug}})); }
 const slug = Astro.params.slug;
 const labels = (DEFAULT_MESSAGES[slug] ?? DEFAULT_MESSAGES.en).music;
 const tracks = [{title:'Test tone',src: slug === 'removed' ? '/music/other.wav' : '/music/tone.wav'}];
 ---
 <!doctype html><html lang={slug}><head><meta charset="utf-8"/><title>Music fixture</title>{palettes[slug] && <link rel="stylesheet" href={palettes[slug][1]} />}</head><body class={palettes[slug]?.[0]}>
-<a href="/en/">English</a><a href="/zh/">中文</a><a href="/ja/">日本語</a>
+<a href="/en/">English</a><a href="/zh-hant/">中文</a><a href="/ja/">日本語</a>
 {!['off','empty'].includes(slug) && <MusicDeck tracks={tracks} labels={labels} scene={slug === 'list' ? 'harbor' : slug === 'tags' ? 'workstation' : resolveMusicScene(palettes[slug]?.[0] || '')} initiallyCollapsed={slug === 'expanded' ? false : slug === 'collapsed' ? true : undefined}/>}
 </body></html>`
 );
@@ -239,7 +239,7 @@ try {
   assert.equal((await saved()).shouldResume, false);
   checks.push('departure pause preserves intent; removed track does not autoplay replacement');
   await context.close();
-  for (const locale of ['en', 'zh', 'ja', 'ko', 'es']) {
+  for (const locale of ['en', 'zh-hant', 'ja', 'ko', 'es']) {
     const blocked = await browser.newContext();
     await blocked.addInitScript(() => {
       sessionStorage.setItem(
@@ -288,7 +288,7 @@ try {
     });
   });
   const mobile = await denied.newPage();
-  await mobile.goto(`${baseURL}/zh/`);
+  await mobile.goto(`${baseURL}/zh-hant/`);
   await mobile.locator('.music-tab').click();
   await mobile.locator('[data-action="play"]').click();
   await mobile.waitForFunction(

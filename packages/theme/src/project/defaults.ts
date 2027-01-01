@@ -1,4 +1,6 @@
 import { normalizeDataTerminal } from './dl-data.mjs';
+import { catalog } from '../i18n/catalog.mjs';
+import { localeEntries } from './i18n/home.mjs';
 import { deepMerge } from '../utils/merge.ts';
 import type { ThemeConfig, ThemeConfigInput, AboutConfig } from './schema.ts';
 import { validateBlogPageSize } from '../utils/blog-pagination.ts';
@@ -6,81 +8,7 @@ import { validateBlogPageSize } from '../utils/blog-pagination.ts';
 const SHARE_PLATFORMS = ['x', 'telegram', 'email'] as const;
 export type SharePlatform = (typeof SHARE_PLATFORMS)[number];
 
-export const DEFAULT_ABOUT_CONFIG: AboutConfig = {
-  metaLine: '$ profile booted | mode: builder',
-  sections: {
-    who: 'Write a short introduction about yourself, your background, and your primary focus areas.',
-    what: 'Describe what you build, your core skills, and the kinds of projects you want to be known for.',
-    ethos: [
-      'Prioritize clarity before complexity.',
-      'Favor maintainable systems over one-off solutions.',
-      'Ship in small iterations and learn from feedback.',
-      'Communicate directly and document decisions.',
-    ],
-    now: 'Share what you are currently building, shipping, or learning.',
-    contactLead:
-      'Add a short collaboration note (for example: open to freelance, consulting, or full-time roles).',
-    signature: '> Replace with your own signature.',
-  },
-  contact: {
-    email: 'you@example.com',
-    githubUrl: 'https://github.com/yourname',
-    githubLabel: 'GitHub',
-  },
-  sidebar: {
-    dlData: 'DL Data',
-    ai: 'AI',
-    decryptor: 'Decryptor',
-    allScripts: 'All Scripts',
-  },
-  scriptsPath: '/root/bash/scripts',
-  labels: {
-    modalOutput: 'Output',
-    modalClose: 'Close',
-    responseOutput: 'Output',
-    contactEmailLead: 'Reach me via',
-    contactConnectLead: 'or connect on',
-    backToTop: 'Back to top',
-    quickAccess: 'Quick access',
-    contactEmailLabel: 'email',
-  },
-  modals: {
-    ai: {
-      title: 'AI',
-      lines: [
-        '~ $ ai --status --verbose',
-        '',
-        'model: anglefeint-core',
-        'mode: reasoning + builder',
-        'context window: 128k',
-        'tools: codex / cursor / claude-code',
-        'latency: 120-220ms',
-        'safety: guardrails enabled',
-        '',
-        '>> system online',
-        '>> ready for execution',
-      ],
-    },
-    decryptor: {
-      title: 'Hacker Decryptor',
-    },
-    keyboard: {
-      statsLabel: 'Stats & Achievements',
-      typedPrefix: 'You typed:',
-      typedSuffix: 'characters',
-    },
-    allScripts: {
-      title: '/root/bash/scripts',
-    },
-  },
-  effects: {
-    scrollToasts: {
-      p30: 'context parsed',
-      p60: 'inference stable',
-      p90: 'output finalized',
-    },
-  },
-};
+export const DEFAULT_ABOUT_CONFIG: AboutConfig = catalog.en.about;
 
 export const diagnosticRequestLimit = { sample: 150, full: 3000 } as const;
 
@@ -180,291 +108,7 @@ export const defaultThemeConfig: ThemeConfig = {
   },
   i18n: {
     defaultLocale: 'en',
-    locales: {
-      en: {
-        meta: {
-          label: 'English',
-          hreflang: 'en',
-          ogLocale: 'en_US',
-        },
-        site: {
-          hero: 'Write a short introduction for your site and what readers can expect from your posts.',
-        },
-        about: DEFAULT_ABOUT_CONFIG,
-      },
-      ja: {
-        meta: {
-          label: '日本語',
-          hreflang: 'ja',
-          ogLocale: 'ja_JP',
-          fallback: ['en'],
-        },
-        site: {
-          hero: 'このサイトの紹介文と、読者がどんな記事を期待できるかを書いてください。',
-        },
-        about: DEFAULT_ABOUT_CONFIG,
-      },
-      ko: {
-        meta: {
-          label: '한국어',
-          hreflang: 'ko',
-          ogLocale: 'ko_KR',
-          fallback: ['en'],
-        },
-        site: {
-          hero: '사이트 소개와 방문자가 어떤 글을 기대할 수 있는지 간단히 작성하세요.',
-        },
-        about: DEFAULT_ABOUT_CONFIG,
-      },
-      es: {
-        meta: {
-          label: 'Español',
-          hreflang: 'es',
-          ogLocale: 'es_ES',
-          fallback: ['en'],
-        },
-        site: {
-          hero: 'Escribe una breve presentación del sitio y qué tipo de contenido encontrarán tus lectores.',
-        },
-        about: DEFAULT_ABOUT_CONFIG,
-      },
-      zh: {
-        meta: {
-          label: '简体中文',
-          hreflang: 'zh-CN',
-          ogLocale: 'zh_CN',
-          fallback: ['en'],
-        },
-        site: {
-          hero: '在这里写一段站点简介，并告诉读者你将发布什么类型的内容。',
-        },
-        about: DEFAULT_ABOUT_CONFIG,
-      },
-      'pt-br': {
-        meta: {
-          label: 'Português (Brasil)',
-          hreflang: 'pt-BR',
-          ogLocale: 'pt_BR',
-          fallback: ['en'],
-        },
-        site: {
-          hero: 'Apresente seu site e conte o que os leitores encontrarão nos seus artigos.',
-        },
-        about: {
-          sections: {
-            who: 'Apresente-se, conte sua trajetória e suas principais áreas de interesse.',
-            what: 'Descreva o que você cria, suas habilidades e os projetos pelos quais quer ser reconhecido.',
-            ethos: [
-              'Priorize a clareza antes da complexidade.',
-              'Prefira sistemas fáceis de manter a soluções pontuais.',
-              'Publique em pequenas etapas e aprenda com o retorno das pessoas.',
-              'Comunique-se de forma direta e registre suas decisões.',
-            ],
-            now: 'Conte o que você está criando, publicando ou aprendendo agora.',
-            contactLead: 'Escreva uma breve nota sobre oportunidades de colaboração.',
-            signature: '> Substitua pela sua assinatura.',
-          },
-          sidebar: {
-            dlData: 'Baixar dados',
-            ai: 'IA',
-            decryptor: 'Decodificador',
-            allScripts: 'Todos os scripts',
-          },
-          labels: {
-            modalOutput: 'Saída',
-            modalClose: 'Fechar',
-            responseOutput: 'Saída',
-            contactEmailLead: 'Entre em contato por',
-            contactConnectLead: 'ou encontre-me no',
-            backToTop: 'Voltar ao topo',
-            quickAccess: 'Acesso rápido',
-            contactEmailLabel: 'e-mail',
-          },
-          modals: {
-            keyboard: {
-              statsLabel: 'Estatísticas e conquistas',
-              typedPrefix: 'Você digitou:',
-              typedSuffix: 'caracteres',
-            },
-          },
-          effects: {
-            scrollToasts: {
-              p30: 'contexto analisado 30%',
-              p60: 'inferência estável 60%',
-              p90: 'saída concluída',
-            },
-          },
-        },
-      },
-      de: {
-        meta: {
-          label: 'Deutsch',
-          hreflang: 'de',
-          ogLocale: 'de_DE',
-          fallback: ['en'],
-        },
-        site: {
-          hero: 'Stelle deine Website kurz vor und beschreibe, was Leser in deinen Beiträgen erwartet.',
-        },
-        about: {
-          sections: {
-            who: 'Stelle dich, deinen Hintergrund und deine wichtigsten Interessengebiete kurz vor.',
-            what: 'Beschreibe deine Projekte, deine Fähigkeiten und wofür du bekannt sein möchtest.',
-            ethos: [
-              'Klarheit geht vor Komplexität.',
-              'Bevorzuge wartbare Systeme gegenüber Einzellösungen.',
-              'Veröffentliche in kleinen Schritten und lerne aus Rückmeldungen.',
-              'Kommuniziere direkt und dokumentiere Entscheidungen.',
-            ],
-            now: 'Erzähle, woran du gerade arbeitest oder was du lernst.',
-            contactLead: 'Ergänze einen kurzen Hinweis zu möglichen Kooperationen.',
-            signature: '> Hier steht deine eigene Signatur.',
-          },
-          sidebar: {
-            dlData: 'Daten laden',
-            ai: 'KI',
-            decryptor: 'Entschlüsseler',
-            allScripts: 'Alle Skripte',
-          },
-          labels: {
-            modalOutput: 'Ausgabe',
-            modalClose: 'Schließen',
-            responseOutput: 'Ausgabe',
-            contactEmailLead: 'Kontakt per',
-            contactConnectLead: 'oder über',
-            backToTop: 'Nach oben',
-            quickAccess: 'Schnellzugriff',
-            contactEmailLabel: 'E-Mail',
-          },
-          modals: {
-            keyboard: {
-              statsLabel: 'Statistiken und Erfolge',
-              typedPrefix: 'Eingegeben:',
-              typedSuffix: 'Zeichen',
-            },
-          },
-          effects: {
-            scrollToasts: {
-              p30: 'Kontext analysiert 30%',
-              p60: 'Inferenz stabil 60%',
-              p90: 'Ausgabe abgeschlossen',
-            },
-          },
-        },
-      },
-      ru: {
-        meta: {
-          label: 'Русский',
-          hreflang: 'ru',
-          ogLocale: 'ru_RU',
-          fallback: ['en'],
-        },
-        site: {
-          hero: 'Кратко представьте свой сайт и расскажите, какие статьи здесь найдут читатели.',
-        },
-        about: {
-          sections: {
-            who: 'Кратко расскажите о себе, своём опыте и основных интересах.',
-            what: 'Опишите, что вы создаёте, свои навыки и проекты, которыми хотите запомниться.',
-            ethos: [
-              'Ставьте ясность выше сложности.',
-              'Выбирайте поддерживаемые системы вместо разовых решений.',
-              'Выпускайте небольшие изменения и учитесь на обратной связи.',
-              'Общайтесь прямо и документируйте решения.',
-            ],
-            now: 'Расскажите, над чем работаете и чему учитесь сейчас.',
-            contactLead: 'Добавьте краткую информацию о возможном сотрудничестве.',
-            signature: '> Замените своей подписью.',
-          },
-          sidebar: {
-            dlData: 'Скачать данные',
-            ai: 'ИИ',
-            decryptor: 'Дешифратор',
-            allScripts: 'Все скрипты',
-          },
-          labels: {
-            modalOutput: 'Вывод',
-            modalClose: 'Закрыть',
-            responseOutput: 'Вывод',
-            contactEmailLead: 'Напишите мне на',
-            contactConnectLead: 'или найдите меня на',
-            backToTop: 'Наверх',
-            quickAccess: 'Быстрый доступ',
-            contactEmailLabel: 'электронную почту',
-          },
-          modals: {
-            keyboard: {
-              statsLabel: 'Статистика и достижения',
-              typedPrefix: 'Вы ввели:',
-              typedSuffix: 'символов',
-            },
-          },
-          effects: {
-            scrollToasts: {
-              p30: 'контекст обработан 30%',
-              p60: 'вывод стабилен 60%',
-              p90: 'обработка завершена',
-            },
-          },
-        },
-      },
-      'zh-hant': {
-        meta: {
-          label: '繁體中文',
-          hreflang: 'zh-Hant',
-          ogLocale: 'zh_TW',
-          fallback: ['en'],
-        },
-        site: {
-          hero: '簡短介紹你的網站，並告訴讀者這裡會有哪些內容。',
-        },
-        about: {
-          sections: {
-            who: '簡短介紹你自己、你的背景與主要關注的領域。',
-            what: '描述你打造的事物、核心技能，以及希望讓人認識的專案。',
-            ethos: [
-              '先追求清楚，再處理複雜度。',
-              '選擇容易維護的系統，避免一次性的解法。',
-              '以小步迭代發布，並從回饋中學習。',
-              '直接溝通，記錄決策。',
-            ],
-            now: '分享你目前正在開發、發布或學習的事物。',
-            contactLead: '簡單說明你期待的合作機會。',
-            signature: '> 換成你自己的簽名。',
-          },
-          sidebar: {
-            dlData: '下載資料',
-            ai: 'AI',
-            decryptor: '解密器',
-            allScripts: '所有指令碼',
-          },
-          labels: {
-            modalOutput: '輸出',
-            modalClose: '關閉',
-            responseOutput: '輸出',
-            contactEmailLead: '歡迎透過',
-            contactConnectLead: '或前往',
-            backToTop: '回到頂端',
-            quickAccess: '快速存取',
-            contactEmailLabel: '電子郵件聯絡',
-          },
-          modals: {
-            keyboard: {
-              statsLabel: '統計與成就',
-              typedPrefix: '你已輸入：',
-              typedSuffix: '個字元',
-            },
-          },
-          effects: {
-            scrollToasts: {
-              p30: '上下文解析 30%',
-              p60: '推論穩定 60%',
-              p90: '輸出完成',
-            },
-          },
-        },
-      },
-    },
+    locales: { en: catalog.en },
     routing: {
       defaultLocalePrefix: 'always',
     },
@@ -489,7 +133,20 @@ function normalizeSharePlatforms(value: unknown): SharePlatform[] {
 }
 
 export function defineThemeConfig(config: ThemeConfigInput): ThemeConfig {
-  const merged = deepMerge(structuredClone(defaultThemeConfig), config);
+  const { locales, ...options } = config.i18n ?? {};
+  const merged = deepMerge(structuredClone(defaultThemeConfig), { ...config, i18n: options });
+  if (locales) {
+    merged.i18n.locales = Object.fromEntries(
+      Object.entries(locales).map(([code, overrides]) => {
+        const resource = catalog[code as keyof typeof catalog];
+        const base: ThemeConfig['i18n']['locales'][string] = resource
+          ? structuredClone(resource)
+          : { meta: { label: code } };
+        return [code, deepMerge(base, overrides ?? {})];
+      })
+    );
+  }
+  localeEntries(merged.i18n);
   for (const key of ['webMcp', 'ard'] as const) {
     if (typeof merged.site[key]?.enabled !== 'boolean')
       throw new Error(`site.${key}.enabled must be a boolean`);

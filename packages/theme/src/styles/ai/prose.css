@@ -94,7 +94,7 @@
     max-width: 100%;
   }
 }
-/* GPU 风格：散热鳍片 + PCB 底 */
+/* GPU heat sink and circuit board */
 body.ai-page .ai-content .prose {
   position: relative;
   background:
@@ -128,7 +128,7 @@ body.ai-page .ai-content .prose {
     inset 0 -1px 0 rgba(40, 50, 65, 0.4),
     inset 0 0 0 1px rgba(100, 120, 150, 0.15);
 }
-/* 加载扫描线 */
+/* Loading scan lines */
 .ai-load-scan {
   position: fixed;
   top: 0;
@@ -158,7 +158,7 @@ body.ai-page .ai-content .prose {
     opacity: 0.2;
   }
 }
-/* 标题/正文区光晕 */
+/* Title and body glow */
 body.ai-page .ai-content .prose .ai-title {
   text-shadow:
     0 0 20px rgba(132, 214, 255, 0.18),
@@ -167,7 +167,7 @@ body.ai-page .ai-content .prose .ai-title {
 body.ai-page .ai-content .prose .ai-prose-body {
   box-shadow: inset 0 0 80px rgba(124, 206, 255, 0.035);
 }
-/* 链接 hover 光晕/脉冲 */
+/* Pulsing link glow on hover */
 body.ai-page .ai-content .prose a {
   color: rgba(142, 220, 248, 0.96);
   text-decoration: none;
@@ -193,7 +193,7 @@ body.ai-page .ai-content .prose a:hover {
     0 0 20px rgba(138, 214, 255, 0.3);
   color: rgba(190, 236, 255, 0.98);
 }
-/* 代码块：输出窗口风格 */
+/* Code output window */
 .ai-prose-body .code-block {
   position: relative;
   min-width: 0;
@@ -273,7 +273,7 @@ body.ai-page .ai-content .prose pre code {
   border: none;
   color: inherit;
 }
-/* 引用块：输出窗口风格 + 命令提示符 */
+/* Blockquote output window and prompt */
 body.ai-page .ai-content .prose blockquote {
   position: relative;
   background: rgba(12, 18, 30, 0.64);
@@ -294,7 +294,7 @@ body.ai-page .ai-content .prose blockquote::before {
   font-family: monospace;
   font-weight: bold;
 }
-/* 代码块命令提示符 */
+/* Code block prompt */
 body.ai-page .ai-content .prose pre {
   position: relative;
   padding-left: 2.5em;

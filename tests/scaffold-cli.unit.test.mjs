@@ -31,10 +31,13 @@ test('post CLI skips existing files and applies explicit locales without project
   await invoke('one');
   const file = path.join(cwd, 'src/content/blog/de/one.md');
   await writeFile(file, 'custom');
-  const { stdout } = await invoke('one', '--locales', 'de,ZH,zh');
+  const { stdout } = await invoke('one', '--locales', 'de,ZH-HANT,zh-hant');
   assert.match(stdout, /Skipped existing files/);
   assert.equal(await readFile(file, 'utf8'), 'custom');
-  assert.match(await readFile(path.join(cwd, 'src/content/blog/zh/one.md'), 'utf8'), /^title: .+/m);
+  assert.match(
+    await readFile(path.join(cwd, 'src/content/blog/zh-hant/one.md'), 'utf8'),
+    /^title: .+/m
+  );
 });
 
 test('page CLI rejects reserved roots and keeps existing nested pages', async (t) => {

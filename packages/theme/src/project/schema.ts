@@ -218,6 +218,7 @@ export interface LocaleMetaConfig {
   label: string;
   hreflang?: string;
   ogLocale?: string;
+  giscus?: string;
   enabled?: boolean;
   fallback?: LocaleCode[];
 }
@@ -249,6 +250,7 @@ export interface NormalizedLocaleConfig {
     label: string;
     hreflang: string;
     ogLocale?: string;
+    giscus?: string;
     enabled: boolean;
     fallback: LocaleCode[];
   };

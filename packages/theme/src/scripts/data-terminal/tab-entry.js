@@ -186,6 +186,7 @@ function startReader(
           record,
           signal: events.signal,
           locale,
+          readerLabels: labels.reader,
           progress,
           onStatus(text, failed) {
             if (events.signal.aborted) {

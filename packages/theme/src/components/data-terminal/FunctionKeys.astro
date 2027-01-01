@@ -1,10 +1,10 @@
 ---
 import { THEME } from '@anglefeint/site-config/theme';
-import { getDataLabels } from '../../scripts/data-terminal/labels.js';
+import { getMessages } from '@anglefeint/site-i18n/messages';
 interface Props {
   locale: string;
 }
-const labels = getDataLabels(Astro.props.locale);
+const labels = getMessages(Astro.props.locale).dataTerminal;
 const keys = [
   ['F1', 'help', labels.helpButton],
   ['F2', 'files', labels.fileBrowser],

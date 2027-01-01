@@ -4,7 +4,7 @@ title: 'Referência de configuração: identidade, navegação e rodapé'
 subtitle: 'Nome, domínio, redes sociais e elementos públicos'
 description: 'Campos de identidade do site, ambiente, navegação, links sociais, créditos e compatibilidade.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -74,13 +74,13 @@ Não existem array nav, ordem de menu ou itens personalizados públicos. O cabe�
 | Marca                 | site.title / ambiente; link para a página inicial do idioma atual                                                          |
 | Página inicial e Blog | Mantém as duas entradas padrão; nomes em messages.nav.home / blog, sem alterar destinos por texto                          |
 | About                 | theme.enableAboutPage, boolean, padrão true; theme: { enableAboutPage: false } desativa página e entrada                   |
-| Decoder em Frontier   | theme.enableDecoderPage, boolean, padrão true; texto do cabeçalho fixo Decoder Lab                                         |
+| Decoder em Frontier   | theme.enableDecoderPage (boolean, true) · messages.nav.decoder                                                             |
 | Fragments em Frontier | theme.fragments.enabled, boolean, padrão false; texto em messages.fragments.title                                          |
 | Contact em Frontier   | Aparece com About ativo; texto em messages.about.contact, destino /about/#contact do idioma atual, independente de Decoder |
 | Busca                 | theme.search.enabled, boolean, padrão true; veja [busca](/pt-br/blog/config-search/#enabled)                               |
 | Idioma e estado       | Idiomas ativos, meta.label e textos estáticos de estado abaixo; opções não são uma lista arbitrária de links               |
 
-O título e nome Frontier são fixos e a área só desaparece sem nenhum subitem. messages.decoderPage.fullTool altera a ferramenta completa e seu link no rodapé, mas não o Decoder Lab fixo do cabeçalho.
+Edite os textos do cabeçalho no JSON do idioma pelos campos `messages.nav.menu`, `messages.nav.frontier`, `messages.nav.decoder`, `messages.nav.dlData`.
 
 Veja idiomas e endereços no [dicionário de idiomas](/pt-br/blog/config-languages/#content-and-seo), e os campos próprios de About, Fragments e Decoder em seus dicionários. Não desligue navegação com texto vazio: o endereço pode continuar ou o botão perder clareza.
 
@@ -92,17 +92,17 @@ Até 720px de largura, o cabeçalho mostra Menu e busca. O painel lista diretame
 
 ### Sete textos do cabeçalho e rodapé
 
-Prefixo: `i18n.locales.<locale>.messages`. São strings opcionais, com padrões integrados e fallback; a tabela mostra apenas chinês simplificado / inglês. Todos são condicionais à navegação ou área de créditos correspondente existir. Renderizados como texto, sem Markdown ou HTML arbitrário.
+Prefixo: `i18n.locales.<locale>.messages`. São strings opcionais, com padrões integrados e fallback; a tabela mostra apenas chinês tradicional / inglês. Todos são condicionais à navegação ou área de créditos correspondente existir. Renderizados como texto, sem Markdown ou HTML arbitrário.
 
-| Campo relativo     | Padrão em chinês simplificado / inglês | Efeito e limites                                                   | Exemplo               |
-| ------------------ | -------------------------------------- | ------------------------------------------------------------------ | --------------------- |
-| `nav.home`         | 首页 / Home                            | Texto da navegação inicial, sem alterar a rota                     | `"Início"`            |
-| `nav.blog`         | 博客 / Blog                            | Texto da entrada Blog, sem alterar a rota                          | `"Artigos"`           |
-| `nav.about`        | 关于 / About                           | Navegação About e entrada para reabrir a janela de conteúdo        | `"Sobre mim"`         |
-| `nav.status`       | system: online / system: online        | Estado estático do cabeçalho; não verifica rede, APIs ou serviços  | `"Sistema conectado"` |
-| `nav.statusAria`   | 系统状态 / System status               | Nome acessível da área de estado; não ativa monitoramento          | `"Estado do site"`    |
-| `footer.theme`     | 主题： / Theme by                      | Prefixo dos créditos do tema; texto e destino Anglefeint são fixos | `"Tema de"`           |
-| `footer.builtWith` | 构建工具： / Built with                | Prefixo dos créditos Astro; texto e destino Astro são fixos        | `"Feito com"`         |
+| Campo relativo     | Padrão em chinês tradicional / inglês | Efeito e limites                                                   | Exemplo               |
+| ------------------ | ------------------------------------- | ------------------------------------------------------------------ | --------------------- |
+| `nav.home`         | 首頁 / Home                           | Texto da navegação inicial, sem alterar a rota                     | `"Início"`            |
+| `nav.blog`         | 博客 / Blog                           | Texto da entrada Blog, sem alterar a rota                          | `"Artigos"`           |
+| `nav.about`        | 關於 / About                          | Navegação About e entrada para reabrir a janela de conteúdo        | `"Sobre mim"`         |
+| `nav.status`       | system: online / system: online       | Estado estático do cabeçalho; não verifica rede, APIs ou serviços  | `"Sistema conectado"` |
+| `nav.statusAria`   | 系統狀態 / System status              | Nome acessível da área de estado; não ativa monitoramento          | `"Estado do site"`    |
+| `footer.theme`     | 佈景主題： / Theme by                 | Prefixo dos créditos do tema; texto e destino Anglefeint são fixos | `"Tema de"`           |
+| `footer.builtWith` | 建置工具： / Built with               | Prefixo dos créditos Astro; texto e destino Astro são fixos        | `"Feito com"`         |
 
 messages.langLabel atende ao seletor de idiomas, cujas opções usam meta.label. Veja [textos de idioma](/pt-br/blog/config-languages/#common-messages). Contact e Fragments usam seus próprios módulos, sem inventar campos em messages.nav.
 
@@ -220,7 +220,7 @@ i18n: {
 
 ## Não usado atualmente: messages.siteTitle
 
-Caminho completo: `i18n.locales.<locale>.messages.siteTitle`, string opcional. Os padrões em chinês simplificado / inglês são 'Angle Feint'. O título grande inicial padrão e a identidade pública não o leem. **Não usado atualmente**: siteTitle: 'Meu blog' não muda esses nomes.
+Caminho completo: `i18n.locales.<locale>.messages.siteTitle`, string opcional. Os padrões em chinês tradicional / inglês são 'Angle Feint'. O título grande inicial padrão e a identidade pública não o leem. **Não usado atualmente**: siteTitle: 'Meu blog' não muda esses nomes.
 
 O título inicial usa `i18n.locales.<locale>.site.homeTitle` e a marca pública usa site.title global. Veja [título inicial](/pt-br/blog/config-home/#home-title) e [identidade](#identity). Não precisa preencher esse campo reservado para renomear o site.
 

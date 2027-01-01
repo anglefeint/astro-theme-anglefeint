@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.57.0] - 2027-01-02
+
+[Release notes](docs/releases/0.57.0.md)
+
+### Breaking changes
+
+- Simplified Chinese is no longer supported by default in the theme or Starter. Traditional Chinese (`zh-hant`) remains available. To keep Simplified Chinese, [supply your own translations and register `zh`](UPGRADING.md#simplified-chinese).
+- The theme publishes only the languages listed in `i18n.locales`. Include your default language and every other language you want to publish.
+
 ## [0.56.0] - 2026-12-31
 
 [Release notes](docs/releases/0.56.0.md)
@@ -689,7 +698,7 @@ Compatible package update for the current starter; no new configuration or depen
 
 ## [0.5.1] - 2026-09-16
 
-- Use `简体中文` as the default Chinese language menu label in the starter and package fallback. Keep custom `meta.label` overrides, `/zh/` routes and SEO locale metadata unchanged.
+- Use `簡體中文` as the default Chinese language menu label in the starter and package fallback. Keep custom `meta.label` overrides, `/zh/` routes and SEO locale metadata unchanged.
 - Document language menu label customization in the user config example and all five READMEs.
 
 Existing starter defaults are local files; npm updates do not rewrite them. See [release notes](docs/releases/0.5.1.md) for the optional label override and delivery evidence.

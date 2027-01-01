@@ -1,3 +1,4 @@
+import { catalog } from '../i18n/catalog.mjs';
 import path from 'node:path';
 import { readdir } from 'node:fs/promises';
 import { randomIndex } from '../utils/random/index.js';
@@ -34,43 +35,19 @@ export function formatLocalPostDate(date) {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-export function buildNewPostTemplate(locale, slug, pubDate, heroImage) {
-  const titleByLocale = {
-    'pt-br': 'Título do novo artigo',
-    de: 'Titel des neuen Beitrags',
-    ru: 'Заголовок новой статьи',
-    'zh-hant': '新文章標題',
-    ja: '新しい記事タイトル',
-    ko: '새 글 제목',
-    es: 'Título del nuevo artículo',
-    zh: '新文章标题',
-  };
-  const descriptionByLocale = {
-    'pt-br': 'Um modelo de artigo em português brasileiro.',
-    de: 'Eine Vorlage für einen deutschsprachigen Beitrag.',
-    ru: 'Шаблон статьи на русском языке.',
-    'zh-hant': '繁體中文文章範本。',
-    en: `A short EN post scaffold for "${slug}".`,
-    ja: `「${slug}」用の短い日本語記事テンプレートです。`,
-    ko: `"${slug}"용 한국어 글 템플릿입니다.`,
-    es: `Plantilla breve en español para "${slug}".`,
-    zh: `“${slug}”的中文文章模板。`,
-  };
-  const bodyByLocale = {
-    'pt-br': 'Escreva aqui o conteúdo do seu artigo.',
-    de: 'Schreibe hier deinen Beitrag.',
-    ru: 'Напишите здесь текст своей статьи.',
-    'zh-hant': '請在這裡撰寫文章內容。',
-    en: `Write your EN content for "${slug}" here.`,
-    ja: `ここに「${slug}」の日本語本文を書いてください。`,
-    ko: `여기에 "${slug}" 한국어 본문을 작성하세요.`,
-    es: `Escribe aquí el contenido en español para "${slug}".`,
-    zh: `请在这里填写“${slug}”的中文正文。`,
-  };
-  const resolvedTitle = titleByLocale[locale] ?? toTitleFromSlug(slug);
-  const resolvedDescription =
-    descriptionByLocale[locale] ?? `Localized post scaffold for "${slug}" (${locale}).`;
-  const resolvedBody = bodyByLocale[locale] ?? `Write your ${locale} content for "${slug}" here.`;
+export function buildNewPostTemplate({ locale, slug, pubDate, heroImage, copy }) {
+  const labels = { ...catalog[locale]?.messages.scaffold, ...copy };
+  const resolvedTitle = (labels.title || toTitleFromSlug(slug))
+    .replaceAll('{slug}', slug)
+    .replaceAll("'", "''");
+  const resolvedDescription = (
+    labels.description ?? 'Localized post scaffold for "{slug}" (' + locale + ').'
+  )
+    .replaceAll('{slug}', slug)
+    .replaceAll("'", "''");
+  const resolvedBody = (
+    labels.body ?? 'Write your ' + locale + ' content for "{slug}" here.'
+  ).replaceAll('{slug}', slug);
   return `---
 title: '${resolvedTitle}'
 subtitle: ''

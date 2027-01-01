@@ -24,6 +24,7 @@ Keep publishing lightweight and the visual identities vivid. Preserve signature 
 
 ## Change together
 
+- Write source comments in English. Use Traditional Chinese for any Chinese text in the repository, including `AGENTS.md`, assistant instructions, editor rules, Starter templates, maintainer guides, release notes and tests. Keep Simplified Chinese out of the default theme, Starter and demo. Users can register it with their own translations. Preserve source-language metadata and historical identifiers. Run `npm run check:docs` to check the working tree.
 - Work on the source branch. The package owns standard routes and runtime. Starter files belong to the user after installation. Preserve their settings, content, media, custom pages and hosting configuration.
 - Keep one source for each default. Put overrides in the owning site module. Avoid new compatibility paths without an active consumer.
 - When changing behavior, look for obsolete callers, fixtures, tests and instructions in the same task. Keep tests tied to concrete user risks. Use [document sync](docs/DOC_SYNC_WORKFLOW.md) and update the [Starter manifest](scripts/starter-manifest.mjs) for changes to distributed files.
@@ -32,6 +33,8 @@ Keep publishing lightweight and the visual identities vivid. Preserve signature 
 
 ## Validation and delivery
 
-修改页面后，在本地开发服务中打开浏览器，检查本次修改的基本功能与交互，无需再次确认。线上回归由用户负责。自动化浏览器套件、截图、视觉测量、Cloudflare 检查、线上 demo 遍历、教程比对和真实 Giscus 验收需要事先说明范围、原因、预计耗时并得到明确同意。按[验证策略](docs/VALIDATION_POLICY.md)选择独立检查，不默认运行全量检查、单元套件或安装矩阵。
+After changing a page, open it on the local development server and check the affected features and interactions in a browser. This basic check needs no further approval. The user handles live regression testing.
+
+Before running automated browser suites, taking screenshots, measuring layouts, checking Cloudflare, crawling the live demo, comparing tutorials or testing real Giscus interactions, explain the scope, purpose and estimated duration and obtain explicit consent. Choose individual checks under the [validation policy](docs/VALIDATION_POLICY.md). Do not run the full check, unit suite or installation matrix by default.
 
 Follow the [release decision](docs/AI_WORKFLOW.md#release-decision) before pushing. Changes to release mechanics never authorize publication.

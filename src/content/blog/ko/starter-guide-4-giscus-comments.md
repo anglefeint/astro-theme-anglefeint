@@ -14,7 +14,7 @@ Anglefeint는 Giscus로 댓글을 제공하며 기본은 꺼짐입니다. 글과
 
 ## 1. GitHub 저장소와 카테고리 준비하기
 
-[Giscus 설정 페이지(중국어)](https://giscus.app/zh-CN)를 열고 다음을 확인하세요.
+[Giscus 설정 페이지(중국어)](https://giscus.app/zh-TW)를 열고 다음을 확인하세요.
 
 1. 내 공개 GitHub 저장소를 댓글 저장 위치로 사용합니다. 블로그 저장소나 별도 댓글 저장소 모두 가능합니다.
 2. 저장소에서 Discussions를 활성화합니다.
@@ -32,7 +32,7 @@ Anglefeint는 Giscus로 댓글을 제공하며 기본은 꺼짐입니다. 글과
 
 예시 ID, 저장소 URL, 내 사용자 이름을 실제 ID처럼 쓰지 마세요. 카테고리 이름이 꼭 Announcements인 것은 아닙니다. 선택한 실제 이름과 ID를 쓰세요. Giscus npm 패키지, GitHub token, 비밀번호는 필요하지 않습니다.
 
-댓글은 외부 서비스이므로 페이지가 Giscus와 GitHub에 연결될 수 있어야 합니다. 방문자는 GitHub 인증 후 댓글을 남기며 해당 GitHub Discussion에서 직접 참여할 수도 있습니다. 테마 자체는 익명 방명록을 제공하지 않습니다. 외부 서비스의 실제 동작은 [Giscus 공식 설명](https://giscus.app/zh-CN)을 따릅니다.
+댓글은 외부 서비스이므로 페이지가 Giscus와 GitHub에 연결될 수 있어야 합니다. 방문자는 GitHub 인증 후 댓글을 남기며 해당 GitHub Discussion에서 직접 참여할 수도 있습니다. 테마 자체는 익명 방명록을 제공하지 않습니다. 외부 서비스의 실제 동작은 [Giscus 공식 설명](https://giscus.app/zh-TW)을 따릅니다.
 
 ## 2. 일반 글 댓글부터 켜기
 
@@ -53,11 +53,11 @@ comments: {
 
 계정, 저장소, 카테고리, 두 ID 자리표시자를 바꾸세요. 기존 `theme`나 `comments`가 있다면 필드만 수정하고 다른 설정은 유지하세요. 같은 이름의 객체를 중복 생성하지 마세요.
 
-이 예시는 글 댓글을 켜고 글 URL 경로에 토론을 연결합니다. `/zh/blog/my-first-post/`와 `/en/blog/my-first-post/`는 다른 경로이므로 기본적으로 같은 토론을 공유하지 않습니다. 언어 간 공유의 기본값은 `false`입니다. 이미 공유를 켰다면 아래 설명에 따라 매핑도 복구해야 하며 이 예시만 바꾸면 안 됩니다.
+이 예시는 글 댓글을 켜고 글 URL 경로에 토론을 연결합니다. `/zh-hant/blog/my-first-post/`와 `/en/blog/my-first-post/`는 다른 경로이므로 기본적으로 같은 토론을 공유하지 않습니다. 언어 간 공유의 기본값은 `false`입니다. 이미 공유를 켰다면 아래 설명에 따라 매핑도 복구해야 하며 이 예시만 바꾸면 안 됩니다.
 
 글 페이지는 댓글이 켜져 있고 저장소·카테고리 네 필드가 있어야 컴포넌트를 출력합니다. 빠져 있으면 댓글 영역이 없을 수 있습니다. 자리표시자는 보통 로컬 비어 있지 않음 검사만 통과하며 원격 저장소 설정 성공을 증명하지 않습니다. 현재 개별 글 frontmatter 댓글 스위치는 없으므로 `comments: false`로 특정 글만 끌 수 없습니다.
 
-예시의 `lang: ''`는 댓글 UI를 글 언어에 맞춥니다. 실제 테마 기본은 고정 `lang: 'en'`이므로 페이지를 따르려면 명시적으로 비워야 합니다. `zh`는 `zh-CN`, `zh-hant`는 `zh-TW`, `pt-br`는 `pt`로 대응합니다. UI 문구만 바꾸며 방문자 댓글은 번역하지 않습니다.
+예시의 `lang: ''`는 댓글 UI를 글 언어에 맞춥니다. 실제 테마 기본은 고정 `lang: 'en'`이므로 페이지를 따르려면 명시적으로 비워야 합니다. `zh-hant`는 `zh-TW`, `pt-br`는 `pt`로 대응합니다. UI 문구만 바꾸며 방문자 댓글은 번역하지 않습니다.
 
 ## 3. 실제 댓글 연결 확인하기
 
@@ -97,7 +97,7 @@ doctor는 검사와 빌드를 포함하므로 성공 직후 build를 반복할 �
 
 ## 5. 같은 글의 번역문에서 댓글 공유하기
 
-중국어 간체와 영어 번역은 공유하고 다른 글은 독립 토론을 쓰려면 실제 저장소·카테고리 필드를 유지한 채 매핑 부분을 합치세요.
+중국어 번체와 영어 번역은 공유하고 다른 글은 독립 토론을 쓰려면 실제 저장소·카테고리 필드를 유지한 채 매핑 부분을 합치세요.
 
 ```ts
 // src/settings/theme.ts → theme
@@ -114,7 +114,7 @@ comments: {
 
 공유 모드는 specific, 빈 term, 빈 number, 문자열 `'1'`인 strict를 요구합니다. 빈 term은 의도적입니다. 글 페이지가 언어 디렉터리를 제외한 전체 slug를 채우므로 모든 글이 한 고정 단어를 사용하는 것은 아닙니다.
 
-예를 들어 `src/content/blog/zh/my-first-post.md`와 `src/content/blog/en/my-first-post.md`는 모두 `my-first-post`를 사용합니다. 중첩 콘텐츠의 `guides/setup`, `other/setup`은 전체 경로를 유지하므로 서로 다른 토론입니다. 번역은 같은 slug를 유지해야 하며 제목·본문 유사도로 찾지 않습니다.
+예를 들어 `src/content/blog/zh-hant/my-first-post.md`와 `src/content/blog/en/my-first-post.md`는 모두 `my-first-post`를 사용합니다. 중첩 콘텐츠의 `guides/setup`, `other/setup`은 전체 경로를 유지하므로 서로 다른 토론입니다. 번역은 같은 slug를 유지해야 하며 제목·본문 유사도로 찾지 않습니다.
 
 공유와 글 댓글이 켜졌을 때 잘못된 mapping, 비어 있지 않은 term／number, `'1'`이 아닌 strict는 명시적 오류를 냅니다. 일반 패키지 라우트는 글 slug를 전달합니다. BlogPost를 직접 사용하는 페이지도 유효한 articleSlug를 전달해야 합니다. UI 언어는 계속 lang이 정하며 댓글 본문을 자동 번역하지 않습니다.
 

@@ -1,3 +1,4 @@
+import { STARTER_CONTENT_LOCALES } from './starter-manifest.mjs';
 import assert from 'node:assert/strict';
 import { loadProjectModule } from '../packages/theme/src/scaffold/project-config.mjs';
 
@@ -29,14 +30,14 @@ export async function checkInstalledOutput(
     await checkShareCards(project, read);
   }
   await checkArticleAndAbout(read, mode);
-  for (const lang of ['en', 'zh', 'ja', 'ko', 'es', 'pt-br', 'de', 'ru', 'zh-hant']) {
+  for (const lang of STARTER_CONTENT_LOCALES) {
     await checkLanguage({ project, read, creditedImages }, lang, locale, mode);
   }
   await checkSearchAndTags(root, read, locale);
   await checkHome(read, locale, mode);
 
   assert.match(await read(`dist/${locale}/rss.xml`), /<rss/);
-  const partial = await read('dist/zh/blog/partial-translation/index.html');
+  const partial = await read('dist/zh-hant/blog/partial-translation/index.html');
   assert.doesNotMatch(partial, /hreflang="en"/);
   await checkArticleAlternates(project, locale);
   if (mode === 'never') {
@@ -208,7 +209,7 @@ async function checkSearchAndTags(root, read, locale) {
     searchManifest.languages.some(
       (l) =>
         l.toLowerCase() ===
-        ({ zh: 'zh-CN', 'pt-br': 'pt-BR', 'zh-hant': 'zh-Hant' }[locale] || locale).toLowerCase()
+        ({ 'pt-br': 'pt-BR', 'zh-hant': 'zh-Hant' }[locale] || locale).toLowerCase()
     )
   );
   assert.match(await read('dist/pagefind/pagefind.js'), /search/);
@@ -240,9 +241,9 @@ async function checkHome(read, locale, mode) {
   const home = await read(`dist/${homePath}`);
   assert.ok(
     home.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1] ===
-      (locale === 'zh' ? '安装版中文标题' : 'INSTALLED_EN_HEADING')
+      (locale === 'zh-hant' ? '安裝版中文標題' : 'INSTALLED_EN_HEADING')
   );
-  assert.ok(home.includes(locale === 'zh' ? '安装版中文信号' : 'INSTALLED_SHARED_SIGNAL'));
+  assert.ok(home.includes(locale === 'zh-hant' ? '安裝版中文信號' : 'INSTALLED_SHARED_SIGNAL'));
   const customHome = await read('dist/fr/index.html');
   assert.equal(
     customHome.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1],
@@ -264,7 +265,7 @@ async function checkHome(read, locale, mode) {
   const redirect = await read(`dist/${redirectPath}`);
   assert.doesNotMatch(home, /name="robots" content="noindex/);
   assert.ok(!home.includes('content="SITE_DESCRIPTION_SENTINEL"'));
-  if (locale === 'zh') {
+  if (locale === 'zh-hant') {
     assert.ok(home.includes('content="CUSTOM_ZH_DESCRIPTION"'));
   }
   assert.match(redirect, /noindex, follow/);

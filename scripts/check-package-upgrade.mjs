@@ -125,8 +125,8 @@ try {
 export const analytics = {};`
   );
   await writeFile(
-    path.join(settings, 'locales/zh.ts'),
-    'export const zh = {meta:{enabled:false}};'
+    path.join(settings, 'locales/zh-hant.json'),
+    JSON.stringify({ meta: { enabled: false } })
   );
   const personalTheme = {
     blogPageSize: 2,
@@ -217,7 +217,9 @@ export const analytics = {};`
       generatedContent
     );
   }
-  await assert.rejects(readdir(path.join(project, 'src/content/fragments/zh')), { code: 'ENOENT' });
+  await assert.rejects(readdir(path.join(project, 'src/content/fragments/zh-hant')), {
+    code: 'ENOENT',
+  });
   preservation = before;
   scenarios.push(
     'skip-version upgrade preserves source, public assets, .env, host config, Astro and TypeScript entries'
@@ -252,13 +254,13 @@ export const analytics = {};`
     await readFile(path.join(project, 'dist/_headers'), 'utf8'),
     /X-Robots-Tag: noindex/
   );
-  for (const locale of ['en', 'ja', 'de', 'es', 'ko', 'pt-br', 'ru', 'zh-hant']) {
+  for (const locale of await loadProjectLocales(project)) {
     assert.match(
       await readFile(path.join(project, `dist/${locale}/code-lab/index.html`), 'utf8'),
       /Format JSON/
     );
   }
-  await assert.rejects(readFile(path.join(project, 'dist/zh/code-lab/index.html')), {
+  await assert.rejects(readFile(path.join(project, 'dist/zh-hant/code-lab/index.html')), {
     code: 'ENOENT',
   });
   // Functional browser acceptance of a newly bundled component and client module.

@@ -58,6 +58,7 @@ export function normalizeI18nConfig(config: ThemeI18nConfig): NormalizedThemeI18
         label: localeConfig.meta.label || code,
         hreflang: localeConfig.meta.hreflang || code,
         ogLocale: localeConfig.meta.ogLocale,
+        giscus: localeConfig.meta.giscus,
         enabled: isLocaleEnabled(code, localeConfig.meta, defaultLocale),
         fallback,
       },

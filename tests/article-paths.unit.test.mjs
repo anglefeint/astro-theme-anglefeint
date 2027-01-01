@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { buildArticlePaths } from '../packages/theme/src/utils/article-paths.ts';
 
 const options = {
-  locales: ['en', 'zh', 'ja'],
+  locales: ['en', 'zh-hant', 'ja'],
   slugOf: (id) => id.split('/').slice(1).join('/'),
   menuPath: (locale, path) => `/${locale}${path}`,
   seoPath: (locale, path) => `/${locale}${path}`,
@@ -17,10 +17,10 @@ function post(id, day = 1) {
 
 test('article paths exclude disabled locales and keep translations distinct from menu fallbacks', () => {
   const posts = [
-    post('zh/older'),
+    post('zh-hant/older'),
     post('en/older'),
     post('en/newest', 4),
-    post('zh/newest', 4),
+    post('zh-hant/newest', 4),
     post('en/tie-a', 3),
     post('en/tie-b', 3),
     post('en/fifth', 2),
@@ -41,15 +41,18 @@ test('article paths exclude disabled locales and keep translations distinct from
   );
   assert.deepEqual(props.localeHrefs, {
     en: '/en/blog/newest/',
-    zh: '/zh/blog/newest/',
+    'zh-hant': '/zh-hant/blog/newest/',
     ja: '/ja/blog/',
   });
-  assert.deepEqual(props.seoLocaleHrefs, { en: '/en/blog/newest/', zh: '/zh/blog/newest/' });
+  assert.deepEqual(props.seoLocaleHrefs, {
+    en: '/en/blog/newest/',
+    'zh-hant': '/zh-hant/blog/newest/',
+  });
   assert.deepEqual(buildArticlePaths([], options), []);
 });
 
 test('nested Unicode slugs, missing default translations and content edits keep truthful alternates', () => {
-  const posts = [post('zh/guides/你好'), post('ja/guides/你好')];
+  const posts = [post('zh-hant/guides/你好'), post('ja/guides/你好')];
   const first = buildArticlePaths(posts, options)[0];
   assert.equal(first.params.slug, 'guides/你好');
   assert.equal(first.props.localeHrefs.en, '/en/blog/');
@@ -72,6 +75,6 @@ test('menu and SEO paths retain their distinct caller policies', () => {
     seoPath: (locale, path) => `seo:${locale}:${path}`,
   });
   assert.equal(props.localeHrefs.en, 'menu:en:/blog/note/');
-  assert.equal(props.localeHrefs.zh, 'menu:zh:/blog/');
+  assert.equal(props.localeHrefs['zh-hant'], 'menu:zh-hant:/blog/');
   assert.deepEqual(props.seoLocaleHrefs, { en: 'seo:en:/blog/note/' });
 });

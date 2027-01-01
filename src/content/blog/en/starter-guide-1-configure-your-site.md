@@ -4,7 +4,7 @@ title: 'User Guide 1: Install the Blog and Make It Yours'
 subtitle: 'Run the blog locally, replace your information, create a post using the default workflow, and optionally adjust languages and homepage text.'
 description: 'Installation, personal information, the default publishing workflow and local checks; existing projects can use the upgrade section at the end.'
 pubDate: '2026-03-07'
-updatedDate: '2026-12-24'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -78,24 +78,30 @@ The fields have these roles:
 
 ### Optionally change homepage text for a language
 
-Set the visible homepage introduction and metadata description under the relevant language. This example uses the project's default English homepage. Add or merge `i18n` inside the existing configuration object, editing matching fields if it already exists:
+Edit the existing fields in `src/settings/locales/en.json`. Keep the other keys.
 
-```ts
-// src/settings/locales/en.ts → en
-site: { hero: 'Notes on projects, reading and everyday life.' },
-messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
+```json
+{
+  "site": {
+    "hero": "Notes on projects, reading and everyday life."
+  },
+  "messages": {
+    "siteDescription": "Personal projects and learning notes by Lin."
+  }
+}
 ```
 
 `i18n.locales.en.site.hero` controls the visible introduction below the English homepage title; `messages.siteDescription` controls that page's SEO description. Setting the former to `''` clears the visible introduction without clearing the latter. Replace en with another enabled language code to edit its text. This does not change the default language or translate other languages.
 
 The homepage title defaults to the global site name. To use a different title, add `homeTitle` to the same `en.site`, retaining `hero`:
 
-```ts
-// src/settings/locales/en.ts → en
-site: {
-  homeTitle: "Lin's Digital Garden",
-  hero: 'Notes on projects, reading and everyday life.',
-},
+```json
+{
+  "site": {
+    "homeTitle": "Lin's Digital Garden",
+    "hero": "Notes on projects, reading and everyday life."
+  }
+}
 ```
 
 This `site` is inside `i18n.locales.en`, not the top-level `site`. `homeTitle` changes only the visible homepage title, not the global name used by browser titles, navigation, footer or RSS. When omitted or blank, the language fallback chain is searched before using the global site name. See the [homepage reference](/en/blog/config-home/#home-title) for the complete field definition.
@@ -127,9 +133,9 @@ Remove unneeded overrides and use the configuration file. You do not need an `.e
 
 ## 3. Keep the default languages, then adjust if needed
 
-The initial configuration enables `en`, `ja`, `ko`, `es`, `zh`, `pt-br`, `de`, `ru` and `zh-hant`, with `en` as the default. Visiting `/` redirects to `/en/`. The documentation language does not require changing the site to Chinese or disabling other languages before creating your first post.
+The initial configuration enables `en`, `ja`, `ko`, `es`, `pt-br`, `de`, `ru` and `zh-hant`, with `en` as the default. Visiting `/` redirects to `/en/`. The documentation language does not require changing the site to Chinese or disabling other languages before creating your first post.
 
-To change the default language, keep only selected languages, or serve the default-language homepage directly at `/`, follow [part 7: make the blog available in more languages](/en/blog/starter-guide-languages/). These changes are optional. Omitting a language does not disable it; set `meta.enabled: false` explicitly. The default language remains enabled. Disabling a language does not delete its posts.
+In `src/settings/locales/index.ts`, the keys of `locales` set the published languages and menu order. Remove a key to unpublish that language. Keep its JSON and articles to restore it later. Set `src/settings/locales/index.ts` → `defaultLocale` to a registered language. [part 7: make the blog available in more languages](/en/blog/starter-guide-languages/)
 
 See the [language reference](/en/blog/config-languages/#registry) for types, defaults and address behavior. The theme does not translate posts or homepage copy automatically. Notice which language files the default creation command generates below.
 
@@ -143,7 +149,7 @@ Create a post using the default workflow:
 npm run new-post -- my-first-post
 ```
 
-Without `--locales` or `ANGLEFEINT_LOCALES`, the command creates matching skeletons for every enabled language: nine files with the initial configuration. It does not translate content. Existing files are skipped rather than overwritten.
+Without `--locales` or `ANGLEFEINT_LOCALES`, the command creates matching skeletons for every enabled language: eight files with the initial configuration. It does not translate content. Existing files are skipped rather than overwritten.
 
 **Or English only**
 
@@ -151,9 +157,9 @@ Without `--locales` or `ANGLEFEINT_LOCALES`, the command creates matching skelet
 npm run new-post -- my-first-post --locales en
 ```
 
-For multiple languages, use a comma-separated list such as `--locales en,zh`. This option does not enable languages.
+For multiple languages, use a comma-separated list such as `--locales en,zh-hant`. This option does not enable languages.
 
-Open `src/content/blog/<locale>/my-first-post.md` and edit the title, description and body. Its address is `/<locale>/blog/my-first-post/`. For example, the English file is in en and uses `/en/blog/my-first-post/`; Chinese uses zh and `/zh/blog/my-first-post/`. Before publication, move unfinished skeletons you do not want public outside the content directory; they are not automatically hidden drafts.
+Open `src/content/blog/<locale>/my-first-post.md` and edit the title, description and body. Its address is `/<locale>/blog/my-first-post/`. For example, the English file is in en and uses `/en/blog/my-first-post/`; Chinese uses zh-hant and `/zh-hant/blog/my-first-post/`. Before publication, move unfinished skeletons you do not want public outside the content directory; they are not automatically hidden drafts.
 
 See [writing and managing content](/en/blog/starter-guide-2-languages-and-routing/) for post fields, covers, code and formulas.
 

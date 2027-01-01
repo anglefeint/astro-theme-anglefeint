@@ -29,7 +29,7 @@ fragments: {
 | `theme.fragments.pageSize`         | `20` por padrão; quantidade por página, um inteiro de 1 a 100, independente dos artigos do blog.                       |
 | `theme.fragments.comments.enabled` | `false` por padrão; habilita o popup de comentários e exige também a configuração Giscus explicada adiante.            |
 
-Execute `npm run dev` e abra `/<locale>/fragments/`, como `/en/fragments/` ou `/zh/fragments/`. O idioma correspondente precisa estar habilitado. Sem conteúdo, aparece uma lista vazia, sem criar um arquivo de página. Desabilitar Fragments remove as rotas e a prévia inicial, mas não apaga os arquivos Markdown.
+Execute `npm run dev` e abra `/<locale>/fragments/`, como `/en/fragments/` ou `/zh-hant/fragments/`. O idioma correspondente precisa estar habilitado. Sem conteúdo, aparece uma lista vazia, sem criar um arquivo de página. Desabilitar Fragments remove as rotas e a prévia inicial, mas não apaga os arquivos Markdown.
 
 ## 2. Criar Fragments pelo fluxo padrão
 
@@ -41,7 +41,7 @@ Na raiz do projeto, execute:
 npm run new-fragment
 ```
 
-Sem `--locales` nem `ANGLEFEINT_LOCALES`, o comando cria o esqueleto do mesmo Fragment para todos os idiomas habilitados; na configuração inicial, são nove arquivos em `src/content/fragments/<locale>/`. Eles compartilham ID e data da mesma execução, sem tradução automática. O terminal mostra os caminhos reais. O nome se parece com `2026-11-13-q8Lm3XzP.md`, com data UTC e ID aleatório: abra o arquivo realmente gerado, sem criar manualmente esse nome de exemplo.
+Sem `--locales` nem `ANGLEFEINT_LOCALES`, o comando cria o esqueleto do mesmo Fragment para todos os idiomas habilitados; na configuração inicial, são oito arquivos em `src/content/fragments/<locale>/`. Eles compartilham ID e data da mesma execução, sem tradução automática. O terminal mostra os caminhos reais. O nome se parece com `2026-11-13-q8Lm3XzP.md`, com data UTC e ID aleatório: abra o arquivo realmente gerado, sem criar manualmente esse nome de exemplo.
 
 Para criar um novo Fragment apenas em português do Brasil, use este comando no lugar do padrão.
 
@@ -49,7 +49,7 @@ Para criar um novo Fragment apenas em português do Brasil, use este comando no 
 npm run new-fragment -- --locales pt-br
 ```
 
-Para vários idiomas, use uma lista como `--locales en,zh`. Essa opção não habilita idiomas. Antes de publicar, mova as traduções incompletas para fora do diretório de conteúdo de Fragments.
+Para vários idiomas, use uma lista como `--locales en,zh-hant`. Essa opção não habilita idiomas. Antes de publicar, mova as traduções incompletas para fora do diretório de conteúdo de Fragments.
 
 ## 3. Substituir o texto provisório e preservar o ID
 
@@ -122,7 +122,7 @@ Cada fragmento também gera uma página individual a partir do mesmo Markdown. D
 Para gerar apenas os esqueletos em chinês e inglês, use este comando no lugar do padrão:
 
 ```bash
-npm run new-fragment -- --locales zh,en
+npm run new-fragment -- --locales zh-hant,en
 ```
 
 Os arquivos da mesma execução compartilham ID e timestamp; traduza o corpo manualmente. `--locales` escolhe arquivos, não habilita idiomas. A prioridade é `--locales` → `ANGLEFEINT_LOCALES` → idiomas habilitados. Omitir parâmetros não ativa tradução automática.
@@ -170,7 +170,7 @@ npm run preview
 
 doctor inclui preparação local de imagens, verificações e build; após o sucesso não é preciso repetir build imediatamente. No preview do build, confira imagens e localização dos links e, se configurado, o popup de comentários. A prévia não publica: é necessário republicar os arquivos estáticos atualizados para mudar o site online.
 
-A busca inclui cada Fragment por padrão. O RSS de artigos continua sem Fragments. O build gera `/zh/fragments/index.md` no exemplo, trocando `zh` pelos demais idiomas. Ele reúne os Fragments públicos daquele idioma com ID, data, corpo e links estáveis e participa dos índices legíveis por IA. É uma saída pública, não um backup privado; comentários ficam de fora.
+A busca inclui cada Fragment por padrão. O RSS de artigos continua sem Fragments. O build gera `/zh-hant/fragments/index.md` no exemplo, trocando `zh-hant` pelos demais idiomas. Ele reúne os Fragments públicos daquele idioma com ID, data, corpo e links estáveis e participa dos índices legíveis por IA. É uma saída pública, não um backup privado; comentários ficam de fora.
 
 - Lista ausente: confira a opção fragments e se o idioma está habilitado.
 - Sem avatar inicial: confira se há Fragments no idioma atual; conteúdo em outro idioma não basta.

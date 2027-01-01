@@ -4,11 +4,11 @@ title: 'Referência de configuração: idiomas, endereços e fallback'
 subtitle: 'Registro de idiomas, traduções da interface e resolução'
 description: 'Tipos, padrões e limites de i18n, idiomas ativos, endereços, metadados e cadeia de fallback.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
-As expressões chinesas nos exemplos de `locales.zh` são intencionais: mostram como personalizar o conteúdo em chinês sem alterar os outros idiomas. Os valores padrão em chinês/inglês nas tabelas são citações do tema, não traduções pendentes.
+As expressões chinesas nos exemplos de `locales.zh-hant` são intencionais: mostram como personalizar o conteúdo em chinês sem alterar os outros idiomas. Os valores padrão em chinês/inglês nas tabelas são citações do tema, não traduções pendentes.
 
 Para ativar idiomas ou publicar traduções passo a passo, veja o [tutorial multilíngue](/pt-br/blog/starter-guide-languages/). O arquivo de configuração está em [instalação e informações do site](/pt-br/blog/starter-guide-1-configure-your-site/). Outros módulos estão no [índice de configuração](/pt-br/blog/config-reference/).
 
@@ -18,19 +18,19 @@ Este artigo cobre registro, endereços e resolução i18n, sem repetir todos os 
 
 ## i18n.defaultLocale e i18n.locales
 
-| Caminho completo        | Tipo / padrão do tema                                                                                           | Estado, efeito e limites                                                                                                                                                                                        | Exemplo                                                    |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| i18n.defaultLocale      | string / 'en'                                                                                                   | Ativo: define o idioma usado ou destino da raiz inicial, fallback necessário e links padrão. String vazia normaliza para en. Não detecta navegador; o idioma padrão fica sempre ativo, mesmo com enabled: false | i18n: { defaultLocale: 'zh' }                              |
-| i18n.locales            | Record<string, LocaleConfig> / nove idiomas integrados abaixo                                                   | Ativo: chaves são códigos reais que definem pastas e URLs. Mescla recursivamente; omitir um idioma integrado não o remove. Idiomas novos precisam de textos e conteúdo próprios                                 | i18n: { locales: { fr: { meta: { label: 'Français' } } } } |
-| `i18n.locales.<locale>` | LocaleConfig, substituição parcial / configuração existente para idiomas integrados; nenhuma para códigos novos | Ativo: inclui meta, site, messages, about e aiReadableContent. Campos omitidos seguem mescla/fallback; objeto vazio não apaga idioma existente                                                                  | locales: { zh: { meta: { enabled: false } } }              |
+| Caminho completo        | Tipo / padrão do tema                                                                                           | Estado, efeito e limites                                                                                                                                                                                        | Exemplo                                              |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| i18n.defaultLocale      | string / 'en'                                                                                                   | Ativo: define o idioma usado ou destino da raiz inicial, fallback necessário e links padrão. String vazia normaliza para en. Não detecta navegador; o idioma padrão fica sempre ativo, mesmo com enabled: false | i18n: { defaultLocale: 'zh-hant' }                   |
+| i18n.locales            | Record<string, LocaleConfig> / oito idiomas integrados abaixo                                                   | Em `src/settings/locales/index.ts`, `locales` define os idiomas publicados e a ordem no menu. Remova uma chave para desativar o idioma. Guarde o JSON e os artigos para restaurá-lo.                            | `locales: { en, fr }`                                |
+| `i18n.locales.<locale>` | LocaleConfig, substituição parcial / configuração existente para idiomas integrados; nenhuma para códigos novos | Ativo: inclui meta, site, messages, about e aiReadableContent. Campos omitidos seguem mescla/fallback; objeto vazio não apaga idioma existente                                                                  | locales: { 'zh-hant': { meta: { enabled: false } } } |
 
-A chave de idioma não é o nome do menu nem hreflang. A implementação não converte EN em en ou a pasta zh-CN em zh. Use códigos minúsculos coerentes nas pastas, configuração e comandos, como zh, en, pt-br e zh-hant. O scaffolding aceita duas ou três letras e um segmento opcional separado por hífen. A normalização do runtime não é um validador completo de código ou caminho; não informe caminhos ou pontuação arbitrária.
+A chave de idioma não é o nome do menu nem hreflang. A implementação não converte EN em en ou a pasta zh-Hant em zh-hant. Use códigos minúsculos coerentes nas pastas, configuração e comandos, como en, pt-br e zh-hant. O scaffolding aceita duas ou três letras e um segmento opcional separado por hífen. A normalização do runtime não é um validador completo de código ou caminho; não informe caminhos ou pontuação arbitrária.
 
 Se o padrão não estiver registrado, a normalização acrescenta uma configuração com código como label. Isso não substitui conteúdo e traduções. Alterar defaultLocale não move arquivos para outra pasta.
 
 ### Padrões efetivos dos idiomas integrados
 
-Sem substituições, os nove idiomas estão ativos. en é padrão sem fallback; os outros usam en. A ordem segue o registro no objeto, não meta.label. Não há campo separado de ordenação do menu.
+Sem substituições, os oito idiomas estão ativos. en é padrão sem fallback; os outros usam en. A ordem segue o registro no objeto, não meta.label. Não há campo separado de ordenação do menu.
 
 | Código    | meta.label         | meta.hreflang | meta.ogLocale | enabled efetivo | fallback efetivo |
 | --------- | ------------------ | ------------- | ------------- | --------------- | ---------------- |
@@ -38,7 +38,6 @@ Sem substituições, os nove idiomas estão ativos. en é padrão sem fallback; 
 | `ja`      | 日本語             | `ja`          | `ja_JP`       | true            | `["en"]`         |
 | `ko`      | 한국어             | `ko`          | `ko_KR`       | true            | `["en"]`         |
 | `es`      | Español            | `es`          | `es_ES`       | true            | `["en"]`         |
-| `zh`      | 简体中文           | `zh-CN`       | `zh_CN`       | true            | `["en"]`         |
 | `pt-br`   | Português (Brasil) | `pt-BR`       | `pt_BR`       | true            | `["en"]`         |
 | `de`      | Deutsch            | `de`          | `de_DE`       | true            | `["en"]`         |
 | `ru`      | Русский            | `ru`          | `ru_RU`       | true            | `["en"]`         |
@@ -46,17 +45,18 @@ Sem substituições, os nove idiomas estão ativos. en é padrão sem fallback; 
 
 <a id="meta"></a>
 
-## `i18n.locales.<locale>.meta`: cinco campos de metadados
+## `i18n.locales.<locale>.meta`
 
 Os campos relativos abaixo ficam em meta. Veja padrões específicos dos idiomas integrados acima e normalização ao omitir em idiomas novos abaixo. A entrada aceita substituições parciais; os tipos não exigem reescrever tudo sempre.
 
-| Caminho relativo | Tipo / ao omitir em idioma novo                                          | Estado, efeito e limites                                                                                                                                                   | Exemplo      |
-| ---------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| meta.label       | string / código do idioma                                                | Ativo: nome no menu; string vazia usa o código. Não aplica trim a espaços. Não renomeia pastas ou URLs                                                                     | 'Français'   |
-| meta.hreflang    | string, opcional / código do idioma                                      | Ativo: html lang, hreflang e idioma de alguns dados estruturados, sem mudar a chave de caminho. Vazio usa código; sem validação de formato                                 | 'fr'         |
-| meta.ogLocale    | string, opcional / não definido                                          | Condicional: idioma Open Graph e alternates disponíveis. Omitido ou vazio não emite tag, sem inferir região. Vazio pode limpar o valor integrado                           | 'fr_FR'      |
-| meta.enabled     | boolean, opcional / true                                                 | Ativo: só false desativa idiomas não padrão; o padrão sempre fica ativo. Afeta páginas padrão e menu, sem apagar arquivos/páginas personalizadas. Não é controle de acesso | false        |
-| meta.fallback    | string[], opcional / acrescenta o padrão aos não padrão; vazio no padrão | Ativo: cadeia direta de resolução. Substitui o array; remove próprio idioma, duplicatas, vazios e não registrados. Idiomas não padrão sempre recebem o padrão              | ['zh', 'en'] |
+| Caminho relativo | Tipo / ao omitir em idioma novo                                          | Estado, efeito e limites                                                                                                                                                   | Exemplo           |
+| ---------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| meta.label       | string / código do idioma                                                | Ativo: nome no menu; string vazia usa o código. Não aplica trim a espaços. Não renomeia pastas ou URLs                                                                     | 'Français'        |
+| meta.hreflang    | string, opcional / código do idioma                                      | Ativo: html lang, hreflang e idioma de alguns dados estruturados, sem mudar a chave de caminho. Vazio usa código; sem validação de formato                                 | 'fr'              |
+| meta.ogLocale    | string, opcional / não definido                                          | Condicional: idioma Open Graph e alternates disponíveis. Omitido ou vazio não emite tag, sem inferir região. Vazio pode limpar o valor integrado                           | 'fr_FR'           |
+| meta.giscus      | string                                                                   | Giscus                                                                                                                                                                     | zh-TW             |
+| meta.enabled     | boolean, opcional / true                                                 | Ativo: só false desativa idiomas não padrão; o padrão sempre fica ativo. Afeta páginas padrão e menu, sem apagar arquivos/páginas personalizadas. Não é controle de acesso | false             |
+| meta.fallback    | string[], opcional / acrescenta o padrão aos não padrão; vazio no padrão | Ativo: cadeia direta de resolução. Substitui o array; remove próprio idioma, duplicatas, vazios e não registrados. Idiomas não padrão sempre recebem o padrão              | ['zh-hant', 'en'] |
 
 hreflang e ogLocale são distintos e não substituem a chave. O tema não garante convenções regionais para idiomas personalizados; use valores coerentes com seu conteúdo.
 
@@ -78,7 +78,7 @@ Com defaultLocale en:
 | /en/blog/         | Lista em inglês                         | Lista em inglês                         |
 | /en/blog/my-post/ | Publicação em inglês                    | Publicação em inglês                    |
 | /en/about/        | About em inglês, se ativo               | About em inglês, se ativo               |
-| /zh/              | Página inicial chinesa, se idioma ativo | Página inicial chinesa, se idioma ativo |
+| /zh-hant/         | Página inicial chinesa, se idioma ativo | Página inicial chinesa, se idioma ativo |
 
 O redirecionamento entre raiz e página inicial do idioma é HTML estático com meta refresh, canonical e noindex. Não escolhe idioma pela localização nem é um 301 de servidor configurado pelo tema. Ferramentas internas normalmente ainda geram `/<locale>/.../`; cada entrada decide se leva à raiz.
 
@@ -104,7 +104,6 @@ Padrões exatos de hero por idioma abaixo. A configuração padrão não fornece
 | `ja`      | このサイトの紹介文と、読者がどんな記事を期待できるかを書いてください。                     |
 | `ko`      | 사이트 소개와 방문자가 어떤 글을 기대할 수 있는지 간단히 작성하세요.                       |
 | `es`      | Escribe una breve presentación del sitio y qué tipo de contenido encontrarán tus lectores. |
-| `zh`      | 在这里写一段站点简介，并告诉读者你将发布什么类型的内容。                                   |
 | `pt-br`   | Apresente seu site e conte o que os leitores encontrarão nos seus artigos.                 |
 | `de`      | Stelle deine Website kurz vor und beschreibe, was Leser in deinen Beiträgen erwartet.      |
 | `ru`      | Кратко представьте свой сайт и расскажите, какие статьи здесь найдут читатели.             |
@@ -114,14 +113,14 @@ Padrões exatos de hero por idioma abaixo. A configuração padrão não fornece
 
 ## Ordem exata da cadeia de fallback
 
-Se fr tem meta.fallback efetivo ['zh', 'en'], a cadeia é fr → zh → en. Consulta diretamente essa lista ou mescla na ordem inversa, sem expandir o fallback de zh. Para usar ja, inclua-o diretamente no array de fr.
+Se fr tem meta.fallback efetivo ['zh-hant', 'en'], a cadeia é fr → zh-hant → en. Consulta diretamente essa lista ou mescla na ordem inversa, sem expandir o fallback de zh-hant. Para usar ja, inclua-o diretamente no array de fr.
 
 1. Sem fallback ou com [], idiomas não padrão ainda recebem o padrão. O padrão pode não ter fallback ou apontar para outros idiomas registrados.
 2. Remove o próprio idioma, duplicatas e idiomas não registrados. Verifica registro, não ativação; idiomas desativados ainda podem fornecer fallback de configuração.
 3. Acrescenta o padrão no final se ausente em idioma não padrão. Se já explícito, preserva sua posição original, sem movê-lo ao fim.
 4. messages comuns começam no inglês integrado. Percorre a cadeia efetiva ao contrário e mescla, por idioma, pacote integrado e substituições pessoais. Assim, a tradução integrada atual pode substituir textos pessoais de um fallback.
 
-Mudar en.nav.home para 'Start' não transforma o “首页” integrado de zh em 'Start'. Substitua zh.messages.nav.home diretamente. Idiomas novos sem pacote integrado recebem textos dos fallbacks, mas não uma tradução completa automática.
+Mudar en.nav.home para 'Start' não transforma o “首頁” integrado de zh-hant em 'Start'. Substitua locales['zh-hant'].messages.nav.home diretamente. Idiomas novos sem pacote integrado recebem textos dos fallbacks, mas não uma tradução completa automática.
 
 Tipos de conteúdo não compartilham um único algoritmo:
 
@@ -143,10 +142,10 @@ Fallback não acrescenta publicações inglesas à lista chinesa, gera arquivos 
 
 São campos string opcionais em `i18n.locales.<locale>.messages`, resolvidos pela cadeia comum. siteTitle localizado não muda a identidade padrão; tipo, padrão e estado não usado estão no [dicionário do site](/pt-br/blog/config-site-chrome/#legacy-site-title).
 
-| Campo relativo  | Padrão em chinês simplificado / inglês                                                           | Estado, efeito e limites                                                                                                | Exemplo                                       |
-| --------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| langLabel       | 语言 / Language                                                                                  | Ativo: dica e nome acessível do seletor público, não o nome de cada opção, que usa meta.label                           | 'Selecionar idioma'                           |
-| siteDescription | 电影感网页界面与 AI 时代工程实践文章。 / Cinematic web interfaces and AI-era engineering essays. | Condicional: metadescrição inicial, não apresentação visível ou descrição universal. Outras páginas têm fontes próprias | 'Meus projetos e minhas anotações de estudo.' |
+| Campo relativo  | Padrão em chinês tradicional / inglês                                                          | Estado, efeito e limites                                                                                                | Exemplo                                       |
+| --------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| langLabel       | 語言 / Language                                                                                | Ativo: dica e nome acessível do seletor público, não o nome de cada opção, que usa meta.label                           | 'Selecionar idioma'                           |
+| siteDescription | 電影感網頁介面與 AI 時代的工程筆記。 / Cinematic web interfaces and AI-era engineering essays. | Condicional: metadescrição inicial, não apresentação visível ou descrição universal. Outras páginas têm fontes próprias | 'Meus projetos e minhas anotações de estudo.' |
 
 Consulte textos internos de funções nos respectivos dicionários. Um campo no tipo sem consumo não produz efeito. O idioma do iframe de comentários também depende de theme.comments.lang, fixo em inglês por padrão. Veja [comentários](/pt-br/blog/config-comments/#appearance).
 
@@ -168,10 +167,10 @@ Tipos, padrões, validação e exemplo completo estão em [complementos de leitu
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'always' },
   locales: {
-    zh: { meta: { enabled: true, label: '中文' } },
+    'zh-hant': { meta: { enabled: true, label: '中文' } },
     en: { meta: { enabled: false } },
     ja: { meta: { enabled: false } },
     ko: { meta: { enabled: false } },
@@ -179,12 +178,11 @@ i18n: {
     'pt-br': { meta: { enabled: false } },
     de: { meta: { enabled: false } },
     ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
   },
 },
 ```
 
-O padrão zh não pode ser desativado. Mesmo com páginas inglesas desativadas, seu registro pode fornecer fallback. Para página inicial na raiz, troque always por never; publicações continuam em /zh/blog/.../.
+O padrão zh-hant não pode ser desativado. Mesmo com páginas inglesas desativadas, seu registro pode fornecer fallback. Para página inicial na raiz, troque always por never; publicações continuam em /zh-hant/blog/.../.
 
 ### Adicionar francês e textos próprios
 
@@ -197,7 +195,7 @@ i18n: {
         hreflang: 'fr',
         ogLocale: 'fr_FR',
         enabled: true,
-        fallback: ['zh', 'en'],
+        fallback: ['zh-hant', 'en'],
       },
       site: {
         homeTitle: 'Mon blog',

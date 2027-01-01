@@ -4,7 +4,7 @@ title: 'Konfigurationslexikon: Wo ändere ich was?'
 subtitle: 'Einstieg nach Seite, Funktion und vollständigem Pfad'
 description: 'Verzeichnis aller Konfigurationsmodule, vollständiger Pfade, Feldstatus und Regeln zum Zusammenführen.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -21,7 +21,7 @@ Die Beispiele zeigen vollständige Pfade. Ändere im exportierten Objekt nur die
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
-- `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
+- `i18n.locales.<code>` → `src/settings/locales/<code>.json`
 - `aiReadableContent` → `src/site.config.ts`
 
 ## Night Express
@@ -69,7 +69,7 @@ Jedes Feld hat einen primären Erklärungsort; andere Module verlinken dorthin. 
 
 ## Nach vollständigem Konfigurationspfad suchen
 
-Der folgende Index folgt den öffentlichen Konfigurationstypen und enthält auch derzeit ungenutzte Felder. Links führen zur primären Erklärung; Unterschiede zwischen Seiten werden in den jeweiligen Modulen verknüpft. `<Sprachcode>` ist ein Platzhalter für tatsächliche Codes wie zh oder en. Beitrags-Frontmatter wird getrennt aufgeführt und nicht mit site.config-Pfaden vermischt.
+Der folgende Index folgt den öffentlichen Konfigurationstypen und enthält auch derzeit ungenutzte Felder. Links führen zur primären Erklärung; Unterschiede zwischen Seiten werden in den jeweiligen Modulen verknüpft. `<Sprachcode>` ist ein Platzhalter für tatsächliche Codes wie zh-hant oder en. Beitrags-Frontmatter wird getrennt aufgeführt und nicht mit site.config-Pfaden vermischt.
 
 | Vollständiger Pfad                                                       | Nachschlagen                                                                              |
 | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |

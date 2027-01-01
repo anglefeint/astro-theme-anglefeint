@@ -6,12 +6,12 @@ import { chooseFragmentId, collectFragmentIds } from './fragment-id.mjs';
 export async function newFragment(args, root = process.cwd()) {
   if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
     console.log(
-      'Usage: astro-theme new-fragment [--locales en,zh]\nLocales: --locales > ANGLEFEINT_LOCALES > all enabled project languages.\nCreates skeletons sharing one ID and timestamp; does not translate content.'
+      'Usage: astro-theme new-fragment [--locales en,zh-hant]\nLocales: --locales > ANGLEFEINT_LOCALES > all enabled project languages.\nCreates skeletons sharing one ID and timestamp; does not translate content.'
     );
     return [];
   }
   if (args.length && (args.length !== 2 || args[0] !== '--locales' || !args[1])) {
-    throw new Error('Usage: astro-theme new-fragment [--locales en,zh]');
+    throw new Error('Usage: astro-theme new-fragment [--locales en,zh-hant]');
   }
   const locales = await publishingLocales(root, args[1], process.env.ANGLEFEINT_LOCALES);
   const id = chooseFragmentId(await collectFragmentIds(root));

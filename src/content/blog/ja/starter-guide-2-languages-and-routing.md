@@ -22,9 +22,9 @@ npm run new-post -- my-first-post
 
 第1回で実行済みなら、既存ファイルを開いて続けてください。同名ファイルはスキップされ、内容は上書きされません。
 
-`--locales` と `ANGLEFEINT_LOCALES` が未指定の場合、有効な全言語に `src/content/blog/<locale>/my-first-post.md` を生成します。初期状態は9言語なので、9個のひな形ができます。言語を調整済みなら現在の有効リストを使います。本文の自動翻訳は行いません。
+`--locales` と `ANGLEFEINT_LOCALES` が未指定の場合、有効な全言語に `src/content/blog/<locale>/my-first-post.md` を生成します。初期状態は8言語なので、8個のひな形ができます。言語を調整済みなら現在の有効リストを使います。本文の自動翻訳は行いません。
 
-編集する言語のファイルを選びます。URL は `/<locale>/blog/my-first-post/`、一覧は `/<locale>/blog/` です。たとえば既定の英語では `/en/blog/my-first-post/`、簡体中国語では `/zh/blog/my-first-post/` です。それぞれの言語を有効にする必要があり、ルートの手動作成は不要です。
+編集する言語のファイルを選びます。URL は `/<locale>/blog/my-first-post/`、一覧は `/<locale>/blog/` です。たとえば既定の英語では `/en/blog/my-first-post/`、繁体中国語では `/zh-hant/blog/my-first-post/` です。それぞれの言語を有効にする必要があり、ルートの手動作成は不要です。
 
 `my-first-post` は記事の slug です。`learning-astro-1` のように英小文字、数字、ハイフンだけを使い、空白、アンダースコア、`/` は使えません。記事ファイル名を変更すると URL も変わり、旧 URL のリダイレクトは自動作成されません。
 
@@ -43,7 +43,7 @@ npm run new-post -- my-first-post --locales ja
 **英語と簡体字中国語**
 
 ```bash
-npm run new-post -- my-first-post --locales en,zh
+npm run new-post -- my-first-post --locales en,zh-hant
 ```
 
 `--locales` を省略すると、`ANGLEFEINT_LOCALES` 環境変数があればそれを、なければプロジェクトの有効言語を使います。優先順位は `--locales` → `ANGLEFEINT_LOCALES` → 有効言語です。同じ実行で作った新規ファイルは選んだカバーを共有し、既存ファイルは変わりません。
@@ -111,7 +111,7 @@ toc: false
 
 ### タグで記事を整理する
 
-frontmatter に `tags: ['astro', 'メモ']` を指定すると、タグの入口と現在の言語のタグ一覧を自動生成します。ルートの手動追加は不要です。タグが有効なら、たとえば簡体中国語の `/zh/tags/` にアクセスできます。
+frontmatter に `tags: ['astro', 'メモ']` を指定すると、タグの入口と現在の言語のタグ一覧を自動生成します。ルートの手動追加は不要です。タグが有効なら、たとえば繁体中国語の `/zh-hant/tags/` にアクセスできます。
 
 タグは大文字小文字を区別し、`Astro` と `astro` は別です。前後の空白は除去し、同じ記事の重複タグは1回だけ数えます。中国語や特殊文字には安定したエンコードを使うため、パスを推測せず生成済みリンクを使ってください。タグを改名すると対応するリンクも変わります。
 
@@ -170,7 +170,7 @@ $$
 
 ## 6. ローカルでプレビューして公開に備える
 
-`npm run dev` を実行し、ターミナルの URL 配下の `/<locale>/blog/my-first-post/` を開きます。英語は `/en/blog/my-first-post/`、簡体中国語は `/zh/blog/my-first-post/` です。タイトル、日付、本文、目次、タグ、画像を確認し、翻訳を追加した場合は言語切り替え先も確認してください。
+`npm run dev` を実行し、ターミナルの URL 配下の `/<locale>/blog/my-first-post/` を開きます。英語は `/en/blog/my-first-post/`、繁体中国語は `/zh-hant/blog/my-first-post/` です。タイトル、日付、本文、目次、タグ、画像を確認し、翻訳を追加した場合は言語切り替え先も確認してください。
 
 公開前に開発サーバーを停止して実行します。
 

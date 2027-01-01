@@ -36,7 +36,7 @@ body.ai-page header:hover .ai-scanlines,
 body.ai-page footer:hover .ai-scanlines {
   opacity: 0;
 }
-/* ========== 点线网络 漂浮浮动 文章页 (body.ai-page) ========== */
+/* Floating network of nodes and lines on AI article pages */
 body.ai-page {
   background: #03060c !important;
   min-height: 100vh;

@@ -3,21 +3,22 @@ import HeaderLink from '../HeaderLink.astro';
 import ContactIcon from './ContactIcon.astro';
 import '../../styles/neon-palette.css';
 interface Props {
+  label: string;
   items: { label: string; href: string; emphasized?: boolean; palette?: 'decoder' | 'protoss' }[];
 }
-const { items } = Astro.props;
+const { items, label } = Astro.props;
 ---
 
 {
   items.length > 0 && (
     <details class="frontier-dropdown">
-      <summary aria-label="Frontier" title="Frontier">
+      <summary aria-label={label} title={label}>
         <svg width="14" height="14" viewBox="0 0 8 8" aria-hidden="true">
           <path d="M0 2h8L4 6Z" fill="currentColor" />
         </svg>
       </summary>
       <div class="frontier-dropdown-links">
-        <div class="frontier-title">Frontier</div>
+        <div class="frontier-title">{label}</div>
         {items.map((item) =>
           item.emphasized ? (
             <a class="frontier-contact" href={item.href}>

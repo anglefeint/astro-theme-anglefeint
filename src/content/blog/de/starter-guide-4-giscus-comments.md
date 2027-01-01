@@ -53,11 +53,11 @@ comments: {
 
 Ersetze Konto, Repository, Kategorie und beide ID-Platzhalter. Ändere Felder in bestehenden `theme`- oder `comments`-Objekten und erhalte andere Einstellungen, statt sie doppelt anzulegen.
 
-Das Beispiel aktiviert Artikelkommentare und ordnet nach URL-Pfad zu. `/zh/blog/my-first-post/` und `/en/blog/my-first-post/` sind verschiedene Pfade und teilen standardmäßig keine Diskussion. Sprachübergreifendes Teilen ist standardmäßig `false`. War es zuvor aktiv, stelle die Zuordnung nach den späteren Hinweisen wieder her; nur diesen Ausschnitt zu ersetzen reicht nicht.
+Das Beispiel aktiviert Artikelkommentare und ordnet nach URL-Pfad zu. `/zh-hant/blog/my-first-post/` und `/en/blog/my-first-post/` sind verschiedene Pfade und teilen standardmäßig keine Diskussion. Sprachübergreifendes Teilen ist standardmäßig `false`. War es zuvor aktiv, stelle die Zuordnung nach den späteren Hinweisen wieder her; nur diesen Ausschnitt zu ersetzen reicht nicht.
 
 Eine Artikelseite gibt die Komponente nur bei aktivierten Kommentaren und vier vollständigen Repository-/Kategorieangaben aus. Fehlen sie, kann der Bereich ganz fehlen. Platzhalter erfüllen oft nur lokale Nichtleer-Prüfungen und belegen keine gültige Remote-Einrichtung. Ein frontmatter-Schalter pro Artikel existiert nicht; `comments: false` schaltet keinen einzelnen Beitrag aus.
 
-`lang: ''` im Beispiel folgt der Artikelsprache. Die Theme-Vorgabe ist tatsächlich fest `lang: 'en'`; zum Folgen der Seite musst du ausdrücklich leeren. `zh` wird auf `zh-CN`, `zh-hant` auf `zh-TW` und `pt-br` auf `pt` abgebildet. Das verändert nur die Oberfläche, nicht Besuchertexte.
+`lang: ''` im Beispiel folgt der Artikelsprache. Die Theme-Vorgabe ist tatsächlich fest `lang: 'en'`; zum Folgen der Seite musst du ausdrücklich leeren. `zh-hant` wird auf `zh-TW` und `pt-br` auf `pt` abgebildet. Das verändert nur die Oberfläche, nicht Besuchertexte.
 
 ## 3. Die tatsächliche Verbindung prüfen
 
@@ -114,7 +114,7 @@ comments: {
 
 Der Teilmodus verlangt specific, leeren term, leere number und strict als String `'1'`. Der leere term ist beabsichtigt: Die Artikelseite setzt den vollständigen Slug ohne Sprachordner ein, statt alle Artikel auf ein fixes Wort zu legen.
 
-`src/content/blog/zh/my-first-post.md` und `src/content/blog/en/my-first-post.md` verwenden beide `my-first-post`. Verschachtelte Inhalte wie `guides/setup` und `other/setup` behalten ihren vollständigen Pfad und bleiben getrennt. Übersetzungen müssen denselben Slug haben; Titel- oder Textähnlichkeit wird nicht geprüft.
+`src/content/blog/zh-hant/my-first-post.md` und `src/content/blog/en/my-first-post.md` verwenden beide `my-first-post`. Verschachtelte Inhalte wie `guides/setup` und `other/setup` behalten ihren vollständigen Pfad und bleiben getrennt. Übersetzungen müssen denselben Slug haben; Titel- oder Textähnlichkeit wird nicht geprüft.
 
 Bei aktivierten Artikelkommentaren und Teilen führen falsches mapping, nichtleere term/number oder anderes strict als `'1'` ausdrücklich zu Fehlern. Paket-Routen liefern den Slug. Eigene BlogPost-Aufrufe brauchen ebenfalls ein gültiges articleSlug. Die Oberfläche folgt weiter lang; Kommentartexte werden nicht übersetzt.
 

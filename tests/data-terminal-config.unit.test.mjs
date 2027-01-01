@@ -1,6 +1,6 @@
 import { expandTopics } from '../packages/theme/src/project/dl-topics.mjs';
-import { demoDlData } from './fixtures/data-topics.mjs';
-import { URL } from 'node:url';
+import { enabledLocales } from '../packages/theme/src/project/i18n/home.mjs';
+import { URL, fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveDataMenu } from '../packages/theme/src/scripts/data-terminal/menu.js';
@@ -63,7 +63,7 @@ test('topic children reorder references without copying works or changing Atlas 
         {
           id: 'shelf',
           title: 'Research',
-          translations: { zh: '研究' },
+          translations: { 'zh-hant': '研究' },
           children: [leaf('AF-000002')],
         },
         leaf('AF-000001'),
@@ -71,7 +71,7 @@ test('topic children reorder references without copying works or changing Atlas 
     },
   ];
   const original = globalThis.structuredClone(nodes);
-  const resolved = resolveDataMenu(nodes, [topic], works, 'zh');
+  const resolved = resolveDataMenu(nodes, [topic], works, 'zh-hant');
   assert.equal(resolved[0].children[0].title, '研究');
   assert.deepEqual(flatten(resolved), ['AF-000002', 'AF-000001']);
   assert.equal(resolved[0].children[0].children[0].record, works[1]);
@@ -108,19 +108,25 @@ test('section and view translations belong to arbitrary topics, without category
     category: 'new-research',
     sections: [{ id: 'start', title: 'Origins', description: 'Context' }],
     views: [{ id: 'evolution', title: 'Timeline', type: 'timeline' }],
-    translations: { zh: { sectionTitles: { start: '起源' }, viewTitles: { evolution: '演进' } } },
+    translations: {
+      'zh-hant': { sectionTitles: { start: '起源' }, viewTitles: { evolution: '演進' } },
+    },
   };
-  const [translated] = localizeTopics([declaration], 'zh');
+  const [translated] = localizeTopics([declaration], 'zh-hant');
   assert.equal(translated.sections[0].title, '起源');
   assert.equal(translated.sections[0].description, 'Context');
-  assert.equal(translated.views[0].title, '演进');
+  assert.equal(translated.views[0].title, '演進');
   assert.equal(declaration.sections[0].title, 'Origins');
 });
 
 test('configured demo menu and each localized Atlas contain exactly the same canonical works', async () => {
-  const { topics, records, registry } = await demoDlData();
-  for (const locale of ['en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru']) {
-    const localized = localizeTopics(topics, locale);
+  const { THEME_CONFIG } = await loadProjectModule(
+    fileURLToPath(new URL('../src/site.config.ts', import.meta.url))
+  );
+  const registry = THEME_CONFIG.theme.dlData.topics;
+  const { atlas, records } = expandTopics(registry);
+  for (const locale of enabledLocales(THEME_CONFIG.i18n)) {
+    const localized = localizeTopics(atlas, locale);
     const tree = resolveDataMenu(registry, localized, records, locale);
     assert.equal(flatten(tree).length, records.length);
     for (const node of tree) {

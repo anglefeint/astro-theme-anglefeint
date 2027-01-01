@@ -2,18 +2,18 @@
 
 Edit the matching module below. A field omitted from your site inherits the [package default](../packages/theme/src/project/defaults.ts) through `defineThemeConfig`. For example, `theme.blogPageSize` sets the number of posts per page in Blog, filtered results and individual tag archives. The Tags directory lists all tags. Remove the field to follow future defaults. The demo has its own override.
 
-| File                             | What to edit                                                                |
-| -------------------------------- | --------------------------------------------------------------------------- |
-| `src/settings/site.ts`           | Site name, author, production URL, description, sharing image and analytics |
-| `src/settings/theme.ts`          | Feature switches, pagination, comments, homepage controls and shared footer |
-| `src/settings/social.ts`         | Shared header/footer social links                                           |
-| `src/settings/music.ts`          | Music switch and playlist                                                   |
-| `src/settings/dl-data.ts`        | DL Data switch, ordered topic imports and optional initial topic            |
-| `src/settings/dl-data/*.json`    | Optional local topics with records, translations, views and relations       |
-| `src/settings/help.ts`           | Help station names, feature order, links and icons                          |
-| `src/settings/locales/index.ts`  | Default language, routing and explicit language imports                     |
-| `src/settings/locales/<code>.ts` | That language's metadata, homepage, About and optional message overrides    |
-| `src/site.config.ts`             | Assemble modules and apply package defaults once                            |
+| File                               | What to edit                                                                |
+| ---------------------------------- | --------------------------------------------------------------------------- |
+| `src/settings/site.ts`             | Site name, author, production URL, description, sharing image and analytics |
+| `src/settings/theme.ts`            | Feature switches, pagination, comments, homepage controls and shared footer |
+| `src/settings/social.ts`           | Shared header/footer social links                                           |
+| `src/settings/music.ts`            | Music switch and playlist                                                   |
+| `src/settings/dl-data.ts`          | DL Data switch, ordered topic imports and optional initial topic            |
+| `src/settings/dl-data/*.json`      | Optional local topics with records, translations, views and relations       |
+| `src/settings/help.ts`             | Help station names, feature order, links and icons                          |
+| `src/settings/locales/index.ts`    | Default language, routing and explicit language imports                     |
+| `src/settings/locales/<code>.json` | That language's metadata, homepage, About and optional message overrides    |
+| `src/site.config.ts`               | Assemble modules and apply package defaults once                            |
 
 In the `site` object in `src/settings/site.ts`, uncomment and edit these fields. Keep the other settings and the `analytics` export.
 
@@ -26,7 +26,7 @@ description: 'Projects, reading, and everyday life.',
 
 Set only the fields you want to override. Objects merge by field. Arrays replace whole lists, so keep existing tracks or social links when adding entries. Settings modules can import TypeScript, JavaScript or JSON files. Call `defineThemeConfig` only in `src/site.config.ts` and avoid importing that entry back into settings.
 
-All nine built-in languages start enabled. Import and register new languages in `src/settings/locales/index.ts`. To disable a language, set `meta: { enabled: false }` in its module. The default language always stays enabled.
+Set `defaultLocale` to a registered language. In `src/settings/locales/index.ts`, the keys of `locales` set the published languages and menu order. Remove a key to unpublish that language. Keep its JSON and articles to restore it later. For French, copy en.json to fr.json, translate the text and update the metadata. Import fr and add it to `locales`. Missing fields use theme or fallback translations.
 
 The Starter imports four [official topics](#dl-data-imports) that update with the package. Dependency upgrades preserve the site entry, settings modules and personal JSON files.
 
@@ -76,7 +76,7 @@ export const help = {
 | about     | launch, terminal, oracle, lights, ai, decode, keyboard, scripts, window |
 | ai        | llms, webMcp, ard                                                       |
 
-In each `src/settings/locales/<code>.ts`, fields such as `messages.help.stations.about.name` and `messages.help.stations.about.features.photos.title` take precedence over shared settings. You can also localize `description` and `href`. Set `pageTitle`, `brand`, `destination`, `player` and action labels such as `full` under `messages.help`.
+In each `src/settings/locales/<code>.json`, fields such as `messages.help.stations.about.name` and `messages.help.stations.about.features.photos.title` take precedence over shared settings. You can also localize `description` and `href`. Set `pageTitle`, `brand`, `destination`, `player` and action labels such as `full` under `messages.help`.
 
 Use built-in icon names or SVG paths with a default viewBox of `0 0 24 24`. Supported `controls` keys are `train`, `express`, `local`, `fullscreen`, `exit`, `external`, `cruise`, `speed`, `play`, `pause`, `replay`, `music`, `volume`, `muted`, `prev`, `next`, `queue`.
 

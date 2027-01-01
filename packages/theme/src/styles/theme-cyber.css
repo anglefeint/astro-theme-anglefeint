@@ -1,5 +1,5 @@
 /* Cyber theme styles extracted from global.css */
-/* ========== Blade Runner 博客列表页 (body.cyber-page) ========== */
+/* Blade Runner blog archive (body.cyber-page) */
 body.cyber-page {
   background: #090b12 !important;
   min-height: 100vh !important;
@@ -26,7 +26,7 @@ body.cyber-page main {
   width: 960px;
   padding-top: calc(1.5em + var(--cyber-nav-height, 56px));
 }
-/* BR2049: Las Vegas/baseline 橙色光晕点缀 */
+/* Orange glow inspired by the Las Vegas and baseline scenes */
 body.cyber-page footer {
   box-shadow:
     0 -4px 42px rgba(104, 182, 255, 0.14),

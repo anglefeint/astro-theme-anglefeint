@@ -8,7 +8,7 @@ updatedDate: '2026-12-13'
 heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 ---
 
-你不需要手動制作多套尺寸，也不用把文章連結改成生成檔案名。先放好原圖，在文章或碎片中引用，再讓本機開發服務準備需要的回應式檔案即可。
+你不需要手動製作多套尺寸，也不用把文章連結改成生成檔案名。先放好原圖，在文章或碎片中引用，再讓本機開發服務準備需要的回應式檔案即可。
 
 本文按 starter 預設的 `src/`、`public/` 目錄說明。先分清圖片用在哪裡：
 
@@ -17,20 +17,20 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 | 文章內文配圖 | Markdown 圖片，或 MDX 中的圖片                    | 使用原有 Markdown／MDX 圖片流程，不屬於下面的持久封面準備範圍 |
 | 文章封面     | 文章 frontmatter 的 `heroImage`                   | 本機準備回應式檔案，列表和文章詳情共用                        |
 | 碎片配圖     | 碎片內文的 Markdown 圖片、引用式圖片或 HTML `img` | 支援的本機圖片使用同一套持久回應式檔案，列表和首頁預覽共用    |
-| 分享預覽圖   | `ogImage` (Post / Fragment) · `site.ogImage`      | 獨立的分享圖片邏輯，不等同于封面縮圖                          |
+| 分享預覽圖   | `ogImage` (Post / Fragment) · `site.ogImage`      | 獨立的分享圖片邏輯，不等同於封面縮圖                          |
 
 ## 1. 先把原圖放進專案
 
 只在一篇文章中使用的圖片，可以放在文章旁邊：
 
 ```text
-src/content/blog/zh/
+src/content/blog/zh-hant/
   my-first-post.md
   photo.jpg
   cover.jpg
 ```
 
-碎片也可以采用相同方式，將圖片放在對應 Markdown 旁邊。多個頁面共用的圖片可以放到 `public/images/`：
+碎片也可以採用相同方式，將圖片放在對應 Markdown 旁邊。多個頁面共用的圖片可以放到 `public/images/`：
 
 ```text
 public/images/
@@ -48,13 +48,13 @@ public/images/
 打開文章 Markdown，在需要的位置插入：
 
 ```md
-![這張照片里有什么](./photo.jpg)
+![這張照片裡有什麼](./photo.jpg)
 ```
 
 `./photo.jpg` 相對於目前文章檔案。上面的目錄範例中，它指向同目錄的 `photo.jpg`。使用 public 裡的檔案則寫：
 
 ```md
-![這張照片里有什么](/images/shared-photo.jpg)
+![這張照片裡有什麼](/images/shared-photo.jpg)
 ```
 
 它對應 `public/images/shared-photo.jpg`，網址中不寫 `public`。方括號內是圖片的替代文字，建議描述實際內容，不要只寫「圖片」。
@@ -73,13 +73,13 @@ heroImage: ./cover.jpg
 
 `heroImage` 可省略；使用時必須引用專案內的本機圖片檔案，不能直接填寫 HTTPS 圖片地址。不要把 `/images/cover.jpg` 當成這個欄位的 public 網址寫法，它與內文圖片的路徑規則不同。
 
-如果希望集中管理新封面，可放到 `src/assets/blog/covers/originals/`。例如文章在 `src/content/blog/zh/my-first-post.md`，原圖在 `src/assets/blog/covers/originals/my-cover.jpg`，則填寫：
+如果希望集中管理新封面，可放到 `src/assets/blog/covers/originals/`。例如文章在 `src/content/blog/zh-hant/my-first-post.md`，原圖在 `src/assets/blog/covers/originals/my-cover.jpg`，則填寫：
 
 ```yaml
 heroImage: ../../../assets/blog/covers/originals/my-cover.jpg
 ```
 
-封面不會自動插入文章內文。它用於部落格／標籤列表和文章詳情的封面區域；頁面可能按布局裁切可見部分，但生成圖片本身保持原比例，不會自動替你選擇人物或主體焦點。
+封面不會自動插入文章內文。它用於部落格／標籤列表和文章詳情的封面區域；頁面可能按佈局裁切可見部分，但生成圖片本身保持原比例，不會自動替你選擇人物或主體焦點。
 
 `new-post` 自動挑選封面時，只從 `src/assets/blog/default-covers/` 中選取，不會因為你把圖片放入 `covers/originals/` 就自動選擇它。新 originals 需要自己在文章中引用。
 
@@ -133,7 +133,7 @@ npx @anglefeint/astro-theme prepare-covers
 npx @anglefeint/astro-theme prepare-covers --check
 ```
 
-不必每次重複編碼所有圖片。準備流程根據原圖、處理規則和輸出檔案的哈希判斷是否可重複使用；原圖改變會更新其衍生檔案，單份缺少或被修改時只修復需要的部分。不要手動改清單、改生成檔案名或把生成網址寫回文章。
+不必每次重複編碼所有圖片。準備流程根據原圖、處理規則和輸出檔案的哈希判斷是否可重複使用；原圖改變會更新其衍生檔案，單份缺少或被修改時只修復需要的部分。不要手動改清單、改生成檔案名或把生成網址寫迴文章。
 
 目前準備規則是：
 
@@ -165,7 +165,7 @@ src/assets/blog/covers/
 
 發佈前停止 dev，執行本機 `npm run doctor`；成功後可以執行 `npm run preview` 檢視建置結果。doctor 已包含建置，無需緊接著再執行 build。託管平臺仍使用 `npm run build`、輸出目錄 `dist`，部署其中全部檔案。
 
-一般 dev、build 和 doctor（包含 CI）會自動補齊缺少、過期或損壞的衍生圖片，並重用正確的既有檔案。原圖缺失、無效圖片或不安全路徑仍會報錯。明確執行的 `prepare-covers --check` 與設定同步只驗證、不修復。將原圖及整個 `src/assets/blog/covers/` 提交到 Git 可以重用產物，不依賴部署平台保留圖片快取。
+一般 dev、build 和 doctor（包含 CI）會自動補齊缺少、過期或損壞的衍生圖片，並重用正確的既有檔案。原圖缺失、無效圖片或不安全路徑仍會報錯。明確執行的 `prepare-covers --check` 與設定同步只驗證、不修復。將原圖及整個 `src/assets/blog/covers/` 提交到 Git 可以重用產物，不依賴部署平臺保留圖片快取。
 
 目前使用的衍生檔案會複製到建置產物的 `_blog-covers/`。不要只上傳 HTML 或遺漏這個目錄。舊版本、不再使用的 generated 檔案不會自動刪除；清理前先確認引用，避免刪除仍需要的原圖。
 
@@ -222,7 +222,7 @@ ogImage: '/images/site-share.jpg',
 | GIF 或 SVG 仍然很大                       | 多幀／矢量保留原檔案，準備指令不會替你轉影片或壓縮動畫                                                      |
 | 遠程碎片圖片很慢或跳動                    | 外鏈不參與本機轉換，主題不能自動推斷遠程尺寸；自行最佳化原圖並填寫正確寬高                                  |
 | 本機有圖，發佈後沒有                      | 原圖和 generated 是否提交，部署是否包含整個 dist，資源路徑是否被改寫                                        |
-| 分享圖片仍舊                              | 是否重新建置並部署，文章專屬圖是否優先于網站預設圖，以及分享平臺是否快取                                    |
+| 分享圖片仍舊                              | 是否重新建置並部署，文章專屬圖是否優先於網站預設圖，以及分享平臺是否快取                                    |
 
 如果自訂了 Astro 的 srcDir、publicDir 或帶 base 的來源路徑，用該專案設定下的 dev 準備；獨立 prepare-covers 指令使用預設目錄。圖片處理支援部分 base 路徑，並不代表整個主題已支援任意子目錄部署。
 

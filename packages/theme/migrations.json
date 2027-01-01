@@ -3,7 +3,7 @@
   "releases": {
     "0.31.0": {
       "title": "Check Fragment languages",
-      "summary": "New Fragments use every enabled language. For Chinese only, pass --locales zh to new-fragment."
+      "summary": "New Fragments use every enabled language. For Traditional Chinese only, pass --locales zh-hant to new-fragment."
     },
     "0.34.0": {
       "title": "Check public exports",
@@ -88,6 +88,10 @@
     "0.52.0": {
       "title": "Check the Help route and About overrides",
       "summary": "Move any custom /<locale>/help/ page before upgrading. Set theme.enableHelpPage to false to disable the built-in guide. Move statsLabel, typedPrefix and typedSuffix from about.modals.help to about.modals.keyboard. Remove about.modals.help, about.sidebar.help and about.effects.backgroundLines."
+    },
+    "0.57.0": {
+      "title": "Breaking change — register every language you publish",
+      "summary": "Simplified Chinese is no longer supported by default. To keep it, supply your own translations and register zh in i18n.locales. Traditional Chinese (zh-hant) remains available. Include the default and all other languages you publish. Omitted languages no longer get routes. See UPGRADING.md#simplified-chinese."
     }
   }
 }

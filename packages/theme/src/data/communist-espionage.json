@@ -171,45 +171,6 @@
     }
   ],
   "translations": {
-    "zh": {
-      "title": "共产主义间谍活动",
-      "subtitle": "情报 · 间谍 · 反间谍",
-      "sectionTitles": {
-        "revolution": "法国大革命与秘密革命传统",
-        "societies": "欧洲秘密革命组织",
-        "underground": "俄国地下革命与职业革命家",
-        "state": "苏维埃政权与国家情报机关的诞生",
-        "international": "莫斯科与全球共产党网络",
-        "origins": "战前共产主义间谍网络",
-        "china": "中共建党与地下情报体系",
-        "purges": "政治清洗与秘密警察",
-        "spain": "西班牙内战与跨国镇压",
-        "invisible-front": "二战与全球战略情报",
-        "disclosures": "全球情报网络的曝光与重组",
-        "cold-war": "冷战时期的共产主义间谍活动",
-        "globalization": "全球化时期的共产主义间谍活动",
-        "new-cold-war": "新冷战时期的共产主义间谍活动"
-      },
-      "sectionDescriptions": {
-        "revolution": "左右之分、监视委员会与巴贝夫",
-        "societies": "布朗基、正义者同盟与共产主义者同盟",
-        "underground": "沙皇秘密警察、列宁与武装起义",
-        "state": "契卡、红军情报机关与共产国际章程",
-        "international": "入会条件、国际联络部与各国支部",
-        "origins": "法国军工、德国工业、剑桥五杰、美国政府与东京情报网",
-        "china": "一大与二大、中央特科、牛兰案与秘密电台",
-        "purges": "蒙古冤案、莫斯科审判、波兰行动与《中午的黑暗》",
-        "spain": "巴塞罗那五月事件、宁失踪案、奥威尔、判决书与墨西哥暗杀案",
-        "invisible-front": "盟军破译、柏林抵抗组织、美国财政部与核间谍网",
-        "disclosures": "共产国际解散、维诺纳计划、古琴科、苏南决裂与澳大利亚内线",
-        "cold-war": "东德、中国、克格勃与西方反间谍行动",
-        "globalization": "古巴内线、中国工业情报指控与朝鲜网络行动，附苏联解体后的俄方案例",
-        "new-cold-war": "以2018年战略转向为分期，区分间谍判决、代理人案件、商业秘密与国会听证"
-      },
-      "viewTitles": {
-        "structure": "知识结构"
-      }
-    },
     "zh-hant": {
       "title": "共產主義間諜活動",
       "subtitle": "情報 · 間諜 · 反間諜",
@@ -538,10 +499,6 @@
       ],
       "summary": "In 1789 supporters of the royal veto gathered to the presiding officer’s right and opponents to the left. The seating explains a political vocabulary. The first evidence of surveillance in this collection comes from later revolutionary legislation.",
       "translations": {
-        "zh": {
-          "title": "1789年王室否决权之争与左右之分",
-          "summary": "1789年，围绕国王能否否决法案，法国制宪议会的支持者坐到主席右侧，反对者坐到左侧。这里是政治词汇的起点。要追查谁有权监视、拘押他人，还得翻到四年后的法令。"
-        },
         "zh-hant": {
           "title": "1789年王室否決權之爭與左右之分"
         },
@@ -581,10 +538,6 @@
       "verificationSources": ["https://revolution.chnm.org/d/417/"],
       "summary": "On 17 September 1793 the Convention empowered local surveillance committees to list suspects and issue arrest warrants. A person’s remarks, associations and writings could all become grounds for detention.",
       "translations": {
-        "zh": {
-          "title": "《惩治嫌疑犯法》与地方监视委员会",
-          "summary": "1793年9月17日，法国国民公会授权地方监视委员会列出嫌疑人并签发逮捕令。一个人的言论、交往和文字都可能成为拘押依据。法令逐项列出了哪些人会被视为革命的敌人。"
-        },
         "zh-hant": {
           "title": "《懲治嫌疑犯法》與地方監視委員會"
         },
@@ -624,10 +577,6 @@
       "verificationSources": ["https://gallica.bnf.fr/conseils/content/gracchus-babeuf"],
       "summary": "The Directory uncovered Babeuf’s clandestine movement in 1796. He was executed in 1797. The French national library pairs his writings with Buonarroti’s later account, a route by which the conspiracy reached a new generation of readers.",
       "translations": {
-        "zh": {
-          "title": "巴贝夫与平等派密谋",
-          "summary": "1796年，督政府破获巴贝夫等人组织的平等派密谋，次年巴贝夫被处决。法国国家图书馆把他的文字与参与者邦纳罗蒂日后出版的回忆放在一起，可以追踪这场失败的密谋怎样被后人讲述。"
-        },
         "zh-hant": {
           "title": "巴貝夫與平等派密謀"
         },
@@ -669,10 +618,6 @@
       ],
       "summary": "Engels recalled in 1885 how German artisans in Paris worked with the Society of the Seasons. The failed uprising of May 1839 scattered organizers and helped shift the League’s center to London.",
       "translations": {
-        "zh": {
-          "title": "布朗基、四季社与正义者同盟",
-          "summary": "恩格斯在1885年回顾德国手工业者如何在巴黎与布朗基等人领导的四季社往来。1839年五月起义失败后，部分骨干流亡伦敦，正义者同盟的活动重心随之转移。"
-        },
         "zh-hant": {
           "title": "布朗基、四季社與正義者同盟"
         },
@@ -714,10 +659,6 @@
       ],
       "summary": "Article 2 required members to keep League affairs secret. Article 5 traced authority from local communities through circles to the central authority and congresses. Compare these internal obligations with the public manifesto commissioned by the League.",
       "translations": {
-        "zh": {
-          "title": "1847年《共产主义者同盟章程》",
-          "summary": "章程第二条要求成员对同盟事务保密，第五条列出支部、区部、总区部、中央委员会和代表大会。对读同盟委托起草的《共产党宣言》，可以看出内部纪律和对外政治主张各自写了什么。"
-        },
         "zh-hant": {
           "title": "1847年《共產主義者同盟章程》"
         },
@@ -759,10 +700,6 @@
       ],
       "summary": "The closing section of the 1848 Manifesto named allies in several countries and publicly called for the forcible overthrow of the existing social order. The text records political aims, with no instructions for a foreign intelligence service.",
       "translations": {
-        "zh": {
-          "title": "《共产党宣言》如何公开革命目标",
-          "summary": "1848年《共产党宣言》最后一章逐国讨论政治结盟，并公开主张以暴力推翻现存社会制度。它能证明作者公开宣示的政治目标，无法单凭这一段推定某个组织接受了境外情报任务。"
-        },
         "zh-hant": {
           "title": "《共產黨宣言》如何公開革命目標"
         },
@@ -804,10 +741,6 @@
       ],
       "summary": "Azef supplied information to the tsarist police while directing the Socialist Revolutionary Party’s Combat Organization. The case exposes police penetration of a revolutionary group outside the Bolshevik movement.",
       "translations": {
-        "zh": {
-          "title": "阿泽夫的双重身份与沙皇秘密警察",
-          "summary": "阿泽夫一边向沙皇秘密警察提供消息，一边领导社会革命党的战斗组织。这个案例展示了警察如何打入革命团体，也提醒读者辨清社会革命党与布尔什维克的组织界线。"
-        },
         "zh-hant": {
           "title": "阿澤夫的雙重身分與沙皇祕密警察"
         },
@@ -847,10 +780,6 @@
       "verificationSources": ["https://www.marxists.org/archive/lenin/works/1901/witbd/iv.htm"],
       "summary": "In chapter IV of his 1902 pamphlet Lenin distinguished broad workers’ associations from a smaller organization of trained revolutionaries. He argued that continuity under police surveillance depended on people who could make clandestine work their profession.",
       "translations": {
-        "zh": {
-          "title": "《怎么办？》与职业革命家",
-          "summary": "列宁在1902年《怎么办？》第四章区分广泛的工人组织和规模较小的职业革命家组织。他关心的是警察每次逮捕骨干之后，地下工作怎样继续，谁来保存联系和经验。"
-        },
         "zh-hant": {
           "title": "《怎麼辦？》與職業革命家"
         },
@@ -890,10 +819,6 @@
       "verificationSources": ["https://www.marxists.org/archive/lenin/works/1917/sep/13.htm"],
       "summary": "Writing to party leaders in September 1917, Lenin argued that an uprising required support from an advanced class, a popular upsurge and a political turning point. His own comparison with Blanquism complicates a simple line of descent from French conspirators.",
       "translations": {
-        "zh": {
-          "title": "列宁论起义与少数人密谋的界线",
-          "summary": "1917年9月，列宁致信党内领导人，把先进阶级的支持、群众革命高潮和历史转折列为起义条件。他在文中直接讨论布朗基主义。将这一段与法国秘密结社史对读，可以辨认两者的分歧。"
-        },
         "zh-hant": {
           "title": "列寧論起義與少數人密謀的界線"
         },
@@ -933,10 +858,6 @@
       "verificationSources": ["https://loc.gov/exhibits/archives/intn.html"],
       "summary": "Created in December 1917 as a temporary commission, the Cheka acquired sweeping powers to arrest and execute alleged enemies. The Library of Congress traces the survival of political policing through subsequent changes of name and authority.",
       "translations": {
-        "zh": {
-          "title": "契卡、红色恐怖与政治保卫机关",
-          "summary": "1917年12月，布尔什维克成立由捷尔任斯基领导的临时机构契卡。红色恐怖期间，它以打击反革命为名拘押和处决被指为敌人的人。美国国会图书馆的俄国档案展追溯了这种政治警察权力怎样延续。"
-        },
         "zh-hant": {
           "title": "契卡、紅色恐怖與政治保衛機關"
         },
@@ -976,10 +897,6 @@
       "verificationSources": ["https://sgp.fas.org/crs/intel/R46616.pdf#page=5"],
       "summary": "A US congressional study traces Soviet military intelligence to the Registration Directorate of 1918. Its institutional history helps identify the reporting line behind Sorge in Tokyo and the military attaché’s office in Ottawa.",
       "translations": {
-        "zh": {
-          "title": "红军登记局与军事情报系统的起源",
-          "summary": "美国国会研究处将苏联军事情报系统追溯到1918年的登记局。沿着红军这条线再看东京的佐尔格和渥太华的苏联武官处，就能区分军事情报、政治警察与共产国际各自的职责。"
-        },
         "zh-hant": {
           "title": "紅軍登記局與軍事情報系統的起源"
         },
@@ -1021,10 +938,6 @@
       ],
       "summary": "The 1920 statutes described the International as a single world communist party with national sections. The text defines formal authority. To trace intelligence assignments, follow the liaison department and the records of individual cases.",
       "translations": {
-        "zh": {
-          "title": "共产国际章程与世界党的组织原则",
-          "summary": "1920年共产国际二大章程把国际界定为统一的世界共产党，各国党是它的支部。章程确立了组织隶属。继续追查具体情报任务，还需要联络部门的档案和各案的汇报记录。"
-        },
         "zh-hant": {
           "title": "共產國際章程與世界黨的組織原則"
         },
@@ -1069,10 +982,6 @@
       ],
       "summary": "A starting point for investigating international communist organization and institutional links. Political membership alone is not evidence of espionage.",
       "translations": {
-        "zh": {
-          "summary": "研究共产国际组织网络及机构联系的入口；政治组织成员身份本身不等于从事间谍活动。",
-          "title": "共产国际档案：研究指南"
-        },
         "zh-hant": {
           "title": "共產國際檔案：研究指南"
         },
@@ -1103,7 +1012,7 @@
       "title": "The twenty-one conditions of admission",
       "category": "secret-war",
       "type": "DOCUMENT",
-      "author": "共产国际第二次代表大会",
+      "author": "共產國際第二次代表大會",
       "indexed": "2026-12-18",
       "language": "zh",
       "source": "cpc.people.com.cn",
@@ -1112,10 +1021,6 @@
       "verificationSources": ["https://cpc.people.com.cn/GB/64162/64168/64554/4428165.html"],
       "summary": "Read the conditions appended to the Chinese party’s 1922 resolution. Points 3 and 4 call for clandestine organization and agitation in the armed forces. Points 16–18 specify program approval, binding decisions and the names of national sections.",
       "translations": {
-        "zh": {
-          "title": "加入共产国际的二十一项条件",
-          "summary": "中共二大决议附录保存了二十一项条件。第三、四条要求建立秘密工作机构、在军队中开展活动。第十六至十八条规定纲领审批、决议执行和各国支部的命名。把两组条款放在一起，可以看清地下工作与政治领导的关系。"
-        },
         "zh-hant": {
           "title": "加入共產國際的二十一項條件"
         },
@@ -1157,10 +1062,6 @@
       ],
       "summary": "Sotnikova describes the OMS exchanging confidential reports with the OGPU and helping enlist foreign Communists in intelligence work. Some Soviet agents believed they worked for the Comintern. See Problems of the Far East, 2014, no. 5, pp. 102–103.",
       "translations": {
-        "zh": {
-          "title": "共产国际国际联络部与上海联络站",
-          "summary": "索特尼科娃据档案指出，国际联络部与苏联国家政治保卫总局交换机密报告，并协助招募外国党员从事情报工作。有些实际向苏联军方或政治保卫机关汇报的人，以为自己在为共产国际工作。见《远东问题》2014年第5期第102—103页。"
-        },
         "zh-hant": {
           "title": "共產國際國際聯絡部與上海聯絡站"
         },
@@ -1202,10 +1103,6 @@
       ],
       "summary": "Drawing on Moscow archives, the editors reconstruct the CPUSA’s clandestine apparatus and its links to Soviet intelligence. Compare their interpretation with the later testimony and documents in the Chambers and Bentley cases.",
       "translations": {
-        "zh": {
-          "title": "美国共产党的秘密机构与苏联档案",
-          "summary": "这部档案选编从莫斯科保存的文件追查美共秘密机构及其与苏联情报机关的联系。再读钱伯斯交出的国务院文件和本特利的供述，可以分别追问谁接触到原件、谁负责传递、谁作了事后辨认。"
-        },
         "zh-hant": {
           "title": "美國共產黨的祕密機構與蘇聯檔案"
         },
@@ -1247,10 +1144,6 @@
       ],
       "summary": "The Vietnamese party chronology dates recognition of the Indochinese Communist Party as an independent Comintern section to 11 April 1931. Compare the executive’s act of recognition with the Chinese party’s own vote to join in 1922.",
       "translations": {
-        "zh": {
-          "title": "印度支那共产党获承认为共产国际支部",
-          "summary": "越南共产党编年史记载，1931年4月11日，共产国际执委会承认印度支那共产党为独立支部。与中共二大决议对读，可以分清一国党表决申请加入和国际执委会作出承认这两个动作。"
-        },
         "zh-hant": {
           "title": "印度支那共產黨獲承認為共產國際支部"
         },
@@ -1290,10 +1183,6 @@
       "verificationSources": ["https://shs.cairn.info/article/VING_119_0003/pdf?lang=fr#page=6"],
       "summary": "Jean Crémet, formerly deputy general secretary of the French Communist Party, led a network gathering military industrial intelligence for the USSR. A study of the Fantômas affair revisits the network exposed in April 1927.",
       "translations": {
-        "zh": {
-          "title": "克雷梅与法国军工情报网",
-          "summary": "法国共产党前副总书记让·克雷梅领导的网络为苏联搜集法国军事工业情报，1927年4月曝光。《方托马斯案》研究回溯了这起早期案件，交代法国党内干部与苏联情报需求如何发生联系。"
-        },
         "zh-hant": {
           "title": "克雷梅與法國軍工情報網"
         },
@@ -1335,10 +1224,6 @@
       ],
       "summary": "The KPD’s reorganized military-political apparatus handled several tasks. The editors identify one component under exclusive Soviet control, the BB unit, which collected technical, scientific and economic data from firms. See p. 304.",
       "translations": {
-        "zh": {
-          "title": "德共中央军事政治部与工业情报",
-          "summary": "基彭贝格尔在1928至1929年重组德共中央军事政治部门。文件编者指出，其中直接受苏方控制的企业报告部门（BB）系统搜集企业技术、科研与经济资料。这项结论有明确的部门范围。见第304页。"
-        },
         "zh-hant": {
           "title": "德共中央軍事政治部與工業情報"
         },
@@ -1380,10 +1265,6 @@
       ],
       "summary": "British Communist official Percy Glading led a spy ring at the Royal Arsenal. MI5 contrasts this route with the recruitment of promising students who were encouraged to break visible ties to communism before entering government.",
       "translations": {
-        "zh": {
-          "title": "格莱丁与伍尔维奇皇家兵工厂间谍网",
-          "summary": "英共干部珀西·格莱丁领导了伍尔维奇皇家兵工厂间谍网。同一份军情五处回顾还记载苏方要求部分学生切断公开政治联系。对比剑桥五杰，可以看见党内干部直接组织与个人秘密招募两条路径。"
-        },
         "zh-hant": {
           "title": "格萊丁與伍爾維奇皇家兵工廠間諜網"
         },
@@ -1428,10 +1309,6 @@
       ],
       "summary": "Kim Philby, Guy Burgess, Donald Maclean, Anthony Blunt and John Cairncross passed secrets to Moscow. Compare the Cambridge ties of the 1930s with the evidence that emerged decades later in Philby’s 1963 and Blunt’s 1964 admissions.",
       "translations": {
-        "zh": {
-          "title": "剑桥五杰：苏联在英国的招募网",
-          "summary": "菲尔比、伯吉斯、麦克莱恩、布伦特和凯恩克罗斯都曾向苏联提供机密。先看他们在1930年代的剑桥交往，再对读菲尔比1963年和布伦特1964年的供述，追踪校园关系如何延伸到英国外交和情报机构。"
-        },
         "zh-hant": {
           "title": "劍橋五傑：蘇聯在英國的招募網"
         },
@@ -1462,11 +1339,11 @@
         "maclean",
         "blunt",
         "cairncross",
-        "剑桥五人组",
-        "剑桥五杰",
-        "苏联",
-        "英国",
-        "军情六处"
+        "劍橋五人組",
+        "劍橋五傑",
+        "蘇聯",
+        "英國",
+        "軍情六處"
       ],
       "related": ["AF-000143", "AF-000121", "AF-000080", "AF-000086"],
       "edition": "MI5, The Soviet threat between the wars. See also the UK National Archives accounts of the Blunt and Philby admissions."
@@ -1486,10 +1363,6 @@
       "verificationSources": ["https://www.fbi.gov/history/cases-and-criminals/alger-hiss"],
       "summary": "Whittaker Chambers worked for Soviet intelligence in the 1930s. In 1948 he produced documents and microfilm implicating former State Department official Alger Hiss. The espionage limitation period had expired. In 1950 a jury convicted Hiss on two counts of perjury.",
       "translations": {
-        "zh": {
-          "title": "战前苏联对美国政府的渗透：钱伯斯、希斯与国务院文件",
-          "summary": "1930年代，惠特克·钱伯斯在美国为苏联从事情报工作。1948年，他交出的文件与微缩胶卷把前国务院官员阿尔杰·希斯牵入调查。间谍罪追诉时效已过，陪审团于1950年裁定希斯两项伪证罪成立。"
-        },
         "zh-hant": {
           "title": "戰前蘇聯對美國政府的滲透：錢伯斯、希斯與國務院文件"
         },
@@ -1520,8 +1393,8 @@
         "1930s",
         "pumpkin-papers",
         "南瓜文件",
-        "美国",
-        "苏联"
+        "美國",
+        "蘇聯"
       ],
       "related": ["AF-000139", "AF-000119", "AF-000117", "AF-000085"],
       "edition": "FBI case history, Alger Hiss. Retrospective account of the documentary evidence and the perjury trial."
@@ -1544,10 +1417,6 @@
       ],
       "summary": "Sorge moved from the German Communist Party to the Comintern and then Soviet military intelligence. In Tokyo he cultivated the German embassy while journalist Ozaki Hotsumi had access to the Konoe circle. In 1941 Moscow wanted to know whether Japan would attack the Soviet Far East.",
       "translations": {
-        "zh": {
-          "title": "佐尔格与尾崎秀实：东京情报网（1933—1941）",
-          "summary": "佐尔格从德共转入共产国际，1929年进入苏联红军情报系统，先后在上海和东京活动。他接近德国驻日使馆，尾崎秀实则能接触近卫内阁核心人士。1941年，莫斯科尤其想知道日本会不会北进，进攻苏联远东。"
-        },
         "zh-hant": {
           "title": "佐爾格與尾崎秀實：東京情報網（1933—1941）"
         },
@@ -1570,7 +1439,7 @@
           "title": "Зорге и Одзаки: токийская сеть"
         }
       },
-      "tags": ["secret-war", "tokyo", "japan", "ussr", "1941", "日本", "苏联"],
+      "tags": ["secret-war", "tokyo", "japan", "ussr", "1941", "日本", "蘇聯"],
       "related": ["AF-000147", "AF-000114", "AF-000090"],
       "edition": "Nippon.com historical feature, Tokyo Espionage: Legendary Soviet Spy Richard Sorge."
     },
@@ -1579,7 +1448,7 @@
       "title": "Maring, Nikolsky and the first CCP congress",
       "category": "secret-war",
       "type": "WEBSITE",
-      "author": "国家发展改革委",
+      "author": "國家發展改革委",
       "indexed": "2026-12-18",
       "language": "zh",
       "source": "www.ndrc.gov.cn",
@@ -1590,10 +1459,6 @@
       ],
       "summary": "Maring and Nikolsky attended the founding congress in 1921. The account records the party’s first program and international ties. The formal decision on section membership appears in the following congress’s resolution.",
       "translations": {
-        "zh": {
-          "title": "马林、尼克尔斯基与中共一大",
-          "summary": "1921年7月，马林和尼克尔斯基出席中共一大。会议通过第一个纲领，确定党的名称和政治目标。追溯共产国际参与建党，可以从两名代表入手，再读次年正式确认支部身份的决议。"
-        },
         "zh-hant": {
           "title": "馬林、尼克爾斯基與中共一大"
         },
@@ -1624,7 +1489,7 @@
       "title": "The 1922 resolution on joining the Third International",
       "category": "secret-war",
       "type": "DOCUMENT",
-      "author": "中国共产党第二次全国代表大会",
+      "author": "中國共產黨第二次全國代表大會",
       "indexed": "2026-12-18",
       "language": "zh",
       "source": "cpc.people.com.cn",
@@ -1633,10 +1498,6 @@
       "verificationSources": ["https://cpc.people.com.cn/GB/64162/64168/64554/4428165.html"],
       "summary": "In 1922 the second congress voted to join the Third International, accepted all twenty-one conditions and explicitly described the CCP as its Chinese section. The resolution documents the party’s international obligations five years before the Special Branch was founded.",
       "translations": {
-        "zh": {
-          "title": "中共二大决议与共产国际中国支部",
-          "summary": "1922年，中共二大决议正式加入第三国际，接受全部二十一项条件，并明确写下“中国共产党为国际共产党之中国支部”。这份文件确立的组织义务，比专门情报保卫机构中央特科的成立早五年。"
-        },
         "zh-hant": {
           "title": "中共二大決議與共產國際中國支部"
         },
@@ -1667,7 +1528,7 @@
       "title": "Zhou Enlai and the Central Special Branch",
       "category": "secret-war",
       "type": "WEBSITE",
-      "author": "上海市档案馆",
+      "author": "上海市檔案館",
       "indexed": "2026-12-18",
       "language": "zh",
       "source": "www.shda.gov.cn",
@@ -1676,10 +1537,6 @@
       "verificationSources": ["https://www.shda.gov.cn/dawh/hsda/202608/t20260826_76670.html"],
       "summary": "Shanghai’s municipal archive dates the party’s dedicated intelligence and security unit to November 1927. In 1929 Li Qiang and Zhang Shenchuan established a clandestine radio station under Zhou Enlai’s leadership.",
       "translations": {
-        "zh": {
-          "title": "周恩来、中央特科与上海秘密电台",
-          "summary": "上海市档案馆将中共专门情报保卫机构中央特科的成立时间记为1927年11月。1929年秋，在周恩来领导下，李强负责机务，张沈川负责收发报，两人在上海石库门住宅里建立秘密电台。"
-        },
         "zh-hant": {
           "title": "周恩來、中央特科與上海祕密電臺"
         },
@@ -1721,10 +1578,6 @@
       ],
       "summary": "After the Noulens couple were arrested in Shanghai in 1931, the Central Special Branch appointed Pan Hannian as liaison. The Shanghai account identifies Richard Sorge on the Soviet side and describes Soong Ching-ling’s public intervention.",
       "translations": {
-        "zh": {
-          "title": "牛兰夫妇被捕与潘汉年的跨国联络",
-          "summary": "1931年6月牛兰夫妇在上海被捕。上海地方史料记载，中央特科指派潘汉年担任联络员，苏方由佐尔格负责，宋庆龄也出面营救。同一个佐尔格随后又出现在东京军事情报网中。"
-        },
         "zh-hant": {
           "title": "牛蘭夫婦被捕與潘漢年的跨國聯絡"
         },
@@ -1771,10 +1624,6 @@
       "openMode": "iframe",
       "verified": "2026-12-12",
       "translations": {
-        "zh": {
-          "summary": "李白与裘慧英假扮夫妻，掩护上海地下秘密电台，后来正式结婚。来源为党史叙述及纪念展册；这里收录的是伴侣身份掩护，区别于针对目标的色诱。",
-          "title": "假夫妻身份掩护：李白与裘慧英"
-        },
         "zh-hant": {
           "title": "假夫妻身分掩護：李白與裘慧英"
         },
@@ -1813,10 +1662,6 @@
       "verificationSources": ["https://mongoltoli.mn/history/h/559"],
       "summary": "The Mongolian historical dictionary traces how a purported Japanese spy network became the basis for arrests in 1933. It identifies the Lkhümbe affair as a fabricated case in the history of political repression.",
       "translations": {
-        "zh": {
-          "title": "蒙古卢姆贝案与虚构的日本间谍网",
-          "summary": "蒙古历史辞典将1933年卢姆贝案列为政治迫害中的捏造案件。内务机关以侦破日本间谍网为名扩大抓捕。被列进案卷的名字，首先记录了谁遭到指控，不能用来统计日本间谍人数。"
-        },
         "zh-hant": {
           "title": "蒙古盧姆貝案與虛構的日本間諜網"
         },
@@ -1856,10 +1701,6 @@
       "verificationSources": ["https://www.loc.gov/exhibits/archives/intn"],
       "summary": "In 1936–38 Stalin’s former Bolshevik opponents faced public show trials. Away from the courtroom, mass arrests, executions and labor camp sentences affected a far wider population. The archive exhibition places the trials alongside those operations.",
       "translations": {
-        "zh": {
-          "title": "莫斯科公开审判与大恐怖",
-          "summary": "1936至1938年，斯大林昔日的布尔什维克党内对手接连受到公开审判。审判席之外，大规模逮捕、劳改和处决波及更多普通人。档案展把公开审判与同期秘密警察的行动放在一起。"
-        },
         "zh-hant": {
           "title": "莫斯科公開審判與大恐怖"
         },
@@ -1901,10 +1742,6 @@
       ],
       "summary": "In 1937 the NKVD invoked an alleged Polish military conspiracy to justify mass repression in the USSR. Poland’s Institute of National Remembrance documents how fabricated espionage charges led to arrests and executions.",
       "translations": {
-        "zh": {
-          "title": "内务人民委员部第00485号命令与波兰行动",
-          "summary": "1937年，苏联内务人民委员部以清剿所谓波兰军事组织为由发动大规模镇压。波兰国家记忆研究院追溯了第00485号命令如何把捏造的间谍指控变成逮捕和处决的依据。"
-        },
         "zh-hant": {
           "title": "內務人民委員部第00485號命令與波蘭行動"
         },
@@ -1946,10 +1783,6 @@
       ],
       "summary": "In Koestler’s 1940 novel, veteran revolutionary Rubashov faces the logic he once imposed on others. Read the publisher’s sample alongside the Moscow trial history to explore how loyalty to a party could be turned into pressure to confess.",
       "translations": {
-        "zh": {
-          "title": "《中午的黑暗》与被迫认罪",
-          "summary": "在柯斯勒1940年的小说中，老革命者鲁巴肖夫曾以组织利益为由牺牲他人，如今审讯者要求他用同样的理由认罪。这里收录出版社试读本。人物是虚构的，历史背景可对读莫斯科审判档案。"
-        },
         "zh-hant": {
           "title": "《中午的黑暗》與被迫認罪"
         },
@@ -1991,10 +1824,6 @@
       ],
       "summary": "On 3 May 1937 police tried to take control of Barcelona’s telephone exchange, where anarchist workers held key positions. Fighting spread to the barricades. Alexander reconstructs the conflict inside the Republican camp from the perspective of the anarchist movement.",
       "translations": {
-        "zh": {
-          "title": "巴塞罗那五月事件与电话局争夺战",
-          "summary": "1937年5月3日，警方试图控制巴塞罗那电话局，遭到掌握通信岗位的无政府工团主义工人抵抗。战斗很快蔓延到街垒。亚历山大从无政府主义运动的视角重建共和派内部冲突的经过。"
-        },
         "zh-hant": {
           "title": "巴塞隆納五月事件與電話局爭奪戰"
         },
@@ -2036,10 +1865,6 @@
       ],
       "summary": "The PCE, PSUC and USSR falsely accused the anti-Stalinist POUM of serving Franco. RTVE attributes Nin’s abduction after his June 1937 arrest to Soviet operatives seeking a confession. His body was never found.",
       "translations": {
-        "zh": {
-          "title": "安德烈斯·宁失踪案与为佛朗哥效力的指控",
-          "summary": "西班牙共产党、加泰罗尼亚统一社会党和苏联指称反斯大林主义的马克思主义统一工人党（POUM）为佛朗哥效力。西班牙国家广播电视台追查了这一虚假指控，认为苏联特工很可能在宁被捕后将他绑走逼供。他的遗体至今未找到。"
-        },
         "zh-hant": {
           "title": "安德烈斯·寧失蹤案與為佛朗哥效力的指控"
         },
@@ -2081,10 +1906,6 @@
       ],
       "summary": "After serving in a POUM militia, Orwell returned from the front to learn that his comrades were being hunted. In the closing chapters he describes the search of his wife’s room, the arrest of Georges Kopp and the couple’s escape from Spain.",
       "translations": {
-        "zh": {
-          "title": "奥威尔《向加泰罗尼亚致敬》",
-          "summary": "奥威尔在POUM民兵中参加反佛朗哥作战。从前线回来，他却发现战友正被追捕。回忆录末几章记下妻子所住的旅馆房间遭搜查、指挥官科普被捕，以及夫妇二人如何逃离西班牙。"
-        },
         "zh-hant": {
           "title": "歐威爾《向加泰隆尼亞致敬》"
         },
@@ -2126,10 +1947,6 @@
       ],
       "summary": "The court found that the established facts did not meet the espionage provisions invoked by the prosecutor. Four men received fifteen years for rebellion and a fifth eleven years as an accomplice. The reasoning and the verdict answer different questions.",
       "translations": {
-        "zh": {
-          "title": "POUM案判决书：间谍指控与叛乱罪判决",
-          "summary": "1938年10月29日，法庭认为查明的事实不符合检方援引的间谍罪条款。判决主文仍以叛乱罪判处四人各十五年，另判一名从犯十一年。翻到判决末尾，可以直接核对检方指控与最终罪名的差别。"
-        },
         "zh-hant": {
           "title": "POUM案判決書：間諜指控與叛亂罪判決"
         },
@@ -2171,10 +1988,6 @@
       ],
       "summary": "Ramón Mercader fatally attacked Trotsky in Mexico in August 1940. The NSA’s VENONA history identifies NKVD officer Naum Eitingon as an organizer. The later intelligence history reconstructs an operation that predated the US decryption project.",
       "translations": {
-        "zh": {
-          "title": "墨西哥城的托洛茨基暗杀案",
-          "summary": "1940年8月，拉蒙·梅尔卡德尔在墨西哥袭击流亡的托洛茨基，后者伤重身亡。美国国家安全局的维诺纳计划史将苏联内务人民委员部军官艾廷贡列为组织者。暗杀发生在美国启动这项破译工程之前。"
-        },
         "zh-hant": {
           "title": "墨西哥城的托洛茨基暗殺案"
         },
@@ -2220,10 +2033,6 @@
       ],
       "summary": "A concise source on the Polish contribution, Allied cooperation, Turing and British mechanized cryptanalysis.",
       "translations": {
-        "zh": {
-          "summary": "简明了解波兰破译成果、盟国协作、图灵及英国机械化破译；Enigma 是德国密码机，不是图灵的发明。",
-          "title": "Enigma：皮里森林会议"
-        },
         "zh-hant": {
           "title": "Enigma：皮里森林會議"
         },
@@ -2264,10 +2073,6 @@
       "verificationSources": ["https://www.gdw-berlin.de/en/recess/topics/14-the-red-orchestra"],
       "summary": "The Gestapo grouped different resistance circles under one name. In Berlin, Harnack and Schulze-Boysen passed military information to the USSR. Other participants distributed leaflets or helped people facing persecution.",
       "translations": {
-        "zh": {
-          "title": "盖世太保口中的“红色乐团”",
-          "summary": "盖世太保用“红色乐团”统称多个抵抗团体。在柏林，哈纳克和舒尔策-博伊森向苏联提供军事情报，其他参与者散发传单或营救受迫害者。一个警方案名覆盖了职责不同、联系松散的人群。"
-        },
         "zh-hant": {
           "title": "蓋世太保口中的「紅色樂團」"
         },
@@ -2311,10 +2116,6 @@
       ],
       "summary": "In 1945 courier Elizabeth Bentley described Soviet networks in Washington to the FBI. Start with Hoover’s November memoranda on Silvermaster and the flow of government documents to New York. The reports record investigative leads, not verdicts on everyone named.",
       "translations": {
-        "zh": {
-          "title": "本特利与西尔弗马斯特网：华盛顿的战时情报渠道",
-          "summary": "1945年，曾任情报交通员的伊丽莎白·本特利向联邦调查局披露苏联在华盛顿的情报网。从胡佛当年11月的备忘录读起，看西尔弗马斯特小组如何汇集联邦机构文件并送往纽约。备忘录记录的是调查线索，不能据此判定所有被点名者有罪。"
-        },
         "zh-hant": {
           "title": "本特利與西爾弗馬斯特網：華盛頓的戰時情報管道"
         },
@@ -2343,9 +2144,9 @@
         "silvermaster",
         "treasury",
         "washington",
-        "美国",
-        "财政部",
-        "苏联"
+        "美國",
+        "財政部",
+        "蘇聯"
       ],
       "related": ["AF-000115", "AF-000117", "AF-000080", "AF-000085"],
       "edition": "VENONA, Part I. Start with the FBI memoranda from November 1945. For Bentley’s account see also Studies in Intelligence 48(1)."
@@ -2369,10 +2170,6 @@
       ],
       "summary": "The Soviet cable of 4–5 August 1944 reports a conversation with JURIST about German reparations and US politics. White helped design Bretton Woods and later served as assistant Treasury secretary. Compare the cable with competing assessments of his intent and agency.",
       "translations": {
-        "zh": {
-          "title": "哈里·德克斯特·怀特：美国财政部与“法学家”电报",
-          "summary": "1944年8月4日至5日的苏联电报记述了与代号“法学家”（JURIST）者谈论德国赔款和美国政局的内容。怀特参与设计布雷顿森林体系，后任助理财政部长。财政部长是小亨利·摩根索。可对读译电与两篇研究评论，区分传递了什么信息、动机及是否受苏方指挥。"
-        },
         "zh-hant": {
           "title": "哈里·德克斯特·懷特：美國財政部與「法學家」電報"
         },
@@ -2401,9 +2198,9 @@
         "treasury",
         "bretton-woods",
         "imf",
-        "美国",
-        "苏联",
-        "布雷顿森林"
+        "美國",
+        "蘇聯",
+        "布雷頓森林"
       ],
       "related": ["AF-000158", "AF-000080", "AF-000119", "AF-000115", "AF-000085"],
       "edition": "NSA VENONA translation, 4–5 August 1944. Read alongside the Studies in Intelligence review of Treasonable Doubt and James Boughton’s 2024 IMF essay."
@@ -2425,10 +2222,6 @@
       ],
       "summary": "Bernstein recalled White favoring a lower gold contribution for war-damaged countries while resisting a larger Soviet quota. The conference took the opposite course, raising the proposed quota from $800 million to $1.2 billion. The USSR never joined the IMF.",
       "translations": {
-        "zh": {
-          "title": "布雷顿森林谈判：怀特与苏联份额",
-          "summary": "谈判代表伯恩斯坦回忆，怀特主张维持苏联份额、减少受战争破坏国家的黄金缴款。会议最终保留黄金要求，把苏联拟议份额从8亿美元提高到12亿美元。苏联最终没有加入IMF。对读怀特电报，分清个人建议、会议决定与秘密接触。"
-        },
         "zh-hant": {
           "title": "布列敦森林談判：懷特與蘇聯份額"
         },
@@ -2472,10 +2265,6 @@
       ],
       "summary": "Klaus Fuchs passed atomic secrets to the Soviet Union while working with the British mission at Los Alamos. Follow the 1950 investigation from Fuchs to Harry Gold, David Greenglass and the Rosenberg case.",
       "translations": {
-        "zh": {
-          "title": "曼哈顿计划核间谍网：福克斯与罗森堡案",
-          "summary": "英国代表团物理学家克劳斯·福克斯在洛斯阿拉莫斯工作期间向苏联提供原子弹机密。1950年调查如何从福克斯追到联络人哈里·戈尔德，再由戈尔德追到格林格拉斯和罗森堡夫妇？按证词出现的顺序阅读案卷。"
-        },
         "zh-hant": {
           "title": "曼哈頓計畫核間諜網：福克斯與羅森堡案"
         },
@@ -2503,9 +2292,9 @@
         "atomic-espionage",
         "los-alamos",
         "rosenbergs",
-        "原子弹",
-        "核间谍",
-        "苏联"
+        "原子彈",
+        "核間諜",
+        "蘇聯"
       ],
       "related": ["AF-000080", "AF-000120", "AF-000119"],
       "edition": "FBI case history, Atom Spy Case/Rosenbergs. See also the US Department of Energy history of the Manhattan Project."
@@ -2526,10 +2315,6 @@
       ],
       "summary": "A Russian Academy study traces staff structures and international party communications to the Soviet party’s new Department of International Information in June 1943. The move preserved channels across the formal dissolution of the Comintern.",
       "translations": {
-        "zh": {
-          "title": "1943年共产国际解散后，联络机构去了哪里？",
-          "summary": "俄罗斯科学院的研究追溯了1943年6月的人事与机构调整。共产国际解散后，执委会中央机构和联系各国共产党的通信系统转入联共（布）中央国际情报部。组织名称消失时，一部分联络渠道仍在运转。"
-        },
         "zh-hant": {
           "title": "1943年共產國際解散後，聯絡機構去了哪裡？"
         },
@@ -2575,10 +2360,6 @@
       ],
       "summary": "Read Soviet communications alongside the American investigative response, preserving the distinction between translations, identification work and later interpretation.",
       "translations": {
-        "zh": {
-          "summary": "将苏联通信与美国调查回应对读，区分译电、身份识别与事后历史解释。",
-          "title": "VENONA：苏联间谍活动与美国的回应（1939—1957）"
-        },
         "zh-hant": {
           "title": "VENONA：蘇聯間諜活動與美國的回應（1939—1957）"
         },
@@ -2621,10 +2402,6 @@
       ],
       "summary": "On 5 September 1945 cipher clerk Igor Gouzenko left the Soviet embassy in Ottawa with documents exposing military intelligence networks in Canada. Compare the response to his documents with the FBI’s response to Bentley’s testimony that same year.",
       "translations": {
-        "zh": {
-          "title": "古琴科叛逃：苏联驻渥太华军事情报网",
-          "summary": "1945年9月5日，苏联驻渥太华使馆译电员伊戈尔·古琴科携文件出走，揭露苏联在加拿大的军事情报网。对读同年美国本特利案，看使馆文件和交通员口供如何分别触发调查。"
-        },
         "zh-hant": {
           "title": "古琴科叛逃：蘇聯駐渥太華軍事情報網"
         },
@@ -2647,7 +2424,7 @@
           "title": "Игорь Гузенко и советская разведка в Оттаве"
         }
       },
-      "tags": ["secret-war", "canada", "gru", "gouzenko", "古岑科", "加拿大", "苏联"],
+      "tags": ["secret-war", "canada", "gru", "gouzenko", "古岑科", "加拿大", "蘇聯"],
       "related": ["AF-000160", "AF-000119", "AF-000118", "AF-000080"],
       "edition": "Parks Canada historical account, Gouzenko affair, Louis S. St. Laurent National Historic Site."
     },
@@ -2667,10 +2444,6 @@
       ],
       "summary": "The 1946 commission examined links between Communist organizers Fred Rose and Sam Carr and a network around Soviet military attaché Zabotin. Compare its institutional findings with Gouzenko’s account of the documents he removed.",
       "translations": {
-        "zh": {
-          "title": "加拿大皇家调查委员会追查罗斯与卡尔",
-          "summary": "1946年加拿大皇家调查委员会追查共产党人弗雷德·罗斯、萨姆·卡尔与苏联武官扎博京周围网络的关系。古琴科带出的文件是调查起点，报告中委员会对人员职责的解释还需与个案判决区分。"
-        },
         "zh-hant": {
           "title": "加拿大皇家調查委員會追查羅斯與卡爾"
         },
@@ -2712,10 +2485,6 @@
       ],
       "summary": "In April 1948 Yugoslav leaders accused Soviet personnel of recruiting Yugoslav citizens over their objections. Moscow disputed their account in May. The exchange documents a conflict between two ruling Communist parties over intelligence authority.",
       "translations": {
-        "zh": {
-          "title": "铁托与斯大林：苏南两党关于情报招募的争执",
-          "summary": "1948年4月13日，南共领导人指责苏方无视其反对，在南斯拉夫招募本国公民。5月4日苏方回信反驳。两封信记录了两个执政共产党围绕情报权限的冲突，双方对具体接触的性质各执一词。"
-        },
         "zh-hant": {
           "title": "狄托與史達林：蘇南兩黨關於情報招募的爭執"
         },
@@ -2758,10 +2527,6 @@
       ],
       "summary": "A breakthrough in VENONA identified HOMER as diplomat Donald Maclean, who had supplied British negotiating positions to Moscow. The released files trace his meeting with Guy Burgess shortly before the two fled to the Soviet Union.",
       "translations": {
-        "zh": {
-          "title": "剑桥五杰追踪：VENONA 如何锁定麦克莱恩",
-          "summary": "苏方从英国外交官麦克莱恩处获得了英国在盟国会谈中的谈判立场。MI5解密档案说明，VENONA 如何帮助调查人员把代号 HOMER 与麦克莱恩对应起来，以及他和伯吉斯逃往苏联前的会面。"
-        },
         "zh-hant": {
           "title": "劍橋五傑追蹤：VENONA 如何鎖定麥克萊恩"
         },
@@ -2789,10 +2554,10 @@
         "cambridge-five",
         "mi5",
         "venona",
-        "麦克林",
-        "剑桥五杰",
-        "英国",
-        "苏联"
+        "麥克林",
+        "劍橋五傑",
+        "英國",
+        "蘇聯"
       ],
       "related": ["AF-000114", "AF-000080", "AF-000086"],
       "edition": "MI5, October 2015 release of historical files. Includes the identification of HOMER."
@@ -2813,10 +2578,6 @@
       ],
       "summary": "Australian investigators used VENONA decrypts to identify Communist official Walter Clayton as KLOD. The Australian Dictionary of Biography records his acknowledgment in 1996, decades after the official inquiry.",
       "translations": {
-        "zh": {
-          "title": "澳大利亚共产党干部克莱顿与代号KLOD",
-          "summary": "澳大利亚调查人员利用维诺纳译电将代号KLOD指向澳共干部沃尔特·克莱顿。《澳大利亚人物传记辞典》记载，直到1996年看到解密电报，他才亲口承认这个代号。"
-        },
         "zh-hant": {
           "title": "澳洲共產黨幹部克萊頓與代號KLOD"
         },
@@ -2862,10 +2623,6 @@
       ],
       "summary": "Compare archival extracts with VENONA and other evidence while keeping their different provenance visible.",
       "translations": {
-        "zh": {
-          "summary": "把档案摘录与 VENONA 等证据对读，并保留笔记、转录、译本与原始案卷的来源差异。",
-          "title": "瓦西里耶夫笔记：档案与索引"
-        },
         "zh-hant": {
           "title": "瓦西里耶夫筆記：檔案與索引"
         },
@@ -2907,10 +2664,6 @@
       ],
       "summary": "Germany’s Federal Archives traces the Stasi from Soviet supervision in 1950 to growing autonomy. Its domestic apparatus monitored the population while the foreign intelligence directorate ran operations abroad.",
       "translations": {
-        "zh": {
-          "title": "东德史塔西：国内监控与对外情报",
-          "summary": "德国联邦档案馆追溯了东德国家安全部自1950年成立后如何从受苏方指导逐渐取得更大自主权。国内监视与对外情报同属一个机关，具体任务由不同部门承担。"
-        },
         "zh-hant": {
           "title": "東德史塔西：國內監控與對外情報"
         },
@@ -2963,10 +2716,6 @@
       "openMode": "external",
       "verified": "2026-12-12",
       "translations": {
-        "zh": {
-          "summary": "1955—1956 年英美通过柏林隧道截获苏联通信；CIA 馆方叙述同时记载，克格勃经双重间谍 George Blake 提前知情。技术窃听与反间谍在同一行动中交织。",
-          "title": "黄金行动：柏林隧道"
-        },
         "zh-hant": {
           "title": "黃金行動：柏林隧道"
         },
@@ -3010,10 +2759,6 @@
       ],
       "summary": "An archival entry into an FBI source operation concerning CPUSA relationships with Soviet and other communist organizations.",
       "translations": {
-        "zh": {
-          "summary": "以 FBI 的内部情报来源行动，研究美国共产党与苏联等组织关系及美国的反情报回应。",
-          "title": "SOLO 行动：FBI 公开档案"
-        },
         "zh-hant": {
           "title": "SOLO 行動：FBI 公開檔案"
         },
@@ -3067,10 +2812,6 @@
       "openMode": "external",
       "verified": "2026-12-12",
       "translations": {
-        "zh": {
-          "summary": "卫星在轨拍摄、胶片返回地面，再进入情报分析。1995 年解密文献汇编呈现 CORONA 如何把对苏侦察延伸到太空；首次成功任务发生于 1960 年。",
-          "title": "CORONA：美国首个卫星计划"
-        },
         "zh-hant": {
           "title": "CORONA：美國首個衛星計畫"
         },
@@ -3122,10 +2863,6 @@
         "https://www.wilsoncenter.org/sites/default/files/media/documents/publication/CWIHP_Working_Paper_67_Chinese_Policy_towards_Indonesia_1960-1965.pdf"
       ],
       "translations": {
-        "zh": {
-          "summary": "基于中国档案研究北京、苏加诺与印共的关系。作者认为中国高层很可能预先知道印共计划，同时认为计划很可能由印共独立制定；不能直接概括为“中国指挥政变”。",
-          "title": "矛盾的联盟：中国对印尼政策（1960—1965）"
-        },
         "zh-hant": {
           "title": "矛盾的聯盟：中國對印尼政策（1960—1965）"
         },
@@ -3171,10 +2908,6 @@
       "openMode": "external",
       "verified": "2026-12-11",
       "translations": {
-        "zh": {
-          "summary": "东德对外情报机关利用亲密关系与虚假身份，招募能够接触西德机构机密的人员。提供 CIA 历史叙述及史塔西档案入口。",
-          "title": "罗密欧间谍：东德的亲密关系招募"
-        },
         "zh-hant": {
           "title": "羅密歐間諜：東德的親密關係招募"
         },
@@ -3224,10 +2957,6 @@
         "https://www.cia.gov/readingroom/docs/STUDIES%20IN%20INTELLIGENCE%20NAZI%20-%20RELATED%20ARTICLES_0006.pdf"
       ],
       "translations": {
-        "zh": {
-          "summary": "CIA 解密历史研究：开篇记述苏联克格勃与东德史塔西的“乌鸦／燕子”称呼，主体研究美国在奥地利的一次行动。区分术语、作者分析与具体行动档案。",
-          "title": "燕子与乌鸦：奥地利色诱情报行动研究"
-        },
         "zh-hant": {
           "title": "燕子與烏鴉：奧地利色誘情報行動研究"
         },
@@ -3278,10 +3007,6 @@
       ],
       "summary": "An entry into Soviet technology acquisition and French, American and allied counterintelligence responses.",
       "translations": {
-        "zh": {
-          "summary": "研究苏联科技情报获取及法国、美国和盟国反制的入口；不把一篇回顾文章等同于全部原始档案。",
-          "title": "Farewell 档案：历史研究"
-        },
         "zh-hant": {
           "title": "Farewell 檔案：歷史研究"
         },
@@ -3322,10 +3047,6 @@
       "verificationSources": ["https://www.fbi.gov/history/cases-and-criminals/aldrich-ames"],
       "summary": "In 1985 CIA officer Aldrich Ames approached the KGB and identified people working for US intelligence. The FBI investigation led to his arrest in 1994. The case spans the end of the Soviet Union.",
       "translations": {
-        "zh": {
-          "title": "奥尔德里奇·埃姆斯：克格勃在 CIA 内部的情报源",
-          "summary": "1985年，美国中央情报局官员埃姆斯主动与克格勃接触，泄露了为美国情报机构工作的人员身份。从苏联时期的人员损失到1994年埃姆斯被捕，调查跨越了苏联解体。"
-        },
         "zh-hant": {
           "title": "奧爾德里奇·艾姆斯：克格勃在 CIA 內部的情報源"
         },
@@ -3348,7 +3069,7 @@
           "title": "Олдрич Эймс: источник КГБ в ЦРУ"
         }
       },
-      "tags": ["secret-war", "cia", "kgb", "ames", "克格勃", "美国", "苏联", "艾姆斯"],
+      "tags": ["secret-war", "cia", "kgb", "ames", "克格勃", "美國", "蘇聯", "艾姆斯"],
       "related": ["AF-000082", "AF-000086", "AF-000083"],
       "edition": "FBI case history, Aldrich Ames. Retrospective account of the CIA and FBI investigation."
     },
@@ -3368,10 +3089,6 @@
       ],
       "summary": "In February 1986 a federal jury convicted retired CIA analyst Larry Wu-Tai Chin of passing US intelligence secrets to China. Contemporary reporting places the case in the final decade of the Cold War.",
       "translations": {
-        "zh": {
-          "title": "金无怠向中国泄密案",
-          "summary": "1986年2月，美国联邦陪审团裁定退休中情局分析员金无怠向中国出卖美国情报机密罪名成立。对读同期报道与埃姆斯案，两名内线接触情报的岗位及接收情报的国家各不相同。"
-        },
         "zh-hant": {
           "title": "金無怠向中國洩密案"
         },
@@ -3417,10 +3134,6 @@
       "openMode": "external",
       "verified": "2026-12-11",
       "translations": {
-        "zh": {
-          "summary": "以同期定罪报道为依据的中法间谍案：亲密关系、法国文件泄露与 1986 年判决。该案不能作为“临时夫人”制度存在的证明。",
-          "title": "时佩璞与布尔西科：1986 年间谍案判决"
-        },
         "zh-hant": {
           "title": "時佩璞與布爾西科：1986 年間諜案判決"
         },
@@ -3468,10 +3181,6 @@
       "verificationSources": ["https://archives.chu.cam.ac.uk/collections/mitrokhin/"],
       "summary": "A route into a private collection of notes about Soviet foreign intelligence, with explicit access and evidentiary limitations.",
       "translations": {
-        "zh": {
-          "summary": "进入有关苏联对外情报的私人笔记收藏，明确区分开放范围、预约阅览与史料证明力。",
-          "title": "米特罗欣档案：馆藏指南"
-        },
         "zh-hant": {
           "title": "米特羅欣檔案：館藏指南"
         },
@@ -3511,10 +3220,6 @@
       "verificationSources": ["https://www.fbi.gov/history/cases-and-criminals/ana-montes"],
       "summary": "Cuba recruited Montes before she joined the US Defense Intelligence Agency. She continued supplying classified information through the 1990s and was arrested in 2001. Her access extended across the end of the Cold War.",
       "translations": {
-        "zh": {
-          "title": "安娜·蒙特斯与古巴情报机关",
-          "summary": "古巴情报机关在蒙特斯进入美国国防情报局前就已将她招募。冷战结束后，她在1990年代继续向古巴提供机密，直到2001年被捕。她的经历跨越了苏联解体这条时间线。"
-        },
         "zh-hant": {
           "title": "安娜·蒙特斯與古巴情報機關"
         },
@@ -3560,10 +3265,6 @@
       ],
       "summary": "A documented post-Cold-War case of Russian illegals and the FBI investigation. It does not establish that all Soviet-era operations continued unchanged.",
       "translations": {
-        "zh": {
-          "summary": "以有记录的俄罗斯非法身份情报人员及 FBI 调查，观察冷战之后的秘密对抗；不据此断言所有苏联行动原封不动延续。",
-          "title": "幽灵故事行动：美国联邦调查局侦破俄罗斯间谍网"
-        },
         "zh-hant": {
           "title": "幽靈故事行動：FBI 案件資料集"
         },
@@ -3605,10 +3306,6 @@
       ],
       "summary": "US prosecutors alleged that five Chinese military officers obtained commercial information from companies and a labor organization for competitive advantage. The 2014 announcement sets out allegations in an indictment.",
       "translations": {
-        "zh": {
-          "title": "美国起诉五名解放军军人涉嫌网络经济间谍活动",
-          "summary": "2014年，美国司法部起诉五名中国军人，指控他们侵入企业和劳工组织的网络，获取可用于商业竞争的信息。来源是检方起诉公告，所列事实属于控方指控。"
-        },
         "zh-hant": {
           "title": "美國起訴五名解放軍軍人涉嫌網路經濟間諜活動"
         },
@@ -3650,10 +3347,6 @@
       ],
       "summary": "A 2018 US complaint linked a North Korean programmer to the 2014 Sony Pictures attack, the 2016 Bangladesh Bank theft and WannaCry in 2017. The allegations span destructive attacks, theft and extortion, each with a different objective.",
       "translations": {
-        "zh": {
-          "title": "索尼影业遇袭与美国对朝鲜程序员的指控",
-          "summary": "美国检方2018年公布的刑事控告把一名朝鲜程序员与2014年索尼影业遇袭、2016年孟加拉国央行失窃及2017年WannaCry事件联系起来。三案分别涉及破坏、盗窃与勒索，不能一概归为窃取情报。"
-        },
         "zh-hant": {
           "title": "索尼影業遇襲與美國對北韓程式設計師的指控"
         },
@@ -3695,10 +3388,6 @@
       ],
       "summary": "The 2018 US defense strategy made competition between states its leading security concern. This collection uses that policy shift to mark a new chapter. Individual investigations overlap the boundary and the term “new Cold War” remains contested.",
       "translations": {
-        "zh": {
-          "title": "2018年美国国防战略与新冷战分期",
-          "summary": "2018年美国《国防战略》把国家间战略竞争列为首要安全关切。本专题据此划分“新冷战”一章。这个年份是一种编排选择，跨越分界的案件仍按各自证据和时间线阅读。"
-        },
         "zh-hant": {
           "title": "2018年美國國防戰略與新冷戰分期"
         },
@@ -3747,17 +3436,13 @@
         "economic-espionage",
         "aviation",
         "ge",
-        "徐延军",
-        "国安部"
+        "徐延軍",
+        "國安部"
       ],
       "title": "Xu Yanjun — Chinese intelligence officer sentenced for attempted theft of GE aviation technology",
       "summary": "Xu Yanjun, an officer of China’s Ministry of State Security, tried to obtain trade secrets from GE Aviation concerning composite aircraft engine fan technology. After a jury conviction for economic espionage and related crimes, a US court sentenced him to 20 years in 2022.",
       "verified": "2026-12-18",
       "translations": {
-        "zh": {
-          "title": "徐延军案：中国国安人员企图窃取美国航空发动机技术",
-          "summary": "中国国家安全部情报人员徐延军企图从美国通用电气航空公司获取航空发动机复合材料风扇技术的商业秘密。美国陪审团裁定其经济间谍等罪名成立，联邦法院于2022年判处他20年监禁。"
-        },
         "zh-hant": {
           "title": "徐延軍案：中國國安人員企圖竊取美國航空發動機技術"
         },
@@ -3811,10 +3496,6 @@
       "openMode": "external",
       "verified": "2026-12-18",
       "translations": {
-        "zh": {
-          "title": "姚俊威案：新加坡人为中国情报人员招募美国人",
-          "summary": "新加坡人姚俊威以咨询业务为掩护，招募美国人撰写报告，再把信息转交中国情报人员。2020年，他在美国承认未经法定申报代理外国政府活动，获刑14个月。"
-        },
         "zh-hant": {
           "title": "姚俊威案：新加坡人為中國情報人員招募美國人"
         },
@@ -3855,10 +3536,6 @@
       ],
       "summary": "Former US ambassador Manuel Rocha admitted acting clandestinely for Cuba over decades and was sentenced in 2024. The plea establishes the agency relationship. It does not enumerate every document he might have disclosed.",
       "translations": {
-        "zh": {
-          "title": "美国前大使罗查承认秘密代理古巴政府",
-          "summary": "美国前驻玻利维亚大使曼努埃尔·罗查承认数十年来秘密为古巴政府活动，2024年获刑。认罪材料能够确认代理关系，无法据此逐项推定他交付过哪些机密文件。"
-        },
         "zh-hant": {
           "title": "美國前大使羅查承認祕密代理古巴政府"
         },
@@ -3913,10 +3590,6 @@
         "https://www.yna.co.kr/view/AKR20260917197700004"
       ],
       "translations": {
-        "zh": {
-          "title": "韩国士兵向中国情报组织出售韩美军演机密，获刑四年",
-          "summary": "韩国法院认定，一名韩国陆军士兵通过中间人向中国情报组织七次泄露韩美联合军演等军事机密，收取约1726万韩元。韩国最高法院维持四年刑期。法院指出，没有直接证据证明中间人本人隶属哪家情报机构。"
-        },
         "zh-hant": {
           "title": "韓國士兵向中國情報組織出售韓美軍演機密，獲刑四年"
         },
@@ -3966,10 +3639,6 @@
       "verified": "2026-12-11",
       "verificationSources": ["https://www.cna.com.tw/news/aopl/202502250402.aspx"],
       "translations": {
-        "zh": {
-          "summary": "日本产总研研究数据被泄露给中国企业的案件及 2025 年东京地方法院判决。归入技术秘密泄露；该报道本身不能证明中国情报机关直接指挥。",
-          "title": "日本产总研研究员向中国企业泄露研究数据案"
-        },
         "zh-hant": {
           "title": "日本產總研：2025 年研究資料洩漏案判決"
         },
@@ -4017,18 +3686,14 @@
         "china",
         "congressional-hearing",
         "export-controls",
-        "英伟达",
-        "黄仁勋",
-        "芯片"
+        "輝達",
+        "黃仁勳",
+        "晶片"
       ],
       "title": "NVIDIA chip diversion to China — Jensen Huang’s congressional testimony",
       "summary": "On 10 December 2026 Jensen Huang testified in a closed US House Intelligence Committee hearing. His public opening statement discusses possible diversion of NVIDIA chips through Megaspeed and checks on end users. The public materials do not establish espionage by Huang.",
       "verified": "2026-12-18",
       "translations": {
-        "zh": {
-          "title": "英伟达芯片转运中国疑云：黄仁勋在美国国会作证",
-          "summary": "2026年12月10日，英伟达首席执行官黄仁勋在美国众议院情报委员会闭门作证。他在公开开场陈述中回应了芯片是否经 Megaspeed 转运至中国的质疑，并提出核查最终用户的措施。公开材料没有认定黄仁勋从事间谍活动。"
-        },
         "zh-hant": {
           "title": "輝達晶片轉運中國疑雲：黃仁勳在美國國會作證"
         },
@@ -4060,9 +3725,6 @@
       "kind": "concept",
       "label": "Communist Espionage",
       "translations": {
-        "zh": {
-          "label": "共产主义间谍"
-        },
         "zh-hant": {
           "label": "共產主義間諜"
         },
@@ -4091,9 +3753,6 @@
       "kind": "concept",
       "label": "The French Revolution and secret societies",
       "translations": {
-        "zh": {
-          "label": "法国大革命与秘密革命传统"
-        },
         "zh-hant": {
           "label": "法國大革命與祕密革命傳統"
         },
@@ -4122,9 +3781,6 @@
       "kind": "concept",
       "label": "Underground movements in Europe",
       "translations": {
-        "zh": {
-          "label": "欧洲秘密革命组织"
-        },
         "zh-hant": {
           "label": "歐洲祕密革命組織"
         },
@@ -4153,9 +3809,6 @@
       "kind": "concept",
       "label": "Russia’s professional revolutionaries",
       "translations": {
-        "zh": {
-          "label": "俄国地下革命与职业革命家"
-        },
         "zh-hant": {
           "label": "俄國地下革命與職業革命家"
         },
@@ -4184,9 +3837,6 @@
       "kind": "concept",
       "label": "Soviet security and military intelligence",
       "translations": {
-        "zh": {
-          "label": "苏维埃政权与国家情报机关的诞生"
-        },
         "zh-hant": {
           "label": "蘇維埃政權與國家情報機關的誕生"
         },
@@ -4215,9 +3865,6 @@
       "kind": "concept",
       "label": "Moscow and the global Communist parties",
       "translations": {
-        "zh": {
-          "label": "莫斯科与全球共产党网络"
-        },
         "zh-hant": {
           "label": "莫斯科與全球共產黨網絡"
         },
@@ -4246,9 +3893,6 @@
       "kind": "concept",
       "label": "Prewar espionage networks",
       "translations": {
-        "zh": {
-          "label": "战前共产主义间谍网络"
-        },
         "zh-hant": {
           "label": "戰前共產主義間諜網絡"
         },
@@ -4277,9 +3921,6 @@
       "kind": "concept",
       "label": "The Chinese Communist Party and underground intelligence",
       "translations": {
-        "zh": {
-          "label": "中共建党与地下情报体系"
-        },
         "zh-hant": {
           "label": "中共建黨與地下情報體系"
         },
@@ -4308,9 +3949,6 @@
       "kind": "concept",
       "label": "Political purges and the secret police",
       "translations": {
-        "zh": {
-          "label": "政治清洗与秘密警察"
-        },
         "zh-hant": {
           "label": "政治清洗與祕密警察"
         },
@@ -4339,9 +3977,6 @@
       "kind": "concept",
       "label": "Spanish Civil War and transnational repression",
       "translations": {
-        "zh": {
-          "label": "西班牙内战与跨国镇压"
-        },
         "zh-hant": {
           "label": "西班牙內戰與跨國鎮壓"
         },
@@ -4370,9 +4005,6 @@
       "kind": "concept",
       "label": "World War II and strategic intelligence",
       "translations": {
-        "zh": {
-          "label": "二战与全球战略情报"
-        },
         "zh-hant": {
           "label": "二戰與全球戰略情報"
         },
@@ -4401,9 +4033,6 @@
       "kind": "concept",
       "label": "Networks exposed and reorganized",
       "translations": {
-        "zh": {
-          "label": "全球情报网络的曝光与重组"
-        },
         "zh-hant": {
           "label": "全球情報網絡的曝光與重組"
         },
@@ -4432,9 +4061,6 @@
       "kind": "concept",
       "label": "Communist espionage in the Cold War",
       "translations": {
-        "zh": {
-          "label": "冷战时期的共产主义间谍活动"
-        },
         "zh-hant": {
           "label": "冷戰時期的共產主義間諜活動"
         },
@@ -4463,9 +4089,6 @@
       "kind": "concept",
       "label": "Communist espionage in the age of globalization",
       "translations": {
-        "zh": {
-          "label": "全球化时期的共产主义间谍活动"
-        },
         "zh-hant": {
           "label": "全球化時期的共產主義間諜活動"
         },
@@ -4494,9 +4117,6 @@
       "kind": "concept",
       "label": "Communist espionage in the new Cold War",
       "translations": {
-        "zh": {
-          "label": "新冷战时期的共产主义间谍活动"
-        },
         "zh-hant": {
           "label": "新冷戰時期的共產主義間諜活動"
         },

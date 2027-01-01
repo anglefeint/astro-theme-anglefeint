@@ -21,14 +21,6 @@
     }
   ],
   "translations": {
-    "zh": {
-      "title": "密码朋克",
-      "viewTitles": {
-        "chronology": "时间轴",
-        "connections": "关联网络",
-        "structure": "知识结构"
-      }
-    },
     "zh-hant": {
       "title": "密碼龐克",
       "viewTitles": {
@@ -105,10 +97,6 @@
       "tags": ["information-theory"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "保密系统的通信理论",
-          "summary": "截获密文后，观察者能知道多少原文信息？香农用信息论给保密性下了精确的定义。"
-        },
         "zh-hant": {
           "title": "保密系統的通訊理論"
         },
@@ -154,10 +142,6 @@
       "tags": ["public-key"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "密码学的新方向",
-          "summary": "互不相识的双方没有事先交换秘密，怎样建立私密通信？迪菲和赫尔曼在这篇论文中提出公钥密码的思路。"
-        },
         "zh-hant": {
           "title": "密碼學的新方向"
         },
@@ -204,10 +188,6 @@
       "tags": ["digital-money"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "用于不可追踪支付的盲签名",
-          "summary": "如何在验证支付凭证有效的同时，避免签发者追踪它在哪里被使用？乔姆用盲签名探讨支付隐私。"
-        },
         "zh-hant": {
           "title": "用於不可追蹤支付的盲簽章"
         },
@@ -252,10 +232,6 @@
       "tags": ["cypherpunk"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "密码无政府主义者宣言",
-          "summary": "蒂莫西·梅在1988年设想，私密数字通信会怎样改变市场与国家权力。可以把这篇政治预言与后来的《密码朋克宣言》对读。"
-        },
         "zh-hant": {
           "title": "密碼無政府主義者宣言"
         },
@@ -295,11 +271,6 @@
       "tags": ["cryptography", "privacy", "open-networks"],
       "related": [],
       "translations": {
-        "zh": {
-          "summary": "一篇围绕隐私、匿名交易和密码系统建设的短文，追问当隐私无法交由机构保障时，个人能构建什么。",
-          "note": "可以和《赛博空间独立宣言》对读，观察两种关于网络中个体自主性的想象。",
-          "title": "密码朋克宣言"
-        },
         "zh-hant": {
           "title": "密碼龐克宣言"
         },
@@ -343,10 +314,6 @@
       "tags": ["digital-money"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "比特币：一种点对点电子现金系统",
-          "summary": "没有中心中介，点对点网络如何确认支付顺序并防止重复支付？对照乔姆的支付隐私目标，看看比特币白皮书为何选择公开交易历史。"
-        },
         "zh-hant": {
           "title": "比特幣：一種點對點電子現金系統"
         },
@@ -379,9 +346,6 @@
       "kind": "concept",
       "label": "Cryptography, Privacy & Freedom",
       "translations": {
-        "zh": {
-          "label": "密码学、隐私与自由"
-        },
         "zh-hant": {
           "label": "密碼學、隱私與自由"
         },
@@ -410,9 +374,6 @@
       "kind": "concept",
       "label": "Cryptographic Foundations",
       "translations": {
-        "zh": {
-          "label": "密码学基础"
-        },
         "zh-hant": {
           "label": "密碼學基礎"
         },
@@ -441,9 +402,6 @@
       "kind": "concept",
       "label": "Public-Key Cryptography",
       "translations": {
-        "zh": {
-          "label": "公钥密码学"
-        },
         "zh-hant": {
           "label": "公開金鑰密碼學"
         },
@@ -472,9 +430,6 @@
       "kind": "concept",
       "label": "Cypherpunk Philosophy",
       "translations": {
-        "zh": {
-          "label": "密码朋克思想"
-        },
         "zh-hant": {
           "label": "密碼龐克思想"
         },
@@ -503,9 +458,6 @@
       "kind": "concept",
       "label": "Digital Money & Decentralization",
       "translations": {
-        "zh": {
-          "label": "数字货币与去中心化"
-        },
         "zh-hant": {
           "label": "數位貨幣與去中心化"
         },

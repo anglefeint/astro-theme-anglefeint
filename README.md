@@ -1,4 +1,4 @@
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
+[English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
 
 <p align="center">
   <a href="https://demo.anglefeint.com/en/">
@@ -25,7 +25,7 @@
 <p align="center">
   <img alt="Astro" src="https://img.shields.io/badge/Astro-7.4.12-BC52EE?logo=astro&logoColor=white" />
   <img alt="Node" src="https://img.shields.io/badge/Node.js-22.23.4%2B-339933?logo=node.js&logoColor=white" />
-  <img alt="Locales" src="https://img.shields.io/badge/i18n-9%20languages-0A7EA4" />
+  <img alt="Locales" src="https://img.shields.io/badge/i18n-8%20languages-0A7EA4" />
   <img alt="Deployment" src="https://img.shields.io/badge/Deploy-Static%20Hosting-0A7EA4" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-2EA043" />
 </p>
@@ -68,25 +68,27 @@ export const site = {
 
 `site.url` is the public production address, not the local dev URL. Deployment `PUBLIC_SITE_URL` overrides it; check that variable first if an old domain remains after editing.
 
-English is the default and all nine languages are enabled. Set your published languages in `src/settings/locales/`. Feature switches live in `src/settings/theme.ts`.
+English is the default and all eight languages are enabled. Set your published languages in `src/settings/locales/`. Feature switches live in `src/settings/theme.ts`.
 
 ### Edit the homepage introduction
 
-Each language has its own `site.hero` text below the homepage title. Set it separately from `site.description`. In `src/settings/locales/en.ts`, add `site` to the existing language object as shown below. Keep your other settings.
+Edit the existing fields in `src/settings/locales/en.json`. Keep the other keys. `site.hero`
 
-```ts
-export const en = {
-  site: { hero: 'I write about my projects, books and everyday life.' },
-} satisfies LocaleConfigInput;
+```json
+{
+  "site": {
+    "hero": "I write about my projects, books and everyday life."
+  }
+}
 ```
 
 ### Change the default language
 
-To make Simplified Chinese the default, replace the entire example comment inside `i18n` in `src/settings/locales/index.ts` with this line.
+Set `src/settings/locales/index.ts` → `defaultLocale` to a registered language.
 
-`defaultLocale: 'zh',`
+`defaultLocale: 'zh-hant',`
 
-Other languages stay enabled. To disable Japanese, replace the empty object `{}` assigned to `ja` in `src/settings/locales/ja.ts` with `{ meta: { enabled: false } }`. Repeat for each language you don’t need. The default language always stays enabled.
+In `src/settings/locales/index.ts`, the keys of `locales` set the published languages and menu order. Remove a key to unpublish that language. Keep its JSON and articles to restore it later.
 
 ### Remove sample posts
 
@@ -98,7 +100,7 @@ In each language folder under `src/content/blog/`, move the bundled `starter-gui
 
 ## 3. Write your first article
 
-Choose one command. The first creates one file per enabled language (nine on a fresh install, one if only English is enabled). The second explicitly selects English.
+Choose one command. The first creates one file per enabled language (eight on a fresh install, one if only English is enabled). The second explicitly selects English.
 
 ```bash
 npm run new-post -- my-first-post
@@ -110,7 +112,7 @@ npm run new-post -- my-first-post
 npm run new-post -- my-first-post --locales en
 ```
 
-Edit `src/content/blog/en/my-first-post.md` and visit `/en/blog/my-first-post/`. Use `--locales en,zh` for two languages.
+Edit `src/content/blog/en/my-first-post.md` and visit `/en/blog/my-first-post/`. Use `--locales en,zh-hant` for two languages.
 
 Neither command translates the content. If you set `ANGLEFEINT_LOCALES`, both commands use that list when you omit `--locales`.
 
@@ -129,7 +131,7 @@ description: 'Thoughts on starting this blog.'
 
 Fragments are off by default. Set `fragments.enabled` to `true` in `src/settings/theme.ts`, then create one entry.
 
-**All enabled languages (9 files by default)**
+**All enabled languages (8 files by default)**
 
 ```bash
 npm run new-fragment
@@ -187,6 +189,8 @@ In `src/settings/dl-data.ts`, import official topics from `@anglefeint/astro-the
 <a id="upgrade"></a>
 
 ## 7. Upgrade an existing blog
+
+**Breaking change.** The theme and Starter no longer include Simplified Chinese by default. Traditional Chinese (`zh-hant`) remains available. To add Simplified Chinese, provide your own translations and register `zh` in `src/settings/locales/index.ts`.
 
 Save your changes and stop local servers. Check compatibility before upgrading.
 

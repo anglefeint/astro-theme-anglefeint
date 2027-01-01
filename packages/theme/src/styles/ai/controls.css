@@ -1,6 +1,6 @@
 /* AI controls/state layer: progress, interactions, and motion effects. */
-/* ========== 新增 AI 风格特效 ========== */
-/* 复古块状光标（正文末尾） */
+/* AI article effects */
+/* Block cursor at the end of the article */
 .ai-block-cursor {
   display: inline-block;
   width: 0.6em;
@@ -20,7 +20,7 @@
     opacity: 0;
   }
 }
-/* 阅读进度条（紫色，更醒目） */
+/* Purple reading progress bar */
 .ai-read-progress {
   position: fixed;
   top: 0;
@@ -32,7 +32,7 @@
   z-index: 100;
   transition: width 0.08s ease-out;
 }
-/* 鼠标跟随光斑 */
+/* Pointer spotlight */
 .ai-mouse-glow {
   position: fixed;
   width: 300px;
@@ -48,7 +48,7 @@
 body.ai-page:not(:hover) .ai-mouse-glow {
   opacity: 0.5;
 }
-/* 思考中三连点 */
+/* Three-dot thinking indicator */
 .ai-thinking-dots {
   position: fixed;
   bottom: 2rem;
@@ -90,7 +90,7 @@ body.ai-page:not(:hover) .ai-mouse-glow {
     transform: scale(1.2);
   }
 }
-/* 故障效果：链接/代码块 hover 极轻微 RGB 分离 */
+/* Subtle RGB separation on link and code block hover */
 body.ai-page .ai-content .prose a:hover {
   animation: ai-glitch-link 0.4s ease-out;
 }
@@ -134,7 +134,7 @@ body.ai-page .ai-content .prose pre:hover {
       1px 0 rgba(80, 255, 200, 0.15);
   }
 }
-/* 悬浮预览卡 */
+/* Hover preview card */
 body.ai-page .ai-content .prose a.ai-link-preview {
   position: relative;
 }
@@ -166,8 +166,8 @@ body.ai-page .ai-content .prose a.ai-link-preview:hover::after {
   opacity: 1;
   transform: translateX(-50%) translateY(-12px);
 }
-/* ========== AI 时代氛围增强 ========== */
-/* 元信息终端化 */
+/* AI article layout */
+/* Terminal-style metadata */
 .ai-meta-terminal {
   font-family: ui-monospace, monospace;
   font-size: 0.78em;
@@ -225,7 +225,7 @@ body.ai-page .ai-content .prose .ai-article-author a:focus-visible {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-/* 正文前的上下文 */
+/* Context above the article */
 .ai-prompt-line {
   margin-bottom: 0.8rem;
   font-size: 1.125rem;
@@ -238,7 +238,7 @@ body.ai-page .ai-content .prose .ai-article-author a:focus-visible {
   font-weight: 600;
   color: #7ce7ed;
 }
-/* 对话气泡 / Response 区域 */
+/* Response bubble */
 .ai-response-wrap {
   position: relative;
   border: 1px solid rgba(152, 222, 255, 0.2);
@@ -298,7 +298,7 @@ body.ai-page .ai-content .prose .ai-article-author a:focus-visible {
   white-space: normal;
   overflow-wrap: anywhere;
 }
-/* Regenerate 按钮 */
+/* Regenerate button */
 .ai-regenerate {
   display: block;
   margin: 2em auto 0;
@@ -334,7 +334,7 @@ body.ai-page .ai-content .prose .ai-article-author a:focus-visible {
     opacity: 1;
   }
 }
-/* 首字放大 */
+/* Drop cap */
 body.ai-page .ai-content .prose .ai-prose-body > p:first-of-type::first-letter {
   float: left;
   font-size: 3.2em;

@@ -29,7 +29,7 @@ fragments: {
 | `theme.fragments.pageSize`         | Standard `20`; Einträge pro Seite, Ganzzahl von 1 bis 100, unabhängig von der Blog-Seitengröße                     |
 | `theme.fragments.comments.enabled` | Standard `false`; aktiviert den Kommentar-Dialog, benötigt außerdem die später beschriebene Giscus-Konfiguration   |
 
-Starte lokal `npm run dev` und öffne `/<Sprachcode>/fragments/` unter der Terminal-Adresse, etwa `/en/fragments/` oder `/zh/fragments/`. Die Sprache muss im Projekt aktiv sein. Ohne Inhalte erscheint eine leere Liste, ohne manuell angelegte Seitendatei. Deaktivierte Fragments erzeugen weder Liste noch Startseiteneinstieg, löschen aber keine Markdown-Dateien.
+Starte lokal `npm run dev` und öffne `/<Sprachcode>/fragments/` unter der Terminal-Adresse, etwa `/en/fragments/` oder `/zh-hant/fragments/`. Die Sprache muss im Projekt aktiv sein. Ohne Inhalte erscheint eine leere Liste, ohne manuell angelegte Seitendatei. Deaktivierte Fragments erzeugen weder Liste noch Startseiteneinstieg, löschen aber keine Markdown-Dateien.
 
 ## 2. Ein Fragment nach dem Standardablauf erstellen
 
@@ -41,7 +41,7 @@ Führe im Projektstamm aus:
 npm run new-fragment
 ```
 
-Ohne `--locales` oder `ANGLEFEINT_LOCALES` erzeugt der Befehl Gerüste desselben Fragments für alle aktiven Sprachen, anfangs neun. Sie liegen in `src/content/fragments/<Sprachcode>/` und teilen bei einem Aufruf ID und Veröffentlichungszeit, werden aber nicht übersetzt. Das Terminal nennt die tatsächlichen Pfade. Ein Dateiname wie `2026-11-13-q8Lm3XzP.md` enthält UTC-Datum und Zufalls-ID. Öffne deine erzeugte Datei, statt diesen Beispielnamen manuell anzulegen.
+Ohne `--locales` oder `ANGLEFEINT_LOCALES` erzeugt der Befehl Gerüste desselben Fragments für alle aktiven Sprachen, anfangs acht. Sie liegen in `src/content/fragments/<Sprachcode>/` und teilen bei einem Aufruf ID und Veröffentlichungszeit, werden aber nicht übersetzt. Das Terminal nennt die tatsächlichen Pfade. Ein Dateiname wie `2026-11-13-q8Lm3XzP.md` enthält UTC-Datum und Zufalls-ID. Öffne deine erzeugte Datei, statt diesen Beispielnamen manuell anzulegen.
 
 Für ein neues Fragment nur auf Deutsch verwende stattdessen diesen Befehl.
 
@@ -49,7 +49,7 @@ Für ein neues Fragment nur auf Deutsch verwende stattdessen diesen Befehl.
 npm run new-fragment -- --locales de
 ```
 
-Für mehrere Sprachen verwende etwa `--locales en,zh`. Die Option aktiviert keine Sprachen. Verschiebe unfertige Übersetzungen vor der Veröffentlichung aus dem Inhaltsverzeichnis für Fragmente.
+Für mehrere Sprachen verwende etwa `--locales en,zh-hant`. Die Option aktiviert keine Sprachen. Verschiebe unfertige Übersetzungen vor der Veröffentlichung aus dem Inhaltsverzeichnis für Fragmente.
 
 ## 3. Platzhaltertext ersetzen, ID erhalten
 
@@ -122,7 +122,7 @@ Jedes Fragment erhält aus derselben Markdown-Datei eine eigene Seite. Datum und
 Für nur chinesische und englische Gerüste kannst du den Standardbefehl ersetzen durch:
 
 ```bash
-npm run new-fragment -- --locales zh,en
+npm run new-fragment -- --locales zh-hant,en
 ```
 
 Dateien desselben Aufrufs teilen ID und Zeitstempel. Übersetze den Text selbst. `--locales` wählt Dateien, aktiviert keine Sprache. Die Priorität lautet `--locales` → `ANGLEFEINT_LOCALES` → aktive Projektsprachen. Auch ohne Parameter erfolgt keine automatische Übersetzung.
@@ -170,7 +170,7 @@ npm run preview
 
 doctor enthält lokale Bildvorbereitung, Prüfungen und Build; ein sofortiger weiterer build ist unnötig. Prüfe in der gebauten preview Freigabe-Positionierung und Bilder sowie konfigurierte Kommentar-Dialoge. Die Vorschau veröffentlicht nicht. Erst erneutes Deployment aktualisierter statischer Dateien ändert die Website.
 
-Einzelne Fragments erscheinen standardmäßig in der Suche. Im Artikel-RSS fehlen sie weiterhin. Der Build erzeugt `/zh/fragments/index.md` für diese Sprache (ersetze `zh` bei anderen), vereint öffentliche Fragments mit ID, Zeit, Text und stabilen Links und nimmt sie in den KI-lesbaren Index auf. Das ist öffentliche Ausgabe, kein privates Backup; Kommentare sind nicht enthalten.
+Einzelne Fragments erscheinen standardmäßig in der Suche. Im Artikel-RSS fehlen sie weiterhin. Der Build erzeugt `/zh-hant/fragments/index.md` für diese Sprache (ersetze `zh-hant` bei anderen), vereint öffentliche Fragments mit ID, Zeit, Text und stabilen Links und nimmt sie in den KI-lesbaren Index auf. Das ist öffentliche Ausgabe, kein privates Backup; Kommentare sind nicht enthalten.
 
 - Liste fehlt: Prüfe Fragment-Schalter und aktive Zielsprache.
 - Startseitenavatar fehlt: Prüfe tatsächliche Inhalte der aktuellen Sprache. Inhalte anderer Sprachen reichen nicht.

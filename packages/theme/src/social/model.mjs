@@ -3,12 +3,12 @@ import { createHash } from 'node:crypto';
 export const WIDTH = 1200;
 export const HEIGHT = 630;
 // Bump when the template, bundled font or encoding changes to invalidate generated URLs.
-const TEMPLATE_VERSION = 3;
+const TEMPLATE_VERSION = 4;
 
 export function socialKey(data) {
   const { title, author, site, locale, showCredits } = data;
   const version =
-    data.kind === 'fragment' ? ['fragment-v1', data.text, data.date, data.label] : TEMPLATE_VERSION;
+    data.kind === 'fragment' ? ['fragment-v2', data.text, data.date, data.label] : TEMPLATE_VERSION;
   return createHash('sha256')
     .update(JSON.stringify([version, title, author, site, locale, showCredits]))
     .digest('hex')

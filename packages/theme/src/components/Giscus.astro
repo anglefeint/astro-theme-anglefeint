@@ -1,8 +1,13 @@
 ---
+import { getLocaleMeta } from '@anglefeint/site-i18n/config';
 import { giscusConfig, type GiscusComments } from '../utils/comments';
 type Props = { comments: GiscusComments; resolvedLocale: string; deferred?: boolean };
 const { comments, resolvedLocale, deferred } = Astro.props;
-const config = giscusConfig(comments, resolvedLocale, deferred);
+const config = giscusConfig(
+  comments,
+  getLocaleMeta(resolvedLocale).giscus ?? resolvedLocale,
+  deferred
+);
 const payload = JSON.stringify(config).replace(/</g, '\\u003c');
 const attributes = {
   'data-repo': config.repo,

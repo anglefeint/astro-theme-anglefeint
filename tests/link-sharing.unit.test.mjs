@@ -24,7 +24,7 @@ test('native cancellation and errors propagate without silently copying', async 
 test('platform targets encode titles and exact permalinks without executing markup', () => {
   const data = {
     title: '<script>你好 & #?</script>',
-    url: 'https://example.org/zh/fragments/stable/?a=1&b=2#part',
+    url: 'https://example.org/zh-hant/fragments/stable/?a=1&b=2#part',
   };
   const labels = { shareX: 'X', shareTelegram: 'Telegram', shareEmail: 'Email' };
   const targets = createShareTargets(data, labels, ['x', 'telegram', 'email']);

@@ -1,7 +1,7 @@
 /* Shared article/feed back-to-top control. Article TOC/music positioning overrides remain page-owned. */
 .ai-back-to-top {
   position: fixed;
-  /* 文章宽 720px 居中时，右半边空隙中心 = (100vw - 720px)/2 + 720px + (100vw - 720px)/4 = 75vw + 180px */
+  /* Center the button in the right gutter of a centered 720px article: 50vw + 360px + (100vw - 720px)/4 = 75vw + 180px. */
   left: calc(75vw + 180px);
   top: 68%;
   transform: translate(-50%, calc(-50% + 8px));
@@ -37,7 +37,7 @@
   box-shadow: 0 0 24px rgba(124, 206, 246, 0.36);
 }
 @media (max-width: 840px) {
-  /* 视口较窄时右侧空隙太小，改回贴右 */
+  /* Anchor to the right edge when the gutter is too narrow. */
   .ai-back-to-top {
     left: auto;
     right: 1rem;

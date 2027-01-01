@@ -4,7 +4,7 @@ title: '設定字典：網站名稱、網域、公共導覽、社交和頁尾'
 subtitle: '全站身分、環境覆寫、固定導覽與公共連結。'
 description: '以實際程式碼查閱 site、social、footer 和導覽文字，列出型別、預設值、限制、環境覆寫以及相容和未生效設定。'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -37,7 +37,7 @@ site.description 也不等於首頁可見介紹；可見介紹使用 `i18n.local
 
 ### 分享圖片的優先級與路徑
 
-site.ogImage 在公共 head 缺少頁面圖片時才使用。文章自己的 ogImage、自動生成分享圖片或文章封面可以先于它生效，詳見[文章字典](/zh-hant/blog/config-article/#frontmatter)。開啟全域自動分享圖片時，不能指望 site.ogImage 覆寫每篇文章。
+site.ogImage 在公共 head 缺少頁面圖片時才使用。文章自己的 ogImage、自動生成分享圖片或文章封面可以先於它生效，詳見[文章字典](/zh-hant/blog/config-article/#frontmatter)。開啟全域自動分享圖片時，不能指望 site.ogImage 覆寫每篇文章。
 
 本機範例 /images/share.webp 對應 public/images/share.webp；需要提前放好檔案。缺檔案、路徑越出 publicDir 或無效路徑會在解析該備用圖時報錯。主題在 `_social/custom/` 產生 JPEG，檔名含內容雜湊值。HTTPS 圖片保持遠程地址，主題不下載驗證。空值或純空白繼續用主題圖，不是刪除分享中繼資訊。
 
@@ -74,13 +74,13 @@ site.ogImage 是字串欄位，不直接填寫 Astro image import 物件；文�
 | 品牌名                  | site.title / 環境覆寫，點選進入目前語言首頁                                                          |
 | 首頁、Blog              | 始終保留這兩個標準入口；名稱用 messages.nav.home / blog，不靠文字改變目標地址                        |
 | About                   | theme.enableAboutPage，boolean，預設 true；如 theme: { enableAboutPage: false } 會關閉頁面及對應入口 |
-| Frontier 下的 Decoder   | theme.enableDecoderPage，boolean，預設 true；該頁頭入口文字固定 Decoder Lab                          |
+| Frontier 下的 Decoder   | theme.enableDecoderPage (boolean, true) · messages.nav.decoder                                       |
 | Frontier 下的 Fragments | theme.fragments.enabled，boolean，預設 false；標籤用 messages.fragments.title                        |
 | Frontier 下的 Contact   | About 開啟時出現，標籤用 messages.about.contact，跳到目前語言 /about/#contact；與 Decoder 開關獨立   |
 | 搜尋                    | theme.search.enabled，boolean，預設 true；見[搜尋字典](/zh-hant/blog/config-search/#enabled)         |
 | 語言與狀態              | 啟用語言、meta.label 和下表靜態狀態文字；語言選項不是任意連結列表                                    |
 
-Frontier 的標題和名稱由組件固定，所有子項都沒有時才不呈現。更改 messages.decoderPage.fullTool 會影響完整工具頁面及頁尾工具連結，目前不會替換頁頭固定的 Decoder Lab。
+在語言 JSON 中修改以下頂欄文字欄位。 `messages.nav.menu`, `messages.nav.frontier`, `messages.nav.decoder`, `messages.nav.dlData`.
 
 語言和地址規則見[語言字典](/zh-hant/blog/config-languages/#content-and-seo)，About、Fragments、Decoder 各自的欄位仍在對應字典。不要靠設定空標籤來關導覽，會保留地址或留下不清楚的按鈕名稱。
 
@@ -94,15 +94,15 @@ Contact 右側圖示透過 `theme.contactIcon` 設定：省略或設為 `''` 使
 
 完整前綴為 `i18n.locales.<locale>.messages`，欄位均為可省略 string。預設取內建目前語言文字和回退鏈；下表只列中文 / 英文。狀態均為條件生效：對應導覽或署名區域存在時使用。文字按文字呈現，不解析 Markdown 或任意 HTML。
 
-| 相對欄位           | 簡體中文 / 英文預設值           | 作用與限制                                         | 範例值       |
+| 相對欄位           | 繁體中文 / 英文預設值           | 作用與限制                                         | 範例值       |
 | ------------------ | ------------------------------- | -------------------------------------------------- | ------------ |
-| `nav.home`         | 首页 / Home                     | 首頁導覽文字，不改路由                             | `"首頁"`     |
+| `nav.home`         | 首頁 / Home                     | 首頁導覽文字，不改路由                             | `"首頁"`     |
 | `nav.blog`         | 博客 / Blog                     | Blog 入口文字，不改路由                            | `"文章"`     |
-| `nav.about`        | 关于 / About                    | About 導覽文字，也被內文視窗重新打開入口使用       | `"關于我"`   |
+| `nav.about`        | 關於 / About                    | About 導覽文字，也被內文視窗重新打開入口使用       | `"關於我"`   |
 | `nav.status`       | system: online / system: online | 頁頭狀態文字，靜態顯示，不檢測網路、API 或服務健康 | `"系統在線"` |
-| `nav.statusAria`   | 系统状态 / System status        | 狀態區域無障礙名稱，不是服務檢測開關               | `"站點狀態"` |
-| `footer.theme`     | 主题： / Theme by               | 主題署名前綴；Anglefeint 連結文字及目標固定        | `"主題來自"` |
-| `footer.builtWith` | 构建工具： / Built with         | Astro 署名前綴；Astro 連結文字及目標固定           | `"使用"`     |
+| `nav.statusAria`   | 系統狀態 / System status        | 狀態區域無障礙名稱，不是服務檢測開關               | `"站點狀態"` |
+| `footer.theme`     | 佈景主題： / Theme by           | 主題署名前綴；Anglefeint 連結文字及目標固定        | `"主題來自"` |
+| `footer.builtWith` | 建置工具： / Built with         | Astro 署名前綴；Astro 連結文字及目標固定           | `"使用"`     |
 
 messages.langLabel 用於語言控制項，選項名用 meta.label，見[語言文字](/zh-hant/blog/config-languages/#common-messages)。Contact、Fragments 等引用各模組文字，不在 messages.nav 中另造欄位。
 
@@ -115,7 +115,7 @@ messages.langLabel 用於語言控制項，選項名用 meta.label，見[語言�
 - **限制：** [] 不表示完全隱藏區域；標準組件會顯示 Mastodon、Twitter、GitHub 三個不可點選的佔位圖標。dev 還顯示設定提示。已有條目裡 href 為空不會變成這種佔位，而是仍輸出連結。
 - **範例值：** [{ label: 'GitHub', href: 'https://github.com/yourname', icon: 'github' }]。
 
-About 的郵箱、GitHub 聯絡連結與這裡獨立；改社交陣列不會自動改 About 聯絡段落。目前沒有 theme.social.enabled 或 hidePlaceholders 之類 site.config 開關；組件的 showPlaceholdersWhenEmpty 是布局參數。
+About 的郵箱、GitHub 聯絡連結與這裡獨立；改社交陣列不會自動改 About 聯絡段落。目前沒有 theme.social.enabled 或 hidePlaceholders 之類 site.config 開關；組件的 showPlaceholdersWhenEmpty 是佈局參數。
 
 <a id="social-fields"></a>
 
@@ -129,7 +129,7 @@ About 的郵箱、GitHub 聯絡連結與這裡獨立；改社交陣列不會自�
 | label   | string，必填 / 無                                       | 生效：連結無障礙名稱；沒有圖標時也是可見文字。不自動取平臺名或目標頁標題，填寫清楚的非空名稱                                                   | 'GitHub'                      |
 | rel     | string，可省略 / 未設定，最終至少含 noopener noreferrer | 生效：空白分隔的關系標記，轉小寫、去重、移除 opener，並保留新視窗保護；不會因為寫空字串取消保護。非字串報錯                                    | 'me nofollow'                 |
 | icon    | 內建 SocialIcon，可省略 / 未設定                        | 條件生效：下方十二個名字之一；沒有 iconSrc 時使用，未知的非空名字報錯，不按網址自動識別平臺。省略且沒有自訂圖則用 label 文字                   | 'github'                      |
-| iconSrc | string，可省略 / 未設定                                 | 條件生效：自訂 publicDir 內本機 SVG/PNG/WebP 路徑；有效非空路徑優先于 icon。純空白視為沒設定，非字串或不符合規則會報錯                         | '/icons/community.svg'        |
+| iconSrc | string，可省略 / 未設定                                 | 條件生效：自訂 publicDir 內本機 SVG/PNG/WebP 路徑；有效非空路徑優先於 icon。純空白視為沒設定，非字串或不符合規則會報錯                         | '/icons/community.svg'        |
 
 所有真實條目都以新標籤頁打開；自訂 rel 會與保護標記合併。文字標籤不解析 HTML。內建圖標名稱精確且區分大小寫：
 
@@ -154,7 +154,7 @@ line
 
 建置時檢查檔案存在、是檔案且解析後的真實路徑仍在 publicDir 內；通過符號連結越出目錄也不接受。一般空格和中文檔案名可由組件編碼，不要提前寫百分號編碼。輸出圖標路徑自動加 Astro base，圖標優先級不影響 href 的原樣處理。其他圖片格式如 JPG、GIF 不在這裡支援的擴展名內。
 
-如果已有有效 iconSrc，內建 icon 不參與選擇；圖標尺寸與間距是組件布局參數，不是 SocialLink 欄位。
+如果已有有效 iconSrc，內建 icon 不參與選擇；圖標尺寸與間距是組件佈局參數，不是 SocialLink 欄位。
 
 <a id="footer"></a>
 
@@ -163,11 +163,11 @@ line
 | 完整路徑                   | 型別 / 預設值                          | 狀態、作用與限制                                                                                                                      | 範例值                                                    |
 | -------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | theme.footer.showCredits   | boolean / true                         | 生效：是否顯示主題與 Astro 的連結署名；不刪除版權、社交、短句或其他連結。也參與目前自動文章分享圖片的署名參數，不改變已提供的自訂圖片 | false                                                     |
-| theme.footer.links         | { label: string; href: string }[] / [] | 生效：按陣列順序顯示自訂頁尾連結，陣列整體替換；不改變公共頁頭。布局還可能追加 Decoder 連結，因此 [] 不保證頁尾沒有連結               | [{ label: '專案', href: 'https://example.com/project/' }] |
+| theme.footer.links         | { label: string; href: string }[] / [] | 生效：按陣列順序顯示自訂頁尾連結，陣列整體替換；不改變公共頁頭。佈局還可能追加 Decoder 連結，因此 [] 不保證頁尾沒有連結               | [{ label: '專案', href: 'https://example.com/project/' }] |
 | theme.footer.links[].label | string，必填 / 無                      | 條件生效：連結可見名稱，按文字輸出，不自動從目標頁獲取                                                                                | '專案'                                                    |
 | theme.footer.links[].href  | string，必填 / 無                      | 條件生效：原樣連結地址；目前沒有與社交自訂圖片同樣的路徑驗證或自動 base 前綴，站內地址需自己填寫正確。預設在目前標籤頁導覽            | 'https://example.com/project/'                            |
 
-主題會把自訂連結放在布局追加連結之前，不去重；Decoder 開啟時公共框架自動追加指向完整工具頁的連結，標籤用 messages.decoderPage.fullTool。若不需要獨立 Decoder 應改對應功能開關，不是靠清空 footer.links 移除它。
+主題會把自訂連結放在佈局追加連結之前，不去重；Decoder 開啟時公共框架自動追加指向完整工具頁的連結，標籤用 messages.decoderPage.fullTool。若不需要獨立 Decoder 應改對應功能開關，不是靠清空 footer.links 移除它。
 
 頁尾版權固定顯示建置時的年份與有效 SITE_TITLE，沒有獨立 copyright/year 設定。site.tagline 在署名之外獨立顯示；trim 後等於舊預設 Built with Astro. 時會省略這句相容文字。showCredits: false 不影響其他短句，也不自動刪除網站上已有的圖片署名。
 
@@ -208,7 +208,7 @@ i18n: {
   locales: {
     'zh-hant': {
       messages: {
-        nav: { home: '首頁', blog: '文章', about: '關于我' },
+        nav: { home: '首頁', blog: '文章', about: '關於我' },
         footer: { theme: '主題來自', builtWith: '使用' },
       },
     },

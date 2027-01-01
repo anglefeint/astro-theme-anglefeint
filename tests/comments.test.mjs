@@ -26,8 +26,8 @@ test('article and deferred embeds share configuration without changing article m
     lang: 'ja',
   };
   const saved = { ...source };
-  const article = giscusConfig(source, 'zh');
-  const deferred = giscusConfig(source, 'zh', true);
+  const article = giscusConfig(source, 'zh-TW');
+  const deferred = giscusConfig(source, 'zh-TW', true);
   assert.equal(article.mapping, 'number');
   assert.equal(article.number, '42');
   assert.equal(article.term, undefined);
@@ -37,7 +37,7 @@ test('article and deferred embeds share configuration without changing article m
   assert.equal(deferred.mapping, 'specific');
   assert.equal(deferred.number, undefined);
   assert.equal(deferred.term, '');
-  assert.equal(deferred.lang, 'zh-CN');
+  assert.equal(deferred.lang, 'zh-TW');
   assert.equal(deferred.strict, '1');
   assert.equal(deferred.loading, 'eager');
   for (const key of [

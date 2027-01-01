@@ -13,6 +13,50 @@ test('independent sites cannot change each other’s defaults', () => {
   assert.notEqual(a.theme.dlData.topics, b.theme.dlData.topics);
 });
 
+test('only registered languages are published, in site order', () => {
+  const locales = { ja: {}, 'zh-hant': {}, en: {} };
+  const site = defineThemeConfig({ i18n: { defaultLocale: 'ja', locales } });
+  assert.deepEqual(Object.keys(site.i18n.locales), Object.keys(locales));
+  assert.equal(site.i18n.locales.ja.meta.label, '日本語');
+  assert.equal(site.i18n.locales['zh-hant'].meta.giscus, 'zh-TW');
+  assert.throws(() => defineThemeConfig({ i18n: { locales: {} } }), /at least one/);
+  assert.throws(() => defineThemeConfig({ i18n: { locales: { ja: {} } } }), /defaultLocale/);
+});
+
+test('a new JSON language works alone while unregistered files stay on disk', async (t) => {
+  const root = await starterSettings(t);
+  const directory = path.join(root, 'src/settings/locales');
+  await writeFile(
+    path.join(directory, 'fr.json'),
+    JSON.stringify({
+      meta: { label: 'Français' },
+      messages: {
+        nav: { menu: 'Navigation' },
+        harbor: { all: 'Tous' },
+        dataTerminal: { reader: { failed: 'Erreur' } },
+      },
+    })
+  );
+  await writeFile(
+    path.join(directory, 'index.ts'),
+    "import fr from './fr.json'; export const i18n = { defaultLocale: 'fr', locales: {fr} };"
+  );
+  assert.deepEqual(await loadProjectLocales(root), ['fr']);
+  const runtime = await projectRuntime(root)('i18n/runtime.ts');
+  assert.deepEqual(runtime.ENABLED_LOCALES, ['fr']);
+  const { getMessages } = await projectRuntime(root)('i18n/messages.ts');
+  const messages = getMessages('fr');
+  assert.equal(messages.nav.menu, 'Navigation');
+  assert.equal(messages.harbor.all, 'Tous');
+  assert.equal(messages.dataTerminal.reader.failed, 'Erreur');
+  assert.equal(messages.nav.home, 'Home');
+  await writeFile(
+    path.join(directory, 'index.ts'),
+    "import ja from './ja.json'; export const i18n = { defaultLocale: 'ja', locales: {ja} };"
+  );
+  assert.deepEqual(await loadProjectLocales(root), ['ja']);
+});
+
 test('real config merge and runtime retain locale, comments and metadata semantics', async (t) => {
   const root = await starterSettings(t);
   const messages = await projectRuntime(root)('i18n/messages.ts');
@@ -39,23 +83,13 @@ export const THEME_CONFIG = defineThemeConfig(${JSON.stringify(value)});`
 });
 
 async function verifyLocaleOverrides(root, set, messages) {
-  await set({ i18n: { defaultLocale: 'fr', locales: { en: { meta: { enabled: false } } } } });
+  await set({ i18n: { defaultLocale: 'fr', locales: { fr: {} } } });
   const futureMessages = await projectRuntime(root)('i18n/messages.ts');
   assert.equal(
     futureMessages.getMessages('fr').decoderPage.fullTool,
     messages.getMessages('en').decoderPage.fullTool
   );
-  assert.deepEqual((await loadProjectLocales(root)).sort(), [
-    'de',
-    'es',
-    'fr',
-    'ja',
-    'ko',
-    'pt-br',
-    'ru',
-    'zh',
-    'zh-hant',
-  ]);
+  assert.deepEqual(await loadProjectLocales(root), ['fr']);
   for (const [locales, locale, expected] of [
     [
       { fr: { meta: { label: 'Français' }, site: { homeTitle: ' Jardin numérique ' } } },
@@ -85,7 +119,7 @@ async function verifyLocaleOverrides(root, set, messages) {
       '<b>Bonjour & bienvenue</b>',
     ],
   ]) {
-    await set({ site: { title: 'Global title' }, i18n: { locales } });
+    await set({ site: { title: 'Global title' }, i18n: { locales: { en: {}, ...locales } } });
     const site = await projectRuntime(root)('config/site.ts');
     assert.equal(site.getHomeTitle(locale), expected);
     assert.equal(site.SITE_TITLE, 'Global title');

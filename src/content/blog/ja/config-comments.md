@@ -74,12 +74,12 @@ src/settings/theme.ts の theme.comments に指定し、既定は無効です。
 - **制約：** mapping 'specific'、trim 後の term・number が空、strict が文字列 '1' であることが必須です。不一致は設定エラーでスイッチだけでは不十分です。記事コメント無効時はこの条件をスキップしますが、Fragments の接続検証は残ります。
 - **例：** 下記共有設定。翻訳・旧議論統合・Fragment 対応変更は行いません。
 
-| 記事ファイル                         | 共有時の実 term |
-| ------------------------------------ | --------------- |
-| src/content/blog/zh/my-first-post.md | my-first-post   |
-| src/content/blog/en/my-first-post.md | my-first-post   |
-| src/content/blog/zh/guides/setup.md  | guides/setup    |
-| src/content/blog/en/other/setup.md   | other/setup     |
+| 記事ファイル                              | 共有時の実 term |
+| ----------------------------------------- | --------------- |
+| src/content/blog/zh-hant/my-first-post.md | my-first-post   |
+| src/content/blog/en/my-first-post.md      | my-first-post   |
+| src/content/blog/zh-hant/guides/setup.md  | guides/setup    |
+| src/content/blog/en/other/setup.md        | other/setup     |
 
 言語ディレクトリを除く完全 slug で対応し、タイトル・canonicalTopic・本文では識別しません。標準ルートは articleSlug を渡します。独自 BlogPost も非空、前後空白なし、空セグメントと . / .. なしの完全 slug が必要です。これはコンポーネント引数で公開設定ではありません。
 
@@ -145,7 +145,7 @@ theme: {
 },
 ```
 
-既定 lang は 'en' でページ追従ではありません。例は空文字で追従を有効にします。zh → zh-CN、zh-hant → zh-TW、pt-br → pt、他はそのままです。対応言語はサービス次第で、UI だけを変え識別・本文は変えません。全体設定なので i18n.locales に複製しません。
+既定 lang は 'en' でページ追従ではありません。例は空文字で追従を有効にします。zh-hant → zh-TW、pt-br → pt、他はそのままです。対応言語はサービス次第で、UI だけを変え識別・本文は変えません。全体設定なので i18n.locales に複製しません。
 
 theme は Giscus に直接渡し、一般例は 'dark'・'light'。対応色や独自 CSS URL は Giscus の責任で外側 AI パネルは変わりません。[公式テーマ](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme)を参照し、パッケージは CSS 内容・到達性を検証しません。
 
@@ -185,16 +185,16 @@ theme: {
 
 ## 外側ページのコメント文面
 
-`i18n.locales.<locale>.messages` の任意 string で、現在言語と補完を使います。例は対応オブジェクトに入れます。外ラベルだけを変え iframe 内のボタンは変えません。表は簡体中国語／英語の実既定値です。
+`i18n.locales.<locale>.messages` の任意 string で、現在言語と補完を使います。例は対応オブジェクトに入れます。外ラベルだけを変え iframe 内のボタンは変えません。表は繁体中国語／英語の実既定値です。
 
-| 相対項目             | 簡体中国語 / 英語既定値                                                                                                   | 状態・役割・制約                                             | 例                                         |
+| 相対項目             | 繁体中国語 / 英語既定値                                                                                                   | 状態・役割・制約                                             | 例                                         |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------ |
-| `blog.comments`      | 评论 / Comments                                                                                                           | 条件付き：記事領域のアクセシブル名。追加可視見出しではない。 | `"記事のディスカッション"`                 |
-| `fragments.comments` | 评论 / Comments                                                                                                           | 条件付き：Fragments ボタンとダイアログ名。                   | `"ディスカッションに参加"`                 |
-| `fragments.close`    | 关闭 / Close                                                                                                              | 条件付き：ダイアログを閉じる。ホーム閉じる名前も使用。       | `"ウィンドウを閉じる"`                     |
-| `fragments.loading`  | 正在加载评论… / Loading comments…                                                                                         | 条件付き：Fragments ロード状態。                             | `"ディスカッションを読み込み中…"`          |
-| `fragments.error`    | 评论未能加载，请检查网络或评论配置后重试。 / Unable to load comments. Check your network or comment settings, then retry. | 条件付き：Fragments 読込失敗。                               | `"ディスカッションを現在利用できません。"` |
-| `fragments.retry`    | 重试 / Retry                                                                                                              | 条件付き：Fragments 再試行ボタン。                           | `"再読み込み"`                             |
+| `blog.comments`      | 留言 / Comments                                                                                                           | 条件付き：記事領域のアクセシブル名。追加可視見出しではない。 | `"記事のディスカッション"`                 |
+| `fragments.comments` | 留言 / Comments                                                                                                           | 条件付き：Fragments ボタンとダイアログ名。                   | `"ディスカッションに参加"`                 |
+| `fragments.close`    | 關閉 / Close                                                                                                              | 条件付き：ダイアログを閉じる。ホーム閉じる名前も使用。       | `"ウィンドウを閉じる"`                     |
+| `fragments.loading`  | 正在載入留言… / Loading comments…                                                                                         | 条件付き：Fragments ロード状態。                             | `"ディスカッションを読み込み中…"`          |
+| `fragments.error`    | 留言未能載入，請檢查網路或留言設定後重試。 / Unable to load comments. Check your network or comment settings, then retry. | 条件付き：Fragments 読込失敗。                               | `"ディスカッションを現在利用できません。"` |
+| `fragments.retry`    | 重試 / Retry                                                                                                              | 条件付き：Fragments 再試行ボタン。                           | `"再読み込み"`                             |
 
 他文面は[記事](/ja/blog/config-article/#article-messages)と[Fragments](/ja/blog/config-fragments/#fragment-messages)へ。iframe 内の言語はこれらでなく前述 lang です。
 

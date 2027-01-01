@@ -10,7 +10,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 
 [Back to the configuration index](/en/blog/config-reference/). This page covers the blog archive, tag directory, articles under a tag and their shared pagination. It follows current theme code; demo article counts and colors are not defaults.
 
-The Chinese blog is `/zh/blog/`, page two is `/zh/blog/2/`, and the tag directory is `/zh/tags/`. Use generated links for individual tags. Replace zh for another language; default-language homepage addressing does not remove language prefixes from these routes.
+The Chinese blog is `/zh-hant/blog/`, page two is `/zh-hant/blog/2/`, and the tag directory is `/zh-hant/tags/`. Use generated links for individual tags. Replace zh-hant for another language; default-language homepage addressing does not remove language prefixes from these routes.
 
 [Where to edit settings](/en/blog/config-reference/#settings-files)
 
@@ -173,14 +173,14 @@ For base pagination styling, merge `theme: { pagination: { style: { enabled: fal
 
 <a id="archive-messages"></a>
 
-The full prefix is `i18n.locales.<locale>.messages.blog`. Each field is an optional `string` override, conditionally visible when its heading, description or control is used. Defaults resolve through built-in locale messages and fallback. Only Simplified Chinese and English are shown; other languages have their own built-in values.
+The full prefix is `i18n.locales.<locale>.messages.blog`. Each field is an optional `string` override, conditionally visible when its heading, description or control is used. Defaults resolve through built-in locale messages and fallback. Only Traditional Chinese and English are shown; other languages have their own built-in values.
 
-| Field                | Simplified Chinese / English defaults                                                                            | Purpose and limits                                                                                                                                 |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`              | 博客 / Blog                                                                                                      | First blog page title and hidden section heading                                                                                                   |
-| `pageTitle`          | 博客 - 第 / Blog - Page                                                                                          | Title prefix for later blog pages and later tag pages; code appends the page number, without custom placeholder processing.                        |
-| `archiveDescription` | 关于 AI 时代开发、Web 工程与系统架构的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Meta description for the first blog page and tag directory                                                                                         |
-| `pageDescription`    | 博客归档页 / Blog archive page                                                                                   | Meta description prefix for later blog pages; code appends the page number and a period. Not used in the equivalent position on tag article lists. |
+| Field                | Traditional Chinese / English defaults                                                                  | Purpose and limits                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`              | 博客 / Blog                                                                                             | First blog page title and hidden section heading                                                                                                   |
+| `pageTitle`          | 博客 - 第 / Blog - Page                                                                                 | Title prefix for later blog pages and later tag pages; code appends the page number, without custom placeholder processing.                        |
+| `archiveDescription` | 關於 AI、網頁工程與系統架構的文章。 / Essays on AI-era craft, web engineering, and system architecture. | Meta description for the first blog page and tag directory                                                                                         |
+| `pageDescription`    | 文章彙整頁 / Blog archive page                                                                          | Meta description prefix for later blog pages; code appends the page number and a period. Not used in the equivalent position on tag article lists. |
 
 ```ts
 i18n: {
@@ -203,14 +203,14 @@ i18n: {
 
 Pagination fields share that prefix and string type:
 
-| Field            | Simplified Chinese / English defaults | Purpose and limits                                                                    |
-| ---------------- | ------------------------------------- | ------------------------------------------------------------------------------------- |
-| `previous`       | 上一页 / Previous                     | Visible text and accessible name of the previous-page link; absent on the first page. |
-| `next`           | 下一页 / Next                         | Visible text and accessible name of the next-page link; absent on the final page.     |
-| `paginationAria` | 分页导航 / Pagination                 | Accessible name of the pagination nav, not another visible heading.                   |
-| `jumpTo`         | 跳转到页 / Jump to page               | Visible text beside the page input; appears only when the form qualifies.             |
-| `jumpInputLabel` | 页码 / Page number                    | Hidden accessible label for the input; does not change input format.                  |
-| `jumpGo`         | 跳转 / Go                             | Submit button text; does not change the destination path.                             |
+| Field            | Traditional Chinese / English defaults | Purpose and limits                                                                    |
+| ---------------- | -------------------------------------- | ------------------------------------------------------------------------------------- |
+| `previous`       | 上一頁 / Previous                      | Visible text and accessible name of the previous-page link; absent on the first page. |
+| `next`           | 下一頁 / Next                          | Visible text and accessible name of the next-page link; absent on the final page.     |
+| `paginationAria` | 分頁導覽 / Pagination                  | Accessible name of the pagination nav, not another visible heading.                   |
+| `jumpTo`         | 跳至頁面 / Jump to page                | Visible text beside the page input; appears only when the form qualifies.             |
+| `jumpInputLabel` | 頁碼 / Page number                     | Hidden accessible label for the input; does not change input format.                  |
+| `jumpGo`         | 前往 / Go                              | Submit button text; does not change the destination path.                             |
 
 Tag lists and Fragments share these messages. Blog routes provide extra English fallbacks for empty jumpTo/jumpInputLabel/jumpGo; tag routes pass resolved values directly. Do not hide controls across pages with empty strings. Use jump.enabled and retain meaningful accessible labels.
 
@@ -239,12 +239,12 @@ i18n: {
 
 These also use `i18n.locales.<locale>.messages.blog`, optional string overrides and ordinary interface-message fallback. Their areas must exist for them to appear:
 
-| Field         | Simplified Chinese / English defaults | Purpose and limits                                                                        |
-| ------------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `tags`        | 标签 / Tags                           | Tag menu, directory page title and accessible labels                                      |
-| `allPosts`    | 全部文章 / All posts                  | Text for returning to all articles, also used on the homepage; does not change the count. |
-| `noTags`      | 暂无标签 / No tags yet.               | Empty tag-directory message, not the empty-blog message.                                  |
-| `taggedPosts` | 文章 / Posts                          | Description of the article count and tag-page description, not a manually set count.      |
+| Field         | Traditional Chinese / English defaults | Purpose and limits                                                                        |
+| ------------- | -------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `tags`        | 標籤 / Tags                            | Tag menu, directory page title and accessible labels                                      |
+| `allPosts`    | 全部文章 / All posts                   | Text for returning to all articles, also used on the homepage; does not change the count. |
+| `noTags`      | 目前沒有標籤。 / No tags yet.          | Empty tag-directory message, not the empty-blog message.                                  |
+| `taggedPosts` | 文章 / Posts                           | Description of the article count and tag-page description, not a manually set count.      |
 
 ```ts
 i18n: {

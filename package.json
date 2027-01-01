@@ -21,7 +21,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "suggest:docs": "node scripts/suggest-doc-updates.mjs",
-    "check:docs": "node scripts/check-docs.mjs",
+    "check:docs": "node scripts/check-docs.mjs && node scripts/check-distribution-locales.mjs",
     "check:starter-static": "node scripts/starter-static.mjs",
     "check:fonts": "node scripts/check-font-assets.mjs",
     "check:workspace-link": "node scripts/check-workspace-link.mjs",
@@ -87,9 +87,10 @@
     "eslint": "^9.22.0",
     "globals": "^16.0.0",
     "husky": "^9.1.7",
-    "js-yaml": "^4.3.2",
+    "js-yaml": "^4.3.3",
     "lint-staged": "^16.3.2",
     "mdast-util-from-markdown": "^2.0.2",
+    "opencc-js": "^1.4.2",
     "parse5": "^8.1.1",
     "prettier": "^3.5.3",
     "prettier-plugin-astro": "^0.14.1",
@@ -98,6 +99,9 @@
     "wrangler": "^4.151.1"
   },
   "overrides": {
+    "miniflare": {
+      "ws": "8.23.4"
+    },
     "fflate": "0.7.5",
     "css-what": "8.1.0",
     "svgo@4.1.0": {

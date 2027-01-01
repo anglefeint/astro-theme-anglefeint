@@ -11,7 +11,6 @@ import { ENABLED_LOCALES, localePath } from '@anglefeint/site-i18n/config';
 import { getMessages } from '@anglefeint/site-i18n/messages';
 import { localizeRecords, localizeKnowledge } from '../../../scripts/data-terminal/i18n/content.js';
 import { localizeTopics } from '../../../scripts/data-terminal/i18n/topics.js';
-import { getDataLabels } from '../../../scripts/data-terminal/labels.js';
 import {
   validateKnowledge,
   decorateRecords,
@@ -51,7 +50,8 @@ const canonicalKnowledge = validateKnowledge(
   topics
 );
 const knowledge = localizeKnowledge(canonicalKnowledge, topics, locale);
-const records = decorateRecords(localizeRecords(rawRecords, locale), topics, knowledge);
+const { dataTerminal: labels, terminal: terminalLabels } = getMessages(locale);
+const records = decorateRecords(localizeRecords(rawRecords, locale, labels), topics, knowledge);
 validateAtlas(topics, records);
 const defaultTopic = THEME.dlData.defaultTopic
   ? topics.find((topic) => topic.id === THEME.dlData.defaultTopic)
@@ -64,7 +64,6 @@ const current =
   records.find((r) => r.recordId === defaultTopic?.recordIds[0]) ||
   records[0];
 const base = localePath(locale, '/dldata/');
-const labels = getDataLabels(locale);
 const localeHrefs = Object.fromEntries(
   ENABLED_LOCALES.map((lang) => [lang, localePath(lang, `/dldata/${Astro.params.record || ''}`)])
 );
@@ -76,7 +75,8 @@ const payload = JSON.stringify({
   knowledge,
   locale,
   base,
-  terminalLabels: getMessages(locale).terminal,
+  labels,
+  terminalLabels,
   initialId: current?.recordId || '',
 }).replace(/</g, '\\u003c');
 ---

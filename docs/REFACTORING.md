@@ -2,7 +2,7 @@
 
 > Archived plan. The current [workflow](AI_WORKFLOW.md) applies to new work.
 
-[简体中文](../translations/docs/REFACTORING.zh-CN.md) · [AGENTS](../AGENTS.md) · [CONTRIBUTING](../CONTRIBUTING.md) · [Validation](../docs/VALIDATION_POLICY.md) · [Doc sync](../docs/DOC_SYNC_WORKFLOW.md)
+[繁體中文](../translations/docs/REFACTORING.zh-Hant.md) · [AGENTS](../AGENTS.md) · [CONTRIBUTING](../CONTRIBUTING.md) · [Validation](../docs/VALIDATION_POLICY.md) · [Doc sync](../docs/DOC_SYNC_WORKFLOW.md)
 
 **Complete.** Step 73 closes this refactoring effort. Simplify individual modules during routine maintenance where useful. See the [closeout decision](#closeout).
 

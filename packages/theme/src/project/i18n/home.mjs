@@ -8,11 +8,15 @@ export function localeHomePath(locale, defaultLocale, prefixMode) {
 
 /** @param {Pick<import('../schema.ts').ThemeI18nConfig, 'locales' | 'defaultLocale'>} config */
 export function localeEntries({ locales, defaultLocale }) {
-  const entries = Object.entries(locales);
-  if (defaultLocale && !Object.hasOwn(locales, defaultLocale)) {
-    entries.push([defaultLocale, { meta: { label: defaultLocale } }]);
+  if (!Object.keys(locales).length) {
+    throw new Error('i18n.locales must register at least one language.');
   }
-  return entries;
+  if (defaultLocale && !Object.hasOwn(locales, defaultLocale)) {
+    throw new Error(
+      'i18n.defaultLocale "' + defaultLocale + '" must be registered in i18n.locales.'
+    );
+  }
+  return Object.entries(locales);
 }
 
 export function isLocaleEnabled(code, meta, defaultLocale) {

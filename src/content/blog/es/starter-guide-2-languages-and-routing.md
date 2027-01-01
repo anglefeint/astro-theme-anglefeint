@@ -22,9 +22,9 @@ npm run new-post -- my-first-post
 
 Si ya lo hiciste en el primer tutorial, abre el archivo existente y continúa escribiendo. Los archivos existentes se omiten, no se sobrescriben.
 
-Sin `--locales` ni `ANGLEFEINT_LOCALES`, crea `src/content/blog/<locale>/my-first-post.md` para cada idioma activo. La configuración inicial activa nueve idiomas y crea nueve estructuras; si cambias los controles de idioma, se usa la selección actual. No traduce el cuerpo.
+Sin `--locales` ni `ANGLEFEINT_LOCALES`, crea `src/content/blog/<locale>/my-first-post.md` para cada idioma activo. La configuración inicial activa ocho idiomas y crea ocho estructuras; si cambias los controles de idioma, se usa la selección actual. No traduce el cuerpo.
 
-Elige el archivo de idioma que quieras editar. Su dirección es `/<locale>/blog/my-first-post/` y su lista `/<locale>/blog/`. Por ejemplo, inglés usa `/en/blog/my-first-post/` y chino `/zh/blog/my-first-post/`, siempre que estén activos. No necesitas crear rutas manualmente.
+Elige el archivo de idioma que quieras editar. Su dirección es `/<locale>/blog/my-first-post/` y su lista `/<locale>/blog/`. Por ejemplo, inglés usa `/en/blog/my-first-post/` y chino `/zh-hant/blog/my-first-post/`, siempre que estén activos. No necesitas crear rutas manualmente.
 
 `my-first-post` es el slug. Usa minúsculas, números y guiones, como `learning-astro-1`; no se permiten espacios, guiones bajos ni `/`. Cambiar el nombre cambia la URL sin redirigir automáticamente la anterior.
 
@@ -40,10 +40,10 @@ Para una entrada nueva, elige una de estas opciones en lugar del comando predete
 npm run new-post -- my-first-post --locales es
 ```
 
-**Inglés y chino simplificado**
+**Inglés y chino tradicional**
 
 ```bash
-npm run new-post -- my-first-post --locales en,zh
+npm run new-post -- my-first-post --locales en,zh-hant
 ```
 
 Sin `--locales` se usan los idiomas activos, salvo que exista `ANGLEFEINT_LOCALES`. Prioridad completa: `--locales` → `ANGLEFEINT_LOCALES` → idiomas activos. Los archivos nuevos de una ejecución comparten portada; los existentes no cambian.
@@ -111,7 +111,7 @@ Omitir `toc` hereda `theme.toc.enabled` de `src/settings/theme.ts`, activo por d
 
 ### Organizar entradas con etiquetas
 
-Añade `tags: ['astro', 'notas']` al frontmatter para generar enlaces y el archivo de etiquetas del idioma sin rutas manuales. Si chino está activo, visita `/zh/tags/`.
+Añade `tags: ['astro', 'notas']` al frontmatter para generar enlaces y el archivo de etiquetas del idioma sin rutas manuales. Si chino está activo, visita `/zh-hant/tags/`.
 
 Se distinguen mayúsculas: `Astro` y `astro` son diferentes. Se recortan espacios exteriores y los duplicados de una entrada cuentan una vez. Usa los enlaces generados: chino y caracteres especiales tienen codificación estable, no adivines las rutas. Renombrar una etiqueta cambia su enlace.
 
@@ -170,7 +170,7 @@ Tras añadir o sustituir una portada, dev, build y doctor (incluido CI) preparan
 
 ## 6. Previsualizar localmente y preparar la publicación
 
-Ejecuta `npm run dev` y abre `/<locale>/blog/my-first-post/` bajo la dirección de terminal, por ejemplo `/en/blog/my-first-post/` en inglés o `/zh/blog/my-first-post/` en chino. Revisa título, fecha, cuerpo, índice, etiquetas e imágenes. En traducciones nuevas, comprueba también el selector de idioma.
+Ejecuta `npm run dev` y abre `/<locale>/blog/my-first-post/` bajo la dirección de terminal, por ejemplo `/en/blog/my-first-post/` en inglés o `/zh-hant/blog/my-first-post/` en chino. Revisa título, fecha, cuerpo, índice, etiquetas e imágenes. En traducciones nuevas, comprueba también el selector de idioma.
 
 Detén dev antes de publicar y ejecuta:
 

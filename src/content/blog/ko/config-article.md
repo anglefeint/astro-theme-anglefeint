@@ -141,43 +141,43 @@ aiState: 'edited'
 
 <a id="article-messages"></a>
 
-접두사는 `i18n.locales.<locale>.messages.blog`이며 선택적 string, 일반 문구 대체 규칙입니다. 표는 중국어 간체／영어 기본값과 blog 객체의 한국어 단일 멤버 예시입니다. frontmatter가 아닙니다.
+접두사는 `i18n.locales.<locale>.messages.blog`이며 선택적 string, 일반 문구 대체 규칙입니다. 표는 중국어 번체／영어 기본값과 blog 객체의 한국어 단일 멤버 예시입니다. frontmatter가 아닙니다.
 
 유효 문구는 해당 영역이 있어야 하는 조건부 적용입니다. 빈 문자열은 라벨만 비울 수 있고 기능을 숨기지 않습니다. 접근성 이름은 비우지 마세요. 미사용 필드는 효과가 없습니다.
 
-| 필드                 | 중국어 간체 기본값 / 영어 기본값    | 역할·제한                                                   | 상태        | 한국어 멤버 예시                      |
+| 필드                 | 중국어 번체 기본값 / 영어 기본값    | 역할·제한                                                   | 상태        | 한국어 멤버 예시                      |
 | -------------------- | ----------------------------------- | ----------------------------------------------------------- | ----------- | ------------------------------------- |
-| `rqBadge`            | 监视器信号 / monitor feed           | Red Queen이 켜졌을 때 모니터 배지이며 실제 감시가 아닙니다. | 조건부 적용 | `rqBadge: "모니터 신호"`              |
-| `rqReplayAria`       | 播放监视器信号 / Play monitor feed  | 모니터 재생 버튼의 접근성 이름                              | 조건부 적용 | `rqReplayAria: "모니터 피드 재생"`    |
-| `backToTop`          | 返回顶部 / Back to top              | 스크롤 상태에 따른 맨 위로 버튼 이름입니다.                 | 조건부 적용 | `backToTop: "맨 위로"`                |
-| `toastP10`           | 语境解析 10% / context parsed 10%   | 읽기 초기 안내이며 AI 요청 진행이 아닙니다.                 | 조건부 적용 | `toastP10: "맥락 분석 10%"`           |
-| `toastP30`           | 语境解析 30% / context parsed 30%   | 읽기 진행 안내이며 의미 분석 결과가 아닙니다.               | 조건부 적용 | `toastP30: "맥락 분석 30%"`           |
-| `toastP60`           | 推理稳定 60% / inference stable 60% | 읽기 진행 안내이며 모델 추론 상태가 아닙니다.               | 조건부 적용 | `toastP60: "추론 안정화 60%"`         |
-| `toastDone`          | 输出完成 / output finalized         | 읽기 완료 안내이며 생성·검증 완료의 증거가 아닙니다.        | 조건부 적용 | `toastDone: "출력 완료"`              |
-| `metaPublished`      | 发布 / published                    | 게시일 앞 라벨이며 날짜는 안 바꿉니다.                      | 조건부 적용 | `metaPublished: "게시"`               |
+| `rqBadge`            | 監視器訊號 / monitor feed           | Red Queen이 켜졌을 때 모니터 배지이며 실제 감시가 아닙니다. | 조건부 적용 | `rqBadge: "모니터 신호"`              |
+| `rqReplayAria`       | 播放監視器訊號 / Play monitor feed  | 모니터 재생 버튼의 접근성 이름                              | 조건부 적용 | `rqReplayAria: "모니터 피드 재생"`    |
+| `backToTop`          | 回到頂端 / Back to top              | 스크롤 상태에 따른 맨 위로 버튼 이름입니다.                 | 조건부 적용 | `backToTop: "맨 위로"`                |
+| `toastP10`           | 上下文解析 10% / context parsed 10% | 읽기 초기 안내이며 AI 요청 진행이 아닙니다.                 | 조건부 적용 | `toastP10: "맥락 분석 10%"`           |
+| `toastP30`           | 上下文解析 30% / context parsed 30% | 읽기 진행 안내이며 의미 분석 결과가 아닙니다.               | 조건부 적용 | `toastP30: "맥락 분석 30%"`           |
+| `toastP60`           | 推論穩定 60% / inference stable 60% | 읽기 진행 안내이며 모델 추론 상태가 아닙니다.               | 조건부 적용 | `toastP60: "추론 안정화 60%"`         |
+| `toastDone`          | 輸出完成 / output finalized         | 읽기 완료 안내이며 생성·검증 완료의 증거가 아닙니다.        | 조건부 적용 | `toastDone: "출력 완료"`              |
+| `metaPublished`      | 發布 / published                    | 게시일 앞 라벨이며 날짜는 안 바꿉니다.                      | 조건부 적용 | `metaPublished: "게시"`               |
 | `metaAuthor`         | 作者 / by                           | 작성자 라벨이며 값은 안 바꿉니다.                           | 조건부 적용 | `metaAuthor: "작성자"`                |
 | `metaUpdated`        | 更新 / updated                      | updatedDate가 있을 때 수정일 라벨입니다.                    | 조건부 적용 | `metaUpdated: "업데이트"`             |
-| `systemStatusAria`   | 模型状态 / Model status             | 상태 필드가 하나 이상일 때 제목 상태 영역 이름입니다.       | 조건부 적용 | `systemStatusAria: "모델 상태"`       |
+| `systemStatusAria`   | 模型狀態 / Model status             | 상태 필드가 하나 이상일 때 제목 상태 영역 이름입니다.       | 조건부 적용 | `systemStatusAria: "모델 상태"`       |
 | `systemModelLabel`   | 模型 / model                        | aiModel이 있을 때 모델 라벨이며 OUTPUT에도 씁니다.          | 조건부 적용 | `systemModelLabel: "모델"`            |
 | `systemModeLabel`    | 模式 / mode                         | aiMode가 있을 때 모드 라벨입니다.                           | 조건부 적용 | `systemModeLabel: "모드"`             |
-| `systemStateLabel`   | 状态 / state                        | aiState가 있을 때 상태 라벨입니다.                          | 조건부 적용 | `systemStateLabel: "상태"`            |
-| `promptContextLabel` | 语境 / Context                      | 비어 있지 않은 맥락 앞 라벨입니다.                          | 조건부 적용 | `promptContextLabel: "맥락"`          |
-| `heroMonitor`        | 神经监视器 / neural monitor         | heroImage가 있을 때 표지 모니터 문구입니다.                 | 조건부 적용 | `heroMonitor: "신경망 모니터"`        |
-| `heroSignalSync`     | 信号同步中 / signal sync active     | 고정 장식 동기화 문구이며 실제 상태 조회가 아닙니다.        | 조건부 적용 | `heroSignalSync: "신호 동기화 중"`    |
-| `heroModelOnline`    | 模型在线 / model online             | 고정 장식 모델 문구이며 서비스 조회가 아닙니다.             | 조건부 적용 | `heroModelOnline: "모델 온라인"`      |
-| `toc`                | 文章目录 / On this page             | 목차가 켜지고 제목이 있을 때 이름입니다.                    | 조건부 적용 | `toc: "글 목차"`                      |
-| `responseOutput`     | 输出 / Output                       | 본문 OUTPUT 이름이며 본문을 제어하지 않습니다.              | 조건부 적용 | `responseOutput: "출력"`              |
-| `statsWords`         | 词 / words                          | 단어·문자 수 라벨이며 값은 안 바꿉니다.                     | 조건부 적용 | `statsWords: "단어"`                  |
+| `systemStateLabel`   | 狀態 / state                        | aiState가 있을 때 상태 라벨입니다.                          | 조건부 적용 | `systemStateLabel: "상태"`            |
+| `promptContextLabel` | 上下文 / Context                    | 비어 있지 않은 맥락 앞 라벨입니다.                          | 조건부 적용 | `promptContextLabel: "맥락"`          |
+| `heroMonitor`        | 神經監視器 / neural monitor         | heroImage가 있을 때 표지 모니터 문구입니다.                 | 조건부 적용 | `heroMonitor: "신경망 모니터"`        |
+| `heroSignalSync`     | 訊號同步中 / signal sync active     | 고정 장식 동기화 문구이며 실제 상태 조회가 아닙니다.        | 조건부 적용 | `heroSignalSync: "신호 동기화 중"`    |
+| `heroModelOnline`    | 模型上線 / model online             | 고정 장식 모델 문구이며 서비스 조회가 아닙니다.             | 조건부 적용 | `heroModelOnline: "모델 온라인"`      |
+| `toc`                | 本頁目錄 / On this page             | 목차가 켜지고 제목이 있을 때 이름입니다.                    | 조건부 적용 | `toc: "글 목차"`                      |
+| `responseOutput`     | 輸出 / Output                       | 본문 OUTPUT 이름이며 본문을 제어하지 않습니다.              | 조건부 적용 | `responseOutput: "출력"`              |
+| `statsWords`         | 詞 / words                          | 단어·문자 수 라벨이며 값은 안 바꿉니다.                     | 조건부 적용 | `statsWords: "단어"`                  |
 | `statsTokens`        | 令牌 / tokens                       | tokens 라벨이며 추정은 안 바꿉니다.                         | 조건부 적용 | `statsTokens: "토큰"`                 |
-| `copySectionLink`    | 复制本节链接 / Copy section link    | 본문 h2／h3 링크 복사 이름이며 앵커 알고리즘은 안 바꿉니다. | 조건부 적용 | `copySectionLink: "이 절 링크 복사"`  |
-| `regenerate`         | 重播扫描 / Replay scan              | 스캔 재생 버튼 문구이며 시각 효과만 실행합니다.             | 조건부 적용 | `regenerate: "스캔 다시 재생"`        |
-| `relatedAria`        | 相关文章 / Related posts            | 다른 글이 있을 때 관련 글 접근성 이름입니다.                | 조건부 적용 | `relatedAria: "관련 글"`              |
-| `related`            | 相关文章 / Related                  | 관련 글 제목이며 알고리즘을 제어하지 않습니다.              | 조건부 적용 | `related: "관련 글"`                  |
+| `copySectionLink`    | 複製本節連結 / Copy section link    | 본문 h2／h3 링크 복사 이름이며 앵커 알고리즘은 안 바꿉니다. | 조건부 적용 | `copySectionLink: "이 절 링크 복사"`  |
+| `regenerate`         | 重新掃描 / Replay scan              | 스캔 재생 버튼 문구이며 시각 효과만 실행합니다.             | 조건부 적용 | `regenerate: "스캔 다시 재생"`        |
+| `relatedAria`        | 相關文章 / Related posts            | 다른 글이 있을 때 관련 글 접근성 이름입니다.                | 조건부 적용 | `relatedAria: "관련 글"`              |
+| `related`            | 相關文章 / Related                  | 관련 글 제목이며 알고리즘을 제어하지 않습니다.              | 조건부 적용 | `related: "관련 글"`                  |
 | `backToBlogAria`     | 返回博客 / Back to blog             | 블로그로 돌아가기의 접근성 이름입니다.                      | 조건부 적용 | `backToBlogAria: "블로그로 돌아가기"` |
 | `backToBlog`         | 返回博客 / Back to blog             | 블로그 링크의 가시 문구이며 목적지는 유지합니다.            | 조건부 적용 | `backToBlog: "블로그로 돌아가기"`     |
-| `comments`           | 评论 / Comments                     | 유효한 글 댓글 설정이 있을 때 영역 이름입니다.              | 조건부 적용 | `comments: "댓글"`                    |
-| `metaReadMinutes`    | 分钟阅读 / min read                 | 현재 미사용이며 읽기 시간을 복구하지 않습니다.              | 현재 미사용 | `metaReadMinutes: "분 읽기"`          |
-| `latencyLabel`       | 延迟估计 / latency est              | 현재 미사용이며 지연을 복구하지 않습니다.                   | 현재 미사용 | `latencyLabel: "예상 지연"`           |
+| `comments`           | 留言 / Comments                     | 유효한 글 댓글 설정이 있을 때 영역 이름입니다.              | 조건부 적용 | `comments: "댓글"`                    |
+| `metaReadMinutes`    | 分鐘閱讀 / min read                 | 현재 미사용이며 읽기 시간을 복구하지 않습니다.              | 현재 미사용 | `metaReadMinutes: "분 읽기"`          |
+| `latencyLabel`       | 預估延遲 / latency est              | 현재 미사용이며 지연을 복구하지 않습니다.                   | 현재 미사용 | `latencyLabel: "예상 지연"`           |
 | `confidenceLabel`    | 置信度 / confidence                 | 현재 미사용이며 신뢰도를 복구하지 않습니다.                 | 현재 미사용 | `confidenceLabel: "신뢰도"`           |
 
 상태·표지·스크롤 안내는 분위기이며 실제 모델 온라인·동기화·정확도 검사가 아닙니다. regenerate는 스캔 효과만 재생하며 글을 쓰거나 AI를 요청하지 않습니다.
@@ -210,13 +210,13 @@ i18n: {
 
 접두사는 `i18n.locales.<locale>.messages`이며 선택적 string, 조건부 적용입니다. 복사 권한·이미지 출처를 바꾸거나 기능 스위치를 추가하지 않습니다.
 
-| 경로 마지막 부분     | 중국어 간체 기본값 / 영어 기본값                                    | 역할·제한                                                     | 한국어 멤버 예시                                                       |
-| -------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `codeCopy.copy`      | 复制代码 / Copy code                                                | 코드 복사 버튼 문구이며 복사 내용은 유지합니다.               | `codeCopy: { copy: "코드 복사" }`                                      |
-| `codeCopy.copied`    | 已复制 / Copied                                                     | 코드·절 링크 복사 성공 안내입니다.                            | `codeCopy: { copied: "복사했습니다" }`                                 |
-| `codeCopy.failed`    | 复制失败，请手动选择代码。 / Copy failed. Select the code manually. | 코드·절 링크 실패 안내이며 클립보드 권한을 부여하지 않습니다. | `codeCopy: { failed: "복사하지 못했습니다. 코드를 직접 선택하세요." }` |
-| `imagePreview.open`  | 查看大图 / View image                                               | 이미지 입구·팝업 접근성 이름입니다.                           | `imagePreview: { open: "큰 이미지 보기" }`                             |
-| `imagePreview.close` | 关闭图片预览 / Close image preview                                  | 이미지 닫기 이름이며 소스는 유지합니다.                       | `imagePreview: { close: "이미지 미리보기 닫기" }`                      |
+| 경로 마지막 부분     | 중국어 번체 기본값 / 영어 기본값                                      | 역할·제한                                                     | 한국어 멤버 예시                                                       |
+| -------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `codeCopy.copy`      | 複製程式碼 / Copy code                                                | 코드 복사 버튼 문구이며 복사 내용은 유지합니다.               | `codeCopy: { copy: "코드 복사" }`                                      |
+| `codeCopy.copied`    | 已複製 / Copied                                                       | 코드·절 링크 복사 성공 안내입니다.                            | `codeCopy: { copied: "복사했습니다" }`                                 |
+| `codeCopy.failed`    | 複製失敗，請手動選取程式碼。 / Copy failed. Select the code manually. | 코드·절 링크 실패 안내이며 클립보드 권한을 부여하지 않습니다. | `codeCopy: { failed: "복사하지 못했습니다. 코드를 직접 선택하세요." }` |
+| `imagePreview.open`  | 檢視圖片 / View image                                                 | 이미지 입구·팝업 접근성 이름입니다.                           | `imagePreview: { open: "큰 이미지 보기" }`                             |
+| `imagePreview.close` | 關閉圖片預覽 / Close image preview                                    | 이미지 닫기 이름이며 소스는 유지합니다.                       | `imagePreview: { close: "이미지 미리보기 닫기" }`                      |
 
 ```ts
 i18n: {

@@ -2,17 +2,20 @@ import { atlasRenderers } from './atlas/views.js';
 import { mountAtlasPan } from './atlas/pan.js';
 import { mountAtlasZoom } from './atlas/zoom.js';
 import { categories, visibleRecords } from './model.js';
-import { categoryLabel } from './labels.js';
 import { opensExternally, sourceUrl } from './opening.js';
 
-export function renderFiles(host, state, matches, { records, topics, locale, labels, knowledge }) {
+function categoryLabel(category, labels) {
+  return labels.categories[category] || category.replaceAll('-', ' ');
+}
+
+export function renderFiles(host, state, matches, { records, topics, labels, knowledge }) {
   const topic =
     state.mode !== 'search' && topics.find((topic) => topic.category === state.category);
 
-  const path = filePath(state, topic, { locale, knowledge });
+  const path = filePath(state, topic, { labels, knowledge });
   const panes = element('div', undefined, 'dt-file-panes');
 
-  const dirs = directories(state, { records, labels, topics, locale });
+  const dirs = directories(state, { records, labels, topics });
   const list = fileList(matches, topic, labels);
   panes.append(dirs, list);
   const footer = element('div', undefined, 'dt-explorer-footer');
@@ -30,12 +33,12 @@ export function renderFiles(host, state, matches, { records, topics, locale, lab
 }
 
 export function renderAtlas(host, state, context, { cache, data }) {
-  const { locale, labels } = data;
+  const { labels } = data;
   const path = element(
     'div',
     state.mode === 'search'
       ? `? ${state.query}`
-      : context.topic?.title || categoryLabel(state.category, locale) || labels.directory,
+      : context.topic?.title || categoryLabel(state.category, labels) || labels.directory,
     'dt-explorer-path'
   );
   path.append(element('span', `${context.nodes.length} ${labels.recordNodes}`));
@@ -165,8 +168,8 @@ function element(tag, text, className) {
   return node;
 }
 
-function filePath(state, topic, { locale, knowledge }) {
-  const title = topic?.title || categoryLabel(state.category, locale);
+function filePath(state, topic, { labels, knowledge }) {
+  const title = topic?.title || categoryLabel(state.category, labels);
   if (topic?.collection) {
     const path = element('div', title, 'dt-explorer-path');
     if (topic.subtitle) {
@@ -184,12 +187,12 @@ function filePath(state, topic, { locale, knowledge }) {
   );
 }
 
-function directories(state, { records, labels, topics, locale }) {
+function directories(state, { records, labels, topics }) {
   const dirs = element('nav', undefined, 'dt-file-dirs');
   dirs.setAttribute('aria-label', labels.directory);
   for (const category of categories(records)) {
     const entry = button(
-      `▸ ${topics.find((topic) => topic.category === category)?.title || categoryLabel(category, locale)}  ${visibleRecords(records, { category }).length}`,
+      `▸ ${topics.find((topic) => topic.category === category)?.title || categoryLabel(category, labels)}  ${visibleRecords(records, { category }).length}`,
       'directory',
       category
     );

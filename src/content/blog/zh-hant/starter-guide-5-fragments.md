@@ -29,7 +29,7 @@ fragments: {
 | `theme.fragments.pageSize`         | 預設 `20`；每頁碎片數量，必須是 1–100 的整數，與部落格每頁文章數獨立         |
 | `theme.fragments.comments.enabled` | 預設 `false`；開啟碎片的評論彈窗，還需要填寫後文的 Giscus 儲存庫設定         |
 
-本機執行 `npm run dev`，打開終端機地址下的 `/<locale>/fragments/`，例如 `/en/fragments/` 或 `/zh/fragments/`。前提是對應語言已在專案中啟用；沒有內容時顯示空列表，不需要先建立頁面檔案。碎片關閉時不生成該列表，首頁也不會顯示碎片入口，但不會刪除你的 Markdown 檔案。
+本機執行 `npm run dev`，打開終端機地址下的 `/<locale>/fragments/`，例如 `/en/fragments/` 或 `/zh-hant/fragments/`。前提是對應語言已在專案中啟用；沒有內容時顯示空列表，不需要先建立頁面檔案。碎片關閉時不生成該列表，首頁也不會顯示碎片入口，但不會刪除你的 Markdown 檔案。
 
 ## 2. 按預設流程建立碎片
 
@@ -41,7 +41,7 @@ fragments: {
 npm run new-fragment
 ```
 
-未指定 `--locales` 或 `ANGLEFEINT_LOCALES` 時，指令為專案全部已啟用語言生成同一條碎片的範本；初始設定會生成九份。檔案位於 `src/content/fragments/<locale>/`，同次呼叫共用 ID 和發佈時間，但不會自動翻譯。終端機會印出實際路徑，檔案名類似 `2026-11-13-q8Lm3XzP.md`，包含 UTC 日期和隨機 ID；打開自己剛生成的檔案，不必手動建立這個範例檔案名。
+未指定 `--locales` 或 `ANGLEFEINT_LOCALES` 時，指令為專案全部已啟用語言生成同一條碎片的範本；初始設定會生成八份。檔案位於 `src/content/fragments/<locale>/`，同次呼叫共用 ID 和發佈時間，但不會自動翻譯。終端機會印出實際路徑，檔案名類似 `2026-11-13-q8Lm3XzP.md`，包含 UTC 日期和隨機 ID；打開自己剛生成的檔案，不必手動建立這個範例檔案名。
 
 若只想建立繁體中文碎片，請用下列指令取代預設指令。
 
@@ -49,7 +49,7 @@ npm run new-fragment
 npm run new-fragment -- --locales zh-hant
 ```
 
-指定多種語言時，請用逗號分隔語言代碼，例如 `--locales en,zh`。這個參數不會啟用網站語言。發佈前，請將未完成的譯文移出碎片內容目錄。
+指定多種語言時，請用逗號分隔語言代碼，例如 `--locales en,zh-hant`。這個參數不會啟用網站語言。發佈前，請將未完成的譯文移出碎片內容目錄。
 
 ## 3. 替換佔位內文，保留 ID
 
@@ -105,11 +105,11 @@ const progress = {
 
 全站數學開啟時，碎片同樣支援 `$x_1$` 行內公式和兩行 `$$` 之間的獨立公式。它們在建置時呈現，錯誤公式會導致編譯或建置失敗；關閉 `theme.math.enabled` 會關閉數學處理。公式寫法可參見[寫第一篇文章](/zh-hant/blog/starter-guide-2-languages-and-routing/)。
 
-一般 dev、build 和 doctor（包含 CI）會自動補齊缺少、過期或損壞的衍生圖片，並重用正確的既有檔案。原圖缺失、無效圖片或不安全路徑仍會報錯。明確執行的 `prepare-covers --check` 與設定同步只驗證、不修復。將原圖及整個 `src/assets/blog/covers/` 提交到 Git 可以重用產物，不依賴部署平台保留圖片快取。 請連同碎片 Markdown 一起提交，勿遺漏原圖。build 新行為的版本範圍見[圖片教學](/zh-hant/blog/starter-guide-images/)。
+一般 dev、build 和 doctor（包含 CI）會自動補齊缺少、過期或損壞的衍生圖片，並重用正確的既有檔案。原圖缺失、無效圖片或不安全路徑仍會報錯。明確執行的 `prepare-covers --check` 與設定同步只驗證、不修復。將原圖及整個 `src/assets/blog/covers/` 提交到 Git 可以重用產物，不依賴部署平臺保留圖片快取。 請連同碎片 Markdown 一起提交，勿遺漏原圖。build 新行為的版本範圍見[圖片教學](/zh-hant/blog/starter-guide-images/)。
 
 ## 5. 首頁預覽和列表分頁
 
-啟用 Fragments 且目前語言有內容時，首頁顯示像素頭像入口，初始預覽最新六則。視窗每頁六則，可點左右箭頭，或輸入頁碼後按 Enter／點回車箭頭圖示跳轉。閃爍方塊游標提示可編輯，輸入時切換原生游標；減少動態偏好下裝飾游標靜止。「全部 →」獨立開啟完整列表。其餘頁面按需載入並暫存，失敗保留現有內容。無 JavaScript 時初始預覽及全部連結仍可用，隱藏翻頁控件。
+啟用 Fragments 且目前語言有內容時，首頁顯示像素頭像入口，初始預覽最新六則。視窗每頁六則，可點左右箭頭，或輸入頁碼後按 Enter／點回車箭頭圖示跳轉。閃爍方塊遊標提示可編輯，輸入時切換原生遊標；減少動態偏好下裝飾遊標靜止。「全部 →」獨立開啟完整列表。其餘頁面按需載入並暫存，失敗保留現有內容。無 JavaScript 時初始預覽及全部連結仍可用，隱藏翻頁控件。
 
 預覽包含有限文字、第一張可用圖片和第一段程式碼摘要，點擊進入單條頁。空列表沒有入口，文章 `homeLatestCount` 不影響預覽數量。完整列表使用獨立的 `theme.fragments.pageSize`，如 `/zh-hant/fragments/2/`，並共用 `theme.pagination` 樣式；文章 `blogPageSize` 獨立。切換列表語言會回到目標語言第一頁。
 
@@ -122,7 +122,7 @@ const progress = {
 如果只準備為中文和英文建立範本，可以用下面的指令代替前面的預設指令：
 
 ```bash
-npm run new-fragment -- --locales zh,en
+npm run new-fragment -- --locales zh-hant,en
 ```
 
 同一次指令生成的各語言檔案共享 ID 和時間戳，內文需要自己翻譯。`--locales` 只選擇建立哪些檔案，不會啟用語言。語言優先級是 `--locales` → `ANGLEFEINT_LOCALES` 環境變數 → 專案已啟用語言；省略參數時沒有自動翻譯能力。
@@ -170,7 +170,7 @@ npm run preview
 
 doctor 包含本機圖片準備、檢查和建置，成功後不必立即重複執行 build。用建置後的 preview 檢查分享定位和圖片，設定了評論時再檢查對應彈窗。預覽不會發佈網站；需要將更新的靜態產物重新部署，線上內容才會改變。
 
-碎片詳情頁預設參與全站搜尋。文章 RSS 仍不包含碎片。建置時會生成本語言的 `/zh/fragments/index.md`（其他語言替換 `zh`），合併該語言的公開碎片並保留 ID、時間、內文和穩定連結；也會加入 AI 可讀索引。它是公開輸出，不是私密備份，評論不包含在其中。
+碎片詳情頁預設參與全站搜尋。文章 RSS 仍不包含碎片。建置時會生成本語言的 `/zh-hant/fragments/index.md`（其他語言替換 `zh-hant`），合併該語言的公開碎片並保留 ID、時間、內文和穩定連結；也會加入 AI 可讀索引。它是公開輸出，不是私密備份，評論不包含在其中。
 
 - 找不到列表：檢查 fragments 開關和目標語言是否啟用。
 - 首頁沒有頭像：檢查目前語言是否確有碎片，其他語言有內容不代表目前語言也有。

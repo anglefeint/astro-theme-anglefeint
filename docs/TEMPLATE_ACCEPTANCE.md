@@ -38,7 +38,7 @@ The browser checks and full installed matrix require separate approval. For a lo
 
 The public-template check deliberately does not overlay local changes. Use it after starter delivery; use `check:installed` before delivery. Do not interpret a passing public-template run as verification of unpublished runtime changes.
 
-The installed matrix checks English shared terminal text, a Chinese override and an unbundled French locale inheriting English while homepage headings remain escaped. Public-template customization checks English/Chinese terminal text in generated output and English in the browser. Heading checks accept presentation classes on h1 rather than depending on a bare opening tag.
+The installed matrix checks English shared terminal text, a Traditional Chinese override and an unbundled French locale inheriting English while homepage headings remain escaped. Public-template customization checks English and Traditional Chinese terminal text in generated output and English in the browser. Heading checks accept presentation classes on h1 rather than depending on a bare opening tag.
 
 Both installed-starter and public-template acceptance run `scripts/check-starter-guidance.mjs` against the consumer files: shared AGENTS instructions, Claude's import, Cursor's always-applied rule, available command names, guide links and README references to AGENTS.md. The remote check also records this result. These checks establish valid delivered entry files and executable workflows; they do not run authenticated sessions in the three AI products or guarantee a model's decisions.
 
@@ -46,7 +46,7 @@ Entry formats follow the official [Codex AGENTS.md instructions](https://develop
 
 Each public-template run gives the downloader a fresh `XDG_CACHE_HOME` inside its temporary directory. This prevents create-astro's archive downloader from silently substituting an older cached starter after a network failure. The normal public template command remains unchanged; failed downloads must be diagnosed and retried rather than accepted as current-template evidence.
 
-The installed-starter matrix also pairs configured social links with the `always` mode and empty links with `never`: all twelve built-ins, one local PNG override and a text link are checked in both shared menus across nine languages and the available shells. Resolver unit tests cover paths, base prefixes and invalid input. Separate release browser evidence records layout, keyboard navigation and image loading; HTML assertions alone do not establish those visual properties.
+The installed-starter matrix also pairs configured social links with the `always` mode and empty links with `never`: all twelve built-ins, one local PNG override and a text link are checked in both shared menus across all eight Starter languages and the available shells. Resolver unit tests cover paths, base prefixes and invalid input. Separate release browser evidence records layout, keyboard navigation and image loading; HTML assertions alone do not establish those visual properties.
 
 ## Public starter checks
 
@@ -64,7 +64,7 @@ The article checks exercise the default language list, `ANGLEFEINT_LOCALES` and 
 - Installed CLI entry points through npm exec (the underlying execution path used by npx).
 - Compatible package update and reinstall preserve site configuration and article content. This tests the current starter's version range, not migration from an arbitrary historical starter.
 
-The command list is maintained explicitly rather than blindly executing prose scraped from README. Review changes to the nine READMEs and tutorials against this list; a script-coverage assertion alone cannot prove that every documented command variant is covered.
+The command list is maintained explicitly rather than blindly executing prose scraped from README. Review changes to the eight READMEs and tutorials against this list; a script-coverage assertion alone cannot prove that every documented command variant is covered.
 
 Run the starter's `check` command once for the initial project. Both `check` and `doctor` invoke the same CLI, which checks types and builds. The template check builds again after customization. It records the scripts actually executed.
 

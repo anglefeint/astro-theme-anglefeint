@@ -19,7 +19,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 | 路徑                             | 型別 / 預設值   | 狀態、作用與限制                                                                                                   | 範例                                                                 |
 | -------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
 | theme.comments.enabled           | boolean / false | 條件生效：文章評論；不控制碎片按鈕。文章連線參數缺少時可能不輸出評論區，不代表遠端服務已驗證成功                   | theme: { comments: { enabled: true } }                               |
-| theme.fragments.comments.enabled | boolean / false | 條件生效：碎片列表評論；還需 theme.fragments.enabled 為 true。獨立于文章開關，必填連線欄位缺少會在生成碎片頁時報錯 | theme: { fragments: { enabled: true, comments: { enabled: true } } } |
+| theme.fragments.comments.enabled | boolean / false | 條件生效：碎片列表評論；還需 theme.fragments.enabled 為 true。獨立於文章開關，必填連線欄位缺少會在生成碎片頁時報錯 | theme: { fragments: { enabled: true, comments: { enabled: true } } } |
 
 文章沒有單篇 comments: false frontmatter 開關。碎片也沒有每條單獨的評論開關；首頁碎片預覽不顯示評論按鈕。碎片其他設定見[Fragments 字典](/zh-hant/blog/config-fragments/#comments-enabled)。
 
@@ -27,7 +27,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 下表欄位的完整前綴均為 theme.comments.，例如 repo 的完整路徑是 theme.comments.repo。所有欄位在輸入的部分設定中均可省略，由主題預設值補齊。字串標志必須保留引號，不能寫成 true/false 或數字。
 
-這些欄位都是條件生效：文章評論需要啟用並滿足輸出條件；碎片僅使用其中一部分，其余會覆寫或忽略。沒有通用的「空字串恢復預設」規則，具體見每行。除明確驗證的映射約束外，型別正確和非空不等於 Giscus 遠端設定正確。
+這些欄位都是條件生效：文章評論需要啟用並滿足輸出條件；碎片僅使用其中一部分，其餘會覆寫或忽略。沒有通用的「空字串恢復預設」規則，具體見每行。除明確驗證的映射約束外，型別正確和非空不等於 Giscus 遠端設定正確。
 
 <a id="connection"></a>
 
@@ -74,12 +74,12 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 - **限制：** 要求 mapping 為 'specific'，term 和 number 在 trim 後均為空，strict 為字串 '1'；不滿足會報設定錯誤，不能只打開布林開關。關閉文章評論時跳過這組啟用約束，但碎片仍有自己的連線檢查。
 - **範例：** 下方共享設定片段。它不會翻譯評論、合併舊討論或改變碎片綁定方式。
 
-| 文章檔案                             | 共享模式實際 term |
-| ------------------------------------ | ----------------- |
-| src/content/blog/zh/my-first-post.md | my-first-post     |
-| src/content/blog/en/my-first-post.md | my-first-post     |
-| src/content/blog/zh/guides/setup.md  | guides/setup      |
-| src/content/blog/en/other/setup.md   | other/setup       |
+| 文章檔案                                  | 共享模式實際 term |
+| ----------------------------------------- | ----------------- |
+| src/content/blog/zh-hant/my-first-post.md | my-first-post     |
+| src/content/blog/en/my-first-post.md      | my-first-post     |
+| src/content/blog/zh-hant/guides/setup.md  | guides/setup      |
+| src/content/blog/en/other/setup.md        | other/setup       |
 
 按完整、不含語言目錄的 slug 關聯，不根據文章標題、canonicalTopic 或內文自動識別譯文。共享模式下標準文章路由會傳入 articleSlug；自訂呼叫 BlogPost 也必須提供非空、無首尾空白、無空路徑段及 . / .. 段的完整 slug。這個組件參數不是 site.config 欄位。
 
@@ -145,7 +145,7 @@ theme: {
 },
 ```
 
-預設 lang 實際為 'en'，不是「跟隨頁面」；上面明確用空字串啟用頁面語言映射。zh 轉為 zh-CN、zh-hant 轉為 zh-TW、pt-br 轉為 pt，其他程式碼直接傳入。語言是否被 Giscus 支援由服務決定；更改語言只改介面，不改變討論身分或翻譯已發評論。theme.comments 是全站設定，不在 i18n.locales 內分別複製。
+預設 lang 實際為 'en'，不是「跟隨頁面」；上面明確用空字串啟用頁面語言映射。zh-hant 轉為 zh-TW、pt-br 轉為 pt，其他程式碼直接傳入。語言是否被 Giscus 支援由服務決定；更改語言只改介面，不改變討論身分或翻譯已發評論。theme.comments 是全站設定，不在 i18n.locales 內分別複製。
 
 theme 字串直接傳給 Giscus，常用例值是 'dark' 或 'light'；可用主題以及自訂 CSS 網址由 Giscus 負責，不會改變外層 AI 面板。需要自訂時查[官方主題說明](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme)，主題套件不會驗證自訂 CSS 的內容和無障礙功能。
 
@@ -187,14 +187,14 @@ theme: {
 
 這些是 `i18n.locales.<locale>.messages` 下的 string 欄位，均可省略，預設使用目前語言內建文字與回退鏈。範例值寫到對應物件；只改變外層標籤，不替換 Giscus iframe 內部按鈕。表中僅列中文 / 英文預設值。
 
-| 相對欄位             | 簡體中文 / 英文預設值                                                                                                     | 狀態、作用與限制                                           | 範例值               |
+| 相對欄位             | 繁體中文 / 英文預設值                                                                                                     | 狀態、作用與限制                                           | 範例值               |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------- |
-| `blog.comments`      | 评论 / Comments                                                                                                           | 條件生效：文章評論區域的無障礙名稱，不是可見的額外標題     | `"文章討論"`         |
-| `fragments.comments` | 评论 / Comments                                                                                                           | 條件生效：碎片評論按鈕與彈窗標題                           | `"參與討論"`         |
-| `fragments.close`    | 关闭 / Close                                                                                                              | 條件生效：彈窗關閉按鈕；也用於首頁碎片視窗關閉的無障礙名稱 | `"關閉窗口"`         |
-| `fragments.loading`  | 正在加载评论… / Loading comments…                                                                                         | 條件生效：碎片評論載入狀態                                 | `"正在載入討論…"`    |
-| `fragments.error`    | 评论未能加载，请检查网络或评论配置后重试。 / Unable to load comments. Check your network or comment settings, then retry. | 條件生效：碎片評論失敗提示                                 | `"討論暫時不可用。"` |
-| `fragments.retry`    | 重试 / Retry                                                                                                              | 條件生效：碎片評論失敗後的重試按鈕                         | `"重新載入"`         |
+| `blog.comments`      | 留言 / Comments                                                                                                           | 條件生效：文章評論區域的無障礙名稱，不是可見的額外標題     | `"文章討論"`         |
+| `fragments.comments` | 留言 / Comments                                                                                                           | 條件生效：碎片評論按鈕與彈窗標題                           | `"參與討論"`         |
+| `fragments.close`    | 關閉 / Close                                                                                                              | 條件生效：彈窗關閉按鈕；也用於首頁碎片視窗關閉的無障礙名稱 | `"關閉窗口"`         |
+| `fragments.loading`  | 正在載入留言… / Loading comments…                                                                                         | 條件生效：碎片評論載入狀態                                 | `"正在載入討論…"`    |
+| `fragments.error`    | 留言未能載入，請檢查網路或留言設定後重試。 / Unable to load comments. Check your network or comment settings, then retry. | 條件生效：碎片評論失敗提示                                 | `"討論暫時不可用。"` |
+| `fragments.retry`    | 重試 / Retry                                                                                                              | 條件生效：碎片評論失敗後的重試按鈕                         | `"重新載入"`         |
 
 文章和碎片其他文字分別見[文章字典](/zh-hant/blog/config-article/#article-messages)和[Fragments 字典](/zh-hant/blog/config-fragments/#fragment-messages)。這些欄位不決定 iframe 內部語言，後者使用前文的 lang 規則。
 

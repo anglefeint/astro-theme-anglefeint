@@ -20,14 +20,14 @@ test('search recovers from a failed index load and clears stale results', async 
 });
 
 test('Chinese search stays in the selected language', async ({ page }) => {
-  await page.goto('/zh/blog/');
+  await page.goto('/zh-hant/blog/');
   const trigger = page.locator('[data-search-open]');
   await trigger.click();
   await page.getByRole('searchbox').fill('Anglefeint');
   const results = page.locator('.search-results a');
   await expect(results.first()).toBeVisible();
   const paths = await results.evaluateAll((links) => links.map((link) => link.pathname));
-  expect(paths.every((url) => url.startsWith('/zh/'))).toBe(true);
+  expect(paths.every((url) => url.startsWith('/zh-hant/'))).toBe(true);
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
 });

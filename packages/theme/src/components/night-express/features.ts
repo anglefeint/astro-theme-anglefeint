@@ -3,7 +3,6 @@ import { THEME } from '@anglefeint/site-config/theme';
 import { getAboutConfig } from '@anglefeint/site-config/about';
 import type { Messages } from '../../i18n/messages';
 import { localePath, type Locale } from '@anglefeint/site-i18n/config';
-import { getDataLabels } from '../../scripts/data-terminal/labels.js';
 import type { HelpFeature, HelpStation } from '../../project/schema';
 
 type Feature = HelpFeature & { path?: string };
@@ -12,7 +11,7 @@ export function createStationGuide(locale: Locale, messages: Messages) {
   const { site } = THEME_CONFIG;
   const { help, home, fragments, blog, decoderPage, decoder, terminal } = messages;
   const guide = help.descriptions;
-  const data = getDataLabels(locale);
+  const data = messages.dataTerminal;
   const { sidebar } = getAboutConfig(locale);
   const machineLink = (path: string) => ({
     path,

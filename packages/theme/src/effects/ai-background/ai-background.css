@@ -44,7 +44,7 @@
     opacity: 0.4;
   }
 }
-/* 柔和光晕：中心径向青蓝光 */
+/* Soft cyan radial glow */
 .ai-haze {
   position: absolute;
   inset: 0;
@@ -67,7 +67,7 @@
     transform: translate(-2%, -1%) scale(0.98);
   }
 }
-/* 边缘暗角 */
+/* Vignette */
 .ai-vignette {
   position: absolute;
   inset: 0;
@@ -90,7 +90,7 @@
     rgba(196, 232, 255, 0.28) 2px
   );
 }
-/* 噪点层 */
+/* Noise layer */
 .ai-noise {
   position: absolute;
   inset: 0;
@@ -98,7 +98,7 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   pointer-events: none;
 }
-/* 六边形网格 */
+/* Hexagonal grid */
 .ai-hex-grid {
   position: absolute;
   inset: 0;
@@ -107,7 +107,7 @@
   background-size: 56px 49px;
   pointer-events: none;
 }
-/* 思维流粒子 */
+/* Thought-stream particles */
 .ai-thought-particles {
   position: absolute;
   inset: 0;

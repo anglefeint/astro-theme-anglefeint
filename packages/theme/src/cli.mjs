@@ -6,7 +6,7 @@ import { packageManager } from './package-manager/index.mjs';
 import { guard, recover } from './upgrade/snapshot.mjs';
 
 const usage =
-  'Usage: astro-theme upgrade [--to <version|tag>] [--check]\n       astro-theme upgrade --recover [confirmation]\n       astro-theme doctor\n       astro-theme doctor ai [--live] [--full] [--json]\n       astro-theme prepare-covers [--check]\n       astro-theme new-fragment [--locales en,zh]\nUpgrade entry: npx @anglefeint/astro-theme@latest upgrade';
+  'Usage: astro-theme upgrade [--to <version|tag>] [--check]\n       astro-theme upgrade --recover [confirmation]\n       astro-theme doctor\n       astro-theme doctor ai [--live] [--full] [--json]\n       astro-theme prepare-covers [--check]\n       astro-theme new-fragment [--locales en,zh-hant]\nUpgrade entry: npx @anglefeint/astro-theme@latest upgrade';
 const coversUsage = 'Usage: astro-theme prepare-covers [--check]';
 async function main() {
   const [command, ...args] = process.argv.slice(2);

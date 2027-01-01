@@ -82,6 +82,12 @@ test('single-source i18n config drives enabled locales, routing mode, and scaffo
     );
     const disabledLocalePath = path.join(tempRoot, 'src/content/blog/ja/integration-post.md');
     assert.match(enPost, /^title: '.+'/m);
+    assert.match(enPost, /Custom body for integration-post/);
+    await runNode([cliNewPost, 'explicit-copy', '--locales', 'en'], tempRoot);
+    assert.match(
+      await readFile(path.join(tempRoot, 'src/content/blog/en/explicit-copy.md'), 'utf8'),
+      /Custom body for explicit-copy/
+    );
     assert.match(ptBrPost, /^title: '.+'/m);
     assert.doesNotMatch(ptBrPost, /undefined/);
     await assert.rejects(() => readFile(disabledLocalePath, 'utf8'), /ENOENT/);
@@ -97,9 +103,9 @@ export const THEME_CONFIG = defineThemeConfig({
     locales: {
       en: {
         meta: { label: 'English', hreflang: 'en', ogLocale: 'en_US' },
+        messages: { scaffold: {body: 'Custom body for {slug}'} },
         about: { metaLine: '' }
       },
-      ...Object.fromEntries(['zh','zh-hant','pt-br','ko','de','es','ru'].map(code => [code,{meta:{enabled:false}}])),
       'pt-BR': {
         meta: { label: 'Português (Brasil)', hreflang: 'pt-BR', ogLocale: 'pt_BR', fallback: ['en'] },
         site: { hero: 'Ola mundo em portugues' },

@@ -12,14 +12,14 @@ Create a file such as `src/settings/dl-data/research.json`, then import it in [s
 {
   "id": "research",
   "title": "Research",
-  "translations": { "zh": { "title": "研究" } },
+  "translations": { "zh-hant": { "title": "研究" } },
   "records": [
     {
       "recordId": "AF-900001",
       "title": "A Cypherpunk’s Manifesto",
       "sourceUrl": "https://www.activism.net/cypherpunk/manifesto.html",
       "published": "1993",
-      "translations": { "zh": { "title": "密码朋克宣言" } }
+      "translations": { "zh-hant": { "title": "密碼龐克宣言" } }
     }
   ]
 }

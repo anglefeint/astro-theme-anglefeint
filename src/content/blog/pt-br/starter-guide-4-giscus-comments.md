@@ -14,7 +14,7 @@ Prepare o repositório uma vez e depois decida se traduções compartilham a dis
 
 ## 1. Preparar o repositório e a categoria
 
-Abra a [configuração Giscus em chinês simplificado](https://giscus.app/zh-CN) e siga as verificações:
+Abra a [configuração Giscus em chinês tradicional](https://giscus.app/zh-TW) e siga as verificações:
 
 1. Escolha um repositório GitHub público seu para os comentários, o mesmo do blog ou outro dedicado.
 2. Habilite Discussions.
@@ -32,7 +32,7 @@ A página gera um script, mas o tema só precisa destes valores:
 
 Não use IDs de exemplo, URL do repositório ou nome de usuário como ID real. A categoria não precisa se chamar Announcements: use o nome e o ID que você selecionou. Não instale outro pacote npm Giscus nem informe token ou senha do GitHub.
 
-Comentários dependem de serviços externos: a página precisa acessar Giscus e GitHub. Para comentar, o visitante autoriza o GitHub; também pode participar diretamente na Discussion correspondente. O tema não oferece comentários anônimos próprios. Consulte o comportamento externo na [documentação oficial Giscus](https://giscus.app/zh-CN).
+Comentários dependem de serviços externos: a página precisa acessar Giscus e GitHub. Para comentar, o visitante autoriza o GitHub; também pode participar diretamente na Discussion correspondente. O tema não oferece comentários anônimos próprios. Consulte o comportamento externo na [documentação oficial Giscus](https://giscus.app/zh-TW).
 
 ## 2. Habilitar comentários de artigos
 
@@ -53,11 +53,11 @@ comments: {
 
 Substitua conta, repositório, categoria e os dois IDs de exemplo. Se `theme` ou `comments` já existir, altere os campos preservando as outras opções, sem duplicar objetos.
 
-O exemplo habilita comentários e associa discussões pelo caminho da URL. `/zh/blog/my-first-post/` e `/en/blog/my-first-post/` são caminhos distintos e não compartilham discussão automaticamente. O padrão de compartilhamento é `false`. Se você já o habilitou antes, restaure o mapeamento conforme a seção adiante; alterar apenas este trecho pode não bastar.
+O exemplo habilita comentários e associa discussões pelo caminho da URL. `/zh-hant/blog/my-first-post/` e `/en/blog/my-first-post/` são caminhos distintos e não compartilham discussão automaticamente. O padrão de compartilhamento é `false`. Se você já o habilitou antes, restaure o mapeamento conforme a seção adiante; alterar apenas este trecho pode não bastar.
 
 O componente aparece no artigo apenas com comentários habilitados e os quatro campos de repositório/categoria preenchidos. Se faltarem, a área pode não aparecer. Valores provisórios podem passar na verificação local de não vazio sem provar a configuração remota. Não há opção de frontmatter por artigo: `comments: false` não desliga só um deles.
 
-`lang: ''` no exemplo faz a interface seguir o idioma do artigo. O padrão real é fixo em `lang: 'en'`, então é preciso esvaziar explicitamente para seguir a página. `zh` vira `zh-CN`, `zh-hant` vira `zh-TW` e `pt-br` vira `pt`. Isso muda a interface, sem traduzir comentários.
+`lang: ''` no exemplo faz a interface seguir o idioma do artigo. O padrão real é fixo em `lang: 'en'`, então é preciso esvaziar explicitamente para seguir a página. `zh-hant` vira `zh-TW` e `pt-br` vira `pt`. Isso muda a interface, sem traduzir comentários.
 
 ## 3. Confirmar a conexão real
 
@@ -114,7 +114,7 @@ comments: {
 
 O compartilhamento exige specific, term vazio, number vazio e strict como string `'1'`. O term vazio é proposital: o artigo o preenche com o slug completo, sem o diretório de idioma, em vez de uma palavra fixa global.
 
-`src/content/blog/zh/my-first-post.md` e `src/content/blog/en/my-first-post.md` usam `my-first-post`. Conteúdos aninhados `guides/setup` e `other/setup` mantêm o caminho completo e discussões diferentes. As traduções precisam ter slug igual; semelhança de título ou corpo não basta.
+`src/content/blog/zh-hant/my-first-post.md` e `src/content/blog/en/my-first-post.md` usam `my-first-post`. Conteúdos aninhados `guides/setup` e `other/setup` mantêm o caminho completo e discussões diferentes. As traduções precisam ter slug igual; semelhança de título ou corpo não basta.
 
 Com compartilhamento e comentários habilitados, mapping incorreto, term/number não vazios ou strict diferente de `'1'` causam erro explícito. As rotas padrão fornecem o slug; páginas próprias que chamam BlogPost precisam passar articleSlug válido. lang ainda controla a interface, sem traduzir respostas.
 

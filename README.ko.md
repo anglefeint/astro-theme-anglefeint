@@ -1,4 +1,4 @@
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
+[English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
 
 <p align="center">
   <a href="https://demo.anglefeint.com/ko/">
@@ -25,7 +25,7 @@
 <p align="center">
   <img alt="Astro" src="https://img.shields.io/badge/Astro-7.4.12-BC52EE?logo=astro&logoColor=white" />
   <img alt="Node" src="https://img.shields.io/badge/Node.js-22.23.4%2B-339933?logo=node.js&logoColor=white" />
-  <img alt="Locales" src="https://img.shields.io/badge/i18n-9%20languages-0A7EA4" />
+  <img alt="Locales" src="https://img.shields.io/badge/i18n-8%20languages-0A7EA4" />
   <img alt="Deployment" src="https://img.shields.io/badge/Deploy-Static%20Hosting-0A7EA4" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-2EA043" />
 </p>
@@ -68,25 +68,27 @@ export const site = {
 
 `site.url`은 로컬 dev가 아닌 정식 공개 주소입니다. 배포 환경의 `PUBLIC_SITE_URL`이 우선하므로 이전 도메인이 계속 나오면 확인하세요.
 
-기본 언어는 영어이며 9개 언어가 모두 활성화됩니다. 게시 언어는 `src/settings/locales/`에서, 기능은 `src/settings/theme.ts`에서 설정하세요.
+기본 언어는 영어이며 8개 언어가 모두 활성화됩니다. 게시 언어는 `src/settings/locales/`에서, 기능은 `src/settings/theme.ts`에서 설정하세요.
 
 ### 홈페이지 소개글 수정
 
-홈페이지 제목 아래의 소개글은 `site.description`과 별개로 언어별 `site.hero`에서 설정합니다. `src/settings/locales/ko.ts`에서 아래 예시처럼 기존 언어 객체에 `site`를 추가하고 다른 설정은 유지하세요.
+`src/settings/locales/ko.json` 에서 기존 필드를 수정하고 다른 키는 유지하세요. `site.hero`
 
-```ts
-export const ko = {
-  site: { hero: '프로젝트와 독서, 일상 이야기를 씁니다.' },
-} satisfies LocaleConfigInput;
+```json
+{
+  "site": {
+    "hero": "프로젝트와 독서, 일상 이야기를 씁니다."
+  }
+}
 ```
 
 ### 기본 언어 변경
 
-한국어를 기본 언어로 설정하려면 `src/settings/locales/index.ts`의 `i18n` 안에 있는 예시 주석 한 줄을 다음 줄로 바꾸세요.
+`src/settings/locales/index.ts` → `defaultLocale` 에 등록된 언어 코드를 지정하세요.
 
 `defaultLocale: 'ko',`
 
-다른 언어도 계속 활성화됩니다. 영어를 끄려면 `src/settings/locales/en.ts`에서 `en`에 할당된 빈 객체 `{}`를 `{ meta: { enabled: false } }`로 바꾸세요. 사용하지 않을 언어마다 해당 파일에서 같은 방법으로 설정하세요. 기본 언어는 항상 활성화됩니다.
+`src/settings/locales/index.ts` 의 `locales` 에서 공개 언어와 메뉴 순서를 정합니다. 키를 제거하면 해당 언어의 공개가 중단됩니다. JSON과 글은 그대로 두면 다시 사용할 수 있습니다.
 
 ### 예제 글 정리
 
@@ -98,7 +100,7 @@ export const ko = {
 
 ## 3. 첫 글 쓰기
 
-다음 명령 중 하나를 선택하세요. 첫 번째는 활성화된 언어마다 파일을 하나씩 만듭니다. 처음 설치하면 9개, 한국어만 활성화하면 1개입니다. 두 번째는 한국어를 직접 지정합니다.
+다음 명령 중 하나를 선택하세요. 첫 번째는 활성화된 언어마다 파일을 하나씩 만듭니다. 처음 설치하면 8개, 한국어만 활성화하면 1개입니다. 두 번째는 한국어를 직접 지정합니다.
 
 ```bash
 npm run new-post -- my-first-post
@@ -129,7 +131,7 @@ description: '블로그를 시작하며 떠오른 생각을 기록합니다.'
 
 Fragments는 기본적으로 꺼져 있습니다. `src/settings/theme.ts`에서 `fragments.enabled`를 `true`로 바꾼 후 작성하세요.
 
-**활성화된 모든 언어(기본 설정에서 파일 9개)**
+**활성화된 모든 언어(기본 설정에서 파일 8개)**
 
 ```bash
 npm run new-fragment
@@ -187,6 +189,8 @@ npm run new-page -- projects
 <a id="upgrade"></a>
 
 ## 7. 기존 블로그 업그레이드
+
+**호환성이 깨지는 변경 사항**　테마와 Starter는 더 이상 중국어 간체를 기본 지원하지 않습니다. 중국어 번체(`zh-hant`)는 계속 지원합니다. 간체를 사용하려면 직접 번역을 준비하고 `src/settings/locales/index.ts`에 `zh`를 등록하세요.
 
 변경 사항을 저장하고 로컬 서버를 중지하세요. 호환성을 확인한 뒤 업그레이드하세요.
 

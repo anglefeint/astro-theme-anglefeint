@@ -60,11 +60,11 @@ test('Markdown preserves rendered MDX prose, GFM tables, code, math and independ
   }
 });
 
-test('build exports nine languages, base paths and nested slugs, with real discovery links', async () => {
+test('build exports localized nested slugs with base paths and discovery links', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-machine-'));
   const dir = path.join(root, 'dist');
   const manifestPath = path.join(root, 'cache/manifest.json');
-  const locales = ['en', 'zh', 'ja', 'ko', 'es', 'pt-br', 'de', 'ru', 'zh-hant'];
+  const locales = ['en', 'zh-hant'];
   try {
     for (const locale of locales) {
       const folder = path.join(dir, locale, 'blog/nested/hello');
@@ -86,21 +86,23 @@ test('build exports nine languages, base paths and nested slugs, with real disco
       title: 'My Site',
     };
     assert.deepEqual(await generateMachineReadable(options), {
-      articles: 9,
+      articles: 2,
       fragments: 0,
       about: 0,
-      locales: 9,
-      files: 28,
+      locales: 2,
+      files: 7,
     });
     const headers = await readFile(path.join(dir, '_headers'), 'utf8');
-    assert(headers.includes('/project/zh/blog/*.md\n  Content-Type: text/markdown; charset=utf-8'));
+    assert(
+      headers.includes('/project/zh-hant/blog/*.md\n  Content-Type: text/markdown; charset=utf-8')
+    );
     assert(headers.includes('/project/llms.txt\n  Content-Type: text/plain; charset=utf-8'));
     const index = await readFile(path.join(dir, 'llms.txt'), 'utf8');
     assert(index.startsWith('# My Site\n'));
-    const markdown = await readFile(path.join(dir, 'zh/blog/nested/hello/index.md'), 'utf8');
+    const markdown = await readFile(path.join(dir, 'zh-hant/blog/nested/hello/index.md'), 'utf8');
     assert(markdown.startsWith('---\n'));
     assert(markdown.includes('中文、日本語、한국어'));
-    const fullText = await readFile(path.join(dir, 'zh/llms-full.txt'), 'utf8');
+    const fullText = await readFile(path.join(dir, 'zh-hant/llms-full.txt'), 'utf8');
     assert(fullText.startsWith('# My Site\n'));
     for (const locale of locales) {
       assert(index.includes(`https://example.com/project/${locale}/llms.txt`));
@@ -152,7 +154,7 @@ test('site context reaches every export, with field-wise locale fallback and exp
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-context-'));
   const dir = path.join(root, 'dist');
   try {
-    for (const locale of ['en', 'zh', 'ja']) {
+    for (const locale of ['en', 'zh-hant', 'ja']) {
       const folder = path.join(dir, locale, 'blog/nested/hello');
       await mkdir(folder, { recursive: true });
       await writeFile(path.join(folder, 'index.html'), page({ locale }));
@@ -167,7 +169,7 @@ test('site context reaches every export, with field-wise locale fallback and exp
         links: [{ label: 'Public page', href: '/copyright/' }],
       },
       locales: {
-        zh: { aiReadableContent: { notes: '中文说明。', links: [] } },
+        'zh-hant': { aiReadableContent: { notes: '中文說明。', links: [] } },
         ja: { aiReadableContent: { notes: '' } },
       },
     });
@@ -182,9 +184,13 @@ test('site context reaches every export, with field-wise locale fallback and exp
     assert.match(english, /not part of the article/);
     assert.match(english, /`\[code\]\(relative\/\)`/);
     assert.match(english, /\[policy\]: <https:\/\/example.com\/terms\/> "Terms"/);
-    for (const file of ['zh/llms.txt', 'zh/llms-full.txt', 'zh/blog/nested/hello/index.md']) {
+    for (const file of [
+      'zh-hant/llms.txt',
+      'zh-hant/llms-full.txt',
+      'zh-hant/blog/nested/hello/index.md',
+    ]) {
       const text = await read(file);
-      assert.match(text, /中文说明/);
+      assert.match(text, /中文說明/);
       assert(!text.includes('Global policy'));
       assert(!text.includes('Additional links'));
     }
@@ -233,24 +239,24 @@ test('export headers preserve custom rules, removals and nested slugs across bui
   t.after(() => rm(dir, { recursive: true, force: true }));
   const filename = path.join(dir, '_headers');
   const custom =
-    '/zh/blog/a/index.md\r\n  content-type: text/custom\r\n/en/*\r\n  ! Content-Type\r\n/*\r\n  X-Test: kept';
+    '/zh-hant/blog/a/index.md\r\n  content-type: text/custom\r\n/en/*\r\n  ! Content-Type\r\n/*\r\n  X-Test: kept';
   await writeFile(filename, custom);
   const files = [
-    'zh/blog/a/index.md',
-    'zh/blog/b/index.md',
+    'zh-hant/blog/a/index.md',
+    'zh-hant/blog/b/index.md',
     'en/llms.txt',
     'llms.txt',
     '_agents/blog/SKILL.md',
-    'zh/llms.txt',
-    'zh/llms-full.txt',
-    'zh/about/index.md',
-    'zh/fragments/index.md',
+    'zh-hant/llms.txt',
+    'zh-hant/llms-full.txt',
+    'zh-hant/about/index.md',
+    'zh-hant/fragments/index.md',
     ...Array.from({ length: 120 }, (_, i) => 'ja/blog/nested/' + i + '/index.md'),
   ];
   await writeExportHeaders(dir, files);
   const first = await readFile(filename, 'utf8');
   assert(first.startsWith(custom));
-  assert(first.includes('/zh/blog/b/index.md\n  Content-Type: text/markdown; charset=utf-8'));
+  assert(first.includes('/zh-hant/blog/b/index.md\n  Content-Type: text/markdown; charset=utf-8'));
   assert(first.includes('/ja/blog/*.md\n'));
   assert(!first.includes('/:locale/blog/'));
   assert(!first.includes('/:locale/llms.txt'));
@@ -262,9 +268,7 @@ test('export headers preserve custom rules, removals and nested slugs across bui
 
 async function verifyStaleCleanup(dir, locales, options) {
   // Disabled/deleted languages and newly noindex articles lose only owned outputs.
-  for (const locale of locales.slice(1)) {
-    await rm(path.join(dir, locale, 'blog'), { recursive: true });
-  }
+  await rm(path.join(dir, 'zh-hant', 'blog'), { recursive: true });
   await writeFile(path.join(dir, 'en/blog/nested/hello/index.html'), page({ robots: 'noindex' }));
   assert.deepEqual(await generateMachineReadable(options), {
     articles: 0,

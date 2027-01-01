@@ -74,11 +74,11 @@ notes erhält Markdown-Text, Format und Codebeispiele. Erkannte Ziele in Links, 
 
 Basis ist die **öffentliche Website-Wurzel einschließlich Astro base**, nicht Artikel-URL oder Sprachordner. Bei https://example.com/project/:
 
-| href oder Markdown-Ziel         | Ergebnis                             |
-| ------------------------------- | ------------------------------------ |
-| zh/blog/                        | https://example.com/project/zh/blog/ |
-| /zh/blog/                       | https://example.com/zh/blog/         |
-| https://docs.example.com/guide/ | Externe URL unverändert              |
+| href oder Markdown-Ziel         | Ergebnis                                  |
+| ------------------------------- | ----------------------------------------- |
+| zh-hant/blog/                   | https://example.com/project/zh-hant/blog/ |
+| /zh-hant/blog/                  | https://example.com/zh-hant/blog/         |
+| https://docs.example.com/guide/ | Externe URL unverändert                   |
 
 Ein einzelner Anfangs-/ löst vom Domain-Stamm auf und erhält /project/ nicht automatisch. Das unterscheidet sich von BASE_URL-Ergänzung bei Musik. Vermische die Regeln nicht. mailto:, tel:, file: und javascript: gelten hier nicht. Normale Kontaktlinks im Text haben eigene Exportregeln und erlauben nicht automatisch dieselben Protokolle im Supplement.
 
@@ -101,19 +101,19 @@ Präfix `i18n.locales.<Sprachcode>.aiReadableContent`, ebenfalls optionales Mach
 
 | Relatives Feld | Typ / Standard                                                     | Wirkung und Grenzen                                                                                      | Beispiel             |
 | -------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | -------------------- |
-| notes          | string, optional / globale notes geerbt                            | Bedingt: öffentliche Spracheergänzung; '' oder Leerraum leert ausdrücklich ohne fremdsprachigen Fallback | '中文内容持续更新。' |
+| notes          | string, optional / globale notes geerbt                            | Bedingt: öffentliche Spracheergänzung; '' oder Leerraum leert ausdrücklich ohne fremdsprachigen Fallback | '中文內容持續更新。' |
 | links          | { label: string; href: string }[], optional / globale links geerbt | Bedingt: ersetzt gesamtes Array, [] leert ausdrücklich, kein Anhängen an global                          | []                   |
 | links[].label  | string, Pflicht / keiner                                           | Pflicht eigener Einträge, gleiche Validierungs-/Escape-Regeln wie global                                 | '中文文章'           |
-| links[].href   | string, Pflicht / keiner                                           | Pflicht eigener Einträge, Basis bleibt Veröffentlichungswurzel, nicht Sprachordner                       | 'zh/blog/'           |
+| links[].href   | string, Pflicht / keiner                                           | Pflicht eigener Einträge, Basis bleibt Veröffentlichungswurzel, nicht Sprachordner                       | 'zh-hant/blog/'      |
 
 Nur chinesische Hinweise ändern und Zusatzlinks ausblenden:
 
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容持续更新。',
+        notes: '中文內容持續更新。',
         links: [],
       },
     },

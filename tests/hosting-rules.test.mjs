@@ -17,8 +17,8 @@ test('the final available rule protects the terminal and reports uncovered expor
 });
 
 test('an explicit removal in one locale preserves grouping in other locales', () => {
-  const existing = parseHeaders('/site/zh/private/\n  ! Content-Type');
-  const pages = ['zh/private/index.html', 'zh/public/index.html'];
+  const existing = parseHeaders('/site/zh-hant/private/\n  ! Content-Type');
+  const pages = ['zh-hant/private/index.html', 'zh-hant/public/index.html'];
   for (let index = 0; index < 120; index++) {
     pages.push('en/blog/' + index + '/index.html');
   }
@@ -27,14 +27,14 @@ test('an explicit removal in one locale preserves grouping in other locales', ()
   assert.deepEqual(plan.warnings, []);
   const rules = parseHeaders(plan.additions.join('\n'));
   assert.equal(
-    rules.some((rule) => rule.matches('/site/zh/private/')),
+    rules.some((rule) => rule.matches('/site/zh-hant/private/')),
     false
   );
   assert.equal(
     rules.some((rule) => rule.path === '/site/en/*/'),
     true
   );
-  for (const url of ['/site/en/blog/119/', '/site/zh/public/']) {
+  for (const url of ['/site/en/blog/119/', '/site/zh-hant/public/']) {
     const matches = rules.filter((rule) => rule.matches(url));
     assert.deepEqual(
       matches.map((rule) => rule.fields.get('content-type')),

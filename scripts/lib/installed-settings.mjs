@@ -1,3 +1,4 @@
+import { STARTER_CONTENT_LOCALES } from '../starter-manifest.mjs';
 import { socialIconNames } from '../check-installed-output.mjs';
 export function buildSettings(locale, mode, checkCards) {
   return {
@@ -32,6 +33,7 @@ export function buildSettings(locale, mode, checkCards) {
       defaultLocale: locale,
       routing: { defaultLocalePrefix: mode },
       locales: {
+        ...Object.fromEntries(STARTER_CONTENT_LOCALES.map((code) => [code, {}])),
         en: {
           site: { homeTitle: 'INSTALLED_EN_HEADING' },
           messages: { home: { transmission: 'INSTALLED_SHARED_SIGNAL' } },
@@ -42,11 +44,11 @@ export function buildSettings(locale, mode, checkCards) {
             },
           },
         },
-        zh: {
-          site: { homeTitle: '安装版中文标题' },
+        'zh-hant': {
+          site: { homeTitle: '安裝版中文標題' },
           messages: {
             siteDescription: 'CUSTOM_ZH_DESCRIPTION',
-            home: { transmission: '安装版中文信号' },
+            home: { transmission: '安裝版中文信號' },
           },
         },
         fr: {

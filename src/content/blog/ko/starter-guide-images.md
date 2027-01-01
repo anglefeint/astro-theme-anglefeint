@@ -24,7 +24,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 한 글에서만 쓰는 이미지는 글 옆에 둘 수 있습니다.
 
 ```text
-src/content/blog/zh/
+src/content/blog/zh-hant/
   my-first-post.md
   photo.jpg
   cover.jpg
@@ -73,7 +73,7 @@ heroImage: ./cover.jpg
 
 `heroImage`는 생략할 수 있습니다. 사용할 때는 프로젝트 안의 로컬 이미지 파일을 참조해야 하며 HTTPS 이미지 주소를 바로 넣을 수는 없습니다. 이 필드에 `/images/cover.jpg`를 public URL처럼 쓰지 마세요. 본문 이미지와 경로 규칙이 다릅니다.
 
-새 표지를 한곳에서 관리하려면 `src/assets/blog/covers/originals/`에 두세요. 예를 들어 글이 `src/content/blog/zh/my-first-post.md`이고 원본이 `src/assets/blog/covers/originals/my-cover.jpg`라면 다음과 같이 씁니다.
+새 표지를 한곳에서 관리하려면 `src/assets/blog/covers/originals/`에 두세요. 예를 들어 글이 `src/content/blog/zh-hant/my-first-post.md`이고 원본이 `src/assets/blog/covers/originals/my-cover.jpg`라면 다음과 같이 씁니다.
 
 ```yaml
 heroImage: ../../../assets/blog/covers/originals/my-cover.jpg

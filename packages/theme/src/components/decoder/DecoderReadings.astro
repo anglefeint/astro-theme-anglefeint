@@ -1,4 +1,5 @@
 ---
+import { getMessages } from '@anglefeint/site-i18n/messages';
 import { Image } from 'astro:assets';
 import type { DecoderPageMessages, DecoderReading } from '../../i18n/decoder';
 import privacyCover from '../../assets/theme/readings/privacy-code-v3.webp';
@@ -21,172 +22,59 @@ interface Props {
   locale: string;
   readings?: DecoderPageMessages['readings'];
 }
-const translations: Record<
-  string,
-  [string, string, string, string, string, string, string, string, string, string]
-> = {
-  en: [
-    'In tribute to the cypherpunks and pioneers of digital freedom, whose ideas and code advanced private communication, individual liberty and digital money.',
-    'A Cypherpunk’s Manifesto',
-    'The Crypto Anarchist Manifesto',
-    'A Declaration of the Independence of Cyberspace',
-    'Crypto Anarchy and Virtual Communities',
-    'Satoshi Nakamoto Institute',
-    'Bitcoin P2P e-cash paper — on P2P and freedom',
-    'Smart Contracts: Building Blocks for Digital Markets',
-    'Security without Identification',
-    'b-money',
-  ],
-  zh: [
-    '谨此致敬密码朋克与数字自由的先行者：他们以思想和代码，推动加密通信、个人隐私与自由，以及数字货币的发展。',
-    '密码朋克宣言',
-    '加密无政府主义宣言',
-    '网络空间独立宣言',
-    '加密无政府主义与虚拟社区',
-    '中本聪研究所',
-    '比特币点对点电子现金论文——关于 P2P 与自由的回复',
-    '智能合约：数字市场的基石',
-    '不依赖身份识别的安全',
-    'b-money',
-  ],
-  'zh-hant': [
-    '謹此致敬密碼龐克與數位自由的先行者：他們以思想和程式碼，推動加密通訊、個人隱私與自由，以及數位貨幣的發展。',
-    '密碼龐克宣言',
-    '加密無政府主義宣言',
-    '網路空間獨立宣言',
-    '加密無政府主義與虛擬社群',
-    '中本聰研究所',
-    '比特幣點對點電子現金論文——關於 P2P 與自由的回覆',
-    '智慧合約：數位市場的基石',
-    '不依賴身分識別的安全',
-    'b-money',
-  ],
-  ja: [
-    '思想とコードを通じて、暗号通信、個人のプライバシーと自由、デジタル通貨の発展を後押ししたサイファーパンクとデジタル自由の先駆者たちに敬意を表します。',
-    'サイファーパンク宣言',
-    '暗号アナーキスト宣言',
-    'サイバースペース独立宣言',
-    '暗号アナーキーと仮想コミュニティ',
-    'サトシ・ナカモト研究所',
-    'Bitcoin P2P電子現金論文 — P2Pと自由についての返信',
-    'スマートコントラクト：デジタル市場の構成要素',
-    '身元確認に依存しないセキュリティ',
-    'b-money',
-  ],
-  ko: [
-    '사상과 코드로 암호화 통신, 개인의 프라이버시와 자유, 디지털 화폐의 발전에 기여한 사이퍼펑크와 디지털 자유의 선구자들에게 경의를 표합니다.',
-    '사이퍼펑크 선언',
-    '암호 아나키스트 선언',
-    '사이버스페이스 독립선언',
-    '암호 아나키와 가상 공동체',
-    '사토시 나카모토 연구소',
-    '비트코인 P2P 전자화폐 논문 — P2P와 자유에 관한 답신',
-    '스마트 계약: 디지털 시장의 구성 요소',
-    '신원 확인에 의존하지 않는 보안',
-    'b-money',
-  ],
-  es: [
-    'En homenaje a los cypherpunks y pioneros de la libertad digital, cuyas ideas y código impulsaron las comunicaciones privadas, la libertad individual y el dinero digital.',
-    'Manifiesto cypherpunk',
-    'Manifiesto criptoanarquista',
-    'Declaración de independencia del ciberespacio',
-    'Criptoanarquía y comunidades virtuales',
-    'Instituto Satoshi Nakamoto',
-    'Bitcoin: dinero electrónico P2P — respuesta sobre P2P y libertad',
-    'Contratos inteligentes: pilares de los mercados digitales',
-    'Seguridad sin identificación',
-    'b-money',
-  ],
-  'pt-br': [
-    'Em homenagem aos cypherpunks e pioneiros da liberdade digital, cujas ideias e código impulsionaram a comunicação privada, a liberdade individual e o dinheiro digital.',
-    'Manifesto de um cypherpunk',
-    'Manifesto criptoanarquista',
-    'Declaração de Independência do Ciberespaço',
-    'Criptoanarquia e comunidades virtuais',
-    'Instituto Satoshi Nakamoto',
-    'Bitcoin: dinheiro eletrônico P2P — resposta sobre P2P e liberdade',
-    'Contratos inteligentes: bases dos mercados digitais',
-    'Segurança sem identificação',
-    'b-money',
-  ],
-  de: [
-    'Als Würdigung der Cypherpunks und Pioniere digitaler Freiheit, deren Ideen und Code private Kommunikation, individuelle Freiheit und digitales Geld voranbrachten.',
-    'Ein Cypherpunk-Manifest',
-    'Das kryptoanarchistische Manifest',
-    'Unabhängigkeitserklärung des Cyberspace',
-    'Kryptoanarchie und virtuelle Gemeinschaften',
-    'Satoshi Nakamoto Institute',
-    'Bitcoin-P2P-E-Cash-Papier — Antwort zu P2P und Freiheit',
-    'Smart Contracts: Bausteine digitaler Märkte',
-    'Sicherheit ohne Identifizierung',
-    'b-money',
-  ],
-  ru: [
-    'В честь шифропанков и пионеров цифровой свободы, чьи идеи и код способствовали развитию защищённой связи, личной свободы, приватности и цифровых денег.',
-    'Манифест шифропанка',
-    'Манифест криптоанархиста',
-    'Декларация независимости киберпространства',
-    'Криптоанархия и виртуальные сообщества',
-    'Институт Сатоси Накамото',
-    'Bitcoin: одноранговые электронные деньги — ответ о P2P и свободе',
-    'Смарт-контракты: основа цифровых рынков',
-    'Безопасность без идентификации',
-    'b-money',
-  ],
-};
-const copy = translations[Astro.props.locale.toLowerCase()] ?? translations.en;
+const defaultsCopy = getMessages(Astro.props.locale).decoderPage.readingDefaults;
 const defaults: DecoderReading[] = [
   {
-    title: copy[1],
+    title: defaultsCopy.titles[0],
     cover: 'privacy-code',
     author: 'Eric Hughes',
     year: '1993',
     href: 'https://www.activism.net/cypherpunk/manifesto.html?utm_source=anglefeint&utm_medium=referral&utm_campaign=decoder_lab',
   },
   {
-    title: copy[2],
+    title: defaultsCopy.titles[1],
     cover: 'cryptographic-autonomy',
     author: 'Timothy C. May',
     year: '1988',
     href: 'https://www.activism.net/cypherpunk/crypto-anarchy.html?utm_source=anglefeint&utm_medium=referral&utm_campaign=decoder_lab',
   },
   {
-    title: copy[3],
+    title: defaultsCopy.titles[2],
     cover: 'cyberspace-freedom',
     author: 'John Perry Barlow',
     year: '1996',
     href: 'https://www.eff.org/cyberspace-independence?utm_source=anglefeint&utm_medium=referral&utm_campaign=decoder_lab',
   },
   {
-    title: copy[4],
+    title: defaultsCopy.titles[3],
     cover: 'virtual-communities',
     author: 'Timothy C. May',
     year: '1994',
     href: 'https://nakamotoinstitute.org/library/virtual-communities/?utm_source=anglefeint&utm_medium=referral&utm_campaign=decoder_lab',
   },
   {
-    title: copy[6],
+    title: defaultsCopy.titles[5],
     cover: 'satoshi-freedom',
     author: 'Satoshi Nakamoto',
     year: '2008',
     href: 'https://satoshi.nakamotoinstitute.org/emails/cryptography/4/?utm_source=anglefeint&utm_medium=referral&utm_campaign=decoder_lab',
   },
   {
-    title: copy[7],
+    title: defaultsCopy.titles[6],
     cover: 'smart-contracts',
     author: 'Nick Szabo',
     year: '1996',
     href: 'https://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/smart_contracts_2.html?utm_source=anglefeint&utm_medium=referral&utm_campaign=decoder_lab',
   },
   {
-    title: copy[8],
+    title: defaultsCopy.titles[7],
     cover: 'security-without-identification',
     author: 'David Chaum',
     year: '1985',
     href: 'https://chaum.com/security-without-identification/?utm_source=anglefeint&utm_medium=referral&utm_campaign=decoder_lab',
   },
   {
-    title: copy[9],
+    title: defaultsCopy.titles[8],
     cover: 'b-money',
     author: 'Wei Dai',
     year: '1998',
@@ -199,7 +87,7 @@ const defaults: DecoderReading[] = [
     href: 'https://cryptoanarchy.wiki/?utm_source=anglefeint&utm_medium=referral&utm_campaign=decoder_lab',
   },
   {
-    title: copy[5],
+    title: defaultsCopy.titles[4],
     cover: 'satoshi-institute',
     author: 'nakamotoinstitute.org',
     href: 'https://nakamotoinstitute.org/?utm_source=anglefeint&utm_medium=referral&utm_campaign=decoder_lab',
@@ -259,10 +147,10 @@ const covers = {
   'security-without-identification': securityCover,
   'b-money': bMoneyCover,
 };
-const tribute = Astro.props.readings?.tribute ?? copy[0];
+const tribute = Astro.props.readings?.tribute ?? defaultsCopy.tribute;
 // Keep configured copy as escaped plain text, adding emphasis only to the movement's name.
 const tributeParts = tribute.split(
-  /(cypherpunks?|密码朋克|密碼龐克|サイファーパンク|사이퍼펑크|шифропанков)/giu
+  /(cypherpunks?|密碼龐克|サイファーパンク|사이퍼펑크|шифропанков)/giu
 );
 const safeUrl = (value: string) => /^(https?:\/\/|\/(?!\/))/i.test(value);
 const readings = (Astro.props.readings?.links ?? defaults)

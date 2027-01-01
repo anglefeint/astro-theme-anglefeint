@@ -4,7 +4,7 @@ title: 'Guía 1: instalar el blog y poner tus datos'
 subtitle: 'Instalación, información personal y flujo predeterminado'
 description: 'Instala Anglefeint, configura tus datos y conoce los pasos iniciales y la actualización.'
 pubDate: '2026-03-07'
-updatedDate: '2026-12-24'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/cyber-02.webp'
 ---
 
@@ -78,24 +78,30 @@ Los campos cumplen estas funciones:
 
 ### Cambiar opcionalmente los textos de inicio de un idioma
 
-Configura la presentación visible y la descripción de metadatos bajo el idioma correspondiente. Este ejemplo utiliza el inicio inglés predeterminado del proyecto. Añade o combina `i18n` dentro del objeto existente; si ya está, modifica sus campos:
+Edita los campos existentes de `src/settings/locales/en.json` y conserva las demás claves.
 
-```ts
-// src/settings/locales/en.ts → en
-site: { hero: 'Notes on projects, reading and everyday life.' },
-messages: { siteDescription: 'Personal projects and learning notes by Lin.' },
+```json
+{
+  "site": {
+    "hero": "Notes on projects, reading and everyday life."
+  },
+  "messages": {
+    "siteDescription": "Personal projects and learning notes by Lin."
+  }
+}
 ```
 
 `i18n.locales.en.site.hero` controla la presentación visible bajo el título del inicio inglés; `messages.siteDescription` controla la descripción SEO. Poner `''` en el primero vacía la presentación sin borrar el segundo. Sustituye en por otro código de idioma activo para editar sus textos. Esto no cambia el idioma predeterminado ni traduce los demás.
 
 El título de inicio usa por defecto el nombre global. Para uno diferente, añade `homeTitle` al mismo `en.site`, conservando `hero`:
 
-```ts
-// src/settings/locales/en.ts → en
-site: {
-  homeTitle: "Lin's Digital Garden",
-  hero: 'Notes on projects, reading and everyday life.',
-},
+```json
+{
+  "site": {
+    "homeTitle": "Lin's Digital Garden",
+    "hero": "Notes on projects, reading and everyday life."
+  }
+}
 ```
 
 Este `site` está dentro de `i18n.locales.en`, no en el `site` superior. `homeTitle` solo cambia el título visible del inicio, no el nombre global de pestañas, navegación, pie ni RSS. Si se omite o está en blanco, se recorre la cadena de respaldo de idiomas antes de usar el nombre global. Consulta la definición completa en el [diccionario de inicio](/es/blog/config-home/#home-title).
@@ -127,9 +133,9 @@ Elimina las sustituciones innecesarias y usa el archivo de configuración. No ne
 
 ## 3. Mantener los idiomas predeterminados y ajustarlos si hace falta
 
-La configuración inicial activa `en`, `ja`, `ko`, `es`, `zh`, `pt-br`, `de`, `ru` y `zh-hant`, con `en` como predeterminado. Visitar `/` redirige a `/en/`. El idioma de la documentación no obliga a cambiar el sitio a chino ni a desactivar otros idiomas antes de crear una entrada.
+La configuración inicial activa `en`, `ja`, `ko`, `es`, `pt-br`, `de`, `ru` y `zh-hant`, con `en` como predeterminado. Visitar `/` redirige a `/en/`. El idioma de la documentación no obliga a cambiar el sitio a chino ni a desactivar otros idiomas antes de crear una entrada.
 
-Para cambiar el predeterminado, conservar solo ciertos idiomas o servir su inicio directamente en `/`, sigue la [parte 7: ofrecer el blog en más idiomas](/es/blog/starter-guide-languages/). Es opcional. Omitir un idioma no lo desactiva: establece explícitamente `meta.enabled: false`. El idioma predeterminado permanece activo. Desactivar un idioma no borra sus entradas.
+En `src/settings/locales/index.ts`, `locales` define los idiomas publicados y su orden en el menú. Elimina una clave para retirar el idioma. Conserva el JSON y los artículos para recuperarlo. Asigna a `src/settings/locales/index.ts` → `defaultLocale` un idioma registrado. [parte 7: ofrecer el blog en más idiomas](/es/blog/starter-guide-languages/)
 
 Consulta tipos, valores y direcciones en el [diccionario de idiomas](/es/blog/config-languages/#registry). El tema no traduce automáticamente entradas ni textos de inicio. Fíjate en qué archivos crea el comando predeterminado de abajo.
 
@@ -143,7 +149,7 @@ Crea una entrada con el flujo predeterminado:
 npm run new-post -- my-first-post
 ```
 
-Sin `--locales` ni `ANGLEFEINT_LOCALES`, crea estructuras equivalentes para todos los idiomas activos: nueve archivos en la configuración inicial. No traduce contenido. Omite los archivos existentes en lugar de sobrescribirlos.
+Sin `--locales` ni `ANGLEFEINT_LOCALES`, crea estructuras equivalentes para todos los idiomas activos: ocho archivos en la configuración inicial. No traduce contenido. Omite los archivos existentes en lugar de sobrescribirlos.
 
 **O solo español**
 
@@ -151,9 +157,9 @@ Sin `--locales` ni `ANGLEFEINT_LOCALES`, crea estructuras equivalentes para todo
 npm run new-post -- my-first-post --locales es
 ```
 
-Para varios idiomas, usa una lista como `--locales en,zh`. Esta opción no activa idiomas.
+Para varios idiomas, usa una lista como `--locales en,zh-hant`. Esta opción no activa idiomas.
 
-Abre `src/content/blog/<locale>/my-first-post.md` y edita título, descripción y cuerpo. Su dirección es `/<locale>/blog/my-first-post/`. Por ejemplo, el archivo inglés está en en y usa `/en/blog/my-first-post/`; el chino está en zh y usa `/zh/blog/my-first-post/`. Antes de publicar, mueve fuera del directorio de contenido los borradores que no quieras hacer públicos: no se ocultan automáticamente.
+Abre `src/content/blog/<locale>/my-first-post.md` y edita título, descripción y cuerpo. Su dirección es `/<locale>/blog/my-first-post/`. Por ejemplo, el archivo inglés está en en y usa `/en/blog/my-first-post/`; el chino está en zh-hant y usa `/zh-hant/blog/my-first-post/`. Antes de publicar, mueve fuera del directorio de contenido los borradores que no quieras hacer públicos: no se ocultan automáticamente.
 
 Consulta [escribir y gestionar contenido](/es/blog/starter-guide-2-languages-and-routing/) para campos, portadas, código y fórmulas.
 

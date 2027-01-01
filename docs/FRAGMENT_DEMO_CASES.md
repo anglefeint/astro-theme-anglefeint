@@ -1,48 +1,48 @@
 # Fragment demo edge cases
 
-下表记录中文和英文各 24 条边界样例，ID 与发布时间跨语言一致，原有碎片保留。每条采用随机八位字母数字 ID；这是有明确覆盖目标的验看样例，不是运行时随机内容。
+下表列出英文 Demo 的 24 條邊界樣例。每條樣例使用固定的八位字母數字 ID，方便在分頁變化後定位。
 
-后续为氛围与长分页展示，九种语言各补充了 8 条 `demo-extra-*.md`，英文和中文又各补充 160 条 `demo-pagination-*.md`。当前英中各有 205 条，默认每页 20 条时各 11 页；其余七种语言各 21 条、各 2 页，合计 557 条。这些是静态演示内容，不改变页面大小配置或已有稳定 ID。Feed 与首页窗口按发布时间排序，新增较晚的演示内容会排在边界样例之前，不再保证下表样例位于固定页码或首页前六条。
+Demo 的 8 種語言共有 352 條碎片。按默認每頁 20 條計算，英文有 205 條，分為 11 頁。其餘 7 種語言各有 21 條，各分為 2 頁。每種語言都包含 8 條 `demo-extra-*.md`，英文另有 160 條 `demo-pagination-*.md` 和下表的 24 條樣例。列表與首頁預覽按發佈時間排序，樣例所在頁碼會隨新內容變化。
 
-图片均来自本地：已有 Matrix 封面、已批准的像素人物，以及用于尺寸检查的竖图/横图 SVG。Markdown 本地资源和 public 图片各有样例。代码中看似 script/HTML 的内容均在代码块中，作为文字展示；不添加实际执行脚本或故意失效的图片地址。
+圖片均來自本地：已有 Matrix 封面、已批准的像素人物，以及用於尺寸檢查的豎圖/橫圖 SVG。Markdown 本地資源和 public 圖片各有樣例。代碼中看似 script/HTML 的內容均在代碼塊中，作為文字展示；不添加實際執行腳本或故意失效的圖片地址。
 
-| 编号 | 案例                     | English                             | 稳定 ID    | 中文源文件                                                                           |
+| 編號 | 案例                     | English                             | 穩定 ID    | 英文源文件                                                                           |
 | ---- | ------------------------ | ----------------------------------- | ---------- | ------------------------------------------------------------------------------------ |
-| 01   | 无说明图片               | Image only, no alt text             | `Wkig4mJ0` | [edge-01-image-only.md](../src/content/fragments/zh/edge-01-image-only.md)           |
-| 02   | 纯代码与缩进             | Code only, with indentation         | `xpZn3yIu` | [edge-02-code-only.md](../src/content/fragments/zh/edge-02-code-only.md)             |
-| 03   | 文字、图片和代码         | Text, image and code                | `pJ4FPf5l` | [edge-03-mixed.md](../src/content/fragments/zh/edge-03-mixed.md)                     |
-| 04   | 带说明文字的图片         | Image with descriptive alt text     | `hBB5WHXT` | [edge-04-image-alt.md](../src/content/fragments/zh/edge-04-image-alt.md)             |
-| 05   | 文章目录外的本地图片     | Local Markdown asset                | `2xotX9gB` | [edge-05-local-image.md](../src/content/fragments/zh/edge-05-local-image.md)         |
-| 06   | 引用式图片               | Reference-style image               | `1mm1Y5Rd` | [edge-06-reference-image.md](../src/content/fragments/zh/edge-06-reference-image.md) |
-| 07   | HTML 图片                | Raw HTML image                      | `YJes9cJp` | [edge-07-html-image.md](../src/content/fragments/zh/edge-07-html-image.md)           |
-| 08   | 很高的竖图               | Very tall portrait image            | `MtwRQj7A` | [edge-08-portrait-image.md](../src/content/fragments/zh/edge-08-portrait-image.md)   |
-| 09   | 很宽的横图               | Very wide panorama                  | `rs2uYZYd` | [edge-09-panorama-image.md](../src/content/fragments/zh/edge-09-panorama-image.md)   |
-| 10   | 同一条里的三张图片       | Three images in one note            | `YOC2u7Pf` | [edge-10-multiple-images.md](../src/content/fragments/zh/edge-10-multiple-images.md) |
-| 11   | 行内代码与普通文字       | Inline code and prose               | `SulBpH9Q` | [edge-11-inline-code.md](../src/content/fragments/zh/edge-11-inline-code.md)         |
-| 12   | HTML 代码块              | Raw HTML code block                 | `6PwXkBws` | [edge-12-html-code.md](../src/content/fragments/zh/edge-12-html-code.md)             |
-| 13   | Shell 与反斜杠           | Shell and backslashes               | `7o2DpV8P` | [edge-13-shell-code.md](../src/content/fragments/zh/edge-13-shell-code.md)           |
-| 14   | 没有空格的一整行代码     | One very long code line             | `4f1Ze0Bw` | [edge-14-long-code-line.md](../src/content/fragments/zh/edge-14-long-code-line.md)   |
-| 15   | 二十八行代码             | Twenty-eight code lines             | `0jT4ww3w` | [edge-15-many-code-lines.md](../src/content/fragments/zh/edge-15-many-code-lines.md) |
-| 16   | 看起来像 HTML 的代码文本 | HTML-looking code as text           | `DcEbdUAs` | [edge-16-escaped-code.md](../src/content/fragments/zh/edge-16-escaped-code.md)       |
-| 17   | 中英混排、表情和组合字符 | CJK, emoji and combining characters | `fUOtZMdb` | [edge-17-unicode.md](../src/content/fragments/zh/edge-17-unicode.md)                 |
-| 18   | 长链接与长标记           | Long URLs and unbroken tokens       | `AJw3KdLq` | [edge-18-long-url.md](../src/content/fragments/zh/edge-18-long-url.md)               |
-| 19   | 引用、强调和链接         | Quote, emphasis and links           | `h0nm1mFe` | [edge-19-quote-links.md](../src/content/fragments/zh/edge-19-quote-links.md)         |
-| 20   | 嵌套列表                 | Nested lists                        | `Y4bP1pA2` | [edge-20-nested-list.md](../src/content/fragments/zh/edge-20-nested-list.md)         |
-| 21   | 小表格                   | A small table                       | `fTcsGkig` | [edge-21-table.md](../src/content/fragments/zh/edge-21-table.md)                     |
-| 22   | 超长标题                 | Very long title                     | `5LgVi9W6` | [edge-22-long-title.md](../src/content/fragments/zh/edge-22-long-title.md)           |
-| 23   | 无标题，单个表情         | No title, one emoji                 | `B0qJrJgS` | [edge-23-minimal.md](../src/content/fragments/zh/edge-23-minimal.md)                 |
-| 24   | 同一时间的另一条记录     | Another note at the same timestamp  | `raJ0dHdx` | [edge-24-same-time.md](../src/content/fragments/zh/edge-24-same-time.md)             |
+| 01   | 無說明圖片               | Image only, no alt text             | `Wkig4mJ0` | [edge-01-image-only.md](../src/content/fragments/en/edge-01-image-only.md)           |
+| 02   | 純代碼與縮進             | Code only, with indentation         | `xpZn3yIu` | [edge-02-code-only.md](../src/content/fragments/en/edge-02-code-only.md)             |
+| 03   | 文字、圖片和代碼         | Text, image and code                | `pJ4FPf5l` | [edge-03-mixed.md](../src/content/fragments/en/edge-03-mixed.md)                     |
+| 04   | 帶說明文字的圖片         | Image with descriptive alt text     | `hBB5WHXT` | [edge-04-image-alt.md](../src/content/fragments/en/edge-04-image-alt.md)             |
+| 05   | 文章目錄外的本地圖片     | Local Markdown asset                | `2xotX9gB` | [edge-05-local-image.md](../src/content/fragments/en/edge-05-local-image.md)         |
+| 06   | 引用式圖片               | Reference-style image               | `1mm1Y5Rd` | [edge-06-reference-image.md](../src/content/fragments/en/edge-06-reference-image.md) |
+| 07   | HTML 圖片                | Raw HTML image                      | `YJes9cJp` | [edge-07-html-image.md](../src/content/fragments/en/edge-07-html-image.md)           |
+| 08   | 很高的豎圖               | Very tall portrait image            | `MtwRQj7A` | [edge-08-portrait-image.md](../src/content/fragments/en/edge-08-portrait-image.md)   |
+| 09   | 很寬的橫圖               | Very wide panorama                  | `rs2uYZYd` | [edge-09-panorama-image.md](../src/content/fragments/en/edge-09-panorama-image.md)   |
+| 10   | 同一條裡的三張圖片       | Three images in one note            | `YOC2u7Pf` | [edge-10-multiple-images.md](../src/content/fragments/en/edge-10-multiple-images.md) |
+| 11   | 行內代碼與普通文字       | Inline code and prose               | `SulBpH9Q` | [edge-11-inline-code.md](../src/content/fragments/en/edge-11-inline-code.md)         |
+| 12   | HTML 代碼塊              | Raw HTML code block                 | `6PwXkBws` | [edge-12-html-code.md](../src/content/fragments/en/edge-12-html-code.md)             |
+| 13   | Shell 與反斜槓           | Shell and backslashes               | `7o2DpV8P` | [edge-13-shell-code.md](../src/content/fragments/en/edge-13-shell-code.md)           |
+| 14   | 沒有空格的一整行代碼     | One very long code line             | `4f1Ze0Bw` | [edge-14-long-code-line.md](../src/content/fragments/en/edge-14-long-code-line.md)   |
+| 15   | 二十八行代碼             | Twenty-eight code lines             | `0jT4ww3w` | [edge-15-many-code-lines.md](../src/content/fragments/en/edge-15-many-code-lines.md) |
+| 16   | 看起來像 HTML 的代碼文本 | HTML-looking code as text           | `DcEbdUAs` | [edge-16-escaped-code.md](../src/content/fragments/en/edge-16-escaped-code.md)       |
+| 17   | 中英混排、表情和組合字符 | CJK, emoji and combining characters | `fUOtZMdb` | [edge-17-unicode.md](../src/content/fragments/en/edge-17-unicode.md)                 |
+| 18   | 長鏈接與長標記           | Long URLs and unbroken tokens       | `AJw3KdLq` | [edge-18-long-url.md](../src/content/fragments/en/edge-18-long-url.md)               |
+| 19   | 引用、強調和鏈接         | Quote, emphasis and links           | `h0nm1mFe` | [edge-19-quote-links.md](../src/content/fragments/en/edge-19-quote-links.md)         |
+| 20   | 嵌套列表                 | Nested lists                        | `Y4bP1pA2` | [edge-20-nested-list.md](../src/content/fragments/en/edge-20-nested-list.md)         |
+| 21   | 小表格                   | A small table                       | `fTcsGkig` | [edge-21-table.md](../src/content/fragments/en/edge-21-table.md)                     |
+| 22   | 超長標題                 | Very long title                     | `5LgVi9W6` | [edge-22-long-title.md](../src/content/fragments/en/edge-22-long-title.md)           |
+| 23   | 無標題，單個表情         | No title, one emoji                 | `B0qJrJgS` | [edge-23-minimal.md](../src/content/fragments/en/edge-23-minimal.md)                 |
+| 24   | 同一時間的另一條記錄     | Another note at the same timestamp  | `raJ0dHdx` | [edge-24-same-time.md](../src/content/fragments/en/edge-24-same-time.md)             |
 
-## 验看重点
+## 驗看重點
 
-- 首页窗口：每页六条预览，仅当前批次在内容区滚动，点击进入原碎片；底部独立固定显示当前页／总页数、前后页与输入跳页，只有一页也显示页码；图片/代码/混合案例按稳定 ID 单独定位。
-- 富内容案例：通过上表稳定 ID 定位引用式图片、相对本地图片、HTML 图片、横竖图、多图、HTML/围栏代码、长代码、长链接、嵌套列表，不依赖固定页码。
-- 边界案例：按稳定 ID 定位表格、很长的标题、无标题短内容、相同时间但不同 ID 的记录。
-- 单条页面：日期及复制／分享使用 /zh/fragments/ID/ 或 /en/fragments/ID/；旧 /zh/fragments/#ID 或 /en/fragments/#ID 仍经现有索引定位到正确分页。
-- 小屏：长标题、长标记、代码和大尺寸图片不应把页面或浮层撑宽。
+- 首頁窗口：每頁六條預覽，僅當前批次在內容區滾動，點擊進入原碎片；底部獨立固定顯示當前頁／總頁數、前後頁與輸入跳頁，只有一頁也顯示頁碼；圖片/代碼/混合案例按穩定 ID 單獨定位。
+- 富內容案例：通過上表穩定 ID 定位引用式圖片、相對本地圖片、HTML 圖片、橫豎圖、多圖、HTML/圍欄代碼、長代碼、長鏈接、嵌套列表，不依賴固定頁碼。
+- 邊界案例：按穩定 ID 定位表格、很長的標題、無標題短內容、相同時間但不同 ID 的記錄。
+- 單條頁面：檢查英文樣例的日期、複製和分享鏈接是否指向 `/en/fragments/ID/`，以及舊鏈接 `/en/fragments/#ID` 能否定位到對應分頁。
+- 小屏：長標題、長標記、代碼和大尺寸圖片不應把頁面或浮層撐寬。
 
-浏览器、交互与视觉回归由用户执行；添加这些样例不表示它们已通过浏览器验收。按当前 validation policy，agent 只选择相关的非浏览器技术检查。
+瀏覽器、交互與視覺回歸由用戶執行；添加這些樣例不表示它們已通過瀏覽器驗收。按當前 validation policy，agent 只選擇相關的非瀏覽器技術檢查。
 
-这些是 main demo 内容，不在 starter manifest 的分发白名单内，不自动复制到消费者项目。上表 24 条边界样例的机器可读清单位于 [fragment-demo-cases.json](fragment-demo-cases.json)；后加的氛围和长分页演示不属于该边界案例清单。
+這些是 main demo 內容，不在 starter manifest 的分發白名單內，不自動複製到消費者項目。上表 24 條邊界樣例的機器可讀清單位於 [fragment-demo-cases.json](fragment-demo-cases.json)；後加的氛圍和長分頁演示不屬於該邊界案例清單。
 
-首页预览实现、分发归属与测试路径见 [架构映射](ARCHITECTURE.md#homepage-preview-ownership)，动效和裁切规则见 [视觉系统](VISUAL_SYSTEMS.md)。首页新预览对应 0.35.0；实际交付状态见 [发布记录](releases/0.35.0.md)，这些样例不是浏览器验收凭证。
+首頁預覽實現、分發歸屬與測試路徑見 [架構映射](ARCHITECTURE.md#homepage-preview-ownership)，動效和裁切規則見 [視覺系統](VISUAL_SYSTEMS.md)。首頁新預覽對應 0.35.0；實際交付狀態見 [發佈記錄](releases/0.35.0.md)，這些樣例不是瀏覽器驗收憑證。

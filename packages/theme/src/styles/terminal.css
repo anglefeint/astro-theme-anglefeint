@@ -9,7 +9,7 @@
 .terminal-backdrop__scanlines {
   position: absolute;
   inset: 0;
-  /* 浅色扫描线：在深色背景上可见，全屏 CRT 感 */
+  /* Light scan lines over the dark background mimic a full-screen CRT. */
   background: repeating-linear-gradient(
     180deg,
     transparent 0px,

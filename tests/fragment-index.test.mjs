@@ -5,7 +5,7 @@ import { buildFragmentIndex } from '../packages/theme/src/utils/fragment-index.t
 const entries = [
   { id: 'en/old-name', data: { id: 'OldId001', pubDate: new Date('2026-01-01') } },
   { id: 'en/b', data: { id: 'NewId002', pubDate: new Date('2026-02-01') } },
-  { id: 'zh/translation', data: { id: 'OldId001', pubDate: new Date('2026-01-01') } },
+  { id: 'zh-hant/translation', data: { id: 'OldId001', pubDate: new Date('2026-01-01') } },
 ];
 test('fragment index follows actual pagination, is locale-specific and contains no prose', () => {
   const index = buildFragmentIndex(entries, 'en', 1);
@@ -14,7 +14,9 @@ test('fragment index follows actual pagination, is locale-specific and contains 
     totalPages: 2,
     pages: { NewId002: 1, OldId001: 2 },
   });
-  assert.deepEqual(JSON.parse(buildFragmentIndex(entries, 'zh', 1).body).pages, { OldId001: 1 });
+  assert.deepEqual(JSON.parse(buildFragmentIndex(entries, 'zh-hant', 1).body).pages, {
+    OldId001: 1,
+  });
   const renamed = entries.map((entry) => ({
     ...entry,
     id: entry.id === 'en/old-name' ? 'en/renamed' : entry.id,

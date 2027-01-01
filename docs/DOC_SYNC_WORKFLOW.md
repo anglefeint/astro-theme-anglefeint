@@ -1,6 +1,6 @@
 # Document sync
 
-[简体中文](../translations/docs/DOC_SYNC_WORKFLOW.zh-CN.md)
+[繁體中文](../translations/docs/DOC_SYNC_WORKFLOW.zh-Hant.md)
 
 ## Execution chain
 

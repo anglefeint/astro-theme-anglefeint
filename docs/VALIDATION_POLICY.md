@@ -4,7 +4,7 @@ This is the current maintainer/agent execution policy. Historical release ledger
 
 ## Explicit stop rules
 
-**修改页面后，默认在本地开发服务中打开浏览器，针对本次改动检查能否正常使用；这类本地基本功能与交互检查无需再次确认。线上／demo 回归由用户负责，不主动执行线上验收。全量或专项自动化浏览器测试套件、截图／视觉测量、Cloudflare 登录与后台／部署状态检查、demo 文章遍历／教程比对、真实 Giscus 在线验收仍不默认执行。若 agent 认为确有必要，必须先说明具体命令或操作、原因、范围和预计耗时，等待用户明确确认后再执行。不能自行添加确认参数当作用户授权。**
+**修改頁面後，默認在本地開發服務中打開瀏覽器，針對本次改動檢查能否正常使用；這類本地基本功能與交互檢查無需再次確認。線上／demo 回歸由用戶負責，不主動執行線上驗收。全量或專項自動化瀏覽器測試套件、截圖／視覺測量、Cloudflare 登錄與後臺／部署狀態檢查、demo 文章遍歷／教程比對、真實 Giscus 在線驗收仍不默認執行。若 agent 認為確有必要，必須先說明具體命令或操作、原因、範圍和預計耗時，等待用戶明確確認後再執行。不能自行添加確認參數當作用戶授權。**
 
 - Open the local development page after relevant UI changes and check the affected basic functions through browser interaction. Local browser tools may be used for that focused check; no additional confirmation is needed. Keep it on the local service, report its actual scope and leave online/demo regression to the user.
 - Do not run full or targeted automated browser suites, screenshots, layout measurements, live-demo inventories, live tutorial comparisons, real Giscus checks or Cloudflare account/build/deployment polling by default. Mixed installation/upgrade scripts containing browser suites remain subject to consent. A focused local usability check is not authorization for those suites or remote acceptance.

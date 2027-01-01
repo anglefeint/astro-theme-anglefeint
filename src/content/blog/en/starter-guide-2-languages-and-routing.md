@@ -22,9 +22,9 @@ npm run new-post -- my-first-post
 
 If you ran this in the first tutorial, open the existing file and continue writing. Existing files are skipped, not overwritten.
 
-Without `--locales` or `ANGLEFEINT_LOCALES`, the command creates `src/content/blog/<locale>/my-first-post.md` for every enabled language. The initial configuration enables nine languages and therefore creates nine skeletons; changed language switches determine the current selection. It does not translate the body.
+Without `--locales` or `ANGLEFEINT_LOCALES`, the command creates `src/content/blog/<locale>/my-first-post.md` for every enabled language. The initial configuration enables eight languages and therefore creates eight skeletons; changed language switches determine the current selection. It does not translate the body.
 
-Choose the language file you want to edit. Its address is `/<locale>/blog/my-first-post/`, and its list is `/<locale>/blog/`. For example, English uses `/en/blog/my-first-post/` and Chinese `/zh/blog/my-first-post/`, provided the corresponding language is enabled. No manual route is needed.
+Choose the language file you want to edit. Its address is `/<locale>/blog/my-first-post/`, and its list is `/<locale>/blog/`. For example, English uses `/en/blog/my-first-post/` and Chinese `/zh-hant/blog/my-first-post/`, provided the corresponding language is enabled. No manual route is needed.
 
 `my-first-post` is the post slug. Use lowercase letters, numbers and hyphens, such as `learning-astro-1`; spaces, underscores and `/` are invalid. Renaming the file changes its URL without automatically redirecting the old address.
 
@@ -40,10 +40,10 @@ For a new article, choose one of these alternatives to the default command.
 npm run new-post -- my-first-post --locales en
 ```
 
-**English and Simplified Chinese**
+**English and Traditional Chinese**
 
 ```bash
-npm run new-post -- my-first-post --locales en,zh
+npm run new-post -- my-first-post --locales en,zh-hant
 ```
 
 When `--locales` is omitted, enabled project languages are used unless `ANGLEFEINT_LOCALES` is set. The complete precedence is `--locales` → `ANGLEFEINT_LOCALES` → enabled languages. New files from one invocation share the chosen cover; existing files remain unchanged.
@@ -111,7 +111,7 @@ Omitting `toc` inherits `theme.toc.enabled` from `src/settings/theme.ts`, which 
 
 ### Organize posts with tags
 
-Set `tags: ['astro', 'notes']` in frontmatter to generate tag links and the current language's tag archive without manual routes. For the enabled Chinese language, visit `/zh/tags/`.
+Set `tags: ['astro', 'notes']` in frontmatter to generate tag links and the current language's tag archive without manual routes. For the enabled Chinese language, visit `/zh-hant/tags/`.
 
 Tags are case-sensitive: `Astro` and `astro` are different. Outer whitespace is trimmed, and duplicates within one post count once. Use generated links: Chinese and special characters have stable encoding, so do not guess paths. Renaming a tag changes its link.
 
@@ -170,7 +170,7 @@ Normal dev, build and doctor runs, including CI, reuse correct responsive files 
 
 ## 6. Preview locally and prepare to publish
 
-Run `npm run dev` and open `/<locale>/blog/my-first-post/`, such as English `/en/blog/my-first-post/` or Chinese `/zh/blog/my-first-post/`, below the printed terminal address. Check the title, date, body, contents, tags and images. For new translations, check language-switch destinations too.
+Run `npm run dev` and open `/<locale>/blog/my-first-post/`, such as English `/en/blog/my-first-post/` or Chinese `/zh-hant/blog/my-first-post/`, below the printed terminal address. Check the title, date, body, contents, tags and images. For new translations, check language-switch destinations too.
 
 Stop dev before publication, then run:
 

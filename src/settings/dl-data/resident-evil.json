@@ -12,7 +12,6 @@
       "nodeId": "concept-resident-evil-organizations",
       "number": "01",
       "title": "Organizations & Facilities",
-      "description": "组织与设施",
       "recordIds": ["AF-000097", "AF-000098", "AF-000099", "AF-000100"]
     },
     {
@@ -20,7 +19,6 @@
       "nodeId": "concept-resident-evil-computing",
       "number": "02",
       "title": "Artificial Intelligence & Computing",
-      "description": "人工智能与计算",
       "recordIds": ["AF-000101", "AF-000102", "AF-000103", "AF-000104"]
     },
     {
@@ -28,7 +26,6 @@
       "nodeId": "concept-resident-evil-biotechnology",
       "number": "03",
       "title": "Biotechnology",
-      "description": "虚构生物技术",
       "recordIds": ["AF-000105", "AF-000106", "AF-000107", "AF-000108", "AF-000109"]
     },
     {
@@ -36,7 +33,7 @@
       "nodeId": "concept-resident-evil-related",
       "number": "04",
       "title": "Related Records",
-      "description": "现实技术关联 · Real World",
+      "description": "Real World",
       "recordIds": ["AF-000110", "AF-000111", "AF-000112", "AF-000113"]
     }
   ],
@@ -48,25 +45,6 @@
     }
   ],
   "translations": {
-    "zh": {
-      "title": "生化危机",
-      "subtitle": "虚构世界档案集 · 电影设定／游戏设定／现实世界",
-      "sectionTitles": {
-        "organizations": "组织与设施",
-        "computing": "人工智能与计算",
-        "biotechnology": "生物技术",
-        "related": "现实关联资料"
-      },
-      "sectionDescriptions": {
-        "organizations": "",
-        "computing": "",
-        "biotechnology": "",
-        "related": ""
-      },
-      "viewTitles": {
-        "structure": "知识结构"
-      }
-    },
     "zh-hant": {
       "title": "惡靈古堡",
       "subtitle": "虛構世界檔案集 · 電影設定／遊戲設定／現實世界",
@@ -240,10 +218,6 @@
         "https://www.sonypictures.com/movies/residentevilretribution"
       ],
       "translations": {
-        "zh": {
-          "summary": "保护伞公司：电影与游戏共享名称的虚构企业，两套历史不能混写。",
-          "title": "保护伞公司"
-        },
         "zh-hant": {
           "title": "保護傘公司"
         },
@@ -289,10 +263,6 @@
         "https://residentevil.fandom.com/wiki/The_Hive_(Anderson)"
       ],
       "translations": {
-        "zh": {
-          "summary": "蜂巢：安德森电影系列中位于浣熊市地下的保护伞研究设施。",
-          "title": "蜂巢"
-        },
         "zh-hant": {
           "title": "蜂巢"
         },
@@ -338,10 +308,6 @@
         "https://www.sonypictures.com/movies/residentevilretribution"
       ],
       "translations": {
-        "zh": {
-          "summary": "保护伞 Prime：电影《惩罚》中的水下模拟实验基地，以城市环境测试生物兵器。",
-          "title": "保护伞 Prime"
-        },
         "zh-hant": {
           "title": "保護傘 Prime"
         },
@@ -388,10 +354,6 @@
         "https://residentevil.fandom.com/wiki/The_Hive_(Anderson)"
       ],
       "translations": {
-        "zh": {
-          "summary": "浣熊市：保护伞灾难的核心城市；游戏与电影中的年代、地理和事件分别理解。",
-          "title": "浣熊市"
-        },
         "zh-hant": {
           "title": "拉昆市"
         },
@@ -437,10 +399,6 @@
         "https://residentevil.fandom.com/wiki/Red_Queen_(Anderson)"
       ],
       "translations": {
-        "zh": {
-          "summary": "红皇后：电影版蜂巢控制人工智能，其封锁决策连接设施控制与目标冲突。",
-          "title": "红皇后"
-        },
         "zh-hant": {
           "title": "紅皇后"
         },
@@ -486,10 +444,6 @@
         "https://residentevil.fandom.com/wiki/White_Queen_(Anderson)"
       ],
       "translations": {
-        "zh": {
-          "summary": "白皇后：电影《灭绝》中保护伞北美设施的人工智能；不与游戏中的同名系统合并。",
-          "title": "白皇后"
-        },
         "zh-hant": {
           "title": "白皇后"
         },
@@ -535,10 +489,6 @@
         "https://residentevil.fandom.com/wiki/U.M.F.-013"
       ],
       "translations": {
-        "zh": {
-          "summary": "保护伞计算机核心与研究档案库，出自游戏《安布雷拉历代记》。",
-          "title": "保护伞计算机核心"
-        },
         "zh-hant": {
           "title": "保護傘電腦核心"
         },
@@ -585,10 +535,6 @@
         "https://residentevil.fandom.com/wiki/Tyrant-Armored_Lethal_Organic_System"
       ],
       "translations": {
-        "zh": {
-          "summary": "游戏中的计算机控制生物兵器：暴君躯体与动力装甲、控制系统结合。",
-          "title": "计算机控制的生物兵器"
-        },
         "zh-hant": {
           "title": "電腦控制的生物兵器"
         },
@@ -635,10 +581,6 @@
         "https://residentevil.fandom.com/wiki/Progenitor_Virus"
       ],
       "translations": {
-        "zh": {
-          "summary": "始祖病毒：游戏设定中保护伞病毒研究的重要起点；属于虚构生物学。",
-          "title": "始祖病毒"
-        },
         "zh-hant": {
           "title": "始祖病毒"
         },
@@ -686,10 +628,6 @@
         "https://www.sonypictures.com/movies/residentevilretribution"
       ],
       "translations": {
-        "zh": {
-          "summary": "T 病毒：电影与游戏均有出现，但起源与作用规则存在差异，不视为同一套技术资料。",
-          "title": "T 病毒"
-        },
         "zh-hant": {
           "title": "T 病毒"
         },
@@ -736,10 +674,6 @@
         "https://residentevil.fandom.com/wiki/Golgotha_Virus"
       ],
       "translations": {
-        "zh": {
-          "summary": "G 病毒：游戏中与威廉·柏金研究相关的虚构病毒，区别于 T 病毒。",
-          "title": "G 病毒"
-        },
         "zh-hant": {
           "title": "G 病毒"
         },
@@ -785,10 +719,6 @@
         "https://residentevil.fandom.com/wiki/Program:_Alice"
       ],
       "translations": {
-        "zh": {
-          "summary": "爱丽丝计划：电影中的人体研究与克隆计划，围绕 Alice 展开。",
-          "title": "爱丽丝计划"
-        },
         "zh-hant": {
           "title": "愛麗絲計畫"
         },
@@ -834,10 +764,6 @@
         "https://residentevil.fandom.com/wiki/Cloning"
       ],
       "translations": {
-        "zh": {
-          "summary": "人类克隆：此条专指电影中保护伞批量制造人体克隆、植入记忆的设定。",
-          "title": "人类克隆"
-        },
         "zh-hant": {
           "title": "人類複製"
         },
@@ -880,10 +806,6 @@
       "verified": "2026-12-12",
       "verificationSources": ["https://hive.apache.org/docs/latest/introduction-to-apache-hive/"],
       "translations": {
-        "zh": {
-          "summary": "Apache 分布式数据仓库：与蜂巢的关联是策展中的名称联想，没有证据表明该软件源自电影。",
-          "title": "分布式数据仓库"
-        },
         "zh-hant": {
           "title": "分散式資料倉儲"
         },
@@ -931,10 +853,6 @@
         "https://arxiv.org/abs/1606.06565"
       ],
       "translations": {
-        "zh": {
-          "summary": "人工智能对齐：以《Concrete Problems in AI Safety》作为现实研究入口，探索目标设定、副作用与安全学习。",
-          "title": "人工智能对齐"
-        },
         "zh-hant": {
           "title": "人工智慧對齊"
         },
@@ -985,10 +903,6 @@
         "https://www.nature.com/articles/s41586-023-06734-w"
       ],
       "translations": {
-        "zh": {
-          "summary": "自主设施：以 Berkeley 的 A-Lab 自动化实验室为现实案例，了解计算与机器人实验形成闭环。",
-          "title": "自主控制设施"
-        },
         "zh-hant": {
           "title": "自主控制設施"
         },
@@ -1035,10 +949,6 @@
         "https://horizons.service.canada.ca/en/2020/02/11/exploring-biodigital-convergence/"
       ],
       "translations": {
-        "zh": {
-          "summary": "生物与数字融合：加拿大 Policy Horizons 的前瞻研究，讨论生物系统与数字技术结合的可能影响。",
-          "title": "生物数字融合"
-        },
         "zh-hant": {
           "title": "生物數位融合"
         },
@@ -1072,9 +982,6 @@
       "kind": "concept",
       "label": "Resident Evil",
       "translations": {
-        "zh": {
-          "label": "生化危机"
-        },
         "zh-hant": {
           "label": "惡靈古堡"
         },

@@ -18,7 +18,7 @@ const records = [
     indexed: '2026-12-01',
     tags: ['learning'],
     related: ['AF-000003'],
-    translations: { zh: { summary: '学习机器与智能' } },
+    translations: { 'zh-hant': { summary: '學習機器與智能' } },
   },
   {
     recordId: 'AF-000002',
@@ -61,7 +61,7 @@ test('record selection and directory filtering do not mutate inputs', () => {
 
 test('DL Data exports searchable text and never matches a query independently', () => {
   const text = recordText(records[0]);
-  for (const field of ['AF-000001', 'Turing', 'learning', '学习']) {
+  for (const field of ['AF-000001', 'Turing', 'learning', '學習']) {
     assert.ok(text.includes(field));
   }
   const state = { mode: 'search', query: 'Turing' };

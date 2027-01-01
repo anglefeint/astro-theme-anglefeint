@@ -10,9 +10,9 @@ heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 
 ## 文章連結與分享
 
-文章與 Fragments 提供獨立的複製和分享按鈕。複製使用文章 canonical 網址或片段穩定連結，成功顯示勾號，剪貼簿不可用時提供手動複製欄位。分享優先開啟系統面板，不支援時展開平台連結；取消原生分享不報錯，主題不需要 SDK 或帳號綁定。
+文章與 Fragments 提供獨立的複製和分享按鈕。複製使用文章 canonical 網址或片段穩定連結，成功顯示勾號，剪貼簿不可用時提供手動複製欄位。分享優先開啟系統面板，不支援時展開平臺連結；取消原生分享不報錯，主題不需要 SDK 或帳號綁定。
 
-在 `src/settings/theme.ts` 中，`theme.sharing.platforms` 決定備援選單的平台與順序，預設為 `['x', 'telegram', 'email']`。至少保留一項；重複或未知值會使設定驗證失敗。此清單不改變原生分享或獨立複製按鈕。請將範例合併至既有 theme 物件。選單文案為 `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`，既有複製及分享回饋仍有效。
+在 `src/settings/theme.ts` 中，`theme.sharing.platforms` 決定備援選單的平臺與順序，預設為 `['x', 'telegram', 'email']`。至少保留一項；重複或未知值會使設定驗證失敗。此清單不改變原生分享或獨立複製按鈕。請將範例合併至既有 theme 物件。選單文案為 `messages.linkActions.shareX/shareTelegram/shareEmail/newTab`，既有複製及分享回饋仍有效。
 
 ```ts
 sharing: { platforms: ['x', 'telegram', 'email'] },
@@ -20,7 +20,7 @@ sharing: { platforms: ['x', 'telegram', 'email'] },
 
 [設定檔位置](/zh-hant/blog/config-reference/#settings-files)
 
-本文基于包提供的標準文章路由。它為啟用語言生成文章頁，依實際內容提供目錄、統計、譯文連結及最多三篇其他文章；自訂直接呼叫 BlogPost 的頁面需要自己傳入相應組件屬性，不能期待它自動具有所有路由行為。
+本文基於包提供的標準文章路由。它為啟用語言生成文章頁，依實際內容提供目錄、統計、譯文連結及最多三篇其他文章；自訂直接呼叫 BlogPost 的頁面需要自己傳入相應組件屬性，不能期待它自動具有所有路由行為。
 
 ## 1. 全站功能開關
 
@@ -113,7 +113,7 @@ search: true
 | `aiMode`     | 選用 string，未設定時無此標籤                      | 僅顯示模式文字，不執行任務；例 `aiMode: 'notes'`                            |
 | `aiState`    | 選用 string，未設定時無此標籤                      | 僅顯示狀態文字，不查詢服務健康狀態；例 `aiState: 'edited'`                  |
 
-自動統計會去掉部分 Markdown、程式碼和連結等內容；CJK 漢字、假名及韓文按字元計，其余主要按空白分詞。公式和 MDX 原始碼仍可能影響估算。只手填 wordCount 不會重算 tokenCount；兩者達到 1,000 時以一位小數 k 顯示，不修改原始值。
+自動統計會去掉部分 Markdown、程式碼和連結等內容；CJK 漢字、假名及韓文按字元計，其餘主要按空白分詞。公式和 MDX 原始碼仍可能影響估算。只手填 wordCount 不會重算 tokenCount；兩者達到 1,000 時以一位小數 k 顯示，不修改原始值。
 
 ```yaml
 wordCount: 800
@@ -145,39 +145,39 @@ aiState: 'edited'
 
 所有有效文字均為條件生效，要求對應區域實際出現。空字串可能清空標籤但不會隱藏整個功能；無障礙名稱不應清空。標記為目前未使用的欄位則沒有頁面效果。
 
-| 欄位                 | 簡體中文預設 / 英文預設             | 作用與限制                                          | 狀態       | 成員範例                          |
+| 欄位                 | 繁體中文預設 / 英文預設             | 作用與限制                                          | 狀態       | 成員範例                          |
 | -------------------- | ----------------------------------- | --------------------------------------------------- | ---------- | --------------------------------- |
-| `rqBadge`            | 监视器信号 / monitor feed           | 監視器徽標；僅 Red Queen 開啟時出現，不代表真實監測 | 條件生效   | `rqBadge: "監視器信號"`           |
-| `rqReplayAria`       | 播放监视器信号 / Play monitor feed  | 監視器播放按鈕的無障礙名稱                          | 條件生效   | `rqReplayAria: "播放監視器訊號"`  |
-| `backToTop`          | 返回顶部 / Back to top              | 返回頂部按鈕名稱；按鈕顯示受滾動狀態影響            | 條件生效   | `backToTop: "回到頂端"`           |
-| `toastP10`           | 语境解析 10% / context parsed 10%   | 閱讀進度早期提示，不是 AI 請求進度                  | 條件生效   | `toastP10: "語境解析 10%"`        |
-| `toastP30`           | 语境解析 30% / context parsed 30%   | 閱讀進度提示，不是語義解析結果                      | 條件生效   | `toastP30: "語境解析 30%"`        |
-| `toastP60`           | 推理稳定 60% / inference stable 60% | 閱讀進度提示，不是模型推理狀態                      | 條件生效   | `toastP60: "推理穩定 60%"`        |
-| `toastDone`          | 输出完成 / output finalized         | 閱讀完成階段提示，不證明生成或驗證完成              | 條件生效   | `toastDone: "輸出完成"`           |
-| `metaPublished`      | 发布 / published                    | 發佈時間前的標籤，不修改日期                        | 條件生效   | `metaPublished: "發布"`           |
+| `rqBadge`            | 監視器訊號 / monitor feed           | 監視器徽標；僅 Red Queen 開啟時出現，不代表真實監測 | 條件生效   | `rqBadge: "監視器信號"`           |
+| `rqReplayAria`       | 播放監視器訊號 / Play monitor feed  | 監視器播放按鈕的無障礙名稱                          | 條件生效   | `rqReplayAria: "播放監視器訊號"`  |
+| `backToTop`          | 回到頂端 / Back to top              | 返回頂部按鈕名稱；按鈕顯示受滾動狀態影響            | 條件生效   | `backToTop: "回到頂端"`           |
+| `toastP10`           | 上下文解析 10% / context parsed 10% | 閱讀進度早期提示，不是 AI 請求進度                  | 條件生效   | `toastP10: "語境解析 10%"`        |
+| `toastP30`           | 上下文解析 30% / context parsed 30% | 閱讀進度提示，不是語義解析結果                      | 條件生效   | `toastP30: "語境解析 30%"`        |
+| `toastP60`           | 推論穩定 60% / inference stable 60% | 閱讀進度提示，不是模型推理狀態                      | 條件生效   | `toastP60: "推理穩定 60%"`        |
+| `toastDone`          | 輸出完成 / output finalized         | 閱讀完成階段提示，不證明生成或驗證完成              | 條件生效   | `toastDone: "輸出完成"`           |
+| `metaPublished`      | 發布 / published                    | 發佈時間前的標籤，不修改日期                        | 條件生效   | `metaPublished: "發布"`           |
 | `metaAuthor`         | 作者 / by                           | 作者前的標籤，不改變作者值                          | 條件生效   | `metaAuthor: "作者"`              |
 | `metaUpdated`        | 更新 / updated                      | 更新日期前的標籤，只有提供 updatedDate 才顯示       | 條件生效   | `metaUpdated: "更新"`             |
-| `systemStatusAria`   | 模型状态 / Model status             | 標題狀態區無障礙名稱，需要至少一個狀態欄位          | 條件生效   | `systemStatusAria: "模型狀態"`    |
+| `systemStatusAria`   | 模型狀態 / Model status             | 標題狀態區無障礙名稱，需要至少一個狀態欄位          | 條件生效   | `systemStatusAria: "模型狀態"`    |
 | `systemModelLabel`   | 模型 / model                        | 模型標籤，aiModel 存在時使用，也用於 OUTPUT         | 條件生效   | `systemModelLabel: "模型"`        |
 | `systemModeLabel`    | 模式 / mode                         | 模式標籤，需要 aiMode                               | 條件生效   | `systemModeLabel: "模式"`         |
-| `systemStateLabel`   | 状态 / state                        | 狀態標籤，需要 aiState                              | 條件生效   | `systemStateLabel: "狀態"`        |
-| `promptContextLabel` | 语境 / Context                      | 上下文前的標籤，需要有非空上下文                    | 條件生效   | `promptContextLabel: "語境"`      |
-| `heroMonitor`        | 神经监视器 / neural monitor         | 封面監視器文字，需要 heroImage                      | 條件生效   | `heroMonitor: "神經監視器"`       |
-| `heroSignalSync`     | 信号同步中 / signal sync active     | 封面信號標記，靜態裝飾文字，不查詢同步狀態          | 條件生效   | `heroSignalSync: "信號同步中"`    |
-| `heroModelOnline`    | 模型在线 / model online             | 封面模型標記，靜態裝飾文字，不查詢服務              | 條件生效   | `heroModelOnline: "模型在線"`     |
-| `toc`                | 文章目录 / On this page             | 目錄名稱，需要目錄啟用且有可用標題                  | 條件生效   | `toc: "文章目錄"`                 |
-| `responseOutput`     | 输出 / Output                       | 內文 OUTPUT 欄名稱，不控制內文內容                  | 條件生效   | `responseOutput: "輸出"`          |
-| `statsWords`         | 词 / words                          | 字詞數標籤，不修改統計值                            | 條件生效   | `statsWords: "詞"`                |
+| `systemStateLabel`   | 狀態 / state                        | 狀態標籤，需要 aiState                              | 條件生效   | `systemStateLabel: "狀態"`        |
+| `promptContextLabel` | 上下文 / Context                    | 上下文前的標籤，需要有非空上下文                    | 條件生效   | `promptContextLabel: "語境"`      |
+| `heroMonitor`        | 神經監視器 / neural monitor         | 封面監視器文字，需要 heroImage                      | 條件生效   | `heroMonitor: "神經監視器"`       |
+| `heroSignalSync`     | 訊號同步中 / signal sync active     | 封面信號標記，靜態裝飾文字，不查詢同步狀態          | 條件生效   | `heroSignalSync: "信號同步中"`    |
+| `heroModelOnline`    | 模型上線 / model online             | 封面模型標記，靜態裝飾文字，不查詢服務              | 條件生效   | `heroModelOnline: "模型在線"`     |
+| `toc`                | 本頁目錄 / On this page             | 目錄名稱，需要目錄啟用且有可用標題                  | 條件生效   | `toc: "文章目錄"`                 |
+| `responseOutput`     | 輸出 / Output                       | 內文 OUTPUT 欄名稱，不控制內文內容                  | 條件生效   | `responseOutput: "輸出"`          |
+| `statsWords`         | 詞 / words                          | 字詞數標籤，不修改統計值                            | 條件生效   | `statsWords: "詞"`                |
 | `statsTokens`        | 令牌 / tokens                       | tokens 標籤，不修改估算                             | 條件生效   | `statsTokens: "令牌"`             |
-| `copySectionLink`    | 复制本节链接 / Copy section link    | 內文 h2／h3 章節連結複製名稱，不改變錨點算法        | 條件生效   | `copySectionLink: "復制本節連結"` |
-| `regenerate`         | 重播扫描 / Replay scan              | 重播掃描按鈕文字，僅觸發視覺效果                    | 條件生效   | `regenerate: "重播掃描"`          |
-| `relatedAria`        | 相关文章 / Related posts            | 相關文章區域的無障礙名稱，需要有其他文章            | 條件生效   | `relatedAria: "相關文章"`         |
-| `related`            | 相关文章 / Related                  | 相關文章區標題，不控制推薦算法                      | 條件生效   | `related: "相關文章"`             |
+| `copySectionLink`    | 複製本節連結 / Copy section link    | 內文 h2／h3 章節連結複製名稱，不改變錨點算法        | 條件生效   | `copySectionLink: "複製本節連結"` |
+| `regenerate`         | 重新掃描 / Replay scan              | 重播掃描按鈕文字，僅觸發視覺效果                    | 條件生效   | `regenerate: "重播掃描"`          |
+| `relatedAria`        | 相關文章 / Related posts            | 相關文章區域的無障礙名稱，需要有其他文章            | 條件生效   | `relatedAria: "相關文章"`         |
+| `related`            | 相關文章 / Related                  | 相關文章區標題，不控制推薦算法                      | 條件生效   | `related: "相關文章"`             |
 | `backToBlogAria`     | 返回博客 / Back to blog             | 返回部落格導覽的無障礙名稱                          | 條件生效   | `backToBlogAria: "返回部落格"`    |
 | `backToBlog`         | 返回博客 / Back to blog             | 返回部落格連結的可見文字，不改變連結目標            | 條件生效   | `backToBlog: "返回部落格"`        |
-| `comments`           | 评论 / Comments                     | 評論區域無障礙名稱，需要文章評論設定有效            | 條件生效   | `comments: "評論"`                |
-| `metaReadMinutes`    | 分钟阅读 / min read                 | 目前未使用；改此文字不會還原閱讀時長                | 目前未使用 | `metaReadMinutes: "分鐘閱讀"`     |
-| `latencyLabel`       | 延迟估计 / latency est              | 目前未使用；改此文字不會還原延遲                    | 目前未使用 | `latencyLabel: "延遲估計"`        |
+| `comments`           | 留言 / Comments                     | 評論區域無障礙名稱，需要文章評論設定有效            | 條件生效   | `comments: "評論"`                |
+| `metaReadMinutes`    | 分鐘閱讀 / min read                 | 目前未使用；改此文字不會還原閱讀時長                | 目前未使用 | `metaReadMinutes: "分鐘閱讀"`     |
+| `latencyLabel`       | 預估延遲 / latency est              | 目前未使用；改此文字不會還原延遲                    | 目前未使用 | `latencyLabel: "延遲估計"`        |
 | `confidenceLabel`    | 置信度 / confidence                 | 目前未使用；改此文字不會還原置信度                  | 目前未使用 | `confidenceLabel: "置信度"`       |
 
 這些狀態、封面標記和滾動提示主要表達介面氛圍，不能當作真實 AI 模型在線、網路同步或準確率檢測結果。regenerate 對應的按鈕只重播掃描視覺效果，不改寫文章、不請求 AI 服務。
@@ -193,7 +193,7 @@ i18n: {
           responseOutput: '正文',
           statsWords: '字詞',
           statsTokens: '估算 tokens',
-          copySectionLink: '復制這一節的網址',
+          copySectionLink: '複製這一節的網址',
           regenerate: '重播掃描效果',
         },
       },
@@ -210,20 +210,20 @@ i18n: {
 
 前綴改為 `i18n.locales.<locale>.messages`，以下每項也都是選用 string 覆寫和條件生效；不會改變複製權限、圖片來源或添加功能開關。
 
-| 路徑末段             | 簡體中文預設 / 英文預設                                             | 作用與限制                                     | 成員範例                                               |
-| -------------------- | ------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------ |
-| `codeCopy.copy`      | 复制代码 / Copy code                                                | 程式碼塊複製按鈕文字，不修改被複製內容         | `codeCopy: { copy: "復制程式碼" }`                     |
-| `codeCopy.copied`    | 已复制 / Copied                                                     | 程式碼及章節連結複製成功提示                   | `codeCopy: { copied: "已復制" }`                       |
-| `codeCopy.failed`    | 复制失败，请手动选择代码。 / Copy failed. Select the code manually. | 程式碼及章節連結複製失敗提示，不授予剪貼板權限 | `codeCopy: { failed: "復制失敗，請手動選擇程式碼。" }` |
-| `imagePreview.open`  | 查看大图 / View image                                               | 圖片預覽入口和彈窗的無障礙名稱                 | `imagePreview: { open: "查看大圖" }`                   |
-| `imagePreview.close` | 关闭图片预览 / Close image preview                                  | 關閉圖片預覽按鈕名稱，不修改圖片來源           | `imagePreview: { close: "關閉圖片預覽" }`              |
+| 路徑末段             | 繁體中文預設 / 英文預設                                               | 作用與限制                                     | 成員範例                                               |
+| -------------------- | --------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------ |
+| `codeCopy.copy`      | 複製程式碼 / Copy code                                                | 程式碼塊複製按鈕文字，不修改被複製內容         | `codeCopy: { copy: "復製程式碼" }`                     |
+| `codeCopy.copied`    | 已複製 / Copied                                                       | 程式碼及章節連結複製成功提示                   | `codeCopy: { copied: "已複製" }`                       |
+| `codeCopy.failed`    | 複製失敗，請手動選取程式碼。 / Copy failed. Select the code manually. | 程式碼及章節連結複製失敗提示，不授予剪貼板權限 | `codeCopy: { failed: "複製失敗，請手動選擇程式碼。" }` |
+| `imagePreview.open`  | 檢視圖片 / View image                                                 | 圖片預覽入口和彈窗的無障礙名稱                 | `imagePreview: { open: "查看大圖" }`                   |
+| `imagePreview.close` | 關閉圖片預覽 / Close image preview                                    | 關閉圖片預覽按鈕名稱，不修改圖片來源           | `imagePreview: { close: "關閉圖片預覽" }`              |
 
 ```ts
 i18n: {
   locales: {
     'zh-hant': {
       messages: {
-        codeCopy: { copy: '復制內容', copied: '復制好了', failed: '無法復制，請手動選擇。' },
+        codeCopy: { copy: '複製內容', copied: '複製好了', failed: '無法複製，請手動選擇。' },
         imagePreview: { open: '放大這張圖片', close: '收起圖片' },
       },
     },

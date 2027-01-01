@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { THEME } from '@anglefeint/site-config/theme';
 import type { Locale } from '@anglefeint/site-i18n/config';
-import { archiveLabels, tagLoadError } from './labels';
+import { getMessages } from '@anglefeint/site-i18n/messages';
 import HarborEdge from './HarborEdge.astro';
 import HarborResults from './HarborResults.astro';
 import './harbor.css';
@@ -13,7 +13,7 @@ interface Props {
   locale: Locale;
 }
 const { posts, firstNumber, locale } = Astro.props;
-const [heading, all, search] = archiveLabels(locale);
+const { heading, all, search, loadError } = getMessages(locale).harbor;
 ---
 
 <harbor-archive
@@ -45,7 +45,7 @@ const [heading, all, search] = archiveLabels(locale);
         <input type="search" aria-label={search} placeholder={search + '…'} />
       </label>
     </div>
-    <p role="alert" hidden>{tagLoadError(locale)}</p>
+    <p role="alert" hidden>{loadError}</p>
     <HarborResults {posts} {locale} numbers={posts.map((_, index) => firstNumber - index)} />
   </div>
 </harbor-archive>

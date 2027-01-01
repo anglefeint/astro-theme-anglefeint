@@ -54,7 +54,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 
 - **型別 / 預設值：** boolean / `false`。
 - **狀態 / 作用：** 條件生效。碎片功能開啟後，在完整列表的每條卡片中顯示評論按鈕，點選打開共用彈窗並載入該條討論。首頁預覽不顯示評論按鈕。
-- **限制：** 獨立于 `theme.comments.enabled`（文章評論開關）。必須同時設定共用 Giscus 連線參數；缺少會在生成碎片頁面時拋錯，不能靠空列表繞過。Giscus 服務與儲存庫權限仍需正確設定。
+- **限制：** 獨立於 `theme.comments.enabled`（文章評論開關）。必須同時設定共用 Giscus 連線參數；缺少會在生成碎片頁面時拋錯，不能靠空列表繞過。Giscus 服務與儲存庫權限仍需正確設定。
 - **範例：** `theme: { fragments: { enabled: true, comments: { enabled: true } } }`。
 
 只開碎片、不啟用評論：
@@ -81,23 +81,23 @@ theme: {
 
 完整前綴是 `i18n.locales.<locale>.messages.fragments`。下面每個欄位都是 **string**，只改文字，不改變功能。預設使用內建目前語言文字，並遵循語言回退；表中只列中文 / 英文預設值。省略欄位保留預設文字，空字串是主動覆寫，不保證對應控制項消失。範例列寫在 fragments 物件內。
 
-| 欄位             | 簡體中文 / 英文預設值                                                                                                     | 狀態、作用與限制                                                         | 範例                                    |
+| 欄位             | 繁體中文 / 英文預設值                                                                                                     | 狀態、作用與限制                                                         | 範例                                    |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------- |
 | `title`          | 碎片 / Fragments                                                                                                          | 條件生效：列表標題、頁面標題的一部分、首頁入口的無障礙名稱；不是單條標題 | `title: '隨手記'`                       |
-| `description`    | 沿途记录的几句话。 / Brief thoughts, kept along the way.                                                                  | 條件生效：列表可見介紹及頁面描述；首頁展開視窗不顯示此介紹               | `description: '記錄工作與生活的小事。'` |
-| `empty`          | 还没有碎片。 / No fragments yet.                                                                                          | 條件生效：完整列表沒有內容時的提示，不會強制顯示首頁入口                 | `empty: '稍后再來看看。'`               |
-| `comments`       | 评论 / Comments                                                                                                           | 條件生效：開啟碎片評論後的按鈕文字                                       | `comments: '參與討論'`                  |
-| `close`          | 关闭 / Close                                                                                                              | 條件生效：評論彈窗關閉文字及首頁視窗關閉按鈕的無障礙名稱                 | `close: '關閉窗口'`                     |
-| `previous`       | 上一页 / Previous                                                                                                         | **目前未使用**：型別仍接受，實際分頁使用 messages.blog.previous          | `previous: '上一頁'`                    |
-| `next`           | 下一页 / Next                                                                                                             | **目前未使用**：型別仍接受，實際分頁使用 messages.blog.next              | `next: '下一頁'`                        |
-| `loading`        | 正在加载评论… / Loading comments…                                                                                         | 條件生效：評論載入狀態                                                   | `loading: '正在連接討論…'`              |
-| `error`          | 评论未能加载，请检查网络或评论配置后重试。 / Unable to load comments. Check your network or comment settings, then retry. | 條件生效：評論載入失敗提示，不是定位索引錯誤                             | `error: '討論暫時不可用，請重試。'`     |
-| `retry`          | 重试 / Retry                                                                                                              | 條件生效：評論載入失敗後的重試按鈕                                       | `retry: '重新連接'`                     |
-| `copyLink`       | 复制碎片链接 / Copy fragment link                                                                                         | 條件生效：分享連結按鈕的標題和無障礙名稱，按鈕由腳本啟用                 | `copyLink: '復制本條連結'`              |
-| `linkCopied`     | 链接已复制 / Link copied                                                                                                  | 條件生效：複製成功提示                                                   | `linkCopied: '已復制'`                  |
-| `copyLinkFailed` | 未能自动复制，请复制下方链接。 / Unable to copy automatically. Copy the link below.                                       | 條件生效：剪貼板複製失敗，提示手動複製                                   | `copyLinkFailed: '請手動復制此連結。'`  |
-| `notFound`       | 找不到这条碎片，它可能已被移除。 / Fragment not found. It may have been removed.                                          | 條件生效：穩定 ID 定位失敗，不是通用 404 文字                            | `notFound: '這條記錄已不存在。'`        |
-| `indexError`     | 暂时无法定位这条碎片，请刷新页面后重试。 / Unable to locate this fragment. Refresh the page and try again.                | 條件生效：定位索引請求或驗證失敗                                         | `indexError: '定位失敗，請刷新重試。'`  |
+| `description`    | 沿途記錄的幾句話。 / Brief thoughts, kept along the way.                                                                  | 條件生效：列表可見介紹及頁面描述；首頁展開視窗不顯示此介紹               | `description: '記錄工作與生活的小事。'` |
+| `empty`          | 還沒有碎片。 / No fragments yet.                                                                                          | 條件生效：完整列表沒有內容時的提示，不會強制顯示首頁入口                 | `empty: '稍後再來看看。'`               |
+| `comments`       | 留言 / Comments                                                                                                           | 條件生效：開啟碎片評論後的按鈕文字                                       | `comments: '參與討論'`                  |
+| `close`          | 關閉 / Close                                                                                                              | 條件生效：評論彈窗關閉文字及首頁視窗關閉按鈕的無障礙名稱                 | `close: '關閉窗口'`                     |
+| `previous`       | 上一頁 / Previous                                                                                                         | **目前未使用**：型別仍接受，實際分頁使用 messages.blog.previous          | `previous: '上一頁'`                    |
+| `next`           | 下一頁 / Next                                                                                                             | **目前未使用**：型別仍接受，實際分頁使用 messages.blog.next              | `next: '下一頁'`                        |
+| `loading`        | 正在載入留言… / Loading comments…                                                                                         | 條件生效：評論載入狀態                                                   | `loading: '正在連接討論…'`              |
+| `error`          | 留言未能載入，請檢查網路或留言設定後重試。 / Unable to load comments. Check your network or comment settings, then retry. | 條件生效：評論載入失敗提示，不是定位索引錯誤                             | `error: '討論暫時不可用，請重試。'`     |
+| `retry`          | 重試 / Retry                                                                                                              | 條件生效：評論載入失敗後的重試按鈕                                       | `retry: '重新連接'`                     |
+| `copyLink`       | 複製碎片連結 / Copy fragment link                                                                                         | 條件生效：分享連結按鈕的標題和無障礙名稱，按鈕由腳本啟用                 | `copyLink: '複製本條連結'`              |
+| `linkCopied`     | 連結已複製 / Link copied                                                                                                  | 條件生效：複製成功提示                                                   | `linkCopied: '已複製'`                  |
+| `copyLinkFailed` | 無法自動複製，請複製下方連結。 / Unable to copy automatically. Copy the link below.                                       | 條件生效：剪貼板複製失敗，提示手動複製                                   | `copyLinkFailed: '請手動複製此連結。'`  |
+| `notFound`       | 找不到這則碎片，它可能已被移除。 / Fragment not found. It may have been removed.                                          | 條件生效：穩定 ID 定位失敗，不是通用 404 文字                            | `notFound: '這條記錄已不存在。'`        |
+| `indexError`     | 暫時無法定位這則碎片，請重新整理頁面後再試。 / Unable to locate this fragment. Refresh the page and try again.            | 條件生效：定位索引請求或驗證失敗                                         | `indexError: '定位失敗，請刷新重試。'`  |
 
 例如只覆寫繁體中文的標題和描述：
 
@@ -122,7 +122,7 @@ i18n: {
 
 | 路徑                                                                                                           | 預設值與作用                                                                         | 限制、範例與完整說明                                                                                                                                               |
 | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `theme.pagination.*`                                                                                           | 共用 windowSize、showJumpThreshold 與 jump 設定；style.* 不影響獨立 StarCraft 分頁。 | 多于一頁才顯示分頁；如 `theme: { pagination: { windowSize: 5 } }`。型別、範圍和逐欄位範例見[分頁設定](/zh-hant/blog/config-blog-list/#pagination-window)及其後各節 |
+| `theme.pagination.*`                                                                                           | 共用 windowSize、showJumpThreshold 與 jump 設定；style.* 不影響獨立 StarCraft 分頁。 | 多於一頁才顯示分頁；如 `theme: { pagination: { windowSize: 5 } }`。型別、範圍和逐欄位範例見[分頁設定](/zh-hant/blog/config-blog-list/#pagination-window)及其後各節 |
 | `i18n.locales.<locale>.messages.blog.previous`、`next`、`paginationAria`、`jumpTo`、`jumpInputLabel`、`jumpGo` | string，內建目前語言文字，控制碎片分頁的可見及無障礙文字                             | 如 `previous: '上一頁'`；見[分頁文字字典](/zh-hant/blog/config-blog-list/#pagination-messages)，不要改同名 fragments 欄位                                          |
 | `i18n.locales.<locale>.messages.blog.backToTop`                                                                | string，內建目前語言文字                                                             | 完整列表回到頂端按鈕；如 `backToTop: '回到頂端'`，見[文章介面文字](/zh-hant/blog/config-article/#article-messages)                                                 |
 | `i18n.locales.<locale>.messages.home.viewAll`                                                                  | string，內建目前語言文字                                                             | 首頁視窗底部歸檔連結的無障礙名稱還會結合碎片標題；如 `viewAll: '查看全部'`，見[首頁文字](/zh-hant/blog/config-home/#home-messages)                                 |
@@ -150,10 +150,10 @@ pubDate: '2026-11-13T08:00:00.000Z'
 title: '今天的小發現'
 ---
 
-這里寫正文。圖片和程式碼直接放在 Markdown 正文中。
+這裡寫正文。圖片和程式碼直接放在 Markdown 正文中。
 ```
 
-使用 `npm run new-fragment -- --locales zh,en` 會生成一組共享新 ID 和目前時間的檔案。每次執行都生成新的 ID；補譯已有碎片時應沿用原 ID，不要重新生成身分。不同語言可以使用同一個 ID；同一語言重複會報錯。檔案名可改變，ID 不應隨檔案名或頁碼改變。舊格式 ID 不會自動遷移，隨意改 ID 會改變評論綁定和分享地址。
+使用 `npm run new-fragment -- --locales zh-hant,en` 會生成一組共享新 ID 和目前時間的檔案。每次執行都生成新的 ID；補譯已有碎片時應沿用原 ID，不要重新生成身分。不同語言可以使用同一個 ID；同一語言重複會報錯。檔案名可改變，ID 不應隨檔案名或頁碼改變。舊格式 ID 不會自動遷移，隨意改 ID 會改變評論綁定和分享地址。
 
 `description`、`heroImage`、`tags`、`draft`、單條 `comments` 等沒有對應的碎片設定消費邏輯，不要套用文章 frontmatter。特別是添加 `draft: true` 不能讓碎片變成草稿；不要把尚未公開的內容放進啟用的集合。
 
@@ -165,7 +165,7 @@ title: '今天的小發現'
 
 - **首頁條數：** 首頁初始呈現目前語言最多六條。底部顯示預覽目前頁／總頁數、前後頁與跳頁控制項，並保留獨立歸檔連結；後續內容按每頁六條按需載入，不讀取其他語言補足。
 - **首頁摘要：** 從呈現後的內容提取文字、第一張可用 HTTP(S) 圖片及第一個程式碼塊。文字最多 180 個 Unicode 碼點；程式碼最多 8 行、800 個碼點，超出追加省略號。視窗卡片限制預覽高度，超出的部分不顯示；完整內容仍在列表中。標題單獨顯示。不是完整 Markdown 呈現，也沒有可設定的 previewCount 或 previewHeight。
-- **圖片：** 支援處理的本機圖片通過已有圖片清單提供尺寸和 srcset；遠程或不支援處理的圖片不保證自動最佳化。完整列表每頁第一張圖片 eager / high，其余圖片 lazy，統一非同步解碼。準備原圖、生成尺寸和檢查產物見[圖片教學](/zh-hant/blog/starter-guide-images/)，不需要手動給碎片添加 heroImage。
+- **圖片：** 支援處理的本機圖片通過已有圖片清單提供尺寸和 srcset；遠程或不支援處理的圖片不保證自動最佳化。完整列表每頁第一張圖片 eager / high，其餘圖片 lazy，統一非同步解碼。準備原圖、生成尺寸和檢查產物見[圖片教學](/zh-hant/blog/starter-guide-images/)，不需要手動給碎片添加 heroImage。
 - **穩定連結：** 日期、複製與分享使用詳情地址 `/<locale>/fragments/<ID>/`。舊 `/<locale>/fragments/#<ID>` 連結繼續使用定位索引。一般詳情連結無需 JavaScript；複製／分享與舊雜湊跨頁定位依賴 JavaScript。保留 ID 才能維持連結及討論關聯。
 - **語言切換：** 列表的語言切換連結進入目標語言的碎片首頁，不保證直接定位同 ID 的譯文。
 - **公開內容：** 碎片 Markdown 聚合出口是 `/<locale>/fragments/index.md`。它不是站內搜尋或文章 RSS 的啟用開關；公開內容不要放敏感資訊。

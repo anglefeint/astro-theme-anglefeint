@@ -11,7 +11,7 @@ body.hacker-page {
   min-height: 100vh;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
-  /* header: Anonymous 黑白灰 + 黄点缀 */
+  /* Anonymous header in grayscale with yellow accents */
   --chrome-bg: rgba(0, 0, 0, 0.42);
   --chrome-border: rgba(255, 255, 255, 0.2);
   --chrome-link: rgba(255, 255, 255, 0.9);
@@ -45,7 +45,7 @@ body.hacker-page footer {
   position: relative;
   z-index: 10;
 }
-/* footer: Anonymous 灰白 */
+/* Anonymous footer in grayscale */
 body.hacker-page footer {
   --chrome-bg: rgba(0, 0, 0, 0.85);
   --chrome-border: rgba(255, 255, 255, 0.15);

@@ -143,19 +143,24 @@ test('private identifiers, personal directory names and searches remain in fragm
     atlasView: 'default',
     nodeId: 'U-CONCEPT',
   };
-  const url = navigationUrl(state, 'files', '/zh/dldata/', 'https://example.org/zh/dldata/');
+  const url = navigationUrl(
+    state,
+    'files',
+    '/zh-hant/dldata/',
+    'https://example.org/zh-hant/dldata/'
+  );
   assert.equal(url.search, '');
-  assert.equal(url.pathname, '/zh/dldata/');
-  assert.equal(parseRoute(url, '/zh/dldata/').currentId, 'U-PRIVATE');
-  assert.equal(parseRoute(url, '/zh/dldata/').category, 'user-secret');
+  assert.equal(url.pathname, '/zh-hant/dldata/');
+  assert.equal(parseRoute(url, '/zh-hant/dldata/').currentId, 'U-PRIVATE');
+  assert.equal(parseRoute(url, '/zh-hant/dldata/').category, 'user-secret');
   const search = navigationUrl(
     { mode: 'search', query: 'private thought' },
     'files',
-    '/zh/dldata/',
+    '/zh-hant/dldata/',
     url.href
   );
   assert.equal(search.search, '');
-  assert.equal(parseRoute(search, '/zh/dldata/').query, 'private thought');
+  assert.equal(parseRoute(search, '/zh-hant/dldata/').query, 'private thought');
 });
 // Transaction fixture exercises commit timing, abort and cross-tab revision conflicts without a browser.
 function indexedFixture() {

@@ -4,13 +4,13 @@ title: 'Configuration Reference: About'
 subtitle: 'Profile content, contact links, tool panels and window controls.'
 description: 'Configure About content, tool panels and effects with examples and defaults.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 To replace your introduction, start with [Customize pages and features](/en/blog/starter-guide-3-comments-about-and-theme-toggles/). For installation and the config location, see the [first tutorial](/en/blog/starter-guide-1-configure-your-site/). Other modules are in the [configuration index](/en/blog/config-reference/).
 
-About does not read its body from a Markdown article. Content lives in `i18n.locales.<locale>.about` in `src/settings/locales/<code>.ts`; page and section headings live in that language's `messages.about`. Defaults below are package defaults, not the demo author's profile.
+About does not read its body from a Markdown article. Content lives in `i18n.locales.<locale>.about` in `src/settings/locales/<code>.json`; page and section headings live in that language's `messages.about`. Defaults below are package defaults, not the demo author's profile.
 
 <a id="page-enabled"></a>
 
@@ -25,7 +25,7 @@ About does not read its body from a Markdown article. Content lives in `i18n.loc
 
 ## About content and tool fields
 
-All fields below use **`i18n.locales.<locale>.about.`**. For example, `sections.who` means `i18n.locales.en.about.sections.who`. Types describe optional input overrides before merging. Omitted values resolve through language fallback and package defaults. zh / en About defaults currently share the same English placeholder object, so one default is shown for both. Other languages may have separate translations; do not infer their defaults from these English values.
+All fields below use **`i18n.locales.<locale>.about.`**. For example, `sections.who` means `i18n.locales.en.about.sections.who`. Types describe optional input overrides before merging. Omitted values resolve through language fallback and package defaults. zh-hant / en About defaults currently share the same English placeholder object, so one default is shown for both. Other languages may have separate translations; do not infer their defaults from these English values.
 
 Strings have no universal length or URL-format validation: enter suitable short text, valid email addresses or links. Arrays must be string[] and replace the whole array rather than merging individual elements. Empty strings are not a general off switch; see each row. Example values belong at the matching object level.
 
@@ -33,7 +33,7 @@ Strings have no universal length or URL-format validation: enter suitable short 
 
 ### Body
 
-| Field                  | Type     | Simplified Chinese / English defaults                                                                | Status, purpose and limits                                                             | Example value                                                   |
+| Field                  | Type     | Traditional Chinese / English defaults                                                               | Status, purpose and limits                                                             | Example value                                                   |
 | ---------------------- | -------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | `metaLine`             | string   | `"$ profile booted \| mode: builder"`                                                                | Active: status line above the title; an empty string hides this line.                  | `"profile ready"`                                               |
 | `sections.who`         | string   | `"Write a short introduction about yourself, your background, and your primary focus areas."`        | Active: Who paragraph body, without renaming the section.                              | `"I am a frontend developer."`                                  |
@@ -47,44 +47,44 @@ Strings have no universal length or URL-format validation: enter suitable short 
 
 ### Contact
 
-| Field                 | Type   | Simplified Chinese / English defaults | Status, purpose and limits                                                                                                                         | Example value                   |
-| --------------------- | ------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| `contact.email`       | string | `"you@example.com"`                   | Conditional: an email empty after trimming hides its link and contactEmailLead. The original string is used in the link; avoid surrounding spaces. | `"hello@example.com"`           |
-| `contact.githubUrl`   | string | `"https://github.com/yourname"`       | Active: contact-link URL, independent of social.links. Empty text does not hide the entire link; use a complete HTTPS URL.                         | `"https://github.com/yourname"` |
-| `contact.githubLabel` | string | `"GitHub"`                            | Active: visible contact-link text; it need not be named GitHub.                                                                                    | `"My GitHub"`                   |
+| Field                 | Type   | Traditional Chinese / English defaults | Status, purpose and limits                                                                                                                         | Example value                   |
+| --------------------- | ------ | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| `contact.email`       | string | `"you@example.com"`                    | Conditional: an email empty after trimming hides its link and contactEmailLead. The original string is used in the link; avoid surrounding spaces. | `"hello@example.com"`           |
+| `contact.githubUrl`   | string | `"https://github.com/yourname"`        | Active: contact-link URL, independent of social.links. Empty text does not hide the entire link; use a complete HTTPS URL.                         | `"https://github.com/yourname"` |
+| `contact.githubLabel` | string | `"GitHub"`                             | Active: visible contact-link text; it need not be named GitHub.                                                                                    | `"My GitHub"`                   |
 
 <a id="tool-fields"></a>
 
 ### Tool entries
 
-| Field                | Type   | Simplified Chinese / English defaults | Status, purpose and limits                                                                                                  | Example value      |
-| -------------------- | ------ | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| `sidebar.dlData`     | string | `"DL Data"`                           | Active: DL Data sidebar button and accessible name; renaming does not change behavior.                                      | `"Data panel"`     |
-| `sidebar.ai`         | string | `"AI"`                                | Active: AI sidebar button and accessible name.                                                                              | `"My tool stack"`  |
-| `sidebar.decryptor`  | string | `"Decryptor"`                         | Active: sidebar decoder entry, not internal tool-button text.                                                               | `"Decoder tools"`  |
-| `sidebar.allScripts` | string | `"All Scripts"`                       | Active: sidebar article directory for the current language.                                                                 | `"All articles"`   |
-| `scriptsPath`        | string | `"/root/bash/scripts"`                | Active: displayed article-directory path, virtual-file prefix and initial terminal directory. Not a server/local disk path. | `"/home/me/notes"` |
+| Field                | Type   | Traditional Chinese / English defaults | Status, purpose and limits                                                                                                  | Example value      |
+| -------------------- | ------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| `sidebar.dlData`     | string | `"DL Data"`                            | Active: DL Data sidebar button and accessible name; renaming does not change behavior.                                      | `"Data panel"`     |
+| `sidebar.ai`         | string | `"AI"`                                 | Active: AI sidebar button and accessible name.                                                                              | `"My tool stack"`  |
+| `sidebar.decryptor`  | string | `"Decryptor"`                          | Active: sidebar decoder entry, not internal tool-button text.                                                               | `"Decoder tools"`  |
+| `sidebar.allScripts` | string | `"All Scripts"`                        | Active: sidebar article directory for the current language.                                                                 | `"All articles"`   |
+| `scriptsPath`        | string | `"/root/bash/scripts"`                 | Active: displayed article-directory path, virtual-file prefix and initial terminal directory. Not a server/local disk path. | `"/home/me/notes"` |
 
 <a id="label-fields"></a>
 
 ### General labels
 
-| Field                       | Type   | Simplified Chinese / English defaults | Status, purpose and limits                                                                                                   | Example value   |
-| --------------------------- | ------ | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| `labels.modalOutput`        | string | `"Output"`                            | Not used for opened tool titles; only the initial dialog HTML placeholder, replaced by the relevant modals title on opening. | `"Output"`      |
-| `labels.modalClose`         | string | `"Close"`                             | Active: accessible text for tool-dialog and body-window close controls; does not disable functionality.                      | `"Close"`       |
-| `labels.responseOutput`     | string | `"Output"`                            | Active: OUTPUT label above the body panel.                                                                                   | `"OUTPUT"`      |
-| `labels.contactEmailLead`   | string | `"Reach me via"`                      | Conditional: before the email link when email is nonempty.                                                                   | `"Email:"`      |
-| `labels.contactConnectLead` | string | `"or connect on"`                     | Active: always before the contact link, even without email; ensure the sentence still reads naturally.                       | `"or visit"`    |
-| `labels.backToTop`          | string | `"Back to top"`                       | Conditional: back-to-top tooltip and accessible name, without changing its threshold.                                        | `"Back to top"` |
-| `labels.quickAccess`        | string | `"Quick access"`                      | Active: accessible name of sidebar tool navigation.                                                                          | `"Quick tools"` |
-| `labels.contactEmailLabel`  | string | `"email"`                             | Conditional: visible email-link text, not its address; shown only with nonempty email.                                       | `"Send email"`  |
+| Field                       | Type   | Traditional Chinese / English defaults | Status, purpose and limits                                                                                                   | Example value   |
+| --------------------------- | ------ | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| `labels.modalOutput`        | string | `"Output"`                             | Not used for opened tool titles; only the initial dialog HTML placeholder, replaced by the relevant modals title on opening. | `"Output"`      |
+| `labels.modalClose`         | string | `"Close"`                              | Active: accessible text for tool-dialog and body-window close controls; does not disable functionality.                      | `"Close"`       |
+| `labels.responseOutput`     | string | `"Output"`                             | Active: OUTPUT label above the body panel.                                                                                   | `"OUTPUT"`      |
+| `labels.contactEmailLead`   | string | `"Reach me via"`                       | Conditional: before the email link when email is nonempty.                                                                   | `"Email:"`      |
+| `labels.contactConnectLead` | string | `"or connect on"`                      | Active: always before the contact link, even without email; ensure the sentence still reads naturally.                       | `"or visit"`    |
+| `labels.backToTop`          | string | `"Back to top"`                        | Conditional: back-to-top tooltip and accessible name, without changing its threshold.                                        | `"Back to top"` |
+| `labels.quickAccess`        | string | `"Quick access"`                       | Active: accessible name of sidebar tool navigation.                                                                          | `"Quick tools"` |
+| `labels.contactEmailLabel`  | string | `"email"`                              | Conditional: visible email-link text, not its address; shown only with nonempty email.                                       | `"Send email"`  |
 
 <a id="modal-fields"></a>
 
 ### Tool dialogs
 
-| Field                         | Type     | Simplified Chinese / English defaults                  | Status, purpose and limits                                                                                                                | Example value                               |
+| Field                         | Type     | Traditional Chinese / English defaults                 | Status, purpose and limits                                                                                                                | Example value                               |
 | ----------------------------- | -------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | `modals.ai.title`             | string   | `"AI"`                                                 | Conditional: AI text-panel title.                                                                                                         | `"Tools and workflows"`                     |
 | `modals.ai.lines`             | string[] | See [array defaults](#array-defaults): modals.ai.lines | Conditional: static plain text joined with line breaks, without an AI request. Empty arrays leave an empty pre but the panel still opens. | `["~ $ tools --list","Astro / TypeScript"]` |
@@ -98,11 +98,11 @@ Strings have no universal length or URL-format validation: enter suitable short 
 
 ### Effects
 
-| Field                      | Type   | Simplified Chinese / English defaults | Status, purpose and limits                                                              | Example value            |
-| -------------------------- | ------ | ------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------ |
-| `effects.scrollToasts.p30` | string | `"context parsed"`                    | Conditional: toast at 30% scroll progress; empty strings fall back to context parsed.   | `"You made it this far"` |
-| `effects.scrollToasts.p60` | string | `"inference stable"`                  | Conditional: toast at 60% scroll progress; empty strings fall back to inference stable. | `"Keep exploring"`       |
-| `effects.scrollToasts.p90` | string | `"output finalized"`                  | Conditional: toast at 90% scroll progress; empty strings fall back to output finalized. | `"Thanks for reading"`   |
+| Field                      | Type   | Traditional Chinese / English defaults | Status, purpose and limits                                                              | Example value            |
+| -------------------------- | ------ | -------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------ |
+| `effects.scrollToasts.p30` | string | `"context parsed"`                     | Conditional: toast at 30% scroll progress; empty strings fall back to context parsed.   | `"You made it this far"` |
+| `effects.scrollToasts.p60` | string | `"inference stable"`                   | Conditional: toast at 60% scroll progress; empty strings fall back to inference stable. | `"Keep exploring"`       |
+| `effects.scrollToasts.p90` | string | `"output finalized"`                   | Conditional: toast at 90% scroll progress; empty strings fall back to output finalized. | `"Thanks for reading"`   |
 
 Body strings render as ordinary text, not Markdown or HTML. Styles preserve paragraph line breaks. Bold, link syntax and HTML tags do not become rich text. Clearing body text does not remove headings or contents entries. Section order and the five anchors who / what / ethos / now / contact are fixed.
 
@@ -120,7 +120,7 @@ Scroll toasts use whole-document progress. Once scrolling begins, each threshold
 
 ### Defaults for the two arrays
 
-These are complete actual zh / en default arrays. Order and blank lines are meaningful. An override replaces every element.
+These are complete actual zh-hant / en default arrays. Order and blank lines are meaningful. An override replaces every element.
 
 **sections.ethos**
 
@@ -155,37 +155,37 @@ These are complete actual zh / en default arrays. Order and blank lines are mean
 
 ## Page headings and shared control messages
 
-These go under `i18n.locales.<locale>.messages`, outside the about content object. All are optional strings using built-in locale text and fallback. Only Simplified Chinese / English defaults are shown. Set each example on the matching field. Text changes do not toggle functionality or change section IDs.
+These go under `i18n.locales.<locale>.messages`, outside the about content object. All are optional strings using built-in locale text and fallback. Only Traditional Chinese / English defaults are shown. Set each example on the matching field. Text changes do not toggle functionality or change section IDs.
 
 ### messages.about
 
-| Field               | Simplified Chinese / English defaults                                                                   | Purpose and limits                                                                                                                         | Example value                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
-| `about.title`       | About — Hacker Ethos / About — Hacker Ethos                                                             | Conditional: page title, body h1, body-window title and virtual about.md title.                                                            | `"About me"`                           |
-| `about.description` | 我是谁、我在做什么，以及背后的黑客精神。 / Who I am, what I build, and the hacker ethos behind my work. | Conditional: page meta description; does not add a paragraph beneath the heading.                                                          | `"My background, work and interests."` |
-| `about.who`         | 我是谁 / Who I Am                                                                                       | Conditional: Who heading and table-of-contents entry, without changing body or anchor.                                                     | `"Who I Am"`                           |
-| `about.what`        | 我在构建什么 / What I Build                                                                             | Conditional: What heading and table-of-contents entry.                                                                                     | `"What I do"`                          |
-| `about.ethos`       | 黑客精神 / Hacker Ethos                                                                                 | Conditional: Ethos heading and table-of-contents entry.                                                                                    | `"My principles"`                      |
-| `about.now`         | 现在 / Now                                                                                              | Conditional: Now heading and table-of-contents entry.                                                                                      | `"What I am working on"`               |
-| `about.contact`     | 联系 / Contact                                                                                          | Conditional: Contact heading and table-of-contents entry; anchor remains contact.                                                          | `"Contact me"`                         |
-| `about.regenerate`  | 重播扫描 / Replay scan                                                                                  | Conditional: bottom replay-scan button text, tooltip and accessible name. Runs a visual scan only, without AI requests or body generation. | `"Scan again"`                         |
+| Field               | Traditional Chinese / English defaults                                                                | Purpose and limits                                                                                                                         | Example value                          |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
+| `about.title`       | About — Hacker Ethos / About — Hacker Ethos                                                           | Conditional: page title, body h1, body-window title and virtual about.md title.                                                            | `"About me"`                           |
+| `about.description` | 我是誰、我打造什麼，以及我的工作理念。 / Who I am, what I build, and the hacker ethos behind my work. | Conditional: page meta description; does not add a paragraph beneath the heading.                                                          | `"My background, work and interests."` |
+| `about.who`         | 我是誰 / Who I Am                                                                                     | Conditional: Who heading and table-of-contents entry, without changing body or anchor.                                                     | `"Who I Am"`                           |
+| `about.what`        | 我打造什麼 / What I Build                                                                             | Conditional: What heading and table-of-contents entry.                                                                                     | `"What I do"`                          |
+| `about.ethos`       | 黑客精神 / Hacker Ethos                                                                               | Conditional: Ethos heading and table-of-contents entry.                                                                                    | `"My principles"`                      |
+| `about.now`         | 近況 / Now                                                                                            | Conditional: Now heading and table-of-contents entry.                                                                                      | `"What I am working on"`               |
+| `about.contact`     | 聯絡 / Contact                                                                                        | Conditional: Contact heading and table-of-contents entry; anchor remains contact.                                                          | `"Contact me"`                         |
+| `about.regenerate`  | 重新掃描 / Replay scan                                                                                | Conditional: bottom replay-scan button text, tooltip and accessible name. Runs a visual scan only, without AI requests or body generation. | `"Scan again"`                         |
 
 ### messages.windowControls
 
-| Field                       | Simplified Chinese / English defaults | Purpose and limits                                                                             | Example value  |
-| --------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------- |
-| `windowControls.collapse`   | 折叠内容 / Collapse content           | Conditional: body-window minimize and tool-dialog collapse text.                               | `"Minimize"`   |
-| `windowControls.expand`     | 放大窗口 / Expand window              | Conditional: tool-dialog maximize text; body-window fullscreen uses fullscreen.                | `"Expand"`     |
-| `windowControls.restore`    | 还原窗口 / Restore window             | Conditional: window restore and reopening text.                                                | `"Restore"`    |
-| `windowControls.fullscreen` | 全屏阅读 / Full screen                | Conditional: body-window browser-fullscreen action text, without changing browser permissions. | `"Fullscreen"` |
+| Field                       | Traditional Chinese / English defaults | Purpose and limits                                                                             | Example value  |
+| --------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------- |
+| `windowControls.collapse`   | 摺疊內容 / Collapse content            | Conditional: body-window minimize and tool-dialog collapse text.                               | `"Minimize"`   |
+| `windowControls.expand`     | 放大窗口 / Expand window               | Conditional: tool-dialog maximize text; body-window fullscreen uses fullscreen.                | `"Expand"`     |
+| `windowControls.restore`    | 還原視窗 / Restore window              | Conditional: window restore and reopening text.                                                | `"Restore"`    |
+| `windowControls.fullscreen` | 全螢幕閱讀 / Full screen               | Conditional: body-window browser-fullscreen action text, without changing browser permissions. | `"Fullscreen"` |
 
 ### messages.scriptFolders
 
-| Field                     | Simplified Chinese / English defaults                                                                        | Purpose and limits                                                                                | Example value                      |
+| Field                     | Traditional Chinese / English defaults                                                                       | Purpose and limits                                                                                | Example value                      |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `scriptFolders.copyTitle` | 复制文章标题 / Copy article title                                                                            | Conditional: All Scripts copy-title tooltip and accessible name; does not copy full article text. | `"Copy title"`                     |
-| `scriptFolders.copied`    | 标题已复制。 / Title copied.                                                                                 | Conditional: successful copy status.                                                              | `"Title copied"`                   |
-| `scriptFolders.failed`    | 无法自动复制，已选中完整标题，请手动复制。 / Copy unavailable. The full title is selected; copy it manually. | Conditional: failed-copy status; empty strings may fall back to English in the script.            | `"Copy failed. Copy it manually."` |
+| `scriptFolders.copyTitle` | 複製文章標題 / Copy article title                                                                            | Conditional: All Scripts copy-title tooltip and accessible name; does not copy full article text. | `"Copy title"`                     |
+| `scriptFolders.copied`    | 標題已複製。 / Title copied.                                                                                 | Conditional: successful copy status.                                                              | `"Title copied"`                   |
+| `scriptFolders.failed`    | 無法自動複製，已選取完整標題，請手動複製。 / Copy unavailable. The full title is selected; copy it manually. | Conditional: failed-copy status; empty strings may fall back to English in the script.            | `"Copy failed. Copy it manually."` |
 
 <a id="example"></a>
 
@@ -233,7 +233,7 @@ The language fallback chain merges recursively from lower to higher priority. Th
 
 ## Related settings and unavailable controls
 
-- **Navigation and contents:** `i18n.locales.<locale>.messages.nav.about` controls the public About entry and reopening entry after closing the window. Type string; Simplified Chinese default “关于” / English “About”; example “About me”. `messages.blog.toc` names the About contents heading and accessible name: string, Simplified Chinese default “文章目录” / English “On this page”; example “Page contents”. It also affects article contents; see [article messages](/en/blog/config-article/#article-messages).
+- **Navigation and contents:** `i18n.locales.<locale>.messages.nav.about` controls the public About entry and reopening entry after closing the window. Type string; Traditional Chinese default “關於” / English “About”; example “About me”. `messages.blog.toc` names the About contents heading and accessible name: string, Traditional Chinese default “本頁目錄” / English “On this page”; example “Page contents”. It also affects article contents; see [article messages](/en/blog/config-article/#article-messages).
 - **Full decoder page:** `theme.enableDecoderPage` is boolean, default true. `theme: { enableDecoderPage: false }` disables the standalone Decoder page and full-tool link from the dialog, without disabling the embedded About decoder. Tool internals use `messages.decoder` and `messages.decoderPage`; see the [Decoder reference](/en/blog/config-decoder/).
 - **Terminal:** `messages.terminal` holds shared interaction messages. The terminal is a bounded browser virtual filesystem; configuration cannot authorize local programs. Its sixteen fields, placeholders and unused status are covered in the [terminal reference](/en/blog/config-terminal/).
 - **Windows and animation:** There are no public About-specific panel-size, initially-closed, body-fade, tool-hiding, contents-order, Oracle-renaming or independent shutdown settings. Runtime/local storage manages window state. Without JavaScript the body remains readable, but tools are not guaranteed. Body text is visible immediately without a scroll observer. Runtime handles reduced-motion preferences; this article does not add a switch.

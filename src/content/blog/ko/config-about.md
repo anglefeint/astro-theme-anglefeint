@@ -4,13 +4,13 @@ title: '설정 사전: About'
 subtitle: '개인 소개, 연락처, 도구 패널과 Hacker 터미널입니다.'
 description: 'About 페이지의 소개, 도구 패널, 효과 설정과 기본값을 예시와 함께 살펴봅니다.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 내 소개부터 바꾸려면 [페이지·기능 가이드](/ko/blog/starter-guide-3-comments-about-and-theme-toggles/), 설치·설정 위치는 [첫 가이드](/ko/blog/starter-guide-1-configure-your-site/)를 읽으세요. 다른 모듈은 [설정 사전 시작 페이지](/ko/blog/config-reference/)에 있습니다.
 
-About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/settings/locales/<code>.ts`의 `i18n.locales.<locale>.about`, 페이지·절 제목은 같은 언어의 `messages.about`입니다. 패키지 기본값이며 demo 개인 소개를 기본으로 취급하지 마세요.
+About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/settings/locales/<code>.json`의 `i18n.locales.<locale>.about`, 페이지·절 제목은 같은 언어의 `messages.about`입니다. 패키지 기본값이며 demo 개인 소개를 기본으로 취급하지 마세요.
 
 <a id="page-enabled"></a>
 
@@ -25,7 +25,7 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/set
 
 ## About 콘텐츠·도구 필드
 
-전체 접두사는 **`i18n.locales.<locale>.about.`**입니다. sections.who의 예는 `i18n.locales.ko.about.sections.who`입니다. 병합 전 덮어쓰기 타입이며 모두 생략 가능합니다. 대체 언어·기본값으로 채웁니다. 현재 zh / en은 같은 영어 임시 기본 설정을 쓰므로 표에 한 기본값으로 표시합니다. 다른 언어에는 독립 번역이 있을 수 있으므로 영어값을 그대로 추론하지 마세요.
+전체 접두사는 **`i18n.locales.<locale>.about.`**입니다. sections.who의 예는 `i18n.locales.ko.about.sections.who`입니다. 병합 전 덮어쓰기 타입이며 모두 생략 가능합니다. 대체 언어·기본값으로 채웁니다. 현재 zh-hant / en은 같은 영어 임시 기본 설정을 쓰므로 표에 한 기본값으로 표시합니다. 다른 언어에는 독립 번역이 있을 수 있으므로 영어값을 그대로 추론하지 마세요.
 
 문자열에 공통 길이·URL 검증은 없습니다. 용도별 짧은 문구·유효 이메일·링크를 쓰세요. 배열은 string[]이며 전체 대체하고 항목별 병합하지 않습니다. 빈 문자열은 공통 끄기가 아니므로 각 행을 보세요. 예시 값은 해당 객체 수준에 넣습니다.
 
@@ -33,7 +33,7 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/set
 
 ### 본문
 
-| 필드                   | 타입     | zh / en 기본값                                                                                       | 상태·역할·제한                                                                     | 한국어 예시 값                                                   |
+| 필드                   | 타입     | zh-hant / en 기본값                                                                                  | 상태·역할·제한                                                                     | 한국어 예시 값                                                   |
 | ---------------------- | -------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | `metaLine`             | string   | `"$ profile booted \| mode: builder"`                                                                | 적용: 제목 위 상태 행이며 빈 문자열로 행을 숨깁니다.                               | `"profile ready"`                                                |
 | `sections.who`         | string   | `"Write a short introduction about yourself, your background, and your primary focus areas."`        | 적용: Who 본문이며 절 제목은 바꾸지 않습니다.                                      | `"저는 프런트엔드 개발자입니다."`                                |
@@ -47,7 +47,7 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/set
 
 ### 연락처
 
-| 필드                  | 타입   | zh / en 기본값                  | 상태·역할·제한                                                                                             | 한국어 예시 값                  |
+| 필드                  | 타입   | zh-hant / en 기본값             | 상태·역할·제한                                                                                             | 한국어 예시 값                  |
 | --------------------- | ------ | ------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------- |
 | `contact.email`       | string | `"you@example.com"`             | 조건부: trim 후 비면 이메일·contactEmailLead를 숨깁니다. 링크는 원 문자열이므로 공백을 넣지 마세요.        | `"hello@example.com"`           |
 | `contact.githubUrl`   | string | `"https://github.com/yourname"` | 적용: 연락 링크이며 social.links와 독립입니다. 빈값도 전체 링크를 숨기지 않으므로 전체 HTTPS를 권장합니다. | `"https://github.com/yourname"` |
@@ -57,7 +57,7 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/set
 
 ### 도구 입구
 
-| 필드                 | 타입   | zh / en 기본값         | 상태·역할·제한                                                                             | 한국어 예시 값     |
+| 필드                 | 타입   | zh-hant / en 기본값    | 상태·역할·제한                                                                             | 한국어 예시 값     |
 | -------------------- | ------ | ---------------------- | ------------------------------------------------------------------------------------------ | ------------------ |
 | `sidebar.dlData`     | string | `"DL Data"`            | 적용: 사이드바 DL Data 버튼·접근성 이름입니다. 이름이 기능을 바꾸지 않습니다.              | `"데이터 패널"`    |
 | `sidebar.ai`         | string | `"AI"`                 | 적용: 사이드바 AI 버튼·접근성 이름입니다.                                                  | `"내 도구 모음"`   |
@@ -69,22 +69,22 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/set
 
 ### 공통 문구
 
-| 필드                        | 타입   | zh / en 기본값    | 상태·역할·제한                                                                                  | 한국어 예시 값  |
-| --------------------------- | ------ | ----------------- | ----------------------------------------------------------------------------------------------- | --------------- |
-| `labels.modalOutput`        | string | `"Output"`        | 열린 도구 제목에는 현재 미사용입니다. 초기 HTML 자리표시자이며 열 때 modals title로 덮어씁니다. | `"출력"`        |
-| `labels.modalClose`         | string | `"Close"`         | 적용: 도구 팝업·본문 창 닫기 접근성 문구이며 기능 자체를 끄지 않습니다.                         | `"닫기"`        |
-| `labels.responseOutput`     | string | `"Output"`        | 적용: 본문 위 OUTPUT 라벨입니다.                                                                | `"OUTPUT"`      |
-| `labels.contactEmailLead`   | string | `"Reach me via"`  | 조건부: 이메일이 있을 때 앞에 표시합니다.                                                       | `"이메일:"`     |
-| `labels.contactConnectLead` | string | `"or connect on"` | 적용: 연락 링크 앞에 항상 나오며 이메일이 없어도 남으므로 문장 연결을 확인하세요.               | `"다른 연락처"` |
-| `labels.backToTop`          | string | `"Back to top"`   | 조건부: 맨 위로 안내·접근성 이름이며 표시 임계값은 안 바꿉니다.                                 | `"맨 위로"`     |
-| `labels.quickAccess`        | string | `"Quick access"`  | 적용: 도구 사이드바의 접근성 이름입니다.                                                        | `"빠른 도구"`   |
-| `labels.contactEmailLabel`  | string | `"email"`         | 조건부: 이메일 링크 문구이며 실제 주소는 아닙니다. 이메일이 있어야 표시합니다.                  | `"메일 보내기"` |
+| 필드                        | 타입   | zh-hant / en 기본값 | 상태·역할·제한                                                                                  | 한국어 예시 값  |
+| --------------------------- | ------ | ------------------- | ----------------------------------------------------------------------------------------------- | --------------- |
+| `labels.modalOutput`        | string | `"Output"`          | 열린 도구 제목에는 현재 미사용입니다. 초기 HTML 자리표시자이며 열 때 modals title로 덮어씁니다. | `"출력"`        |
+| `labels.modalClose`         | string | `"Close"`           | 적용: 도구 팝업·본문 창 닫기 접근성 문구이며 기능 자체를 끄지 않습니다.                         | `"닫기"`        |
+| `labels.responseOutput`     | string | `"Output"`          | 적용: 본문 위 OUTPUT 라벨입니다.                                                                | `"OUTPUT"`      |
+| `labels.contactEmailLead`   | string | `"Reach me via"`    | 조건부: 이메일이 있을 때 앞에 표시합니다.                                                       | `"이메일:"`     |
+| `labels.contactConnectLead` | string | `"or connect on"`   | 적용: 연락 링크 앞에 항상 나오며 이메일이 없어도 남으므로 문장 연결을 확인하세요.               | `"다른 연락처"` |
+| `labels.backToTop`          | string | `"Back to top"`     | 조건부: 맨 위로 안내·접근성 이름이며 표시 임계값은 안 바꿉니다.                                 | `"맨 위로"`     |
+| `labels.quickAccess`        | string | `"Quick access"`    | 적용: 도구 사이드바의 접근성 이름입니다.                                                        | `"빠른 도구"`   |
+| `labels.contactEmailLabel`  | string | `"email"`           | 조건부: 이메일 링크 문구이며 실제 주소는 아닙니다. 이메일이 있어야 표시합니다.                  | `"메일 보내기"` |
 
 <a id="modal-fields"></a>
 
 ### 도구 팝업
 
-| 필드                          | 타입     | zh / en 기본값                                        | 상태·역할·제한                                                                                         | 한국어 예시 값                              |
+| 필드                          | 타입     | zh-hant / en 기본값                                   | 상태·역할·제한                                                                                         | 한국어 예시 값                              |
 | ----------------------------- | -------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
 | `modals.ai.title`             | string   | `"AI"`                                                | 조건부: AI 텍스트 패널 제목입니다.                                                                     | `"도구와 작업 흐름"`                        |
 | `modals.ai.lines`             | string[] | [배열 기본값](#array-defaults)의 modals.ai.lines 참조 | 조건부: 줄바꿈으로 합친 정적 일반 텍스트이며 AI를 호출하지 않습니다. 빈 배열도 빈 pre로 패널을 엽니다. | `["~ $ tools --list","Astro / TypeScript"]` |
@@ -98,7 +98,7 @@ About은 Markdown 글에서 본문을 읽지 않습니다. 콘텐츠는 `src/set
 
 ### 효과
 
-| 필드                       | 타입   | zh / en 기본값       | 상태·역할·제한                                             | 한국어 예시 값             |
+| 필드                       | 타입   | zh-hant / en 기본값  | 상태·역할·제한                                             | 한국어 예시 값             |
 | -------------------------- | ------ | -------------------- | ---------------------------------------------------------- | -------------------------- |
 | `effects.scrollToasts.p30` | string | `"context parsed"`   | 조건부: 스크롤 30% 안내이며 빈값은 context parsed입니다.   | `"여기까지 읽었습니다"`    |
 | `effects.scrollToasts.p60` | string | `"inference stable"` | 조건부: 스크롤 60% 안내이며 빈값은 inference stable입니다. | `"계속 둘러보기"`          |
@@ -120,7 +120,7 @@ AI의 model·latency는 정적 표시입니다. 실제 정보로 바꾸거나 �
 
 ### 두 배열의 기본값
 
-zh / en의 실제 전체 배열이며 순서·빈 줄에도 의미가 있습니다. 배열 교체는 모든 요소를 바꿉니다.
+zh-hant / en의 실제 전체 배열이며 순서·빈 줄에도 의미가 있습니다. 배열 교체는 모든 요소를 바꿉니다.
 
 **sections.ethos**
 
@@ -155,37 +155,37 @@ zh / en의 실제 전체 배열이며 순서·빈 줄에도 의미가 있습니�
 
 ## 페이지 제목·공유 컨트롤 문구
 
-`i18n.locales.<locale>.messages` 아래이며 about 안이 아닙니다. 선택적 string, 현재 언어·대체값을 사용하고 표는 중국어 간체 / 영어 기본값입니다. 예시 값은 해당 필드에 씁니다. 기능·절 ID는 바꾸지 않습니다.
+`i18n.locales.<locale>.messages` 아래이며 about 안이 아닙니다. 선택적 string, 현재 언어·대체값을 사용하고 표는 중국어 번체 / 영어 기본값입니다. 예시 값은 해당 필드에 씁니다. 기능·절 ID는 바꾸지 않습니다.
 
 ### messages.about
 
-| 필드                | 중국어 간체 / 영어 기본값                                                                               | 역할·제한                                                                                 | 한국어 예시 값              |
-| ------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------- |
-| `about.title`       | About — Hacker Ethos / About — Hacker Ethos                                                             | 조건부: 페이지 title, 본문 h1, 창 제목, 가상 about.md 제목입니다.                         | `"내 소개"`                 |
-| `about.description` | 我是谁、我在做什么，以及背后的黑客精神。 / Who I am, what I build, and the hacker ethos behind my work. | 조건부: 메타 설명이며 본문 아래 소개를 자동 추가하지 않습니다.                            | `"나의 경험, 일과 관심사."` |
-| `about.who`         | 我是谁 / Who I Am                                                                                       | 조건부: Who 제목·목차이며 본문·앵커는 유지합니다.                                         | `"나는 누구인가"`           |
-| `about.what`        | 我在构建什么 / What I Build                                                                             | 조건부: What 제목·목차입니다.                                                             | `"하고 있는 일"`            |
-| `about.ethos`       | 黑客精神 / Hacker Ethos                                                                                 | 조건부: Ethos 제목·목차입니다.                                                            | `"내 원칙"`                 |
-| `about.now`         | 现在 / Now                                                                                              | 조건부: Now 제목·목차입니다.                                                              | `"최근 근황"`               |
-| `about.contact`     | 联系 / Contact                                                                                          | 조건부: Contact 제목·목차이며 앵커는 contact입니다.                                       | `"연락하기"`                |
-| `about.regenerate`  | 重播扫描 / Replay scan                                                                                  | 조건부: 스캔 버튼 문구·안내·접근성 이름이며 시각 효과만 실행하고 AI·본문 생성은 없습니다. | `"다시 스캔"`               |
+| 필드                | 중국어 번체 / 영어 기본값                                                                             | 역할·제한                                                                                 | 한국어 예시 값              |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------- |
+| `about.title`       | About — Hacker Ethos / About — Hacker Ethos                                                           | 조건부: 페이지 title, 본문 h1, 창 제목, 가상 about.md 제목입니다.                         | `"내 소개"`                 |
+| `about.description` | 我是誰、我打造什麼，以及我的工作理念。 / Who I am, what I build, and the hacker ethos behind my work. | 조건부: 메타 설명이며 본문 아래 소개를 자동 추가하지 않습니다.                            | `"나의 경험, 일과 관심사."` |
+| `about.who`         | 我是誰 / Who I Am                                                                                     | 조건부: Who 제목·목차이며 본문·앵커는 유지합니다.                                         | `"나는 누구인가"`           |
+| `about.what`        | 我打造什麼 / What I Build                                                                             | 조건부: What 제목·목차입니다.                                                             | `"하고 있는 일"`            |
+| `about.ethos`       | 黑客精神 / Hacker Ethos                                                                               | 조건부: Ethos 제목·목차입니다.                                                            | `"내 원칙"`                 |
+| `about.now`         | 近況 / Now                                                                                            | 조건부: Now 제목·목차입니다.                                                              | `"최근 근황"`               |
+| `about.contact`     | 聯絡 / Contact                                                                                        | 조건부: Contact 제목·목차이며 앵커는 contact입니다.                                       | `"연락하기"`                |
+| `about.regenerate`  | 重新掃描 / Replay scan                                                                                | 조건부: 스캔 버튼 문구·안내·접근성 이름이며 시각 효과만 실행하고 AI·본문 생성은 없습니다. | `"다시 스캔"`               |
 
 ### messages.windowControls
 
-| 필드                        | 중국어 간체 / 영어 기본값   | 역할·제한                                                    | 한국어 예시 값 |
+| 필드                        | 중국어 번체 / 영어 기본값   | 역할·제한                                                    | 한국어 예시 값 |
 | --------------------------- | --------------------------- | ------------------------------------------------------------ | -------------- |
-| `windowControls.collapse`   | 折叠内容 / Collapse content | 조건부: 본문 최소화·팝업 접기 문구입니다.                    | `"최소화"`     |
+| `windowControls.collapse`   | 摺疊內容 / Collapse content | 조건부: 본문 최소화·팝업 접기 문구입니다.                    | `"최소화"`     |
 | `windowControls.expand`     | 放大窗口 / Expand window    | 조건부: 팝업 확대 문구이며 본문 전체화면은 fullscreen입니다. | `"확대"`       |
-| `windowControls.restore`    | 还原窗口 / Restore window   | 조건부: 창 복원·복구 입구 문구입니다.                        | `"복원"`       |
-| `windowControls.fullscreen` | 全屏阅读 / Full screen      | 조건부: 브라우저 전체화면 문구이며 권한은 바꾸지 않습니다.   | `"전체 화면"`  |
+| `windowControls.restore`    | 還原視窗 / Restore window   | 조건부: 창 복원·복구 입구 문구입니다.                        | `"복원"`       |
+| `windowControls.fullscreen` | 全螢幕閱讀 / Full screen    | 조건부: 브라우저 전체화면 문구이며 권한은 바꾸지 않습니다.   | `"전체 화면"`  |
 
 ### messages.scriptFolders
 
-| 필드                      | 중국어 간체 / 영어 기본값                                                                                    | 역할·제한                                                                | 한국어 예시 값                           |
+| 필드                      | 중국어 번체 / 영어 기본값                                                                                    | 역할·제한                                                                | 한국어 예시 값                           |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ---------------------------------------- |
-| `scriptFolders.copyTitle` | 复制文章标题 / Copy article title                                                                            | 조건부: All Scripts의 제목 복사 버튼 안내·이름이며 전문 복사가 아닙니다. | `"제목 복사"`                            |
-| `scriptFolders.copied`    | 标题已复制。 / Title copied.                                                                                 | 조건부: 복사 성공 상태입니다.                                            | `"제목을 복사했습니다"`                  |
-| `scriptFolders.failed`    | 无法自动复制，已选中完整标题，请手动复制。 / Copy unavailable. The full title is selected; copy it manually. | 조건부: 실패 상태이며 빈 문자열은 스크립트의 영어로 대체될 수 있습니다.  | `"복사하지 못했습니다. 직접 복사하세요"` |
+| `scriptFolders.copyTitle` | 複製文章標題 / Copy article title                                                                            | 조건부: All Scripts의 제목 복사 버튼 안내·이름이며 전문 복사가 아닙니다. | `"제목 복사"`                            |
+| `scriptFolders.copied`    | 標題已複製。 / Title copied.                                                                                 | 조건부: 복사 성공 상태입니다.                                            | `"제목을 복사했습니다"`                  |
+| `scriptFolders.failed`    | 無法自動複製，已選取完整標題，請手動複製。 / Copy unavailable. The full title is selected; copy it manually. | 조건부: 실패 상태이며 빈 문자열은 스크립트의 영어로 대체될 수 있습니다.  | `"복사하지 못했습니다. 직접 복사하세요"` |
 
 <a id="example"></a>
 
@@ -233,7 +233,7 @@ i18n: {
 
 ## 관련 설정과 제공하지 않는 기능
 
-- **내비게이션·목차:** `i18n.locales.<locale>.messages.nav.about`은 공용 About·다시 열기 입구입니다. string, 중국어 간체 기본 “关于” / 영어 “About”, 예시 “내 소개”입니다. `messages.blog.toc`는 About 목차 제목·이름입니다. string, 중국어 간체 기본 “文章目录” / 영어 “On this page”, 예시 “이 페이지 목차”이며 글에도 영향이 있습니다. [글 문구](/ko/blog/config-article/#article-messages) 참조.
+- **내비게이션·목차:** `i18n.locales.<locale>.messages.nav.about`은 공용 About·다시 열기 입구입니다. string, 중국어 번체 기본 “關於” / 영어 “About”, 예시 “내 소개”입니다. `messages.blog.toc`는 About 목차 제목·이름입니다. string, 중국어 번체 기본 “本頁目錄” / 영어 “On this page”, 예시 “이 페이지 목차”이며 글에도 영향이 있습니다. [글 문구](/ko/blog/config-article/#article-messages) 참조.
 - **전체 디코더:** `theme.enableDecoderPage`는 boolean, 기본 true입니다. `theme: { enableDecoderPage: false }`는 독립 페이지·팝업 전체 도구 입구를 끄지만 내장 디코더는 남깁니다. 내부 도구는 `messages.decoder`, `messages.decoderPage`를 사용합니다. [Decoder 사전](/ko/blog/config-decoder/) 참조.
 - **터미널:** `messages.terminal`은 공통 상호작용 문구입니다. 제한된 웹 가상 파일 시스템으로 로컬 실행 권한을 주지 않습니다. 열여섯 필드·자리표시자·미사용 상태는 [터미널 사전](/ko/blog/config-terminal/) 참조.
 - **창·애니메이션:** 전용 크기, 기본 닫힘, 본문 fade-in, 도구 숨김, 목차 순서, Oracle 개명·끄기 필드는 없습니다. 실행 상태·로컬 저장소가 창을 관리합니다. JavaScript 없이 본문은 읽을 수 있지만 도구는 보장하지 않습니다. 본문은 기본 즉시 보이며 스크롤 관찰기를 기다리지 않습니다. 시스템 동작 줄이기는 런타임이 처리하며 새 스위치가 아닙니다.

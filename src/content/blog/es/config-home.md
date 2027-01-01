@@ -28,7 +28,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ### `i18n.locales.<locale>.site.hero`
 
 - **Tipo:** `string` opcional.
-- **Predeterminado del tema:** presentación integrada por idioma. Chino simplificado: «在这里写一段站点简介，并告诉读者你将发布什么类型的内容。» Inglés: «Write a short introduction for your site and what readers can expect from your posts.» Los demás tienen valores propios.
+- **Predeterminado del tema:** presentación integrada por idioma. Chino tradicional: «簡短介紹你的網站，並告訴讀者這裡會有哪些內容。» Inglés: «Write a short introduction for your site and what readers can expect from your posts.» Los demás tienen valores propios.
 - **Función:** presentación visible bajo el título.
 - **Estado y límites:** condicional. Busca valor definido en idioma actual/respaldo. `''` vacía deliberadamente y detiene el respaldo. Solo texto plano, sin Markdown/HTML ni cambios de metadatos.
 
@@ -37,7 +37,7 @@ heroImage: '../../../assets/blog/default-covers/matrix-02.webp'
 ### `i18n.locales.<locale>.messages.siteDescription`
 
 - **Tipo:** sustitución `string` opcional.
-- **Predeterminado del tema:** texto integrado resuelto. Chino simplificado: «电影感网页界面与 AI 时代工程实践文章。» Inglés: «Cinematic web interfaces and AI-era engineering essays.»
+- **Predeterminado del tema:** texto integrado resuelto. Chino tradicional: «電影感網頁介面與 AI 時代的工程筆記。» Inglés: «Cinematic web interfaces and AI-era engineering essays.»
 - **Función:** descripción del head de inicio, no presentación visible.
 - **Estado y límites:** condicional. Primero se resuelven mensajes/respaldo; solo una string resultante vacía usa descripción global. Texto vacío no desactiva todas las descripciones, y espacios no se recortan automáticamente a ausencia.
 
@@ -109,14 +109,14 @@ Desactivar los dos primeros elimina su componente de arranque. No hay campos sit
 
 <a id="home-messages"></a>
 
-Son sustituciones `string` opcionales bajo `i18n.locales.<locale>.messages.home`. Los campos normales usan respaldo de mensajes. La tabla muestra chino simplificado / inglés; otros idiomas integrados tienen textos propios.
+Son sustituciones `string` opcionales bajo `i18n.locales.<locale>.messages.home`. Los campos normales usan respaldo de mensajes. La tabla muestra chino tradicional / inglés; otros idiomas integrados tienen textos propios.
 
-| Segmento final | Predeterminado chino simplificado / inglés                      | Función y límites                                                                                 |
-| -------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `latest`       | 最新 / Latest                                                   | Título de recientes; no afecta orden/cantidad.                                                    |
-| `viewAll`      | 全部 / All                                                      | Entrada al archivo y descripción accesible del enlace de archivo de fragments; no cambia destino. |
-| `noPosts`      | 该语言暂时没有文章。 / No posts available in this language yet. | Aviso latestPosts vacío, no control de borradores/publicación.                                    |
-| `openDoor`     | 开门 / Open door                                                | Nombre accesible/etiqueta de vista de la cerradura ancha; no suele ser encabezado permanente.     |
+| Segmento final | Predeterminado chino tradicional / inglés                           | Función y límites                                                                                 |
+| -------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `latest`       | 最新 / Latest                                                       | Título de recientes; no afecta orden/cantidad.                                                    |
+| `viewAll`      | 全部 / All                                                          | Entrada al archivo y descripción accesible del enlace de archivo de fragments; no cambia destino. |
+| `noPosts`      | 這個語言目前還沒有文章。 / No posts available in this language yet. | Aviso latestPosts vacío, no control de borradores/publicación.                                    |
+| `openDoor`     | 開門 / Open door                                                    | Nombre accesible/etiqueta de vista de la cerradura ancha; no suele ser encabezado permanente.     |
 
 Son condicionales a la existencia de sus zonas. Strings vacías quitan texto, no contenedores/funciones, y pueden eliminar nombres útiles. Usa controles de función para visibilidad.
 
@@ -163,7 +163,7 @@ El mismo campo en es solo cambia español. El texto no mide señales reales ni a
 ### `i18n.locales.<locale>.messages.home.hero`
 
 - **Tipo:** sustitución `string` opcional.
-- **Predeterminado del tema:** presentación integrada por idioma; chino simplificado/inglés coinciden con site.hero de arriba.
+- **Predeterminado del tema:** presentación integrada por idioma; chino tradicional/inglés coinciden con site.hero de arriba.
 - **Función:** presentación de respaldo solo si getSiteHero no encuentra valor definido actual/respaldo.
 - **Estado y límites:** condicional, no obsoleto. Todo idioma integrado ya tiene site.hero; cambiar solo esto normalmente no afecta. site.hero `''` no lo activa. Edita normalmente site.hero directamente.
 

@@ -29,7 +29,7 @@ test('Fragments are opt-in with bounded pages and stable discussion IDs', () => 
   for (const pageSize of [0, -1, 101, 1.5, NaN]) {
     assert.throws(() => fragmentSettings({ pageSize }));
   }
-  const entries = ['en/a', 'zh/a', 'en/nested/b'].map((id, index) => ({
+  const entries = ['en/a', 'zh-hant/a', 'en/nested/b'].map((id, index) => ({
     id,
     data: { id: index === 2 ? 'Other002' : 'Same0001', pubDate: new Date(`2026-11-${10 + index}`) },
   }));
@@ -39,7 +39,7 @@ test('Fragments are opt-in with bounded pages and stable discussion IDs', () => 
   );
   assert.equal(
     fragmentTerm(fragmentsForLocale(entries, 'en')[1].data.id),
-    fragmentTerm(fragmentsForLocale(entries, 'zh')[0].data.id)
+    fragmentTerm(fragmentsForLocale(entries, 'zh-hant')[0].data.id)
   );
   assert.notEqual(fragmentTerm('Other002'), fragmentTerm('Same0001'));
   assert.throws(() => fragmentsForLocale([...entries, entries[0]], 'en'), /duplicate/);
@@ -56,27 +56,27 @@ test('fragment CLI defaults to all enabled locales with shared identity and pres
     await mkdir(path.join(root, 'src'));
     await writeFile(
       path.join(root, 'src/site.config.ts'),
-      `export const THEME_CONFIG = {i18n: {defaultLocale: 'zh', locales: {en:{},zh:{},ja:{meta:{enabled:false}}}}};`
+      `export const THEME_CONFIG = {i18n: {defaultLocale: 'zh-hant', locales: {en:{},'zh-hant':{},ja:{meta:{enabled:false}}}}};`
     );
     const defaults = await newFragment([], root);
     assert.deepEqual(
       defaults.map((file) => path.basename(path.dirname(file))),
-      ['en', 'zh']
+      ['en', 'zh-hant']
     );
     const [first] = defaults;
     const original = await readFile(first, 'utf8');
     assert.equal(await readFile(defaults[1], 'utf8'), original);
     assert.match(original, /pubDate: \d{4}-\d\d-\d\dT/);
     assert.match(original, /^id: '[A-Za-z0-9]{8}'$/m);
-    const files = await newFragment(['--locales', 'en,zh'], root);
+    const files = await newFragment(['--locales', 'en,zh-hant'], root);
     assert.equal(files.length, 2);
     assert.equal(await readFile(files[0], 'utf8'), await readFile(files[1], 'utf8'));
     assert.equal(await readFile(first, 'utf8'), original);
-    const only = await newFragment(['--locales', 'zh'], root);
+    const only = await newFragment(['--locales', 'zh-hant'], root);
     assert.equal(only.length, 1);
-    assert.equal(path.basename(path.dirname(only[0])), 'zh');
+    assert.equal(path.basename(path.dirname(only[0])), 'zh-hant');
     assert.notEqual(await readFile(only[0], 'utf8'), original);
-    await assert.rejects(newFragment(['--locales', '../zh'], root), /Invalid locale/);
+    await assert.rejects(newFragment(['--locales', '../zh-hant'], root), /Invalid locale/);
     await assert.rejects(newFragment(['--locales', ', ,'], root), /Locales list is empty/);
     await assert.rejects(newFragment(['--unknown'], root), /Usage/);
   } finally {
@@ -114,7 +114,7 @@ test('ID lookup reads nested frontmatter across languages without scanning prose
   const root = await mkdtemp(path.join(tmpdir(), 'fragments-ids-'));
   try {
     assert.deepEqual(await collectFragmentIds(root), new Set());
-    const directory = path.join(root, 'src/content/fragments/zh/nested');
+    const directory = path.join(root, 'src/content/fragments/zh-hant/nested');
     await mkdir(directory, { recursive: true });
     await writeFile(
       path.join(directory, 'note.md'),
@@ -147,10 +147,10 @@ test('fragment overrides match new-post precedence, normalize and bypass broken 
       fromEnv.map((file) => path.basename(path.dirname(file))),
       ['fr']
     );
-    const explicit = await newFragment(['--locales', ' ZH , en,zh, '], root);
+    const explicit = await newFragment(['--locales', ' ZH-HANT , en,zh-hant, '], root);
     assert.deepEqual(
       explicit.map((file) => path.basename(path.dirname(file))),
-      ['zh', 'en']
+      ['zh-hant', 'en']
     );
     delete process.env.ANGLEFEINT_LOCALES;
     await assert.rejects(newFragment([], root), /Cannot load locales/);

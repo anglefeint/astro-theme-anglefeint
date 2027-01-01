@@ -23,5 +23,5 @@ Follow the [maintainer release decision](MAINTAINER_WORKFLOW.md#release-decision
 
 A safe package release has two phases. Follow the [package sequence](PACKAGE_RELEASE.md#registry-availability-and-recovery).
 
-1. For “执行安全发布工作流”, run the [source handoff](RELEASE_TOOLS.md#source-handoff-and-announcement-execution) with explicit staging, selected checks, audits and normal hooks. **Stop when npm accepts the upload.** Report the version, tag and source SHA. Leave registry verification, Starter and GitHub pending. Do not poll or schedule background work.
-2. When the owner asks to continue (“继续完成发布”), verify the recorded package once. If unavailable or mismatched, stop without republishing. On success, deliver Starter with `npm run release:starter`, then complete and verify the source tag and GitHub Release.
+1. For “執行安全發佈工作流”, run the [source handoff](RELEASE_TOOLS.md#source-handoff-and-announcement-execution) with explicit staging, selected checks, audits and normal hooks. **Stop when npm accepts the upload.** Report the version, tag and source SHA. Leave registry verification, Starter and GitHub pending. Do not poll or schedule background work.
+2. When the owner asks to continue (“繼續完成發佈”), verify the recorded package once. If unavailable or mismatched, stop without republishing. On success, deliver Starter with `npm run release:starter`, then complete and verify the source tag and GitHub Release.

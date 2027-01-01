@@ -74,12 +74,12 @@ Son condicionales: comentarios de artículos activos y elegibles para salida. Fr
 - **Límites:** exige mapping 'specific', term/number vacíos tras trim y strict string '1'. Si no, error; cambiar solo booleano no basta. Se omiten estas restricciones al apagar artículos, pero sigue validación de conexión de fragments.
 - **Ejemplo:** ajustes compartidos abajo. No traduce comentarios, combina discusiones ni altera asociación de fragments.
 
-| Archivo de artículo                  | term compartido real |
-| ------------------------------------ | -------------------- |
-| src/content/blog/zh/my-first-post.md | my-first-post        |
-| src/content/blog/en/my-first-post.md | my-first-post        |
-| src/content/blog/zh/guides/setup.md  | guides/setup         |
-| src/content/blog/en/other/setup.md   | other/setup          |
+| Archivo de artículo                       | term compartido real |
+| ----------------------------------------- | -------------------- |
+| src/content/blog/zh-hant/my-first-post.md | my-first-post        |
+| src/content/blog/en/my-first-post.md      | my-first-post        |
+| src/content/blog/zh-hant/guides/setup.md  | guides/setup         |
+| src/content/blog/en/other/setup.md        | other/setup          |
 
 Usa slug completo sin directorio de idioma, no título, canonicalTopic ni cuerpo. Las rutas estándar aportan articleSlug. BlogPost personalizado también necesita slug completo no vacío, sin espacios exteriores, segmentos vacíos ni . / ... Es un prop, no campo site.config.
 
@@ -145,7 +145,7 @@ theme: {
 },
 ```
 
-lang predeterminado es 'en', no sigue página. El ejemplo lo vacía para mapear: zh → zh-CN, zh-hant → zh-TW, pt-br → pt; otros pasan directamente. Giscus decide idiomas soportados. Cambiar idioma no cambia identidad ni texto publicado. theme.comments es global, no se duplica bajo i18n.locales.
+lang predeterminado es 'en', no sigue página. El ejemplo lo vacía para mapear: zh-hant → zh-TW, pt-br → pt; otros pasan directamente. Giscus decide idiomas soportados. Cambiar idioma no cambia identidad ni texto publicado. theme.comments es global, no se duplica bajo i18n.locales.
 
 La string theme pasa a Giscus; valores habituales 'dark'/'light'. Giscus gestiona temas y URLs CSS, sin cambiar panel IA exterior. Consulta [temas oficiales](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme). El paquete no valida CSS personalizado ni accesibilidad.
 
@@ -185,16 +185,16 @@ IDs iguales entre idiomas comparten `fragment/<ID>`, independientemente de slugs
 
 ## Textos propios de la página
 
-Estas strings opcionales están bajo `i18n.locales.<locale>.messages` con textos integrados/respaldo. Pon ejemplos en su objeto. Cambian etiquetas exteriores, no botones del iframe. Solo se muestran chino simplificado / inglés.
+Estas strings opcionales están bajo `i18n.locales.<locale>.messages` con textos integrados/respaldo. Pon ejemplos en su objeto. Cambian etiquetas exteriores, no botones del iframe. Solo se muestran chino tradicional / inglés.
 
-| Campo relativo       | Predeterminado chino simplificado / inglés                                                                                | Estado, función y límites                                                  | Ejemplo                                         |
+| Campo relativo       | Predeterminado chino tradicional / inglés                                                                                 | Estado, función y límites                                                  | Ejemplo                                         |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------- |
-| `blog.comments`      | 评论 / Comments                                                                                                           | Condicional: nombre accesible de zona de artículos, no otro título visible | `"Debate de la entrada"`                        |
-| `fragments.comments` | 评论 / Comments                                                                                                           | Condicional: botón y título de diálogo de fragments                        | `"Participar en el debate"`                     |
-| `fragments.close`    | 关闭 / Close                                                                                                              | Condicional: cierre de diálogo y nombre accesible del cierre de inicio     | `"Cerrar ventana"`                              |
-| `fragments.loading`  | 正在加载评论… / Loading comments…                                                                                         | Condicional: carga de comentarios de fragments                             | `"Cargando debate…"`                            |
-| `fragments.error`    | 评论未能加载，请检查网络或评论配置后重试。 / Unable to load comments. Check your network or comment settings, then retry. | Condicional: fallo de comentarios de fragments                             | `"El debate no está disponible temporalmente."` |
-| `fragments.retry`    | 重试 / Retry                                                                                                              | Condicional: reintento tras fallo de fragments                             | `"Volver a cargar"`                             |
+| `blog.comments`      | 留言 / Comments                                                                                                           | Condicional: nombre accesible de zona de artículos, no otro título visible | `"Debate de la entrada"`                        |
+| `fragments.comments` | 留言 / Comments                                                                                                           | Condicional: botón y título de diálogo de fragments                        | `"Participar en el debate"`                     |
+| `fragments.close`    | 關閉 / Close                                                                                                              | Condicional: cierre de diálogo y nombre accesible del cierre de inicio     | `"Cerrar ventana"`                              |
+| `fragments.loading`  | 正在載入留言… / Loading comments…                                                                                         | Condicional: carga de comentarios de fragments                             | `"Cargando debate…"`                            |
+| `fragments.error`    | 留言未能載入，請檢查網路或留言設定後重試。 / Unable to load comments. Check your network or comment settings, then retry. | Condicional: fallo de comentarios de fragments                             | `"El debate no está disponible temporalmente."` |
+| `fragments.retry`    | 重試 / Retry                                                                                                              | Condicional: reintento tras fallo de fragments                             | `"Volver a cargar"`                             |
 
 Otros textos están en [artículos](/es/blog/config-article/#article-messages) y [Fragments](/es/blog/config-fragments/#fragment-messages). No eligen idioma iframe; lo hace lang.
 

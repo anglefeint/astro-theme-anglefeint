@@ -74,12 +74,12 @@ All are conditional: article comments must be enabled and eligible for output. F
 - **Limits:** Requires mapping 'specific', empty trimmed term and number, and string strict '1'. Otherwise configuration errors occur; changing only the boolean is insufficient. These enabled-mode constraints are skipped when article comments are off, but fragment connection checks still apply.
 - **Example:** Shared settings below. Sharing does not translate comments, merge existing discussions or change fragment associations.
 
-| Article file                         | Actual shared term |
-| ------------------------------------ | ------------------ |
-| src/content/blog/zh/my-first-post.md | my-first-post      |
-| src/content/blog/en/my-first-post.md | my-first-post      |
-| src/content/blog/zh/guides/setup.md  | guides/setup       |
-| src/content/blog/en/other/setup.md   | other/setup        |
+| Article file                              | Actual shared term |
+| ----------------------------------------- | ------------------ |
+| src/content/blog/zh-hant/my-first-post.md | my-first-post      |
+| src/content/blog/en/my-first-post.md      | my-first-post      |
+| src/content/blog/zh-hant/guides/setup.md  | guides/setup       |
+| src/content/blog/en/other/setup.md        | other/setup        |
 
 Association uses the complete slug without its language directory, not article title, canonicalTopic or body. Standard article routes supply articleSlug. Custom BlogPost calls must also supply a nonempty complete slug without surrounding whitespace, empty segments or . / .. segments. This component prop is not a site.config field.
 
@@ -145,7 +145,7 @@ theme: {
 },
 ```
 
-The actual lang default is 'en', not follow-page. The example explicitly uses an empty string to enable page-language mapping: zh becomes zh-CN, zh-hant becomes zh-TW, pt-br becomes pt; other codes pass directly. Giscus determines supported languages. Changing language changes the interface, not discussion identity or posted text. theme.comments is site-wide and is not duplicated under i18n.locales.
+The actual lang default is 'en', not follow-page. The example explicitly uses an empty string to enable page-language mapping: zh-hant becomes zh-TW, pt-br becomes pt; other codes pass directly. Giscus determines supported languages. Changing language changes the interface, not discussion identity or posted text. theme.comments is site-wide and is not duplicated under i18n.locales.
 
 The theme string passes directly to Giscus; common values include 'dark' and 'light'. Giscus owns supported themes and custom CSS URLs; these do not change the outer AI panel. See [official theme guidance](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme). The package does not validate custom CSS content or accessibility.
 
@@ -185,16 +185,16 @@ Multilingual fragments with the same ID share `fragment/<ID>`, independently of 
 
 ## The page's own comment text
 
-These optional string fields sit under `i18n.locales.<locale>.messages`, using built-in language messages and fallback. Put examples in the corresponding object. They change outer labels, not buttons inside the iframe. Only Simplified Chinese / English defaults are shown.
+These optional string fields sit under `i18n.locales.<locale>.messages`, using built-in language messages and fallback. Put examples in the corresponding object. They change outer labels, not buttons inside the iframe. Only Traditional Chinese / English defaults are shown.
 
-| Relative field       | Simplified Chinese / English defaults                                                                                     | Status, purpose and limits                                                                               | Example value                              |
+| Relative field       | Traditional Chinese / English defaults                                                                                    | Status, purpose and limits                                                                               | Example value                              |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `blog.comments`      | 评论 / Comments                                                                                                           | Conditional: accessible name of the article comments region, not another visible heading.                | `"Article discussion"`                     |
-| `fragments.comments` | 评论 / Comments                                                                                                           | Conditional: fragment comment button and dialog title.                                                   | `"Join the discussion"`                    |
-| `fragments.close`    | 关闭 / Close                                                                                                              | Conditional: dialog close button; also the accessible name of the homepage fragment-window close button. | `"Close window"`                           |
-| `fragments.loading`  | 正在加载评论… / Loading comments…                                                                                         | Conditional: fragment comment loading state.                                                             | `"Loading discussion…"`                    |
-| `fragments.error`    | 评论未能加载，请检查网络或评论配置后重试。 / Unable to load comments. Check your network or comment settings, then retry. | Conditional: fragment comment failure message.                                                           | `"Discussion is temporarily unavailable."` |
-| `fragments.retry`    | 重试 / Retry                                                                                                              | Conditional: retry button after fragment comment failure.                                                | `"Reload"`                                 |
+| `blog.comments`      | 留言 / Comments                                                                                                           | Conditional: accessible name of the article comments region, not another visible heading.                | `"Article discussion"`                     |
+| `fragments.comments` | 留言 / Comments                                                                                                           | Conditional: fragment comment button and dialog title.                                                   | `"Join the discussion"`                    |
+| `fragments.close`    | 關閉 / Close                                                                                                              | Conditional: dialog close button; also the accessible name of the homepage fragment-window close button. | `"Close window"`                           |
+| `fragments.loading`  | 正在載入留言… / Loading comments…                                                                                         | Conditional: fragment comment loading state.                                                             | `"Loading discussion…"`                    |
+| `fragments.error`    | 留言未能載入，請檢查網路或留言設定後重試。 / Unable to load comments. Check your network or comment settings, then retry. | Conditional: fragment comment failure message.                                                           | `"Discussion is temporarily unavailable."` |
+| `fragments.retry`    | 重試 / Retry                                                                                                              | Conditional: retry button after fragment comment failure.                                                | `"Reload"`                                 |
 
 Other text appears in the [article reference](/en/blog/config-article/#article-messages) and [Fragments reference](/en/blog/config-fragments/#fragment-messages). These fields do not choose the iframe language; the lang rules above do.
 

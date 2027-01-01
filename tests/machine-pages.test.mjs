@@ -6,7 +6,7 @@ import os from 'node:os';
 import { extractPage } from '../packages/theme/src/machine/content.mjs';
 import { generateMachineReadable } from '../packages/theme/src/machine/generate.mjs';
 
-const locales = ['en', 'zh', 'zh-hant', 'ja', 'ko', 'es', 'pt-br', 'de', 'ru'];
+const locales = ['en', 'zh-hant'];
 function html(locale, route, body, { robots = 'index', extra = '' } = {}) {
   return `<html lang="${locale}"><head><meta name="robots" content="${robots}"><meta name="description" content="Public description"><link rel="canonical" href="https://example.com/project/${locale}/${route}/"></head><body><nav>CHROME</nav>${body}${extra}</body></html>`;
 }
@@ -34,13 +34,13 @@ function feed(locale, number, entries, options) {
 }
 
 test('About exports public bio/contact and the reachable text popup, without runtime/tool config', () => {
-  const result = extractPage(about('zh'), 'https://example.com');
+  const result = extractPage(about('zh-hant'), 'https://example.com');
   assert.equal(result.kind, 'about');
   for (const value of [
-    'Public bio zh',
+    'Public bio zh-hant',
     'Public popup text',
     'Public AI',
-    'https://example.com/project/zh/contact/',
+    'https://example.com/project/zh-hant/contact/',
   ]) {
     assert(result.markdown.includes(value));
   }
@@ -66,7 +66,7 @@ test('About exports public bio/contact and the reachable text popup, without run
   );
 });
 
-test('nine languages merge paginated Fragments once, link to stable IDs and share export cleanup', async () => {
+test('localized Fragments merge across pages, retain stable IDs and share export cleanup', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'anglefeint-pages-'));
   const dir = path.join(root, 'dist');
   const options = {
@@ -97,7 +97,7 @@ test('nine languages merge paginated Fragments once, link to stable IDs and shar
       );
     }
     const result = await generateMachineReadable(options);
-    assert.deepEqual(result, { articles: 0, fragments: 18, about: 9, locales: 9, files: 37 });
+    assert.deepEqual(result, { articles: 0, fragments: 4, about: 2, locales: 2, files: 9 });
     await verifyPageExports(read);
     // Repartitioning leaves the aggregate URL and ID links unchanged.
     await put(
@@ -118,15 +118,13 @@ test('nine languages merge paginated Fragments once, link to stable IDs and shar
       feed('en', 1, fragment('en', 'Second02', '2026-11-12T00:00:00Z'))
     );
     await put('en/about/index.html', about('en', { robots: 'noindex' }));
-    for (const locale of locales.slice(1)) {
-      await rm(path.join(dir, locale), { recursive: true });
-    }
+    await rm(path.join(dir, 'zh-hant'), { recursive: true });
     await generateMachineReadable(options);
     assert(!(await read('en/fragments/index.md')).includes('First001'));
     assert(!(await read('en/about/index.html')).includes('data-anglefeint-machine='));
     await assert.rejects(access(path.join(dir, 'en/about/index.md')));
-    await assert.rejects(access(path.join(dir, 'zh/llms.txt')));
-    assert(!(await read('llms.txt')).includes('/zh/'));
+    await assert.rejects(access(path.join(dir, 'zh-hant/llms.txt')));
+    assert(!(await read('llms.txt')).includes('/zh-hant/'));
     await rm(path.join(dir, 'en/fragments'), { recursive: true });
     assert.deepEqual(await generateMachineReadable(options), {
       articles: 0,

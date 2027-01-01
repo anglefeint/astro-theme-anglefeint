@@ -4,13 +4,13 @@ title: '設定リファレンス：About'
 subtitle: '自己紹介、連絡先、ツールパネル、Hacker ターミナル。'
 description: 'About ページの自己紹介、ツール、エフェクトの設定と既定値を例とともに紹介します。'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 紹介の変更は[ページと機能ガイド](/ja/blog/starter-guide-3-comments-about-and-theme-toggles/)、設定位置・導入は[第1回](/ja/blog/starter-guide-1-configure-your-site/)、他の項目は[総合案内](/ja/blog/config-reference/)へ。
 
-本文は Markdown 記事からは読みません。`src/settings/locales/<code>.ts` の `i18n.locales.<locale>.about`、ページと章見出しは同言語の messages.about に置きます。以下はテーマ既定でデモの個人紹介ではありません。
+本文は Markdown 記事からは読みません。`src/settings/locales/<code>.json` の `i18n.locales.<locale>.about`、ページと章見出しは同言語の messages.about に置きます。以下はテーマ既定でデモの個人紹介ではありません。
 
 <a id="page-enabled"></a>
 
@@ -25,7 +25,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## About の内容とツール
 
-表の接頭辞は **`i18n.locales.<locale>.about.`** です。例：sections.who は i18n.locales.ja.about.sections.who。型はマージ前の任意上書きで、省略は言語補完と既定値で補います。現在 zh / en は同じ英語プレースホルダーを使うため同値です。他言語には独自翻訳もあり、英語の既定から推測しないでください。
+表の接頭辞は **`i18n.locales.<locale>.about.`** です。例：sections.who は i18n.locales.ja.about.sections.who。型はマージ前の任意上書きで、省略は言語補完と既定値で補います。現在 zh-hant / en は同じ英語プレースホルダーを使うため同値です。他言語には独自翻訳もあり、英語の既定から推測しないでください。
 
 共通の長さ・URL 検証はないため、用途に合う短文・有効メール・リンクを指定します。配列は string[]、項目別マージでなく全置換です。空文字は汎用停止でなく各行に従います。例は各項目の値で対応階層に入れます。
 
@@ -33,7 +33,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ### 本文
 
-| 項目                   | 型       | zh / en 既定値                                                                                       | 状態・役割・制約                                            | 例                                                                      |
+| 項目                   | 型       | zh-hant / en 既定値                                                                                  | 状態・役割・制約                                            | 例                                                                      |
 | ---------------------- | -------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `metaLine`             | string   | `"$ profile booted \| mode: builder"`                                                                | 有効。見出し上の状態行で、空ならこの行を隠す。              | `"profile ready"`                                                       |
 | `sections.who`         | string   | `"Write a short introduction about yourself, your background, and your primary focus areas."`        | 有効。Who 本文で章見出しは変えない。                        | `"私はフロントエンド開発者です。"`                                      |
@@ -47,7 +47,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ### 連絡先
 
-| 項目                  | 型     | zh / en 既定値                  | 状態・役割・制約                                                                                      | 例                              |
+| 項目                  | 型     | zh-hant / en 既定値             | 状態・役割・制約                                                                                      | 例                              |
 | --------------------- | ------ | ------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------- |
 | `contact.email`       | string | `"you@example.com"`             | 条件付き。trim 後空ならメールと contactEmailLead は非表示。リンクは元文字列なので前後空白を入れない。 | `"hello@example.com"`           |
 | `contact.githubUrl`   | string | `"https://github.com/yourname"` | 有効。social.links と独立。空でも全リンクを自動非表示にしない。完全 HTTPS 推奨。                      | `"https://github.com/yourname"` |
@@ -57,7 +57,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ### ツール入口
 
-| 項目                 | 型     | zh / en 既定値         | 状態・役割・制約                                                                   | 例                 |
+| 項目                 | 型     | zh-hant / en 既定値    | 状態・役割・制約                                                                   | 例                 |
 | -------------------- | ------ | ---------------------- | ---------------------------------------------------------------------------------- | ------------------ |
 | `sidebar.dlData`     | string | `"DL Data"`            | 有効。側欄 DL Data ボタンとアクセシブル名。改名で動作は変わらない。                | `"データパネル"`   |
 | `sidebar.ai`         | string | `"AI"`                 | 有効。側欄 AI ボタンと名前。                                                       | `"私のツール構成"` |
@@ -69,22 +69,22 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ### 共通文面
 
-| 項目                        | 型     | zh / en 既定値    | 状態・役割・制約                                                                     | 例                       |
-| --------------------------- | ------ | ----------------- | ------------------------------------------------------------------------------------ | ------------------------ |
-| `labels.modalOutput`        | string | `"Output"`        | 開いた後のタイトルには未使用。初期 HTML 仮値のみで、各 modals.title に上書きされる。 | `"出力"`                 |
-| `labels.modalClose`         | string | `"Close"`         | 有効。ツールと本文ウィンドウを閉じる名前。機能停止ではない。                         | `"閉じる"`               |
-| `labels.responseOutput`     | string | `"Output"`        | 有効。本文上の OUTPUT ラベル。                                                       | `"OUTPUT"`               |
-| `labels.contactEmailLead`   | string | `"Reach me via"`  | 条件付き。メールが非空の場合の前文。                                                 | `"メール："`             |
-| `labels.contactConnectLead` | string | `"or connect on"` | 有効。メール空でも常に連絡リンク前に表示するので文の接続に注意。                     | `"こちらもご覧ください"` |
-| `labels.backToTop`          | string | `"Back to top"`   | 条件付き。トップへ戻るヒント・名前。表示閾値は変えない。                             | `"ページの先頭へ"`       |
-| `labels.quickAccess`        | string | `"Quick access"`  | 有効。側欄ツールナビのアクセシブル名。                                               | `"クイックツール"`       |
-| `labels.contactEmailLabel`  | string | `"email"`         | 条件付き。メール非空時の可視文字でメールアドレスではない。                           | `"メールを送る"`         |
+| 項目                        | 型     | zh-hant / en 既定値 | 状態・役割・制約                                                                     | 例                       |
+| --------------------------- | ------ | ------------------- | ------------------------------------------------------------------------------------ | ------------------------ |
+| `labels.modalOutput`        | string | `"Output"`          | 開いた後のタイトルには未使用。初期 HTML 仮値のみで、各 modals.title に上書きされる。 | `"出力"`                 |
+| `labels.modalClose`         | string | `"Close"`           | 有効。ツールと本文ウィンドウを閉じる名前。機能停止ではない。                         | `"閉じる"`               |
+| `labels.responseOutput`     | string | `"Output"`          | 有効。本文上の OUTPUT ラベル。                                                       | `"OUTPUT"`               |
+| `labels.contactEmailLead`   | string | `"Reach me via"`    | 条件付き。メールが非空の場合の前文。                                                 | `"メール："`             |
+| `labels.contactConnectLead` | string | `"or connect on"`   | 有効。メール空でも常に連絡リンク前に表示するので文の接続に注意。                     | `"こちらもご覧ください"` |
+| `labels.backToTop`          | string | `"Back to top"`     | 条件付き。トップへ戻るヒント・名前。表示閾値は変えない。                             | `"ページの先頭へ"`       |
+| `labels.quickAccess`        | string | `"Quick access"`    | 有効。側欄ツールナビのアクセシブル名。                                               | `"クイックツール"`       |
+| `labels.contactEmailLabel`  | string | `"email"`           | 条件付き。メール非空時の可視文字でメールアドレスではない。                           | `"メールを送る"`         |
 
 <a id="modal-fields"></a>
 
 ### ツールダイアログ
 
-| 項目                          | 型       | zh / en 既定値                                    | 状態・役割・制約                                                         | 例                                          |
+| 項目                          | 型       | zh-hant / en 既定値                               | 状態・役割・制約                                                         | 例                                          |
 | ----------------------------- | -------- | ------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------- |
 | `modals.ai.title`             | string   | `"AI"`                                            | 条件付き。AI テキストパネルのタイトル。                                  | `"ツールとワークフロー"`                    |
 | `modals.ai.lines`             | string[] | [配列の既定値](#array-defaults)： modals.ai.lines | 条件付き。改行接続の静的テキストで AI 要求なし。[] でも空 pre を開ける。 | `["~ $ tools --list","Astro / TypeScript"]` |
@@ -98,7 +98,7 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ### 効果
 
-| 項目                       | 型     | zh / en 既定値       | 状態・役割・制約                                     | 例                                     |
+| 項目                       | 型     | zh-hant / en 既定値  | 状態・役割・制約                                     | 例                                     |
 | -------------------------- | ------ | -------------------- | ---------------------------------------------------- | -------------------------------------- |
 | `effects.scrollToasts.p30` | string | `"context parsed"`   | 条件付き。スクロール30%案内。空は context parsed。   | `"ここまで読みました"`                 |
 | `effects.scrollToasts.p60` | string | `"inference stable"` | 条件付き。スクロール60%案内。空は inference stable。 | `"さらに探す"`                         |
@@ -120,7 +120,7 @@ AI の model・latency は静的表示です。実際の情報に変えるかデ
 
 ### 2配列の既定値
 
-以下は zh / en の正確な全配列で、順序と空行も意味を持ちます。例の配列指定は全要素を置換します。
+以下は zh-hant / en の正確な全配列で、順序と空行も意味を持ちます。例の配列指定は全要素を置換します。
 
 **sections.ethos**
 
@@ -155,37 +155,37 @@ AI の model・latency は静的表示です。実際の情報に変えるかデ
 
 ## ページタイトルと共通控件の文面
 
-`i18n.locales.<locale>.messages` に指定し about 内ではありません。任意 string、内蔵現在言語と補完を使います。表は簡体中国語／英語の実既定値。文面の変更では機能・章 ID を変えません。
+`i18n.locales.<locale>.messages` に指定し about 内ではありません。任意 string、内蔵現在言語と補完を使います。表は繁体中国語／英語の実既定値。文面の変更では機能・章 ID を変えません。
 
 ### messages.about
 
-| 項目                | 簡体中国語 / 英語既定値                                                                                 | 役割と制約                                                                  | 例                             |
-| ------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------ |
-| `about.title`       | About — Hacker Ethos / About — Hacker Ethos                                                             | 条件付き：ページ、h1、ウィンドウ、仮想 about.md の見出し。                  | `"私について"`                 |
-| `about.description` | 我是谁、我在做什么，以及背后的黑客精神。 / Who I am, what I build, and the hacker ethos behind my work. | 条件付き：メタ説明。本文見出しの下に紹介を自動追加しない。                  | `"経歴、仕事、関心について。"` |
-| `about.who`         | 我是谁 / Who I Am                                                                                       | 条件付き：Who 見出し・目次。本文やアンカーは変えない。                      | `"自己紹介"`                   |
-| `about.what`        | 我在构建什么 / What I Build                                                                             | 条件付き：What 見出し・目次。                                               | `"取り組んでいること"`         |
-| `about.ethos`       | 黑客精神 / Hacker Ethos                                                                                 | 条件付き：Ethos 見出し・目次。                                              | `"大切にしていること"`         |
-| `about.now`         | 现在 / Now                                                                                              | 条件付き：Now 見出し・目次。                                                | `"最近の活動"`                 |
-| `about.contact`     | 联系 / Contact                                                                                          | 条件付き：Contact 見出し・目次。アンカーは contact のまま。                 | `"連絡先"`                     |
-| `about.regenerate`  | 重播扫描 / Replay scan                                                                                  | 条件付き：スキャンボタンの文面・ヒント・名前。視覚だけで AI・本文生成なし。 | `"再スキャン"`                 |
+| 項目                | 繁体中国語 / 英語既定値                                                                               | 役割と制約                                                                  | 例                             |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------ |
+| `about.title`       | About — Hacker Ethos / About — Hacker Ethos                                                           | 条件付き：ページ、h1、ウィンドウ、仮想 about.md の見出し。                  | `"私について"`                 |
+| `about.description` | 我是誰、我打造什麼，以及我的工作理念。 / Who I am, what I build, and the hacker ethos behind my work. | 条件付き：メタ説明。本文見出しの下に紹介を自動追加しない。                  | `"経歴、仕事、関心について。"` |
+| `about.who`         | 我是誰 / Who I Am                                                                                     | 条件付き：Who 見出し・目次。本文やアンカーは変えない。                      | `"自己紹介"`                   |
+| `about.what`        | 我打造什麼 / What I Build                                                                             | 条件付き：What 見出し・目次。                                               | `"取り組んでいること"`         |
+| `about.ethos`       | 黑客精神 / Hacker Ethos                                                                               | 条件付き：Ethos 見出し・目次。                                              | `"大切にしていること"`         |
+| `about.now`         | 近況 / Now                                                                                            | 条件付き：Now 見出し・目次。                                                | `"最近の活動"`                 |
+| `about.contact`     | 聯絡 / Contact                                                                                        | 条件付き：Contact 見出し・目次。アンカーは contact のまま。                 | `"連絡先"`                     |
+| `about.regenerate`  | 重新掃描 / Replay scan                                                                                | 条件付き：スキャンボタンの文面・ヒント・名前。視覚だけで AI・本文生成なし。 | `"再スキャン"`                 |
 
 ### messages.windowControls
 
-| 項目                        | 簡体中国語 / 英語既定値     | 役割と制約                                             | 例           |
+| 項目                        | 繁体中国語 / 英語既定値     | 役割と制約                                             | 例           |
 | --------------------------- | --------------------------- | ------------------------------------------------------ | ------------ |
-| `windowControls.collapse`   | 折叠内容 / Collapse content | 条件付き：本文最小化・ツール折畳みの文面。             | `"最小化"`   |
+| `windowControls.collapse`   | 摺疊內容 / Collapse content | 条件付き：本文最小化・ツール折畳みの文面。             | `"最小化"`   |
 | `windowControls.expand`     | 放大窗口 / Expand window    | 条件付き：ツール拡大。本文の全画面は fullscreen。      | `"拡大"`     |
-| `windowControls.restore`    | 还原窗口 / Restore window   | 条件付き：ウィンドウ復元と再表示の文面。               | `"元に戻す"` |
-| `windowControls.fullscreen` | 全屏阅读 / Full screen      | 条件付き：本文ブラウザー全画面の文面。権限は変えない。 | `"全画面"`   |
+| `windowControls.restore`    | 還原視窗 / Restore window   | 条件付き：ウィンドウ復元と再表示の文面。               | `"元に戻す"` |
+| `windowControls.fullscreen` | 全螢幕閱讀 / Full screen    | 条件付き：本文ブラウザー全画面の文面。権限は変えない。 | `"全画面"`   |
 
 ### messages.scriptFolders
 
-| 項目                      | 簡体中国語 / 英語既定値                                                                                      | 役割と制約                                                                 | 例                                                   |
+| 項目                      | 繁体中国語 / 英語既定値                                                                                      | 役割と制約                                                                 | 例                                                   |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `scriptFolders.copyTitle` | 复制文章标题 / Copy article title                                                                            | 条件付き：All Scripts の記事タイトルコピー名・ヒント。全文コピーではない。 | `"タイトルをコピー"`                                 |
-| `scriptFolders.copied`    | 标题已复制。 / Title copied.                                                                                 | 条件付き：コピー成功状態。                                                 | `"タイトルをコピーしました"`                         |
-| `scriptFolders.failed`    | 无法自动复制，已选中完整标题，请手动复制。 / Copy unavailable. The full title is selected; copy it manually. | 条件付き：コピー失敗。空なら script で英語へ戻る場合がある。               | `"コピーできませんでした。手動でコピーしてください"` |
+| `scriptFolders.copyTitle` | 複製文章標題 / Copy article title                                                                            | 条件付き：All Scripts の記事タイトルコピー名・ヒント。全文コピーではない。 | `"タイトルをコピー"`                                 |
+| `scriptFolders.copied`    | 標題已複製。 / Title copied.                                                                                 | 条件付き：コピー成功状態。                                                 | `"タイトルをコピーしました"`                         |
+| `scriptFolders.failed`    | 無法自動複製，已選取完整標題，請手動複製。 / Copy unavailable. The full title is selected; copy it manually. | 条件付き：コピー失敗。空なら script で英語へ戻る場合がある。               | `"コピーできませんでした。手動でコピーしてください"` |
 
 <a id="example"></a>
 
@@ -227,13 +227,13 @@ i18n: {
 },
 ```
 
-補完チェーンを低優先から高優先へ再帰マージし、現在言語が参照言語を上書き、最後に基礎 About で補います。配列は全置換、undefined は既存を変えません。zh だけでは全言語は変わりません。[多言語ガイド](/ja/blog/starter-guide-languages/)へ。
+補完チェーンを低優先から高優先へ再帰マージし、現在言語が参照言語を上書き、最後に基礎 About で補います。配列は全置換、undefined は既存を変えません。zh-hant だけでは全言語は変わりません。[多言語ガイド](/ja/blog/starter-guide-languages/)へ。
 
 <a id="boundaries"></a>
 
 ## 関連設定と未提供機能
 
-- **ナビと目次：** `i18n.locales.<locale>.messages.nav.about` は共通 About とウィンドウ再表示入口。string、簡体中国語既定「关于」／英語既定「About」、例「私について」。messages.blog.toc は About 目次の見出し・名前で、簡体中国語既定「文章目录」／英語既定「On this page」、例「このページの目次」。記事にも適用します。[記事文面](/ja/blog/config-article/#article-messages)へ。
+- **ナビと目次：** `i18n.locales.<locale>.messages.nav.about` は共通 About とウィンドウ再表示入口。string、繁体中国語既定「關於」／英語既定「About」、例「私について」。messages.blog.toc は About 目次の見出し・名前で、繁体中国語既定「本頁目錄」／英語既定「On this page」、例「このページの目次」。記事にも適用します。[記事文面](/ja/blog/config-article/#article-messages)へ。
 - **完全 Decoder：** theme.enableDecoderPage は boolean、既定 true。`theme: { enableDecoderPage: false }` は独立ページと完全ツールへのリンクを止め、About 内蔵フォームは止めません。現在の内部文面は messages.decoder・messages.decoderPage です。[Decoder](/ja/blog/config-decoder/)へ。
 - **ターミナル：** messages.terminal は共通文面です。範囲を限った仮想ファイルシステムで、設定では本機実行を許可できません。16項目、置換、未使用状態は[ターミナル辞書](/ja/blog/config-terminal/)へ。
 - **ウィンドウと効果：** About 専用サイズ、初期閉鎖、本文フェード、ツール非表示、目次順、Oracle 改名・独立停止はありません。状態は runtime とローカル保存で管理します。JS なしでも本文は読めますがツールは保証しません。本文は最初から可視で observer 待ちではありません。動き軽減は runtime が扱い、新スイッチではありません。

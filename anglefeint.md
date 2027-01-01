@@ -1,39 +1,39 @@
-# Anglefeint 架构地图
+# Anglefeint 架構地圖
 
-[English](docs/ARCHITECTURE.md) · [配置指南](translations/docs/CONFIGURATION.zh-CN.md) · [视觉设计](docs/VISUAL_SYSTEMS.md) · [发布流程](docs/MAINTAINER_WORKFLOW.md)
+[English](docs/ARCHITECTURE.md) · [配置指南](translations/docs/CONFIGURATION.zh-Hant.md) · [視覺設計](docs/VISUAL_SYSTEMS.md) · [發佈流程](docs/MAINTAINER_WORKFLOW.md)
 
-## 从需求找到代码
+## 從需求找到代碼
 
-| 需求           | 入口                                                                             | 继续追踪                                                                                                                                                                     |
+| 需求           | 入口                                                                             | 繼續追蹤                                                                                                                                                                     |
 | -------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 站点配置       | [统一入口](src/site.config.ts)、[输入类型](packages/theme/src/project/schema.ts) | [默认值与合并](packages/theme/src/project/defaults.ts) → [运行配置](packages/theme/src/project/config/)                                                                      |
-| 路由与多语言   | [集成](packages/theme/src/integration.mjs)                                       | [语言运行时](packages/theme/src/project/i18n/runtime.ts)、[标准路由](packages/theme/src/routes/)、[页面元信息](packages/theme/src/components/BaseHead.astro)                 |
-| 写作与发布     | [内容集合](packages/theme/src/content-schema.ts)                                 | [文章路径](packages/theme/src/utils/article-paths.ts)、[评论](packages/theme/src/utils/comments.ts)、[封面](docs/BLOG_COVER_ASSETS.md)、[分享图](packages/theme/src/social/) |
-| DL Data        | [专题展开](packages/theme/src/project/dl-topics.mjs)                             | [终端](packages/theme/src/scripts/data-terminal/)、[数据及阅读器](translations/docs/DL_DATA.zh-CN.md)                                                                        |
-| 视觉和交互     | [布局](packages/theme/src/layouts/)                                              | [组件](packages/theme/src/components/)、[特效](docs/REUSABLE_EFFECTS.md)、[页面脚本](packages/theme/src/scripts/)                                                            |
-| Starter 与升级 | [分发清单](scripts/starter-manifest.mjs)                                         | [项目命令](scripts/starter-package.mjs)、[脚手架](packages/theme/src/scaffold/)、[升级器](packages/theme/src/upgrade/)、[包管理器](packages/theme/src/package-manager/)      |
+| 站點配置       | [統一入口](src/site.config.ts)、[輸入類型](packages/theme/src/project/schema.ts) | [默認值與合併](packages/theme/src/project/defaults.ts) → [運行配置](packages/theme/src/project/config/)                                                                      |
+| 路由與多語言   | [集成](packages/theme/src/integration.mjs)                                       | [語言運行時](packages/theme/src/project/i18n/runtime.ts)、[標準路由](packages/theme/src/routes/)、[頁面元信息](packages/theme/src/components/BaseHead.astro)                 |
+| 寫作與發佈     | [內容集合](packages/theme/src/content-schema.ts)                                 | [文章路徑](packages/theme/src/utils/article-paths.ts)、[評論](packages/theme/src/utils/comments.ts)、[封面](docs/BLOG_COVER_ASSETS.md)、[分享圖](packages/theme/src/social/) |
+| DL Data        | [專題展開](packages/theme/src/project/dl-topics.mjs)                             | [終端](packages/theme/src/scripts/data-terminal/)、[數據及閱讀器](translations/docs/DL_DATA.zh-Hant.md)                                                                      |
+| 視覺和交互     | [佈局](packages/theme/src/layouts/)                                              | [組件](packages/theme/src/components/)、[特效](docs/REUSABLE_EFFECTS.md)、[頁面腳本](packages/theme/src/scripts/)                                                            |
+| Starter 與升級 | [分發清單](scripts/starter-manifest.mjs)                                         | [項目命令](scripts/starter-package.mjs)、[腳手架](packages/theme/src/scaffold/)、[升級器](packages/theme/src/upgrade/)、[包管理器](packages/theme/src/package-manager/)      |
 
-## 配置归属
+## 配置歸屬
 
-演示站和个人博客共用 [Astro 集成](astro.config.mjs)和[内容注册](src/content.config.ts)。演示站有自己的设置，Starter 按清单接收[独立模板](scripts/starter-templates/settings/)和[组装入口](scripts/starter-templates/site.config.ts.template)。
+演示站和個人博客共用 [Astro 集成](astro.config.mjs)和[內容註冊](src/content.config.ts)。演示站有自己的設置，Starter 按清單接收[獨立模板](scripts/starter-templates/settings/)和[組裝入口](scripts/starter-templates/site.config.ts.template)。
 
-`src/site.config.ts` 汇总站点覆盖项。每次调用 `defineThemeConfig` 都会复制包默认配置，再合并用户设置。对象按字段合并，数组整体替换。域名异常时核对[环境变量](packages/theme/src/project/site-url.mjs)。
+`src/site.config.ts` 彙總站點覆蓋項。每次調用 `defineThemeConfig` 都會複製包默認配置，再合併用戶設置。對象按字段合併，數組整體替換。域名異常時核對[環境變量](packages/theme/src/project/site-url.mjs)。
 
-[Node 工具](packages/theme/src/scaffold/project-config.mjs)在模块初始化时通过 `jiti.import()` 读取一次 `defaults.ts`。每次读取用户配置都重新加载，确保命令行能看到最新修改。预渲染代码直接使用已解析的字段，避免打包后仍按源码相对路径查找配置。
+[Node 工具](packages/theme/src/scaffold/project-config.mjs)在模塊初始化時通過 `jiti.import()` 讀取一次 `defaults.ts`。每次讀取用戶配置都重新加載，確保命令行能看到最新修改。預渲染代碼直接使用已解析的字段，避免打包後仍按源碼相對路徑查找配置。
 
-博客和标签列表直接从[主题配置](packages/theme/src/project/config/theme.ts)读取经过[校验](packages/theme/src/utils/blog-pagination.ts)的 `THEME.blogPageSize`。演示站单独设置每页数量，Starter 沿用包默认值。首页和碎片独立控制。
+博客和標籤列表直接從[主題配置](packages/theme/src/project/config/theme.ts)讀取經過[校驗](packages/theme/src/utils/blog-pagination.ts)的 `THEME.blogPageSize`。演示站單獨設置每頁數量，Starter 沿用包默認值。首頁和碎片獨立控制。
 
-## 路由与内容
+## 路由與內容
 
-主题包注入标准页面并拒绝自定义路由冲突。默认语言的首页前缀只影响首页。页面、构建和命令行共用[语言与首页规则](packages/theme/src/project/i18n/home.mjs)。默认语言始终启用，缺少对应条目时自动补入。语言菜单可以回退，SEO 只声明确实存在的译文。
+主題包注入標準頁面並拒絕自定義路由衝突。默認語言的首頁前綴隻影響首頁。頁面、構建和命令行共用[語言與首頁規則](packages/theme/src/project/i18n/home.mjs)。默認語言始終啟用，缺少對應條目時自動補入。語言菜單可以回退，SEO 只聲明確實存在的譯文。
 
-文章通过 slug 关联译文，碎片通过 ID 关联译文。同一语言内 ID 必须唯一。单条详情地址不随分页变化。关闭搜索或设置未来日期都不能隐藏内容。
+文章通過 slug 關聯譯文，碎片通過 ID 關聯譯文。同一語言內 ID 必須唯一。單條詳情地址不隨分頁變化。關閉搜索或設置未來日期都不能隱藏內容。
 
-首页碎片的[预览提取](packages/theme/src/utils/fragment-preview.ts)和[分批规则](packages/theme/src/utils/fragment-preview-pagination.js)独立于完整列表。[首批内容](packages/theme/src/components/FragmentSignal.astro)直接渲染，[后续翻页](packages/theme/src/scripts/fragment-signal-pages.js)按需加载。关闭 JavaScript 仍应能进入完整列表。
+首頁碎片的[預覽提取](packages/theme/src/utils/fragment-preview.ts)和[分批規則](packages/theme/src/utils/fragment-preview-pagination.js)獨立於完整列表。[首批內容](packages/theme/src/components/FragmentSignal.astro)直接渲染，[後續翻頁](packages/theme/src/scripts/fragment-signal-pages.js)按需加載。關閉 JavaScript 仍應能進入完整列表。
 
-## 构建与升级
+## 構建與升級
 
-- 文章和碎片将 `THEME.footer.showCredits` 传给[分享图文件名计算](packages/theme/src/social/model.mjs)和[渲染器](packages/theme/src/social/render.mjs)，确保署名变化时图片地址同步更新。
-- [搜索](packages/theme/src/search.mjs)按语言生成 Pagefind 索引，供页头、终端和 WebMCP 共用。使用公开的 `getFiles` 获取内容，等待写入完成再读清单，避免旧交接方式造成文件缺失。
-- [机器阅读导出](packages/theme/src/machine/)独立于搜索，清理时保留用户文件。核对[诊断](packages/theme/src/diagnostics/ai/)、[响应头](packages/theme/src/hosting/)和[站点地图](packages/theme/src/sitemap.mjs)。订阅、分享和规范地址使用同一站点来源。部署需包含隐藏目录。
-- 上游分发工作区可重建，个人站点由用户维护。创建文件时避免覆盖。[DL Data 官方专题](translations/docs/CONFIGURATION.zh-CN.md#dl-data-导入)从主题包导入，个人专题保留在本地。升级保留文章、配置、页面和资源。中断恢复见[升级指南](UPGRADING.md)，发布见[发布工具](docs/RELEASE_TOOLS.md)。
+- 文章和碎片將 `THEME.footer.showCredits` 傳給[分享圖文件名計算](packages/theme/src/social/model.mjs)和[渲染器](packages/theme/src/social/render.mjs)，確保署名變化時圖片地址同步更新。
+- [搜索](packages/theme/src/search.mjs)按語言生成 Pagefind 索引，供頁頭、終端和 WebMCP 共用。使用公開的 `getFiles` 獲取內容，等待寫入完成再讀清單，避免舊交接方式造成文件缺失。
+- [機器閱讀導出](packages/theme/src/machine/)獨立於搜索，清理時保留用戶文件。核對[診斷](packages/theme/src/diagnostics/ai/)、[響應頭](packages/theme/src/hosting/)和[站點地圖](packages/theme/src/sitemap.mjs)。訂閱、分享和規範地址使用同一站點來源。部署需包含隱藏目錄。
+- 上游分發工作區可重建，個人站點由用戶維護。創建文件時避免覆蓋。[DL Data 官方專題](translations/docs/CONFIGURATION.zh-Hant.md#dl-data-導入)從主題包導入，個人專題保留在本地。升級保留文章、配置、頁面和資源。中斷恢復見[升級指南](UPGRADING.md)，發佈見[發佈工具](docs/RELEASE_TOOLS.md)。

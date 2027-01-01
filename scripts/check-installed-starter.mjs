@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 
+import { loadProjectLocales } from '../packages/theme/src/scaffold/project-config.mjs';
 import { inspectIntegrationProject } from '../packages/theme/src/upgrade/compatibility.mjs';
 import { execFile } from 'node:child_process';
 import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -7,8 +8,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { buildStarterPackage } from './starter-package.mjs';
+import { cleanupUnexpectedStarterContent } from '../tools/maintainer/starter-files.mjs';
 import {
-  RETIRED_STARTER_FILES,
+  STARTER_CONTENT_LOCALES,
   STARTER_MANAGED_FILES,
   starterSourcePath,
 } from './starter-manifest.mjs';
@@ -56,10 +58,13 @@ function read(file) {
   return readFile(path.join(project, file), 'utf8');
 }
 function config(overrides) {
+  const i18n = overrides.i18n ?? {
+    locales: Object.fromEntries(STARTER_CONTENT_LOCALES.map((code) => [code, {}])),
+  };
   return `import { defineThemeConfig } from '@anglefeint/astro-theme/config';
 export { normalizeI18nConfig } from '@anglefeint/astro-theme/config';
 export { DEFAULT_ABOUT_CONFIG } from '@anglefeint/astro-theme/config';
-export const THEME_CONFIG = defineThemeConfig(${JSON.stringify(overrides)});`;
+export const THEME_CONFIG = defineThemeConfig(${JSON.stringify({ ...overrides, i18n })});`;
 }
 function setConfig(overrides) {
   return writeFile(path.join(project, 'src/site.config.ts'), config(overrides));
@@ -70,9 +75,7 @@ try {
   await run('git', ['archive', '--format=tar', `--output=${archive}`, 'starter'], root);
   await run('tar', ['-xf', archive, '-C', project]);
 
-  for (const file of RETIRED_STARTER_FILES) {
-    await rm(path.join(project, file), { force: true });
-  }
+  await cleanupUnexpectedStarterContent(project);
   for (const file of STARTER_MANAGED_FILES) {
     await mkdir(path.dirname(path.join(project, file)), { recursive: true });
     await cp(path.join(root, starterSourcePath(file)), path.join(project, file));
@@ -114,15 +117,19 @@ try {
     false
   );
   assert.equal((await inspectIntegrationProject(project)).anglefeint.projectSchema, 1);
+  const published = await loadProjectLocales(project);
   if (smokeBuild) {
     console.log('Building the unmodified starter with the packed theme...');
     await npm(['run', 'check:no-build']);
     await npm(['run', 'build']);
-    for (const page of ['index', 'en/index', 'en/blog/index', 'zh/index']) {
+    for (const page of [
+      'index',
+      ...published.flatMap((code) => [code + '/index', code + '/blog/index']),
+    ]) {
       assert.match(await read('dist/' + page + '.html'), /<html\b/i);
     }
   } else {
-    await checkScaffolding();
+    await checkScaffolding(published);
   }
   console.log('Installed starter validation passed.');
 } catch (error) {
@@ -133,31 +140,36 @@ try {
   await rm(temp, { recursive: true, force: true });
 }
 
-async function checkScaffolding() {
+async function checkScaffolding(published) {
+  const [first] = published;
   const oldConfig = await read('src/site.config.ts');
   await npm(['exec', '--', 'astro-theme', 'prepare-covers']);
   await npm(['run', 'new-fragment']);
-  const fragmentFiles = await readdir(path.join(project, 'src/content/fragments/en'));
+  const fragmentFiles = await readdir(path.join(project, 'src/content/fragments', first));
   assert.equal(fragmentFiles.length, 1);
-  const fragmentBefore = await read(`src/content/fragments/en/${fragmentFiles[0]}`);
+  const fragmentBefore = await read(`src/content/fragments/${first}/${fragmentFiles[0]}`);
   assert.match(fragmentBefore, /^id: '[A-Za-z0-9]{8}'$/m);
-  for (const locale of ['es', 'ja', 'ko', 'zh', 'pt-br', 'de', 'ru', 'zh-hant']) {
+  for (const locale of published.filter((code) => code !== first)) {
     assert.equal((await readdir(path.join(project, 'src/content/fragments', locale))).length, 1);
     assert.equal(await read(`src/content/fragments/${locale}/${fragmentFiles[0]}`), fragmentBefore);
   }
-  await npm(['run', 'new-fragment', '--', '--locales', 'en,zh']);
-  assert.equal((await readdir(path.join(project, 'src/content/fragments/en'))).length, 2);
-  assert.equal((await readdir(path.join(project, 'src/content/fragments/zh'))).length, 2);
-  assert.equal(await read(`src/content/fragments/en/${fragmentFiles[0]}`), fragmentBefore);
+  await npm(['run', 'new-fragment', '--', '--locales', 'en,zh-hant']);
+  for (const code of ['en', 'zh-hant']) {
+    assert.equal(
+      (await readdir(path.join(project, 'src/content/fragments', code))).length,
+      published.includes(code) ? 2 : 1
+    );
+  }
+  assert.equal(await read(`src/content/fragments/${first}/${fragmentFiles[0]}`), fragmentBefore);
   await npm(['run', 'new-post', '--', '--help']);
   await npm(['run', 'new-page', '--', '--help']);
   await npm(['run', 'new-post', '--', 'installed-default']);
-  for (const locale of ['en', 'es', 'ja', 'ko', 'zh', 'pt-br', 'de', 'ru', 'zh-hant']) {
+  for (const locale of published) {
     assert.match(await read(`src/content/blog/${locale}/installed-default.md`), /pubDate:/);
   }
-  const before = await read('src/content/blog/en/installed-default.md');
+  const before = await read(`src/content/blog/${first}/installed-default.md`);
   await npm(['run', 'new-post', '--', 'installed-default']);
-  assert.equal(await read('src/content/blog/en/installed-default.md'), before);
+  assert.equal(await read(`src/content/blog/${first}/installed-default.md`), before);
   await npm(['run', 'new-page', '--', 'installed-page', '--theme', 'ai']);
   const pageBefore = await read('src/pages/[lang]/installed-page.astro');
   await assert.rejects(npm(['run', 'new-page', '--', 'installed-page', '--theme', 'ai']));
@@ -168,16 +180,7 @@ async function checkScaffolding() {
     i18n: {
       defaultLocale: 'fr',
       locales: {
-        en: { meta: { enabled: false } },
-        es: { meta: { enabled: false } },
-        'pt-br': { meta: { enabled: false } },
-        de: { meta: { enabled: false } },
-        ru: { meta: { enabled: false } },
-        'zh-hant': { meta: { enabled: false } },
-        ja: { meta: { enabled: false } },
-        ko: { meta: { enabled: false } },
-        zh: { meta: { enabled: false } },
-        fr: { meta: { label: 'French', enabled: false } },
+        fr: { meta: { label: 'French' } },
       },
     },
   });
@@ -206,11 +209,11 @@ async function checkScaffolding() {
   await prepareBuildFixtures();
   await checkLocales();
   await checkDisabledFeatures();
-  await checkMusicAndFragments(fragmentFiles, fragmentBefore);
+  await checkMusicAndFragments(first, fragmentFiles, fragmentBefore);
 }
 
 async function prepareBuildFixtures() {
-  await npm(['run', 'new-post', '--', 'partial-translation', '--locales', 'zh']);
+  await npm(['run', 'new-post', '--', 'partial-translation', '--locales', 'zh-hant']);
   for (const [slug, locales] of articleAlternateFixtures) {
     await npm(['run', 'new-post', '--', slug, '--locales', locales.join(',')]);
   }
@@ -265,7 +268,7 @@ async function prepareBuildFixtures() {
   }
 }
 async function checkLocales() {
-  for (const locale of ['en', 'zh', 'pt-br', 'de', 'ru', 'zh-hant']) {
+  for (const locale of ['en', 'pt-br', 'de', 'ru', 'zh-hant']) {
     const creditedImages = new Map();
     for (const mode of ['always', 'never']) {
       const checkCards = locale === 'en' && mode === 'always';
@@ -319,7 +322,7 @@ async function checkDisabledFeatures() {
     /data-anglefeint-search/
   );
 }
-async function checkMusicAndFragments(fragmentFiles, fragmentBefore) {
+async function checkMusicAndFragments(first, fragmentFiles, fragmentBefore) {
   await setConfig({
     theme: {
       socialImage: { enabled: false },
@@ -340,8 +343,8 @@ async function checkMusicAndFragments(fragmentFiles, fragmentBefore) {
   assert.ok(fragmentsHtml.includes(`href="/en/fragments/${fragmentId}/"`));
   assert.doesNotMatch(fragmentsHtml, /data-fragment-comments/);
   assert.match(await read('dist/en/index.html'), /href="\/en\/fragments\/"/);
-  assert.equal(await read(`src/content/fragments/en/${fragmentFiles[0]}`), fragmentBefore);
-  for (const route of ['en', 'zh', 'en/blog', 'en/about']) {
+  assert.equal(await read(`src/content/fragments/${first}/${fragmentFiles[0]}`), fragmentBefore);
+  for (const route of ['en', 'zh-hant', 'en/blog', 'en/about']) {
     const html = await read(`dist/${route}/index.html`);
     assert.match(html, /Install test/);
     const deck = html.match(/<aside\b[^>]*data-music-deck[^>]*>/)?.[0];

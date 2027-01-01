@@ -1,11 +1,14 @@
+import { catalog } from '../packages/theme/src/i18n/catalog.mjs';
+
+export const STARTER_CONTENT_LOCALES = Object.keys(catalog);
+
 // Seed these user-owned modules in new starters; consumer upgrades never rewrite them.
 export const STARTER_SETTINGS_FILES = [
   ...['site', 'theme', 'social', 'music', 'help', 'dl-data'].map(
     (name) => `src/settings/${name}.ts`
   ),
-  ...['index', 'en', 'zh', 'zh-hant', 'ja', 'ko', 'de', 'es', 'pt-br', 'ru'].map(
-    (name) => `src/settings/locales/${name}.ts`
-  ),
+  'src/settings/locales/index.ts',
+  ...STARTER_CONTENT_LOCALES.map((code) => 'src/settings/locales/' + code + '.json'),
 ];
 
 // Distribution destinations may use a neutral source instead of demo configuration.
@@ -14,7 +17,9 @@ export const STARTER_SOURCE_OVERRIDES = {
   ...Object.fromEntries(
     STARTER_SETTINGS_FILES.map((file) => [
       file,
-      file.replace('src/settings/', 'scripts/starter-templates/settings/') + '.template',
+      file.endsWith('.json')
+        ? file.replace('src/settings/', 'packages/theme/src/i18n/')
+        : file.replace('src/settings/', 'scripts/starter-templates/settings/') + '.template',
     ])
   ),
   'AGENTS.md': 'scripts/starter-templates/AGENTS.md.template',
@@ -51,18 +56,6 @@ export function starterCoverFiles(manifest) {
 // Seed registered JSON once. Consumer upgrades leave settings and topics untouched.
 // Reusable visuals under packages/theme/src/effects are package-owned (package.json
 // files/exports), not copied into STARTER_MANAGED_FILES or personal projects.
-
-export const STARTER_CONTENT_LOCALES = [
-  'en',
-  'es',
-  'ja',
-  'ko',
-  'zh',
-  'pt-br',
-  'de',
-  'ru',
-  'zh-hant',
-];
 
 export const STARTER_CONTENT_SLUGS = [
   'welcome-to-anglefeint',
@@ -109,7 +102,6 @@ export const STARTER_STATIC_MANAGED_FILES = [
   'README.ru.md',
   'README.zh-Hant.md',
   'README.md',
-  'README.zh-CN.md',
   'README.ja.md',
   'README.es.md',
   'README.ko.md',
@@ -140,6 +132,10 @@ export const STARTER_READMES = STARTER_STATIC_MANAGED_FILES.filter((file) =>
 
 // Distribution cleanup only. Personal sites are outside the sync worktree.
 export const RETIRED_STARTER_FILES = new Set([
+  'README.zh-CN.md',
+  'README.zh-CN.meta.yaml',
+  'src/settings/locales/zh.ts',
+  ...STARTER_CONTENT_LOCALES.map((code) => 'src/settings/locales/' + code + '.ts'),
   'public/images/theme-previews/preview-blog-list-mode.jpg',
   ...STARTER_READMES.map((file) => file.replace(/\.md$/, '.meta.yaml')),
   'src/settings/dl-data/intelligence.json',

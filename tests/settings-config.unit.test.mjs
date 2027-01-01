@@ -41,19 +41,19 @@ test('distributed settings resolve defaults, imports and edits', async (t) => {
     "import tracks from './playlist.json'; export const music = {enabled:true,tracks};\n"
   );
   await writeFile(
-    path.join(root, 'src/settings/locales/zh.ts'),
-    "export const zh = {site:{homeTitle:'我的站点'},about:{sections:{who:'我的介绍'}}};\n"
+    path.join(root, 'src/settings/locales/zh-hant.json'),
+    JSON.stringify({ site: { homeTitle: '我的站點' }, about: { sections: { who: '我的介紹' } } })
   );
   await writeFile(
-    path.join(root, 'src/settings/locales/ja.ts'),
-    'export const ja = {meta:{enabled:false}};\n'
+    path.join(root, 'src/settings/locales/ja.json'),
+    JSON.stringify({ meta: { enabled: false } })
   );
   const changed = (await loadProjectModule(entry)).THEME_CONFIG;
   assert.equal(changed.site.title, 'Personal Blog');
   assert.equal(changed.site.author, 'Owner');
   assert.equal(changed.theme.music.tracks[0].src, '/music/personal.mp3');
-  assert.equal(changed.i18n.locales.zh.about.sections.who, '我的介绍');
-  assert.equal(changed.i18n.locales.zh.site.homeTitle, '我的站点');
+  assert.equal(changed.i18n.locales['zh-hant'].about.sections.who, '我的介紹');
+  assert.equal(changed.i18n.locales['zh-hant'].site.homeTitle, '我的站點');
   assert.ok(!(await loadProjectLocales(root)).includes('ja'));
   assert.notEqual(initial.THEME_CONFIG.site.title, changed.site.title);
 });
@@ -78,10 +78,15 @@ function verifyTopics(initial) {
     validateDlDataRecords(records);
     validateKnowledge(records, knowledge.entities, knowledge.relations, atlas);
     validateAtlas(atlas, decorateRecords(records, atlas, knowledge));
-    const tree = resolveDataMenu(config.topics, localizeTopics(atlas, 'zh'), records, 'zh');
+    const tree = resolveDataMenu(
+      config.topics,
+      localizeTopics(atlas, 'zh-hant'),
+      records,
+      'zh-hant'
+    );
     assert.deepEqual(
       tree.map((node) => node.title),
-      selected.map((t) => t.translations.zh.title)
+      selected.map((t) => t.translations['zh-hant'].title)
     );
     assert.equal(config.defaultTopic, selected[0]?.id ?? '');
   }

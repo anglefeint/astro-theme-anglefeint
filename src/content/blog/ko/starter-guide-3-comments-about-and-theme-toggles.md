@@ -224,7 +224,7 @@ blogPageSize: 8,
 npm run new-page -- projects
 ```
 
-`src/pages/[lang]/projects.astro`를 만들며 기본 `base` 레이아웃을 사용하고 활성 언어에 `/<locale>/projects/`를 생성합니다. 예시는 `/en/projects/`, `/zh/projects/`입니다. Astro 파일을 편집해 본문을 넣으세요. 자동 번역하거나 상단 내비게이션을 추가하지 않습니다. 본문이나 푸터 links에 입구를 제공할 수 있습니다.
+`src/pages/[lang]/projects.astro`를 만들며 기본 `base` 레이아웃을 사용하고 활성 언어에 `/<locale>/projects/`를 생성합니다. 예시는 `/en/projects/`, `/zh-hant/projects/`입니다. Astro 파일을 편집해 본문을 넣으세요. 자동 번역하거나 상단 내비게이션을 추가하지 않습니다. 본문이나 푸터 links에 입구를 제공할 수 있습니다.
 
 스타일이 필요할 때 `--theme`를 사용하세요. 예를 들어 `npm run new-page -- portfolio --theme cyber`는 다른 Cyberpunk 페이지를 만듭니다. 값은 `base`, `ai`, `cyber`, `hacker`, `matrix`이며 새 페이지 레이아웃만 정하고 사이트 전체의 네 분위기를 전환하지 않습니다. slug는 소문자 영문, 숫자, 하이픈이며 `projects/labs` 같은 중첩 경로도 가능합니다. 패키지의 표준 경로와 충돌하지 마세요. 같은 파일이 있으면 오류가 나므로 같은 경로에 다섯 테마 명령을 연속 실행하지 마세요.
 

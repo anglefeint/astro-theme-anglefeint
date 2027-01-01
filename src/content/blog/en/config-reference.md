@@ -4,7 +4,7 @@ title: 'Configuration Reference: Where Is the Setting I Need?'
 subtitle: 'Find site.config settings by page, feature or full configuration path.'
 description: 'The configuration-reference entry point, distinguishing field locations, defaults and status, with complete module and field indexes.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -21,7 +21,7 @@ Examples show full setting paths. Edit the fields inside the corresponding expor
 - `theme.dlData` → `src/settings/dl-data.ts`
 - `social` → `src/settings/social.ts`
 - `i18n.defaultLocale`, `i18n.routing` → `src/settings/locales/index.ts`
-- `i18n.locales.<code>` → `src/settings/locales/<code>.ts`
+- `i18n.locales.<code>` → `src/settings/locales/<code>.json`
 - `aiReadableContent` → `src/site.config.ts`
 
 ## Night Express
@@ -69,7 +69,7 @@ Every field has one main reference location; other modules link to it. For examp
 
 ## Find settings by full path
 
-This index follows the current public configuration type, including unused fields. Links open their main explanation; module references describe cross-page differences. `<locale>` is a placeholder for a code such as zh or en. Article frontmatter is listed separately from site.config paths.
+This index follows the current public configuration type, including unused fields. Links open their main explanation; module references describe cross-page differences. `<locale>` is a placeholder for a code such as zh-hant or en. Article frontmatter is listed separately from site.config paths.
 
 | Full path                                                            | Reference                                                                            |
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |

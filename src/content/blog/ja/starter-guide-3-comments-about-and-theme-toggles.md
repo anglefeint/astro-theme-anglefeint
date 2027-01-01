@@ -224,7 +224,7 @@ blogPageSize: 8,
 npm run new-page -- projects
 ```
 
-`src/pages/[lang]/projects.astro` を既定の `base` レイアウトで生成し、現在の有効言語に `/<locale>/projects/`（例：`/en/projects/`、`/zh/projects/`）を生成します。その Astro ファイルで本文を編集します。自動翻訳や上部ナビゲーションの追加はしないため、本文やフッター links に入口を置けます。
+`src/pages/[lang]/projects.astro` を既定の `base` レイアウトで生成し、現在の有効言語に `/<locale>/projects/`（例：`/en/projects/`、`/zh-hant/projects/`）を生成します。その Astro ファイルで本文を編集します。自動翻訳や上部ナビゲーションの追加はしないため、本文やフッター links に入口を置けます。
 
 外観を指定する場合は `--theme` を使います。例の `npm run new-page -- portfolio --theme cyber` は別の Cyberpunk ページを作ります。候補は `base`・`ai`・`cyber`・`hacker`・`matrix` で、そのページのレイアウトだけを選び、全サイトの4つの雰囲気は変更しません。slug は英小文字・数字・ハイフン、`projects/labs` のような入れ子も可能です。標準ページと競合させないでください。同名ファイルはエラーなので、同じパスで5種類のテーマコマンドを続けて実行しないでください。
 

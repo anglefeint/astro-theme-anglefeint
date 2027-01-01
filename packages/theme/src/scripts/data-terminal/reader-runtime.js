@@ -1,11 +1,10 @@
-import { getDataLabels } from './labels.js';
 import { mountReaderFrame } from './reader-frame.js';
 import { paginateText } from './text-pages.js';
 import { createReaderSurface } from './reader-surface.js';
 const TIMEOUT_MS = 25000;
 // Local iframe document: no remote HTML, native PDF plugin or Internet Archive scripts.
 export function mountReader(
-  { frame, record, signal, locale, onReady, progress: sharedProgress, onStatus },
+  { frame, record, signal, locale, readerLabels, onReady, progress: sharedProgress, onStatus },
   { readerStyles, workerUrl }
 ) {
   const state = {
@@ -25,7 +24,7 @@ export function mountReader(
     onStatus,
     readerStyles,
     workerUrl,
-    t: getDataLabels(locale).reader,
+    t: readerLabels,
   };
   signal.addEventListener(
     'abort',

@@ -1,4 +1,5 @@
 ---
+import { getMessages } from '@anglefeint/site-i18n/messages';
 import { lampKey } from './lamp';
 interface Props {
   locale: string;
@@ -6,17 +7,7 @@ interface Props {
   off: string;
 }
 const { off } = Astro.props;
-const labels: Record<string, string> = {
-  zh: '窗边台灯',
-  'zh-hant': '窗邊檯燈',
-  en: 'Window lamp',
-  ja: '窓辺のランプ',
-  ko: '창가 조명',
-  de: 'Lampe am Fenster',
-  es: 'Lámpara de la ventana',
-  'pt-br': 'Luminária da janela',
-  ru: 'Лампа у окна',
-};
+const { lamp } = getMessages(Astro.props.locale).harbor;
 ---
 
 <harbor-lamp>
@@ -24,7 +15,7 @@ const labels: Record<string, string> = {
     type="button"
     role="switch"
     data-storage-key={lampKey}
-    aria-label={labels[Astro.props.locale] ?? labels.en}
+    aria-label={lamp}
     aria-checked="true"
     disabled></button>
   <script is:inline>

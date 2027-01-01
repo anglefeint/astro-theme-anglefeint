@@ -9,11 +9,6 @@ export function getMessages(locale: Locale): Messages {
   let resolved = DEFAULT_MESSAGES.en;
 
   for (const code of getLocaleResolutionChain(locale).reverse()) {
-    const builtinMessages = DEFAULT_MESSAGES[code];
-    if (builtinMessages) {
-      resolved = deepMerge(resolved, builtinMessages);
-    }
-
     const overrideMessages = getLocaleConfig(code).messages;
     if (overrideMessages) {
       resolved = deepMerge(resolved, overrideMessages);
@@ -21,10 +16,9 @@ export function getMessages(locale: Locale): Messages {
   }
 
   // Author text has one shared English default; UI translations keep their normal chain.
-  resolved.home.transmission =
+  const transmission =
     I18N.locales[locale]?.messages?.home?.transmission ??
     I18N.locales.en?.messages?.home?.transmission ??
     DEFAULT_MESSAGES.en.home.transmission;
-
-  return resolved;
+  return { ...resolved, home: { ...resolved.home, transmission } };
 }

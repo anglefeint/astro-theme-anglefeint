@@ -51,23 +51,23 @@ Each current layer retains at most one atlas capped at 4,194,304 pixels and a sm
 
 Resize bursts are applied once at the next paint. Equivalent dimensions skip canvas changes, height and DPR changes preserve columns, and width changes rebuild them. The trail renderer recycles drop slots and clips contiguous rows while keeping glow-aware head bounds separate. Saved font/color/glow/DPR/grid values control invalidation, including mutations to reused style objects. Pause cancels scheduled work but preserves valid ready cells; a finishing bitmap may populate the same live atlas without starting paused work. Font changes/disposal invalidate old resources; late bitmaps are closed without reviving them. Disposal zeros atlas and scratch backing stores and removes font listeners.
 
-列头按运动绘制、纯像素相位规划、图集像素与有限需求队列、字体／调度／生命周期拆分。DPR 1、2 及 1.25、1.5、1.75 的已知网格相位可缓存，不取整位置、不插值字形；其他 DPR、未知相位、尚未准备、缺少位图支持或超预算时保持原始绘制。每层仍只有一个最多 4,194,304 像素的图集，另有八格临时画布；仅准备屏幕内实际需要的字符，每批最多八个，用 createImageBitmap 完成小批栅格工作后复制并关闭位图，每批之间让出一帧。不读回像素，不积累历史缓存，不改尾迹、镜面、密度、速度或发光。等价窗口变化复用部分完成的缓存；字体／颜色／发光／DPR／网格变化才失效。暂停保留可用图块、取消调度；销毁清空图集及临时画布，迟到位图只释放、不复活任务。
+列頭按運動繪製、純像素相位規劃、圖集像素與有限需求隊列、字體／調度／生命週期拆分。DPR 1、2 及 1.25、1.5、1.75 的已知網格相位可緩存，不取整位置、不插值字形；其他 DPR、未知相位、尚未準備、缺少位圖支持或超預算時保持原始繪製。每層仍只有一個最多 4,194,304 像素的圖集，另有八格臨時畫布；僅準備屏幕內實際需要的字符，每批最多八個，用 createImageBitmap 完成小批柵格工作後複製並關閉位圖，每批之間讓出一幀。不讀回像素，不積累歷史緩存，不改尾跡、鏡面、密度、速度或發光。等價窗口變化複用部分完成的緩存；字體／顏色／發光／DPR／網格變化才失效。暫停保留可用圖塊、取消調度；銷燬清空圖集及臨時畫布，遲到位圖只釋放、不復活任務。
 
 Targeted local Firefox checks for the batched implementation compared 33 glyph/phase groups across DPR 1/1.25/1.5/2 against direct text, with at most 5/255 channel difference from the extra bitmap/compositing stages (not pixel identity). The oversized DPR 1.25/32px layer deliberately kept native rendering. Two reversed-order 60Hz scrolling comparisons at fractional DPR showed reduced steady callback cost and long-interval frequency; cold startup still includes native/font work before entries become ready. These local observations are not a guarantee for every browser/GPU or proof of the cause on another reader's machine.
 
-本地 Firefox 对 33 组字形／相位做离屏像素对照，新增位图和合成后的最大通道差为 5/255，不宣称逐像素一致；DPR 1.25 的 32px 层因超预算保留直绘。分数 DPR 的两轮逆序 60Hz 滚动对照显示稳定回调耗时和长间隔减少；冷启动在缓存就绪前仍有字体及原生绘制开销，不能保证所有浏览器／GPU 同样表现，也不能据此确认另一位读者机器的卡顿原因。
+本地 Firefox 對 33 組字形／相位做離屏像素對照，新增位圖和合成後的最大通道差為 5/255，不宣稱逐像素一致；DPR 1.25 的 32px 層因超預算保留直繪。分數 DPR 的兩輪逆序 60Hz 滾動對照顯示穩定回調耗時和長間隔減少；冷啟動在緩存就緒前仍有字體及原生繪製開銷，不能保證所有瀏覽器／GPU 同樣表現，也不能據此確認另一位讀者機器的卡頓原因。
 
-代码雨已移除鼠标唤亮，不再逐字计算鼠标距离、余亮衰减或动态唤亮颜色。各层字体、列横坐标及静态颜色继续使用缓存，密度、速度、尾迹、列头发光、DPR、帧率与绘制顺序保持不变。宿主的鼠标回调仍保留：首页背景光晕及镜面的独立悬停液化交互不变。确定性测试以旧版关闭唤亮后的绘制结果为参照，验证鼠标输入不会改变字符画面；该检查不等同于浏览器像素对比或 GPU 性能实测。
+代碼雨已移除鼠標喚亮，不再逐字計算鼠標距離、餘亮衰減或動態喚亮顏色。各層字體、列橫座標及靜態顏色繼續使用緩存，密度、速度、尾跡、列頭髮光、DPR、幀率與繪製順序保持不變。宿主的鼠標回調仍保留：首頁背景光暈及鏡面的獨立懸停液化交互不變。確定性測試以舊版關閉喚亮後的繪製結果為參照，驗證鼠標輸入不會改變字符畫面；該檢查不等同於瀏覽器像素對比或 GPU 性能實測。
 
 `glyph-bounds.js` caches the measured ink extents of all rain characters per font. Once the FontFaceSet is loaded, the renderer skips only glyphs whose ink and conservative shadow/antialias padding lie completely outside the canvas. It still advances every column, chooses every random glyph and runs frame subscribers at the same points. Pending/missing font information or incomplete text metrics keep the original drawing path. Font loading events invalidate the few metric records; disposal clears them and the scope's font listeners. This adds no raster canvas, image request or frame loop and does not change mirror sampling.
 
-字符边界模块按字体缓存所有字符的真实墨迹范围。字体加载完成后，仅跳过墨迹、抗锯齿余量及列头发光均完全落在画布外的字符；所有列的运动、随机选择及帧订阅仍照常执行。字体未就绪或缺少度量时保留原绘制，字体事件清除度量，退出释放记录和监听；不新增栅格画布、图片请求或动画循环，不修改镜面取样。边缘字符与发光范围使用保守边界，不减少屏幕内字符密度。
+字符邊界模塊按字體緩存所有字符的真實墨跡範圍。字體加載完成後，僅跳過墨跡、抗鋸齒餘量及列頭髮光均完全落在畫布外的字符；所有列的運動、隨機選擇及幀訂閱仍照常執行。字體未就緒或缺少度量時保留原繪製，字體事件清除度量，退出釋放記錄和監聽；不新增柵格畫布、圖片請求或動畫循環，不修改鏡面取樣。邊緣字符與發光範圍使用保守邊界，不減少屏幕內字符密度。
 
 On a metric-cache miss, the bounds helper selects the supplied font explicitly and restores the caller's font in a finally block, including incomplete metrics or measurement failures. Cache hits do not touch context font state. `glyph-padding.js` is the common backing-pixel allowance for both head rasterization and viewport clipping; neither module imports the other's implementation. The combined renderer test drives real head-cache and bounds modules through font loading/reloading, native fallback, pending atlas cancellation, listener removal and disposal; late font events cannot restart work.
 
-度量缓存未命中时由模块显式选用传入字体，并通过 finally 恢复调用方字体；度量不完整或异常也恢复，缓存命中不改画笔状态。列头栅格化与屏幕外判断共用 glyph-padding.js 的 backing 像素余量，不相互导入实现。组合测试通过真实列头缓存与字符范围模块验证字体加载／重载、原生回退、待构建任务取消、监听移除及退出清理，迟到事件不会复活资源。
+度量緩存未命中時由模塊顯式選用傳入字體，並通過 finally 恢復調用方字體；度量不完整或異常也恢復，緩存命中不改畫筆狀態。列頭柵格化與屏幕外判斷共用 glyph-padding.js 的 backing 像素餘量，不相互導入實現。組合測試通過真實列頭緩存與字符範圍模塊驗證字體加載／重載、原生回退、待構建任務取消、監聽移除及退出清理，遲到事件不會復活資源。
 
-针对性测试覆盖字符范围并集、边缘／发光、DPR 和缺少度量回退；主动裁剪对照保持可见绘制顺序、随机调用及 resize 前后的共用帧通知。600 次模拟时钟下文字提交从 724,577 次降至 567,927 次，该计数不是浏览器耗时或像素完全一致证明。经用户明确授权的本地 Firefox 无头 ABBA 对照见审计记录，不作为百倍提速或移动端结论。
+針對性測試覆蓋字符範圍並集、邊緣／發光、DPR 和缺少度量回退；主動裁剪對照保持可見繪製順序、隨機調用及 resize 前後的共用幀通知。600 次模擬時鐘下文字提交從 724,577 次降至 567,927 次，該計數不是瀏覽器耗時或像素完全一致證明。經用戶明確授權的本地 Firefox 無頭 ABBA 對照見審計記錄，不作為百倍提速或移動端結論。
 
 The controller exposes `start()`, `resume()`, `pause()`, `dispose()` and `subscribeFrame(callback)`. Subscription returns an unsubscribe function. A subscriber may pause and resume during delivery. The pending frame ID prevents the outer draw from scheduling a second loop. The homepage mirror still draws from the rain's existing frame callback; extraction adds no animation loop. Disposal cancels the renderer's frame, removes its listeners/observer, clears subscriptions and releases canvas backing dimensions.
 
@@ -111,11 +111,11 @@ The two conic gradients, sweep angles, 12s/24s cycles and right beam's -1.5s del
 
 The reusable component defaults to `rendering="gradient"`, preserving CSS palette customization. About’s on-demand searchlight template selects `rendering="image"`: two lossless transparent PNG beams use the same finite bounds, pivots and CSS rotations. Their baked alpha replaces runtime polygon clipping only in image mode. CSS image-set supplies 2048px / 4096px long-axis variants (roughly 62 / 169 kB per beam); no client Canvas, image-generation work, resize listener or frame loop is added. Color changes to the image mode require regenerating assets with `node scripts/generate-spotlight-textures.mjs`; the maintainer script reads the authored CSS palette/stops and uses shared build-time beam geometry with premultiplied-alpha interpolation. Assets are package-owned under `src/assets/theme/spotlight/`, already covered by package directory exports; no starter manifest entry or public configuration switch is added. The PNGs are lossless encodings of a sampled gradient, not pixel-identical copies of browser vector rasterization.
 
-通用组件默认 gradient 模式，保留 CSS 配色能力；About 按需光柱模板使用 image 模式，两档 2048／4096 长边透明 PNG 沿用原有限边界、转轴与旋转，图片 alpha 已包含裁剪，不再叠加运行时多边形裁剪。无客户端 Canvas 或逐帧绘制。配色／渐变变化后由维护脚本读取 CSS 与共用几何重新生成包内素材；PNG 无损编码不代表与浏览器渐变逐像素一致。
+通用組件默認 gradient 模式，保留 CSS 配色能力；About 按需光柱模板使用 image 模式，兩檔 2048／4096 長邊透明 PNG 沿用原有限邊界、轉軸與旋轉，圖片 alpha 已包含裁剪，不再疊加運行時多邊形裁剪。無客戶端 Canvas 或逐幀繪製。配色／漸變變化後由維護腳本讀取 CSS 與共用幾何重新生成包內素材；PNG 無損編碼不代表與瀏覽器漸變逐像素一致。
 
 `--spotlight-left-duration` and `--spotlight-right-duration` retain scene timing overrides. CyberShell no longer imports or mounts the effect on Blog or Tags. About composes `components/about/SpotlightToggle.astro` inside its existing sidebar: localized toggle plus inert template. `scripts/about/spotlight.js` clones the effect only on activation; close cancels subtree animations, removes the root and its visibility listener. Reopening creates a fresh root. About’s own effect scope owns disposal on navigation/pagehide; bfcache restoration starts off. No persisted preference, interval, frame loop or observer is added. The inactive template keeps markup/asset references but no live animated element; browser resource caches are not forcibly evicted. Reduced motion retains static light directions.
 
-光柱保留独立几何／样式组件，Blog／Tags 的 CyberShell 不再导入或挂载。About 右侧“探照灯”默认关闭：模板不参与渲染，点击才克隆光柱节点；关闭取消子树动画、移除节点及开启期间的可见性监听，重复打开重新创建。About 生命周期统一清理入口，但不与终端／解码器共享状态；缓存恢复默认关闭。没有常驻计时器、帧循环或观察器，不承诺强制清空浏览器资源缓存。减少动画保留静态光照。
+光柱保留獨立幾何／樣式組件，Blog／Tags 的 CyberShell 不再導入或掛載。About 右側“探照燈”默認關閉：模板不參與渲染，點擊才克隆光柱節點；關閉取消子樹動畫、移除節點及開啟期間的可見性監聽，重複打開重新創建。About 生命週期統一清理入口，但不與終端／解碼器共享狀態；緩存恢復默認關閉。沒有常駐計時器、幀循環或觀察器，不承諾強制清空瀏覽器資源緩存。減少動畫保留靜態光照。
 
 ## White rabbit
 
@@ -144,15 +144,15 @@ The one-second animation retains 30fps drawing, DPR ≤2, glyph/color/glow param
 
 The Canvas markup starts with zero backing dimensions. Inactive mount/resume/pause/reset does no context acquisition, hit testing, size read or frame scheduling. The first eligible pointer/focus trigger reads the current SVG size and prepares a single small Canvas. Unchanged backing dimensions are retained across later triggers. `rabbit-silhouette.js` samples the original 56-point grid once for the current path, using one identity-transform save/restore scope; normalized points do not depend on CSS size or DPR. The renderer reuses those particle objects, rescales targets and refreshes the same random values/order on each trigger. Changing the path string replaces the current samples; no historical/global shape cache is retained.
 
-Canvas 初始 backing 尺寸为零；未激活的挂载、恢复、暂停与 reset 不创建上下文、不采样、不读取尺寸、不排动画帧。首次有效指针／焦点触发才读取 SVG 尺寸并准备小画布；尺寸不变时不重复写 backing。独立 rabbit-silhouette.js 在一次单位变换保护范围内采样原 56 点网格，归一化结果只依赖当前 path，不依赖 CSS 尺寸或 DPR。粒子对象重复使用，每次触发仍按原顺序刷新随机值并缩放目标点；path 改变时替换当前数据，不维护历史或全局缓存。
+Canvas 初始 backing 尺寸為零；未激活的掛載、恢復、暫停與 reset 不創建上下文、不採樣、不讀取尺寸、不排動畫幀。首次有效指針／焦點觸發才讀取 SVG 尺寸並準備小畫布；尺寸不變時不重複寫 backing。獨立 rabbit-silhouette.js 在一次單位變換保護範圍內採樣原 56 點網格，歸一化結果只依賴當前 path，不依賴 CSS 尺寸或 DPR。粒子對象重複使用，每次觸發仍按原順序刷新隨機值並縮放目標點；path 改變時替換當前數據，不維護歷史或全局緩存。
 
 Font/alignment/shadow-color state is prepared per activation rather than per frame/particle; repeated trigonometric work is reused while keeping the original four trajectories and paint order. Completion/leave/pause clears dirty pixels once and returns to SVG, retaining only the current small backing and particle data for replay. Ordinary browser repaint does not restart sampling or the animation. Resize reset stops an active animation; next use rechecks size/DPR and rescales without resampling an unchanged path. Disposal releases backing dimensions, samples, context references, listeners and pending frames; late callbacks do nothing. The extra memory is bounded by the live visuals/current shapes, not the number of replays.
 
-字体、对齐及固定阴影颜色按激活准备，不再每帧／每粒子重写；重复三角计算复用，四种轨迹及绘制顺序保持。完成、离开、暂停只清除一次脏像素并回到 SVG，保留当前小画布和粒子数据供下次复用；普通页面重绘不会重新采样或启动动画。resize 的 reset 停止当前动画，下次检查实际尺寸／DPR 并重缩放，path 未变就不重采样。退出清零 backing 并释放粒子、上下文引用、监听及待执行帧，迟到回调无效；缓存量不随触发次数增长。
+字體、對齊及固定陰影顏色按激活準備，不再每幀／每粒子重寫；重複三角計算複用，四種軌跡及繪製順序保持。完成、離開、暫停只清除一次髒像素並回到 SVG，保留當前小畫布和粒子數據供下次複用；普通頁面重繪不會重新採樣或啟動動畫。resize 的 reset 停止當前動畫，下次檢查實際尺寸／DPR 並重縮放，path 未變就不重採樣。退出清零 backing 並釋放粒子、上下文引用、監聽及待執行幀，遲到回調無效；緩存量不隨觸發次數增長。
 
 The rabbit surface owns the canvas context, sampled silhouette and backing dimensions. Trigger listeners control activation independently of frame scheduling.
 
-白兔针对性测试对照冻结的原实现，检查四种模式、重复触发、换 path、resize／DPR 的有效绘制指令及随机序列，并覆盖九个未使用实例、100 次重播、焦点／暂停／重置／退出、触摸／减少动态、隐藏／零尺寸、上下文不可用及采样变换恢复。这些不是截图或像素完全一致证明；经用户确认的 Firefox 计时和限制见审计记录。
+白兔針對性測試對照凍結的原實現，檢查四種模式、重複觸發、換 path、resize／DPR 的有效繪製指令及隨機序列，並覆蓋九個未使用實例、100 次重播、焦點／暫停／重置／退出、觸摸／減少動態、隱藏／零尺寸、上下文不可用及採樣變換恢復。這些不是截圖或像素完全一致證明；經用戶確認的 Firefox 計時和限制見審計記錄。
 
 ## Harbor rain
 
@@ -209,7 +209,7 @@ No JavaScript animation loop, timer or global listener is added. Pause/resume us
 
 The [Cyber lifecycle](../packages/theme/src/scripts/cyber-atmosphere-lifecycle.js) pauses drawing in hidden tabs and for reduced motion. Standalone tag results suspend their existing controllers in the back/forward cache. Blog and the tag directory register factories with `bindRoomAtmosphere`. On cache entry they dispose the scene controllers and retain the static background, lamp selection and playback positions. On return they rebuild once at the current viewport size. Final navigation removes the lifecycle listeners too.
 
-博客／标签适配层通过独立生命周期协调器暂停和恢复现有实例：后台、缓存页面或明确的减少动态偏好下暂停；缓存恢复不重建雨滴，最终退出／替换释放并允许重新挂载。通用雨／浮尘生成器仍由调用者管理，无新增渲染循环。
+博客／標籤適配層通過獨立生命週期協調器暫停和恢復現有實例：後臺、緩存頁面或明確的減少動態偏好下暫停；緩存恢復不重建雨滴，最終退出／替換釋放並允許重新掛載。通用雨／浮塵生成器仍由調用者管理，無新增渲染循環。
 
 ## Cyber dust
 
@@ -243,7 +243,7 @@ The component owns gradient glow, haze, vignette, stripes, noise, hex grid, twel
 
 `ai-network-palette.js` owns the prepared sRGB palette corresponding to the former brightness(1.28)/saturate(1.08) intent. Values are computed once at module load, not per frame. The Canvas renderer retains its alpha, timing, geometry and signal policy; the full-surface CSS color filter is removed. Because clipping after composition can differ from clipping each primitive, this is not a claim of pixel-identical overlaps. No palette option or extra loop is added.
 
-独立配色模块在加载时一次计算原亮度／饱和度意图，绘制器沿用透明度、几何、时序与信号策略，移除 CSS 整画布调色。先调各图元与合成后截断在交叉处可能不同，不宣称逐像素一致；不增加配置或动画循环。
+獨立配色模塊在加載時一次計算原亮度／飽和度意圖，繪製器沿用透明度、幾何、時序與信號策略，移除 CSS 整畫布調色。先調各圖元與合成後截斷在交叉處可能不同，不宣稱逐像素一致；不增加配置或動畫循環。
 
 In `ai-network.js`, the surface owns canvas sizing and graph reuse. The mount owns the frame loop and visibility listeners. Resize callbacks check disposal before touching the canvas so a late notification cannot restore a released backing buffer. Only layout size changes rebuild the seeded graph. Frame rendering reuses the graph for points, edges and signals.
 
@@ -285,7 +285,7 @@ The mounted player owns visibility and replay. A failed visibility resume collap
 
 The default article now supplies one `theme-redqueen.mp4` (933400 bytes): 72 source frames with variable 70ms/50ms cadence. The shots cut directly: the last first-shot frame starts at 2030ms, the second shot starts at 2100ms and the film ends at 4200ms. No extra hold is encoded between shots. Native ended then holds 500ms before the existing 260ms collapse. Only one video/source is created, so there is no second-resource handoff. Faststart places MP4 metadata ahead of media for progressive playback; slow networks may still buffer. The merged film is close in size to the prior pair (933400 versus 935038 bytes); the purpose is removing the source handoff, not a material transfer-size reduction. The offline recipe normalizes the second shot to 540×220 and bakes its former 5px CSS displacement for the default 260px monitor. This re-encoding/scaling is not pixel-identical. Mirror, zoom, tint and scanning remain CSS-owned; custom two-source players still use their existing secondary class. Original animations and separate MP4s remain available for compatibility/regeneration. `FFMPEG=/path/to/ffmpeg node scripts/prepare-theme-media.mjs` regenerates the separate films, merged VFR film and homepage avatar assets. Run `node scripts/prepare-home-avatar.mjs` for the density-specific idle animations and lossless hover strip alone; normal consumer builds need no FFmpeg or new dependency. A single-source native player also uses the final 500ms hold.
 
-红皇后保留原组件／挂载接口及文章断点，文章默认改用一条 933400 字节的合并 MP4，共 72 帧，保留 70／50ms 可变帧间隔，由浏览器负责解码与播放；CSS 负责镜像、132% 缩放、位移、蓝色叠色与扫描纹理。非视频源仍可用浏览器图片回退，显示窗口 1400ms，不承诺任意 GIF 的逐帧时序。屏宽超过 1300px 且未开启减少动态效果时，文章页默认只显示播放按钮，点击后才加载视频，播放一次后自动收起。其他使用场景可显式启用自动播放，挂载后延迟 2 秒启动，手动播放会取消计时。视频 loadeddata／图片 load 就绪即展开播放，不再有椭圆占位和额外预热，两段直接切接，首段末帧 2030ms、第二段首帧 2100ms（相隔原本的 70ms），4200ms 结束，中间不插入额外停留，随后原生 ended 保留 500ms 停留及 260ms 收起；隐藏时暂停视频并推迟转换，错误可重播，销毁卸载媒体并清理监听／定时器，减少动画时不加载媒体。删除 Canvas、ImageDecoder 池、逐帧定时器和隐藏轮询；视频有损编码及 CSS 叠层不宣称像素一致或必然硬件加速。合并文件 933400 字节，与原两段合计 935038 字节接近，以单一视频资源代替片段间换源，faststart 支持渐进播放但慢网仍可能缓冲。第二段离线统一为 540×220 并固化默认 260px 监视器的原 5px 位移，重编码／缩放不承诺像素一致；自定义两源播放器仍保留次段 CSS 类，单源原生播放器也使用最终 500ms 停留。原动画及分段视频保留兼容和再生成，临时 FFmpeg 只用于维护者离线转换，不进入用户依赖。
+紅皇后保留原組件／掛載接口及文章斷點，文章默認改用一條 933400 字節的合併 MP4，共 72 幀，保留 70／50ms 可變幀間隔，由瀏覽器負責解碼與播放；CSS 負責鏡像、132% 縮放、位移、藍色疊色與掃描紋理。非視頻源仍可用瀏覽器圖片回退，顯示窗口 1400ms，不承諾任意 GIF 的逐幀時序。屏寬超過 1300px 且未開啟減少動態效果時，文章頁默認只顯示播放按鈕，點擊後才加載視頻，播放一次後自動收起。其他使用場景可顯式啟用自動播放，掛載後延遲 2 秒啟動，手動播放會取消計時。視頻 loadeddata／圖片 load 就緒即展開播放，不再有橢圓佔位和額外預熱，兩段直接切接，首段末幀 2030ms、第二段首幀 2100ms（相隔原本的 70ms），4200ms 結束，中間不插入額外停留，隨後原生 ended 保留 500ms 停留及 260ms 收起；隱藏時暫停視頻並推遲轉換，錯誤可重播，銷燬卸載媒體並清理監聽／定時器，減少動畫時不加載媒體。刪除 Canvas、ImageDecoder 池、逐幀定時器和隱藏輪詢；視頻有損編碼及 CSS 疊層不宣稱像素一致或必然硬件加速。合併文件 933400 字節，與原兩段合計 935038 字節接近，以單一視頻資源代替片段間換源，faststart 支持漸進播放但慢網仍可能緩衝。第二段離線統一為 540×220 並固化默認 260px 監視器的原 5px 位移，重編碼／縮放不承諾像素一致；自定義兩源播放器仍保留次段 CSS 類，單源原生播放器也使用最終 500ms 停留。原動畫及分段視頻保留兼容和再生成，臨時 FFmpeg 只用於維護者離線轉換，不進入用戶依賴。
 
 ## Key button
 
@@ -349,13 +349,13 @@ The DOM binding adds only its own two nodes, supports idempotent mounting and re
 
 The former full-screen glitch, faint haze and ambient flicker layers are removed entirely, including layer entries, gradients/keyframes and page/mobile/reduced-motion overrides. No disabled or hidden copies remain. The former main fog motion is removed and its stationary tint is merged into the base. Rain and spotlights remain independent. The earlier bounded-glow prototype was not adopted; the user subsequently chose removal of the low-value haze/flicker layers instead.
 
-全屏故障闪光、淡薄雾和背景闪动光晕已完整删除，清理节点清单、渐变／关键帧及页面／移动端／减少动画覆盖，不保留关闭或隐藏版本；主要雾光取中间透明度 0.85、位移归零后并入底色，删除独立雾节点和动画；环境仅剩带静态染色的底色与暗角两层，保留控制器暂停／恢复／销毁接口兼容。雨、双光柱和卡片自身的交互／封面反馈独立保留。此前局部光晕原型未采用，用户随后选择直接删除视觉价值较低的薄雾与闪动光晕。
+全屏故障閃光、淡薄霧和背景閃動光暈已完整刪除，清理節點清單、漸變／關鍵幀及頁面／移動端／減少動畫覆蓋，不保留關閉或隱藏版本；主要霧光取中間透明度 0.85、位移歸零後併入底色，刪除獨立霧節點和動畫；環境僅剩帶靜態染色的底色與暗角兩層，保留控制器暫停／恢復／銷燬接口兼容。雨、雙光柱和卡片自身的交互／封面反饋獨立保留。此前局部光暈原型未採用，用戶隨後選擇直接刪除視覺價值較低的薄霧與閃動光暈。
 
 ## Validation and delivery boundary
 
 Check the affected effect in its actual page, including reduced motion, navigation and cleanup. Follow the [validation policy](VALIDATION_POLICY.md) for browser suites and measurements.
 
-网络尺寸读取未受 CSS 漂移动画影响的 canvas clientWidth／clientHeight，同尺寸复用 backing 与几何数据；元素模式可额外观察容器变化。
+網絡尺寸讀取未受 CSS 漂移動畫影響的 canvas clientWidth／clientHeight，同尺寸複用 backing 與幾何數據；元素模式可額外觀察容器變化。
 
 The existing package's `files` and `./effects/*` export include this directory. `check-theme-pack-cli.mjs` checks the extracted assets are present in the tarball. They are package-owned and are not copied into starter-managed files. No site configuration, consumer tutorial steps, npm dependency or independent package is added. These are local implementation contracts; publication and remote starter delivery require their normal separate release gates.
 
@@ -365,4 +365,4 @@ The JavaScript renderers/initializers have colocated `.d.ts` interfaces for opti
 
 `numeric-reveal.js` separates DOM preparation and restoration, digit painting and finish listeners. Each playback owns its frame subscription and releases its canvas and glyph atlas on completion or cancellation. Its private sibling `numeric-glyph-atlas.js` owns a per-play Canvas containing 0–9 in the resolved normal/highlight colors at the existing DPR. Frames retain digit changes, alpha, positions and phosphor trails, replacing repeated text rasterization calls with image blits. It adds no global cache or permanent loop. Missing atlas support retains native text painting. Both display and atlas backing stores are zeroed on finish/disposal. About and Decoder Lab share this renderer while retaining separate host lifecycles.
 
-数字揭示模块保留原结果 DOM，并负责动画、时钟、可见性与清理；旁侧私有字形模块仅负责每次播放的两色 0–9 图集，以原 DPR 预绘制。逐帧保留数字变化、透明度、位置和残影，改用贴图绘制；没有全局缓存或常驻循环，图集不可用时保留原生文字绘制。结束／销毁清空显示和图集缓冲；About 与 Decoder Lab 共用渲染器，各自管理宿主生命周期。
+數字揭示模塊保留原結果 DOM，並負責動畫、時鐘、可見性與清理；旁側私有字形模塊僅負責每次播放的兩色 0–9 圖集，以原 DPR 預繪製。逐幀保留數字變化、透明度、位置和殘影，改用貼圖繪製；沒有全局緩存或常駐循環，圖集不可用時保留原生文字繪製。結束／銷燬清空顯示和圖集緩衝；About 與 Decoder Lab 共用渲染器，各自管理宿主生命週期。

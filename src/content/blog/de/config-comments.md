@@ -74,12 +74,12 @@ Alle wirken bedingt: Artikel brauchen Aktivierung und Ausgabebedingungen. Fragme
 - **Grenzen:** mapping 'specific', nach trim leere term und number, strict als String '1'. Sonst Konfigurationsfehler; boolean allein reicht nicht. Bei deaktivierten Artikeln entfallen diese Aktivierungsregeln, Fragments prüfen weiter ihre Verbindung.
 - **Beispiel:** unten. Keine Übersetzung, Zusammenführung alter Diskussionen oder Änderung der Fragment-Bindung.
 
-| Artikelfile                          | Tatsächlicher term im Teilmodus |
-| ------------------------------------ | ------------------------------- |
-| src/content/blog/zh/my-first-post.md | my-first-post                   |
-| src/content/blog/en/my-first-post.md | my-first-post                   |
-| src/content/blog/zh/guides/setup.md  | guides/setup                    |
-| src/content/blog/en/other/setup.md   | other/setup                     |
+| Artikelfile                               | Tatsächlicher term im Teilmodus |
+| ----------------------------------------- | ------------------------------- |
+| src/content/blog/zh-hant/my-first-post.md | my-first-post                   |
+| src/content/blog/en/my-first-post.md      | my-first-post                   |
+| src/content/blog/zh-hant/guides/setup.md  | guides/setup                    |
+| src/content/blog/en/other/setup.md        | other/setup                     |
 
 Vollständiger Slug ohne Sprachordner, nicht Titel, canonicalTopic oder Textähnlichkeit. Standardrouten liefern articleSlug. Eigene BlogPost-Aufrufe brauchen einen nichtleeren vollständigen Slug ohne Rand-Leerraum, leere Pfadsegmente oder . / ..-Segmente. Dieser Komponentenparameter ist kein site.config-Feld.
 
@@ -145,7 +145,7 @@ theme: {
 },
 ```
 
-lang ist standardmäßig 'en', nicht „Seite folgen“. Leer aktiviert ausdrücklich das Sprachmapping: zh → zh-CN, zh-hant → zh-TW, pt-br → pt, andere Codes direkt. Giscus entscheidet über Unterstützung. Sprache ändert nur UI, keine Diskussionsidentität oder Besuchertexte. theme.comments ist global und wird nicht je i18n.locales kopiert.
+lang ist standardmäßig 'en', nicht „Seite folgen“. Leer aktiviert ausdrücklich das Sprachmapping: zh-hant → zh-TW, pt-br → pt, andere Codes direkt. Giscus entscheidet über Unterstützung. Sprache ändert nur UI, keine Diskussionsidentität oder Besuchertexte. theme.comments ist global und wird nicht je i18n.locales kopiert.
 
 theme geht direkt an Giscus, etwa 'dark'/'light'. Verfügbare Themes und CSS-URLs bestimmt Giscus, nicht das äußere AI-Panel. Siehe [Theme-Anleitung](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme). Das Paket prüft weder Inhalt noch Erreichbarkeit eigenen CSS.
 
@@ -185,16 +185,16 @@ Mehrsprachige gleiche IDs teilen `fragment/<ID>` unabhängig vom Artikel-Slug-Te
 
 ## Kommentartexte außerhalb des iframes
 
-Optionale string unter `i18n.locales.<Sprachcode>.messages` mit integrierter Sprache und Fallback. Beispiele in das jeweilige Objekt. Nur äußere Labels ändern sich, nicht Giscus-interne Knöpfe. Die Tabelle zeigt vereinfachtes Chinesisch/Englisch.
+Optionale string unter `i18n.locales.<Sprachcode>.messages` mit integrierter Sprache und Fallback. Beispiele in das jeweilige Objekt. Nur äußere Labels ändern sich, nicht Giscus-interne Knöpfe. Die Tabelle zeigt traditionelles Chinesisch/Englisch.
 
-| Relatives Feld       | Standard vereinfachtes Chinesisch / Englisch                                                                              | Status, Wirkung und Grenzen                                                 | Beispiel                                              |
+| Relatives Feld       | Standard traditionelles Chinesisch / Englisch                                                                             | Status, Wirkung und Grenzen                                                 | Beispiel                                              |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `blog.comments`      | 评论 / Comments                                                                                                           | Bedingt: zugänglicher Artikelbereichsname, keine sichtbare Extraüberschrift | `"Artikeldiskussion"`                                 |
-| `fragments.comments` | 评论 / Comments                                                                                                           | Bedingt: Fragment-Knopf und Dialogtitel                                     | `"An der Diskussion teilnehmen"`                      |
-| `fragments.close`    | 关闭 / Close                                                                                                              | Bedingt: Dialog-Schließen und zugänglicher Startseitenfenstername           | `"Fenster schließen"`                                 |
-| `fragments.loading`  | 正在加载评论… / Loading comments…                                                                                         | Bedingt: Fragment-Kommentarzustand                                          | `"Diskussion wird geladen…"`                          |
-| `fragments.error`    | 评论未能加载，请检查网络或评论配置后重试。 / Unable to load comments. Check your network or comment settings, then retry. | Bedingt: Fragment-Kommentarfehler                                           | `"Die Diskussion ist vorübergehend nicht verfügbar."` |
-| `fragments.retry`    | 重试 / Retry                                                                                                              | Bedingt: Wiederholknopf nach Fehler                                         | `"Neu laden"`                                         |
+| `blog.comments`      | 留言 / Comments                                                                                                           | Bedingt: zugänglicher Artikelbereichsname, keine sichtbare Extraüberschrift | `"Artikeldiskussion"`                                 |
+| `fragments.comments` | 留言 / Comments                                                                                                           | Bedingt: Fragment-Knopf und Dialogtitel                                     | `"An der Diskussion teilnehmen"`                      |
+| `fragments.close`    | 關閉 / Close                                                                                                              | Bedingt: Dialog-Schließen und zugänglicher Startseitenfenstername           | `"Fenster schließen"`                                 |
+| `fragments.loading`  | 正在載入留言… / Loading comments…                                                                                         | Bedingt: Fragment-Kommentarzustand                                          | `"Diskussion wird geladen…"`                          |
+| `fragments.error`    | 留言未能載入，請檢查網路或留言設定後重試。 / Unable to load comments. Check your network or comment settings, then retry. | Bedingt: Fragment-Kommentarfehler                                           | `"Die Diskussion ist vorübergehend nicht verfügbar."` |
+| `fragments.retry`    | 重試 / Retry                                                                                                              | Bedingt: Wiederholknopf nach Fehler                                         | `"Neu laden"`                                         |
 
 Andere Texte unter [Artikel](/de/blog/config-article/#article-messages) und [Fragments](/de/blog/config-fragments/#fragment-messages). Diese Felder bestimmen nicht die iframe-Sprache; dafür gilt lang oben.
 

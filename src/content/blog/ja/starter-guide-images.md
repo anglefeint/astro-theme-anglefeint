@@ -24,7 +24,7 @@ heroImage: '../../../assets/blog/default-covers/cyber-03.webp'
 1記事だけで使う画像は、記事の隣に置けます。
 
 ```text
-src/content/blog/zh/
+src/content/blog/zh-hant/
   my-first-post.md
   photo.jpg
   cover.jpg
@@ -73,7 +73,7 @@ heroImage: ./cover.jpg
 
 `heroImage` は省略できます。使う場合はプロジェクト内のローカル画像を参照し、HTTPS の画像 URL は直接指定できません。`/images/cover.jpg` のような public URL としても指定しないでください。本文画像とはパスの規則が異なります。
 
-新しいカバーをまとめるなら `src/assets/blog/covers/originals/` に置けます。記事が `src/content/blog/zh/my-first-post.md`、元画像が `src/assets/blog/covers/originals/my-cover.jpg` なら次のようにします。
+新しいカバーをまとめるなら `src/assets/blog/covers/originals/` に置けます。記事が `src/content/blog/zh-hant/my-first-post.md`、元画像が `src/assets/blog/covers/originals/my-cover.jpg` なら次のようにします。
 
 ```yaml
 heroImage: ../../../assets/blog/covers/originals/my-cover.jpg

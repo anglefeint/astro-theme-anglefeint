@@ -13,9 +13,6 @@ export function giscusConfig(comments: GiscusComments, locale: string, deferred 
     }
   }
   const mapping = deferred ? 'specific' : comments.mapping;
-  const language =
-    ({ zh: 'zh-CN', 'zh-hant': 'zh-TW', 'pt-br': 'pt' } as Record<string, string>)[locale] ??
-    locale;
   return {
     repo: comments.repo,
     repoId: comments.repoId,
@@ -29,7 +26,7 @@ export function giscusConfig(comments: GiscusComments, locale: string, deferred 
     emitMetadata: deferred ? '1' : comments.emitMetadata,
     inputPosition: comments.inputPosition,
     theme: comments.theme,
-    lang: (!deferred && comments.lang) || language,
+    lang: (!deferred && comments.lang) || locale,
     loading: deferred ? 'eager' : comments.loading,
     crossorigin: comments.crossorigin,
   };

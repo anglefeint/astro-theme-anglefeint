@@ -4,13 +4,13 @@ title: 'Konfigurationsverzeichnis: About'
 subtitle: 'Vorstellung, Kontakt, Werkzeugdialoge, Effekte und Seitentexte.'
 description: 'Inhalte, Werkzeuge und Effekte der About-Seite mit Beispielen und Standardwerten konfigurieren.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-18'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
 Für eine eigene Vorstellung lies [Seiten und Funktionen anpassen](/de/blog/starter-guide-3-comments-about-and-theme-toggles/), für Installation und Konfigurationsort [Teil 1](/de/blog/starter-guide-1-configure-your-site/). Andere Module im [Gesamtverzeichnis](/de/blog/config-reference/).
 
-About liest seinen Text nicht aus einem Markdown-Artikel. Inhalte stehen unter `i18n.locales.<Sprachcode>.about` in `src/settings/locales/<code>.ts`, Seiten-/Kapiteltitel unter derselben Sprache in `messages.about`. Vorgaben stammen aus dem Paket, nicht der persönlichen Demo.
+About liest seinen Text nicht aus einem Markdown-Artikel. Inhalte stehen unter `i18n.locales.<Sprachcode>.about` in `src/settings/locales/<code>.json`, Seiten-/Kapiteltitel unter derselben Sprache in `messages.about`. Vorgaben stammen aus dem Paket, nicht der persönlichen Demo.
 
 <a id="page-enabled"></a>
 
@@ -25,7 +25,7 @@ About liest seinen Text nicht aus einem Markdown-Artikel. Inhalte stehen unter `
 
 ## About-Inhalte und Werkzeuge
 
-Tabellenpräfix **`i18n.locales.<Sprachcode>.about.`**, etwa `i18n.locales.de.about.sections.who`. Typen beschreiben erlaubte Überschreibungen vor dem Vereinigen. Alle optional; Fallbacks und Theme-Basis ergänzen sie. zh/en nutzen dieselben englischen Platzhalter, daher eine gemeinsame Standardspalte. Andere Sprachen können eigene Übersetzungen haben; übertrage englische Vorgaben nicht ungeprüft.
+Tabellenpräfix **`i18n.locales.<Sprachcode>.about.`**, etwa `i18n.locales.de.about.sections.who`. Typen beschreiben erlaubte Überschreibungen vor dem Vereinigen. Alle optional; Fallbacks und Theme-Basis ergänzen sie. zh-hant/en nutzen dieselben englischen Platzhalter, daher eine gemeinsame Standardspalte. Andere Sprachen können eigene Übersetzungen haben; übertrage englische Vorgaben nicht ungeprüft.
 
 Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende passende kurze Texte, E-Mail und Links. Arrays sind string[] und ersetzen vollständig. Leer ist kein allgemeines Abschalten; siehe Zeilen. Beispiele sind Feldwerte in der passenden Objekthierarchie.
 
@@ -33,7 +33,7 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 
 ### Haupttext
 
-| Feld                   | Typ      | Standard zh/en                                                                                       | Status, Wirkung und Grenzen                                                  | Beispiel                                                                   |
+| Feld                   | Typ      | Standard zh-hant/en                                                                                  | Status, Wirkung und Grenzen                                                  | Beispiel                                                                   |
 | ---------------------- | -------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | `metaLine`             | string   | `"$ profile booted \| mode: builder"`                                                                | Wirksam: Statuszeile über Titel, leer verbirgt sie                           | `"profile ready"`                                                          |
 | `sections.who`         | string   | `"Write a short introduction about yourself, your background, and your primary focus areas."`        | Wirksam: Who-Text, kein Kapiteltitel                                         | `"Ich entwickle Frontends."`                                               |
@@ -47,7 +47,7 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 
 ### Kontakt
 
-| Feld                  | Typ    | Standard zh/en                  | Status, Wirkung und Grenzen                                                                                               | Beispiel                        |
+| Feld                  | Typ    | Standard zh-hant/en             | Status, Wirkung und Grenzen                                                                                               | Beispiel                        |
 | --------------------- | ------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
 | `contact.email`       | string | `"you@example.com"`             | Bedingt: nach trim leer ohne Mail-Link und contactEmailLead. Link nutzt Originalstring, keine Rand-Leerzeichen            | `"hello@example.com"`           |
 | `contact.githubUrl`   | string | `"https://github.com/yourname"` | Wirksam: Kontaktziel unabhängig von social.links. Leer verbirgt nicht automatisch den Link, vollständiges HTTPS empfohlen | `"https://github.com/yourname"` |
@@ -57,7 +57,7 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 
 ### Werkzeugeinstiege
 
-| Feld                 | Typ    | Standard zh/en         | Status, Wirkung und Grenzen                                                                        | Beispiel              |
+| Feld                 | Typ    | Standard zh-hant/en    | Status, Wirkung und Grenzen                                                                        | Beispiel              |
 | -------------------- | ------ | ---------------------- | -------------------------------------------------------------------------------------------------- | --------------------- |
 | `sidebar.dlData`     | string | `"DL Data"`            | Wirksam: DL-Data-Knopf und zugänglicher Name, keine Funktionsänderung                              | `"Datenübersicht"`    |
 | `sidebar.ai`         | string | `"AI"`                 | Wirksam: AI-Knopf und zugänglicher Name                                                            | `"Meine Werkzeuge"`   |
@@ -69,22 +69,22 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 
 ### Gemeinsame Texte
 
-| Feld                        | Typ    | Standard zh/en    | Status, Wirkung und Grenzen                                                                                             | Beispiel             |
-| --------------------------- | ------ | ----------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| `labels.modalOutput`        | string | `"Output"`        | Nicht als geöffneter Werkzeugtitel verwendet; nur anfänglicher HTML-Platzhalter, beim Öffnen durch modals-title ersetzt | `"Ausgabe"`          |
-| `labels.modalClose`         | string | `"Close"`         | Wirksam: zugänglicher Name von Werkzeug-/Textfenster-Schließen, kein Funktions-Aus                                      | `"Schließen"`        |
-| `labels.responseOutput`     | string | `"Output"`        | Wirksam: OUTPUT-Label über Textpanel                                                                                    | `"OUTPUT"`           |
-| `labels.contactEmailLead`   | string | `"Reach me via"`  | Bedingt: vor nichtleerem Mail-Link                                                                                      | `"E-Mail:"`          |
-| `labels.contactConnectLead` | string | `"or connect on"` | Wirksam: immer vor Kontaktlink, auch ohne E-Mail. Satzanschluss beachten                                                | `"oder besuche"`     |
-| `labels.backToTop`          | string | `"Back to top"`   | Bedingt: Tooltip/zugänglicher Nach-oben-Name, keine Schwelle                                                            | `"Nach oben"`        |
-| `labels.quickAccess`        | string | `"Quick access"`  | Wirksam: zugänglicher Werkzeugnavigationsname                                                                           | `"Schnellwerkzeuge"` |
-| `labels.contactEmailLabel`  | string | `"email"`         | Bedingt: sichtbarer E-Mail-Linktext, nicht Adresse; nur mit E-Mail                                                      | `"E-Mail senden"`    |
+| Feld                        | Typ    | Standard zh-hant/en | Status, Wirkung und Grenzen                                                                                             | Beispiel             |
+| --------------------------- | ------ | ------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `labels.modalOutput`        | string | `"Output"`          | Nicht als geöffneter Werkzeugtitel verwendet; nur anfänglicher HTML-Platzhalter, beim Öffnen durch modals-title ersetzt | `"Ausgabe"`          |
+| `labels.modalClose`         | string | `"Close"`           | Wirksam: zugänglicher Name von Werkzeug-/Textfenster-Schließen, kein Funktions-Aus                                      | `"Schließen"`        |
+| `labels.responseOutput`     | string | `"Output"`          | Wirksam: OUTPUT-Label über Textpanel                                                                                    | `"OUTPUT"`           |
+| `labels.contactEmailLead`   | string | `"Reach me via"`    | Bedingt: vor nichtleerem Mail-Link                                                                                      | `"E-Mail:"`          |
+| `labels.contactConnectLead` | string | `"or connect on"`   | Wirksam: immer vor Kontaktlink, auch ohne E-Mail. Satzanschluss beachten                                                | `"oder besuche"`     |
+| `labels.backToTop`          | string | `"Back to top"`     | Bedingt: Tooltip/zugänglicher Nach-oben-Name, keine Schwelle                                                            | `"Nach oben"`        |
+| `labels.quickAccess`        | string | `"Quick access"`    | Wirksam: zugänglicher Werkzeugnavigationsname                                                                           | `"Schnellwerkzeuge"` |
+| `labels.contactEmailLabel`  | string | `"email"`           | Bedingt: sichtbarer E-Mail-Linktext, nicht Adresse; nur mit E-Mail                                                      | `"E-Mail senden"`    |
 
 <a id="modal-fields"></a>
 
 ### Werkzeugdialoge
 
-| Feld                          | Typ      | Standard zh/en                                          | Status, Wirkung und Grenzen                                                                    | Beispiel                                    |
+| Feld                          | Typ      | Standard zh-hant/en                                     | Status, Wirkung und Grenzen                                                                    | Beispiel                                    |
 | ----------------------------- | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | `modals.ai.title`             | string   | `"AI"`                                                  | Bedingt: KI-Textpanel-Titel                                                                    | `"Werkzeuge und Arbeitsabläufe"`            |
 | `modals.ai.lines`             | string[] | modals.ai.lines unter [Array-Vorgaben](#array-defaults) | Bedingt: statischer Klartext zeilenweise, keine KI. [] ergibt leeres pre, Panel bleibt öffnbar | `["~ $ tools --list","Astro / TypeScript"]` |
@@ -98,7 +98,7 @@ Kein allgemeines Längen- oder URL-Validierungssystem für Strings. Verwende pas
 
 ### Effekte
 
-| Feld                       | Typ    | Standard zh/en       | Status, Wirkung und Grenzen                                               | Beispiel                |
+| Feld                       | Typ    | Standard zh-hant/en  | Status, Wirkung und Grenzen                                               | Beispiel                |
 | -------------------------- | ------ | -------------------- | ------------------------------------------------------------------------- | ----------------------- |
 | `effects.scrollToasts.p30` | string | `"context parsed"`   | Bedingt: Hinweis bei 30% Scrollfortschritt, leer fällt auf context parsed | `"Bis hierher gelesen"` |
 | `effects.scrollToasts.p60` | string | `"inference stable"` | Bedingt: Hinweis bei 60%, leer fällt auf inference stable                 | `"Weiter erkunden"`     |
@@ -120,7 +120,7 @@ Scrollhinweise folgen dem gesamten Dokumentfortschritt. Nach Scrollbeginn ersche
 
 ### Vorgaben der beiden Arrays
 
-Vollständige tatsächliche zh/en-Arrays. Reihenfolge und Leerzeilen haben Bedeutung; neue Arrays ersetzen alle Elemente.
+Vollständige tatsächliche zh-hant/en-Arrays. Reihenfolge und Leerzeilen haben Bedeutung; neue Arrays ersetzen alle Elemente.
 
 **sections.ethos**
 
@@ -155,37 +155,37 @@ Vollständige tatsächliche zh/en-Arrays. Reihenfolge und Leerzeilen haben Bedeu
 
 ## Seitentitel und gemeinsame Steuertexte
 
-Unter `i18n.locales.<Sprachcode>.messages`, nicht im about-Inhaltsobjekt. Optionale string mit integrierter aktueller Sprache und Fallback. Tabelle zeigt vereinfachtes Chinesisch/Englisch. Texte wechseln keine Funktionen oder Kapitel-IDs.
+Unter `i18n.locales.<Sprachcode>.messages`, nicht im about-Inhaltsobjekt. Optionale string mit integrierter aktueller Sprache und Fallback. Tabelle zeigt traditionelles Chinesisch/Englisch. Texte wechseln keine Funktionen oder Kapitel-IDs.
 
 ### messages.about
 
-| Feld                | Standard vereinfachtes Chinesisch / Englisch                                                            | Wirkung und Grenzen                                                                           | Beispiel                                                 |
-| ------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `about.title`       | About — Hacker Ethos / About — Hacker Ethos                                                             | Bedingt: Seitentitel, Text-h1, Fenster- und virtuelles about.md-title                         | `"Über mich"`                                            |
-| `about.description` | 我是谁、我在做什么，以及背后的黑客精神。 / Who I am, what I build, and the hacker ethos behind my work. | Bedingt: Metabeschreibung, keine automatische Einführung unter h1                             | `"Mein Hintergrund, meine Arbeit und meine Interessen."` |
-| `about.who`         | 我是谁 / Who I Am                                                                                       | Bedingt: Who-Überschrift und Inhaltsverzeichnis, keine Anker-/Textänderung                    | `"Wer ich bin"`                                          |
-| `about.what`        | 我在构建什么 / What I Build                                                                             | Bedingt: What-Überschrift und Verzeichnis                                                     | `"Was ich mache"`                                        |
-| `about.ethos`       | 黑客精神 / Hacker Ethos                                                                                 | Bedingt: Ethos-Überschrift und Verzeichnis                                                    | `"Meine Grundsätze"`                                     |
-| `about.now`         | 现在 / Now                                                                                              | Bedingt: Now-Überschrift und Verzeichnis                                                      | `"Woran ich gerade arbeite"`                             |
-| `about.contact`     | 联系 / Contact                                                                                          | Bedingt: Contact-Überschrift und Verzeichnis, Anker bleibt contact                            | `"Kontakt"`                                              |
-| `about.regenerate`  | 重播扫描 / Replay scan                                                                                  | Bedingt: Text/Tooltip/Name des unteren Scan-Knopfs. Nur visuell, keine KI und kein neuer Text | `"Erneut scannen"`                                       |
+| Feld                | Standard traditionelles Chinesisch / Englisch                                                         | Wirkung und Grenzen                                                                           | Beispiel                                                 |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `about.title`       | About — Hacker Ethos / About — Hacker Ethos                                                           | Bedingt: Seitentitel, Text-h1, Fenster- und virtuelles about.md-title                         | `"Über mich"`                                            |
+| `about.description` | 我是誰、我打造什麼，以及我的工作理念。 / Who I am, what I build, and the hacker ethos behind my work. | Bedingt: Metabeschreibung, keine automatische Einführung unter h1                             | `"Mein Hintergrund, meine Arbeit und meine Interessen."` |
+| `about.who`         | 我是誰 / Who I Am                                                                                     | Bedingt: Who-Überschrift und Inhaltsverzeichnis, keine Anker-/Textänderung                    | `"Wer ich bin"`                                          |
+| `about.what`        | 我打造什麼 / What I Build                                                                             | Bedingt: What-Überschrift und Verzeichnis                                                     | `"Was ich mache"`                                        |
+| `about.ethos`       | 黑客精神 / Hacker Ethos                                                                               | Bedingt: Ethos-Überschrift und Verzeichnis                                                    | `"Meine Grundsätze"`                                     |
+| `about.now`         | 近況 / Now                                                                                            | Bedingt: Now-Überschrift und Verzeichnis                                                      | `"Woran ich gerade arbeite"`                             |
+| `about.contact`     | 聯絡 / Contact                                                                                        | Bedingt: Contact-Überschrift und Verzeichnis, Anker bleibt contact                            | `"Kontakt"`                                              |
+| `about.regenerate`  | 重新掃描 / Replay scan                                                                                | Bedingt: Text/Tooltip/Name des unteren Scan-Knopfs. Nur visuell, keine KI und kein neuer Text | `"Erneut scannen"`                                       |
 
 ### messages.windowControls
 
-| Feld                        | Standard vereinfachtes Chinesisch / Englisch | Wirkung und Grenzen                                             | Beispiel             |
-| --------------------------- | -------------------------------------------- | --------------------------------------------------------------- | -------------------- |
-| `windowControls.collapse`   | 折叠内容 / Collapse content                  | Bedingt: Textfenster minimieren und Werkzeuge einklappen        | `"Minimieren"`       |
-| `windowControls.expand`     | 放大窗口 / Expand window                     | Bedingt: Werkzeug vergrößern; Textfenster nutzt fullscreen      | `"Vergrößern"`       |
-| `windowControls.restore`    | 还原窗口 / Restore window                    | Bedingt: Wiederherstellung und Wiederöffnung                    | `"Wiederherstellen"` |
-| `windowControls.fullscreen` | 全屏阅读 / Full screen                       | Bedingt: Browser-Vollbild für Textfenster, keine Rechteänderung | `"Vollbild"`         |
+| Feld                        | Standard traditionelles Chinesisch / Englisch | Wirkung und Grenzen                                             | Beispiel             |
+| --------------------------- | --------------------------------------------- | --------------------------------------------------------------- | -------------------- |
+| `windowControls.collapse`   | 摺疊內容 / Collapse content                   | Bedingt: Textfenster minimieren und Werkzeuge einklappen        | `"Minimieren"`       |
+| `windowControls.expand`     | 放大窗口 / Expand window                      | Bedingt: Werkzeug vergrößern; Textfenster nutzt fullscreen      | `"Vergrößern"`       |
+| `windowControls.restore`    | 還原視窗 / Restore window                     | Bedingt: Wiederherstellung und Wiederöffnung                    | `"Wiederherstellen"` |
+| `windowControls.fullscreen` | 全螢幕閱讀 / Full screen                      | Bedingt: Browser-Vollbild für Textfenster, keine Rechteänderung | `"Vollbild"`         |
 
 ### messages.scriptFolders
 
-| Feld                      | Standard vereinfachtes Chinesisch / Englisch                                                                 | Wirkung und Grenzen                                              | Beispiel                                            |
+| Feld                      | Standard traditionelles Chinesisch / Englisch                                                                | Wirkung und Grenzen                                              | Beispiel                                            |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | --------------------------------------------------- |
-| `scriptFolders.copyTitle` | 复制文章标题 / Copy article title                                                                            | Bedingt: All-Scripts-Knopf für Artikeltitelkopie, nicht Volltext | `"Titel kopieren"`                                  |
-| `scriptFolders.copied`    | 标题已复制。 / Title copied.                                                                                 | Bedingt: Kopiererfolg                                            | `"Titel kopiert"`                                   |
-| `scriptFolders.failed`    | 无法自动复制，已选中完整标题，请手动复制。 / Copy unavailable. The full title is selected; copy it manually. | Bedingt: Kopierfehler; leer kann im Skript auf Englisch fallen   | `"Kopieren fehlgeschlagen, bitte manuell kopieren"` |
+| `scriptFolders.copyTitle` | 複製文章標題 / Copy article title                                                                            | Bedingt: All-Scripts-Knopf für Artikeltitelkopie, nicht Volltext | `"Titel kopieren"`                                  |
+| `scriptFolders.copied`    | 標題已複製。 / Title copied.                                                                                 | Bedingt: Kopiererfolg                                            | `"Titel kopiert"`                                   |
+| `scriptFolders.failed`    | 無法自動複製，已選取完整標題，請手動複製。 / Copy unavailable. The full title is selected; copy it manually. | Bedingt: Kopierfehler; leer kann im Skript auf Englisch fallen   | `"Kopieren fehlgeschlagen, bitte manuell kopieren"` |
 
 <a id="example"></a>
 
@@ -227,13 +227,13 @@ i18n: {
 },
 ```
 
-Konfiguration wird entlang der Sprachkette von niedriger zu hoher Priorität rekursiv vereinigt, aktuelle Sprache überschreibt Fallback, Basis-About ergänzt. Arrays ersetzen, undefined überschreibt nicht. Nur zh zu setzen ändert nicht alle Sprachen. Aktivierung/Fallbacks im [Sprachentutorial](/de/blog/starter-guide-languages/).
+Konfiguration wird entlang der Sprachkette von niedriger zu hoher Priorität rekursiv vereinigt, aktuelle Sprache überschreibt Fallback, Basis-About ergänzt. Arrays ersetzen, undefined überschreibt nicht. Nur zh-hant zu setzen ändert nicht alle Sprachen. Aktivierung/Fallbacks im [Sprachentutorial](/de/blog/starter-guide-languages/).
 
 <a id="boundaries"></a>
 
 ## Verwandte und nicht verfügbare Einstellungen
 
-- **Navigation und Verzeichnis:** `i18n.locales.<Sprachcode>.messages.nav.about` steuert öffentlichen Einstieg und Wiederöffnen nach Schließen. string, Standard vereinfachtes Chinesisch „关于“/Englisch „About“, etwa „Über mich“. `messages.blog.toc` steuert Verzeichnistitel und zugänglichen Namen: string, „文章目录“/„On this page“, etwa „Seiteninhalt“. Gilt auch für Artikel, siehe [Artikeltexte](/de/blog/config-article/#article-messages).
+- **Navigation und Verzeichnis:** `i18n.locales.<Sprachcode>.messages.nav.about` steuert öffentlichen Einstieg und Wiederöffnen nach Schließen. string, Standard traditionelles Chinesisch „關於“/Englisch „About“, etwa „Über mich“. `messages.blog.toc` steuert Verzeichnistitel und zugänglichen Namen: string, „本頁目錄“/„On this page“, etwa „Seiteninhalt“. Gilt auch für Artikel, siehe [Artikeltexte](/de/blog/config-article/#article-messages).
 - **Vollständiger Decoder:** `theme.enableDecoderPage` ist boolean, Standard true. `theme: { enableDecoderPage: false }` entfernt eigenständige Seite und Dialoglink zum vollständigen Tool, nicht den eingebetteten About-Decoder. Interne Texte verwenden messages.decoder/messages.decoderPage im [Decoder-Verzeichnis](/de/blog/config-decoder/).
 - **Terminal:** messages.terminal ist gemeinsame Interaktionssprache. Das Terminal ist ein begrenztes virtuelles Webdateisystem; Konfiguration autorisiert keine lokalen Programme. Sechzehn Felder, Platzhalter und Status im [Terminalverzeichnis](/de/blog/config-terminal/).
 - **Fenster und Animationen:** Keine öffentlichen About-Panelmaße, Anfangs-Schließzustände, Text-Fade-ins, Werkzeugverstecken, Verzeichnisreihenfolge oder Oracle-Umbenennung/-Einzelschalter. Laufzeit und lokaler Speicher verwalten Fenster. Ohne JavaScript bleibt Text lesbar, Werkzeuge nicht garantiert nutzbar. Text ist sofort sichtbar ohne Scrollobserver. System-Reduced-Motion folgt der Laufzeit, kein neuer Schalter hier.

@@ -48,22 +48,6 @@
     }
   ],
   "translations": {
-    "zh": {
-      "title": "人工智能的演进",
-      "stageTitles": {
-        "Machine intelligence · introduction": "机器智能：导读",
-        "Experience & association": "经验与联想",
-        "Neural computation & learning": "神经计算与学习",
-        "The perceptron": "感知机",
-        "Distributed representation": "分布式表征",
-        "Attention & Transformer": "注意力与 Transformer"
-      },
-      "viewTitles": {
-        "connections": "思想脉络",
-        "structure": "知识结构",
-        "chronology": "时间轴"
-      }
-    },
     "zh-hant": {
       "title": "人工智慧的演進",
       "stageTitles": {
@@ -196,11 +180,6 @@
       "tags": ["artificial-intelligence", "philosophy", "human-computer-interaction"],
       "related": [],
       "translations": {
-        "zh": {
-          "summary": "图灵把“机器能否思考”转化为关于对话、观察与判断的问题。模仿游戏之外，论文还讨论学习机器以及对机器智能的反对意见。",
-          "note": "从这里走向达特茅斯提案，可以看到哲学问题如何成为研究计划。出版方原文可能有访问限制，另提供阅读副本。",
-          "title": "计算机器与智能"
-        },
         "zh-hant": {
           "title": "計算機器與智慧"
         },
@@ -229,7 +208,7 @@
     },
     {
       "reader": "text",
-      "readingNote": "Reading segments, not original print pages · 阅读分段，非原书页码",
+      "readingNote": "Reading segments, not original print pages",
       "recordId": "AF-000019",
       "title": "An Essay Concerning Human Understanding",
       "category": "ai-and-computing",
@@ -248,10 +227,6 @@
       "tags": ["empiricism"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "人类理解论",
-          "summary": "观念从哪里来？洛克区分两种经验来源：通过感官认识外物，以及通过反省认识自己的心智活动。"
-        },
         "zh-hant": {
           "title": "人類理解論"
         },
@@ -278,7 +253,7 @@
     },
     {
       "reader": "text",
-      "readingNote": "Reading segments, not original print pages · 阅读分段，非原书页码",
+      "readingNote": "Reading segments, not original print pages",
       "recordId": "AF-000020",
       "title": "A Treatise of Human Nature",
       "category": "ai-and-computing",
@@ -297,10 +272,6 @@
       "tags": ["empiricism"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "人性论",
-          "summary": "一个观念为什么会唤起另一个？休谟用相似、时空接近和因果关系解释人如何从一个念头转向下一个。"
-        },
         "zh-hant": {
           "title": "人性論"
         },
@@ -385,10 +356,6 @@
       "tags": ["associationism", "empiricism"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "对人的观察",
-          "summary": "反复经历怎样形成联想？哈特利用当时的神经振动假说解释观念之间的联系，尝试为记忆寻找生理基础。"
-        },
         "zh-hant": {
           "title": "對人的觀察"
         },
@@ -435,10 +402,6 @@
       "tags": ["connectionism"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "神经活动内在观念的逻辑演算",
-          "summary": "麦卡洛克和皮茨把神经元简化为放电或不放电的单元。先看这些单元如何组合成逻辑运算，再看后来的研究怎样让网络自己学会连接。"
-        },
         "zh-hant": {
           "title": "神經活動內在觀念的邏輯演算"
         },
@@ -465,7 +428,7 @@
       "summary": "McCulloch and Pitts model neurons as units that fire or stay silent. See how networks of these units can express logical operations, then compare the later question of how connections are learned."
     },
     {
-      "readingNote": "Publisher preview · 出版方试读，非全书",
+      "readingNote": "Publisher preview",
       "previewFormat": "pdf",
       "previewUrl": "https://api.pageplace.de/preview/DT0400.9781135631918_A24931213/preview-9781135631918_A24931213.pdf",
       "recordId": "AF-000061",
@@ -488,10 +451,6 @@
       "tags": ["connectionism"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "行为的组织",
-          "summary": "经验怎样改变大脑？赫布提出，一个细胞反复参与激活另一个细胞时，两者的联系会增强。他进一步用细胞集合解释知觉。"
-        },
         "zh-hant": {
           "title": "行為的組織"
         },
@@ -558,10 +517,6 @@
       "tags": ["connectionism", "perception"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "感觉的秩序",
-          "summary": "不同的物理刺激为什么会产生相似的感受？哈耶克从神经联系和过往经验出发，讨论心智如何给感觉输入分类。"
-        },
         "zh-hant": {
           "title": "感覺的秩序"
         },
@@ -608,10 +563,6 @@
       "tags": ["connectionism"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "感知机",
-          "summary": "罗森布拉特的感知机怎样从样本中学会区分图案？对照麦卡洛克和皮茨的固定逻辑网络，观察学习如何改变连接。"
-        },
         "zh-hant": {
           "title": "感知器"
         },
@@ -661,10 +612,6 @@
       "tags": ["connectionism", "distributed-representations"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "并行分布式处理：基础卷",
-          "summary": "一个概念如何由许多简单单元共同表示？第一卷介绍并行分布式处理，展示知识如何编码在一组单元的活动模式中。"
-        },
         "zh-hant": {
           "title": "平行分散式處理：基礎卷"
         },
@@ -712,10 +659,6 @@
       "tags": ["connectionism"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "通过误差反向传播学习表征",
-          "summary": "输出错了，网络中间层怎样知道该调整什么？这篇论文展示误差如何逐层反传，以及隐藏单元如何学到有用的内部表示。"
-        },
         "zh-hant": {
           "title": "透過誤差反向傳播學習表徵"
         },
@@ -758,11 +701,6 @@
       "tags": ["artificial-intelligence", "neural-networks", "language"],
       "related": [],
       "translations": {
-        "zh": {
-          "summary": "Transformer 以注意力机制构建序列处理架构。论文通过机器翻译实验解释了模型的组成及其实际效果。",
-          "note": "这是从学习机器走向语言模型的长路上的一个节点。这里记录首次 arXiv 提交日期，而非最新修订日期。",
-          "title": "注意力就是你所需要的全部"
-        },
         "zh-hant": {
           "title": "注意力就是你所需要的全部"
         },
@@ -796,9 +734,6 @@
       "kind": "concept",
       "label": "The Evolution of Artificial Intelligence",
       "translations": {
-        "zh": {
-          "label": "人工智能的演进"
-        },
         "zh-hant": {
           "label": "人工智慧的演進"
         },
@@ -827,9 +762,6 @@
       "kind": "concept",
       "label": "Empiricism & Association",
       "translations": {
-        "zh": {
-          "label": "经验主义与联想"
-        },
         "zh-hant": {
           "label": "經驗主義與聯想"
         },
@@ -858,9 +790,6 @@
       "kind": "concept",
       "label": "Connectionism",
       "translations": {
-        "zh": {
-          "label": "连接主义"
-        },
         "zh-hant": {
           "label": "連結主義"
         },
@@ -889,9 +818,6 @@
       "kind": "concept",
       "label": "Computability",
       "translations": {
-        "zh": {
-          "label": "可计算性"
-        },
         "zh-hant": {
           "label": "可計算性"
         },
@@ -920,9 +846,6 @@
       "kind": "concept",
       "label": "Statistical Learning & Language Models",
       "translations": {
-        "zh": {
-          "label": "统计学习与语言模型"
-        },
         "zh-hant": {
           "label": "統計學習與語言模型"
         },

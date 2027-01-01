@@ -100,7 +100,7 @@ export function socialTemplate({ title, author, site, showCredits }) {
 
 export async function renderSocialImage(data) {
   font ??= readFile(
-    require.resolve('@anglefeint/astro-theme/assets/theme/social/NotoSansCJKsc-Regular.otf')
+    require.resolve('@anglefeint/astro-theme/assets/theme/social/NotoSansCJKtc-Regular.otf')
   );
   const fragment = data.kind === 'fragment';
   if (fragment) {

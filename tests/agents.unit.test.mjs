@@ -26,7 +26,7 @@ test('registration is lazy, bounded and limited to public article IDs', async ()
       return [
         {
           data: async () => ({
-            url: '/zh/fragments/testtest/',
+            url: '/zh-hant/fragments/testtest/',
             meta: { title: 'Hello' },
             content: '你好',
           }),
@@ -36,7 +36,7 @@ test('registration is lazy, bounded and limited to public article IDs', async ()
     loadIndex: async () => {
       reads++;
       return [
-        { kind: 'article', title: '第一篇', id: '/zh/post/index.md' },
+        { kind: 'article', title: '第一篇', id: '/zh-hant/post/index.md' },
         { kind: 'fragment', description: '你好', id: 'testtest' },
       ];
     },
@@ -80,7 +80,7 @@ test('DL Data navigation accepts only active public records and preserves direct
     loadPublic: () => {
       loads++;
       return {
-        base: '/zh/dldata/',
+        base: '/zh-hant/dldata/',
         records: ['AF-1', 'AF-2'].map((recordId) => ({
           recordId,
           title: 'Alpha',
@@ -116,7 +116,7 @@ test('DL Data navigation accepts only active public records and preserves direct
     await assert.rejects(run('open_record', { id }));
   }
   await run('open_record', { id: 'AF-2' });
-  assert.deepEqual(routes, ['/zh/dldata/AF-2/']);
+  assert.deepEqual(routes, ['/zh-hant/dldata/AF-2/']);
   assert.equal(loads, 1);
 });
 
@@ -131,25 +131,31 @@ test('static exports honor subpaths, locale, noindex, toggles, repeated builds a
     base: '/project/',
     site: 'https://example.org',
     manifestPath: path.join(dir, 'cache.json'),
-    agents: { defaultLocale: 'en', locales: ['zh', 'en'], dlData: true, webMcp: true, ard: true },
+    agents: {
+      defaultLocale: 'en',
+      locales: ['zh-hant', 'en'],
+      dlData: true,
+      webMcp: true,
+      ard: true,
+    },
   };
-  await mkdir(path.join(dir, 'zh'));
+  await mkdir(path.join(dir, 'zh-hant'));
   const markup =
-    '<html lang="zh-CN"><head><link rel="canonical" href="https://example.org/project/zh/"></head><body><article data-machine-readable data-machine-locale="zh"><h1>你好</h1><div class="ai-prose-body">A</div></article></body></html>';
-  await writeFile(path.join(dir, 'zh/index.html'), markup);
-  await mkdir(path.join(dir, 'zh/dldata'));
+    '<html lang="zh-Hant"><head><link rel="canonical" href="https://example.org/project/zh-hant/"></head><body><article data-machine-readable data-machine-locale="zh-hant"><h1>你好</h1><div class="ai-prose-body">A</div></article></body></html>';
+  await writeFile(path.join(dir, 'zh-hant/index.html'), markup);
+  await mkdir(path.join(dir, 'zh-hant/dldata'));
   await writeFile(
-    path.join(dir, 'zh/dldata/index.html'),
+    path.join(dir, 'zh-hant/dldata/index.html'),
     '<html><head></head><body><script id="dl-data-payload" type="application/json">{}</script></body></html>'
   );
   await writeFile(
-    path.join(dir, 'zh/excluded.html'),
+    path.join(dir, 'zh-hant/excluded.html'),
     markup
       .replace('<head>', '<head><meta name="robots" content="noindex">')
       .replace('你好', 'private')
   );
   await generateMachineReadable(options);
-  const first = await read('zh/index.html');
+  const first = await read('zh-hant/index.html');
   assert.match(first, /rel="ard" href="\/project\/\.well-known\/ard.json"/);
   assert.match(
     first,
@@ -159,23 +165,23 @@ test('static exports honor subpaths, locale, noindex, toggles, repeated builds a
     /<script type="module" data-anglefeint-machine="webmcp">([^<]+)<\/script>/
   )[1];
   assert.equal(runInNewContext(loader, { document: {}, navigator: {} }), undefined);
-  assert.doesNotMatch(await read('zh/excluded.html'), /modelContext/);
-  const catalog = (await readdir(path.join(dir, '_agents'))).find((f) => f.startsWith('zh-'));
+  assert.doesNotMatch(await read('zh-hant/excluded.html'), /modelContext/);
+  const catalog = (await readdir(path.join(dir, '_agents'))).find((f) => f.startsWith('zh-hant-'));
   assert.doesNotMatch(await read('_agents/' + catalog), /private/);
   await generateMachineReadable(options);
-  assert.equal(await read('zh/index.html'), first);
-  assert.match(await read('_agents/dldata/SKILL.md'), /example.org\/project\/zh\/dldata\//);
+  assert.equal(await read('zh-hant/index.html'), first);
+  assert.match(await read('_agents/dldata/SKILL.md'), /example.org\/project\/zh-hant\/dldata\//);
   options.agents.dlData = false;
   await generateMachineReadable(options);
   await assert.rejects(read('_agents/dldata/SKILL.md'), { code: 'ENOENT' });
-  assert.doesNotMatch(await read('zh/dldata/index.html'), /"dlData":true/);
+  assert.doesNotMatch(await read('zh-hant/dldata/index.html'), /"dlData":true/);
   options.agents.ard = false;
   await generateMachineReadable(options);
-  assert.doesNotMatch(await read('zh/index.html'), /rel="ard"/);
+  assert.doesNotMatch(await read('zh-hant/index.html'), /rel="ard"/);
   await assert.rejects(read('.well-known/ard.json'), { code: 'ENOENT' });
   options.agents.webMcp = false;
   await generateMachineReadable(options);
-  assert.doesNotMatch(await read('zh/index.html'), /modelContext/);
+  assert.doesNotMatch(await read('zh-hant/index.html'), /modelContext/);
   await assert.rejects(read('_agents/' + catalog), { code: 'ENOENT' });
   await writeFile(path.join(dir, '.well-known/ard.json'), 'user');
   options.agents.ard = true;
@@ -188,29 +194,29 @@ test('ARD destinations and tool names follow localized exports, search, Fragment
     return 'https://example.org/site/' + file;
   }
   const posts = [
-    { kind: 'article', markdownURL: publicURL('zh/blog/a/index.md'), title: 'Title' },
+    { kind: 'article', markdownURL: publicURL('zh-hant/blog/a/index.md'), title: 'Title' },
     {
       kind: 'fragments',
-      feedURL: publicURL('zh/fragments/'),
-      markdownURL: publicURL('zh/fragments/index.md'),
+      feedURL: publicURL('zh-hant/fragments/'),
+      markdownURL: publicURL('zh-hant/fragments/index.md'),
       entries: [{ id: 'ABCD1234', body: 'text' }],
     },
   ];
   const groups = new Map([
-    ['zh', posts],
+    ['zh-hant', posts],
     ['de', posts],
   ]);
   const pages = [
-    { file: 'zh/blog/index.html', clean: '<html></html>' },
-    { file: 'zh/dldata/index.html', clean: '<script id="dl-data-payload"></script>' },
+    { file: 'zh-hant/blog/index.html', clean: '<html></html>' },
+    { file: 'zh-hant/dldata/index.html', clean: '<script id="dl-data-payload"></script>' },
     {
       file: 'en/dldata/index.html',
       clean: '<meta name="robots" content="noindex"><script id="dl-data-payload"></script>',
     },
   ];
   const options = {
-    defaultLocale: 'zh',
-    locales: ['zh', 'en'],
+    defaultLocale: 'zh-hant',
+    locales: ['zh-hant', 'en'],
     ard: true,
     webMcp: true,
     fragments: true,
@@ -237,9 +243,9 @@ test('ARD destinations and tool names follow localized exports, search, Fragment
     assert.equal(entries.length, 1 + Number(config.fragments) + Number(config.dlData));
     const capabilities = new Set(entries.flatMap((e) => e.capabilities));
     for (const entry of entries) {
-      assert.deepEqual(Object.keys(entry.metadata), ['zh']);
+      assert.deepEqual(Object.keys(entry.metadata), ['zh-hant']);
       const skill = outputs.get(entry.url.slice(publicURL('').length));
-      assert.ok(skill.includes(entry.metadata.zh));
+      assert.ok(skill.includes(entry.metadata['zh-hant']));
       assert.equal(skill.includes('WebMCP'), config.webMcp);
     }
     assert.equal(capabilities.has('search_site'), config.webMcp && config.search);

@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/%40anglefeint%2Fastro-theme)](https://www.npmjs.com/package/@anglefeint/astro-theme)
 ![Node.js 22.23.4 or newer](https://img.shields.io/badge/Node.js-22.23.4%2B-339933?logo=node.js&logoColor=white)
-![Nine languages](https://img.shields.io/badge/i18n-9%20languages-0A7EA4)
+![Eight languages](https://img.shields.io/badge/i18n-8%20languages-0A7EA4)
 ![MIT license](https://img.shields.io/badge/License-MIT-2EA043)
 
 Build a multilingual Astro blog with six visual styles, from a Matrix-inspired home page to a rain-soaked harbor. Write in Markdown or MDX, publish short Fragments and curate DL Data collections.
@@ -11,7 +11,7 @@ Build a multilingual Astro blog with six visual styles, from a Matrix-inspired h
 
 [![Matrix home page](https://raw.githubusercontent.com/anglefeint/astro-theme-anglefeint/main/public/images/theme-previews/promo-overview.jpg)](https://demo.anglefeint.com/en/)
 
-- **Nine languages** are enabled by default. Choose which ones to keep and search published posts with built-in full-text search.
+- **Eight languages** are enabled by default. Choose which ones to keep and search published posts with built-in full-text search.
 - **AI-readable exports** include `llms.txt` and Markdown versions of articles.
 - **Connected scenes** let readers move between the [blog archive](https://demo.anglefeint.com/en/blog/) and [tag directory](https://demo.anglefeint.com/en/tags/). Small screens and reduced-motion users get static backgrounds without downloading the animated scenes.
 
@@ -51,6 +51,8 @@ For the English article, edit `src/content/blog/en/hello.md` and visit `/en/blog
 Set your host's build command to `npm run build` and publish the entire `dist/` directory at the domain root. Include hidden directories such as `.well-known/` for discovery files.
 
 ## Upgrade a starter
+
+**Breaking change.** The theme and Starter no longer include Simplified Chinese by default. Traditional Chinese (`zh-hant`) remains available. To add Simplified Chinese, provide your own translations and register `zh` in `src/settings/locales/index.ts`. See the [migration guide](https://github.com/anglefeint/astro-theme-anglefeint/blob/main/UPGRADING.md#simplified-chinese).
 
 Save your work and stop local servers. Run the compatibility check first.
 

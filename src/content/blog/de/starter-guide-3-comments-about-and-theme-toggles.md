@@ -55,7 +55,7 @@ Vollständige Definitionen stehen im [Startseitenverzeichnis](/de/blog/config-ho
 
 ## 2. About mit eigener Vorstellung füllen
 
-Unter `/zh/about/` findest du die aktuellen Inhalte. Texte und Kontaktangaben werden pro Sprache konfiguriert, ohne Änderungen an Theme-Seitentemplates:
+Unter `/zh-hant/about/` findest du die aktuellen Inhalte. Texte und Kontaktangaben werden pro Sprache konfiguriert, ohne Änderungen an Theme-Seitentemplates:
 
 ```ts
 i18n: {
@@ -84,7 +84,7 @@ i18n: {
 
 Ersetze Namen und Adressen. `metaLine` ist die Statuszeile oben im Personenpanel. `who`, `what`, `ethos` und `now` enthalten Vorstellung, Tätigkeit, Haltung und Aktuelles. `contactLead` leitet Kontakt ein, `signature` ist die Unterschrift. `ethos` ist ein String-Array; ein neues Array ersetzt alle bisherigen Einträge.
 
-Absätze und Signatur sind Klartext: `\n` erzeugt einen Umbruch, `\n\n` eine Leerzeile. Markdown und HTML werden nicht ausgewertet; verwende kein `<br>`. Das Beispiel ändert nur vereinfachtes Chinesisch. Andere Sprachen brauchen eigene Texte und werden nicht automatisch übersetzt. Fehlende Felder folgen den Fallback-Regeln der Sprache.
+Absätze und Signatur sind Klartext: `\n` erzeugt einen Umbruch, `\n\n` eine Leerzeile. Markdown und HTML werden nicht ausgewertet; verwende kein `<br>`. Das Beispiel ändert nur traditionelles Chinesisch. Andere Sprachen brauchen eigene Texte und werden nicht automatisch übersetzt. Fehlende Felder folgen den Fallback-Regeln der Sprache.
 
 About-Fenster lassen sich schließen, minimieren und maximieren und speichern ihren Zustand lokal im Browser. KI-Ausgaben und Downloadfortschritt sind Theme-Interaktionen, keine durch Textangaben verbundenen KI-Dienste. Der Decoder verarbeitet lokale Browsereingaben.
 
@@ -94,7 +94,7 @@ Weitere Inhalte stehen im [About-Verzeichnis](/de/blog/config-about/#about-conte
 
 ## 3. Decoder und Lesekarten anpassen
 
-Decoder Lab liegt unter `/zh/decoder/` und ist standardmäßig aktiv. Sein Erscheinungsbild würdigt Pioniere von Cypherpunk und digitaler Freiheit. Lokale Verarbeitung und Peer-to-Peer-Motive greifen die Idee persönlicher Kontrolle über Werkzeuge und Daten auf.
+Decoder Lab liegt unter `/zh-hant/decoder/` und ist standardmäßig aktiv. Sein Erscheinungsbild würdigt Pioniere von Cypherpunk und digitaler Freiheit. Lokale Verarbeitung und Peer-to-Peer-Motive greifen die Idee persönlicher Kontrolle über Werkzeuge und Daten auf.
 
 Die Werkzeuge dekodieren Text, erklären unterstützte Token-Aufrufe und prüfen Adressformate ohne RPC, Wallet-Verbindung oder API Key. Sie fragen keine Guthaben ab, führen keine Transaktionen aus und beweisen keine Adressinhaberschaft. calldata-Eingabe verifiziert kein tatsächliches Vertragsverhalten.
 
@@ -224,7 +224,7 @@ Für eine separate Projektseite führe im Stamm aus:
 npm run new-page -- projects
 ```
 
-Der Befehl erzeugt `src/pages/[lang]/projects.astro` mit `base`-Layout und Routen `/<Sprachcode>/projects/` für aktive Sprachen, etwa `/en/projects/` oder `/zh/projects/`. Bearbeite den Inhalt der Astro-Datei. Sie wird nicht übersetzt und nicht automatisch in die obere Navigation aufgenommen. Verlinke sie aus Text oder Fußzeile.
+Der Befehl erzeugt `src/pages/[lang]/projects.astro` mit `base`-Layout und Routen `/<Sprachcode>/projects/` für aktive Sprachen, etwa `/en/projects/` oder `/zh-hant/projects/`. Bearbeite den Inhalt der Astro-Datei. Sie wird nicht übersetzt und nicht automatisch in die obere Navigation aufgenommen. Verlinke sie aus Text oder Fußzeile.
 
 Für einen bestimmten Stil verwende `--theme`, etwa `npm run new-page -- portfolio --theme cyber` für eine weitere Cyberpunk-Seite. Erlaubt sind `base`, `ai`, `cyber`, `hacker` und `matrix`. Sie wählen das Layout dieser Seite und wechseln nicht global die vier Atmosphären. Slugs erlauben englische Kleinbuchstaben, Zahlen, Bindestriche und verschachtelte Pfade wie `projects/labs`. Vermeide Standardrouten des Pakets. Existierende Dateien sind Fehler; führe nicht alle fünf Theme-Befehle für denselben Pfad aus.
 

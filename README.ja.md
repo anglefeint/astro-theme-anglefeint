@@ -1,4 +1,4 @@
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
+[English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
 
 <p align="center">
   <a href="https://demo.anglefeint.com/ja/">
@@ -25,7 +25,7 @@
 <p align="center">
   <img alt="Astro" src="https://img.shields.io/badge/Astro-7.4.12-BC52EE?logo=astro&logoColor=white" />
   <img alt="Node" src="https://img.shields.io/badge/Node.js-22.23.4%2B-339933?logo=node.js&logoColor=white" />
-  <img alt="Locales" src="https://img.shields.io/badge/i18n-9%20languages-0A7EA4" />
+  <img alt="Locales" src="https://img.shields.io/badge/i18n-8%20languages-0A7EA4" />
   <img alt="Deployment" src="https://img.shields.io/badge/Deploy-Static%20Hosting-0A7EA4" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-2EA043" />
 </p>
@@ -68,25 +68,27 @@ export const site = {
 
 `site.url` は本番の公開 URL で dev URL ではありません。配備環境の `PUBLIC_SITE_URL` が優先するため、旧ドメインのままなら確認してください。
 
-既定は英語で、全 9 言語が有効です。公開言語は `src/settings/locales/`、機能は `src/settings/theme.ts` で設定します。
+既定は英語で、全 8 言語が有効です。公開言語は `src/settings/locales/`、機能は `src/settings/theme.ts` で設定します。
 
 ### トップページの紹介文を変更する
 
-トップページの見出しの下に表示する紹介文は、`site.description` とは別に、言語ごとの `site.hero` で設定します。`src/settings/locales/ja.ts` の既存の言語オブジェクトに、ほかの設定を残したまま、次の例のように `site` を追加します。
+`src/settings/locales/ja.json` の既存の項目を編集し、ほかのキーは残します。 `site.hero`
 
-```ts
-export const ja = {
-  site: { hero: 'プロジェクトや読んだ本、日々の暮らしについて書いています。' },
-} satisfies LocaleConfigInput;
+```json
+{
+  "site": {
+    "hero": "プロジェクトや読んだ本、日々の暮らしについて書いています。"
+  }
+}
 ```
 
 ### 既定の言語を変更する
 
-日本語を既定にするには、`src/settings/locales/index.ts` の `i18n` 内にある設定例のコメント行を次の行に置き換えます。
+`src/settings/locales/index.ts` → `defaultLocale` には登録済みの言語コードを指定します。
 
 `defaultLocale: 'ja',`
 
-ほかの言語は引き続き有効です。英語を無効にするには、`src/settings/locales/en.ts` で `en` に代入する `{}` を `{ meta: { enabled: false } }` に変更します。不要な言語のファイルでも同様に設定します。既定の言語は常に有効です。
+`src/settings/locales/index.ts` の `locales` で公開言語とメニューの順序を決めます。キーを削除すると、その言語の公開が止まります。JSON と記事を残せば再公開できます。
 
 ### サンプル記事を整理する
 
@@ -98,7 +100,7 @@ export const ja = {
 
 ## 3. 最初の記事を書く
 
-次のどちらかを実行します。最初のコマンドは有効な言語ごとに 1 ファイルを作成します。初期設定では 9 ファイル、日本語だけを有効にした場合は 1 ファイルです。2 つ目は日本語を明示的に指定します。
+次のどちらかを実行します。最初のコマンドは有効な言語ごとに 1 ファイルを作成します。初期設定では 8 ファイル、日本語だけを有効にした場合は 1 ファイルです。2 つ目は日本語を明示的に指定します。
 
 ```bash
 npm run new-post -- my-first-post
@@ -129,7 +131,7 @@ description: 'ブログを始めたときの思いを記録します。'
 
 Fragments は既定で無効です。`src/settings/theme.ts` の `fragments.enabled` を `true` にしてから投稿を作成します。
 
-**有効な全言語（初期設定では 9 ファイル）**
+**有効な全言語（初期設定では 8 ファイル）**
 
 ```bash
 npm run new-fragment
@@ -187,6 +189,8 @@ npm run new-page -- projects
 <a id="upgrade"></a>
 
 ## 7. 既存ブログを更新する
+
+**破壊的変更**　テーマと Starter は簡体字中国語を標準でサポートしなくなりました。繁体字中国語（`zh-hant`）は引き続き利用できます。簡体字中国語を追加するには、翻訳を用意し、`src/settings/locales/index.ts` に `zh` を登録してください。
 
 変更を保存し、ローカルサーバーを停止します。互換性を確認してから更新してください。
 

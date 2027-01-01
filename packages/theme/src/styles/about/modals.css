@@ -1,5 +1,5 @@
 /* About modal layer: dialog shells and script explorer surfaces. */
-/* ── 弹窗 (Anonymous 窗口) ── */
+/* Anonymous modal windows */
 .hacker-modal.hacker-modal-wide {
   width: min(900px, calc(100vw - 2rem));
   overflow: hidden;
@@ -18,7 +18,7 @@
   pointer-events: none;
 }
 
-/* All Scripts: 文件夹网格 */
+/* All Scripts folder grid */
 .hacker-modal-scripts {
   padding: 0.5rem 0;
 }

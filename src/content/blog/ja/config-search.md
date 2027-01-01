@@ -63,20 +63,20 @@ theme.search: false や site.config 最上位 search: false にしないでく�
 
 ## messages.search：10項目の文面
 
-接頭辞は `i18n.locales.<locale>.messages.search.` です。すべて任意 string で、内蔵現在言語と補完を使います。表は簡体中国語／英語の実既定値、例は項目値です。入口と対応 UI・状態がある場合だけ使います。
+接頭辞は `i18n.locales.<locale>.messages.search.` です。すべて任意 string で、内蔵現在言語と補完を使います。表は繁体中国語／英語の実既定値、例は項目値です。入口と対応 UI・状態がある場合だけ使います。
 
-| 項目          | 簡体中国語 / 英語既定値                                                                 | 役割・制約・プレースホルダー                                                   | 例                                             |
+| 項目          | 繁体中国語 / 英語既定値                                                                 | 役割・制約・プレースホルダー                                                   | 例                                             |
 | ------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------- |
 | `label`       | 搜索 / Search                                                                           | 入口ボタンのアクセシブル名・ヒント・ダイアログ見出しで、検索語ではありません。 | `"記事を検索"`                                 |
-| `close`       | 关闭搜索 / Close search                                                                 | 閉じるボタンの名前とヒント。表示 esc と図形は固定です。                        | `"検索を閉じる"`                               |
+| `close`       | 關閉搜尋 / Close search                                                                 | 閉じるボタンの名前とヒント。表示 esc と図形は固定です。                        | `"検索を閉じる"`                               |
 | `placeholder` | 搜索全站… / Search this site…                                                           | 入力欄の仮文面とアクセシブル名。検索語を事前入力しません。                     | `"記事のキーワードを入力"`                     |
-| `hint`        | 在当前语言中搜索正文、网址或编号。 / Search by text, URL or ID in the current language. | 本番の空入力時の案内。                                                         | `"現在の言語の記事を検索します。"`             |
+| `hint`        | 在目前語言中搜尋內文、網址或編號。 / Search by text, URL or ID in the current language. | 本番の空入力時の案内。                                                         | `"現在の言語の記事を検索します。"`             |
 | `loading`     | 正在搜索… / Searching…                                                                  | 検索中・準備中の案内。遅延やロード方法は変えません。                           | `"検索中…"`                                    |
-| `empty`       | 没有找到匹配的内容。 / No matches.                                                      | 結果なし。現在言語の索引なしでも表示する場合があります。                       | `"該当する記事はありません。"`                 |
-| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                       | 索引一覧・モジュール・詳細の読込失敗で、ビルドエラーではありません。           | `"検索を利用できません。再試行してください。"` |
-| `retry`       | 重试 / Retry                                                                            | 失敗時の再試行。既存エンジンを再読込し、索引を再構築しません。                 | `"再読み込み"`                                 |
-| `more`        | 加载更多 / Load more                                                                    | 残り結果を追加するボタンで、バッチ数は変えません。                             | `"さらに表示"`                                 |
-| `results`     | 找到 {count} 条结果 / {count} results                                                   | 総件数。{count} の最初の1回を置換し、表示カード数ではありません。              | `"{count} 件の記事が見つかりました"`           |
+| `empty`       | 查無結果。 / No matches.                                                                | 結果なし。現在言語の索引なしでも表示する場合があります。                       | `"該当する記事はありません。"`                 |
+| `error`       | 無法載入搜尋，請再試一次。 / Search could not load. Please try again.                   | 索引一覧・モジュール・詳細の読込失敗で、ビルドエラーではありません。           | `"検索を利用できません。再試行してください。"` |
+| `retry`       | 重試 / Retry                                                                            | 失敗時の再試行。既存エンジンを再読込し、索引を再構築しません。                 | `"再読み込み"`                                 |
+| `more`        | 載入更多 / Load more                                                                    | 残り結果を追加するボタンで、バッチ数は変えません。                             | `"さらに表示"`                                 |
+| `results`     | 找到 {count} 筆結果 / {count} results                                                   | 総件数。{count} の最初の1回を置換し、表示カード数ではありません。              | `"{count} 件の記事が見つかりました"`           |
 
 プレーンテキストで、HTML は実行しません。空文字は文面だけを消してボタンは残り、アクセシブル名を失う場合があります。results の {count} は自動追加されないため、件数を出すなら1回残します。
 
@@ -141,16 +141,16 @@ preview は出力を使います。記事、言語メタ、収録スイッチ、
 | パス・位置                                        | 型 / 既定値                     | 役割・制約・例                                                                                   | 詳細                                                  |
 | ------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
 | theme.tags.enabled                                | boolean / true                  | タグ入口と標準ページ。例 theme: { tags: { enabled: false } }。記事 tags や全文検索は残ります。   | [タグ](/ja/blog/config-blog-list/#tags-enabled)       |
-| 記事 frontmatter.tags                             | 任意 string[] / 未指定          | タグ表示・アーカイブ。例 ['Astro', '随笔']。現在の関連記事の関連度や検索許可一覧ではありません。 | [記事](/ja/blog/config-article/#frontmatter)          |
-| `i18n.locales.<locale>.messages.blog.related`     | string / 内蔵現在言語、下表参照 | 末尾の関連記事見出し。例 '继续阅读'。文面だけ。                                                  | [記事文面](/ja/blog/config-article/#article-messages) |
+| 記事 frontmatter.tags                             | 任意 string[] / 未指定          | タグ表示・アーカイブ。例 ['Astro', '随筆']。現在の関連記事の関連度や検索許可一覧ではありません。 | [記事](/ja/blog/config-article/#frontmatter)          |
+| `i18n.locales.<locale>.messages.blog.related`     | string / 内蔵現在言語、下表参照 | 末尾の関連記事見出し。例 '続きを読む'。文面だけ。                                                | [記事文面](/ja/blog/config-article/#article-messages) |
 | `i18n.locales.<locale>.messages.blog.relatedAria` | string / 内蔵現在言語、下表参照 | 領域のアクセシブル名。例 '其他文章'。                                                            | [記事文面](/ja/blog/config-article/#article-messages) |
 
 関連記事は現在言語の自身を除いた最新3件で、共通タグ・canonicalTopic・内容類似度では選びません。relatedCount、独立スイッチ、手動推薦設定はなく、候補なしなら非表示です。search: false でも推薦できます。
 
-| 文面                      | 簡体中国語 / 英語既定値  |
+| 文面                      | 繁体中国語 / 英語既定値  |
 | ------------------------- | ------------------------ |
-| messages.blog.related     | 相关文章 / Related       |
-| messages.blog.relatedAria | 相关文章 / Related posts |
+| messages.blog.related     | 相關文章 / Related       |
+| messages.blog.relatedAria | 相關文章 / Related posts |
 
 <a id="public-outputs"></a>
 

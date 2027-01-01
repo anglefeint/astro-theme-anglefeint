@@ -1,6 +1,5 @@
 import { createSiteSearch } from './site-search.js';
 import { createNavigation, resolveRoute } from './navigation/index.js';
-import { getDataLabels } from './labels.js';
 import { readPreferences } from './personal/preferences.js';
 import { createPersonalWorkspace } from './personal/workspace.js';
 import { createDataTerminalSession } from './session.js';
@@ -131,6 +130,7 @@ function readPage(root, payload, searchIndex) {
     initialId,
     defaultCategory,
     terminalLabels,
+    labels,
   } = JSON.parse(payload.textContent);
   const publicData = structuredClone({
     records: publicRecords,
@@ -146,7 +146,6 @@ function readPage(root, payload, searchIndex) {
   };
 
   const preferences = readPreferences();
-  const labels = getDataLabels(locale);
   const events = new AbortController();
 
   function $(selector) {

@@ -1,3 +1,5 @@
+import { loadProjectModule } from '../packages/theme/src/scaffold/project-config.mjs';
+import { enabledLocales } from '../packages/theme/src/project/i18n/home.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
@@ -23,6 +25,7 @@ import { checkFragmentNavigation } from './lib/template-pages.mjs';
 import { checkTemplatePages } from './lib/template-pages.mjs';
 import { createTemplateCommands } from './template-commands.mjs';
 import { checkReadmeLinks } from './check-readme-links.mjs';
+import { STARTER_READMES } from './starter-manifest.mjs';
 import { checkStarterGuidance } from './check-starter-guidance.mjs';
 import { articleAlternateFixtures, checkArticleAlternates } from './check-article-alternates.mjs';
 import { auditDependencies } from './audit-dependencies.mjs';
@@ -173,17 +176,7 @@ try {
     packageManager: pm,
     managerVersion,
   });
-  await checkReadmeLinks(project, [
-    'README.md',
-    'README.zh-CN.md',
-    'README.ja.md',
-    'README.ko.md',
-    'README.es.md',
-    'README.pt-BR.md',
-    'README.de.md',
-    'README.ru.md',
-    'README.zh-Hant.md',
-  ]);
+  await checkReadmeLinks(project, STARTER_READMES);
   const audit = auditDependencies(project, env);
   results.push({
     audit: 'policy passed',
@@ -192,36 +185,39 @@ try {
   for (const name of ['new-post', 'new-page']) {
     assert.match(await run(name, ['--help']), /Usage:/i);
   }
+  const {
+    THEME_CONFIG: { i18n },
+  } = await loadProjectModule(file('src/site.config.ts'));
+  const published = enabledLocales(i18n);
+  const primary = i18n.defaultLocale;
   await run('new-post', ['default-locales']);
-  await locales('default-locales', ['en', 'zh', 'ja', 'ko', 'es', 'pt-br', 'de', 'ru', 'zh-hant']);
+  await locales('default-locales', published);
   for (const [slug, args, overrides, expected] of [
     ['explicit-locales', ['--locales', 'en,fr'], {}, ['en', 'fr']],
     ['environment-locales', [], { ANGLEFEINT_LOCALES: 'en,fr' }, ['en', 'fr']],
-    ['priority-locales', ['--locales', 'zh'], { ANGLEFEINT_LOCALES: 'en,fr' }, ['zh']],
+    ['priority-locales', ['--locales', 'zh-hant'], { ANGLEFEINT_LOCALES: 'en,fr' }, ['zh-hant']],
   ]) {
     await run('new-post', [slug, ...args], { overrides });
     await locales(slug, expected);
   }
-  const article = 'src/content/blog/en/default-locales.md';
+  const article = `src/content/blog/${primary}/default-locales.md`;
   const originalArticle =
     (await read(article)) + '\n## Acceptance heading\n\nUser content sentinel\n';
   await writeFile(file(article), originalArticle);
   await run('new-post', ['default-locales']);
   assert.equal(await read(article), originalArticle);
-  const routes = ['en', 'zh', 'ja', 'ko', 'es', 'pt-br', 'de', 'ru', 'zh-hant'].flatMap(
-    (locale) => [`/${locale}/`, `/${locale}/blog/default-locales/`]
-  );
+  const routes = published.flatMap((locale) => [`/${locale}/`, `/${locale}/blog/default-locales/`]);
   for (const [slug, locales] of articleAlternateFixtures) {
     await run('new-post', [slug, '--locales', locales.join(',')]);
   }
   for (const theme of ['base', 'ai', 'cyber', 'hacker', 'matrix']) {
     await run('new-page', [`projects-${theme}`, '--theme', theme]);
-    for (const locale of ['en', 'zh', 'ja', 'ko', 'es', 'pt-br', 'de', 'ru', 'zh-hant']) {
+    for (const locale of published) {
       routes.push(`/${locale}/projects-${theme}/`);
     }
   }
   await run('new-page', ['projects/labs']);
-  routes.push('/en/projects/labs/');
+  routes.push(`/${primary}/projects/labs/`);
   const pageBefore = await read('src/pages/[lang]/projects-base.astro');
   await run('new-page', ['projects-base'], { reject: true });
   assert.equal(await read('src/pages/[lang]/projects-base.astro'), pageBefore);
@@ -243,10 +239,10 @@ try {
   assert.equal(await read(article), originalArticle);
   await run('check');
   await run('upgrade', ['--check']);
-  await checkArticleAlternates(project, 'en');
+  await checkArticleAlternates(project, primary, published);
   results.push({ check: 'partial translation SEO and language menus', status: 'passed' });
   await run('astro', ['--version']);
-  for (const locale of ['en', 'zh', 'ja', 'ko', 'es', 'pt-br', 'de', 'ru', 'zh-hant']) {
+  for (const locale of published) {
     const about = parse(await read(`dist/${locale}/about/index.html`));
     const directory = about.querySelector('.about-navigation');
     assert.equal(directory.querySelectorAll('a').length, 5);
@@ -268,9 +264,11 @@ try {
       (await read(`dist/${locale}/blog/default-locales/index.md`)).includes(`language: "${locale}"`)
     );
   }
-  assert((await read('dist/en/blog/default-locales/index.md')).includes('User content sentinel'));
+  assert(
+    (await read(`dist/${primary}/blog/default-locales/index.md`)).includes('User content sentinel')
+  );
   results.push({
-    check: 'published package generates nine-language Markdown/indexes from remote starter',
+    check: 'published package generates localized Markdown/indexes from remote starter',
     status: 'passed',
   });
   await server('dev', routes);
@@ -294,19 +292,12 @@ try {
             site: { hero: 'Acceptance hero', homeTitle: 'Acceptance home heading' },
             messages: { home: { transmission: 'Acceptance shared signal' } },
           },
-          zh: {
-            aiReadableContent: { notes: '验收引用说明。', links: [] },
-            meta: { label: '测试中文' },
-            site: { homeTitle: '验收中文首页' },
-            messages: { home: { transmission: '验收中文信号' } },
+          'zh-hant': {
+            aiReadableContent: { notes: '驗收引用說明。', links: [] },
+            meta: { label: '測試中文' },
+            site: { homeTitle: '驗收中文首頁' },
+            messages: { home: { transmission: '驗收中文信號' } },
           },
-          ja: { meta: { enabled: false } },
-          ko: { meta: { enabled: false } },
-          es: { meta: { enabled: false } },
-          'pt-br': { meta: { enabled: false } },
-          de: { meta: { enabled: false } },
-          ru: { meta: { enabled: false } },
-          'zh-hant': { meta: { enabled: false } },
         },
       },
       theme: {
@@ -325,7 +316,7 @@ try {
     })
   );
   await run('new-post', ['configured-locales']);
-  await locales('configured-locales', ['en', 'zh']);
+  await locales('configured-locales', ['en', 'zh-hant']);
   const originalFragment = await prepareTemplateMedia(file);
   if (pm === 'npm') {
     const before = await userFileHashes();
@@ -361,7 +352,7 @@ try {
   await checkGeneratedFragments({ run, file, read, results }, originalFragment);
   await run('build');
   await checkCustomizedOutput({ file, read, results });
-  await server('preview', ['/en/', '/zh/', '/en/fragments/2/'], async (base) => {
+  await server('preview', ['/en/', '/zh-hant/', '/en/fragments/2/'], async (base) => {
     await browserCheck(base, true);
     await checkFragmentNavigation(base);
   });

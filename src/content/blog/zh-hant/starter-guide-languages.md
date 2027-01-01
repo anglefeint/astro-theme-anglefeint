@@ -4,7 +4,7 @@ title: '使用指南 7：讓更多語言的讀者使用部落格'
 subtitle: '選擇語言、調整首頁地址、填寫在地化文字，再為文章和碎片補上譯文。'
 description: '依實際設定解釋語言啟停、預設語言、首頁路由、回退行為、新語言整合及文章和碎片的多語言關聯。'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-14'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -14,12 +14,11 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 
 ## 1. 先決定需要哪些語言
 
-預設啟用九種語言，預設語言是 `en`：
+預設啟用八種語言，預設語言是 `en`：
 
 | 代碼      | 語言               |
 | --------- | ------------------ |
 | `en`      | English            |
-| `zh`      | 简体中文           |
 | `zh-hant` | 繁體中文           |
 | `ja`      | 日本語             |
 | `ko`      | 한국어             |
@@ -31,23 +30,19 @@ heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 如果想只保留中文和英文，同時將預設語言改為中文，可以選擇下面的設定；不需要這些調整時保留專案預設值即可：
 
 ```ts
-i18n: {
-  defaultLocale: 'zh',
-  locales: {
-    zh: { meta: { enabled: true } },
-    en: { meta: { enabled: true } },
-    ja: { meta: { enabled: false } },
-    ko: { meta: { enabled: false } },
-    es: { meta: { enabled: false } },
-    'pt-br': { meta: { enabled: false } },
-    de: { meta: { enabled: false } },
-    ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
-  },
-},
+import zhHant from './zh-hant.json';
+import en from './en.json';
+export const i18n = { defaultLocale: 'zh-hant', locales: { 'zh-hant': zhHant, en } };
 ```
 
-省略一個語言不會將它關閉，因為設定會與預設值合併。必須明確寫 `meta.enabled: false`；預設語言始終啟用，不能一邊指定 `defaultLocale: 'zh'`，一邊期望通過關閉 zh 隱藏它。
+`src/settings/locales/index.ts` 中的 `locales` 決定發布語言和選單順序。移除某個鍵即可停用該語言，保留 JSON 和文章可隨時恢復。 將 `src/settings/locales/index.ts` → `defaultLocale` 設為已註冊的語言代碼。
+
+新增法語時，將 en.json 複製為 fr.json，修改中繼資料並翻譯文字。匯入 fr 並加入 `locales`。缺少的欄位由主題或備援語言補齊。
+
+```ts
+import fr from './fr.json';
+export const i18n = { defaultLocale: 'en', locales: { en, fr } };
+```
 
 關閉語言會移除其主題語言入口並停止生成相應標準頁面，不刪除該目錄中的文章檔案。重新啟用後，保留的內容可以再次生成。改語言代碼則會改變目錄和網址，不等於只改一個顯示名稱；已有網站需要自己處理舊連結。
 
@@ -57,21 +52,21 @@ i18n: {
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'never' },
 },
 ```
 
-以預設語言 zh 為例：
+以預設語言 zh-hant 為例：
 
-| 設定                 | `/`               | `/zh/`         | `/en/`             |
-| -------------------- | ----------------- | -------------- | ------------------ |
-| `'always'`，主題預設 | 靜態跳轉到 `/zh/` | 中文首頁       | 英文首頁（需啟用） |
-| `'never'`            | 直接顯示中文首頁  | 靜態跳轉到 `/` | 英文首頁（需啟用） |
+| 設定                 | `/`                    | `/zh-hant/`    | `/en/`             |
+| -------------------- | ---------------------- | -------------- | ------------------ |
+| `'always'`，主題預設 | 靜態跳轉到 `/zh-hant/` | 中文首頁       | 英文首頁（需啟用） |
+| `'never'`            | 直接顯示中文首頁       | 靜態跳轉到 `/` | 英文首頁（需啟用） |
 
 預設語言由設定確定，不會根據訪客瀏覽器語言自動改成另一種。跳轉是建置出來的 HTML 跳轉頁，不需要額外的應用伺服器；瀏覽時可能短暫看到跳轉提示。
 
-**這個設定只影響預設語言首頁。** 中文部落格、文章、About、Decoder 和 Fragments 仍保留 `/zh/` 前綴，例如 `/zh/blog/my-first-post/`，不會自動變成 `/blog/my-first-post/`。更改預設語言也不會移動或翻譯已有內容檔案。
+**這個設定只影響預設語言首頁。** 中文部落格、文章、About、Decoder 和 Fragments 仍保留 `/zh-hant/` 前綴，例如 `/zh-hant/blog/my-first-post/`，不會自動變成 `/blog/my-first-post/`。更改預設語言也不會移動或翻譯已有內容檔案。
 
 ## 3. 給不同語言填寫首頁和介面文字
 
@@ -80,15 +75,15 @@ i18n: {
 ```ts
 i18n: {
   locales: {
-    zh: {
-      meta: { label: '简体中文' },
+    'zh-hant': {
+      meta: { label: '繁體中文' },
       site: {
-        homeTitle: '小林的数字花园',
-        hero: '记录开发、阅读和生活。',
+        homeTitle: '小林的數字花園',
+        hero: '記錄開發、閱讀和生活。',
       },
       messages: {
-        siteDescription: '小林的个人博客，分享项目和学习笔记。',
-        nav: { home: '首页', blog: '文章', about: '关于我' },
+        siteDescription: '小林的個人博客，分享項目和學習筆記。',
+        nav: { home: '首頁', blog: '文章', about: '關於我' },
       },
     },
     en: {
@@ -102,7 +97,7 @@ i18n: {
 },
 ```
 
-- `meta.label` 是語言選單名稱。把“简体中文”改為“中文”，不會把代碼 zh 或網址也改名。
+- `meta.label` 是語言選單名稱。把“繁體中文”改為“中文”，不會把代碼 zh-hant 或網址也改名。
 - `site.homeTitle` 只改變目前語言首頁的可見大標題；全站名稱仍由頂層 `site.title` 或環境覆寫值決定。
 - `site.hero` 是首頁大標題下面的可見介紹。
 - `messages.siteDescription` 是首頁中繼描述，不是可見介紹；只改頂層 `site.description` 不一定替換內建首頁描述。
@@ -114,12 +109,12 @@ i18n: {
 
 ## 4. 理解沒有填寫的欄位從哪裡來
 
-`meta.fallback` 用來選擇設定回退語言。例如希望簡體中文缺少設定時參考英文，可合併：
+`meta.fallback` 用來選擇設定回退語言。例如希望繁體中文缺少設定時參考英文，可合併：
 
 ```ts
 i18n: {
   locales: {
-    zh: { meta: { fallback: ['en'] } },
+    'zh-hant': { meta: { fallback: ['en'] } },
   },
 },
 ```
@@ -179,24 +174,24 @@ fr 是目錄和路由使用的代碼。建議使用規範的小寫代碼；建�
 同時建立中文和英文文章範本：
 
 ```bash
-npm run new-post -- my-first-post --locales zh,en
+npm run new-post -- my-first-post --locales zh-hant,en
 ```
 
-在 `src/content/blog/zh/my-first-post.md` 寫中文，在 `src/content/blog/en/my-first-post.md` 寫英文。新語言範例可使用 `npm run new-post -- french-note --locales fr`，生成後自己填寫內容。
+在 `src/content/blog/zh-hant/my-first-post.md` 寫中文，在 `src/content/blog/en/my-first-post.md` 寫英文。新語言範例可使用 `npm run new-post -- french-note --locales fr`，生成後自己填寫內容。
 
 已有中文文章要補譯時，也可以複製到目標語言目錄並保留檔案主名，再翻譯標題、簡介和內文。相對圖片路徑從新檔案位置計算，複製到不同目錄層級後需要檢查路徑。同名檔案已存在時建立指令跳過，不覆寫舊稿。
 
-文章譯文依靠語言目錄之外的完整 slug 關聯。例如 zh/my-first-post 與 en/my-first-post 是譯文；把英文檔案名改為 my-story 就成為不同文章，標題相同也不會自動配對。嵌套目錄同樣要一致。
+文章譯文依靠語言目錄之外的完整 slug 關聯。例如 zh-hant/my-first-post 與 en/my-first-post 是譯文；把英文檔案名改為 my-story 就成為不同文章，標題相同也不會自動配對。嵌套目錄同樣要一致。
 
 文章頁語言選單中，有同 slug 的目標語言文章時進入譯文；缺少時進入該語言部落格列表。搜尋引擎用的文章語言替代連結只宣告真正存在且已啟用的譯文，不把列表頁假稱為另一種語言的文章。
 
-`--locales` 只建立指定語言檔案，不會啟用語言。省略時先檢查 `ANGLEFEINT_LOCALES` 環境變數，未設定則使用專案啟用語言；明確參數優先于環境變數。建立範本和翻譯內文是分開的步驟。
+`--locales` 只建立指定語言檔案，不會啟用語言。省略時先檢查 `ANGLEFEINT_LOCALES` 環境變數，未設定則使用專案啟用語言；明確參數優先於環境變數。建立範本和翻譯內文是分開的步驟。
 
 ## 7. 碎片和其他頁面的語言切換
 
 碎片譯文使用相同 frontmatter `id`，不靠相同檔案名關聯。後續補譯時複製原檔案到目標語言目錄，保留 id 和 pubDate，再翻譯標題與內文。再次執行 new-fragment 會建立新身分，不能用來補同一條的譯文。
 
-同一次 `npm run new-fragment -- --locales zh,en` 會為兩種語言生成共享 ID 和時間戳的範本。碎片列表的語言切換始終進入目標語言第一頁，不保證直接定位同一條譯文。完整規則見[發佈一條碎片](/zh-hant/blog/starter-guide-5-fragments/)。
+同一次 `npm run new-fragment -- --locales zh-hant,en` 會為兩種語言生成共享 ID 和時間戳的範本。碎片列表的語言切換始終進入目標語言第一頁，不保證直接定位同一條譯文。完整規則見[發佈一條碎片](/zh-hant/blog/starter-guide-5-fragments/)。
 
 文章評論的多語言共享需要另外啟用 `theme.comments.shareAcrossLocales`，預設關閉；碎片評論則按相同 ID 共享。介面語言和討論關聯是兩件事，評論內文也不會自動翻譯，見[讓讀者留下評論](/zh-hant/blog/starter-guide-4-giscus-comments/)。
 
@@ -219,7 +214,7 @@ doctor 包含檢查和建置，成功後不必立即再執行 check 或 build。
 
 | 現象                          | 先檢查什麼                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------------ |
-| 選單仍顯示不需要的語言        | 是否只是從設定刪掉了覆寫項，而沒有明確設定 enabled: false                      |
+| 選單仍顯示不需要的語言        | `src/settings/locales/index.ts` → `locales`                                    |
 | 預設語言無法關閉              | 是否仍將它設為 defaultLocale；先選擇新的預設語言                               |
 | 建立了檔案卻沒有頁面          | 語言是否啟用，目錄代碼是否一致，是否已經重新建置                               |
 | 頁面還有英文                  | 新語言是否只覆寫了部分文字，或缺少對應 About 內容                              |

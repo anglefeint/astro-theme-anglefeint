@@ -8,7 +8,7 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/ai-02.webp'
 ---
 
-Las cadenas chinas de los ejemplos bajo `locales.zh` son intencionales: ilustran cómo personalizar el contenido chino sin cambiar los demás idiomas. Los valores predeterminados chino/inglés de las tablas son citas del tema, no traducciones pendientes.
+Las cadenas chinas de los ejemplos bajo `locales.zh-hant` son intencionales: ilustran cómo personalizar el contenido chino sin cambiar los demás idiomas. Los valores predeterminados chino/inglés de las tablas son citas del tema, no traducciones pendientes.
 
 Para publicar por primera vez, consulta [despliegue](/es/blog/starter-guide-deployment/) para ID y textos públicos. El archivo se explica en [instalación](/es/blog/starter-guide-1-configure-your-site/); otros módulos en el [índice](/es/blog/config-reference/).
 
@@ -76,11 +76,11 @@ notes conserva texto, formato y código Markdown. Enlaces, imágenes y definicio
 
 Se resuelve contra **raíz pública del sitio, incluido base de Astro**, no artículo ni idioma actual. Para https://example.com/project/:
 
-| href o destino Markdown configurado | Resultado                            |
-| ----------------------------------- | ------------------------------------ |
-| zh/blog/                            | https://example.com/project/zh/blog/ |
-| /zh/blog/                           | https://example.com/zh/blog/         |
-| https://docs.example.com/guide/     | Misma URL externa                    |
+| href o destino Markdown configurado | Resultado                                 |
+| ----------------------------------- | ----------------------------------------- |
+| zh-hant/blog/                       | https://example.com/project/zh-hant/blog/ |
+| /zh-hant/blog/                      | https://example.com/zh-hant/blog/         |
+| https://docs.example.com/guide/     | Misma URL externa                         |
 
 Un / inicial usa raíz del dominio, sin conservar /project/. Difiere del prefijo BASE_URL en música; no mezcles reglas. mailto:, tel:, file: y javascript: no se admiten aquí. Los enlaces normales de contacto tienen reglas de exportación propias, no implican mismos protocolos en complementos.
 
@@ -106,16 +106,16 @@ Prefijo `i18n.locales.<locale>.aiReadableContent`, opcional y sin definir. Igual
 | notes          | string opcional / hereda notes global                            | Condicional: contexto público del idioma. Vacío/espacios limpia sin respaldo de otro idioma | 'El contenido en chino se actualiza continuamente.' |
 | links          | { label: string; href: string }[] opcional / hereda links global | Condicional: sustituye todo array; [] limpia, no añade al global                            | []                                                  |
 | links[].label  | string obligatoria / ninguno                                     | Requerido en elementos propios; misma validación/escape global                              | 'Artículos en chino'                                |
-| links[].href   | string obligatoria / ninguno                                     | Requerido en elementos propios; resuelve contra raíz pública, no directorio de idioma       | 'zh/blog/'                                          |
+| links[].href   | string obligatoria / ninguno                                     | Requerido en elementos propios; resuelve contra raíz pública, no directorio de idioma       | 'zh-hant/blog/'                                     |
 
 Para notas chinas sin enlaces extra chinos:
 
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容持续更新。',
+        notes: '中文內容持續更新。',
         links: [],
       },
     },

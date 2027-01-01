@@ -4,7 +4,7 @@ title: 'Справочник настроек: сайт, навигация, с�
 subtitle: 'Общее название и домен, переменные среды, ссылки, значки и подписи.'
 description: 'Все общие поля site/social/footer, настоящие стандарты и ограничения навигации, включая неиспользуемое messages.siteTitle.'
 pubDate: '2026-11-13'
-updatedDate: '2026-12-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/matrix-01.webp'
 ---
 
@@ -74,13 +74,13 @@ site.ogImage — строка, не объект Astro image import. Тип fron
 | Бренд                | site.title/среда, ведёт на главную текущего языка                                           |
 | Главная, Blog        | Всегда присутствуют; messages.nav.home/blog меняют имена, не цели                           |
 | About                | theme.enableAboutPage boolean true; theme: { enableAboutPage: false } убирает страницу/вход |
-| Decoder в Frontier   | theme.enableDecoderPage boolean true; надпись шапки фиксирована Decoder Lab                 |
+| Decoder в Frontier   | theme.enableDecoderPage (boolean, true) · messages.nav.decoder                              |
 | Fragments в Frontier | theme.fragments.enabled boolean false; messages.fragments.title                             |
 | Contact в Frontier   | При About, messages.about.contact, /about/#contact текущего языка; независимо от Decoder    |
 | Поиск                | theme.search.enabled boolean true; [поиск](/ru/blog/config-search/#enabled)                 |
 | Язык и статус        | Включённые языки/meta.label и статические сообщения ниже; опции не произвольные ссылки      |
 
-Frontier и его название фиксированы компонентом, отсутствует только без всех подпунктов. messages.decoderPage.fullTool меняет полную страницу/ссылку подвала, не фиксированный Decoder Lab шапки.
+В языковом файле JSON измените следующие поля шапки сайта. `messages.nav.menu`, `messages.nav.frontier`, `messages.nav.decoder`, `messages.nav.dlData`.
 
 Правила — в [языках](/ru/blog/config-languages/#content-and-seo), поля About/Fragments/Decoder — у них. Пустые labels не выключают вход, оставляют адрес/непонятные кнопки.
 
@@ -92,17 +92,17 @@ Frontier и его название фиксированы компоненто�
 
 ### Семь текстов шапки и подвала
 
-Префикс `i18n.locales.<locale>.messages`, необязательные string со встроенным языком/откатом. Ниже настоящие стандарты упрощённого китайского/английского. Условны при области навигации/подписей; текст без Markdown/HTML.
+Префикс `i18n.locales.<locale>.messages`, необязательные string со встроенным языком/откатом. Ниже настоящие стандарты традиционного китайского/английского. Условны при области навигации/подписей; текст без Markdown/HTML.
 
-| Относительное поле | Стандарт упрощённого китайского / английского | Действие и ограничения                               | Пример                 |
-| ------------------ | --------------------------------------------- | ---------------------------------------------------- | ---------------------- |
-| `nav.home`         | 首页 / Home                                   | Текст главной, не маршрут                            | `"Главная"`            |
-| `nav.blog`         | 博客 / Blog                                   | Текст Blog, не маршрут                               | `"Статьи"`             |
-| `nav.about`        | 关于 / About                                  | Вход About и повторное открытие окна текста          | `"Обо мне"`            |
-| `nav.status`       | system: online / system: online               | Статический статус, не проверка сети/API/здоровья    | `"Система подключена"` |
-| `nav.statusAria`   | 系统状态 / System status                      | Доступное имя статуса, не переключатель мониторинга  | `"Состояние сайта"`    |
-| `footer.theme`     | 主题： / Theme by                             | Префикс подписи, ссылка/текст Anglefeint фиксированы | `"Тема от"`            |
-| `footer.builtWith` | 构建工具： / Built with                       | Префикс Astro, ссылка/текст фиксированы              | `"Создано с"`          |
+| Относительное поле | Стандарт традиционного китайского / английского | Действие и ограничения                               | Пример                 |
+| ------------------ | ----------------------------------------------- | ---------------------------------------------------- | ---------------------- |
+| `nav.home`         | 首頁 / Home                                     | Текст главной, не маршрут                            | `"Главная"`            |
+| `nav.blog`         | 博客 / Blog                                     | Текст Blog, не маршрут                               | `"Статьи"`             |
+| `nav.about`        | 關於 / About                                    | Вход About и повторное открытие окна текста          | `"Обо мне"`            |
+| `nav.status`       | system: online / system: online                 | Статический статус, не проверка сети/API/здоровья    | `"Система подключена"` |
+| `nav.statusAria`   | 系統狀態 / System status                        | Доступное имя статуса, не переключатель мониторинга  | `"Состояние сайта"`    |
+| `footer.theme`     | 佈景主題： / Theme by                           | Префикс подписи, ссылка/текст Anglefeint фиксированы | `"Тема от"`            |
+| `footer.builtWith` | 建置工具： / Built with                         | Префикс Astro, ссылка/текст фиксированы              | `"Создано с"`          |
 
 messages.langLabel — имя контрола языка, meta.label — опции: [языки](/ru/blog/config-languages/#common-messages). Contact/Fragments используют свои модули, не новые поля messages.nav.
 
@@ -220,7 +220,7 @@ i18n: {
 
 ## Сейчас не используется: messages.siteTitle
 
-Путь `i18n.locales.<locale>.messages.siteTitle`, необязательный string. Стандарты упрощённого китайского/английского оба 'Angle Feint'. Стандартная главная/общая идентичность не читают, состояние «сейчас не используется». siteTitle: 'Мой блог' их не меняет.
+Путь `i18n.locales.<locale>.messages.siteTitle`, необязательный string. Стандарты традиционного китайского/английского оба 'Angle Feint'. Стандартная главная/общая идентичность не читают, состояние «сейчас не используется». siteTitle: 'Мой блог' их не меняет.
 
 Заголовок главной — `i18n.locales.<locale>.site.homeTitle`, бренд — верхний site.title: [главная](/ru/blog/config-home/#home-title) и [идентичность](#identity). Для переименования сохранённое поле не нужно.
 

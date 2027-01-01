@@ -4,7 +4,7 @@ title: 'Configuration Reference: Languages, URLs, Messages and Fallback'
 subtitle: 'Register and enable languages, choose homepage addressing and understand each fallback mechanism.'
 description: 'Actual i18n field types, defaults, merge order, routing limits, content behavior and examples for built-in and custom languages.'
 pubDate: '2026-11-13'
-updatedDate: '2026-11-13'
+updatedDate: '2027-01-01'
 heroImage: '../../../assets/blog/default-covers/hacker-01.webp'
 ---
 
@@ -16,19 +16,19 @@ This page covers i18n registration, addressing and resolution, without repeating
 
 ## i18n.defaultLocale and i18n.locales
 
-| Full path               | Type / theme default                                                      | Status, purpose and limits                                                                                                                                                                                                 | Example                                                    |
-| ----------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| i18n.defaultLocale      | string / 'en'                                                             | Active: root homepage language/redirect, required fallback and default-language links. Empty strings normalize to en. No browser-language detection. The default language is always enabled, regardless of enabled: false. | i18n: { defaultLocale: 'zh' }                              |
-| i18n.locales            | Record<string, LocaleConfig> / nine built-in languages below              | Active: keys define language codes, content directories and URLs. Recursive merging means omitting a built-in language does not delete it. New languages need your own messages and content.                               | i18n: { locales: { fr: { meta: { label: 'Français' } } } } |
-| `i18n.locales.<locale>` | Partial LocaleConfig / built-ins have existing settings; new codes do not | Active: contains meta, site, messages, about and aiReadableContent. Omitted fields follow merging/fallback; an empty object does not clear an existing language.                                                           | locales: { zh: { meta: { enabled: false } } }              |
+| Full path               | Type / theme default                                                      | Status, purpose and limits                                                                                                                                                                                                 | Example                                              |
+| ----------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| i18n.defaultLocale      | string / 'en'                                                             | Active: root homepage language/redirect, required fallback and default-language links. Empty strings normalize to en. No browser-language detection. The default language is always enabled, regardless of enabled: false. | i18n: { defaultLocale: 'zh-hant' }                   |
+| i18n.locales            | Record<string, LocaleConfig> / eight built-in languages below             | In `src/settings/locales/index.ts`, the keys of `locales` set the published languages and menu order. Remove a key to unpublish that language. Keep its JSON and articles to restore it later.                             | `locales: { en, fr }`                                |
+| `i18n.locales.<locale>` | Partial LocaleConfig / built-ins have existing settings; new codes do not | Active: contains meta, site, messages, about and aiReadableContent. Omitted fields follow merging/fallback; an empty object does not clear an existing language.                                                           | locales: { 'zh-hant': { meta: { enabled: false } } } |
 
-A language key is neither its menu name nor hreflang. EN is not automatically normalized to en, nor zh-CN directories to zh. Use consistent lowercase codes in directories, configuration and creation commands, such as zh, en, pt-br and zh-hant. Scaffolding accepts two or three letters with an optional hyphenated segment. Runtime normalization is not a comprehensive language-code/path validator: do not enter paths or arbitrary punctuation.
+A language key is neither its menu name nor hreflang. EN is not automatically normalized to en, nor zh-Hant directories to zh-hant. Use consistent lowercase codes in directories, configuration and creation commands, such as en, pt-br and zh-hant. Scaffolding accepts two or three letters with an optional hyphenated segment. Runtime normalization is not a comprehensive language-code/path validator: do not enter paths or arbitrary punctuation.
 
 If the default language is unregistered, normalization adds an entry labeled with its code. This does not prepare content or translations. Changing defaultLocale does not move existing files.
 
 ### Actual built-in defaults
 
-Without overrides, all nine languages are enabled. Default language en has no fallback; others fall back to en. Ordering follows configuration registration, not meta.label. There is no independent menu-order field.
+Without overrides, all eight languages are enabled. Default language en has no fallback; others fall back to en. Ordering follows configuration registration, not meta.label. There is no independent menu-order field.
 
 | Code      | meta.label         | meta.hreflang | meta.ogLocale | Effective enabled | Effective fallback |
 | --------- | ------------------ | ------------- | ------------- | ----------------- | ------------------ |
@@ -36,7 +36,6 @@ Without overrides, all nine languages are enabled. Default language en has no fa
 | `ja`      | 日本語             | `ja`          | `ja_JP`       | true              | `["en"]`           |
 | `ko`      | 한국어             | `ko`          | `ko_KR`       | true              | `["en"]`           |
 | `es`      | Español            | `es`          | `es_ES`       | true              | `["en"]`           |
-| `zh`      | 简体中文           | `zh-CN`       | `zh_CN`       | true              | `["en"]`           |
 | `pt-br`   | Português (Brasil) | `pt-BR`       | `pt_BR`       | true              | `["en"]`           |
 | `de`      | Deutsch            | `de`          | `de_DE`       | true              | `["en"]`           |
 | `ru`      | Русский            | `ru`          | `ru_RU`       | true              | `["en"]`           |
@@ -44,17 +43,18 @@ Without overrides, all nine languages are enabled. Default language en has no fa
 
 <a id="meta"></a>
 
-## `i18n.locales.<locale>.meta`: five metadata fields
+## `i18n.locales.<locale>.meta`
 
 Relative fields below belong inside meta. Built-in defaults are above; normalization for new languages is below. Input supports partial overrides, so types do not require rewriting every field each time.
 
-| Relative path | Type / when omitted for a new language                                      | Status, purpose and limits                                                                                                                                                                             | Example value |
-| ------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
-| meta.label    | string / language code                                                      | Active: language-menu option name. Empty strings also use the code; whitespace is not trimmed. Does not rename directories or URLs.                                                                    | 'Français'    |
-| meta.hreflang | optional string / language code                                             | Active: standard-page html lang, hreflang and some structured-data language values. Does not change the path key. Empty strings fall back to the code; no format validation.                           | 'fr'          |
-| meta.ogLocale | optional string / unset                                                     | Conditional: Open Graph locale and available alternate metadata. Unset/empty values omit the tag; region codes are not inferred. Empty overrides clear built-in values.                                | 'fr_FR'       |
-| meta.enabled  | optional boolean / true                                                     | Active: only false disables a non-default language. The default is always enabled. Affects standard pages and menus, not files or custom pages; not access control.                                    | false         |
-| meta.fallback | optional string[] / non-default adds default language; default starts empty | Active: direct configuration fallback chain. Arrays replace entirely. Self, duplicates, empty strings and unregistered codes are removed. Non-default languages always ultimately include the default. | ['zh', 'en']  |
+| Relative path | Type / when omitted for a new language                                      | Status, purpose and limits                                                                                                                                                                             | Example value     |
+| ------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
+| meta.label    | string / language code                                                      | Active: language-menu option name. Empty strings also use the code; whitespace is not trimmed. Does not rename directories or URLs.                                                                    | 'Français'        |
+| meta.hreflang | optional string / language code                                             | Active: standard-page html lang, hreflang and some structured-data language values. Does not change the path key. Empty strings fall back to the code; no format validation.                           | 'fr'              |
+| meta.ogLocale | optional string / unset                                                     | Conditional: Open Graph locale and available alternate metadata. Unset/empty values omit the tag; region codes are not inferred. Empty overrides clear built-in values.                                | 'fr_FR'           |
+| meta.giscus   | string                                                                      | Giscus                                                                                                                                                                                                 | zh-TW             |
+| meta.enabled  | optional boolean / true                                                     | Active: only false disables a non-default language. The default is always enabled. Affects standard pages and menus, not files or custom pages; not access control.                                    | false             |
+| meta.fallback | optional string[] / non-default adds default language; default starts empty | Active: direct configuration fallback chain. Arrays replace entirely. Self, duplicates, empty strings and unregistered codes are removed. Non-default languages always ultimately include the default. | ['zh-hant', 'en'] |
 
 hreflang and ogLocale are distinct and do not replace the language key. Custom-language metadata is not automatically made regionally correct; use values matching actual content.
 
@@ -76,7 +76,7 @@ Assuming defaultLocale en:
 | /en/blog/         | English blog list              | English blog list              |
 | /en/blog/my-post/ | English article                | English article                |
 | /en/about/        | English About, when enabled    | English About, when enabled    |
-| /zh/              | Chinese homepage, when enabled | Chinese homepage, when enabled |
+| /zh-hant/         | Chinese homepage, when enabled | Chinese homepage, when enabled |
 
 Redirects between root and localized homepages are static meta-refresh pages with canonical and noindex. They neither detect visitor location nor configure a server 301. Internal locale-path helpers normally still create `/<locale>/.../`; each entry decides whether to use the root homepage.
 
@@ -102,7 +102,6 @@ Exact built-in hero defaults follow. The default configuration does not supply h
 | `ja`      | このサイトの紹介文と、読者がどんな記事を期待できるかを書いてください。                     |
 | `ko`      | 사이트 소개와 방문자가 어떤 글을 기대할 수 있는지 간단히 작성하세요.                       |
 | `es`      | Escribe una breve presentación del sitio y qué tipo de contenido encontrarán tus lectores. |
-| `zh`      | 在这里写一段站点简介，并告诉读者你将发布什么类型的内容。                                   |
 | `pt-br`   | Apresente seu site e conte o que os leitores encontrarão nos seus artigos.                 |
 | `de`      | Stelle deine Website kurz vor und beschreibe, was Leser in deinen Beiträgen erwartet.      |
 | `ru`      | Кратко представьте свой сайт и расскажите, какие статьи здесь найдут читатели.             |
@@ -112,14 +111,14 @@ Exact built-in hero defaults follow. The default configuration does not supply h
 
 ## Exact fallback order
 
-For a current language fr whose effective meta.fallback is ['zh', 'en'], resolution uses fr → zh → en directly, or merges in reverse. It does not expand zh's own fallback. To include ja, explicitly add ja to fr's array.
+For a current language fr whose effective meta.fallback is ['zh-hant', 'en'], resolution uses fr → zh-hant → en directly, or merges in reverse. It does not expand zh-hant's own fallback. To include ja, explicitly add ja to fr's array.
 
 1. Omitting fallback or setting [] still adds the default language for non-default languages. The default may have no fallback or specify other registered languages.
 2. Self, duplicates and unregistered codes are removed. Registration, not enablement, is checked: disabled languages can still supply configuration fallback.
 3. If a non-default language omits the default, it is appended. If explicitly present, its original position is retained rather than moved to the end.
 4. Ordinary messages start from built-in English, process the effective chain in reverse, and merge each language's built-in package followed by personal overrides. Thus a current language's built-in translation can override personal text from a fallback language.
 
-Changing en nav.home to 'Start' therefore does not change built-in zh “首页”. Override zh.messages.nav.home directly. New languages without a built-in package can inherit interface text, but do not receive complete automatic translations.
+Changing en nav.home to 'Start' therefore does not change built-in zh-hant “首頁”. Override locales['zh-hant'].messages.nav.home directly. New languages without a built-in package can inherit interface text, but do not receive complete automatic translations.
 
 Different content uses different fallback algorithms:
 
@@ -141,10 +140,10 @@ Fallback does not add English articles to Chinese lists, generate translated fil
 
 These optional string fields live under `i18n.locales.<locale>.messages` and use ordinary message resolution. Localized siteTitle currently does not change standard site identity; its type, default and unused status are in the [site reference](/en/blog/config-site-chrome/#legacy-site-title).
 
-| Relative field  | Simplified Chinese / English defaults                                                            | Status, purpose and limits                                                                                                                     | Example value                  |
-| --------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| langLabel       | 语言 / Language                                                                                  | Active: public language-selector tooltip and accessible name, not option names. Options use meta.label.                                        | 'Choose a language'            |
-| siteDescription | 电影感网页界面与 AI 时代工程实践文章。 / Cinematic web interfaces and AI-era engineering essays. | Conditional: homepage meta description, not the visible introduction or a description shared by all pages. Other pages have their own sources. | 'My projects and study notes.' |
+| Relative field  | Traditional Chinese / English defaults                                                         | Status, purpose and limits                                                                                                                     | Example value                  |
+| --------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| langLabel       | 語言 / Language                                                                                | Active: public language-selector tooltip and accessible name, not option names. Options use meta.label.                                        | 'Choose a language'            |
+| siteDescription | 電影感網頁介面與 AI 時代的工程筆記。 / Cinematic web interfaces and AI-era engineering essays. | Conditional: homepage meta description, not the visible introduction or a description shared by all pages. Other pages have their own sources. | 'My projects and study notes.' |
 
 Use module references for internal feature messages. A field with no consumer does not become active just because its type exists. The comment iframe also follows theme.comments.lang, fixed to English by default; see [comments](/en/blog/config-comments/#appearance).
 
@@ -166,10 +165,10 @@ Types, defaults, validation and complete examples are in the [AI-readable contex
 
 ```ts
 i18n: {
-  defaultLocale: 'zh',
+  defaultLocale: 'zh-hant',
   routing: { defaultLocalePrefix: 'always' },
   locales: {
-    zh: { meta: { enabled: true, label: '中文' } },
+    'zh-hant': { meta: { enabled: true, label: '中文' } },
     en: { meta: { enabled: false } },
     ja: { meta: { enabled: false } },
     ko: { meta: { enabled: false } },
@@ -177,12 +176,11 @@ i18n: {
     'pt-br': { meta: { enabled: false } },
     de: { meta: { enabled: false } },
     ru: { meta: { enabled: false } },
-    'zh-hant': { meta: { enabled: false } },
   },
 },
 ```
 
-Default language zh cannot be disabled. Disabled English can still supply registered fallback configuration. For a root homepage, change always to never; articles remain at /zh/blog/.../.
+Default language zh-hant cannot be disabled. Disabled English can still supply registered fallback configuration. For a root homepage, change always to never; articles remain at /zh-hant/blog/.../.
 
 ### Add French and supply your own text
 
@@ -195,7 +193,7 @@ i18n: {
         hreflang: 'fr',
         ogLocale: 'fr_FR',
         enabled: true,
-        fallback: ['zh', 'en'],
+        fallback: ['zh-hant', 'en'],
       },
       site: {
         homeTitle: 'Mon blog',

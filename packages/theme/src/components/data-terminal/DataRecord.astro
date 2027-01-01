@@ -1,12 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { getDataLabels } from '../../scripts/data-terminal/labels.js';
+import { getMessages } from '@anglefeint/site-i18n/messages';
 interface Props {
   record?: CollectionEntry<'dlData'>['data'];
   locale: string;
 }
 const { record, locale } = Astro.props;
-const labels = getDataLabels(locale);
+const labels = getMessages(locale).dataTerminal;
 const url = record?.previewUrl || record?.sourceUrl || '#';
 ---
 

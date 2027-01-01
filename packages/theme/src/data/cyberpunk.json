@@ -59,25 +59,6 @@
     }
   ],
   "translations": {
-    "zh": {
-      "title": "赛博朋克的演进",
-      "stageTitles": {
-        "Mechanical life": "机械生命",
-        "Machine evolution": "机器演化",
-        "Technical society": "技术社会",
-        "Life, communication & control": "生命、通信与控制",
-        "Human-computer partnership": "人机协作",
-        "Simulated worlds": "模拟世界",
-        "Network resistance": "网络反抗",
-        "Pseudonymous selves": "化名身份",
-        "Cyberpunk convergence": "赛博朋克的汇聚",
-        "Virtual society": "虚拟社会"
-      },
-      "viewTitles": {
-        "connections": "思想脉络",
-        "chronology": "时间轴"
-      }
-    },
     "zh-hant": {
       "title": "賽博龐克的演進",
       "stageTitles": {
@@ -234,10 +215,6 @@
       ],
       "summary": "Mechanical accounts of human life challenge a strict separation between mind and body. Philosophical prehistory, not the birth of cyberpunk.",
       "translations": {
-        "zh": {
-          "summary": "以物质与机械过程解释人的身心，是哲学前史，不是赛博朋克文学的诞生。",
-          "title": "人是机器"
-        },
         "zh-hant": {
           "title": "人是機器"
         },
@@ -285,10 +262,6 @@
       ],
       "summary": "Butler turns evolutionary speculation toward machines and human dependence on their development. The author is Samuel Butler, not Charles Darwin.",
       "translations": {
-        "zh": {
-          "summary": "巴特勒把演化问题转向机器，追问人类是否会受制于机器的发展；作者并非达尔文。",
-          "title": "机器中的达尔文"
-        },
         "zh-hant": {
           "title": "機器中的達爾文"
         },
@@ -336,10 +309,6 @@
       ],
       "summary": "An engineered environment mediates everyday life, social contact and knowledge; dependence on it becomes a social problem.",
       "translations": {
-        "zh": {
-          "summary": "技术系统中介日常生活、交往与知识，社会对系统的依赖成为作品核心问题。",
-          "title": "机器停转"
-        },
         "zh-hant": {
           "title": "機器停轉"
         },
@@ -384,10 +353,6 @@
       "tags": ["cybernetics"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "控制论",
-          "summary": "维纳把动物与机器放在同一个问题下考察：系统如何感知自身行动的结果，再用反馈调整下一步行动？这是理解赛博朋克中人机边界的一个入口。"
-        },
         "zh-hant": {
           "title": "控制論"
         },
@@ -430,10 +395,6 @@
       "tags": ["cybernetics"],
       "related": [],
       "translations": {
-        "zh": {
-          "title": "人机共生",
-          "summary": "利克莱德设想人和计算机持续协作。将他对人类判断与机器计算的分工，同后来赛博朋克小说中的人机界面对读。"
-        },
         "zh-hant": {
           "title": "人機共生"
         },
@@ -479,10 +440,6 @@
       ],
       "summary": "A simulated population makes perceived reality and the autonomy of constructed minds into the central problem.",
       "translations": {
-        "zh": {
-          "summary": "模拟社会将感知到的现实是否真实、被创造的心智能否自主，变成作品核心问题。",
-          "title": "十三层空间"
-        },
         "zh-hant": {
           "title": "十三層空間"
         },
@@ -529,10 +486,6 @@
       ],
       "summary": "Networked information and changing identities become means of social control and resistance.",
       "translations": {
-        "zh": {
-          "summary": "网络信息与可变身份既用于社会控制，也成为反抗手段；重心从依赖系统转向介入系统。",
-          "title": "冲击波骑士"
-        },
         "zh-hant": {
           "title": "衝擊波騎士"
         },
@@ -578,10 +531,6 @@
       ],
       "summary": "Pseudonymous identity, shared computer spaces and the power of knowing a real identity become intertwined.",
       "translations": {
-        "zh": {
-          "summary": "匿名化身份、共享计算空间与真实身份泄露所带来的权力，成为同一个问题。",
-          "title": "真名实姓"
-        },
         "zh-hant": {
           "title": "真名實姓"
         },
@@ -627,10 +576,6 @@
       ],
       "summary": "Network space, artificial intelligence, body modification and corporate power converge in a street-level narrative. It consolidates rather than originates every component.",
       "translations": {
-        "zh": {
-          "summary": "网络空间、人工智能、身体改造与企业权力在底层人物的叙事中汇聚；它整合这些主题，而非首次发明所有要素。",
-          "title": "神经漫游者"
-        },
         "zh-hant": {
           "title": "神經喚術士"
         },
@@ -676,10 +621,6 @@
       ],
       "summary": "A shared virtual world is embedded in identity, commerce, language and fragmented political authority: an imagined digital society, not proof of an inevitable future.",
       "translations": {
-        "zh": {
-          "summary": "共享虚拟世界与身份、商业、语言及分散的政治权力相连；终点是数字社会的文学想象，不是必然未来。",
-          "title": "雪崩"
-        },
         "zh-hant": {
           "title": "潰雪"
         },
@@ -712,9 +653,6 @@
       "kind": "concept",
       "label": "Evolution of Cyberpunk",
       "translations": {
-        "zh": {
-          "label": "赛博朋克的演进"
-        },
         "zh-hant": {
           "label": "賽博龐克的演進"
         },

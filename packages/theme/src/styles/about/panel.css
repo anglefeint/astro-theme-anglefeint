@@ -260,7 +260,7 @@
   background: rgba(0, 255, 100, 0.06);
   box-shadow: 0 0 14px rgba(0, 255, 100, 0.15);
 }
-/* ── prose container: Anonymous 全等宽 ── */
+/* Anonymous uses monospace throughout the prose panel. */
 .prose {
   width: 720px;
   max-width: calc(100% - 2em);

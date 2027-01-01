@@ -63,20 +63,20 @@ Search by text, URL, slug or ID. `search start-here` → `vi start-here.md` / `o
 
 ## messages.search: ten messages
 
-Full prefix: `i18n.locales.<locale>.messages.search.`. All are optional string overrides using built-in language text/fallback. Defaults below are Simplified Chinese / English. Examples are field values. All are conditional on the corresponding search entry/interface/state.
+Full prefix: `i18n.locales.<locale>.messages.search.`. All are optional string overrides using built-in language text/fallback. Defaults below are Traditional Chinese / English. Examples are field values. All are conditional on the corresponding search entry/interface/state.
 
-| Field         | Simplified Chinese / English default                                                    | Purpose, limits and placeholders                                                                      | Example value                                |
+| Field         | Traditional Chinese / English default                                                   | Purpose, limits and placeholders                                                                      | Example value                                |
 | ------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | `label`       | 搜索 / Search                                                                           | Search-entry accessible name/tooltip and dialog title, not a query.                                   | `"SearchArticles"`                           |
-| `close`       | 关闭搜索 / Close search                                                                 | Close-button accessible name/tooltip; visible esc/icon stay fixed.                                    | `"Close search"`                             |
+| `close`       | 關閉搜尋 / Close search                                                                 | Close-button accessible name/tooltip; visible esc/icon stay fixed.                                    | `"Close search"`                             |
 | `placeholder` | 搜索全站… / Search this site…                                                           | Input placeholder and accessible label; does not prefill a query.                                     | `"Enter article keywords"`                   |
-| `hint`        | 在当前语言中搜索正文、网址或编号。 / Search by text, URL or ID in the current language. | Production hint before a query.                                                                       | `"Search articles in the current language."` |
+| `hint`        | 在目前語言中搜尋內文、網址或編號。 / Search by text, URL or ID in the current language. | Production hint before a query.                                                                       | `"Search articles in the current language."` |
 | `loading`     | 正在搜索… / Searching…                                                                  | Searching/preparing status, not a timing/loading-policy setting.                                      | `"Searching…"`                               |
-| `empty`       | 没有找到匹配的内容。 / No matches.                                                      | No-result message; may also appear without an index for the language.                                 | `"No matching articles found."`              |
-| `error`       | 搜索加载失败，请重试。 / Search could not load. Please try again.                       | Failure loading language manifest, search module or result details, not build-error text.             | `"Search is unavailable; please retry."`     |
-| `retry`       | 重试 / Retry                                                                            | Retry-button text; retries engine loading without rebuilding an index in the browser.                 | `"Reload"`                                   |
-| `more`        | 加载更多 / Load more                                                                    | Loads another batch without changing batch size.                                                      | `"More results"`                             |
-| `results`     | 找到 {count} 条结果 / {count} results                                                   | Found-result count. Preserve literal {count}; first occurrence is replaced. Not displayed-card count. | `"{count} articles found"`                   |
+| `empty`       | 查無結果。 / No matches.                                                                | No-result message; may also appear without an index for the language.                                 | `"No matching articles found."`              |
+| `error`       | 無法載入搜尋，請再試一次。 / Search could not load. Please try again.                   | Failure loading language manifest, search module or result details, not build-error text.             | `"Search is unavailable; please retry."`     |
+| `retry`       | 重試 / Retry                                                                            | Retry-button text; retries engine loading without rebuilding an index in the browser.                 | `"Reload"`                                   |
+| `more`        | 載入更多 / Load more                                                                    | Loads another batch without changing batch size.                                                      | `"More results"`                             |
+| `results`     | 找到 {count} 筆結果 / {count} results                                                   | Found-result count. Preserve literal {count}; first occurrence is replaced. Not displayed-card count. | `"{count} articles found"`                   |
 
 Messages render as text, not executable HTML. Empty strings replace labels without hiding controls and may harm accessible naming. {count} is not appended automatically to custom results text; retain it once to show the number.
 
@@ -147,10 +147,10 @@ These reuse their original modules' fields/defaults rather than adding search co
 
 Related posts are the latest three current-language posts excluding the current one, not tag/content/canonicalTopic similarity. No relatedCount, related switch or manual recommendation list exists in site.config. With no other posts the area disappears. search: false posts can still be recommended.
 
-| Message                   | Simplified Chinese / English default |
-| ------------------------- | ------------------------------------ |
-| messages.blog.related     | 相关文章 / Related                   |
-| messages.blog.relatedAria | 相关文章 / Related posts             |
+| Message                   | Traditional Chinese / English default |
+| ------------------------- | ------------------------------------- |
+| messages.blog.related     | 相關文章 / Related                    |
+| messages.blog.relatedAria | 相關文章 / Related posts              |
 
 <a id="public-outputs"></a>
 

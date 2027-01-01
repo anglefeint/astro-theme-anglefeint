@@ -1,5 +1,5 @@
 /* AI related layer: related-post cards and back-to-blog controls. */
-/* ========== 相关文章 + 返回博客 ========== */
+/* Related posts and return link */
 .ai-related {
   width: 720px;
   max-width: calc(100% - 2em);

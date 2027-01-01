@@ -1,4 +1,4 @@
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
+[English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-Hant.md)
 
 <p align="center">
   <a href="https://demo.anglefeint.com/es/">
@@ -25,7 +25,7 @@
 <p align="center">
   <img alt="Astro" src="https://img.shields.io/badge/Astro-7.4.12-BC52EE?logo=astro&logoColor=white" />
   <img alt="Node" src="https://img.shields.io/badge/Node.js-22.23.4%2B-339933?logo=node.js&logoColor=white" />
-  <img alt="Locales" src="https://img.shields.io/badge/i18n-9%20languages-0A7EA4" />
+  <img alt="Locales" src="https://img.shields.io/badge/i18n-8%20languages-0A7EA4" />
   <img alt="Deployment" src="https://img.shields.io/badge/Deploy-Static%20Hosting-0A7EA4" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-2EA043" />
 </p>
@@ -68,25 +68,27 @@ export const site = {
 
 `site.url` es dirección pública final, no dev local. `PUBLIC_SITE_URL` del despliegue prima; revísalo si persiste un dominio antiguo.
 
-Los nueve idiomas están habilitados y el inglés es el predeterminado. Elige los idiomas en `src/settings/locales/` y configura las funciones en `src/settings/theme.ts`.
+Los ocho idiomas están habilitados y el inglés es el predeterminado. Elige los idiomas en `src/settings/locales/` y configura las funciones en `src/settings/theme.ts`.
 
 ### Editar la presentación de la portada
 
-El texto bajo el título de la portada se configura por idioma con `site.hero`, independientemente de `site.description`. En `src/settings/locales/es.ts`, añade `site` al objeto del idioma como en el ejemplo y conserva los demás ajustes.
+Edita los campos existentes de `src/settings/locales/es.json` y conserva las demás claves. `site.hero`
 
-```ts
-export const es = {
-  site: { hero: 'Escribo sobre mis proyectos, mis lecturas y mi día a día.' },
-} satisfies LocaleConfigInput;
+```json
+{
+  "site": {
+    "hero": "Escribo sobre mis proyectos, mis lecturas y mi día a día."
+  }
+}
 ```
 
 ### Cambiar el idioma predeterminado
 
-Para usar el español como idioma predeterminado, sustituye la línea completa del comentario de ejemplo dentro de `i18n` en `src/settings/locales/index.ts` por esta línea.
+Asigna a `src/settings/locales/index.ts` → `defaultLocale` un idioma registrado.
 
 `defaultLocale: 'es',`
 
-Los demás idiomas siguen activos. Para desactivar el inglés, sustituye el objeto vacío `{}` de `en` en `src/settings/locales/en.ts` por `{ meta: { enabled: false } }`. Repite el cambio en el archivo de cada idioma que no necesites. El idioma predeterminado siempre está activo.
+En `src/settings/locales/index.ts`, `locales` define los idiomas publicados y su orden en el menú. Elimina una clave para retirar el idioma. Conserva el JSON y los artículos para recuperarlo.
 
 ### Quitar las entradas de ejemplo
 
@@ -98,7 +100,7 @@ En cada carpeta de idioma de `src/content/blog/`, mueve fuera del proyecto los a
 
 ## 3. Escribir tu primera entrada
 
-Elige un comando. El primero crea un archivo por idioma habilitado (nueve al instalar, uno si solo activas el español). El segundo selecciona el español de forma explícita.
+Elige un comando. El primero crea un archivo por idioma habilitado (ocho al instalar, uno si solo activas el español). El segundo selecciona el español de forma explícita.
 
 ```bash
 npm run new-post -- my-first-post
@@ -129,7 +131,7 @@ description: 'Reflexiones al empezar este blog.'
 
 Fragments está desactivado por defecto. Cambia `fragments.enabled` a `true` en `src/settings/theme.ts` y crea una entrada.
 
-**Todos los idiomas habilitados (9 archivos por defecto)**
+**Todos los idiomas habilitados (8 archivos por defecto)**
 
 ```bash
 npm run new-fragment
@@ -187,6 +189,8 @@ En `src/settings/dl-data.ts`, importa los temas oficiales desde `@anglefeint/ast
 <a id="upgrade"></a>
 
 ## 7. Actualizar un blog existente
+
+**Cambio incompatible.** El tema y Starter ya no incluyen chino simplificado de forma predeterminada. El chino tradicional (`zh-hant`) sigue disponible. Para añadir chino simplificado, aporta tus propias traducciones y registra `zh` en `src/settings/locales/index.ts`.
 
 Guarda los cambios y detén los servidores locales. Comprueba la compatibilidad antes de actualizar.
 

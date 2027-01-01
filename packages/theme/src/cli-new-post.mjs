@@ -11,7 +11,7 @@ import {
   usageNewPost,
   validatePostSlug,
 } from './scaffold/new-post.mjs';
-import { publishingLocales, normalizePathForFrontmatter } from './scaffold/shared.mjs';
+import { publishingConfig, normalizePathForFrontmatter } from './scaffold/shared.mjs';
 
 async function main() {
   const rawArgs = process.argv.slice(2);
@@ -27,7 +27,7 @@ async function main() {
     throw new Error('Invalid slug. Use lowercase letters, numbers, and hyphens only.');
   }
 
-  const locales = await publishingLocales(
+  const { locales, languages } = await publishingConfig(
     process.cwd(),
     cliLocales,
     process.env.ANGLEFEINT_LOCALES
@@ -38,6 +38,7 @@ async function main() {
   const pubDate = formatLocalPostDate(new Date());
   const { created, skipped } = await createPosts({
     locales,
+    languages,
     slug,
     pubDate,
     selectedCover,
@@ -51,7 +52,7 @@ async function main() {
   }
 }
 
-async function createPosts({ locales, slug, pubDate, selectedCover, contentRoot }) {
+async function createPosts({ locales, languages, slug, pubDate, selectedCover, contentRoot }) {
   const created = [];
   const skipped = [];
 
@@ -63,9 +64,19 @@ async function createPosts({ locales, slug, pubDate, selectedCover, contentRoot 
       ? normalizePathForFrontmatter(path.relative(localeDir, selectedCover))
       : '';
     try {
-      await writeFile(filePath, buildNewPostTemplate(locale, slug, pubDate, heroImage), {
-        flag: 'wx',
-      });
+      await writeFile(
+        filePath,
+        buildNewPostTemplate({
+          locale,
+          slug,
+          pubDate,
+          heroImage,
+          copy: languages[locale]?.messages?.scaffold,
+        }),
+        {
+          flag: 'wx',
+        }
+      );
       created.push(filePath);
     } catch (error) {
       if (error.code !== 'EEXIST') {

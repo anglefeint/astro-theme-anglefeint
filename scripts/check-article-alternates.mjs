@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'parse5';
 
-const languageTags = { en: 'en', zh: 'zh-CN', ja: 'ja', ko: 'ko', es: 'es' };
-const ogTags = { en: 'en_US', zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR', es: 'es_ES' };
+const languageTags = { en: 'en', 'zh-hant': 'zh-Hant', ja: 'ja', ko: 'ko', es: 'es' };
+const ogTags = { en: 'en_US', 'zh-hant': 'zh_TW', ja: 'ja_JP', ko: 'ko_KR', es: 'es_ES' };
 function walk(node) {
   return [node, ...(node.childNodes ?? []).flatMap(walk)];
 }
@@ -13,14 +13,19 @@ function attrs(node) {
 }
 
 export const articleAlternateFixtures = [
-  ['seo-zh-only', ['zh']],
-  ['seo-zh-ja', ['zh', 'ja']],
-  ['seo-en-zh', ['en', 'zh']],
-  ['seo-all', ['en', 'zh', 'ja', 'ko', 'es']],
+  ['seo-zh-hant-only', ['zh-hant']],
+  ['seo-zh-hant-ja', ['zh-hant', 'ja']],
+  ['seo-en-zh-hant', ['en', 'zh-hant']],
+  ['seo-all', ['en', 'zh-hant', 'ja', 'ko', 'es']],
 ];
 
-export async function checkArticleAlternates(project, defaultLocale) {
-  for (const [slug, locales] of articleAlternateFixtures) {
+export async function checkArticleAlternates(
+  project,
+  defaultLocale,
+  published = Object.keys(languageTags)
+) {
+  for (const [slug, fixture] of articleAlternateFixtures) {
+    const locales = fixture.filter((code) => published.includes(code));
     let expectedLinks;
     for (const locale of locales) {
       const html = await readFile(
@@ -61,7 +66,7 @@ export async function checkArticleAlternates(project, defaultLocale) {
           .sort()
       );
       const options = nodes.filter((node) => node.tagName === 'option').map(attrs);
-      for (const code of Object.keys(languageTags)) {
+      for (const code of published) {
         const href = locales.includes(code) ? `/${code}/blog/${slug}/` : `/${code}/blog/`;
         assert(
           options.some((option) => option.value === href),

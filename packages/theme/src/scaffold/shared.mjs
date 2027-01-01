@@ -2,11 +2,19 @@ import path from 'node:path';
 
 // Explicit overrides must also work in a project with an unreadable configuration.
 export async function publishingLocales(root, cliLocales, envLocales) {
-  if (cliLocales || envLocales) {
-    return resolveLocales({ cliLocales, envLocales });
+  return (await publishingConfig(root, cliLocales, envLocales)).locales;
+}
+
+export async function publishingConfig(root, cliLocales, envLocales) {
+  const { loadPublishingConfig } = await import('./project-config.mjs');
+  if (!cliLocales && !envLocales) {
+    return loadPublishingConfig(root);
   }
-  const { loadProjectLocales } = await import('./project-config.mjs');
-  return loadProjectLocales(root);
+
+  const locales = resolveLocales({ cliLocales, envLocales });
+  // Explicit targets can be scaffolded before the project's configuration is valid.
+  const project = await loadPublishingConfig(root).catch(() => undefined);
+  return { locales, languages: project?.languages ?? {} };
 }
 function resolveLocales({ cliLocales, envLocales }) {
   const raw = cliLocales || envLocales;

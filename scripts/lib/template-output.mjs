@@ -37,12 +37,12 @@ export async function checkGeneratedFragments({ run, file, read, results }, orig
   );
   assert.equal(
     await read(`src/content/fragments/en/${defaultFragment}`),
-    await read(`src/content/fragments/zh/${defaultFragment}`)
+    await read(`src/content/fragments/zh-hant/${defaultFragment}`)
   );
-  await run('new-fragment', ['--locales', 'en,zh']);
+  await run('new-fragment', ['--locales', 'en,zh-hant']);
   assert.equal(await read('src/content/fragments/en/personal.md'), originalFragment);
   assert.equal((await readdir(file('src/content/fragments/en'))).length, 3);
-  assert.equal((await readdir(file('src/content/fragments/zh'))).length, 2);
+  assert.equal((await readdir(file('src/content/fragments/zh-hant'))).length, 2);
   results.push({
     check: 'published fragment CLI and existing Markdown preservation',
     status: 'passed',
@@ -55,12 +55,12 @@ export async function checkCustomizedOutput({ file, read, results }) {
   assert(machineIndex.includes('Acceptance global policy'));
   assert(machineIndex.includes('https://acceptance.example/en/about/'));
   assert(machineIndex.includes('https://example.org/'));
-  assert(machineIndex.includes('https://acceptance.example/zh/llms.txt'));
+  assert(machineIndex.includes('https://acceptance.example/zh-hant/llms.txt'));
   assert(!machineIndex.includes('/ja/llms.txt'));
   await assert.rejects(access(file('dist/ja/llms.txt')), { code: 'ENOENT' });
-  const machineArticle = await read('dist/zh/blog/configured-locales/index.md');
+  const machineArticle = await read('dist/zh-hant/blog/configured-locales/index.md');
   assert(machineArticle.includes('author: "Acceptance author"'));
-  assert(machineArticle.includes('验收引用说明。'));
+  assert(machineArticle.includes('驗收引用說明。'));
   assert(machineArticle.includes('not part of the article'));
   assert(!machineArticle.includes('Acceptance global policy'));
   assert(!machineArticle.includes('Additional links'));
@@ -68,13 +68,13 @@ export async function checkCustomizedOutput({ file, read, results }) {
     (await read('dist/en/blog/configured-locales/index.md')).includes('Acceptance global policy')
   );
   assert.equal((await read('dist/en/llms-full.txt')).match(/Acceptance global policy/g).length, 1);
-  assert((await read('dist/zh/llms.txt')).includes('验收引用说明。'));
-  assert((await read('dist/zh/llms-full.txt')).includes('验收引用说明。'));
+  assert((await read('dist/zh-hant/llms.txt')).includes('驗收引用說明。'));
+  assert((await read('dist/zh-hant/llms-full.txt')).includes('驗收引用說明。'));
   results.push({
     check: 'AI context ships through global/localized indexes, bundles and single articles',
     status: 'passed',
   });
-  assert(machineArticle.includes('https://acceptance.example/zh/blog/configured-locales/'));
+  assert(machineArticle.includes('https://acceptance.example/zh-hant/blog/configured-locales/'));
   results.push({
     check: 'machine exports reuse configured identity/origin/languages even with search disabled',
     status: 'passed',
@@ -83,9 +83,9 @@ export async function checkCustomizedOutput({ file, read, results }) {
   assert(parse(home).querySelector('.frontier-dropdown a[href$="/decoder/"]'));
   assert.equal(home.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1], 'Acceptance home heading');
   assert.ok(home.includes('Acceptance shared signal'));
-  const chineseHome = await read('dist/zh/index.html');
-  assert.equal(chineseHome.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1], '验收中文首页');
-  assert.ok(chineseHome.includes('验收中文信号'));
+  const chineseHome = await read('dist/zh-hant/index.html');
+  assert.equal(chineseHome.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1], '驗收中文首頁');
+  assert.ok(chineseHome.includes('驗收中文信號'));
   assert.ok(home.includes('<title>Acceptance site</title>'));
   assert.match(home, /https:\/\/acceptance.example\/en\//);
   for (const missing of [
@@ -102,7 +102,7 @@ export async function checkCustomizedOutput({ file, read, results }) {
   const fragmentFeed = parse(await read('dist/en/fragments/index.html'));
   assert.equal(fragmentFeed.querySelectorAll('[data-fragment-id]').length, 2);
   assert.equal(fragmentFeed.querySelectorAll('[data-fragment-comments]').length, 0);
-  const zhFragmentFeed = parse(await read('dist/zh/fragments/index.html'));
+  const zhFragmentFeed = parse(await read('dist/zh-hant/fragments/index.html'));
   assert.equal(zhFragmentFeed.querySelectorAll('[data-fragment-id]').length, 2);
   assert.equal(zhFragmentFeed.querySelectorAll('[data-fragment-comments]').length, 0);
   const secondFragmentPage = parse(await read('dist/en/fragments/2/index.html'));

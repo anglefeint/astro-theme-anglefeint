@@ -24,7 +24,7 @@ Do not run browser regressions (including targeted tests), screenshots/visual me
 
 ## Module and function conventions
 
-[简体中文](translations/CONTRIBUTING.zh-CN.md)
+[繁體中文](translations/CONTRIBUTING.zh-Hant.md)
 
 Apply these review guidelines to new or substantially revised JavaScript and TypeScript, including Astro scripts. Keep unrelated legacy code out of the diff. ESLint and Prettier cover only part of this review.
 

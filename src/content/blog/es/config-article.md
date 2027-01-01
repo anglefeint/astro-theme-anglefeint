@@ -141,44 +141,44 @@ Pon referencias Markdown en el cuerpo para mostrarlas. Aceptar campos antiguos n
 
 <a id="article-messages"></a>
 
-Prefijo `i18n.locales.<locale>.messages.blog`. Todos strings opcionales con resolución normal. Tabla chino simplificado / inglés. Ejemplos son miembros del objeto blog, no frontmatter.
+Prefijo `i18n.locales.<locale>.messages.blog`. Todos strings opcionales con resolución normal. Tabla chino tradicional / inglés. Ejemplos son miembros del objeto blog, no frontmatter.
 
 Los activos dependen de zona visible. Vacío puede quitar etiqueta sin función; conserva nombres accesibles. Los sin uso no tienen efecto.
 
-| Campo                | Predeterminado chino simplificado / inglés | Función y límites                                              | Estado         | Ejemplo de miembro                                |
-| -------------------- | ------------------------------------------ | -------------------------------------------------------------- | -------------- | ------------------------------------------------- |
-| `rqBadge`            | 监视器信号 / monitor feed                  | Insignia requiere Red Queen; no monitorización real            | Condicional    | `rqBadge: "Señal del monitor"`                    |
-| `rqReplayAria`       | 播放监视器信号 / Play monitor feed         | Nombre accesible del botón de reproducción del monitor         | Condicional    | `rqReplayAria: "Reproducir señal del monitor"`    |
-| `backToTop`          | 返回顶部 / Back to top                     | Nombre accesible volver arriba; depende de scroll              | Condicional    | `backToTop: "Volver arriba"`                      |
-| `toastP10`           | 语境解析 10% / context parsed 10%          | Aviso temprano de lectura, no progreso IA                      | Condicional    | `toastP10: "Contexto analizado al 10 %"`          |
-| `toastP30`           | 语境解析 30% / context parsed 30%          | Progreso de lectura, no análisis semántico                     | Condicional    | `toastP30: "Contexto analizado al 30 %"`          |
-| `toastP60`           | 推理稳定 60% / inference stable 60%        | Progreso de lectura, no inferencia de modelo                   | Condicional    | `toastP60: "Inferencia estable al 60 %"`          |
-| `toastDone`          | 输出完成 / output finalized                | Fin de lectura, no prueba de generación/validación             | Condicional    | `toastDone: "Salida completada"`                  |
-| `metaPublished`      | 发布 / published                           | Etiqueta de publicación, no cambia fecha                       | Condicional    | `metaPublished: "Publicado"`                      |
-| `metaAuthor`         | 作者 / by                                  | Etiqueta de autor, no valor                                    | Condicional    | `metaAuthor: "Autor"`                             |
-| `metaUpdated`        | 更新 / updated                             | Etiqueta de actualización; requiere updatedDate                | Condicional    | `metaUpdated: "Actualizado"`                      |
-| `systemStatusAria`   | 模型状态 / Model status                    | Nombre accesible del estado; necesita algún campo              | Condicional    | `systemStatusAria: "Estado del modelo"`           |
-| `systemModelLabel`   | 模型 / model                               | Etiqueta de modelo con aiModel, también OUTPUT                 | Condicional    | `systemModelLabel: "Modelo"`                      |
-| `systemModeLabel`    | 模式 / mode                                | Etiqueta de modo; requiere aiMode                              | Condicional    | `systemModeLabel: "Modo"`                         |
-| `systemStateLabel`   | 状态 / state                               | Etiqueta de estado; requiere aiState                           | Condicional    | `systemStateLabel: "Estado"`                      |
-| `promptContextLabel` | 语境 / Context                             | Etiqueta de contexto; requiere no vacío                        | Condicional    | `promptContextLabel: "Contexto"`                  |
-| `heroMonitor`        | 神经监视器 / neural monitor                | Texto de monitor de portada; necesita heroImage                | Condicional    | `heroMonitor: "Monitor neuronal"`                 |
-| `heroSignalSync`     | 信号同步中 / signal sync active            | Texto decorativo estático, no comprueba sincronización         | Condicional    | `heroSignalSync: "Sincronizando señal"`           |
-| `heroModelOnline`    | 模型在线 / model online                    | Texto decorativo estático, no comprueba servicio               | Condicional    | `heroModelOnline: "Modelo conectado"`             |
-| `toc`                | 文章目录 / On this page                    | Nombre de índice, con control y encabezados válidos            | Condicional    | `toc: "Índice de entradas"`                       |
-| `responseOutput`     | 输出 / Output                              | Nombre de barra OUTPUT; no controla contenido                  | Condicional    | `responseOutput: "Salida"`                        |
-| `statsWords`         | 词 / words                                 | Etiqueta de palabras, no valor                                 | Condicional    | `statsWords: "Palabras"`                          |
-| `statsTokens`        | 令牌 / tokens                              | Etiqueta de tokens, no estimación                              | Condicional    | `statsTokens: "Tokens"`                           |
-| `copySectionLink`    | 复制本节链接 / Copy section link           | Nombre accesible de copiar enlace h2/h3; no cambia ancla       | Condicional    | `copySectionLink: "Copiar enlace a esta sección"` |
-| `regenerate`         | 重播扫描 / Replay scan                     | Texto de repetir escaneo, solo visual                          | Condicional    | `regenerate: "Repetir escaneo"`                   |
-| `relatedAria`        | 相关文章 / Related posts                   | Nombre accesible de relacionados; necesita otros               | Condicional    | `relatedAria: "Entradas relacionadas"`            |
-| `related`            | 相关文章 / Related                         | Título relacionado, no cambia lógica                           | Condicional    | `related: "Entradas relacionadas"`                |
-| `backToBlogAria`     | 返回博客 / Back to blog                    | Nombre accesible para volver al blog                           | Condicional    | `backToBlogAria: "Volver al blog"`                |
-| `backToBlog`         | 返回博客 / Back to blog                    | Texto visible para volver, no destino                          | Condicional    | `backToBlog: "Volver al blog"`                    |
-| `comments`           | 评论 / Comments                            | Nombre accesible de comentarios; requiere configuración válida | Condicional    | `comments: "Comentarios"`                         |
-| `metaReadMinutes`    | 分钟阅读 / min read                        | Sin uso; no restaura lectura                                   | Sin uso actual | `metaReadMinutes: "minutos de lectura"`           |
-| `latencyLabel`       | 延迟估计 / latency est                     | Sin uso; no restaura latencia                                  | Sin uso actual | `latencyLabel: "Latencia estimada"`               |
-| `confidenceLabel`    | 置信度 / confidence                        | Sin uso; no restaura confianza                                 | Sin uso actual | `confidenceLabel: "Confianza"`                    |
+| Campo                | Predeterminado chino tradicional / inglés | Función y límites                                              | Estado         | Ejemplo de miembro                                |
+| -------------------- | ----------------------------------------- | -------------------------------------------------------------- | -------------- | ------------------------------------------------- |
+| `rqBadge`            | 監視器訊號 / monitor feed                 | Insignia requiere Red Queen; no monitorización real            | Condicional    | `rqBadge: "Señal del monitor"`                    |
+| `rqReplayAria`       | 播放監視器訊號 / Play monitor feed        | Nombre accesible del botón de reproducción del monitor         | Condicional    | `rqReplayAria: "Reproducir señal del monitor"`    |
+| `backToTop`          | 回到頂端 / Back to top                    | Nombre accesible volver arriba; depende de scroll              | Condicional    | `backToTop: "Volver arriba"`                      |
+| `toastP10`           | 上下文解析 10% / context parsed 10%       | Aviso temprano de lectura, no progreso IA                      | Condicional    | `toastP10: "Contexto analizado al 10 %"`          |
+| `toastP30`           | 上下文解析 30% / context parsed 30%       | Progreso de lectura, no análisis semántico                     | Condicional    | `toastP30: "Contexto analizado al 30 %"`          |
+| `toastP60`           | 推論穩定 60% / inference stable 60%       | Progreso de lectura, no inferencia de modelo                   | Condicional    | `toastP60: "Inferencia estable al 60 %"`          |
+| `toastDone`          | 輸出完成 / output finalized               | Fin de lectura, no prueba de generación/validación             | Condicional    | `toastDone: "Salida completada"`                  |
+| `metaPublished`      | 發布 / published                          | Etiqueta de publicación, no cambia fecha                       | Condicional    | `metaPublished: "Publicado"`                      |
+| `metaAuthor`         | 作者 / by                                 | Etiqueta de autor, no valor                                    | Condicional    | `metaAuthor: "Autor"`                             |
+| `metaUpdated`        | 更新 / updated                            | Etiqueta de actualización; requiere updatedDate                | Condicional    | `metaUpdated: "Actualizado"`                      |
+| `systemStatusAria`   | 模型狀態 / Model status                   | Nombre accesible del estado; necesita algún campo              | Condicional    | `systemStatusAria: "Estado del modelo"`           |
+| `systemModelLabel`   | 模型 / model                              | Etiqueta de modelo con aiModel, también OUTPUT                 | Condicional    | `systemModelLabel: "Modelo"`                      |
+| `systemModeLabel`    | 模式 / mode                               | Etiqueta de modo; requiere aiMode                              | Condicional    | `systemModeLabel: "Modo"`                         |
+| `systemStateLabel`   | 狀態 / state                              | Etiqueta de estado; requiere aiState                           | Condicional    | `systemStateLabel: "Estado"`                      |
+| `promptContextLabel` | 上下文 / Context                          | Etiqueta de contexto; requiere no vacío                        | Condicional    | `promptContextLabel: "Contexto"`                  |
+| `heroMonitor`        | 神經監視器 / neural monitor               | Texto de monitor de portada; necesita heroImage                | Condicional    | `heroMonitor: "Monitor neuronal"`                 |
+| `heroSignalSync`     | 訊號同步中 / signal sync active           | Texto decorativo estático, no comprueba sincronización         | Condicional    | `heroSignalSync: "Sincronizando señal"`           |
+| `heroModelOnline`    | 模型上線 / model online                   | Texto decorativo estático, no comprueba servicio               | Condicional    | `heroModelOnline: "Modelo conectado"`             |
+| `toc`                | 本頁目錄 / On this page                   | Nombre de índice, con control y encabezados válidos            | Condicional    | `toc: "Índice de entradas"`                       |
+| `responseOutput`     | 輸出 / Output                             | Nombre de barra OUTPUT; no controla contenido                  | Condicional    | `responseOutput: "Salida"`                        |
+| `statsWords`         | 詞 / words                                | Etiqueta de palabras, no valor                                 | Condicional    | `statsWords: "Palabras"`                          |
+| `statsTokens`        | 令牌 / tokens                             | Etiqueta de tokens, no estimación                              | Condicional    | `statsTokens: "Tokens"`                           |
+| `copySectionLink`    | 複製本節連結 / Copy section link          | Nombre accesible de copiar enlace h2/h3; no cambia ancla       | Condicional    | `copySectionLink: "Copiar enlace a esta sección"` |
+| `regenerate`         | 重新掃描 / Replay scan                    | Texto de repetir escaneo, solo visual                          | Condicional    | `regenerate: "Repetir escaneo"`                   |
+| `relatedAria`        | 相關文章 / Related posts                  | Nombre accesible de relacionados; necesita otros               | Condicional    | `relatedAria: "Entradas relacionadas"`            |
+| `related`            | 相關文章 / Related                        | Título relacionado, no cambia lógica                           | Condicional    | `related: "Entradas relacionadas"`                |
+| `backToBlogAria`     | 返回博客 / Back to blog                   | Nombre accesible para volver al blog                           | Condicional    | `backToBlogAria: "Volver al blog"`                |
+| `backToBlog`         | 返回博客 / Back to blog                   | Texto visible para volver, no destino                          | Condicional    | `backToBlog: "Volver al blog"`                    |
+| `comments`           | 留言 / Comments                           | Nombre accesible de comentarios; requiere configuración válida | Condicional    | `comments: "Comentarios"`                         |
+| `metaReadMinutes`    | 分鐘閱讀 / min read                       | Sin uso; no restaura lectura                                   | Sin uso actual | `metaReadMinutes: "minutos de lectura"`           |
+| `latencyLabel`       | 預估延遲 / latency est                    | Sin uso; no restaura latencia                                  | Sin uso actual | `latencyLabel: "Latencia estimada"`               |
+| `confidenceLabel`    | 置信度 / confidence                       | Sin uso; no restaura confianza                                 | Sin uso actual | `confidenceLabel: "Confianza"`                    |
 
 Etiquetas de estado, portada y avisos crean ambiente, no miden salud de modelos, red ni exactitud. regenerate solo repite escaneo visual sin reescribir ni pedir IA.
 
@@ -210,13 +210,13 @@ Volver al blog sigue a lista del idioma. Relacionados son hasta tres recientes d
 
 Prefijo `i18n.locales.<locale>.messages`. Strings opcionales condicionales; no cambian permisos, fuentes ni crean control de función.
 
-| Sufijo de ruta       | Predeterminado chino simplificado / inglés                          | Función y límites                                  | Ejemplo de miembro                                                             |
-| -------------------- | ------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `codeCopy.copy`      | 复制代码 / Copy code                                                | Texto de copiar código, no cambia contenido        | `codeCopy: { copy: "Copiar código" }`                                          |
-| `codeCopy.copied`    | 已复制 / Copied                                                     | Éxito al copiar código/enlace de sección           | `codeCopy: { copied: "Copiado" }`                                              |
-| `codeCopy.failed`    | 复制失败，请手动选择代码。 / Copy failed. Select the code manually. | Fallo de copia, no concede permiso de portapapeles | `codeCopy: { failed: "No se pudo copiar; selecciona el código manualmente." }` |
-| `imagePreview.open`  | 查看大图 / View image                                               | Nombre accesible de entrada/diálogo de vista       | `imagePreview: { open: "Ver imagen ampliada" }`                                |
-| `imagePreview.close` | 关闭图片预览 / Close image preview                                  | Nombre accesible de cerrar; no cambia fuente       | `imagePreview: { close: "Cerrar vista de imagen" }`                            |
+| Sufijo de ruta       | Predeterminado chino tradicional / inglés                             | Función y límites                                  | Ejemplo de miembro                                                             |
+| -------------------- | --------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `codeCopy.copy`      | 複製程式碼 / Copy code                                                | Texto de copiar código, no cambia contenido        | `codeCopy: { copy: "Copiar código" }`                                          |
+| `codeCopy.copied`    | 已複製 / Copied                                                       | Éxito al copiar código/enlace de sección           | `codeCopy: { copied: "Copiado" }`                                              |
+| `codeCopy.failed`    | 複製失敗，請手動選取程式碼。 / Copy failed. Select the code manually. | Fallo de copia, no concede permiso de portapapeles | `codeCopy: { failed: "No se pudo copiar; selecciona el código manualmente." }` |
+| `imagePreview.open`  | 檢視圖片 / View image                                                 | Nombre accesible de entrada/diálogo de vista       | `imagePreview: { open: "Ver imagen ampliada" }`                                |
+| `imagePreview.close` | 關閉圖片預覽 / Close image preview                                    | Nombre accesible de cerrar; no cambia fuente       | `imagePreview: { close: "Cerrar vista de imagen" }`                            |
 
 ```ts
 i18n: {

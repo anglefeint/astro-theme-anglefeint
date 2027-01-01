@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { THEME } from '@anglefeint/site-config/theme';
 import { localePath, blogIdToSlugAnyLocale, type Locale } from '@anglefeint/site-i18n/config';
 import { cleanTags } from '../../utils/tags';
-import { archiveLabels } from './labels';
+import { getMessages } from '@anglefeint/site-i18n/messages';
 import ArticlePreview from './ArticlePreview.astro';
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
   locale: Locale;
 }
 const { posts, numbers, locale } = Astro.props;
-const [, , , read, empty] = archiveLabels(locale);
+const { read, empty } = getMessages(locale).harbor;
 const dateFormat = new Intl.DateTimeFormat(locale, {
   month: 'short',
   day: 'numeric',

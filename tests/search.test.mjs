@@ -13,7 +13,7 @@ test('search publishes complete Pagefind bytes before returning, without native 
     {
       path: 'pagefind-entry.json',
       content: Buffer.from(
-        JSON.stringify({ languages: { en: { page_count: 2 }, zh: { page_count: 1 } } })
+        JSON.stringify({ languages: { en: { page_count: 2 }, 'zh-hant': { page_count: 1 } } })
       ),
     },
     { path: 'index/example.pf_index', content: new Uint8Array(2 * 1024 * 1024).fill(213) },
@@ -32,7 +32,7 @@ test('search publishes complete Pagefind bytes before returning, without native 
       assert.deepEqual(await readFile(path.join(root, file.path)), Buffer.from(file.content));
     }
     assert.deepEqual(JSON.parse(await readFile(path.join(root, 'anglefeint.json'), 'utf8')), {
-      languages: ['en', 'zh'],
+      languages: ['en', 'zh-hant'],
     });
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -69,7 +69,7 @@ test('search indexes only opted-in articles, supports empty and disabled sites',
   try {
     for (const [name, html] of Object.entries({
       'article.html':
-        '<html lang="zh"><div data-anglefeint-search><h1 data-pagefind-body>中文标题</h1><p data-pagefind-body>正文关键词</p><aside>decoration</aside></div></html>',
+        '<html lang="zh-hant"><div data-anglefeint-search><h1 data-pagefind-body>中文標題</h1><p data-pagefind-body>正文關鍵字</p><aside>decoration</aside></div></html>',
       'hidden.html': '<html lang="en"><h1 data-pagefind-body>Excluded article</h1></html>',
       'index.html': '<html lang="en"><h1>Home page</h1></html>',
     })) {
@@ -79,11 +79,11 @@ test('search indexes only opted-in articles, supports empty and disabled sites',
     const manifest = JSON.parse(
       await readFile(path.join(root, 'pagefind/anglefeint.json'), 'utf8')
     );
-    assert.deepEqual(manifest.languages, ['zh']);
+    assert.deepEqual(manifest.languages, ['zh-hant']);
     const entry = JSON.parse(
       await readFile(path.join(root, 'pagefind/pagefind-entry.json'), 'utf8')
     );
-    assert.equal(entry.languages.zh.page_count, 1);
+    assert.equal(entry.languages['zh-hant'].page_count, 1);
     const empty = path.join(root, 'empty');
     await mkdir(empty);
     await writeFile(
@@ -116,7 +116,7 @@ test('site lookup accepts text, slugs, paths, hashes and terminal aliases', () =
   for (const [input, key] of [
     ['AI is not a God', 'AI is not a God'],
     ['start-here.md', 'start-here'],
-    ['/zh/blog/why-fragments-starcraft/#section', 'why-fragments-starcraft'],
+    ['/zh-hant/blog/why-fragments-starcraft/#section', 'why-fragments-starcraft'],
     ['https://example.org/en/fragments/#Ab12CD34', 'Ab12CD34'],
     ['fragment-Ab12CD34.md', 'Ab12CD34'],
     ['#files/topic?record=AF-000001', 'AF-000001'],

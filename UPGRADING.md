@@ -1,5 +1,22 @@
 # Upgrading Anglefeint
 
+## 0.57.0 — Breaking changes to language support
+
+**Simplified Chinese is no longer supported by default.** The theme and Starter no longer supply its translations. Traditional Chinese (`zh-hant`) remains available. Existing sites can continue publishing Simplified Chinese with their own translations.
+
+Before upgrading, open `src/settings/locales/index.ts` or your custom `i18n` input. List every language you publish in `locales`, in menu order. Previously, the theme added all built-in languages even when omitted. A partial list now publishes only its registered entries. An empty list or an unregistered default fails configuration. Omitting the entire registry gives an English-only site.
+
+Keep existing TypeScript modules and personal translations. For example, to keep your Japanese settings and use the built-in English text, register `{ defaultLocale: 'ja', locales: { ja, en: {} } }`. Removing a key leaves articles and translation files intact. Check existing URLs and redirects after changing languages.
+
+New Starters import editable JSON. To adopt it in an existing site, copy the desired files from [the language resources](packages/theme/src/i18n/locales/) into `src/settings/locales/`, merge your personal settings and update your imports. The upgrader leaves these files alone. Keep `messages.home.transmission` in English for a shared message, or set it individually.
+
+### Simplified Chinese
+
+1. Keep your own translations. If you relied on built-in text, copy `src/settings/locales/en.json` to `zh.json` in the same directory, translate it and merge your existing overrides. Set the language label, `meta.hreflang` (`zh-CN`), `meta.ogLocale` (`zh_CN`) and `meta.giscus` (`zh-CN`).
+2. In `src/settings/locales/index.ts`, add `import zh from './zh.json';` and add `zh` to the existing `locales` object. Keep your other languages and the existing default. If you already register a TypeScript module as `zh`, you can supply the translations there instead.
+3. Keep your existing `zh` article and Fragment directories to preserve their URLs. Add any DL Data translations under `translations.zh` in the corresponding topic files. Registering a language alone does not translate content.
+4. Build and check the language menu, existing article links and fallback text before deploying. If you retire the language, remove its registration, choose another registered default if needed and redirect old URLs.
+
 ## 0.52.0 — Night Express
 
 The theme now owns `/<locale>/help/`. Move any custom page using that route before upgrading. Set `theme.enableHelpPage` to `false` to hide all entrances and skip page generation. About has its own switch.
@@ -52,7 +69,7 @@ Review and commit the refreshed originals and the derivatives prepared by doctor
 
 For automatic topic updates, change the import in `src/settings/dl-data.ts` after upgrading. For example, replace `./dl-data/communist-espionage.json` with `@anglefeint/astro-theme/data/communist-espionage.json`. Keep the existing `topics` entry. The same applies to `intelligence.json`, `cypherpunk.json` and `cyberpunk.json`.
 
-Keep local imports for files you edited. The upgrade leaves your files and registry untouched. Direct imports replace the old `data init` command. [Example](docs/CONFIGURATION.md#dl-data-imports) · [中文示例](translations/docs/CONFIGURATION.zh-CN.md#dl-data-导入)
+Keep local imports for files you edited. The upgrade leaves your files and registry untouched. Direct imports replace the old `data init` command. [Example](docs/CONFIGURATION.md#dl-data-imports) · [中文示例](translations/docs/CONFIGURATION.zh-Hant.md#dl-data-導入)
 
 ## 0.49.0 — Configuration and custom imports
 
@@ -136,17 +153,17 @@ webMcp: { enabled: true },
 ard: { enabled: true },
 ```
 
-Rebuild after edits and preview locally. ARD publishes `.well-known/ard.json` and per-module guides in `_agents/`. Preserve both directories when deploying. Check WebMCP in a supported browser. See [configuration](docs/CONFIGURATION.md) and [中文说明](translations/docs/CONFIGURATION.zh-CN.md).
+Rebuild after edits and preview locally. ARD publishes `.well-known/ard.json` and per-module guides in `_agents/`. Preserve both directories when deploying. Check WebMCP in a supported browser. See [configuration](docs/CONFIGURATION.md) and [中文說明](translations/docs/CONFIGURATION.zh-Hant.md).
 
 ## 0.44.4 — Mobile DL Data navigation
 
-Run `npm run upgrade`, rebuild and redeploy. The [DL Data](docs/DL_DATA.md) landing page now opens the directory on mobile. Existing topics and settings need no changes. [中文说明](translations/docs/DL_DATA.zh-CN.md)
+Run `npm run upgrade`, rebuild and redeploy. The [DL Data](docs/DL_DATA.md) landing page now opens the directory on mobile. Existing topics and settings need no changes. [中文說明](translations/docs/DL_DATA.zh-Hant.md)
 
 ## 0.44.3 — Compressed sharing images
 
 Run `npm run upgrade` and redeploy the complete build, including `_social/custom/`. Keep your existing local `ogImage` and `site.ogImage` paths. The theme now creates separate 1200×630 JPEGs even when automatic text cards are off. Animated images use their first frame. External HTTPS URLs remain direct links. No migration or manual resizing is required.
 
-If your deployment filters assets or you copy image links elsewhere, use the new URL in the built page's `og:image`. Platforms may cache previous previews. See [sharing images](docs/CONFIGURATION.md#sharing-images) and [中文说明](translations/docs/CONFIGURATION.zh-CN.md#分享图).
+If your deployment filters assets or you copy image links elsewhere, use the new URL in the built page's `og:image`. Platforms may cache previous previews. See [sharing images](docs/CONFIGURATION.md#sharing-images) and [中文說明](translations/docs/CONFIGURATION.zh-Hant.md#分享圖).
 
 ## 0.44.2 — Sharing images
 
@@ -160,65 +177,65 @@ For current versions, see [official DL Data topics](#0491--official-dl-data-topi
 
 **Existing npm projects:** Merge `"css-what": "8.1.0"` into the root `package.json` overrides alongside `"fflate": "0.7.5"`. Keep any other overrides. Run `npm install` and `npm audit`, then rebuild after upgrading. The new starter supplies both overrides. Installing the theme alone does not update root overrides. The theme also raises the minimum `node-html-parser` version to 9.0.20.
 
-已有 npm 项目请在根目录 `package.json` 的 `overrides` 中合并 `"css-what": "8.1.0"`，保留 `"fflate": "0.7.5"` 和其他已有项。运行 `npm install` 和 `npm audit`，升级后重新构建。新模板自带这两项，主题升级不会自动改写根项目的覆盖设置。
+已有 npm 項目請在根目錄 `package.json` 的 `overrides` 中合併 `"css-what": "8.1.0"`，保留 `"fflate": "0.7.5"` 和其他已有項。運行 `npm install` 和 `npm audit`，升級後重新構建。新模板自帶這兩項，主題升級不會自動改寫根項目的覆蓋設置。
 
 Before upgrading, check for custom routes under `/<locale>/data/`. DL Data owns this path by default. Move conflicting pages or set `theme.dlData.enabled` to `false` when adopting this version. The new-page CLI reserves `data` even when disabled. The starter includes no demo DL Data records. The former About download simulation is gone.
 
 For npm schema-1 sites, save your work, run `npx @anglefeint/astro-theme@0.43.0 upgrade --to 0.43.0`, then build, preview and redeploy. Inline configuration still works. Fragment detail links now get generated JPEGs when automatic social images are enabled. A per-note `ogImage` takes priority over generated and site images.
 
-升级前检查自定义 `/<locale>/data/` 路由。资料终端默认开启，冲突时请迁移原页面或在升级时设置 `theme.dlData.enabled: false`。新建页面命令仍保留 `data` 路径。新模板不含演示资料。原有单文件配置继续生效，可另行[预览配置拆分](translations/docs/CONFIGURATION.zh-CN.md)。碎片详情页默认自动生成分享图，可用单条 `ogImage` 覆盖。升级后重新构建、预览并部署。
+升級前檢查自定義 `/<locale>/data/` 路由。資料終端默認開啟，衝突時請遷移原頁面或在升級時設置 `theme.dlData.enabled: false`。新建頁面命令仍保留 `data` 路徑。新模板不含演示資料。原有單文件配置繼續生效，可另行[預覽配置拆分](translations/docs/CONFIGURATION.zh-Hant.md)。碎片詳情頁默認自動生成分享圖，可用單條 `ogImage` 覆蓋。升級後重新構建、預覽並部署。
 
 ## 0.41.2: bounded rain caching and rendering refinements
 
 Existing npm schema-1 projects use `npx @anglefeint/astro-theme@latest upgrade` (or `--to 0.41.2`), rebuild and redeploy. No new setting, runtime dependency or schema migration is required; personal files remain preserved. Matrix fractional-DPR preparation, homepage preview presentation, article-intro sample reuse and terminal listener/DOM refinements arrive through the package. Rain density/speed/glow, mirror behavior, compact cover fill and native terminal commands/reader remain unchanged. Unsupported or over-budget glyph caches retain native drawing. Local Firefox observations do not guarantee the same performance on every device.
 
-现有 npm schema-1 项目升级到 0.41.2 后重新构建部署即可；无需新增配置、运行依赖或项目结构迁移，个人文件保留。小数 DPR 列头分批缓存、首页碎片预览、封面当前缩图复用和终端监听／DOM 优化由包交付。保留代码雨密度／速度／发光、镜面、紧凑头图完整拉伸及终端命令／阅读模式；不支持或超预算时沿用原始字形绘制，不承诺所有设备都有相同提速。
+現有 npm schema-1 項目升級到 0.41.2 後重新構建部署即可；無需新增配置、運行依賴或項目結構遷移，個人文件保留。小數 DPR 列頭分批緩存、首頁碎片預覽、封面當前縮圖複用和終端監聽／DOM 優化由包交付。保留代碼雨密度／速度／發光、鏡面、緊湊頭圖完整拉伸及終端命令／閱讀模式；不支持或超預算時沿用原始字形繪製，不承諾所有設備都有相同提速。
 
 ## 0.41.1: cover framing and media/Decoder refinements
 
 Upgrade existing npm schema-1 projects with `npx @anglefeint/astro-theme@latest upgrade` (or `--to 0.41.1`), rebuild and redeploy. No new settings, runtime dependency or schema migration is required. Personal files remain preserved. Article covers now intentionally stretch into compact monitor proportions without cropping; custom object-fit/Canvas overrides should account for the distortion. Red Queen defaults to one directly joined MP4, starts independently of page-image loading and no longer shows the oval warmup. Existing source/secondarySource props and original files remain; a single native source now uses the same 500ms final hold as the last playlist item. Decoder and Fragments refinements remain package-owned and do not change tutorial/configuration commands. Local FFmpeg is only for maintainer regeneration, not consumer builds.
 
-现有 npm schema-1 项目升级到 0.41.1 后重新构建部署即可，无新配置、运行依赖或结构迁移，个人文件保留。头图改为整图拉伸，允许失真但不裁切，自定义 CSS／Canvas 应注意；红皇后默认单条视频直接衔接，去掉椭圆预热且不等整页图片，原双源接口／素材保留，单源最终停留为 500ms。Decoder 与菜单优化均由包管理，教程及配置命令不变，用户构建不需要 FFmpeg。
+現有 npm schema-1 項目升級到 0.41.1 後重新構建部署即可，無新配置、運行依賴或結構遷移，個人文件保留。頭圖改為整圖拉伸，允許失真但不裁切，自定義 CSS／Canvas 應注意；紅皇后默認單條視頻直接銜接，去掉橢圓預熱且不等整頁圖片，原雙源接口／素材保留，單源最終停留為 500ms。Decoder 與菜單優化均由包管理，教程及配置命令不變，用戶構建不需要 FFmpeg。
 
 ## 0.41.0: native rendering, performance and sharing
 
 Existing npm schema-1 projects can use `npx @anglefeint/astro-theme@latest upgrade` (or `--to 0.41.0`), rebuild and redeploy. No new runtime dependency or project-schema migration is required. Article/Fragment sharing now uses native sharing where available and otherwise shows a platform menu. Optional `theme.sharing.platforms` selects/reorders `x`, `telegram` and `email`; omission retains all three. Supply at least one unique supported value. Existing copy links and stable Fragment IDs remain.
 
-现有 npm schema-1 项目可升级到 0.41.0 后重新构建部署；分享菜单可通过 theme.sharing.platforms 选择和排序，未配置时保留三个默认平台，至少一项且不重复。无需项目结构迁移，个人内容和配置保留。
+現有 npm schema-1 項目可升級到 0.41.0 後重新構建部署；分享菜單可通過 theme.sharing.platforms 選擇和排序，未配置時保留三個默認平臺，至少一項且不重複。無需項目結構遷移，個人內容和配置保留。
 
 About's terminal now renders native text. Standard configuration, commands, history and file URLs remain; custom instrumentation that reads Canvas pixels must switch to `.terminal-backdrop__content` text/scroll APIs. `contentClass` names the native surface; `canvasClass` and the `createTerminal({ canvas })` mounting option remain compatibility adapters without drawing a Canvas. The renderer can wrap and rasterize text differently from the old Canvas implementation. Red Queen's source props remain strings, with native MP4/WebM recommended; arbitrary image animations use a bounded 1400ms fallback rather than frame-accurate ImageDecoder playback. Built-in original files remain available. No new runtime/FFmpeg dependency or config migration is required; disposable `.astro` edge caches regenerate on dev/build.
 
-About 终端改用原生文本，配置、命令、历史和文档 URL 保留；读取 Canvas 像素的自定义检测需改读原生内容与滚动接口。旧 canvasClass 和 canvas 挂载参数保留适配，排版／字体栅格可能与旧版不同。红皇后推荐视频源，任意动画图片只提供 1400ms 回退窗口，不承诺旧 ImageDecoder 的逐帧时序；内置原素材仍可用。普通构建无新依赖、无 FFmpeg 要求或配置迁移，边缘缓存可随时重新生成。
+About 終端改用原生文本，配置、命令、歷史和文檔 URL 保留；讀取 Canvas 像素的自定義檢測需改讀原生內容與滾動接口。舊 canvasClass 和 canvas 掛載參數保留適配，排版／字體柵格可能與舊版不同。紅皇后推薦視頻源，任意動畫圖片只提供 1400ms 回退窗口，不承諾舊 ImageDecoder 的逐幀時序；內置原素材仍可用。普通構建無新依賴、無 FFmpeg 要求或配置遷移，邊緣緩存可隨時重新生成。
 
 Homepage article and Blog links now always navigate directly. Remove `theme.effects.enableHomePassage` from personal configuration if present; the setting, its defaults and compatibility adapter mapping have been removed. Existing JavaScript values are ignored, but TypeScript configuration should remove the obsolete field. Homepage inline previews and About Oracle remain available and load their 3D player on interaction. Historical upgrade sections below describe their original releases.
 
-首页文章与 Blog 导航现在始终直接跳转。个人配置如有 `theme.effects.enableHomePassage`，请删除该项；其默认值和兼容适配器映射也已移除。首页小屏交互预览与 About Oracle 继续保留，并按交互加载 3D 播放器。下方历史升级段落仍记录对应旧版本的行为。
+首頁文章與 Blog 導航現在始終直接跳轉。個人配置如有 `theme.effects.enableHomePassage`，請刪除該項；其默認值和兼容適配器映射也已移除。首頁小屏交互預覽與 About Oracle 繼續保留，並按交互加載 3D 播放器。下方歷史升級段落仍記錄對應舊版本的行為。
 
 Fragments now uses `StarCraftShell` and `body.starcraft-page`/`.starcraft-content`, with independent temple, pagination and music styles. Personal CSS that targets Fragments through `body.cyber-page` or `.cyber-content` must update those selectors. Existing Fragment URLs, translations, comments, enablement/page-size settings and pagination window/jump behavior remain. Blog/Tags keep their Cyber scene and palette settings. Article covers now play their Canvas intro once; persistent random glitches/noise and the screen-edge text blur are removed. Normal-motion PC effects remain enabled; reduced-motion rules follow the explicit user preference.
 
-Fragments 现使用独立 StarCraftShell 及 body.starcraft-page／.starcraft-content；个人 CSS 若借用旧赛博选择器定位片段页，请更新选择器。原链接、语言、评论、开关、每页数量和分页跳转保持。Blog／Tags 仍使用赛博场景。文章封面入场后停止 Canvas，移除持续随机故障／噪点和屏幕边缘文字模糊；普通 PC 动效仍启用，减少动态效果仅跟随用户明确偏好。本节为未发布源码变更，不代表已有新 npm 或 starter 版本。
+Fragments 現使用獨立 StarCraftShell 及 body.starcraft-page／.starcraft-content；個人 CSS 若借用舊賽博選擇器定位片段頁，請更新選擇器。原鏈接、語言、評論、開關、每頁數量和分頁跳轉保持。Blog／Tags 仍使用賽博場景。文章封面入場後停止 Canvas，移除持續隨機故障／噪點和屏幕邊緣文字模糊；普通 PC 動效仍啟用，減少動態效果僅跟隨用戶明確偏好。本節為未發佈源碼變更，不代表已有新 npm 或 starter 版本。
 
 The same pending source changes also unify Blog/Tag list rows, move mobile article stage notices below navigation, and wrap wide article tables in local horizontal scrollers. Table content/semantics and responsive cover requests remain; the cover intro uses whole-image destination scaling to avoid density-related source cropping. These fixes add no configuration or author migration. Customized CSS targeting list rows or article tables should be reviewed against the shared row styles and new `.article-table-scroll` container after updating. No new npm/starter delivery is claimed here.
 
-同批待发布源码还统一 Blog／Tag 列表条目、将手机阅读提示移到导航下方，并为宽表格增加独立横向滚动容器。表格内容与语义、响应式封面请求保持；封面入场改为整图目标缩放，避免密度相关的源图裁切问题。无需新增配置或迁移文章；如有自定义列表／表格 CSS，升级后请结合共用列表样式及新的 `.article-table-scroll` 容器检查。本节不代表新 npm／starter 已交付。
+同批待發布源碼還統一 Blog／Tag 列表條目、將手機閱讀提示移到導航下方，併為寬表格增加獨立橫向滾動容器。表格內容與語義、響應式封面請求保持；封面入場改為整圖目標縮放，避免密度相關的源圖裁切問題。無需新增配置或遷移文章；如有自定義列表／表格 CSS，升級後請結合共用列表樣式及新的 `.article-table-scroll` 容器檢查。本節不代表新 npm／starter 已交付。
 
 ## 0.40.0: Fragment detail pages and homepage preview paging
 
 Use `npx @anglefeint/astro-theme@latest upgrade`, then rebuild and deploy the complete `dist/` tree, including the new static preview JSON files. No dependency, configuration or project-schema migration is required. Fragments keeps its existing enablement switch; titles remain optional. Dates/copy/share now use `/<locale>/fragments/ID/`, while existing `/<locale>/fragments/#ID` links and `fragment/ID` comment discussions remain compatible. Homepage previews still start with three entries but can page through the collection on demand. A visible return-arrow button supports page jumps on mobile numeric keyboards, without requiring Return. Reduced motion disables the decorative block-cursor blink. New-starter guides are synchronized; upgrades preserve personal guides/content/config/media. Custom replacement layouts remain user-owned. The demo's homepage count changes to eight through its own config; package/starter defaults remain three. See the [0.40.0 record](docs/releases/0.40.0.md).
 
-按原升级命令更新后，重新构建并部署完整 dist（包含新增静态预览 JSON），无需配置或 schema 迁移。旧锚点链接及评论身份保持兼容，标题仍可省略。首页预览支持翻页和手机可点的回车图标跳转；减少动态偏好下块状光标不闪烁。个人文件继续保留；demo 首页八篇仅为 demo 配置，模板默认仍三篇。
+按原升級命令更新後，重新構建並部署完整 dist（包含新增靜態預覽 JSON），無需配置或 schema 遷移。舊錨點鏈接及評論身份保持兼容，標題仍可省略。首頁預覽支持翻頁和手機可點的回車圖標跳轉；減少動態偏好下塊狀光標不閃爍。個人文件繼續保留；demo 首頁八篇僅為 demo 配置，模板默認仍三篇。
 
 ## 0.39.0: mobile navigation, player controls and site icons
 
 Use the normal npm schema-1 upgrade command, then rebuild and redeploy. No dependency or project-schema migration is required. The package supplies the mobile menu, four-control compact player and icon fallbacks; existing personal favicon/Apple Touch files take priority and are not overwritten. To replace the Contact icon, optionally set `theme.contactIcon: '/icons/contact.svg'` and add `public/icons/contact.svg`; set `false` to hide it, or omit it for the bundled A. Contact defaults are independent of favicon overrides. Website icons do not guarantee the image shown in an iOS Web Share sheet. New-starter tutorials/config comments are synchronized; upgrades preserve personal copies. See the [0.39.0 record](docs/releases/0.39.0.md).
 
-按原 npm schema-1 升级命令更新，再构建部署，无需配置或依赖迁移。个人 favicon 与 Apple Touch 图片优先且不覆盖；Contact 图标可通过 `theme.contactIcon` 自定义或隐藏，默认 A 标志独立于 favicon。网站图标不能保证替换 iOS 系统分享面板的预览图片。个人教程、配置及内容继续保留。
+按原 npm schema-1 升級命令更新，再構建部署，無需配置或依賴遷移。個人 favicon 與 Apple Touch 圖片優先且不覆蓋；Contact 圖標可通過 `theme.contactIcon` 自定義或隱藏，默認 A 標誌獨立於 favicon。網站圖標不能保證替換 iOS 系統分享面板的預覽圖片。個人教程、配置及內容繼續保留。
 
 ## 0.38.0: link actions and mobile navigation spacing
 
 Existing npm schema-1 integration starters can use `npx @anglefeint/astro-theme@latest upgrade`, then rebuild and redeploy. Article and Fragment link actions and the aligned archive controls arrive through the package; no new configuration, dependency requirement or schema migration is introduced. Native sharing depends on browser support and usually HTTPS. Personal content, site settings, media and custom pages remain untouched; customized replacement layouts do not automatically gain the standard layout changes. The new starter receives updated article/Fragment guides, while existing personal tutorial copies and READMEs are not overwritten. See the [0.38.0 record](docs/releases/0.38.0.md).
 
-现有 npm schema-1 项目按原升级命令更新，再构建部署即可；无需修改配置或迁移内容。分享依赖浏览器支持及通常所需的 HTTPS。个人文件和自行替换的页面不会被覆盖；教程更新仅随新 starter 分发。
+現有 npm schema-1 項目按原升級命令更新，再構建部署即可；無需修改配置或遷移內容。分享依賴瀏覽器支持及通常所需的 HTTPS。個人文件和自行替換的頁面不會被覆蓋；教程更新僅隨新 starter 分發。
 
 ## 0.37.0: Fragments atmosphere and patched Astro 7
 
@@ -457,7 +474,7 @@ aiReadableContent: {
 i18n: {
   locales: {
     zh: {
-      aiReadableContent: { notes: '引用时请注明文章标题、作者、日期和规范网址。' },
+      aiReadableContent: { notes: '引用時請註明文章標題、作者、日期和規範網址。' },
     },
   },
 },
@@ -653,7 +670,7 @@ The new starter also uses literal `replaceAll` calls in the About route's `escap
 
 ### 0.5.1: Chinese language menu label
 
-The new starter defaults to `简体中文`. Existing 0.5.0 projects remain compatible; no route or schema migration is needed. Updating npm does not rewrite local starter defaults. To adopt the display name in an existing project, merge `i18n: { locales: { zh: { meta: { label: '简体中文' } } } }` into the existing `defineThemeConfig()` object in `src/site.config.ts`. Preserve other settings and any preferred custom label. `/zh/`, `hreflang` and `ogLocale` remain unchanged.
+The new starter defaults to `簡體中文`. Existing 0.5.0 projects remain compatible; no route or schema migration is needed. Updating npm does not rewrite local starter defaults. To adopt the display name in an existing project, merge `i18n: { locales: { zh: { meta: { label: '簡體中文' } } } }` into the existing `defineThemeConfig()` object in `src/site.config.ts`. Preserve other settings and any preferred custom label. `/zh/`, `hreflang` and `ogLocale` remain unchanged.
 
 ### 0.5.0: article share images
 

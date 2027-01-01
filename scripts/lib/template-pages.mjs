@@ -45,7 +45,7 @@ async function checkCustomized(page, base) {
   await expect(page).toHaveTitle('Acceptance site');
   await expect(page.locator('body')).toContainText('Acceptance hero');
   await expect(page.locator('#lang-select option')).toHaveCount(2);
-  await expect(page.locator('#lang-select option[value="/zh/"]')).toHaveText('测试中文');
+  await expect(page.locator('#lang-select option[value="/zh-hant/"]')).toHaveText('測試中文');
   await expect(page.locator('[data-search-open]')).toHaveCount(0);
   await expect(page.locator('a.home-post-title')).toHaveCount(1);
   const requests = [];
@@ -74,7 +74,7 @@ async function checkCustomized(page, base) {
 async function checkDefault(page, base) {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(base + '/zh/blog/');
+    await page.goto(base + '/zh-hant/blog/');
     await expect(page.locator('[data-music-deck]')).toHaveCount(0);
     await page.locator('[data-search-open]').click();
     await page.getByRole('searchbox').fill('mastodon');
@@ -82,10 +82,10 @@ async function checkDefault(page, base) {
     const links = await page
       .locator('.search-results a')
       .evaluateAll((items) => items.map((item) => item.pathname));
-    assert(links.every((link) => link.startsWith('/zh/')));
+    assert(links.every((link) => link.startsWith('/zh-hant/')));
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).not.toBeVisible();
-    await page.goto(base + '/zh/blog/starter-guide-1-configure-your-site/');
+    await page.goto(base + '/zh-hant/blog/starter-guide-1-configure-your-site/');
     await expect(page.locator('.ai-article-toc')).toBeVisible();
     await expect(page.locator('.code-copy').first()).toBeVisible();
   }

@@ -31,11 +31,11 @@ Output writes are atomic within the project; linked output/source paths cannot e
 
 For each nonempty page, [HarborResults](../packages/theme/src/components/harbor/HarborResults.astro) renders the first [ArticlePreview](../packages/theme/src/components/harbor/ArticlePreview.astro) in the HTML and keeps the rest in inert templates. The [archive controller](../packages/theme/src/components/harbor/archive.ts) reuses that first preview and moves each subsequent preview into place on selection. At 800px and below, CSS hides the preview before hydration and the controller detaches it until the wide layout returns. Covers use `blogCover`, lazy loading and async decoding. The harbor scene loads its own assets separately. Standalone tag pages display text rows and keep the archive results in a template for in-place filtering.
 
-博客列表首篇预览随页面 HTML 输出，其余预览选中时才从模板移入。屏宽不超过 800px 时隐藏预览，点按文章行直接进入阅读页。独立标签页展示文字行，供博客原地筛选的预览保留在模板中。
+博客列表首篇預覽隨頁面 HTML 輸出，其餘預覽選中時才從模板移入。屏寬不超過 800px 時隱藏預覽，點按文章行直接進入閱讀頁。獨立標籤頁展示文字行，供博客原地篩選的預覽保留在模板中。
 
 The package article route passes `post.filePath` to `BlogPost.astro`, which renders the primary cover with persisted srcset/sizes, reserved original dimensions and eager/high priority. The compact article monitor uses desktop 3:1 and mobile 2:1 frames with object-fit: fill, stretching the full source to the frame without cropping or letterboxing; aspect-ratio distortion is intentional. The scan reuses the selected image with a matching optional edge overlay.
 
-文章封面保持桌面 3:1、移动端 2:1 的紧凑外框，图片以 fill 非等比例拉伸到外框，完整显示、不裁切、不留黑边，允许宽高比失真。入场动画叠加对应轮廓图。
+文章封面保持桌面 3:1、移動端 2:1 的緊湊外框，圖片以 fill 非等比例拉伸到外框，完整顯示、不裁切、不留黑邊，允許寬高比失真。入場動畫疊加對應輪廓圖。
 
 ## Fragment images
 
@@ -115,8 +115,8 @@ The ordinary responsive-cover recipe, committed originals/variants and explicit 
 
 The existing cover integration serves/copies these bytes through `_blog-covers/`, checking hashes at export. Only the article's `<img>` receives a source→edge map, and the client lazily requests one matching its selected currentSrc at low priority. No client Sobel, getImageData or edge-work Canvas remains. Missing edge images use a tinted grid.
 
-普通响应式封面配方、需提交的原图／派生及显式检查契约不变。构建和开发时，边缘模块仅处理文章使用的派生，以输入 SHA 和配方缓存于可丢弃的 .astro 目录，不改用户原图或持久封面清单，不要求提交缓存，也不进入 starter 模板。缺失／损坏会重建，路径链接不能越界，配置同步不编码。沿用原 _blog-covers 导出并校验 SHA；文章仅传递该封面映射，客户端低优先级请求一张与 currentSrc 匹配的边缘图，不再读像素或生成边缘工作 Canvas。无法使用派生时保留普通图片和 CSS 外壳；增加请求以交换每次访问的计算移除，不宣称已测帧率。
+普通響應式封面配方、需提交的原圖／派生及顯式檢查契約不變。構建和開發時，邊緣模塊僅處理文章使用的派生，以輸入 SHA 和配方緩存於可丟棄的 .astro 目錄，不改用戶原圖或持久封面清單，不要求提交緩存，也不進入 starter 模板。缺失／損壞會重建，路徑鏈接不能越界，配置同步不編碼。沿用原 _blog-covers 導出並校驗 SHA；文章僅傳遞該封面映射，客戶端低優先級請求一張與 currentSrc 匹配的邊緣圖，不再讀像素或生成邊緣工作 Canvas。無法使用派生時保留普通圖片和 CSS 外殼；增加請求以交換每次訪問的計算移除，不宣稱已測幀率。
 
 Only scan and combined intros request edge images. Tile and power-on intros use the base image alone.
 
-仅扫描和通电叠加扫描会请求边缘图。分区重建与单独通电只使用基础图片。
+僅掃描和通電疊加掃描會請求邊緣圖。分區重建與單獨通電只使用基礎圖片。

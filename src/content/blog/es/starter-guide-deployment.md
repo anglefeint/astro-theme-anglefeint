@@ -8,7 +8,7 @@ updatedDate: '2026-11-14'
 heroImage: '../../../assets/blog/default-covers/ai-01.webp'
 ---
 
-Las cadenas chinas de los ejemplos bajo `locales.zh` son intencionales: ilustran cómo personalizar el contenido chino sin cambiar los demás idiomas. Los valores predeterminados chino/inglés de las tablas son citas del tema, no traducciones pendientes.
+Las cadenas chinas de los ejemplos bajo `locales.zh-hant` son intencionales: ilustran cómo personalizar el contenido chino sin cambiar los demás idiomas. Los valores predeterminados chino/inglés de las tablas son citas del tema, no traducciones pendientes.
 
 Cuando funcione localmente, publicar tiene tres tareas: confirmar dominio final, generar todos los archivos estáticos y hacer que el alojamiento los sirva en él. El tema no compra dominios, cambia DNS ni inicia sesión por ti.
 
@@ -122,15 +122,15 @@ Abre una entrada directamente con dominio público y recarga. Navegar solo desde
 
 El tema ya proporciona estas salidas; no instales integraciones duplicadas:
 
-| Dirección de ejemplo                           | Propósito                                                                       |
-| ---------------------------------------------- | ------------------------------------------------------------------------------- |
-| `/robots.txt`                                  | Reglas de rastreo y dirección sitemap, no control de acceso.                    |
-| `/sitemap-index.xml`                           | Entrada sitemap; los enlaces deben usar dominio público.                        |
-| `/zh/rss.xml`                                  | Feed de entradas chinas; sustituye zh por otros idiomas activos.                |
-| `/llms.txt`                                    | Índice principal para IA.                                                       |
-| `/zh/llms.txt`, `/zh/llms-full.txt`            | Índice/colectánea integral del idioma si hay contenido exportable.              |
-| `/zh/blog/my-first-post/index.md`              | Markdown público de entrada; sustituye el slug.                                 |
-| `/zh/fragments/index.md`, `/zh/about/index.md` | Contenido público con páginas activas y condiciones de exportación satisfechas. |
+| Dirección de ejemplo                                     | Propósito                                                                       |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `/robots.txt`                                            | Reglas de rastreo y dirección sitemap, no control de acceso.                    |
+| `/sitemap-index.xml`                                     | Entrada sitemap; los enlaces deben usar dominio público.                        |
+| `/zh-hant/rss.xml`                                       | Feed de entradas chinas; sustituye zh-hant por otros idiomas activos.           |
+| `/llms.txt`                                              | Índice principal para IA.                                                       |
+| `/zh-hant/llms.txt`, `/zh-hant/llms-full.txt`            | Índice/colectánea integral del idioma si hay contenido exportable.              |
+| `/zh-hant/blog/my-first-post/index.md`                   | Markdown público de entrada; sustituye el slug.                                 |
+| `/zh-hant/fragments/index.md`, `/zh-hant/about/index.md` | Contenido público con páginas activas y condiciones de exportación satisfechas. |
 
 Las fechas de sitemap usan updatedDate y después pubDate; no inventan fecha nueva por compilación. Idiomas/páginas desactivados pueden no tener exportaciones. search: false no da privacidad ni impide otras salidas públicas.
 
@@ -164,9 +164,9 @@ Usa `i18n.locales.<locale>.aiReadableContent` por idioma. Por ejemplo, notas chi
 ```ts
 i18n: {
   locales: {
-    zh: {
+    'zh-hant': {
       aiReadableContent: {
-        notes: '中文内容是作者自己的学习笔记。',
+        notes: '中文內容是作者自己的學習筆記。',
         links: [],
       },
     },
